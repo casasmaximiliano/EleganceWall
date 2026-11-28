@@ -278,7 +278,7 @@ def room_extra():
         rod((MXT + 0.35, MYT - 0.3 + k * 0.14, 0.71), (MXT + 0.62, MYT - 0.25 + k * 0.14, 0.71), 0.03, mat(f"crayon{k}", c, 0.5), v=8)
     for (dx, dy, c) in [(-1.25, -0.2, (130, 210, 255)), (1.2, -0.25, (170, 230, 140))]:  # banquitos redondos
         cyl((MXT + dx, MYT + dy, 0.2), 0.32, 0.4, mat(f"stool{c}", c, 0.5), v=32)
-    PX, PY = 2.9, 4.9
+    PX, PY = -5.8, 2.6
     sph((PX, PY, 0.32), (0.62, 0.62, 0.34), mat("puf", (255, 140, 190), 0.85))
     torus((PX, PY, 0.36), 0.6, 0.05, mat("pufline", (255, 255, 255), 0.8), sc=(1, 1, 0.6))
     sph((PX, PY, 0.66), (0.08,) * 3, mat("pufbtn", (255, 220, 90), 0.4), seg=12)
@@ -412,12 +412,12 @@ TEMAS = {
         obstaculos=[dict(rect=[6.95, 1.8, 10.8, 7.6], nombre="cama"), dict(rect=[9.2, -2.6, 10.8, -0.2], nombre="ropero"),
                     dict(rect=[-6.4, 5.6, -4.0, 7.2], nombre="baúl"), dict(rect=[-9.2, 7.0, -5.6, 8.8], nombre="repisa"),
                     dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[6.2, 7.9], r=0.45, nombre="lámpara"),
-                    dict(c=[-2.6, 4.6], r=0.95, nombre="mesita", alto=0.68), dict(c=[2.9, 4.9], r=0.65, nombre="puf", alto=0.66)],
+                    dict(c=[-2.6, 4.6], r=0.95, nombre="mesita", alto=0.68), dict(c=[-5.8, 2.6], r=0.65, nombre="puf", alto=0.66)],
         lugares={"centro": (0, 1.5), "alfombra": (0, 2.2), "frente": (0, -2.6), "cama": (6.1, 3.6),
                  "cabecera": (6.1, 6.4), "costado_cama": (7.15, 8.15), "ventana": (3.2, 7.7), "lampara": (5.0, 6.9), "puerta": (-9.6, 1.2),
                  "baul": (-5.2, 4.8), "repisa": (-7.6, 4.6), "juguetes": (-5.2, 4.8), "ropero": (8.2, -1.4),
                  "cuadro": (-2.6, 7.8), "mesita": (-2.6, 3.3), "detras_mesita": (-2.6, 5.9),
-                 "puf": (2.9, 3.8), "detras_puf": (2.9, 6.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
+                 "puf": (-5.8, 1.4), "detras_puf": (-5.8, 3.75), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
     ),
     "bath": dict(
         build=lambda: (S.bath(False), bath_extra()), sun="bath", near=0.1, far=40.0,
