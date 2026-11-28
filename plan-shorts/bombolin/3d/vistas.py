@@ -404,6 +404,8 @@ TEMAS = {
             "izq": dict(loc=(3.6, -8.2, 2.6), target=(-7.2, 4.2, 1.5), lens=32),
             "der": dict(loc=(-3.4, -8.6, 2.6), target=(7.8, 3.0, 1.5), lens=32),
             "detalle": dict(loc=(1.2, -1.6, 3.0), target=(8.2, 4.8, 1.55), lens=32),
+            # la ventana de cerca (para que el que habla junto a la ventana se vea grande)
+            "ventana": dict(loc=(1.6, -0.5, 2.3), target=(3.4, 8.4, 2.9), lens=32),
         },
         caminable=R((-10.5, -6), (10.5, -6), (10.5, -2.8), (9.0, -2.8), (9.0, 1.6),
                     (6.7, 1.6), (6.7, 7.2), (5.6, 7.2), (5.6, 8.4), (-3.9, 8.4), (-3.9, 5.4), (-10.5, 5.4)),
