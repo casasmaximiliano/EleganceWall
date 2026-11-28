@@ -265,6 +265,23 @@ def room_extra():
             f = flat([(-0.19, 0), (0.19, 0), (0, -0.47)], mat(f"flag{k % 5}", BC[k % 5], 0.7), (0, 0, 0), 0.03)
             side_flat(f, s * 10.72, yy, zz - 0.02, -s)
         rod((s * 10.74, -12, 6.8), (s * 10.74, 8.6, 6.8), 0.025, mat("string", (250, 250, 250), 0.6), v=8)
+    # mesita baja de dibujo con crayones y un puf (en el medio: los personajes pueden pasar por detrás)
+    MXT, MYT = -2.6, 4.6
+    cyl((MXT, MYT, 0.62), 0.85, 0.1, mat("ptable", (255, 215, 90), 0.45), v=48)
+    torus((MXT, MYT, 0.62), 0.85, 0.06, mat("ptablerim", (255, 170, 70), 0.45))
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        cyl((MXT + 0.55 * math.cos(a), MYT + 0.55 * math.sin(a), 0.29), 0.07, 0.58, mat("ptleg", (255, 255, 255), 0.4))
+    cube((MXT - 0.1, MYT - 0.05, 0.69), (0.38, 0.28, 0.01), mat("paper", (255, 255, 250), 0.9), 0.005)
+    disc((0, 0, 0), 0.12, mat("dsun", (255, 210, 60), 0.6), 0.01).location = (MXT, MYT, 0.7)
+    for k, c in enumerate([(255, 80, 80), (80, 150, 255), (90, 200, 100), (190, 120, 255)]):
+        rod((MXT + 0.35, MYT - 0.3 + k * 0.14, 0.71), (MXT + 0.62, MYT - 0.25 + k * 0.14, 0.71), 0.03, mat(f"crayon{k}", c, 0.5), v=8)
+    for (dx, dy, c) in [(-1.25, -0.2, (130, 210, 255)), (1.2, -0.25, (170, 230, 140))]:  # banquitos redondos
+        cyl((MXT + dx, MYT + dy, 0.2), 0.32, 0.4, mat(f"stool{c}", c, 0.5), v=32)
+    PX, PY = 2.9, 4.9
+    sph((PX, PY, 0.32), (0.62, 0.62, 0.34), mat("puf", (255, 140, 190), 0.85))
+    torus((PX, PY, 0.36), 0.6, 0.05, mat("pufline", (255, 255, 255), 0.8), sc=(1, 1, 0.6))
+    sph((PX, PY, 0.66), (0.08,) * 3, mat("pufbtn", (255, 220, 90), 0.4), seg=12)
     # alfombrita de la puerta
     cyl((-9.6, 1.2, 0.02), 0.9, 0.04, mat("doormat", (255, 210, 90), 0.95), v=40).scale = (0.8, 1.2, 1)
 
@@ -290,22 +307,29 @@ def bath_extra():
     cube((-5.2, 6.6, 0.45), (0.7, 0.4, 0.08), mat("stool", (255, 205, 80), 0.5), 0.05)
     for s in (-1, 1):
         cube((-5.2 + s * 0.55, 6.6, 0.2), (0.08, 0.36, 0.2), mat("stool", (255, 205, 80), 0.5), 0.03)
+    # taburete bajo con un barquito de juguete en el medio (se puede pasar por detrás)
+    cyl((-2.6, 4.4, 0.27), 0.55, 0.5, mat("pouf2", (255, 170, 200), 0.7), v=40)
+    torus((-2.6, 4.4, 0.52), 0.5, 0.08, mat("pouf2rim", (255, 255, 255), 0.6))
+    cyl((-2.6, 4.4, 0.56), 0.5, 0.06, mat("pouf2top", (255, 200, 220), 0.7), v=40)
+    o = cube((-2.6, 4.4, 0.72), (0.32, 0.14, 0.1), mat("boat", (90, 160, 255), 0.4), 0.08)
+    rod((-2.6, 4.4, 0.8), (-2.6, 4.4, 1.2), 0.025, mat("mast", (255, 255, 255), 0.5), v=8)
+    flat([(0, 0), (0.28, 0), (0, 0.34)], mat("sail", (255, 90, 90), 0.6), (-2.58, 4.4, 0.84), 0.02)
     # pared derecha: bañera con espuma, patitos, grifo y cortina de lunares
     BX, BY = 9.25, -1.0
     tub = mat("tub", (255, 255, 255), 0.2)
-    cube((BX, BY, 0.75), (1.55, 2.6, 0.75), tub, 0.35)
-    cube((BX, BY, 1.45), (1.3, 2.35, 0.08), mat("tubwater", (150, 215, 250), 0.1), 0.05)
+    cube((BX, BY, 0.6), (1.55, 2.6, 0.55), tub, 0.3)
+    cube((BX, BY, 1.1), (1.3, 2.35, 0.06), mat("tubwater", (150, 215, 250), 0.1), 0.05)
     rr = __import__("random").Random(5)
     for k in range(26):  # espuma
-        sph((BX + rr.uniform(-1.1, 1.1), BY + rr.uniform(-2.1, 2.1), 1.55), (rr.uniform(0.2, 0.42),) * 3,
+        sph((BX + rr.uniform(-1.1, 1.1), BY + rr.uniform(-2.1, 2.1), 1.2), (rr.uniform(0.18, 0.36),) * 3,
             mat("foam", (250, 252, 255), 0.6), seg=16)
-    S.rubber_duck(BX - 0.4, BY - 1.0, 1.7, 0.7)
-    S.rubber_duck(BX + 0.3, BY + 0.9, 1.65, 0.55)
+    S.rubber_duck(BX - 0.4, BY - 1.0, 1.3, 0.7)
+    S.rubber_duck(BX + 0.3, BY + 0.9, 1.25, 0.55)
     for s in (-1, 1):
         sph((BX - 1.0, BY + s * 2.2, 0.1), (0.18, 0.18, 0.14), mat("tubfoot", (255, 200, 70), 0.3), seg=16)
         sph((BX + 1.0, BY + s * 2.2, 0.1), (0.18, 0.18, 0.14), mat("tubfoot", (255, 200, 70), 0.3), seg=16)
-    rod((10.8, BY, 2.4), (10.4, BY, 2.4), 0.06, mat("chrome", (220, 230, 240), 0.1))
-    rod((10.4, BY, 2.4), (10.4, BY, 2.15), 0.05, mat("chrome", (220, 230, 240), 0.1))
+    rod((10.8, BY, 1.9), (10.4, BY, 1.9), 0.06, mat("chrome", (220, 230, 240), 0.1))
+    rod((10.4, BY, 1.9), (10.4, BY, 1.65), 0.05, mat("chrome", (220, 230, 240), 0.1))
     rod((10.8, BY, 5.3), (10.2, BY, 5.3), 0.04, mat("chrome", (220, 230, 240), 0.1))
     cone((10.15, BY, 5.15), 0.12, 0.28, 0.3, mat("chrome", (220, 230, 240), 0.1))
     rod((7.55, BY - 2.75, 6.0), (7.55, BY + 2.75, 6.0), 0.05, mat("chrome", (220, 230, 240), 0.1))
@@ -383,11 +407,13 @@ TEMAS = {
                     (6.7, 1.6), (6.7, 7.2), (5.6, 7.2), (5.6, 8.4), (-3.9, 8.4), (-3.9, 5.4), (-10.5, 5.4)),
         obstaculos=[dict(rect=[6.95, 1.8, 10.8, 7.6], nombre="cama"), dict(rect=[9.2, -2.6, 10.8, -0.2], nombre="ropero"),
                     dict(rect=[-6.4, 5.6, -4.0, 7.2], nombre="baúl"), dict(rect=[-9.2, 7.0, -5.6, 8.8], nombre="repisa"),
-                    dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[6.2, 7.9], r=0.45, nombre="lámpara")],
+                    dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[6.2, 7.9], r=0.45, nombre="lámpara"),
+                    dict(c=[-2.6, 4.6], r=0.95, nombre="mesita", alto=0.68), dict(c=[2.9, 4.9], r=0.65, nombre="puf", alto=0.66)],
         lugares={"centro": (0, 1.5), "alfombra": (0, 2.2), "frente": (0, -2.6), "cama": (6.1, 3.6),
                  "cabecera": (6.1, 6.4), "ventana": (3.2, 7.7), "lampara": (5.0, 6.9), "puerta": (-9.6, 1.2),
                  "baul": (-5.2, 4.8), "repisa": (-7.6, 4.6), "juguetes": (-5.2, 4.8), "ropero": (8.2, -1.4),
-                 "cuadro": (-2.6, 7.8), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
+                 "cuadro": (-2.6, 7.8), "mesita": (-2.6, 3.3), "detras_mesita": (-2.6, 5.9),
+                 "puf": (2.9, 3.8), "detras_puf": (2.9, 6.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
     ),
     "bath": dict(
         build=lambda: (S.bath(False), bath_extra()), sun="bath", near=0.1, far=40.0,
@@ -402,12 +428,14 @@ TEMAS = {
                     (-8.9, 2.9), (-10.5, 2.9)),
         obstaculos=[dict(rect=[7.6, -3.7, 10.8, 1.7], nombre="bañera"), dict(rect=[-6.5, 7.3, -3.9, 8.8], nombre="lavatorio"),
                     dict(rect=[-10.8, 3.1, -9.0, 4.9], nombre="inodoro"), dict(c=[-9.4, 6.6], r=1.0, nombre="planta"),
-                    dict(c=[8.6, 6.4], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito")],
+                    dict(c=[8.6, 6.4], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito"),
+                    dict(c=[-2.6, 4.4], r=0.6, nombre="taburete", alto=0.95)],
         lugares={"centro": (0, 1.5), "frente": (0, -2.6), "lavabo": (-5.2, 5.6), "espejo": (-5.2, 5.6),
                  "banquito": (-5.2, 5.6), "banera": (6.6, -1.0), "bañera": (6.6, -1.0), "bañera_centro": (0, 2.0),
                  "inodoro": (-8.2, 4.0), "puerta": (-9.6, -0.6), "toallero": (7.9, 7.4), "toalla": (7.9, 7.4),
                  "ventana": (0, 7.6), "estante": (4.1, 7.6), "canasto": (7.4, 5.0), "alfombra": (-4.6, 5.0),
-                 "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
+                 "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6),
+                 "taburete": (-2.6, 3.3), "detras_taburete": (-2.6, 5.5)},
     ),
     "meadow": dict(
         build=lambda: (S.meadow(False), meadow_extra()), sun="meadow", near=0.1, far=120.0,
@@ -428,7 +456,8 @@ TEMAS = {
         lugares={"centro": (0, 1.0), "frente": (0, -2.4), "camino": (0.6, 6.0), "lejos": (0.6, 13.0),
                  "laguna": (-5.4, 13.0), "orilla": (-7.5, 13.1), "arbol": (-7.3, 5.7), "manzano": (-7.3, 5.7),
                  "hongos": (-2.7, 0.7), "flores": (-4.8, -1.2), "piedras": (2.7, 1.6), "cerca": (6.4, 5.3),
-                 "arbusto": (4.6, 3.6), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
+                 "arbusto": (4.6, 3.6), "detras_arbusto": (-5.4, 4.9), "detras_hongos": (-3.7, 2.5),
+                 "detras_piedras": (3.9, 3.7), "detras_arbol": (-7.0, 8.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
     ),
 }
 # la noche es el mismo prado, más oscuro y con luna
