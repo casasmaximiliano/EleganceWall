@@ -241,6 +241,9 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Braquiosaurio": 1.7}
 
 
+MW.ALTO_INVITADO = lambda key: GUEST_SIZE.get(GUEST_ALIAS.get(key, (key,))[0], 1.0)  # noqa: E731
+
+
 def guest_img(name, mouth, h):
     """Invitado modelado en 3D (si existe), con contorno como los personajes; None si no hay."""
     if not GUEST3D_DIR:
@@ -898,47 +901,7 @@ class Painter:
         return out
 
     def _separar(self, out):
-        """Nunca uno tapando la cara de otro (en la vista activa): entre las caras queda al menos 10 % del ancho de
-        la más chica; el cuerpo del de adelante y el de los que vuelan (con el arcoíris de Lula) no cruzan la cara
-        de nadie. Se corre de costado el de adelante (o el que vuela) lo justo."""
-        def boxes(k):
-            o = out[k]
-            hh = o["alto"] * o["ppu"]
-            fb = MW.face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
-            hw = 0.5 * MW.ASPECT.get(k, 0.9) * hh
-            top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
-            return fb, (o["px"] - hw, top, o["px"] + hw, top + hh)
-        vis = [k for k in out if out[k]["vis"]]
-        for _ in range(3):
-            moved = False
-            for i, a in enumerate(vis):
-                for b in vis[i + 1:]:
-                    fa, ba = boxes(a)
-                    fb, bb = boxes(b)
-                    fly_a, fly_b = out[a]["vuelo"] > 0, out[b]["vuelo"] > 0
-                    # quién se corre: el que vuela; si no, el de adelante
-                    if fly_a != fly_b:
-                        mv, st = (a, b) if fly_a else (b, a)
-                    else:
-                        mv, st = (a, b) if out[a]["z"] < out[b]["z"] else (b, a)
-                    fm, bm = (fa, ba) if mv == a else (fb, bb)
-                    fs, bs = (fb, bb) if mv == a else (fa, ba)
-                    need = 0.0
-                    # 1) caras a la misma altura: separación mínima
-                    if fm[1] < fs[3] and fs[1] < fm[3]:
-                        sep = 0.10 * min(fm[2] - fm[0], fs[2] - fs[0])
-                        need = max(need, sep - max(fs[0] - fm[2], fm[0] - fs[2]))
-                    # 2) el cuerpo del que se corre (si está adelante o vuela) no cruza la cara del otro
-                    if out[mv]["z"] < out[st]["z"] - 0.3 or out[mv]["vuelo"] > 0:
-                        if bm[1] < fs[3] and fs[1] < bm[3]:
-                            sep = 0.10 * (fs[2] - fs[0])
-                            need = max(need, sep - max(fs[0] - bm[2], bm[0] - fs[2]))
-                    if need > 0.5:
-                        sgn = 1 if out[mv]["px"] >= out[st]["px"] else -1
-                        out[mv]["px"] += sgn * need
-                        moved = True
-            if not moved:
-                break
+        MW.separar(out, self.W)
 
     def _ground_world(self, it):
         """Objeto «ground» en el mundo 3D: su punto del piso y su alto en unidades del mundo (se calcula una vez con
@@ -1561,8 +1524,10 @@ class Painter:
         esc = self.mcur["esc"]
         p = esc.plan_at(tt)
         sp = p["sp"] if p else None
-        if not p or not p["kind"] or sp not in self.box:
-            return W / 2 + 0.03 * W * math.sin(tt * 0.35 + si), H * 0.55, 1.04 * drift
+        if not p:
+            return W / 2 + 0.006 * W * math.sin(tt * 0.35 + si), H * 0.55, 1.04 * drift
+        if not p["kind"] or sp not in self.box:  # general: la ventana que eligió el plan (sin caras cortadas)
+            return p["cx"] + 0.006 * W * math.sin(tt * 0.35 + si), p["cy"], p["z"] * drift
 
         def fbox(w):
             px, top, ww, hh = self.box[w]
@@ -1575,8 +1540,8 @@ class Painter:
         px, top, ww, hh = self.box[sp]
         bot = self.foot.get(sp, top + hh)  # pies (los que vuelan: el cuerpo termina antes)
         z = p["z"] * drift
-        cx, cy = esc.encuadre(p["kind"], z, sb, lb, (top, max(top + hh, min(bot, top + hh * 1.05))))
-        return cx + 0.006 * W * math.sin(tt * 0.5), cy, z
+        cx, cy = esc.encuadre(p["kind"], p["z"], sb, lb, (top, max(top + hh, min(bot, top + hh * 1.05))))
+        return cx + p["dx"] + 0.004 * W * math.sin(tt * 0.5), cy, z
 
     def frame(self, fi, hook=None):
         self.variant = {}

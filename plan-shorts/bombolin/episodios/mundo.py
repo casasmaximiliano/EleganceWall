@@ -31,9 +31,15 @@ FACE = {"PIPO": ((0.02, 0.45), 0.30, 0.0, (0.12, 0.27)), "TOTO": ((0.05, 0.62), 
         "LULA": ((0.0, 0.75), 0.55, 0.0, (0.2, 0.45)), "ZUMBI": ((0.10, 0.55), 0.35, 0.0, (0.2, 0.4)),
         "ABU": ((0.05, 0.45), 0.24, -0.42, (0.1, 0.26))}
 FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
+# franja de la boca (fracciones del alto desde arriba): para hablar se le tiene que ver la boca
+MOUTH = {"PIPO": (0.28, 0.43), "TOTO": (0.38, 0.58), "LULA": (0.42, 0.66), "ZUMBI": (0.36, 0.52), "ABU": (0.24, 0.40)}
+MOUTH_G = (0.30, 0.50)
+MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
+CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en un plano medio/primer plano: AVISO
 ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.5}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
+ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)
 VIS_MIN = 0.60     # parte de la cara del que habla que tiene que verse (si no, se reencuadra o se cambia de vista)
 MARGEN = 0.08      # margen de seguridad en los bordes del cuadro
 Z_MAX = 1.55       # zoom máximo planeado (con el vaivén queda < 1,6; hasta 1,33 el render de 2560 se ve nítido)
@@ -50,12 +56,15 @@ def _rot_euler(rx, ry, rz):
     return Rz @ Ry @ Rx
 
 
-def face_box(who, u, v, ppu, alto, vuelo, ojos=False):
-    """Caja de la cara (o de los ojos) en píxeles de la salida, con los pies en (u, v)."""
+def face_box(who, u, v, ppu, alto, vuelo, ojos=False, boca=False):
+    """Caja de la cara (o de los ojos, o de la boca) en píxeles de la salida, con los pies en (u, v)."""
     key = who[2:] if who.startswith("G:") else who
     (f0, f1), hw, xo, (e0, e1) = FACE.get(key, FACE_G)
     if ojos:
         f0, f1 = e0, e1
+    elif boca:
+        f0, f1 = MOUTH.get(key, MOUTH_G)
+        hw *= 0.6
     hh = alto * ppu
     top = v - (vuelo + alto) * ppu
     cx = u + xo * hh
@@ -74,6 +83,52 @@ def visible_frac(box, z, D, win, n=10):
     Yi = np.clip(Y.astype(int), 0, H - 1)
     ok = ins & (D[Yi, Xi] >= z - EPS_OCL)
     return float(ok.mean())
+
+
+def separar(out, W):
+    """Nunca uno tapando la cara de otro: entre las caras a la misma altura queda al menos 15 % del ancho de la más
+    chica, y el cuerpo del de adelante o de los que vuelan (con el arcoíris de Lula) no cruza la cara de nadie. Se
+    corre de costado el que vuela (o el de adelante); si eso lo sacaría del cuadro, se corre el otro.
+    out: {quién: dict(px, by, z, ppu, alto, vuelo, vis)} (se modifica px)."""
+    def boxes(k):
+        o = out[k]
+        hh = o["alto"] * o["ppu"]
+        fb = face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
+        hw = 0.55 * ASPECT.get(k, 0.9) * hh
+        top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
+        return fb, (o["px"] - hw, top, o["px"] + hw, top + hh)
+    vis = [k for k in out if out[k]["vis"]]
+    for _ in range(4):
+        moved = False
+        for i, a in enumerate(vis):
+            for b in vis[i + 1:]:
+                fa, ba = boxes(a)
+                fb, bb = boxes(b)
+                fly_a, fly_b = out[a]["vuelo"] > 0, out[b]["vuelo"] > 0
+                if fly_a != fly_b:
+                    mv, st = (a, b) if fly_a else (b, a)
+                else:
+                    mv, st = (a, b) if out[a]["z"] < out[b]["z"] else (b, a)
+                fm, bm = (fa, ba) if mv == a else (fb, bb)
+                fs, bs = (fb, bb) if mv == a else (fa, ba)
+                need = 0.0
+                if fm[1] < fs[3] and fs[1] < fm[3]:
+                    sep = 0.15 * min(fm[2] - fm[0], fs[2] - fs[0])
+                    need = max(need, sep - max(fs[0] - fm[2], fm[0] - fs[2]))
+                if out[mv]["z"] < out[st]["z"] - 0.3 or out[mv]["vuelo"] > 0:
+                    if bm[1] < fs[3] and fs[1] < bm[3]:
+                        sep = 0.15 * (fs[2] - fs[0])
+                        need = max(need, sep - max(fs[0] - bm[2], bm[0] - fs[2]))
+                if need > 0.5:
+                    sgn = 1 if out[mv]["px"] >= out[st]["px"] else -1
+                    nb = (fm[0] + sgn * need, fm[2] + sgn * need)
+                    if nb[0] < 0.06 * W or nb[1] > 0.94 * W:  # se saldría del cuadro: se corre el otro
+                        out[st]["px"] -= sgn * need
+                    else:
+                        out[mv]["px"] += sgn * need
+                    moved = True
+        if not moved:
+            break
 
 
 def temas_disponibles(theme):
@@ -458,25 +513,67 @@ class Escena:
     def _escondido(self, who, t):
         return any(a <= t < b for a, b in self.hidden.get(who, []))
 
-    def _place(self, who, V, t):
-        x, y = self.track(who, t)[:2]
-        u, v, z = V.project((x, y, V.piso), self.W, self.H)
-        key = who[2:] if who.startswith("G:") else who
-        alto = self.alto.get(key, self.alto.get("TOTO", 1.3) * 0.9)
-        return float(u), float(v), float(z), float(V.ppu(z, self.W, self.H)), alto, self.vuelo.get(key, 0.0)
+    def places(self, V, t):
+        """Dónde cae cada uno en la vista V en el instante t, con la misma separación de caras que el dibujo."""
+        k = (id(V), round(t, 4))
+        if not hasattr(self, "_pc"):
+            self._pc = {}
+        if k not in self._pc:
+            W, H = self.W, self.H
+            out = {}
+            for who in self.tracks:
+                x, y = self.track(who, t)[:2]
+                u, v, z = V.project((x, y, V.piso), W, H)
+                key = who[2:] if who.startswith("G:") else who
+                alto = self.alto.get(key, self.alto.get("TOTO", 1.3) * ALTO_INVITADO(key))
+                vu = self.vuelo.get(key, 0.0)
+                ppu = float(V.ppu(z, W, H))
+                hpx = 1.3 * (alto + vu) * ppu
+                vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
+                out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis)
+            separar(out, W)
+            if len(self._pc) > 4000:
+                self._pc.clear()
+            self._pc[k] = out
+        return self._pc[k]
 
-    def face_vis(self, who, vn, t, win=None):
-        """Parte visible de la cara (o de los ojos si está escondido) en la vista vn, dentro de la ventana."""
+    def _place(self, who, V, t):
+        o = self.places(V, t)[who]
+        return o["px"], o["by"], o["z"], o["ppu"], o["alto"], o["vuelo"]
+
+    def face_vis(self, who, vn, t, win=None, boca=False):
+        """Parte visible de la cara (o de los ojos si está escondido) en la vista vn, dentro de la ventana. Con
+        boca=True (el que habla) también tiene que verse la boca: devuelve el mínimo de las dos."""
         V = self.vistas[vn]
         W, H = self.W, self.H
         u, v, z, ppu, alto, vuelo = self._place(who, V, t)
         if z < 0.6:
             return 0.0
-        box = face_box(who, u, v, ppu, alto, vuelo, ojos=self._escondido(who, t))
+        esc = self._escondido(who, t)
         if win is None:
             win = (0, 0, W, H)
         mx, my = MARGEN * (win[2] - win[0]), MARGEN * (win[3] - win[1])
-        return visible_frac(box, z, V.depth(W, H), (win[0] + mx, win[1] + my, win[2] - mx, win[3] - my))
+        win = (win[0] + mx, win[1] + my, win[2] - mx, win[3] - my)
+        D = V.depth(W, H)
+        f = visible_frac(face_box(who, u, v, ppu, alto, vuelo, ojos=esc), z, D, win)
+        if boca and not esc:
+            f = min(f, visible_frac(face_box(who, u, v, ppu, alto, vuelo, boca=True), z, D, win))
+        return f
+
+    def bordes_ok(self, vn, t, win):
+        """Ninguna cara queda cortada por el borde: cada una adentro con margen o completamente afuera."""
+        V = self.vistas[vn]
+        mx, my = MARGEN_BORDE * (win[2] - win[0]), MARGEN_BORDE * (win[3] - win[1])
+        for w in self.tracks:
+            u, v, z, ppu, alto, vuelo = self._place(w, V, t)
+            if z < 0.6:
+                continue
+            b = face_box(w, u, v, ppu, alto, vuelo)
+            fuera = b[2] <= win[0] or b[0] >= win[2] or b[3] <= win[1] or b[1] >= win[3]
+            dentro = b[0] >= win[0] + mx and b[2] <= win[2] - mx and b[1] >= win[1] + my and b[3] <= win[3] - my
+            if not (fuera or dentro):
+                return False
+        return True
 
     def ventana(self, z, cx, cy):
         W, H = self.W, self.H
@@ -510,6 +607,7 @@ class Escena:
         W, H = self.W, self.H
         self.plan = []
         prev_v, prev_sp = self.cams[0][1], None
+        seen, cyc, prev_kind, prev_small = set(), 0, None, False
         for k, e in enumerate(evs):
             ta, tb = e["t"], e["t"] + max(0.3, e.get("dur", 1.0))
             ts = [ta + 0.15, (ta + tb) / 2, tb]
@@ -530,20 +628,26 @@ class Escena:
             for vn in [req, prev_v, "general"] + sorted(self.vistas):
                 if vn in self.vistas and vn not in cand:
                     cand.append(vn)
-            best, bsc, chosen = None, -1.0, None
+            best, bsc, chosen, sin_bordes = None, -1.0, None, None
             for vn in cand:
-                vs = min(self.face_vis(sp, vn, t) for t in ts) if sp else 1.0
+                vs = min(self.face_vis(sp, vn, t, boca=True) for t in ts) if sp else 1.0
                 vl = min(self.face_vis(lis, vn, t) for t in ts) if lis else 1.0
                 sc = min(vs, vl)
                 if sc > bsc:
                     best, bsc = vn, sc
                 if vs >= VIS_MIN and vl >= VIS_MIN:
-                    chosen = vn
-                    break
+                    # mejor una vista donde ninguna cara quede cortada por el borde
+                    if self._encuadrar(0, vn, sp, None, ts, (ta + tb) / 2)["bordes"]:
+                        chosen = vn
+                        break
+                    if sin_bordes is None:
+                        sin_bordes = vn
+            if chosen is None and sin_bordes is not None:
+                chosen = sin_bordes
             if chosen is None:
                 # sin vista donde se vean los dos: primero que se vea el que habla
                 for vn in cand:
-                    if sp is None or min(self.face_vis(sp, vn, t) for t in ts) >= VIS_MIN:
+                    if sp is None or min(self.face_vis(sp, vn, t, boca=True) for t in ts) >= VIS_MIN:
                         chosen = vn
                         break
                 msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): " +
@@ -553,66 +657,121 @@ class Escena:
                     chosen = best
                 self.avisos.append(msg)
                 print(msg, flush=True)
-            # plano: general / medio / primer plano (como siempre, por frase); general al cambiar de vista o caminar
-            kind = k % 3
-            walking = any(self.track(w, t)[2] > 0.05 for w in self.tracks for t in ts)
-            if sp is None or chosen != prev_v or walking or e["sp"] == "ALL":
+            # plano: el ciclo general → medio → primer plano vuelve a empezar después de cada corte; el general de
+            # presentación va solo la primera vez que se usa la vista en la escena
+            tm = (ta + tb) / 2
+            if k == 0 or chosen != prev_v:
+                cyc = 0 if chosen not in seen else 1
+                seen.add(chosen)
+            kind = (0, 1, 2)[cyc % 3]
+            cyc += 1
+            anda = any(self.track(w, t)[2] > 0.05 for w in (sp, lis) if w for t in ts)
+            if sp is None or anda or e["sp"] == "ALL":
+                if kind:
+                    cyc = 1  # el general obligado no gasta el ciclo: la frase siguiente va en plano medio
                 kind = 0
-            z, both, corte = 1.04, False, False
+            if kind == 0 and prev_kind == 0 and prev_small and sp and not anda and self._alto_px(sp, chosen, tm) < CHICO * H:
+                kind = 1  # nunca dos generales seguidos con el que habla chiquito
+            corte = False
             if kind:
                 # el que habla queda muy chico aun con el zoom máximo: si otra vista lo muestra más cerca (y se ven
                 # él y el que escucha), corte directo a esa vista
-                tm = (ta + tb) / 2
                 need = (0.34 if kind == 1 else 0.80 / 0.55) * H
 
                 def zneed(vn):
-                    u_, v_, z_, p_, a_, _ = self._place(sp, self.vistas[vn], tm)
-                    return need / max(1.0, a_ * p_) if z_ > 0.6 else 99.0
+                    return need / max(1.0, self._alto_px(sp, vn, tm))
                 if zneed(chosen) > Z_MAX * 1.1:
                     alt = [vn for vn in self.vistas if vn != chosen and zneed(vn) < zneed(chosen) * 0.8 and
-                           min(self.face_vis(sp, vn, t) for t in ts) >= VIS_MIN and
+                           min(self.face_vis(sp, vn, t, boca=True) for t in ts) >= VIS_MIN and
                            (kind == 2 or not lis or min(self.face_vis(lis, vn, t) for t in ts) >= VIS_MIN)]
                     if alt:
                         chosen, corte = min(alt, key=zneed), True
-                V = self.vistas[chosen]
-                tm = (ta + tb) / 2
-                u, v, zz, ppu, alto, vuelo = self._place(sp, V, tm)
-                hh = alto * ppu
-                sbox = face_box(sp, u, v, ppu, alto, vuelo)
-                body = (v - (vuelo + alto) * ppu, v - vuelo * ppu)
-                lbox = None
-                if kind == 1:
-                    z = 0.34 * H / hh
-                    if lis:
-                        lu, lv, lz, lp, la, lvu = self._place(lis, V, tm)
-                        lbox = face_box(lis, lu, lv, lp, la, lvu)
-                        span_x = max(sbox[2], lbox[2]) - min(sbox[0], lbox[0])
-                        span_y = max(sbox[3], lbox[3]) - min(sbox[1], lbox[1])
-                        zfit = min(0.80 * W / max(1, span_x), 0.70 * H / max(1, span_y))
-                        if zfit >= min(z, Z_MAX) * 0.85 and zfit >= 1.04:
-                            z, both = min(z, zfit), True
-                        else:
-                            kind, lbox = 0, None  # no entran los dos en un plano medio: general de esta vista
-                else:
-                    z = 0.80 * H / (0.55 * hh)
-                if kind:
-                    z = max(1.04, min(Z_MAX, z))
-                    # comprobar que con este recorte se vea la cara (y la del que escucha); si no, abrir el plano
-                    while True:
-                        cx, cy = self.encuadre(kind, z, sbox, lbox, body)
-                        win = self.ventana(z, cx, cy)
-                        ok = all(self.face_vis(w, chosen, t, win) >= VIS_MIN
-                                 for w in ([sp] + ([lis] if both else [])) for t in ts)
-                        if ok or z <= 1.06:
-                            break
-                        z = max(1.04, z - 0.1)
-                    if not ok:
-                        kind, z, both = 0, 1.04, False
-                if not kind:
-                    z = 1.04
-            self.plan.append(dict(t=ta, vista=chosen, kind=kind, z=z, sp=sp, lis=lis if both else None,
-                                  trans="corte" if corte else (trans if chosen == req else "circulo")))
+                        seen.add(chosen)
+            sh = self._encuadrar(kind, chosen, sp, lis, ts, tm)
+            if sh["kind"] and sh["alto"] < CHICO * H:
+                msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): queda chico en {chosen} "
+                       f"({sh['alto'] / H:.0%} del alto) aun con zoom {sh['z']:.2f}")
+                self.avisos.append(msg)
+                print(msg, flush=True)
+            if not sh["bordes"]:
+                msg = f"AVISO mundo: escena {self.label}, frase {k}: una cara queda cortada por el borde en {chosen}"
+                self.avisos.append(msg)
+                print(msg, flush=True)
+            self.plan.append(dict(t=ta, vista=chosen, trans="corte" if corte else (trans if chosen == req else "circulo"),
+                                  sp=sp, **{k_: sh[k_] for k_ in ("kind", "z", "lis", "dx", "cx", "cy")}))
             prev_v, prev_sp = chosen, (e["sp"] if e["sp"] != "ALL" else prev_sp)
+            prev_kind = sh["kind"]
+            prev_small = sp is not None and self._alto_px(sp, chosen, tm) * sh["z"] < CHICO * H
+
+    def _alto_px(self, who, vn, t):
+        u, v, z, ppu, alto, vuelo = self._place(who, self.vistas[vn], t)
+        return alto * ppu if z > 0.6 else 0.0
+
+    def _encuadrar(self, kind, vn, sp, lis, ts, tm):
+        """Elige zoom y recorte para el plano: el que habla (y el que escucha si entra) con la cara y la boca a la
+        vista, y ninguna cara cortada por el borde. Si no alcanza, abre el plano; al final, el general."""
+        W, H = self.W, self.H
+        V = self.vistas[vn]
+        res = dict(kind=0, z=1.04, lis=None, dx=0.0, cx=W / 2, cy=0.55 * H, alto=0.0, bordes=True)
+        if sp:
+            res["alto"] = self._alto_px(sp, vn, tm) * 1.04
+
+        def wins(z, cx, cy):  # el recorte con y sin el vaivén / golpe de zoom (se comprueban los dos)
+            return [self.ventana(z, cx, cy), self.ventana(z * 1.035 * 1.03, cx, cy)]
+
+        def ok_win(z, cx, cy, quienes):
+            for win in wins(z, cx, cy):
+                for t in ts:
+                    if not self.bordes_ok(vn, t, win):
+                        return False
+                    for w, boca in quienes:
+                        if self.face_vis(w, vn, t, win, boca=boca) < VIS_MIN:
+                            return False
+            return True
+        quien_s = [(sp, True)] if sp else []
+        if kind and sp:
+            u, v, zz, ppu, alto, vuelo = self._place(sp, V, tm)
+            hh = alto * ppu
+            sbox = face_box(sp, u, v, ppu, alto, vuelo)
+            body = (v - (vuelo + alto) * ppu, v - vuelo * ppu)
+            opciones = []
+            if kind == 1:
+                z = 0.34 * H / hh
+                if lis:
+                    lu, lv, lz, lp, la, lvu = self._place(lis, V, tm)
+                    lbox = face_box(lis, lu, lv, lp, la, lvu)
+                    span_x = max(sbox[2], lbox[2]) - min(sbox[0], lbox[0])
+                    span_y = max(sbox[3], lbox[3]) - min(sbox[1], lbox[1])
+                    zfit = min(0.80 * W / max(1, span_x), 0.70 * H / max(1, span_y))
+                    if zfit >= 1.04:
+                        opciones.append((1, max(1.04, min(z, zfit, Z_MAX)), lbox, lis))
+                opciones.append((1, max(1.04, min(Z_MAX, z)), None, None))  # si no entran los dos: él solo
+            else:
+                opciones.append((2, max(1.04, min(Z_MAX, 0.80 * H / (0.55 * hh))), None, None))
+            for kd, z0, lbox, li in opciones:
+                z = z0
+                while True:
+                    cx, cy = self.encuadre(kd, z, sbox, lbox, body)
+                    q = quien_s + ([(li, False)] if li else [])
+                    for dx in (0.0, 0.05, -0.05, 0.10, -0.10, 0.16, -0.16):
+                        if ok_win(z, cx + dx * W / z, cy, q):
+                            res.update(kind=kd, z=z, lis=li, dx=dx * W / z, cx=cx + dx * W / z, cy=cy,
+                                       alto=hh * z)
+                            return res
+                    if z <= 1.06:
+                        break
+                    z = max(1.04, z - 0.1)
+        # plano general: se mueve la ventana (y se acerca un poco) hasta que ninguna cara quede cortada
+        for z in (1.04, 1.10, 1.15):
+            for dx in (0.0, 0.02, -0.02, 0.04, -0.04, 0.06, -0.06, 0.08, -0.08):
+                for cyf in (0.55, 0.50, 0.60):
+                    if ok_win(z, W / 2 + dx * W, cyf * H, quien_s):
+                        res.update(z=z, cx=W / 2 + dx * W, cy=cyf * H)
+                        if sp:
+                            res["alto"] = self._alto_px(sp, vn, tm) * z
+                        return res
+        res["bordes"] = False
+        return res
 
     def plan_at(self, tt):
         cur = None
