@@ -1259,6 +1259,8 @@ class Painter:
                 V, ox = self.mcur["V"], self.mcur["ox"]
                 fx, fy, hw = self._ground_world(it)
                 u, v, z = V.project((fx, fy, V.piso), W, H, ox)
+                if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
+                    continue  # detrás de la cámara en esta vista
                 sz = max(8, int(hw * V.ppu(z, W, H)))
                 e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
                 if u < -e.width or u > W + e.width:
