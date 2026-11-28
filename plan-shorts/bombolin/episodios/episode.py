@@ -366,6 +366,20 @@ def vignette(im, k=0.28):
     return Image.fromarray(arr)
 
 
+_VIG = {}
+
+
+def vignette_fast(im, k=0.28):
+    """La misma viñeta, con la máscara en caché por tamaño (se aplica cuadro a cuadro en el mundo 3D)."""
+    W, H = im.size
+    if (W, H, k) not in _VIG:
+        yy, xx = np.mgrid[0:H, 0:W]
+        r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+        _VIG[(W, H, k)] = (1 - k * np.clip(r - 0.6, 0, 1) ** 1.6).astype(np.float32)[..., None]
+    arr = (np.asarray(im.convert("RGB")).astype(np.float32) * _VIG[(W, H, k)]).clip(0, 255).astype(np.uint8)
+    return Image.fromarray(arr)
+
+
 _TRACK = {}
 
 
@@ -707,8 +721,6 @@ LIFT = {"LULA": 0.33, "ZUMBI": 0.30}
 # hacia dónde mira cada sprite en reposo (-1 = izquierda de la pantalla, 0 = de frente): al caminar hacia el otro
 # lado se espeja (Bombolín y Abu Tortu están de tres cuartos; Toto, Lula y Zumbi de frente no se espejan)
 FACING = {"PIPO": -1, "ABU": -1}
-# ancho / alto aproximado de cada personaje (para que el de adelante no tape la cara del de atrás)
-ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.5}
 
 
 class Painter:
@@ -754,13 +766,13 @@ class Painter:
             self.race[si] = dict(f0=f0, v=np.array(vs), off=np.array(offs), start=start, end=off, cfg=r)
         # mundo 3D: escenas con dict(mode="mundo") cuyo tema tiene vistas renderizadas (si no, como siempre)
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
-        self.zd, self.foot = {}, {}
+        self.zd, self.foot, self._flip = {}, {}, {}
         for si, s in enumerate(segs):
             if not s.get("mundo") or s.get("kind") != "scene" or s.get("race"):
                 continue
             items = s["chars"] + ["G:" + g for g in s["guests"]]
-            evt = [e["t"] for e in events if e["seg"] == si]
-            esc = MW.Escena(s["theme"], s["mundo"], items, evt, s["t0"], W, H)
+            evs = [dict(t=e["t"], dur=len(e["a"]) / SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
+            esc = MW.Escena(s["theme"], s["mundo"], items, evs, s["t0"], W, H, label=str(s.get("key", si)))
             if esc.ok:
                 self.mundo[si] = esc
 
@@ -836,7 +848,10 @@ class Painter:
         (en caché: se arma una vez por vista)."""
         k = (theme, vn, round(ox))
         if k not in self._mbg:
-            W, H = self.W, self.H
+            # se arma más grande que la salida (hasta la resolución de la vista, ×1,6 como mucho): así el zoom de
+            # los planos medio y primer plano recorta el render de 2560 en vez de agrandar uno chico
+            ks = max(1.0, min(1.6, V.Wv / self.W))
+            W, H = round(self.W * ks), round(self.H * ks)
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(theme, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
@@ -850,8 +865,8 @@ class Painter:
             im.alpha_composite(V.color(W, H, ox))
             im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
             if STYLE2:  # desenfoque más leve que el de siempre: los bordes de los muebles tapan a los personajes
-                im = vignette(im.filter(ImageFilter.GaussianBlur(1.2 * W / 1920)))
-            self._mbg[k] = im
+                im = im.filter(ImageFilter.GaussianBlur(1.2 * W / 1920))
+            self._mbg[k] = (im, ks)
         return self._mbg[k]
 
     def mundo_places(self, items, tt):
@@ -866,38 +881,64 @@ class Painter:
             x, y, spd, (dx, dy), walked = esc.track(it, tt)
             u, v, z = V.project((x, y, V.piso), W, H, ox)
             ppu = V.ppu(z, W, H)
-            face, dirx = 0, 0.0
+            face, dirx, gaze = 0, 0.0, (0.0, 0.0)
             if dx or dy:  # dirección en pantalla (la de la caminata, o la última si ya llegó)
-                u2 = V.project((x + dx * 0.3, y + dy * 0.3, V.piso), W, H, ox)[0]
+                u2, v2 = V.project((x + dx * 0.3, y + dy * 0.3, V.piso), W, H, ox)[:2]
                 dirx = max(-1.0, min(1.0, (u2 - u) / (0.3 * ppu)))
                 face = 1 if dirx > 0.25 else (-1 if dirx < -0.25 else 0)
+                nn = math.hypot(u2 - u, v2 - v) or 1.0
+                gaze = ((u2 - u) / nn, (v2 - v) / nn)  # hacia dónde va, en pantalla (y < 0 = hacia el fondo)
             alto = V.alto.get(key, V.alto.get("TOTO", 1.3) * GUEST_SIZE.get(GUEST_ALIAS.get(key, (key,))[0], 1.0))
             hpx = 1.3 * max(alto, V.vuelo.get(key, 0.0) + alto) * ppu
             vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
             out[it] = dict(px=float(u), by=float(v), z=float(z), ppu=float(ppu), u=float(ppu * ref), vis=vis,
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
-                           face=face, phase=walked / (0.32 * max(0.4, alto)))
-        # nunca uno tapando la cara de otro: si el de adelante cae sobre la cara del de atrás (en esta vista),
-        # se corre de costado lo justo para dejarla libre
-        vis = sorted([k for k in out if out[k]["vis"]], key=lambda k: -out[k]["z"])
-        for a, far in enumerate(vis):
-            f = out[far]
-            fw = 0.5 * ASPECT.get(far, 1.0) * f["alto"] * f["ppu"]
-            ftop = f["by"] - (f["vuelo"] + f["alto"]) * f["ppu"]
-            fbot = ftop + 0.65 * f["alto"] * f["ppu"]  # cara: los dos tercios de arriba
-            for near in vis[a + 1:]:
-                n = out[near]
-                if n["z"] > f["z"] - 0.3:
-                    continue
-                nw = 0.5 * ASPECT.get(near, 1.0) * n["alto"] * n["ppu"]
-                ntop = n["by"] - (n["vuelo"] + n["alto"]) * n["ppu"]
-                nbot = n["by"] - n["vuelo"] * n["ppu"]
-                if nbot < ftop or ntop > fbot:
-                    continue
-                gap = abs(n["px"] - f["px"]) - (nw + fw)
-                if gap < 0:
-                    n["px"] += -gap if n["px"] >= f["px"] else gap
+                           face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None)
+        self._separar(out)
         return out
+
+    def _separar(self, out):
+        """Nunca uno tapando la cara de otro (en la vista activa): entre las caras queda al menos 10 % del ancho de
+        la más chica; el cuerpo del de adelante y el de los que vuelan (con el arcoíris de Lula) no cruzan la cara
+        de nadie. Se corre de costado el de adelante (o el que vuela) lo justo."""
+        def boxes(k):
+            o = out[k]
+            hh = o["alto"] * o["ppu"]
+            fb = MW.face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
+            hw = 0.5 * MW.ASPECT.get(k, 0.9) * hh
+            top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
+            return fb, (o["px"] - hw, top, o["px"] + hw, top + hh)
+        vis = [k for k in out if out[k]["vis"]]
+        for _ in range(3):
+            moved = False
+            for i, a in enumerate(vis):
+                for b in vis[i + 1:]:
+                    fa, ba = boxes(a)
+                    fb, bb = boxes(b)
+                    fly_a, fly_b = out[a]["vuelo"] > 0, out[b]["vuelo"] > 0
+                    # quién se corre: el que vuela; si no, el de adelante
+                    if fly_a != fly_b:
+                        mv, st = (a, b) if fly_a else (b, a)
+                    else:
+                        mv, st = (a, b) if out[a]["z"] < out[b]["z"] else (b, a)
+                    fm, bm = (fa, ba) if mv == a else (fb, bb)
+                    fs, bs = (fb, bb) if mv == a else (fa, ba)
+                    need = 0.0
+                    # 1) caras a la misma altura: separación mínima
+                    if fm[1] < fs[3] and fs[1] < fm[3]:
+                        sep = 0.10 * min(fm[2] - fm[0], fs[2] - fs[0])
+                        need = max(need, sep - max(fs[0] - fm[2], fm[0] - fs[2]))
+                    # 2) el cuerpo del que se corre (si está adelante o vuela) no cruza la cara del otro
+                    if out[mv]["z"] < out[st]["z"] - 0.3 or out[mv]["vuelo"] > 0:
+                        if bm[1] < fs[3] and fs[1] < bm[3]:
+                            sep = 0.10 * (fs[2] - fs[0])
+                            need = max(need, sep - max(fs[0] - bm[2], bm[0] - fs[2]))
+                    if need > 0.5:
+                        sgn = 1 if out[mv]["px"] >= out[st]["px"] else -1
+                        out[mv]["px"] += sgn * need
+                        moved = True
+            if not moved:
+                break
 
     def _ground_world(self, it):
         """Objeto «ground» en el mundo 3D: su punto del piso y su alto en unidades del mundo (se calcula una vez con
@@ -1103,8 +1144,12 @@ class Painter:
                 if mc and pl[c]["walk"] > 0.02:  # caminando: brazos que se balancean y mira hacia donde va
                     wk, sw = pl[c]["walk"], math.sin(math.pi * pl[c]["phase"])
                     ra, rb = 14 + 26 * sw * wk, 14 - 26 * sw * wk
-                    gx = 0.9 * pl[c]["dirx"] + 0.1 * math.sin(tt * 2.3 + i)
+                    gz = pl[c]["gaze"] or (0.0, 0.0)
+                    gx = 1.0 * gz[0]
+                    gy = -0.15 + 0.85 * gz[1]  # hacia el fondo, mira para arriba; hacia la cámara, para abajo
+                    head = -6.0 * pl[c]["dirx"] * wk + 1.5 * math.sin(tt * 3.0 + i)
                 flip = bool(mc) and FACING.get(c, 0) * pl[c]["face"] < 0
+                self._flip[c] = flip
                 if flip:  # espejado: la mirada también se da vuelta
                     gx = -gx
                 if sg.get("dance") and run <= 0.02:
@@ -1141,6 +1186,9 @@ class Painter:
                 sw_ = int(ww * 0.46 * (1 - 0.45 * air))
                 shd = soft_shadow(sw_, 0.55 * (1 - 0.6 * air))
                 if mc:
+                    if lift > 0:  # vuela: la sombra se achica y aclara con la altura
+                        hk = lift / max(1.0, hh)
+                        shd = soft_shadow(int(sw_ / (1 + 0.6 * hk)), 0.55 * (1 - 0.6 * air) / (1 + 0.9 * hk))
                     self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
@@ -1493,10 +1541,8 @@ class Painter:
         target = speaking if speaking in self.heads else None
         kind = 0 if (idx < 0 or target is None or sg.get("closing")) else (idx % 3)
         mc = self.mcur
-        if mc is not None and abs(mc["since"] - t_shot) < 0.05:
-            kind = 0  # al cambiar de vista se empieza mostrando el lugar entero
-        if mc is not None and any(mc["esc"].track(w, tt)[2] > 0.05 for w in mc["esc"].tracks):
-            kind = 0  # mientras alguien camina, plano general (que se vea adónde va)
+        if mc is not None:
+            return self.camera_mundo(si, tt, t_shot, drift)
         if kind == 0:  # general con paneo suave
             z = 1.04 * drift
             cx = W / 2 + 0.03 * W * math.sin(tt * 0.35 + si)
@@ -1504,13 +1550,33 @@ class Painter:
         else:
             hx, hy = self.heads[target]
             z = (1.35 if kind == 1 else 1.75) * drift if land else (1.15 if kind == 1 else 1.38) * drift
-            if mc is not None and target in self.box:
-                # mundo 3D: el zoom depende de cuán grande se ve el que habla (lejos = más zoom)
-                fr_ = (0.62 if kind == 1 else 0.82) if land else (0.30 if kind == 1 else 0.36)
-                z = max(1.1, min(1.85, fr_ * H / max(1, self.box[target][3]))) * drift
             cx = hx + 0.01 * W * math.sin(tt * 0.5)
             cy = hy + (H / z) * (0.22 if kind == 1 else 0.08)
         return cx, cy, z
+
+    def camera_mundo(self, si, tt, t_shot, drift):
+        """Mundo 3D: el plano de la frase (general / medio con el que escucha / primer plano) que planeó la Escena,
+        encuadrado con las posiciones de este cuadro (la cara del que habla en el tercio de arriba)."""
+        W, H = self.W, self.H
+        esc = self.mcur["esc"]
+        p = esc.plan_at(tt)
+        sp = p["sp"] if p else None
+        if not p or not p["kind"] or sp not in self.box:
+            return W / 2 + 0.03 * W * math.sin(tt * 0.35 + si), H * 0.55, 1.04 * drift
+
+        def fbox(w):
+            px, top, ww, hh = self.box[w]
+            key = w[2:] if w.startswith("G:") else w
+            (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
+            cx = px + xo * hh * (-1 if FACING.get(key, 0) and self._flip.get(w) else 1)
+            return cx - hw * hh, top + f0 * hh, cx + hw * hh, top + f1 * hh
+        sb = fbox(sp)
+        lb = fbox(p["lis"]) if p["lis"] in self.box else None
+        px, top, ww, hh = self.box[sp]
+        bot = self.foot.get(sp, top + hh)  # pies (los que vuelan: el cuerpo termina antes)
+        z = p["z"] * drift
+        cx, cy = esc.encuadre(p["kind"], z, sb, lb, (top, max(top + hh, min(bot, top + hh * 1.05))))
+        return cx + 0.006 * W * math.sin(tt * 0.5), cy, z
 
     def frame(self, fi, hook=None):
         self.variant = {}
@@ -1575,7 +1641,7 @@ class Painter:
                 ox = esc.offset_x(vn, W, H)
                 self.mcur = dict(esc=esc, V=V, ox=ox, D=V.depth(W, H, ox), vn=vn, since=since_cam, trans=trans)
                 self.race_v = 0.0
-                bgl = self.mundo_bg(theme, vn, V, ox).copy()
+                bgl = None  # se recorta del fondo grande cuando se sabe el encuadre
             elif rc:  # carrera: el piso se mueve según la velocidad de cada frase
                 j = min(len(rc["off"]) - 1, max(0, fi - rc["f0"]))
                 self.race_v, self.race_off = float(rc["v"][j]), float(rc["off"][j])
@@ -1586,9 +1652,10 @@ class Painter:
                 self.race_v = 0.0
                 bgl = self.bg(si, theme).copy()
             sg = dict(sg, props=self.props_now(sg, si, tt)) if sg.get("line_props") else sg
-            self.draw_props(bgl, sg, st, tt)
-            if STYLE2:
-                self.ambient(bgl, theme, tt)
+            if bgl is not None:
+                self.draw_props(bgl, sg, st, tt)
+                if STYLE2:
+                    self.ambient(bgl, theme, tt)
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             self.heads = {}
             self.box = {}
@@ -1628,8 +1695,15 @@ class Painter:
             zb = 1 + (z - 1) * 0.55
             bx, by = W / 2 + (cx - W / 2) * 0.55, H / 2 + (cy - H / 2) * 0.55
             if self.mcur is not None:  # mundo 3D: fondo y personajes juntos (si no, la oclusión no coincide)
-                zb, bx, by = z, cx, cy
-            fr = cam_crop(bgl, bx, by, zb, W, H).convert("RGBA")
+                big, ks = self.mundo_bg(theme, self.mcur["vn"], self.mcur["V"], self.mcur["ox"])
+                x0, y0, x1, y1 = self.mcur["esc"].ventana(max(1.0, z), cx, cy)
+                fr = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1))).resize((W, H), Image.BILINEAR)
+                if STYLE2:
+                    self.ambient(fr, theme, tt)
+                    fr = vignette_fast(fr)
+                fr = fr.convert("RGBA")
+            else:
+                fr = cam_crop(bgl, bx, by, zb, W, H).convert("RGBA")
             fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H))
             fr = fr.convert("RGB")
         d = ImageDraw.Draw(fr, "RGBA")

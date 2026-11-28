@@ -92,6 +92,7 @@ def scene_seg(sc, key=None):
         seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES]
         if any(it["mode"] == "mundo" for it in STAGE[key]):  # mundo 3D: lugares, caminatas y cámaras (mundo.py)
             seg["mundo"] = {m: [it for it in STAGE[key] if it["mode"] == m] for m in ("pos", "walk", "cam")}
+            seg["key"] = key
         for it in STAGE[key]:
             if it["mode"] == "race":  # carrera: pista que se mueve (3d/carrera.py); si no está, la pradera de siempre
                 seg["race"] = it
