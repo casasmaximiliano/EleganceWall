@@ -210,6 +210,12 @@ def side_flat(o, x, y, z, facing):
 
 
 def room_extra():
+    # la lámpara de pie se corre hacia la ventana y un poco adelante: queda libre el costado de la cabecera
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith(("lampstem", "lampshade")):
+            o.location.x -= 0.9
+            o.location.y -= 0.5
     # pared izquierda: empapelado, puerta, perchero con mochila y regla de altura
     wall_paper_side(-11, 1, -12, 8.8)
     door(-10.72, 1.2, 1, (120, 215, 170))
@@ -313,13 +319,14 @@ def bath_extra():
     for s in (-1, 1):
         cube((-5.2 + s * 0.55, 6.6, 0.2), (0.08, 0.36, 0.2), mat("stool", (255, 205, 80), 0.5), 0.03)
     # taburete bajo con un barquito de juguete en el medio (se puede pasar por detrás)
-    cyl((-2.6, 4.4, 0.27), 0.55, 0.5, mat("pouf2", (255, 170, 200), 0.7), v=40)
-    torus((-2.6, 4.4, 0.52), 0.5, 0.08, mat("pouf2rim", (255, 255, 255), 0.6))
-    cyl((-2.6, 4.4, 0.56), 0.5, 0.06, mat("pouf2top", (255, 200, 220), 0.7), v=40)
-    o = cube((-2.6, 4.4, 0.72), (0.32, 0.14, 0.1), mat("boat", (90, 160, 255), 0.4), 0.08)
-    rod((-2.6, 4.4, 0.8), (-2.6, 4.4, 1.2), 0.025, mat("mast", (255, 255, 255), 0.5), v=8)
-    flat([(0, 0), (0.28, 0), (0, 0.34)], mat("sail", (255, 90, 90), 0.6), (-2.58, 4.4, 0.84), 0.02)
-    # pared derecha: bañera con espuma, patitos, grifo y cortina de lunares
+    TBX, TBY = 2.4, 4.6
+    cyl((TBX, TBY, 0.27), 0.55, 0.5, mat("pouf2", (255, 170, 200), 0.7), v=40)
+    torus((TBX, TBY, 0.52), 0.5, 0.08, mat("pouf2rim", (255, 255, 255), 0.6))
+    cyl((TBX, TBY, 0.56), 0.5, 0.06, mat("pouf2top", (255, 200, 220), 0.7), v=40)
+    o = cube((TBX, TBY, 0.72), (0.32, 0.14, 0.1), mat("boat", (90, 160, 255), 0.4), 0.08)
+    rod((TBX, TBY, 0.8), (TBX, TBY, 1.2), 0.025, mat("mast", (255, 255, 255), 0.5), v=8)
+    flat([(0, 0), (0.28, 0), (0, 0.34)], mat("sail", (255, 90, 90), 0.6), (TBX + 0.02, TBY, 0.84), 0.02)
+    # pared derecha: bañera con espuma, patitos, grifo y ducha
     BX, BY = 9.25, -1.0
     tub = mat("tub", (255, 255, 255), 0.2)
     cube((BX, BY, 0.6), (1.55, 2.6, 0.55), tub, 0.3)
@@ -338,10 +345,6 @@ def bath_extra():
     rod((10.4, BY, 1.9), (10.4, BY, 1.65), 0.05, mat("chrome", (220, 230, 240), 0.1))
     rod((10.8, BY, 4.3), (10.3, BY, 4.3), 0.04, mat("chrome", (220, 230, 240), 0.1))  # ducha
     cone((10.25, BY, 4.15), 0.12, 0.3, 0.3, mat("chrome", (220, 230, 240), 0.1))
-    rod((10.8, BY - 2.6, 4.8), (7.7, BY - 2.6, 4.8), 0.05, mat("chrome", (220, 230, 240), 0.1))  # barral de cortina
-    for k in range(6):  # cortina corrida contra la pared, con ondas
-        o = cyl((10.55 - k * 0.2, BY - 2.6 + 0.06 * (k % 2), 3.05), 0.13, 3.4, mat(f"bcurt{k % 2}", [(255, 215, 90), (255, 240, 160)][k % 2], 0.8), v=12)
-        sph((10.55 - k * 0.2, BY - 2.6, 4.8), (0.07,) * 3, mat("ring", (255, 150, 190), 0.3), seg=10)
     # azulejos detrás de la bañera más altos (salpica) y estante de esquina con esponja
     cube((10.55, BY + 1.5, 3.0), (0.3, 0.45, 0.05), mat("shelfb", (255, 255, 255), 0.4), 0.03)
     sph((10.55, BY + 1.5, 3.2), (0.2, 0.3, 0.14), mat("sponge", (255, 230, 90), 0.9), seg=16)
@@ -411,12 +414,12 @@ TEMAS = {
                     (6.7, 1.6), (6.7, 7.75), (7.6, 7.75), (7.6, 8.5), (-3.9, 8.5), (-3.9, 5.4), (-10.5, 5.4)),
         obstaculos=[dict(rect=[6.95, 1.8, 10.8, 7.6], nombre="cama"), dict(rect=[9.2, -2.6, 10.8, -0.2], nombre="ropero"),
                     dict(rect=[-6.4, 5.6, -4.0, 7.2], nombre="baúl"), dict(rect=[-9.2, 7.0, -5.6, 8.8], nombre="repisa"),
-                    dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[6.2, 7.9], r=0.45, nombre="lámpara"),
+                    dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[5.3, 7.4], r=0.45, nombre="lámpara"),
                     dict(c=[-2.6, 4.6], r=0.95, nombre="mesita", alto=0.68), dict(c=[-5.8, 2.6], r=0.65, nombre="puf", alto=0.66)],
         lugares={"centro": (0, 1.5), "alfombra": (0, 2.2), "frente": (0, -2.6), "cama": (6.1, 3.6),
-                 "cabecera": (6.1, 6.4), "costado_cama": (7.15, 8.15), "ventana": (3.2, 7.7), "lampara": (5.0, 6.9), "puerta": (-9.6, 1.2),
-                 "baul": (-5.2, 4.8), "repisa": (-7.6, 4.6), "juguetes": (-5.2, 4.8), "ropero": (8.2, -1.4),
-                 "cuadro": (-2.6, 7.8), "mesita": (-2.6, 3.3), "detras_mesita": (-2.6, 5.9),
+                 "cabecera": (6.1, 6.4), "costado_cama": (7.15, 8.15), "ventana": (3.2, 7.7), "lampara": (5.3, 6.5), "puerta": (-9.6, 1.2),
+                 "baul": (-5.2, 4.8), "repisa": (-7.6, 4.6), "juguetes": (-7.0, 4.9), "ropero": (8.2, -1.4),
+                 "cuadro": (-2.6, 7.8), "mesita": (-2.6, 3.0), "detras_mesita": (-2.6, 5.9),
                  "puf": (-5.8, 1.4), "detras_puf": (-5.8, 3.75), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
     ),
     "bath": dict(
@@ -433,13 +436,13 @@ TEMAS = {
         obstaculos=[dict(rect=[7.6, -3.7, 10.8, 1.7], nombre="bañera"), dict(rect=[-6.5, 7.3, -3.9, 8.8], nombre="lavatorio"),
                     dict(rect=[-10.8, 3.1, -9.0, 4.9], nombre="inodoro"), dict(c=[-9.4, 6.6], r=1.0, nombre="planta"),
                     dict(c=[8.6, 6.4], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito"),
-                    dict(c=[-2.6, 4.4], r=0.6, nombre="taburete", alto=0.95)],
+                    dict(c=[2.4, 4.6], r=0.6, nombre="taburete", alto=0.95)],
         lugares={"centro": (0, 1.5), "frente": (0, -2.6), "lavabo": (-5.2, 5.6), "espejo": (-5.2, 5.6),
                  "banquito": (-5.2, 5.6), "banera": (6.6, -1.0), "bañera": (6.6, -1.0), "bañera_centro": (0, 2.0),
                  "inodoro": (-8.2, 4.0), "puerta": (-9.6, -0.6), "toallero": (7.9, 7.4), "toalla": (7.9, 7.4),
                  "ventana": (0, 7.6), "estante": (4.1, 7.6), "canasto": (7.4, 5.0), "alfombra": (-4.6, 5.0),
                  "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6),
-                 "taburete": (-2.6, 3.3), "detras_taburete": (-2.6, 5.5)},
+                 "taburete": (2.4, 3.4), "detras_taburete": (2.4, 5.7)},
     ),
     "meadow": dict(
         build=lambda: (S.meadow(False), meadow_extra()), sun="meadow", near=0.1, far=120.0,

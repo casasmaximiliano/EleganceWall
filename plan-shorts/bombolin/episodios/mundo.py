@@ -842,6 +842,7 @@ class Escena:
                 kd, z0, lbox, li = op[:4]
                 lado = op[4] if len(op) > 4 else 0
                 z = z0
+                cintura = False
                 while True:
                     cx, cy = self.encuadre(kd, z, sbox, lbox, body)
                     q = quien_s + ([(li, False)] if li else [])
@@ -856,15 +857,17 @@ class Escena:
                             ok_win(z_, *self._sigue(sp, vn, t, z_, dx_ * W / z_), q, [t]) for t in ts)
                     else:
                         ok_f = lambda z_, dx_: ok_win(z_, cx + dx_ * W / z_, cy, q)  # noqa: E731
-                    if kd == 1 and self.corta_frente(vn, self.ventana(z, cx, cy), zz):
+                    if kd == 1 and not cintura and self.corta_frente(vn, self.ventana(z, cx, cy), zz):
                         # abajo quedaría cortado un mueble de adelante: corte por la cintura (el mueble sale de
-                        # cuadro); hace falta acercar un poco para que la ventana pueda subir
+                        # cuadro); hace falta acercar un poco para que la ventana pueda subir (una sola vez)
+                        cintura = True
                         top_b, bot_b = body
                         for zw in (z, 1.3, 1.45, Z_MAX):
                             zw = max(z, min(Z_MAX, zw))
                             cyw = top_b + 0.55 * (bot_b - top_b) - H / zw / 2
                             if not self.corta_frente(vn, self.ventana(zw, cx, cyw), zz):
-                                z, cy = zw, cyw
+                                z = zw
+                                cx, cy = self.encuadre(kd, z, sbox, lbox, body)[0], cyw
                                 break
                     dy = cy - self.encuadre(kd, z, sbox, lbox, body)[1]
                     for dx in dxs:
