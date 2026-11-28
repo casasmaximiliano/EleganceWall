@@ -13,6 +13,17 @@ STAGE[(día, escena)] = lista de objetos. Cada objeto es un dict con "em" (emoji
 Todos aceptan "from" (número de frase de la escena desde la que aparece; por defecto 0).
 - "guest":  suma un invitado 3D a la escena aunque no hable ("name").
 Si una escena tiene puesta en escena, sus emojis «sueltos» no se dibujan.
+
+Mundo 3D (episodios/mundo.py, contrato en mundo3d.md); solo si el tema tiene vistas en BOMBOLIN_VISTAS:
+- "mundo":  la escena usa el mundo 3D (personajes parados en el piso, tapados por los muebles, varias cámaras).
+- "pos":    dónde arranca alguien: dict(mode="pos", who="TOTO", at="cama") o at=(x, y) en el mundo. Los que no
+            tienen "pos" se reparten solos en el piso visible sin taparse.
+- "walk":   camina hasta un lugar cuando empieza la frase "frm": dict(mode="walk", who="TOTO", to="cama", frm=1)
+            (opcionales: "dur" en segundos, "vel" en alturas por segundo, "delay"). Esquiva salir del piso.
+- "cam":    desde la frase "frm" se ve desde otra vista: dict(mode="cam", vista="izq", frm=2) (general, izq, der,
+            detalle); "trans" = "circulo" (por defecto) o "corte".
+- Los "ground" en una escena del mundo se apoyan en su punto del piso (o en at="lugar"); "on", "front" y "orbit"
+  siguen al personaje y los tapa lo mismo que a él.
 """
 
 MUD = (120, 78, 40)

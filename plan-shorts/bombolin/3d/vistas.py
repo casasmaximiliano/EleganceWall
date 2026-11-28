@@ -1,0 +1,612 @@
+"""Vistas del mundo 3D de Bombolín: cada escenario renderizado desde varias cámaras, con color + profundidad + JSON.
+
+Contrato: plan-shorts/bombolin/mundo3d.md. Para cada tema y vista escribe en CARPETA:
+  <tema>_<vista>.png     color 2560x1440 RGBA (cielo transparente en exteriores)
+  <tema>_<vista>_z.png   profundidad 16 bits: d = near + v/65535*(far-near) (z de cámara); cielo = 65535
+  <tema>_<vista>.json    cámara, near/far, piso_z, polígono caminable, lugares, alto_personajes y vuelo
+y una hoja de control por tema: hoja_<tema>.jpg (vistas, profundidad en falso color, lugares y piso caminable).
+
+Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--samples 20] [--preview] [--hojas]
+  --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
+  --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
+  --hojas    solo rehace JSON y hojas de control (sin renderizar)
+Temas: room bath meadow night show.
+
+La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
+Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
+queda fuera del cuadro de la vista general, así esa vista sigue igual que hoy.
+"""
+import glob
+import json
+import math
+import os
+import shutil
+import sys
+
+import numpy as np
+
+ARGS = sys.argv[1:]
+OUT = ARGS[0]
+FORCE = "--force" in ARGS
+PREVIEW = "--preview" in ARGS
+SOLO_HOJAS = "--hojas" in ARGS
+SAMPLES = int(ARGS[ARGS.index("--samples") + 1]) if "--samples" in ARGS else 20
+VISTAS_PEDIDAS = ARGS[ARGS.index("--vistas") + 1].split(",") if "--vistas" in ARGS else None
+_skip = {ARGS.index(a) + 1 for a in ("--samples", "--vistas") if a in ARGS}
+TEMAS_PEDIDOS = [a for i, a in enumerate(ARGS[1:], 1) if not a.startswith("--") and i not in _skip]
+os.makedirs(OUT, exist_ok=True)
+
+sys.argv = [sys.argv[0], OUT, "__ninguno__"]  # escenarios.py no renderiza nada al importarlo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
+import escenarios as S  # noqa: E402
+from escenarios import mat, sph, cyl, cone, cube, rod, torus, disc, flat, star, slab, tiles, tree  # noqa: E402
+
+W, H = (640, 360) if PREVIEW else (2560, 1440)
+LENS, SENSOR = 32.0, 36.0
+GENERAL = dict(loc=(0, -10, 2.2), target=(0, 6, 1.3), lens=32)
+PROP = {"PIPO": 1.0, "TOTO": 0.9, "LULA": 0.62, "ZUMBI": 0.5, "ABU": 0.75}
+LIFT = {"LULA": 0.33, "ZUMBI": 0.30}  # altura de vuelo de hoy (episode.py), en fracción de la altura de la imagen
+
+
+# ------------------------------------------------------------------ geometría de cámara (sin Blender, igual que el motor)
+def rot_matrix(rx, ry, rz):
+    """Matriz de rotación de un euler XYZ de Blender (mundo <- cámara)."""
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Rz @ Ry @ Rx
+
+
+def look_euler(loc, target):
+    q = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y")
+    e = q.to_euler("XYZ")
+    return [e.x, e.y, e.z]
+
+
+class Cam:
+    def __init__(self, loc, rot, lens, w=W, h=H, sensor=SENSOR):
+        self.loc = np.array(loc, float)
+        self.R = rot_matrix(*rot)
+        self.f = lens / sensor * w  # focal en píxeles (sensor ajustado al ancho)
+        self.w, self.h = w, h
+
+    def cam_coords(self, P):
+        return self.R.T @ (np.array(P, float) - self.loc)
+
+    def project(self, P):
+        """Punto del mundo -> (u, v) en píxeles (v hacia abajo) y profundidad (z de vista, positiva)."""
+        x, y, z = self.cam_coords(P)
+        d = -z
+        return self.w / 2 + self.f * x / d, self.h / 2 - self.f * y / d, d
+
+    def halfplane(self, kind, val, height=0.0):
+        """Semiplano del piso (a, b, c: a*x + b*y + c >= 0) para puntos P=(x, y, piso + height) que cumplen
+        u >= val (kind 'u>='), u <= val, v >= val o v <= val, o profundidad <= val ('d<=')."""
+        def lin(fun):
+            o = fun(np.array([0.0, 0.0, height]))
+            ax = fun(np.array([1.0, 0.0, height])) - o
+            ay = fun(np.array([0.0, 1.0, height])) - o
+            return ax, ay, o
+        Rt = self.R.T
+        cx = lambda P: (Rt @ (P - self.loc))[0]  # noqa: E731
+        cy = lambda P: (Rt @ (P - self.loc))[1]  # noqa: E731
+        dz = lambda P: -(Rt @ (P - self.loc))[2]  # noqa: E731
+        if kind in ("u>=", "u<="):  # f*x/d >= (val - w/2)  <=>  f*x - (val-w/2)*d >= 0
+            k = val - self.w / 2
+            a, b, c = lin(lambda P: self.f * cx(P) - k * dz(P))
+        elif kind in ("v>=", "v<="):  # v = h/2 - f*y/d >= val  <=>  (h/2-val)*d - f*y >= 0
+            k = self.h / 2 - val
+            a, b, c = lin(lambda P: k * dz(P) - self.f * cy(P))
+        else:  # d <= val
+            a, b, c = lin(lambda P: val - dz(P))
+        return (a, b, c) if kind in ("u>=", "v>=", "d<=") else (-a, -b, -c)
+
+
+def clip(poly, hp):
+    """Sutherland-Hodgman: recorta un polígono (lista de (x, y)) con el semiplano a*x+b*y+c >= 0."""
+    a, b, c = hp
+    out = []
+    n = len(poly)
+    for i in range(n):
+        P, Q = poly[i], poly[(i + 1) % n]
+        fp, fq = a * P[0] + b * P[1] + c, a * Q[0] + b * Q[1] + c
+        if fp >= 0:
+            out.append(P)
+        if (fp >= 0) != (fq >= 0):
+            t = fp / (fp - fq)
+            out.append((P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])))
+    return out
+
+
+def inside(poly, p):
+    x, y = p
+    r = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            r = not r
+    return r
+
+
+def heights(piso=0.0):
+    """Alturas de los personajes en unidades del mundo: en la vista general, Bombolín parado en el centro del piso
+    con los pies a 0,97 H mide 0,45 H (como hoy); los demás en proporción. Vuelo: el mismo alto que hoy."""
+    g = Cam(GENERAL["loc"], look_euler(GENERAL["loc"], GENERAL["target"]), GENERAL["lens"], 2560, 1440)
+    # punto del piso que cae en v = 0,97 H en el centro de la imagen
+    lo, hi = -9.0, 30.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if g.project((0, mid, piso))[1] > 0.97 * 1440:
+            lo = mid
+        else:
+            hi = mid
+    y0 = (lo + hi) / 2
+
+    def alto(frac):
+        lo, hi = 0.0, 10.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if g.project((0, y0, piso))[1] - g.project((0, y0, piso + mid))[1] < frac * 1440:
+                lo = mid
+            else:
+                hi = mid
+        return (lo + hi) / 2
+    hp = alto(0.45)
+    alto_p = {k: round(hp * v, 3) for k, v in PROP.items()}
+    vuelo = {k: round(alto(f), 3) for k, f in LIFT.items()}
+    return alto_p, vuelo, y0
+
+
+# ------------------------------------------------------------------ decorado que falta para las vistas nuevas
+def door(x, y, facing, col, z=0.0, w=1.9, h=3.7, star_col=(255, 220, 90)):
+    """Puerta en una pared lateral (facing=+1: pared izquierda, mira hacia +x; -1: pared derecha)."""
+    fx = x + facing * 0.06
+    cube((x, y, z + h / 2 + 0.1), (0.12, w / 2 + 0.22, h / 2 + 0.2), mat("doorframe", (255, 255, 255), 0.4), 0.05)
+    cube((fx, y, z + h / 2), (0.1, w / 2, h / 2), mat(f"door{col}", col, 0.5), 0.05)
+    for dz in (0.9, 2.4):  # tableros en relieve
+        cube((fx + facing * 0.08, y, z + dz), (0.04, w / 2 - 0.25, 0.55), mat(f"doorp{col}", tuple(min(255, c + 25) for c in col), 0.5), 0.04)
+    s = star((0, 0, 0), 0.32, mat("doorstar", star_col, 0.4), 0.05)
+    s.location = (fx + facing * 0.13, y, z + 3.2)
+    s.rotation_euler = (0, 0, facing * math.pi / 2)
+    sph((fx + facing * 0.16, y - facing * (w / 2 - 0.25), z + 1.75), (0.11,) * 3, mat("knob", (255, 200, 70), 0.25))
+
+
+def wall_paper_side(xw, facing, y0, y1, wall=True):
+    """Friso celeste, moldura y empapelado de lunares y estrellas en una pared lateral del cuarto."""
+    xi = xw + facing * 0.22
+    cube((xi, (y0 + y1) / 2, 0.9), (0.06, (y1 - y0) / 2, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
+    rod((xi + facing * 0.08, y0, 1.82), (xi + facing * 0.08, y1, 1.82), 0.09, mat("trim", (255, 255, 255), 0.4))
+    k = 0
+    y = y0 + 0.4
+    while y < y1:
+        cube((xi + facing * 0.06, y, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
+        y += 0.8
+    if not wall:
+        return
+    for row in range(7):
+        z = 2.6 + row * 1.0
+        yy = y0 + 0.5 + (0.5 if row % 2 else 0)
+        while yy < y1:
+            k += 1
+            if k % 2:
+                o = disc((0, 0, 0), 0.12, mat("dot", (255, 255, 255), 0.8, emis=0.25), 0.02)
+                o.location = (xi + facing * 0.01, yy, z)
+                o.rotation_euler = (math.pi / 2, 0, math.pi / 2)
+            else:
+                o = star((0, 0, 0), 0.16, mat("wstar", (255, 200, 110), 0.8), 0.02)
+                o.location = (xi + facing * 0.01, yy, z)
+                o.rotation_euler = (0, 0, facing * math.pi / 2)
+            yy += 1.0
+
+
+def side_flat(o, x, y, z, facing):
+    """Gira una figura de escenarios (plana en XZ, mirando a -Y) para que mire hacia el centro desde una pared lateral."""
+    o.location = (x, y, z)
+    o.rotation_euler = (0, 0, facing * math.pi / 2)
+    return o
+
+
+def room_extra():
+    # pared izquierda: empapelado, puerta, perchero con mochila y regla de altura
+    wall_paper_side(-11, 1, -12, 8.8)
+    door(-10.72, 1.2, 1, (120, 215, 170))
+    for k, c in enumerate([(255, 120, 150), (255, 200, 70), (120, 180, 255)]):  # percheros con gorritos
+        sph((-10.6, -1.6 - k * 0.7, 3.2), (0.1,) * 3, mat(f"hook{c}", c, 0.4))
+    # mochila colgada: cuerpo redondeado, tapa, bolsillo con estrella y tiras
+    cube((-10.5, -2.3, 2.45), (0.22, 0.42, 0.5), mat("backpack", (255, 130, 90), 0.6), 0.18)
+    cube((-10.4, -2.3, 2.8), (0.2, 0.44, 0.2), mat("backflap", (255, 95, 80), 0.6), 0.15)
+    cube((-10.3, -2.3, 2.25), (0.1, 0.3, 0.22), mat("backpocket", (255, 200, 80), 0.6), 0.08)
+    o = star((0, 0, 0), 0.1, mat("wardstar", (255, 255, 255), 0.4), 0.03)
+    side_flat(o, -10.2, -2.3, 2.27, 1)
+    for dy in (-0.25, 0.25):
+        rod((-10.6, -2.3 + dy, 3.2), (-10.6, -2.3 + dy * 1.2, 2.9), 0.03, mat("strap", (200, 90, 70), 0.6), v=8)
+    for k, c in enumerate([(255, 110, 110), (255, 180, 80), (255, 230, 90), (130, 210, 120), (110, 180, 255), (180, 140, 255)]):
+        cube((-10.72, 3.3, 0.35 + k * 0.6), (0.04, 0.22, 0.3), mat(f"ruler{c}", c, 0.6), 0.02)  # regla de altura arcoíris
+    # cuadro con un dinosaurio verde menta en la pared izquierda
+    o = cube((-10.72, 5.6, 4.7), (0.06, 1.0, 0.8), mat("pframe3", (255, 170, 90), 0.5), 0.06)
+    cube((-10.65, 5.6, 4.7), (0.03, 0.85, 0.65), mat("paper", (255, 255, 250), 0.9), 0.01)
+    sph((-10.6, 5.7, 4.5), (0.03, 0.42, 0.3), mat("dino", (140, 225, 190), 0.6), seg=20)
+    sph((-10.6, 5.2, 4.85), (0.03, 0.22, 0.22), mat("dino", (140, 225, 190), 0.6), seg=20)
+    sph((-10.59, 5.2, 5.0), (0.03, 0.2, 0.09), mat("dinoegg", (255, 255, 255), 0.6), seg=16)
+    disc((0, 0, 0), 0.04, mat("eye", (40, 30, 30), 0.3), 0.02).location = (-10.58, 5.12, 4.88)
+    # pared derecha: empapelado, ropero con estrellas, repisa con libros y cuadro de luna
+    wall_paper_side(11, -1, -12, 8.8)
+    RX = 10.0
+    RY = -1.4
+    cube((RX, RY, 1.9), (0.75, 1.15, 1.9), mat("wardrobe", (255, 175, 200), 0.5), 0.1)
+    for s in (-1, 1):
+        cube((RX - 0.8, RY + s * 0.56, 2.05), (0.04, 0.5, 1.5), mat("wardpanel", (255, 200, 220), 0.5), 0.05)
+        o = star((0, 0, 0), 0.15, mat("wardstar", (255, 220, 90), 0.4), 0.05)
+        side_flat(o, RX - 0.86, RY + s * 0.18, 2.1, -1)
+    cube((RX, RY, 3.9), (0.85, 1.25, 0.12), mat("wardtop", (255, 140, 180), 0.5), 0.05)
+    for k, c in enumerate([(255, 90, 90), (90, 160, 255), (255, 210, 70)]):
+        cube((RX, RY - 0.8 + k * 0.45, 4.22), (0.2, 0.2, 0.2), mat(f"blk{k}", c, 0.45), 0.05)
+    sph((RX, RY + 0.75, 4.35), (0.33,) * 3, mat("ball2", (120, 210, 140), 0.4))
+    # repisa sobre la cama con libros
+    cube((10.6, 4.5, 3.6), (0.35, 1.5, 0.06), mat("shelfw", (255, 255, 255), 0.4), 0.03)
+    for k, c in enumerate([(255, 100, 100), (100, 170, 255), (120, 210, 120), (255, 220, 90), (190, 140, 255), (255, 150, 200)]):
+        cube((10.6, 3.4 + k * 0.32, 3.95 + 0.04 * (k % 2)), (0.25, 0.1, 0.3 + 0.04 * (k % 2)), mat(f"book{k}", c, 0.5), 0.02)
+    o = cube((10.72, 1.3, 5.0), (0.06, 0.9, 0.9), mat("pframe4", (150, 120, 230), 0.5), 0.06)
+    cube((10.65, 1.3, 5.0), (0.03, 0.75, 0.75), mat("nightsky", (70, 80, 170), 0.8), 0.01)
+    sph((10.6, 1.1, 5.15), (0.03, 0.28, 0.28), mat("dmoon", (255, 230, 120), 0.5, emis=0.3), seg=20)
+    sph((10.58, 1.0, 5.25), (0.03, 0.22, 0.22), mat("nightsky", (70, 80, 170), 0.8), seg=20)
+    for (yy, zz) in [(1.7, 5.4), (1.55, 4.7), (0.8, 4.6)]:
+        side_flat(star((0, 0, 0), 0.08, mat("wstar2", (255, 240, 150), 0.5, emis=0.5), 0.02), 10.59, yy, zz, -1)
+    # guirnalda de banderines en las paredes laterales
+    BC = [(255, 110, 140), (255, 210, 70), (110, 190, 255), (130, 215, 120), (190, 140, 255)]
+    for s in (-1, 1):
+        for k in range(22):
+            t = (k + 0.5) / 22
+            yy = -12 + 20.6 * t
+            zz = 6.8 - 0.25 * 4 * t * (1 - t)
+            f = flat([(-0.19, 0), (0.19, 0), (0, -0.47)], mat(f"flag{k % 5}", BC[k % 5], 0.7), (0, 0, 0), 0.03)
+            side_flat(f, s * 10.72, yy, zz - 0.02, -s)
+        rod((s * 10.74, -12, 6.8), (s * 10.74, 8.6, 6.8), 0.025, mat("string", (250, 250, 250), 0.6), v=8)
+    # alfombrita de la puerta
+    cyl((-9.6, 1.2, 0.02), 0.9, 0.04, mat("doormat", (255, 210, 90), 0.95), v=40).scale = (0.8, 1.2, 1)
+
+
+def bath_extra():
+    # pared izquierda: puerta, inodoro con tapa, portarrollos y percha con bata
+    door(-10.72, -0.6, 1, (255, 200, 120))
+    TX, TY = -10.05, 4.0
+    P = mat("porcelain", (255, 255, 255), 0.25)
+    cube((-10.55, TY, 2.3), (0.3, 0.8, 0.6), P, 0.15)  # mochila del inodoro
+    sph((-10.4, TY, 2.95), (0.12, 0.12, 0.08), mat("chrome", (220, 230, 240), 0.1), seg=16)
+    cone((TX + 0.1, TY, 0.4), 0.35, 0.5, 0.8, P)
+    o = cyl((TX + 0.35, TY, 0.95), 0.62, 0.32, P, v=48)
+    o.scale = (1.0, 0.8, 1)
+    o = cyl((TX + 0.35, TY, 1.15), 0.64, 0.08, mat("toiletlid", (150, 215, 255), 0.4), v=48)
+    o.scale = (1.0, 0.82, 1)
+    cyl((-10.7, TY - 1.35, 2.2), 0.2, 0.42, mat("tpaper", (255, 255, 255), 0.9), rot=(math.pi / 2, 0, 0))
+    rod((-10.85, TY - 1.35, 2.2), (-10.55, TY - 1.35, 2.2), 0.03, mat("chrome", (220, 230, 240), 0.1), v=8)
+    sph((-10.75, -2.9, 4.2), (0.1,) * 3, mat("hook", (255, 200, 70), 0.3))
+    sph((-10.55, -2.9, 3.4), (0.22, 0.55, 0.85), mat("robe", (255, 170, 200), 0.85))  # bata colgada
+    sph((-10.4, -2.9, 3.0), (0.06, 0.5, 0.06), mat("robebelt", (255, 255, 255), 0.85), seg=12)
+    # banquito para lavarse los dientes, delante del lavatorio
+    cube((-5.2, 6.6, 0.45), (0.7, 0.4, 0.08), mat("stool", (255, 205, 80), 0.5), 0.05)
+    for s in (-1, 1):
+        cube((-5.2 + s * 0.55, 6.6, 0.2), (0.08, 0.36, 0.2), mat("stool", (255, 205, 80), 0.5), 0.03)
+    # pared derecha: bañera con espuma, patitos, grifo y cortina de lunares
+    BX, BY = 9.25, -1.0
+    tub = mat("tub", (255, 255, 255), 0.2)
+    cube((BX, BY, 0.75), (1.55, 2.6, 0.75), tub, 0.35)
+    cube((BX, BY, 1.45), (1.3, 2.35, 0.08), mat("tubwater", (150, 215, 250), 0.1), 0.05)
+    rr = __import__("random").Random(5)
+    for k in range(26):  # espuma
+        sph((BX + rr.uniform(-1.1, 1.1), BY + rr.uniform(-2.1, 2.1), 1.55), (rr.uniform(0.2, 0.42),) * 3,
+            mat("foam", (250, 252, 255), 0.6), seg=16)
+    S.rubber_duck(BX - 0.4, BY - 1.0, 1.7, 0.7)
+    S.rubber_duck(BX + 0.3, BY + 0.9, 1.65, 0.55)
+    for s in (-1, 1):
+        sph((BX - 1.0, BY + s * 2.2, 0.1), (0.18, 0.18, 0.14), mat("tubfoot", (255, 200, 70), 0.3), seg=16)
+        sph((BX + 1.0, BY + s * 2.2, 0.1), (0.18, 0.18, 0.14), mat("tubfoot", (255, 200, 70), 0.3), seg=16)
+    rod((10.8, BY, 2.4), (10.4, BY, 2.4), 0.06, mat("chrome", (220, 230, 240), 0.1))
+    rod((10.4, BY, 2.4), (10.4, BY, 2.15), 0.05, mat("chrome", (220, 230, 240), 0.1))
+    rod((10.8, BY, 5.3), (10.2, BY, 5.3), 0.04, mat("chrome", (220, 230, 240), 0.1))
+    cone((10.15, BY, 5.15), 0.12, 0.28, 0.3, mat("chrome", (220, 230, 240), 0.1))
+    rod((7.55, BY - 2.75, 6.0), (7.55, BY + 2.75, 6.0), 0.05, mat("chrome", (220, 230, 240), 0.1))
+    for s in (-1, 1):
+        rod((7.55, BY + s * 2.75, 6.0), (10.85, BY + s * 2.75, 6.0), 0.05, mat("chrome", (220, 230, 240), 0.1))
+    for k in range(7):  # cortina recogida en la punta de adelante
+        o = cyl((7.6 + k * 0.17, BY - 2.65 + 0.05 * (k % 2), 4.1), 0.12, 3.8, mat(f"bcurt{k % 2}", [(255, 215, 90), (255, 235, 150)][k % 2], 0.8), v=12)
+    for k in range(5):
+        sph((7.75 + k * 0.22, BY - 2.75, 6.0), (0.07,) * 3, mat("ring", (255, 150, 190), 0.3), seg=10)
+    # azulejos detrás de la bañera más altos (salpica) y estante de esquina con esponja
+    cube((10.55, BY + 1.5, 3.0), (0.3, 0.45, 0.05), mat("shelfb", (255, 255, 255), 0.4), 0.03)
+    sph((10.55, BY + 1.5, 3.2), (0.2, 0.3, 0.14), mat("sponge", (255, 230, 90), 0.9), seg=16)
+    cube((10.55, BY + 1.15, 3.35), (0.12, 0.12, 0.3), mat("bottle0", (255, 120, 170), 0.3), 0.06)
+    # alfombrita de la bañera
+    cube((7.0, BY, 0.04), (0.6, 1.2, 0.04), mat("bmat2", (150, 215, 255), 0.95), 0.03)
+
+
+def meadow_extra(night=False):
+    def C(c):
+        return c if not night else tuple(int(v * 0.38 + k) for v, k in zip(c, (22, 34, 70)))
+    # piso grande debajo (para que en las vistas de costado nunca se vea el borde del mundo)
+    cyl((0, 0, -0.35), 160, 0.5, mat("grass", C((165, 225, 85)), 0.9), v=96)
+    # lomas a los costados y atrás de la cámara de costado (más azuladas lejos)
+    for (x, y, sx, sz, c) in [(-46, 20, 16, 9, (150, 205, 170)), (-44, -2, 14, 7, (140, 200, 165)),
+                              (-40, -22, 14, 6, (150, 205, 170)), (-34, 8, 10, 4.5, (125, 210, 115)),
+                              (-30, -10, 9, 3.5, (110, 200, 105)), (46, 20, 16, 9, (140, 195, 175)),
+                              (44, -2, 14, 7, (150, 205, 170)), (40, -22, 14, 6, (140, 200, 165)),
+                              (34, 8, 10, 4.5, (115, 200, 105)), (30, -10, 9, 3.5, (125, 210, 115)),
+                              (-30, 46, 20, 8, (150, 205, 170)), (30, 46, 20, 8, (150, 205, 170))]:
+        sph((x, y, -1), (6, sx, sz) if abs(x) > abs(y) else (sx, 6, sz), mat("hill" + str(c), C(c), 0.9), seg=48)
+    # árboles y arbustos a los costados (fuera de la vista general)
+    for (x, y, s, col, fr) in [(-17, 3, 1.2, (80, 190, 80), True), (-21, 11, 1.4, (65, 180, 90), False),
+                               (-16, -5, 1.0, (100, 200, 75), False), (-25, -2, 1.3, (70, 185, 85), False),
+                               (17, 2, 1.1, (90, 200, 75), False), (21, 10, 1.4, (70, 180, 95), True),
+                               (16, -6, 1.0, (85, 195, 80), False), (25, -1, 1.3, (95, 200, 70), False),
+                               (-30, 20, 1.5, (75, 180, 90), False), (30, 18, 1.5, (80, 190, 80), False)]:
+        tree(x, y, s, col=C(col), fruit=C((255, 80, 80)) if fr else None)
+    import random as _r
+    rr = _r.Random(77)
+    for (x, y, r) in [(-14, -2, 1.0), (-12.5, 6, 0.9), (14, -1, 1.0), (13, 4.5, 0.8), (-19, 6, 1.1), (19, 5, 1.1)]:
+        sph((x, y, 0.3), (r, 0.85 * r, 0.65 * r), mat("bush", C((95, 195, 70)), 0.85))
+        sph((x + 0.5 * r, y - 0.2, 0.25), (0.6 * r, 0.55 * r, 0.5 * r), mat("bush2", C((115, 205, 75)), 0.85))
+    cols = [(255, 120, 160), (255, 220, 70), (255, 255, 255), (185, 140, 255), (255, 150, 60), (120, 190, 255)]
+    for (cx, cy, n) in [(-11, -3, 8), (-13, 1.5, 7), (11.5, -3.5, 8), (12.5, 1, 7), (-15, 9, 6), (15, 8, 6)]:
+        for _ in range(n):
+            S.big_flower(cx + rr.uniform(-0.9, 0.9), cy + rr.uniform(-0.6, 0.6), rr.uniform(0.35, 0.65),
+                         C(cols[rr.randint(0, 5)]), C, rr)
+    S.flowers(50, ((-20, -10), (-6, 12)), seed=21, C=C)
+    S.flowers(50, ((10, 20), (-6, 12)), seed=22, C=C)
+    if not night:  # nubes también a los costados
+        S.clouds(seed=9, z=8)
+        mb = [o for o in bpy.data.objects if o.type == "META"][-1]
+        mb.location = (0, 0, 0)
+        mb.rotation_euler = (0, 0, math.radians(70))
+        S.clouds(seed=10, z=8)
+        mb = [o for o in bpy.data.objects if o.type == "META"][-1]
+        mb.rotation_euler = (0, 0, math.radians(-70))
+
+
+# ------------------------------------------------------------------ temas: cámaras, piso caminable y lugares
+def R(*p):
+    return [list(map(float, q)) for q in p]
+
+
+TEMAS = {
+    "room": dict(
+        build=lambda: (S.room(False), room_extra()), sun="room", near=0.1, far=40.0,
+        vistas={
+            "general": GENERAL,
+            "izq": dict(loc=(3.6, -8.2, 2.6), target=(-7.2, 4.2, 1.5), lens=32),
+            "der": dict(loc=(-3.4, -8.6, 2.6), target=(7.8, 3.0, 1.5), lens=32),
+            "detalle": dict(loc=(1.2, -1.6, 3.0), target=(8.2, 4.8, 1.55), lens=32),
+        },
+        caminable=R((-10.5, -6), (10.5, -6), (10.5, -2.8), (9.0, -2.8), (9.0, 1.6),
+                    (6.7, 1.6), (6.7, 7.2), (5.6, 7.2), (5.6, 8.4), (-3.9, 8.4), (-3.9, 5.4), (-10.5, 5.4)),
+        obstaculos=[dict(rect=[6.95, 1.8, 10.8, 7.6], nombre="cama"), dict(rect=[9.2, -2.6, 10.8, -0.2], nombre="ropero"),
+                    dict(rect=[-6.4, 5.6, -4.0, 7.2], nombre="baúl"), dict(rect=[-9.2, 7.0, -5.6, 8.8], nombre="repisa"),
+                    dict(c=[-9.6, 6.5], r=1.0, nombre="planta"), dict(c=[6.2, 7.9], r=0.45, nombre="lámpara")],
+        lugares={"centro": (0, 1.5), "alfombra": (0, 2.2), "frente": (0, -2.6), "cama": (6.1, 3.6),
+                 "cabecera": (6.1, 6.4), "ventana": (3.2, 7.7), "lampara": (5.0, 6.9), "puerta": (-9.6, 1.2),
+                 "baul": (-5.2, 4.8), "repisa": (-7.6, 4.6), "juguetes": (-5.2, 4.8), "ropero": (8.2, -1.4),
+                 "cuadro": (-2.6, 7.8), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
+    ),
+    "bath": dict(
+        build=lambda: (S.bath(False), bath_extra()), sun="bath", near=0.1, far=40.0,
+        vistas={
+            "general": GENERAL,
+            "izq": dict(loc=(3.8, -8.2, 2.6), target=(-7.4, 4.0, 1.5), lens=32),
+            "der": dict(loc=(-3.8, -8.2, 2.6), target=(7.6, 2.4, 1.4), lens=32),
+            "detalle": dict(loc=(-2.2, 0.4, 3.0), target=(-5.6, 8.0, 2.0), lens=32),
+        },
+        caminable=R((-10.5, -6), (10.5, -6), (10.5, -3.9), (7.3, -3.9), (7.3, 1.9), (10.5, 1.9), (10.5, 5.4),
+                    (7.7, 5.4), (7.7, 8.4), (-4.0, 8.4), (-4.0, 7.15), (-8.2, 7.15), (-8.2, 5.3), (-8.9, 5.3),
+                    (-8.9, 2.9), (-10.5, 2.9)),
+        obstaculos=[dict(rect=[7.6, -3.7, 10.8, 1.7], nombre="bañera"), dict(rect=[-6.5, 7.3, -3.9, 8.8], nombre="lavatorio"),
+                    dict(rect=[-10.8, 3.1, -9.0, 4.9], nombre="inodoro"), dict(c=[-9.4, 6.6], r=1.0, nombre="planta"),
+                    dict(c=[8.6, 6.4], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito")],
+        lugares={"centro": (0, 1.5), "frente": (0, -2.6), "lavabo": (-5.2, 5.6), "espejo": (-5.2, 5.6),
+                 "banquito": (-5.2, 5.6), "banera": (6.6, -1.0), "bañera": (6.6, -1.0), "bañera_centro": (0, 2.0),
+                 "inodoro": (-8.2, 4.0), "puerta": (-9.6, -0.6), "toallero": (7.9, 7.4), "toalla": (7.9, 7.4),
+                 "ventana": (0, 7.6), "estante": (4.1, 7.6), "canasto": (7.4, 5.0), "alfombra": (-4.6, 5.0),
+                 "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6)},
+    ),
+    "meadow": dict(
+        build=lambda: (S.meadow(False), meadow_extra()), sun="meadow", near=0.1, far=120.0,
+        vistas={
+            "general": GENERAL,
+            "izq": dict(loc=(4.0, -8.5, 2.3), target=(-8.5, 9.5, 1.2), lens=32),
+            "der": dict(loc=(-4.0, -8.5, 2.3), target=(8.5, 9.0, 1.2), lens=32),
+            "detalle": dict(loc=(-2.4, 6.4, 2.5), target=(-7.0, 15.4, 0.5), lens=32),
+        },
+        caminable=R((-14, -6), (14, -6), (14, 10.9), (5.3, 5.3), (4.4, 6.0), (4.4, 22), (-2.4, 22), (-2.4, 13.6),
+                    (-10.8, 13.6), (-10.8, 22), (-14, 22)),
+        obstaculos=[dict(c=[-7, 7], r=0.6, nombre="manzano"), dict(c=[-11, 14], r=0.7, nombre="árbol"),
+                    dict(c=[-5.5, 3.5], r=0.9, nombre="arbusto"), dict(c=[5.6, 4.2], r=0.85, nombre="arbusto"),
+                    dict(c=[-9.5, 4.0], r=1.1, nombre="arbusto"), dict(c=[-8.5, 10.0], r=1.0, nombre="arbusto"),
+                    dict(c=[3.8, 2.7], r=0.6, nombre="piedras"), dict(c=[-8.8, 8.1], r=0.8, nombre="piedras"),
+                    dict(c=[-5.0, 14.2], r=0.5, nombre="piedra"), dict(c=[-3.8, 1.4], r=0.6, nombre="hongos"),
+                    dict(c=[4.6, 1.3], r=0.4, nombre="hongo"), dict(c=[-12, 9], r=0.5, nombre="hongo")],
+        lugares={"centro": (0, 1.0), "frente": (0, -2.4), "camino": (0.6, 6.0), "lejos": (0.6, 13.0),
+                 "laguna": (-5.4, 13.0), "orilla": (-7.5, 13.1), "arbol": (-7.3, 5.7), "manzano": (-7.3, 5.7),
+                 "hongos": (-2.7, 0.7), "flores": (-4.8, -1.2), "piedras": (2.7, 1.6), "cerca": (6.4, 5.3),
+                 "arbusto": (4.6, 3.6), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
+    ),
+}
+# la noche es el mismo prado, más oscuro y con luna
+TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (S.meadow(False, night=True), meadow_extra(night=True)), sun="night")
+
+
+# ------------------------------------------------------------------ render
+def depth_compositor(sc, tmpdir):
+    """Compositor: la imagen sale tal cual y el pase Depth (z de cámara) se guarda en un EXR de 32 bits."""
+    sc.view_layers[0].use_pass_z = True
+    ng = bpy.data.node_groups.new("comp", "CompositorNodeTree")
+    sc.compositing_node_group = ng
+    rl = ng.nodes.new("CompositorNodeRLayers")
+    ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    go = ng.nodes.new("NodeGroupOutput")
+    ng.links.new(rl.outputs["Image"], go.inputs[0])
+    fo = ng.nodes.new("CompositorNodeOutputFile")
+    fo.format.media_type = "IMAGE"
+    fo.directory = tmpdir + "/"
+    fo.file_name = "depth"
+    fo.format.file_format = "OPEN_EXR"
+    fo.format.color_depth = "32"
+    fo.format.color_mode = "BW"
+    fo.file_output_items.new("FLOAT", "Depth")
+    ng.links.new(rl.outputs["Depth"], fo.inputs["Depth"])
+
+
+def write_depth(exr, path, near, far):
+    im = bpy.data.images.load(exr)
+    w, h = im.size
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1, :, 0]
+    bpy.data.images.remove(im)
+    sky = ~np.isfinite(a) | (a > far * 0.999)
+    v = np.clip((a - near) / (far - near), 0, 1) * 65535
+    v[sky] = 65535
+    from PIL import Image
+    Image.fromarray(v.round().astype(np.uint16)).save(path)
+    return float(sky.mean())
+
+
+def render_view(tema, vista, cfg, vc, base):
+    sc = S.reset(W, H)
+    sc.eevee.taa_render_samples = 1 if PREVIEW else SAMPLES
+    S.camera(sc, False)
+    cam = sc.camera
+    cam.location = vc["loc"]
+    cam.data.lens = vc.get("lens", LENS)
+    cam.data.sensor_width = SENSOR
+    cam.data.sensor_fit = "HORIZONTAL"
+    cam.rotation_euler = look_euler(vc["loc"], vc["target"])
+    cam.data.clip_start, cam.data.clip_end = cfg["near"], 400.0
+    e, c = S.SUN[cfg["sun"]]
+    S.sun(sc, e, c)
+    cfg["build"]()
+    tmp = base + "_tmpz"
+    shutil.rmtree(tmp, ignore_errors=True)
+    os.makedirs(tmp)
+    if not PREVIEW:
+        depth_compositor(sc, tmp)
+    sc.render.filepath = base + ".png"
+    bpy.ops.render.render(write_still=True)
+    if not PREVIEW:
+        exr = glob.glob(tmp + "/*.exr")[0]
+        write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
+    shutil.rmtree(tmp, ignore_errors=True)
+    print("OK", tema, vista, flush=True)
+
+
+def view_json(tema, vista, cfg, vc):
+    rot = look_euler(vc["loc"], vc["target"])
+    cam = Cam(vc["loc"], rot, vc.get("lens", LENS), 2560, 1440)
+    alto, vuelo, _ = heights(0.0)
+    hp = alto["PIPO"]
+    poly = [tuple(p) for p in cfg["caminable"]]
+    # zona del piso donde un personaje entero entra en cuadro: pies arriba de 0,97 H, cabeza abajo de 0,03 H,
+    # dentro de los costados (6 %) y no más lejos que 60 % del far (o 22 m afuera) para que no quede diminuto
+    mw = 0.06 * 2560
+    dmax = min(cfg["far"] * 0.6, 24.0)
+    for hp_ in [cam.halfplane("v<=", 0.97 * 1440), cam.halfplane("v>=", 0.03 * 1440, height=hp),
+                cam.halfplane("u>=", mw), cam.halfplane("u<=", 2560 - mw), cam.halfplane("d<=", dmax),
+                cam.halfplane("d<=", 1e9)]:
+        poly = clip(poly, hp_)
+    lug = {k: [float(x), float(y)] for k, (x, y) in cfg["lugares"].items()}
+    vis = [k for k, p in lug.items() if len(poly) > 2 and inside(poly, p)]
+    return {"tema": tema, "vista": vista, "res": [2560, 1440],
+            "camara": {"loc": [float(v) for v in vc["loc"]], "rot_euler": [round(v, 6) for v in rot],
+                       "lens_mm": float(vc.get("lens", LENS)), "sensor_w_mm": SENSOR, "shift": [0.0, 0.0],
+                       "target": [float(v) for v in vc["target"]]},
+            "near": cfg["near"], "far": cfg["far"], "piso_z": 0.0,
+            "caminable": [[round(x, 3), round(y, 3)] for x, y in poly],
+            "caminable_mundo": cfg["caminable"],
+            "lugares": lug, "lugares_visibles": vis,
+            "obstaculos": cfg.get("obstaculos", []),
+            "alto_personajes": alto, "vuelo": vuelo}
+
+
+# ------------------------------------------------------------------ hoja de control
+def turbo(t):
+    """Falso color simple (azul cerca -> rojo lejos)."""
+    t = np.clip(t, 0, 1)
+    r = np.clip(1.5 - abs(4 * t - 3), 0, 1)
+    g = np.clip(1.5 - abs(4 * t - 2), 0, 1)
+    b = np.clip(1.5 - abs(4 * t - 1), 0, 1)
+    return (np.stack([r, g, b], -1) * 255).astype(np.uint8)
+
+
+def hoja(tema, cfg, nombres):
+    from PIL import Image, ImageDraw, ImageFont
+    TW, TH = 960, 540
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 18)
+        big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
+    except OSError:
+        font = big = ImageFont.load_default()
+    sheet = Image.new("RGB", (2 * TW + 30, len(nombres) * (TH + 50) + 60), (40, 40, 48))
+    d = ImageDraw.Draw(sheet)
+    d.text((10, 12), f"Hoja de control: {tema}", fill=(255, 255, 255), font=big)
+    for i, v in enumerate(nombres):
+        base = os.path.join(OUT, f"{tema}_{v}")
+        y0 = 60 + i * (TH + 50)
+        if not os.path.exists(base + ".png"):
+            d.text((10, y0), f"{v}: falta", fill=(255, 120, 120), font=big)
+            continue
+        js = json.load(open(base + ".json"))
+        col = Image.open(base + ".png").convert("RGBA")
+        bgc = Image.new("RGBA", col.size, (150, 200, 250, 255))  # cielo de prueba
+        bgc.alpha_composite(col)
+        col = bgc.convert("RGB").resize((TW, TH), Image.LANCZOS)
+        cam = Cam(js["camara"]["loc"], js["camara"]["rot_euler"], js["camara"]["lens_mm"], TW, TH)
+        dc = ImageDraw.Draw(col, "RGBA")
+        poly = js["caminable"]
+        if len(poly) > 2:
+            pts = [cam.project((x, y, js["piso_z"]))[:2] for x, y in poly]
+            dc.polygon(pts, fill=(255, 255, 0, 40), outline=(255, 255, 0, 255))
+            dc.line(pts + [pts[0]], fill=(255, 230, 0, 255), width=3)
+        hp = js["alto_personajes"]["PIPO"]
+        for k, (x, y) in js["lugares"].items():
+            u, vv, dd = cam.project((x, y, js["piso_z"]))
+            if dd <= 0.2 or not (-50 < u < TW + 50 and -50 < vv < TH + 50):
+                continue
+            ut, vt, _ = cam.project((x, y, js["piso_z"] + hp))
+            dc.line([(u, vv), (ut, vt)], fill=(255, 60, 60, 200), width=3)  # alto de Bombolín en ese lugar
+            dc.ellipse([u - 6, vv - 6, u + 6, vv + 6], fill=(255, 40, 40, 255), outline=(255, 255, 255, 255), width=2)
+            dc.text((u + 8, vv - 20), k, fill=(255, 255, 255, 255), font=font, stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        sheet.paste(col, (10, y0))
+        z = np.array(Image.open(base + "_z.png")).astype(np.float32) / 65535
+        dep = js["near"] + z * (js["far"] - js["near"])
+        t = np.clip(dep / 30.0, 0, 1) ** 0.6
+        img = turbo(t)
+        img[z >= 0.99999] = (20, 20, 20)
+        zi = Image.fromarray(img).resize((TW, TH), Image.NEAREST)
+        sheet.paste(zi, (TW + 20, y0))
+        d.text((10, y0 + TH + 6), f"{v}  cam {js['camara']['loc']} -> {js['camara']['target']}  "
+               f"PIPO {hp:.2f}  visibles: {', '.join(js['lugares_visibles'])}", fill=(230, 230, 230), font=font)
+        d.text((TW + 20, y0 + TH + 6), "profundidad (azul cerca, rojo lejos, gris = cielo; escala 0-30 m)",
+               fill=(200, 200, 200), font=font)
+    sheet.save(os.path.join(OUT, f"hoja_{tema}.jpg"), quality=88)
+
+
+def main():
+    temas = TEMAS_PEDIDOS or ["room", "bath", "meadow", "night"]
+    for tema in temas:
+        cfg = TEMAS[tema]
+        nombres = [v for v in cfg["vistas"] if not VISTAS_PEDIDAS or v in VISTAS_PEDIDAS]
+        for v in nombres:
+            vc = cfg["vistas"][v]
+            if PREVIEW:
+                os.makedirs(os.path.join(OUT, "preview"), exist_ok=True)
+                render_view(tema, v, cfg, vc, os.path.join(OUT, "preview", f"{tema}_{v}"))
+                continue
+            base = os.path.join(OUT, f"{tema}_{v}")
+            if not SOLO_HOJAS and (FORCE or not (os.path.exists(base + ".png") and os.path.exists(base + "_z.png"))):
+                render_view(tema, v, cfg, vc, base)
+            with open(base + ".json", "w") as f:
+                json.dump(view_json(tema, v, cfg, vc), f, ensure_ascii=False, indent=1)
+        if not PREVIEW:
+            hoja(tema, cfg, list(cfg["vistas"]))
+
+
+if __name__ == "__main__":
+    main()

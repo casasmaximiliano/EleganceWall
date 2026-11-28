@@ -80,13 +80,18 @@ def story(n):
     return out
 
 
+MUNDO_MODES = ("mundo", "pos", "walk", "cam")
+
+
 def scene_seg(sc, key=None):
     th, props, cast, lines = sc
     chars, guests, mood = E.parse_cast(cast)
     seg = dict(kind="scene", theme=th, props=props, chars=chars, guests=guests, mood=mood,
                lines=[(x[0].replace("_", " "), x[1]) for x in lines], idx=0)
     if E.STYLE2 and key in STAGE:
-        seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race")]
+        seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES]
+        if any(it["mode"] == "mundo" for it in STAGE[key]):  # mundo 3D: lugares, caminatas y cámaras (mundo.py)
+            seg["mundo"] = {m: [it for it in STAGE[key] if it["mode"] == m] for m in ("pos", "walk", "cam")}
         for it in STAGE[key]:
             if it["mode"] == "race":  # carrera: pista que se mueve (3d/carrera.py); si no está, la pradera de siempre
                 seg["race"] = it
