@@ -24,6 +24,18 @@ Mundo 3D (episodios/mundo.py, contrato en mundo3d.md); solo si el tema tiene vis
             detalle); "trans" = "circulo" (por defecto) o "corte".
 - Los "ground" en una escena del mundo se apoyan en su punto del piso (o en at="lugar"); "on", "front" y "orbit"
   siguen al personaje y los tapa lo mismo que a él.
+- "escondido=True" en "pos" o "walk": está escondido a propósito (detrás de la cama); alcanza con que se le vean
+  los ojos y no se lo busca como el que escucha. "solo=True" en "cam": plano de uno solo a propósito.
+
+Reglas de puesta en escena en el mundo 3D (el motor elige vista y plano por frase y avisa con «AVISO mundo» lo que
+no puede resolver; auditoria.py los cuenta):
+- Las frases importantes de los personajes chicos (Lula, Zumbi) van en la vista donde estén cerca de la cámara, o
+  se los acerca antes de hablar (un "walk" en la frase anterior). Lejos (en la ventana, al fondo) quedan chiquitos
+  y el primer plano no llega a su meta.
+- Evitar que un personaje grande (Bombolín, Abu Tortu, Toto) quede entre la cámara y el que habla: tapa la escena y
+  parece que habla él. Ubicar al que habla adelante o a un costado.
+- Diálogos largos, mejor con los que hablan cerca entre sí (entran juntos en un plano medio) y no en los dos
+  extremos del cuarto.
 """
 
 MUD = (120, 78, 40)
