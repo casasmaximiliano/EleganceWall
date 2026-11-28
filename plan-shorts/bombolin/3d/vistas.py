@@ -406,7 +406,7 @@ TEMAS = {
             "general": GENERAL,
             "izq": dict(loc=(3.6, -8.2, 2.6), target=(-7.2, 4.2, 1.5), lens=32),
             "der": dict(loc=(-3.4, -8.6, 2.6), target=(7.8, 3.0, 1.5), lens=32),
-            "detalle": dict(loc=(2.2, -1.0, 3.0), target=(8.4, 5.0, 1.55), lens=32),
+            "detalle": dict(loc=(1.6, -2.2, 3.0), target=(8.0, 5.0, 1.55), lens=32),
             # la ventana de cerca (para que el que habla junto a la ventana se vea grande)
             "ventana": dict(loc=(2.2, 0.5, 1.7), target=(3.2, 8.4, 2.6), lens=24),
         },
