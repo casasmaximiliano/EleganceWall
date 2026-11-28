@@ -1543,7 +1543,7 @@ class Painter:
         bot = self.foot.get(sp, top + hh)  # pies (los que vuelan: el cuerpo termina antes)
         z = p["z"] * drift
         cx, cy = esc.encuadre(p["kind"], p["z"], sb, lb, (top, max(top + hh, min(bot, top + hh * 1.05))))
-        return cx + p["dx"] + 0.004 * W * math.sin(tt * 0.5), cy, z
+        return cx + p["dx"] + 0.004 * W * math.sin(tt * 0.5), cy + p.get("dy", 0.0), z
 
     def frame(self, fi, hook=None):
         self.variant = {}

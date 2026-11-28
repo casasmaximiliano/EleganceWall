@@ -576,12 +576,12 @@ def hoja(tema, cfg, nombres):
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 30)
     except OSError:
         font = big = ImageFont.load_default()
-    sheet = Image.new("RGB", (2 * TW + 30, len(nombres) * (TH + 50) + 60), (40, 40, 48))
+    sheet = Image.new("RGB", (2 * TW + 30, len(nombres) * (TH + 76) + 60), (40, 40, 48))
     d = ImageDraw.Draw(sheet)
     d.text((10, 12), f"Hoja de control: {tema}", fill=(255, 255, 255), font=big)
     for i, v in enumerate(nombres):
         base = os.path.join(OUT, f"{tema}_{v}")
-        y0 = 60 + i * (TH + 50)
+        y0 = 60 + i * (TH + 76)
         if not os.path.exists(base + ".png"):
             d.text((10, y0), f"{v}: falta", fill=(255, 120, 120), font=big)
             continue
@@ -614,10 +614,9 @@ def hoja(tema, cfg, nombres):
         img[z >= 0.99999] = (20, 20, 20)
         zi = Image.fromarray(img).resize((TW, TH), Image.NEAREST)
         sheet.paste(zi, (TW + 20, y0))
-        d.text((10, y0 + TH + 6), f"{v}  cam {js['camara']['loc']} -> {js['camara']['target']}  "
-               f"PIPO {hp:.2f}  visibles: {', '.join(js['lugares_visibles'])}", fill=(230, 230, 230), font=font)
-        d.text((TW + 20, y0 + TH + 6), "profundidad (azul cerca, rojo lejos, gris = cielo; escala 0-30 m)",
-               fill=(200, 200, 200), font=font)
+        d.text((10, y0 + TH + 4), f"{v}  cam {js['camara']['loc']} -> {js['camara']['target']}  lente {js['camara']['lens_mm']:g}  "
+               f"PIPO {hp:.2f} m   |   profundidad: azul cerca, rojo lejos, gris = cielo (0-30 m)", fill=(230, 230, 230), font=font)
+        d.text((10, y0 + TH + 28), f"visibles: {', '.join(js['lugares_visibles'])}", fill=(200, 220, 200), font=font)
     sheet.save(os.path.join(OUT, f"hoja_{tema}.jpg"), quality=88)
 
 

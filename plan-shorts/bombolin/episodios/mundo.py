@@ -35,6 +35,8 @@ FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
 MOUTH_G = (0.30, 0.50)
 MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
+META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
+NOMBRE_PLANO = {0: "general", 1: "plano medio", 2: "primer plano", 3: "seguimiento"}
 CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en un plano medio/primer plano: AVISO
 ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.5}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
@@ -255,6 +257,20 @@ class Vista:
             h = min(H - yd0, a.shape[0] - ys0)
             out[yd0:yd0 + h, xd0:xd0 + w] = a[ys0:ys0 + h, xs0:xs0 + w]
             self._cache[k] = out
+        return self._cache[k]
+
+    def floor_depth(self, W, H):
+        """Profundidad que tendría el piso solo, a la resolución de salida (para distinguir muebles del piso)."""
+        k = ("f", W, H)
+        if k not in self._cache:
+            s, x0, y0 = self.mapping(W, H)
+            yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+            xv, yv = (xx - x0) / s, (yy - y0) / s
+            rx = (xv - self.cxv) / self.fv
+            ry = -(yv - self.cyv) / self.fv
+            rz = self.fwd[2] + self.right[2] * rx + self.up[2] * ry
+            t = (self.piso - self.loc[2]) / np.where(np.abs(rz) < 1e-6, -1e-6, rz)
+            self._cache[k] = np.where(t > 0, t, np.inf).astype(np.float32)
         return self._cache[k]
 
     def _floor_depth(self):
@@ -577,6 +593,16 @@ class Escena:
         n = int(cols.sum())
         return 0 < n <= 0.3 * len(xs) and not cols[0] and not cols[-1]
 
+    def corta_frente(self, vn, win, zsp):
+        """¿El borde de abajo corta un objeto que está delante del que habla (un puf, una mesa)?"""
+        V = self.vistas[vn]
+        D, F = V.depth(self.W, self.H), V.floor_depth(self.W, self.H)
+        H_, W_ = D.shape
+        y = int(min(H_ - 1, max(0, win[3] - 2)))
+        xs = np.clip(np.linspace(win[0], win[2], 64).astype(int), 0, W_ - 1)
+        obj = (D[y, xs] < zsp - 0.4) & (D[y, xs] < F[y, xs] - 0.15)  # algo delante, que no es el piso
+        return float(obj.mean()) > 0.02
+
     def bordes_ok(self, vn, t, win):
         """Ninguna cara queda cortada por el borde: cada una adentro con margen o completamente afuera."""
         V = self.vistas[vn]
@@ -613,7 +639,7 @@ class Escena:
         bottom = cy + ch / 2
         hh = bot_b - top_b
         if bot_b > bottom and bot_b - bottom < 0.30 * hh:  # quedarían cortados los tobillos
-            cy2 = bot_b + 0.03 * ch - ch / 2
+            cy2 = bot_b + 0.08 * ch - ch / 2  # con aire abajo (que no quede cortado lo que pisa)
             if sbox[1] - (cy2 - ch / 2) > 0.06 * ch:
                 cy = cy2
             else:  # no entra todo: corte por la cintura
@@ -721,10 +747,17 @@ class Escena:
                     if alt:
                         chosen, corte = min(alt, key=zneed), True
                         seen.add(chosen)
-            sh = self._encuadrar(kind, chosen, sp, lis, ts, tm)
-            if sh["kind"] and sh["alto"] < CHICO * H:
-                msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): queda chico en {chosen} "
-                       f"({sh['alto'] / H:.0%} del alto) aun con zoom {sh['z']:.2f}")
+            tercio = False
+            if kind == 2 and self._alto_px(sp, chosen, tm) * Z_MAX < META[2] * H:
+                # el primer plano no llega a su meta: plano medio de dos, con el que habla en un tercio y el que
+                # está más cerca corrido al borde o afuera (así no parece que habla el otro)
+                kind, tercio = 1, True
+            sh = self._encuadrar(kind, chosen, sp, lis, ts, tm, tercio=tercio)
+            pedido = 2 if tercio else sh["kind"]
+            if pedido and sh["alto"] < META[pedido] * H:
+                msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): el {NOMBRE_PLANO[pedido]} no llega "
+                       f"a su meta en {chosen} ({sh['alto'] / H:.0%} del alto, meta {META[pedido]:.0%}; zoom "
+                       f"{sh['z']:.2f}" + ("; queda plano medio con el que habla en un tercio)" if tercio else ")"))
                 self.avisos.append(msg)
                 print(msg, flush=True)
             if not sh["kind"] and sp and prev_kind == 0 and prev_small and sh["alto"] < CHICO * H:
@@ -737,7 +770,8 @@ class Escena:
                 self.avisos.append(msg)
                 print(msg, flush=True)
             self.plan.append(dict(t=ta, vista=chosen, trans="corte" if corte else (trans if chosen == req else "circulo"),
-                                  sp=sp, **{k_: sh[k_] for k_ in ("kind", "z", "lis", "dx", "cx", "cy")}))
+                                  sp=sp, tercio=tercio and sh["kind"] == 1,
+                                  **{k_: sh[k_] for k_ in ("kind", "z", "lis", "dx", "dy", "cx", "cy")}))
             prev_v, prev_sp = chosen, (e["sp"] if e["sp"] != "ALL" else prev_sp)
             prev_kind = sh["kind"]
             prev_lis = lis
@@ -754,12 +788,12 @@ class Escena:
         u, v, z, ppu, alto, vuelo = self._place(who, self.vistas[vn], t)
         return alto * ppu if z > 0.6 else 0.0
 
-    def _encuadrar(self, kind, vn, sp, lis, ts, tm):
+    def _encuadrar(self, kind, vn, sp, lis, ts, tm, tercio=False):
         """Elige zoom y recorte para el plano: el que habla (y el que escucha si entra) con la cara y la boca a la
         vista, y ninguna cara cortada por el borde. Si no alcanza, abre el plano; al final, el general."""
         W, H = self.W, self.H
         V = self.vistas[vn]
-        res = dict(kind=0, z=1.04, lis=None, dx=0.0, cx=W / 2, cy=0.55 * H, alto=0.0, bordes=True)
+        res = dict(kind=0, z=1.04, lis=None, dx=0.0, dy=0.0, cx=W / 2, cy=0.55 * H, alto=0.0, bordes=True)
         if sp:
             res["alto"] = self._alto_px(sp, vn, tm) * 1.04
 
@@ -785,6 +819,12 @@ class Escena:
             if kind == 3:  # seguimiento: el zoom alcanza para el momento en que se ve más chico
                 hmin = min(self._alto_px(sp, vn, t) for t in ts)
                 opciones.append((3, max(1.04, min(Z_MAX, 0.25 * H / max(1.0, hmin))), None, None))
+            elif kind == 1 and tercio:  # él solo en un tercio; la ventana se corre para dejar afuera al más cercano
+                otros = [(o["z"], o["px"]) for w, o in self.places(V, tm).items() if w != sp and o["vis"]]
+                lado = 1
+                if otros:
+                    lado = 1 if min(otros)[1] < u else -1  # el otro a la izquierda: ventana a la derecha (él, tercio izq.)
+                opciones.append((1, max(1.04, min(Z_MAX, 0.34 * H / hh)), None, None, lado))
             elif kind == 1:
                 z = 0.34 * H / hh
                 if lis:
@@ -798,7 +838,9 @@ class Escena:
                 opciones.append((1, max(1.04, min(Z_MAX, z)), None, None))  # si no entran los dos: él solo
             else:
                 opciones.append((2, max(1.04, min(Z_MAX, 0.80 * H / (0.55 * hh))), None, None))
-            for kd, z0, lbox, li in opciones:
+            for op in opciones:
+                kd, z0, lbox, li = op[:4]
+                lado = op[4] if len(op) > 4 else 0
                 z = z0
                 while True:
                     cx, cy = self.encuadre(kd, z, sbox, lbox, body)
@@ -807,15 +849,28 @@ class Escena:
                     # abrir el plano
                     dxs = (0.0, 0.05, -0.05, 0.10, -0.10, 0.16, -0.16) + (
                         (0.22, -0.22, 0.30, -0.30, 0.38, -0.38) if kd in (2, 3) else ())
+                    if lado:  # el que habla en un tercio; el otro corrido al borde o afuera
+                        dxs = tuple(lado * d for d in (1 / 6, 0.22, 0.28, 0.34))
                     if kd == 3:
                         ok_f = lambda z_, dx_: all(  # noqa: E731  (la ventana sigue al que habla en cada instante)
                             ok_win(z_, *self._sigue(sp, vn, t, z_, dx_ * W / z_), q, [t]) for t in ts)
                     else:
                         ok_f = lambda z_, dx_: ok_win(z_, cx + dx_ * W / z_, cy, q)  # noqa: E731
+                    if kd == 1 and self.corta_frente(vn, self.ventana(z, cx, cy), zz):
+                        # abajo quedaría cortado un mueble de adelante: corte por la cintura (el mueble sale de
+                        # cuadro); hace falta acercar un poco para que la ventana pueda subir
+                        top_b, bot_b = body
+                        for zw in (z, 1.3, 1.45, Z_MAX):
+                            zw = max(z, min(Z_MAX, zw))
+                            cyw = top_b + 0.55 * (bot_b - top_b) - H / zw / 2
+                            if not self.corta_frente(vn, self.ventana(zw, cx, cyw), zz):
+                                z, cy = zw, cyw
+                                break
+                    dy = cy - self.encuadre(kd, z, sbox, lbox, body)[1]
                     for dx in dxs:
                         if ok_f(z, dx):
                             res.update(kind=kd, z=z, lis=li, dx=dx * W / z, cx=cx + dx * W / z, cy=cy,
-                                       alto=hh * z)
+                                       alto=hh * z, dy=dy)
                             return res
                     if z <= 1.06:
                         break
