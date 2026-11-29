@@ -1447,7 +1447,7 @@ def cebra(o):
         e.scale = (1.0, 0.4, 1.0)
     # crin corta y parada a rayas negras y blancas, de la frente a la nuca
     for k in range(10):
-        a = math.radians(-48 + k * 18)
+        a = math.radians(-28 + k * 16)
         p = (0, hc[1] + hr[1] * math.sin(a) * 1.04, hc[2] + hr[2] * math.cos(a) * 1.04)
         m = sphere(p, (0.055, 0.06, 0.12), K if k % 2 == 0 else W, name="mane")
         m.rotation_euler = (-a, 0, 0)  # cada mechón apunta hacia afuera de la cabeza
@@ -1492,7 +1492,6 @@ def tiburon(o):
     B = mat("shark", (95, 150, 215), 0.4)
     W = mat("sharkbelly", (240, 246, 255), 0.5)
     Dk = mat("gill", (60, 100, 160), 0.45)
-    T = mat("tooth", (255, 255, 255), 0.3)
     bc, br = (0, 0.25, 0.72), (0.55, 0.95, 0.52)
     sphere(bc, br, B, name="body")
     lc, lr = (0, 0.15, 0.56), (0.47, 0.88, 0.38)
@@ -1504,10 +1503,8 @@ def tiburon(o):
     zm = 0.62
     ym = min(min(surf_y(bc, br, x, z), surf_y(lc, lr, x, z)) for x in (0, 0.15) for z in (0.55, 0.62, 0.7)) - 0.02
     mo = mouth(0, ym, zm, 0.3, o)
-    if o:  # boca abierta amigable: interior rosa oscuro (no bordó) y solo dos dientitos redondeados
-        mo.data.materials[0] = mat("sharkmouth", (185, 70, 100), 0.6)
-        for sx in (-1, 1):
-            sphere((sx * 0.06, ym - 0.06, zm + 0.0), (0.03, 0.02, 0.032), T, name="tooth")
+    if o:  # boca abierta amigable, como las del elenco: interior rosa oscuro y sin dientes (no tiene que dar miedo)
+        mo.data.materials[0] = mat("sharkmouth", (150, 45, 75), 0.6)
     # aleta del lomo: en el centro de la espalda, curvada hacia atrás (metaball con nombre propio)
     from objetos4 import meta
     fin = bez((0, 0.2, 1.12), (0, 0.42, 1.48), (0, 0.78, 1.6))
