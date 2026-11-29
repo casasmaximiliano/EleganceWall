@@ -153,7 +153,7 @@ def timeline(segs, vdir, cache):
         if sg["kind"] == "end":
             tt += 4.0
         elif sg["kind"] == "title":
-            tt = max(tt, sg["t0"] + (3.6 if E.STYLE2 else 5.5))
+            tt = max(tt, sg["t0"] + (2.4 if E.STYLE2 else 5.5))
         elif sg["kind"] == "bumper":
             tt = max(tt, sg["t0"] + 2.6)
         else:
@@ -166,7 +166,7 @@ def build_program(n, vdir, cache):
     ep = E.EPISODES[n]
     st = story(n)
     head = [scene_seg(st[0], (n, 0)),
-            dict(kind="title", lines=[("ALL", "¡Bombolín y sus amigos!"), ("ABU", ep["tes"])])]
+            dict(kind="title", lines=[("ALL", "¡Bombolín y sus amigos!")])]  # presentación corta (29/11: los chicos se iban acá)
     head += [scene_seg(sc, (n, i + 1)) for i, sc in enumerate(st[1:])]
     # bloques de relleno (en orden), con su presentación
     used, blocks = set(), []
