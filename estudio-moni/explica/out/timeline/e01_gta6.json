@@ -1,0 +1,2868 @@
+{
+ "slug": "e01_gta6",
+ "meta": {
+  "n": 101,
+  "slug": "gta6",
+  "fecha": "2026-12-02",
+  "hora": "18:00",
+  "titulo": "GTA VI hizo $3.790 millones en un día: ¿a dónde va esa plata?",
+  "miniatura": {
+   "top": "GTA VI",
+   "big": "$3.790 M",
+   "sub": "EN 1 SOLO DÍA",
+   "puntos": [
+    "$44.000 por segundo",
+    "×3 Avengers Endgame",
+    "¿Cuánto le queda a Rockstar?"
+   ],
+   "icon": "🎮"
+  },
+  "tags": "gta 6, gta vi, gta 6 ventas, gta 6 precio, rockstar, take-two, cuánto ganó gta 6, videojuegos, finanzas, moni finanzas",
+  "descripcion_intro": "GTA VI vendió 3.790 millones de dólares en su primer día, según Take-Two. Pero no toda esa plata es de Rockstar. En este video: el récord en números, cuántas copias son, a dónde va cada dólar, lo que nadie sabe del costo y un cálculo que te sirve a vos.",
+  "short": [
+   0,
+   6
+  ]
+ },
+ "total": 484.673,
+ "outro": 472.673,
+ "scenes": [
+  {
+   "type": "beat",
+   "start": 0.25,
+   "dur": 4.383,
+   "audio": 3.883,
+   "text": "Tres mil setecientos noventa millones de dólares. En un solo día.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 3790,
+    "pre": "$",
+    "suf": " M",
+    "label": "en el primer día de GTA VI",
+    "fuente": "Take-Two, 20/11/2026"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 2.236,
+     "txt": "Tres mil setecientos noventa millones"
+    },
+    {
+     "t": 2.236,
+     "d": 0.706,
+     "txt": "de dólares."
+    },
+    {
+     "t": 2.942,
+     "d": 0.941,
+     "txt": "En un solo día."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 4.633,
+   "dur": 6.71,
+   "audio": 6.21,
+   "text": "Es lo que vendió GTA seis el diecinueve de noviembre, según Take-Two, la empresa dueña de Rockstar.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "19 DE NOVIEMBRE DE 2026",
+    "texto": "GTA VI sale a la venta",
+    "marca": "récord de cualquier estreno"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.304,
+     "txt": "Es lo que vendió GTA"
+    },
+    {
+     "t": 1.304,
+     "d": 2.049,
+     "txt": "seis el diecinueve de noviembre,"
+    },
+    {
+     "t": 3.353,
+     "d": 0.994,
+     "txt": "según Take-Two,"
+    },
+    {
+     "t": 4.347,
+     "d": 1.863,
+     "txt": "la empresa dueña de Rockstar."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 11.343,
+   "dur": 9.92,
+   "audio": 9.42,
+   "text": "Pero ojo: esa plata no es toda de Rockstar. Quedate hasta el final, porque te muestro a dónde va cada dólar, y un cálculo que te sirve a vos aunque nunca hayas jugado.",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿A dónde va cada dólar?",
+    "sub": "y un cálculo que te sirve a vos"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.561,
+     "txt": "Pero ojo:"
+    },
+    {
+     "t": 0.561,
+     "d": 1.177,
+     "txt": "esa plata no es toda"
+    },
+    {
+     "t": 1.738,
+     "d": 0.729,
+     "txt": "de Rockstar."
+    },
+    {
+     "t": 2.467,
+     "d": 1.346,
+     "txt": "Quedate hasta el final,"
+    },
+    {
+     "t": 3.813,
+     "d": 1.458,
+     "txt": "porque te muestro a dónde"
+    },
+    {
+     "t": 5.271,
+     "d": 0.841,
+     "txt": "va cada dólar,"
+    },
+    {
+     "t": 6.112,
+     "d": 1.121,
+     "txt": "y un cálculo que te"
+    },
+    {
+     "t": 7.233,
+     "d": 1.402,
+     "txt": "sirve a vos aunque nunca"
+    },
+    {
+     "t": 8.635,
+     "d": 0.785,
+     "txt": "hayas jugado."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 21.263,
+   "dur": 6.413,
+   "audio": 5.913,
+   "text": "Arranquemos por dimensionar el número. Tres mil setecientos noventa millones en veinticuatro horas.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$3.790.000.000",
+      ""
+     ],
+     [
+      "÷ 86.400 segundos",
+      ""
+     ]
+    ],
+    "res": "≈ $43.866 por segundo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 2.306,
+     "txt": "Arranquemos por dimensionar el número."
+    },
+    {
+     "t": 2.306,
+     "d": 2.247,
+     "txt": "Tres mil setecientos noventa millones"
+    },
+    {
+     "t": 4.553,
+     "d": 1.36,
+     "txt": "en veinticuatro horas."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 27.676,
+   "dur": 7.569,
+   "audio": 7.069,
+   "text": "Son casi cuarenta y cuatro mil dólares por segundo. En lo que tardás en decir \"GTA seis\", entran decenas de miles.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 43866,
+    "pre": "$",
+    "suf": "",
+    "label": "por segundo, durante 24 horas",
+    "fuente": "cálculo propio"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.66,
+     "txt": "Son casi cuarenta y cuatro"
+    },
+    {
+     "t": 1.66,
+     "d": 1.537,
+     "txt": "mil dólares por segundo."
+    },
+    {
+     "t": 3.196,
+     "d": 1.229,
+     "txt": "En lo que tardás en"
+    },
+    {
+     "t": 4.426,
+     "d": 1.106,
+     "txt": "decir \"GTA seis\","
+    },
+    {
+     "t": 5.532,
+     "d": 1.537,
+     "txt": "entran decenas de miles."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 35.245,
+   "dur": 8.042,
+   "audio": 7.542,
+   "text": "Y en una hora, ciento cincuenta y ocho millones. Más de lo que ganó Messi en todo un año, según Forbes: ciento cuarenta millones.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "millones de USD",
+    "items": [
+     [
+      "Messi en un año (Forbes 2026)",
+      140
+     ],
+     [
+      "GTA VI en una hora",
+      158
+     ]
+    ],
+    "foco": 1,
+    "fuente": "Forbes 2026 · cálculo propio"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.87,
+     "txt": "Y en una hora,"
+    },
+    {
+     "t": 0.87,
+     "d": 1.973,
+     "txt": "ciento cincuenta y ocho millones."
+    },
+    {
+     "t": 2.843,
+     "d": 1.102,
+     "txt": "Más de lo que ganó"
+    },
+    {
+     "t": 3.945,
+     "d": 1.276,
+     "txt": "Messi en todo un año,"
+    },
+    {
+     "t": 5.222,
+     "d": 0.812,
+     "txt": "según Forbes:"
+    },
+    {
+     "t": 6.034,
+     "d": 1.508,
+     "txt": "ciento cuarenta millones."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 43.288,
+   "dur": 10.162,
+   "audio": 9.662,
+   "text": "Para comparar: Avengers Endgame, la película que rompió todos los récords, hizo mil doscientos nueve millones en todo su fin de semana de estreno, en el mundo entero.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "millones de USD",
+    "items": [
+     [
+      "Avengers: Endgame (fin de semana)",
+      1209
+     ],
+     [
+      "GTA VI (un día)",
+      3790
+     ]
+    ],
+    "foco": 1,
+    "fuente": "The Hollywood Reporter · Take-Two"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.868,
+     "txt": "Para comparar:"
+    },
+    {
+     "t": 0.868,
+     "d": 1.041,
+     "txt": "Avengers Endgame,"
+    },
+    {
+     "t": 1.909,
+     "d": 1.678,
+     "txt": "la película que rompió todos"
+    },
+    {
+     "t": 3.587,
+     "d": 0.752,
+     "txt": "los récords,"
+    },
+    {
+     "t": 4.339,
+     "d": 2.025,
+     "txt": "hizo mil doscientos nueve millones"
+    },
+    {
+     "t": 6.364,
+     "d": 1.041,
+     "txt": "en todo su fin de"
+    },
+    {
+     "t": 7.406,
+     "d": 1.099,
+     "txt": "semana de estreno,"
+    },
+    {
+     "t": 8.505,
+     "d": 1.157,
+     "txt": "en el mundo entero."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 53.45,
+   "dur": 4.614,
+   "audio": 4.114,
+   "text": "GTA seis hizo más del triple. En un día, contra un fin de semana.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "UN DÍA CONTRA UN FIN DE SEMANA",
+    "texto": "×3,1",
+    "marca": "más que Endgame"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.371,
+     "txt": "GTA seis hizo más del"
+    },
+    {
+     "t": 1.371,
+     "d": 1.184,
+     "txt": "triple. En un día,"
+    },
+    {
+     "t": 2.556,
+     "d": 1.558,
+     "txt": "contra un fin de semana."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 58.064,
+   "dur": 8.067,
+   "audio": 7.567,
+   "text": "Y contra su propio hermano mayor: GTA cinco, en 2013, vendió ochocientos millones el primer día. Ya era un récord.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "millones de USD el primer día",
+    "items": [
+     [
+      "GTA V (2013)",
+      800
+     ],
+     [
+      "GTA VI (2026)",
+      3790
+     ]
+    ],
+    "foco": 1,
+    "fuente": "Take-Two, 2013 y 2026"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.777,
+     "txt": "Y contra su propio hermano"
+    },
+    {
+     "t": 1.777,
+     "d": 1.184,
+     "txt": "mayor: GTA cinco,"
+    },
+    {
+     "t": 2.961,
+     "d": 0.592,
+     "txt": "en 2013,"
+    },
+    {
+     "t": 3.553,
+     "d": 2.5,
+     "txt": "vendió ochocientos millones el primer"
+    },
+    {
+     "t": 6.054,
+     "d": 1.513,
+     "txt": "día. Ya era un récord."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 66.131,
+   "dur": 8.321,
+   "audio": 7.821,
+   "text": "Y en tres días ya había llegado a los mil millones. En ese momento, nada en el entretenimiento había llegado tan rápido a esa cifra.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 1000,
+    "pre": "$",
+    "suf": " M",
+    "label": "GTA V en sus primeros 3 días (2013)",
+    "fuente": "Take-Two, 2013"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.058,
+     "txt": "Y en tres días ya"
+    },
+    {
+     "t": 1.058,
+     "d": 1.411,
+     "txt": "había llegado a los mil"
+    },
+    {
+     "t": 2.47,
+     "d": 1.529,
+     "txt": "millones. En ese momento,"
+    },
+    {
+     "t": 3.999,
+     "d": 1.941,
+     "txt": "nada en el entretenimiento había"
+    },
+    {
+     "t": 5.939,
+     "d": 1.47,
+     "txt": "llegado tan rápido a esa"
+    },
+    {
+     "t": 7.409,
+     "d": 0.412,
+     "txt": "cifra."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "beat",
+   "start": 74.452,
+   "dur": 7.146,
+   "audio": 6.646,
+   "text": "GTA seis lo multiplicó casi por cinco. Trece años después, el mismo nombre vende casi cinco veces más.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "13 AÑOS DESPUÉS",
+    "texto": "×4,7",
+    "marca": "el primer día"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.807,
+     "txt": "GTA seis lo multiplicó casi"
+    },
+    {
+     "t": 1.807,
+     "d": 0.71,
+     "txt": "por cinco."
+    },
+    {
+     "t": 2.516,
+     "d": 1.29,
+     "txt": "Trece años después,"
+    },
+    {
+     "t": 3.807,
+     "d": 1.742,
+     "txt": "el mismo nombre vende casi"
+    },
+    {
+     "t": 5.549,
+     "d": 1.097,
+     "txt": "cinco veces más."
+    }
+   ],
+   "cap": "El récord"
+  },
+  {
+   "type": "card",
+   "start": 81.598,
+   "dur": 1.9,
+   "title": "¿Cuántas copias son?",
+   "num": 2
+  },
+  {
+   "type": "beat",
+   "start": 83.498,
+   "dur": 9.491,
+   "audio": 8.991,
+   "text": "Ahora, ¿cuántos juegos son? La edición estándar cuesta setenta y nueve con noventa y nueve dólares. La más completa, noventa y nueve con noventa y nueve.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Estándar",
+     "$79,99"
+    ],
+    "b2": [
+     "Ultimate",
+     "$99,99"
+    ],
+    "fuente": "Take-Two"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.635,
+     "txt": "Ahora, ¿cuántos juegos son?"
+    },
+    {
+     "t": 1.635,
+     "d": 2.043,
+     "txt": "La edición estándar cuesta setenta"
+    },
+    {
+     "t": 3.678,
+     "d": 1.284,
+     "txt": "y nueve con noventa y"
+    },
+    {
+     "t": 4.962,
+     "d": 0.876,
+     "txt": "nueve dólares."
+    },
+    {
+     "t": 5.838,
+     "d": 0.992,
+     "txt": "La más completa,"
+    },
+    {
+     "t": 6.831,
+     "d": 1.635,
+     "txt": "noventa y nueve con noventa"
+    },
+    {
+     "t": 8.465,
+     "d": 0.525,
+     "txt": "y nueve."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 92.988,
+   "dur": 8.746,
+   "audio": 8.246,
+   "text": "Si todo hubiera sido la edición estándar, tres mil setecientos noventa millones serían unas cuarenta y siete millones de copias. En un día.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$3.790 M",
+      ""
+     ],
+     [
+      "÷ $79,99",
+      ""
+     ]
+    ],
+    "res": "≈ 47 millones de copias",
+    "nota": "si todas fueran la estándar"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.414,
+     "txt": "Si todo hubiera sido la"
+    },
+    {
+     "t": 1.414,
+     "d": 1.06,
+     "txt": "edición estándar,"
+    },
+    {
+     "t": 2.474,
+     "d": 2.238,
+     "txt": "tres mil setecientos noventa millones"
+    },
+    {
+     "t": 4.712,
+     "d": 1.708,
+     "txt": "serían unas cuarenta y siete"
+    },
+    {
+     "t": 6.42,
+     "d": 1.178,
+     "txt": "millones de copias."
+    },
+    {
+     "t": 7.598,
+     "d": 0.648,
+     "txt": "En un día."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 101.734,
+   "dur": 9.685,
+   "audio": 9.185,
+   "text": "Para que te des una idea: la Argentina tiene unos cuarenta y seis millones de habitantes. Es como si casi todo el país hubiera comprado una copia el mismo día.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Copias (si todas estándar)",
+     "≈ 47 M"
+    ],
+    "b2": [
+     "Habitantes de Argentina",
+     "≈ 46 M"
+    ],
+    "fuente": "INDEC, censo 2022 · cálculo propio"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.148,
+     "txt": "Para que te des una"
+    },
+    {
+     "t": 1.148,
+     "d": 1.722,
+     "txt": "idea: la Argentina tiene unos"
+    },
+    {
+     "t": 2.87,
+     "d": 1.607,
+     "txt": "cuarenta y seis millones de"
+    },
+    {
+     "t": 4.478,
+     "d": 1.607,
+     "txt": "habitantes. Es como si casi"
+    },
+    {
+     "t": 6.085,
+     "d": 1.722,
+     "txt": "todo el país hubiera comprado"
+    },
+    {
+     "t": 7.807,
+     "d": 1.378,
+     "txt": "una copia el mismo día."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 111.419,
+   "dur": 7.218,
+   "audio": 6.718,
+   "text": "Y antes de salir ya había vendido treinta y dos millones y medio. Gente que pagó meses antes de poder jugar.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 32.5,
+    "pre": "",
+    "suf": " M",
+    "dec": 1,
+    "label": "copias vendidas antes del lanzamiento",
+    "fuente": "Take-Two"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.233,
+     "txt": "Y antes de salir ya"
+    },
+    {
+     "t": 1.233,
+     "d": 1.726,
+     "txt": "había vendido treinta y dos"
+    },
+    {
+     "t": 2.958,
+     "d": 1.109,
+     "txt": "millones y medio."
+    },
+    {
+     "t": 4.068,
+     "d": 1.664,
+     "txt": "Gente que pagó meses antes"
+    },
+    {
+     "t": 5.732,
+     "d": 0.986,
+     "txt": "de poder jugar."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 118.638,
+   "dur": 8.45,
+   "audio": 7.95,
+   "text": "Eso tiene nombre: preventa. Para la empresa es oro, porque cobra antes de entregar. Es como si te pagaran el sueldo de todo el año en enero.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "La preventa",
+    "items": [
+     "Cobran antes de entregar",
+     "Saben cuánto van a vender",
+     "Vos pagás y esperás"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.015,
+     "txt": "Eso tiene nombre:"
+    },
+    {
+     "t": 1.015,
+     "d": 1.635,
+     "txt": "preventa. Para la empresa es"
+    },
+    {
+     "t": 2.65,
+     "d": 1.522,
+     "txt": "oro, porque cobra antes de"
+    },
+    {
+     "t": 4.173,
+     "d": 1.353,
+     "txt": "entregar. Es como si te"
+    },
+    {
+     "t": 5.526,
+     "d": 1.466,
+     "txt": "pagaran el sueldo de todo"
+    },
+    {
+     "t": 6.992,
+     "d": 0.959,
+     "txt": "el año en enero."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 127.088,
+   "dur": 11.471,
+   "audio": 10.971,
+   "text": "¿Y para vos? Pagar por adelantado tiene un costo que no se ve. Este juego se retrasó más de una vez, y la plata de las preventas quedó esperando, sin que el comprador pudiera usarla para otra cosa.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "Pagar por adelantado",
+    "items": [
+     "Tu plata queda inmovilizada",
+     "Si se retrasa, esperás más",
+     "La empresa ya cobró"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.72,
+     "txt": "¿Y para vos?"
+    },
+    {
+     "t": 0.72,
+     "d": 1.662,
+     "txt": "Pagar por adelantado tiene un"
+    },
+    {
+     "t": 2.383,
+     "d": 1.108,
+     "txt": "costo que no se ve."
+    },
+    {
+     "t": 3.491,
+     "d": 1.441,
+     "txt": "Este juego se retrasó más"
+    },
+    {
+     "t": 4.932,
+     "d": 0.665,
+     "txt": "de una vez,"
+    },
+    {
+     "t": 5.597,
+     "d": 0.997,
+     "txt": "y la plata de las"
+    },
+    {
+     "t": 6.594,
+     "d": 1.496,
+     "txt": "preventas quedó esperando,"
+    },
+    {
+     "t": 8.09,
+     "d": 1.607,
+     "txt": "sin que el comprador pudiera"
+    },
+    {
+     "t": 9.697,
+     "d": 1.274,
+     "txt": "usarla para otra cosa."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 138.559,
+   "dur": 9.986,
+   "audio": 9.486,
+   "text": "Antes de pagar algo por adelantado, preguntate: ¿qué gano yo con pagar hoy? Si la respuesta es nada, esa plata está mejor en tu bolsillo hasta el día que lo necesites.",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿Qué gano con pagar hoy?",
+    "sub": "si es nada, esperá"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.355,
+     "txt": "Antes de pagar algo por"
+    },
+    {
+     "t": 1.355,
+     "d": 1.355,
+     "txt": "adelantado, preguntate:"
+    },
+    {
+     "t": 2.71,
+     "d": 1.299,
+     "txt": "¿qué gano yo con pagar"
+    },
+    {
+     "t": 4.009,
+     "d": 1.355,
+     "txt": "hoy? Si la respuesta es"
+    },
+    {
+     "t": 5.364,
+     "d": 1.525,
+     "txt": "nada, esa plata está mejor"
+    },
+    {
+     "t": 6.888,
+     "d": 1.355,
+     "txt": "en tu bolsillo hasta el"
+    },
+    {
+     "t": 8.244,
+     "d": 1.242,
+     "txt": "día que lo necesites."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 148.545,
+   "dur": 10.018,
+   "audio": 9.518,
+   "text": "Una consultora, Alinea Analytics, estimó que en la primera semana se vendieron unas cincuenta y tres millones de copias, por unos cuatro mil setecientos millones.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 53,
+    "pre": "",
+    "suf": " M",
+    "label": "copias en la primera semana (estimación)",
+    "fuente": "Alinea Analytics, 27/11/2026 · no es dato oficial"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.934,
+     "txt": "Una consultora,"
+    },
+    {
+     "t": 0.934,
+     "d": 1.051,
+     "txt": "Alinea Analytics,"
+    },
+    {
+     "t": 1.985,
+     "d": 1.46,
+     "txt": "estimó que en la primera"
+    },
+    {
+     "t": 3.445,
+     "d": 2.044,
+     "txt": "semana se vendieron unas cincuenta"
+    },
+    {
+     "t": 5.489,
+     "d": 1.577,
+     "txt": "y tres millones de copias,"
+    },
+    {
+     "t": 7.065,
+     "d": 1.869,
+     "txt": "por unos cuatro mil setecientos"
+    },
+    {
+     "t": 8.934,
+     "d": 0.584,
+     "txt": "millones."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "beat",
+   "start": 158.563,
+   "dur": 8.037,
+   "audio": 7.537,
+   "text": "Ojo con esto: es una estimación de un analista, no un dato de la empresa. Cuando veas un número viral, fijate siempre quién lo dice.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "REGLA DE ORO",
+    "texto": "¿Quién lo dice?",
+    "marca": "oficial ≠ estimación"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.793,
+     "txt": "Ojo con esto:"
+    },
+    {
+     "t": 0.793,
+     "d": 1.36,
+     "txt": "es una estimación de un"
+    },
+    {
+     "t": 2.153,
+     "d": 1.36,
+     "txt": "analista, no un dato de"
+    },
+    {
+     "t": 3.514,
+     "d": 0.68,
+     "txt": "la empresa."
+    },
+    {
+     "t": 4.194,
+     "d": 1.643,
+     "txt": "Cuando veas un número viral,"
+    },
+    {
+     "t": 5.837,
+     "d": 1.7,
+     "txt": "fijate siempre quién lo dice."
+    }
+   ],
+   "cap": "¿Cuántas copias son?"
+  },
+  {
+   "type": "card",
+   "start": 166.6,
+   "dur": 1.9,
+   "title": "¿A dónde va cada dólar?",
+   "num": 3
+  },
+  {
+   "type": "beat",
+   "start": 168.5,
+   "dur": 9.103,
+   "audio": 8.603,
+   "text": "Acá viene la parte que casi nadie explica. Esos tres mil setecientos noventa millones son ventas minoristas: lo que pagó la gente en la caja.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "VENTAS MINORISTAS",
+    "texto": "Lo que pagó la gente",
+    "marca": "no lo que cobra Rockstar"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.393,
+     "txt": "Acá viene la parte que"
+    },
+    {
+     "t": 1.393,
+     "d": 1.212,
+     "txt": "casi nadie explica."
+    },
+    {
+     "t": 2.605,
+     "d": 2.06,
+     "txt": "Esos tres mil setecientos noventa"
+    },
+    {
+     "t": 4.665,
+     "d": 1.939,
+     "txt": "millones son ventas minoristas:"
+    },
+    {
+     "t": 6.603,
+     "d": 1.272,
+     "txt": "lo que pagó la gente"
+    },
+    {
+     "t": 7.876,
+     "d": 0.727,
+     "txt": "en la caja."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 177.603,
+   "dur": 8.147,
+   "audio": 7.647,
+   "text": "De cada juego vendido en una tienda de consola digital, la tienda se queda una comisión. La habitual es de un treinta por ciento.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "de cada $79,99 en una tienda digital (ejemplo)",
+    "items": [
+     [
+      "Comisión de la tienda (30 %)",
+      24
+     ],
+     [
+      "Para la empresa del juego",
+      56
+     ]
+    ],
+    "foco": 0,
+    "fuente": "comisión habitual de las tiendas de consola"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.471,
+     "txt": "De cada juego vendido en"
+    },
+    {
+     "t": 1.471,
+     "d": 1.824,
+     "txt": "una tienda de consola digital,"
+    },
+    {
+     "t": 3.294,
+     "d": 1.353,
+     "txt": "la tienda se queda una"
+    },
+    {
+     "t": 4.647,
+     "d": 1.647,
+     "txt": "comisión. La habitual es de"
+    },
+    {
+     "t": 6.294,
+     "d": 1.353,
+     "txt": "un treinta por ciento."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 185.75,
+   "dur": 9.118,
+   "audio": 8.618,
+   "text": "Si lo compraste en una tienda física, el negocio y el distribuidor también se llevan su parte. Y en muchos países, una porción se va en impuestos.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "Antes de llegar a Rockstar",
+    "items": [
+     "Tienda o plataforma",
+     "Distribuidor",
+     "Impuestos"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.348,
+     "txt": "Si lo compraste en una"
+    },
+    {
+     "t": 1.348,
+     "d": 0.879,
+     "txt": "tienda física,"
+    },
+    {
+     "t": 2.228,
+     "d": 1.7,
+     "txt": "el negocio y el distribuidor"
+    },
+    {
+     "t": 3.928,
+     "d": 1.642,
+     "txt": "también se llevan su parte."
+    },
+    {
+     "t": 5.57,
+     "d": 1.173,
+     "txt": "Y en muchos países,"
+    },
+    {
+     "t": 6.742,
+     "d": 1.231,
+     "txt": "una porción se va en"
+    },
+    {
+     "t": 7.974,
+     "d": 0.645,
+     "txt": "impuestos."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 194.868,
+   "dur": 9.92,
+   "audio": 9.42,
+   "text": "Hagamos la cuenta con una sola copia digital de setenta y nueve con noventa y nueve. Si la tienda se queda el treinta por ciento, son unos veinticuatro dólares.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$79,99",
+      ""
+     ],
+     [
+      "× 30 % de comisión",
+      ""
+     ]
+    ],
+    "res": "≈ $24 para la tienda",
+    "nota": "ejemplo con la comisión habitual"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.521,
+     "txt": "Hagamos la cuenta con una"
+    },
+    {
+     "t": 1.521,
+     "d": 1.755,
+     "txt": "sola copia digital de setenta"
+    },
+    {
+     "t": 3.277,
+     "d": 1.287,
+     "txt": "y nueve con noventa y"
+    },
+    {
+     "t": 4.564,
+     "d": 1.346,
+     "txt": "nueve. Si la tienda se"
+    },
+    {
+     "t": 5.91,
+     "d": 1.697,
+     "txt": "queda el treinta por ciento,"
+    },
+    {
+     "t": 7.607,
+     "d": 1.814,
+     "txt": "son unos veinticuatro dólares."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 204.789,
+   "dur": 10.025,
+   "audio": 9.525,
+   "text": "Quedan unos cincuenta y seis para la empresa del juego. Y con esa plata todavía tiene que pagar sueldos, publicidad, servidores y todo lo que gastó durante años.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "De esos $56 salen",
+    "items": [
+     "Sueldos de años de trabajo",
+     "Publicidad mundial",
+     "Servidores del modo online",
+     "Y recién ahí, la ganancia"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.705,
+     "txt": "Quedan unos cincuenta y seis"
+    },
+    {
+     "t": 1.705,
+     "d": 1.588,
+     "txt": "para la empresa del juego."
+    },
+    {
+     "t": 3.293,
+     "d": 1.411,
+     "txt": "Y con esa plata todavía"
+    },
+    {
+     "t": 4.704,
+     "d": 1.47,
+     "txt": "tiene que pagar sueldos,"
+    },
+    {
+     "t": 6.174,
+     "d": 1.94,
+     "txt": "publicidad, servidores y todo lo"
+    },
+    {
+     "t": 8.114,
+     "d": 1.411,
+     "txt": "que gastó durante años."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 214.814,
+   "dur": 11.463,
+   "audio": 10.963,
+   "text": "Fijate también en la palabra que usa el comunicado: ventas minoristas. Es el número más grande que se puede mostrar, porque es lo que pagó el público, antes de que cada uno se lleve su parte.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "LEER LA LETRA CHICA",
+    "texto": "El número más grande",
+    "marca": "no siempre es el que importa"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.656,
+     "txt": "Fijate también en la palabra"
+    },
+    {
+     "t": 1.656,
+     "d": 1.313,
+     "txt": "que usa el comunicado:"
+    },
+    {
+     "t": 2.969,
+     "d": 1.085,
+     "txt": "ventas minoristas."
+    },
+    {
+     "t": 4.054,
+     "d": 1.37,
+     "txt": "Es el número más grande"
+    },
+    {
+     "t": 5.424,
+     "d": 1.256,
+     "txt": "que se puede mostrar,"
+    },
+    {
+     "t": 6.681,
+     "d": 1.256,
+     "txt": "porque es lo que pagó"
+    },
+    {
+     "t": 7.937,
+     "d": 0.685,
+     "txt": "el público,"
+    },
+    {
+     "t": 8.622,
+     "d": 1.256,
+     "txt": "antes de que cada uno"
+    },
+    {
+     "t": 9.878,
+     "d": 1.085,
+     "txt": "se lleve su parte."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 226.277,
+   "dur": 10.931,
+   "audio": 10.431,
+   "text": "Por eso, cuando Take-Two presente sus resultados, el número va a ser más chico. No es que vendieron menos: es que una cosa son las ventas, y otra lo que entra a la empresa.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Ventas",
+     "lo que pagó la gente"
+    ],
+    "b2": [
+     "Ingresos",
+     "lo que cobra la empresa"
+    ],
+    "fuente": ""
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.543,
+     "txt": "Por eso,"
+    },
+    {
+     "t": 0.543,
+     "d": 2.472,
+     "txt": "cuando Take-Two presente sus resultados,"
+    },
+    {
+     "t": 3.015,
+     "d": 1.146,
+     "txt": "el número va a ser"
+    },
+    {
+     "t": 4.16,
+     "d": 0.663,
+     "txt": "más chico."
+    },
+    {
+     "t": 4.824,
+     "d": 1.628,
+     "txt": "No es que vendieron menos:"
+    },
+    {
+     "t": 6.452,
+     "d": 1.206,
+     "txt": "es que una cosa son"
+    },
+    {
+     "t": 7.658,
+     "d": 0.724,
+     "txt": "las ventas,"
+    },
+    {
+     "t": 8.381,
+     "d": 1.206,
+     "txt": "y otra lo que entra"
+    },
+    {
+     "t": 9.587,
+     "d": 0.844,
+     "txt": "a la empresa."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "beat",
+   "start": 237.208,
+   "dur": 9.918,
+   "audio": 9.418,
+   "text": "Esto te pasa a vos también. Una cosa es tu sueldo bruto, y otra lo que te llega a la cuenta después de descuentos. Las empresas tienen lo mismo, pero con más ceros.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Bruto",
+     "lo que figura"
+    ],
+    "b2": [
+     "Neto",
+     "lo que te queda"
+    ],
+    "fuente": ""
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.084,
+     "txt": "Esto te pasa a vos"
+    },
+    {
+     "t": 1.084,
+     "d": 1.37,
+     "txt": "también. Una cosa es tu"
+    },
+    {
+     "t": 2.454,
+     "d": 0.799,
+     "txt": "sueldo bruto,"
+    },
+    {
+     "t": 3.253,
+     "d": 0.97,
+     "txt": "y otra lo que te"
+    },
+    {
+     "t": 4.224,
+     "d": 1.484,
+     "txt": "llega a la cuenta después"
+    },
+    {
+     "t": 5.708,
+     "d": 0.856,
+     "txt": "de descuentos."
+    },
+    {
+     "t": 6.564,
+     "d": 1.712,
+     "txt": "Las empresas tienen lo mismo,"
+    },
+    {
+     "t": 8.276,
+     "d": 1.142,
+     "txt": "pero con más ceros."
+    }
+   ],
+   "cap": "¿A dónde va cada dólar?"
+  },
+  {
+   "type": "card",
+   "start": 247.126,
+   "dur": 1.9,
+   "title": "Lo que nadie sabe",
+   "num": 4
+  },
+  {
+   "type": "beat",
+   "start": 249.026,
+   "dur": 6.704,
+   "audio": 6.204,
+   "text": "¿Y cuánto costó hacer el juego? Vas a ver cifras de mil o de dos mil millones dando vueltas por internet.",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿Cuánto costó hacerlo?",
+    "sub": "las cifras que circulan"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.463,
+     "txt": "¿Y cuánto costó hacer el"
+    },
+    {
+     "t": 1.463,
+     "d": 1.405,
+     "txt": "juego? Vas a ver cifras"
+    },
+    {
+     "t": 2.868,
+     "d": 0.937,
+     "txt": "de mil o de dos"
+    },
+    {
+     "t": 3.805,
+     "d": 1.814,
+     "txt": "mil millones dando vueltas por"
+    },
+    {
+     "t": 5.619,
+     "d": 0.585,
+     "txt": "internet."
+    }
+   ],
+   "cap": "Lo que nadie sabe"
+  },
+  {
+   "type": "beat",
+   "start": 255.73,
+   "dur": 7.518,
+   "audio": 7.018,
+   "text": "La verdad: Rockstar nunca publicó cuánto gastó. Todas esas cifras son estimaciones, y muchas no dicen de dónde salen.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "DATO OFICIAL",
+    "texto": "No existe",
+    "marca": "todo lo demás es estimación"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.654,
+     "txt": "La verdad:"
+    },
+    {
+     "t": 0.654,
+     "d": 2.201,
+     "txt": "Rockstar nunca publicó cuánto gastó."
+    },
+    {
+     "t": 2.855,
+     "d": 2.141,
+     "txt": "Todas esas cifras son estimaciones,"
+    },
+    {
+     "t": 4.996,
+     "d": 1.249,
+     "txt": "y muchas no dicen de"
+    },
+    {
+     "t": 6.245,
+     "d": 0.773,
+     "txt": "dónde salen."
+    }
+   ],
+   "cap": "Lo que nadie sabe"
+  },
+  {
+   "type": "beat",
+   "start": 263.248,
+   "dur": 6.319,
+   "audio": 5.819,
+   "text": "Lo que sí sabemos es que se anunció años antes de salir, y que su salida se retrasó más de una vez.",
+   "vis": {
+    "tipo": "linea",
+    "puntos": [
+     [
+      "Anuncio",
+      "tráiler"
+     ],
+     [
+      "Retrasos",
+      "más de uno"
+     ],
+     [
+      "19/11/2026",
+      "salida"
+     ]
+    ],
+    "foco": 2
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.222,
+     "txt": "Lo que sí sabemos es"
+    },
+    {
+     "t": 1.222,
+     "d": 1.513,
+     "txt": "que se anunció años antes"
+    },
+    {
+     "t": 2.735,
+     "d": 0.582,
+     "txt": "de salir,"
+    },
+    {
+     "t": 3.317,
+     "d": 1.106,
+     "txt": "y que su salida se"
+    },
+    {
+     "t": 4.423,
+     "d": 1.397,
+     "txt": "retrasó más de una vez."
+    }
+   ],
+   "cap": "Lo que nadie sabe"
+  },
+  {
+   "type": "beat",
+   "start": 269.567,
+   "dur": 8.153,
+   "audio": 7.653,
+   "text": "Y que, aunque hubiera costado dos mil millones, con lo que vendió el primer día ya lo habría cubierto. Esa es la apuesta de un éxito así.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "LA APUESTA",
+    "texto": "Años de gasto",
+    "marca": "y se recupera en días"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.388,
+     "txt": "Y que,"
+    },
+    {
+     "t": 0.388,
+     "d": 1.719,
+     "txt": "aunque hubiera costado dos mil"
+    },
+    {
+     "t": 2.107,
+     "d": 1.553,
+     "txt": "millones, con lo que vendió"
+    },
+    {
+     "t": 3.66,
+     "d": 1.109,
+     "txt": "el primer día ya lo"
+    },
+    {
+     "t": 4.769,
+     "d": 0.943,
+     "txt": "habría cubierto."
+    },
+    {
+     "t": 5.712,
+     "d": 1.165,
+     "txt": "Esa es la apuesta de"
+    },
+    {
+     "t": 6.877,
+     "d": 0.776,
+     "txt": "un éxito así."
+    }
+   ],
+   "cap": "Lo que nadie sabe"
+  },
+  {
+   "type": "card",
+   "start": 277.72,
+   "dur": 1.9,
+   "title": "El negocio que dura años",
+   "num": 5
+  },
+  {
+   "type": "beat",
+   "start": 279.62,
+   "dur": 5.446,
+   "audio": 4.946,
+   "text": "Pero el verdadero negocio no es el primer día. Mirá lo que pasó con GTA cinco.",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿Y después del primer día?",
+    "sub": "el caso de GTA V"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.816,
+     "txt": "Pero el verdadero negocio no"
+    },
+    {
+     "t": 1.816,
+     "d": 1.127,
+     "txt": "es el primer día."
+    },
+    {
+     "t": 2.943,
+     "d": 1.315,
+     "txt": "Mirá lo que pasó con"
+    },
+    {
+     "t": 4.257,
+     "d": 0.689,
+     "txt": "GTA cinco."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 285.066,
+   "dur": 7.535,
+   "audio": 7.035,
+   "text": "Salió en 2013 y trece años después sigue vendiendo. Ya colocó más de doscientas treinta millones de copias.",
+   "vis": {
+    "tipo": "numero",
+    "valor": 230,
+    "pre": "+",
+    "suf": " M",
+    "label": "copias de GTA V desde 2013",
+    "fuente": "Take-Two, agosto de 2026"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.433,
+     "txt": "Salió en 2013 y trece"
+    },
+    {
+     "t": 1.433,
+     "d": 1.954,
+     "txt": "años después sigue vendiendo."
+    },
+    {
+     "t": 3.387,
+     "d": 1.824,
+     "txt": "Ya colocó más de doscientas"
+    },
+    {
+     "t": 5.211,
+     "d": 1.824,
+     "txt": "treinta millones de copias."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 292.601,
+   "dur": 9.111,
+   "audio": 8.611,
+   "text": "Y la saga completa llega a casi cuatrocientos setenta y cinco millones. Es como un activo que rinde todos los años, sin tener que hacerlo de nuevo.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "millones de copias",
+    "items": [
+     [
+      "GTA V",
+      230
+     ],
+     [
+      "Toda la saga GTA",
+      475
+     ]
+    ],
+    "foco": 1,
+    "fuente": "Take-Two, agosto de 2026"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.455,
+     "txt": "Y la saga completa llega"
+    },
+    {
+     "t": 1.455,
+     "d": 1.804,
+     "txt": "a casi cuatrocientos setenta y"
+    },
+    {
+     "t": 3.258,
+     "d": 0.931,
+     "txt": "cinco millones."
+    },
+    {
+     "t": 4.189,
+     "d": 1.28,
+     "txt": "Es como un activo que"
+    },
+    {
+     "t": 5.469,
+     "d": 1.28,
+     "txt": "rinde todos los años,"
+    },
+    {
+     "t": 6.749,
+     "d": 1.455,
+     "txt": "sin tener que hacerlo de"
+    },
+    {
+     "t": 8.204,
+     "d": 0.407,
+     "txt": "nuevo."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 301.712,
+   "dur": 7.577,
+   "audio": 7.077,
+   "text": "Y hay otra máquina de hacer plata: el modo online. Ahí la gente compra dinero virtual del juego, pagando con plata real.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "EL MODO ONLINE",
+    "texto": "Plata real",
+    "marca": "por dinero de mentira"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.287,
+     "txt": "Y hay otra máquina de"
+    },
+    {
+     "t": 1.287,
+     "d": 0.76,
+     "txt": "hacer plata:"
+    },
+    {
+     "t": 2.047,
+     "d": 0.936,
+     "txt": "el modo online."
+    },
+    {
+     "t": 2.983,
+     "d": 1.579,
+     "txt": "Ahí la gente compra dinero"
+    },
+    {
+     "t": 4.562,
+     "d": 1.111,
+     "txt": "virtual del juego,"
+    },
+    {
+     "t": 5.673,
+     "d": 1.404,
+     "txt": "pagando con plata real."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 309.289,
+   "dur": 8.037,
+   "audio": 7.537,
+   "text": "Parecen compras chiquitas. Pero cinco dólares por semana, en un año, son doscientos sesenta dólares. Más de tres juegos nuevos.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$5 por semana",
+      ""
+     ],
+     [
+      "× 52 semanas",
+      ""
+     ]
+    ],
+    "res": "$260 por año",
+    "nota": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.59,
+     "txt": "Parecen compras chiquitas."
+    },
+    {
+     "t": 1.59,
+     "d": 1.825,
+     "txt": "Pero cinco dólares por semana,"
+    },
+    {
+     "t": 3.415,
+     "d": 0.648,
+     "txt": "en un año,"
+    },
+    {
+     "t": 4.063,
+     "d": 1.884,
+     "txt": "son doscientos sesenta dólares."
+    },
+    {
+     "t": 5.947,
+     "d": 1.59,
+     "txt": "Más de tres juegos nuevos."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 317.325,
+   "dur": 7.996,
+   "audio": 7.496,
+   "text": "Es el mismo truco del cafecito o de las suscripciones: el gasto chico que se repite es el que más se lleva, porque no lo sentís.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "Gastos chicos que se repiten",
+    "items": [
+     "Compras dentro de juegos",
+     "Suscripciones",
+     "El cafecito de todos los días",
+     "Envíos a domicilio"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.278,
+     "txt": "Es el mismo truco del"
+    },
+    {
+     "t": 1.278,
+     "d": 1.918,
+     "txt": "cafecito o de las suscripciones:"
+    },
+    {
+     "t": 3.196,
+     "d": 1.278,
+     "txt": "el gasto chico que se"
+    },
+    {
+     "t": 4.474,
+     "d": 1.22,
+     "txt": "repite es el que más"
+    },
+    {
+     "t": 5.694,
+     "d": 0.581,
+     "txt": "se lleva,"
+    },
+    {
+     "t": 6.276,
+     "d": 1.22,
+     "txt": "porque no lo sentís."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "beat",
+   "start": 325.321,
+   "dur": 8.414,
+   "audio": 7.914,
+   "text": "Esa es la lección más grande del video: lo que se construye una vez y sigue rindiendo vale mucho más que lo que se cobra una sola vez.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "LA LECCIÓN",
+    "texto": "Construir una vez",
+    "marca": "cobrar muchas veces"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.29,
+     "txt": "Esa es la lección más"
+    },
+    {
+     "t": 1.29,
+     "d": 1.055,
+     "txt": "grande del video:"
+    },
+    {
+     "t": 2.345,
+     "d": 1.407,
+     "txt": "lo que se construye una"
+    },
+    {
+     "t": 3.752,
+     "d": 1.583,
+     "txt": "vez y sigue rindiendo vale"
+    },
+    {
+     "t": 5.335,
+     "d": 1.231,
+     "txt": "mucho más que lo que"
+    },
+    {
+     "t": 6.566,
+     "d": 1.348,
+     "txt": "se cobra una sola vez."
+    }
+   ],
+   "cap": "El negocio que dura años"
+  },
+  {
+   "type": "card",
+   "start": 333.735,
+   "dur": 1.9,
+   "title": "Un cálculo para vos",
+   "num": 6
+  },
+  {
+   "type": "beat",
+   "start": 335.635,
+   "dur": 4.841,
+   "audio": 4.341,
+   "text": "Ahora, la parte que te sirve a vos. ¿Ochenta dólares por un juego es caro?",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿$80 es caro?",
+    "sub": "depende de cuántas horas lo uses"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.331,
+     "txt": "Ahora, la parte que te"
+    },
+    {
+     "t": 1.331,
+     "d": 0.752,
+     "txt": "sirve a vos."
+    },
+    {
+     "t": 2.083,
+     "d": 1.736,
+     "txt": "¿Ochenta dólares por un juego"
+    },
+    {
+     "t": 3.82,
+     "d": 0.521,
+     "txt": "es caro?"
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 340.476,
+   "dur": 6.73,
+   "audio": 6.23,
+   "text": "Depende de cuántas horas lo uses. Si le metés cien horas, te sale ochenta centavos por hora de diversión.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$80",
+      ""
+     ],
+     [
+      "÷ 100 horas",
+      ""
+     ]
+    ],
+    "res": "$0,80 por hora",
+    "nota": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.646,
+     "txt": "Depende de cuántas horas lo"
+    },
+    {
+     "t": 1.646,
+     "d": 1.352,
+     "txt": "uses. Si le metés cien"
+    },
+    {
+     "t": 2.998,
+     "d": 1.881,
+     "txt": "horas, te sale ochenta centavos"
+    },
+    {
+     "t": 4.878,
+     "d": 1.352,
+     "txt": "por hora de diversión."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 347.206,
+   "dur": 8.228,
+   "audio": 7.728,
+   "text": "Una entrada de cine de diez dólares por una película de dos horas te sale cinco dólares por hora. Más de seis veces más caro por hora.",
+   "vis": {
+    "tipo": "barras",
+    "unidad": "dólares por hora (ejemplo)",
+    "items": [
+     [
+      "Juego de $80 · 100 h",
+      0.8
+     ],
+     [
+      "Cine de $10 · 2 h",
+      5
+     ]
+    ],
+    "foco": 0,
+    "fuente": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.317,
+     "txt": "Una entrada de cine de"
+    },
+    {
+     "t": 1.317,
+     "d": 1.717,
+     "txt": "diez dólares por una película"
+    },
+    {
+     "t": 3.034,
+     "d": 1.202,
+     "txt": "de dos horas te sale"
+    },
+    {
+     "t": 4.236,
+     "d": 1.374,
+     "txt": "cinco dólares por hora."
+    },
+    {
+     "t": 5.61,
+     "d": 1.259,
+     "txt": "Más de seis veces más"
+    },
+    {
+     "t": 6.87,
+     "d": 0.859,
+     "txt": "caro por hora."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 355.434,
+   "dur": 6.991,
+   "audio": 6.491,
+   "text": "Y si en tu casa lo juegan dos personas, la cuenta se parte al medio: cuarenta centavos por hora para cada uno.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$0,80 por hora",
+      ""
+     ],
+     [
+      "÷ 2 personas",
+      ""
+     ]
+    ],
+    "res": "$0,40 por hora cada uno",
+    "nota": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.936,
+     "txt": "Y si en tu casa"
+    },
+    {
+     "t": 0.936,
+     "d": 1.403,
+     "txt": "lo juegan dos personas,"
+    },
+    {
+     "t": 2.339,
+     "d": 1.286,
+     "txt": "la cuenta se parte al"
+    },
+    {
+     "t": 3.626,
+     "d": 1.988,
+     "txt": "medio: cuarenta centavos por hora"
+    },
+    {
+     "t": 5.614,
+     "d": 0.877,
+     "txt": "para cada uno."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 362.425,
+   "dur": 8.899,
+   "audio": 8.399,
+   "text": "Pero si lo comprás y lo jugás cinco horas, te salió dieciséis dólares por hora. El precio no te dice si algo es caro: te lo dice cuánto lo usás.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$80",
+      ""
+     ],
+     [
+      "÷ 5 horas",
+      ""
+     ]
+    ],
+    "res": "$16 por hora",
+    "nota": "el mismo juego, poco uso"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.216,
+     "txt": "Pero si lo comprás y"
+    },
+    {
+     "t": 1.216,
+     "d": 1.274,
+     "txt": "lo jugás cinco horas,"
+    },
+    {
+     "t": 2.491,
+     "d": 1.796,
+     "txt": "te salió dieciséis dólares por"
+    },
+    {
+     "t": 4.286,
+     "d": 1.274,
+     "txt": "hora. El precio no te"
+    },
+    {
+     "t": 5.561,
+     "d": 1.274,
+     "txt": "dice si algo es caro:"
+    },
+    {
+     "t": 6.835,
+     "d": 1.216,
+     "txt": "te lo dice cuánto lo"
+    },
+    {
+     "t": 8.051,
+     "d": 0.348,
+     "txt": "usás."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 371.324,
+   "dur": 10.598,
+   "audio": 10.098,
+   "text": "Otra cuenta: ¿cuánto te cuesta la ansiedad? Si esperás unos meses y el juego baja, por ejemplo, a sesenta dólares, te ahorrás veinte. Ese es el precio de jugarlo el primer día.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Día 1",
+     "$80"
+    ],
+    "b2": [
+     "Esperando (ejemplo)",
+     "$60"
+    ],
+    "fuente": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.742,
+     "txt": "Otra cuenta:"
+    },
+    {
+     "t": 0.742,
+     "d": 1.769,
+     "txt": "¿cuánto te cuesta la ansiedad?"
+    },
+    {
+     "t": 2.51,
+     "d": 1.369,
+     "txt": "Si esperás unos meses y"
+    },
+    {
+     "t": 3.879,
+     "d": 0.856,
+     "txt": "el juego baja,"
+    },
+    {
+     "t": 4.735,
+     "d": 0.742,
+     "txt": "por ejemplo,"
+    },
+    {
+     "t": 5.477,
+     "d": 1.084,
+     "txt": "a sesenta dólares,"
+    },
+    {
+     "t": 6.561,
+     "d": 1.084,
+     "txt": "te ahorrás veinte."
+    },
+    {
+     "t": 7.645,
+     "d": 1.141,
+     "txt": "Ese es el precio de"
+    },
+    {
+     "t": 8.786,
+     "d": 1.312,
+     "txt": "jugarlo el primer día."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 381.922,
+   "dur": 10.831,
+   "audio": 10.331,
+   "text": "Y una más, para ponerlo en tu presupuesto. Con un ingreso de ochocientos dólares y un treinta por ciento para gustos, tenés doscientos cuarenta por mes. El juego se lleva un tercio.",
+   "vis": {
+    "tipo": "calc",
+    "filas": [
+     [
+      "$800 × 30 % = $240 para gustos",
+      ""
+     ],
+     [
+      "$80 ÷ $240",
+      ""
+     ]
+    ],
+    "res": "1/3 de tus gustos del mes",
+    "nota": "ejemplo ilustrativo"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 0.624,
+     "txt": "Y una más,"
+    },
+    {
+     "t": 0.624,
+     "d": 1.816,
+     "txt": "para ponerlo en tu presupuesto."
+    },
+    {
+     "t": 2.441,
+     "d": 1.703,
+     "txt": "Con un ingreso de ochocientos"
+    },
+    {
+     "t": 4.144,
+     "d": 1.419,
+     "txt": "dólares y un treinta por"
+    },
+    {
+     "t": 5.563,
+     "d": 1.135,
+     "txt": "ciento para gustos,"
+    },
+    {
+     "t": 6.698,
+     "d": 1.987,
+     "txt": "tenés doscientos cuarenta por mes."
+    },
+    {
+     "t": 8.685,
+     "d": 1.192,
+     "txt": "El juego se lleva un"
+    },
+    {
+     "t": 9.877,
+     "d": 0.454,
+     "txt": "tercio."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 392.753,
+   "dur": 5.722,
+   "audio": 5.222,
+   "text": "No está mal comprarlo. Lo que está mal es comprarlo sin saber cuánto de tu mes se lleva.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "LA CLAVE",
+    "texto": "Saber cuánto se lleva",
+    "marca": "antes de comprar"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.349,
+     "txt": "No está mal comprarlo."
+    },
+    {
+     "t": 1.349,
+     "d": 1.115,
+     "txt": "Lo que está mal es"
+    },
+    {
+     "t": 2.464,
+     "d": 1.76,
+     "txt": "comprarlo sin saber cuánto de"
+    },
+    {
+     "t": 4.224,
+     "d": 0.997,
+     "txt": "tu mes se lleva."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 398.474,
+   "dur": 10.862,
+   "audio": 10.362,
+   "text": "Y la trampa clásica: la edición de veinte dólares más. Antes de pagarla, preguntate si vas a usar lo que trae de más. Si no, son veinte dólares que se van sin que te des cuenta.",
+   "vis": {
+    "tipo": "versus",
+    "a": [
+     "Estándar",
+     "$79,99"
+    ],
+    "b2": [
+     "+$20",
+     "¿lo vas a usar?"
+    ],
+    "fuente": ""
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.222,
+     "txt": "Y la trampa clásica:"
+    },
+    {
+     "t": 1.222,
+     "d": 1.688,
+     "txt": "la edición de veinte dólares"
+    },
+    {
+     "t": 2.911,
+     "d": 1.339,
+     "txt": "más. Antes de pagarla,"
+    },
+    {
+     "t": 4.249,
+     "d": 1.455,
+     "txt": "preguntate si vas a usar"
+    },
+    {
+     "t": 5.705,
+     "d": 1.164,
+     "txt": "lo que trae de más."
+    },
+    {
+     "t": 6.869,
+     "d": 0.407,
+     "txt": "Si no,"
+    },
+    {
+     "t": 7.276,
+     "d": 1.513,
+     "txt": "son veinte dólares que se"
+    },
+    {
+     "t": 8.79,
+     "d": 1.106,
+     "txt": "van sin que te des"
+    },
+    {
+     "t": 9.896,
+     "d": 0.466,
+     "txt": "cuenta."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "beat",
+   "start": 409.336,
+   "dur": 9.103,
+   "audio": 8.603,
+   "text": "Esa regla sirve para todo: suscripciones, el gimnasio, el celular. Dividí lo que pagás por lo que lo usás, y vas a ver qué te conviene de verdad.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "La regla del costo por uso",
+    "items": [
+     "Suscripciones",
+     "Gimnasio",
+     "Celular",
+     "Cualquier compra grande"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.591,
+     "txt": "Esa regla sirve para todo:"
+    },
+    {
+     "t": 1.591,
+     "d": 1.65,
+     "txt": "suscripciones, el gimnasio,"
+    },
+    {
+     "t": 3.241,
+     "d": 0.707,
+     "txt": "el celular."
+    },
+    {
+     "t": 3.948,
+     "d": 1.414,
+     "txt": "Dividí lo que pagás por"
+    },
+    {
+     "t": 5.362,
+     "d": 0.943,
+     "txt": "lo que lo usás,"
+    },
+    {
+     "t": 6.305,
+     "d": 0.943,
+     "txt": "y vas a ver qué"
+    },
+    {
+     "t": 7.248,
+     "d": 1.355,
+     "txt": "te conviene de verdad."
+    }
+   ],
+   "cap": "Un cálculo para vos"
+  },
+  {
+   "type": "card",
+   "start": 418.439,
+   "dur": 1.9,
+   "title": "Resumen",
+   "num": 7
+  },
+  {
+   "type": "beat",
+   "start": 420.339,
+   "dur": 13.697,
+   "audio": 13.197,
+   "text": "Y algo más que muestra este lanzamiento: el poder de una marca. El mismo nombre, después de trece años, vende casi cinco veces más en su primer día. La gente no compró solo un juego: compró la confianza en lo que ya conocía.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "EL PODER DE UNA MARCA",
+    "texto": "Confianza",
+    "marca": "se paga en ventas"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.349,
+     "txt": "Y algo más que muestra"
+    },
+    {
+     "t": 1.349,
+     "d": 1.056,
+     "txt": "este lanzamiento:"
+    },
+    {
+     "t": 2.405,
+     "d": 1.349,
+     "txt": "el poder de una marca."
+    },
+    {
+     "t": 3.754,
+     "d": 0.997,
+     "txt": "El mismo nombre,"
+    },
+    {
+     "t": 4.751,
+     "d": 1.349,
+     "txt": "después de trece años,"
+    },
+    {
+     "t": 6.1,
+     "d": 1.584,
+     "txt": "vende casi cinco veces más"
+    },
+    {
+     "t": 7.683,
+     "d": 1.056,
+     "txt": "en su primer día."
+    },
+    {
+     "t": 8.739,
+     "d": 1.408,
+     "txt": "La gente no compró solo"
+    },
+    {
+     "t": 10.147,
+     "d": 0.587,
+     "txt": "un juego:"
+    },
+    {
+     "t": 10.733,
+     "d": 1.525,
+     "txt": "compró la confianza en lo"
+    },
+    {
+     "t": 12.258,
+     "d": 0.938,
+     "txt": "que ya conocía."
+    }
+   ],
+   "cap": "Resumen"
+  },
+  {
+   "type": "beat",
+   "start": 434.036,
+   "dur": 7.742,
+   "audio": 7.242,
+   "text": "Resumen: GTA seis vendió tres mil setecientos noventa millones en un día, más del triple que Endgame en su fin de semana.",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "En 30 segundos",
+    "items": [
+     "$3.790 M en un día",
+     "×3,1 Endgame",
+     "Ventas ≠ lo que cobra la empresa",
+     "El costo real no es oficial",
+     "Lo que se usa mucho sale barato"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.781,
+     "txt": "Resumen: GTA seis vendió tres"
+    },
+    {
+     "t": 1.781,
+     "d": 2.137,
+     "txt": "mil setecientos noventa millones en"
+    },
+    {
+     "t": 3.918,
+     "d": 0.475,
+     "txt": "un día,"
+    },
+    {
+     "t": 4.393,
+     "d": 1.603,
+     "txt": "más del triple que Endgame"
+    },
+    {
+     "t": 5.996,
+     "d": 1.247,
+     "txt": "en su fin de semana."
+    }
+   ],
+   "cap": "Resumen"
+  },
+  {
+   "type": "beat",
+   "start": 441.778,
+   "dur": 10.203,
+   "audio": 9.703,
+   "text": "Esa plata no es toda de Rockstar: ventas no es lo mismo que ingresos. El costo de hacerlo no es oficial. Y para vos, la cuenta que importa es cuánto pagás por hora de uso.",
+   "vis": {
+    "tipo": "titulo",
+    "kicker": "PARA LLEVARTE",
+    "texto": "Costo ÷ uso",
+    "marca": "la cuenta que importa"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.185,
+     "txt": "Esa plata no es toda"
+    },
+    {
+     "t": 1.185,
+     "d": 0.733,
+     "txt": "de Rockstar:"
+    },
+    {
+     "t": 1.918,
+     "d": 1.241,
+     "txt": "ventas no es lo mismo"
+    },
+    {
+     "t": 3.159,
+     "d": 0.79,
+     "txt": "que ingresos."
+    },
+    {
+     "t": 3.949,
+     "d": 1.297,
+     "txt": "El costo de hacerlo no"
+    },
+    {
+     "t": 5.246,
+     "d": 0.677,
+     "txt": "es oficial."
+    },
+    {
+     "t": 5.923,
+     "d": 0.677,
+     "txt": "Y para vos,"
+    },
+    {
+     "t": 6.6,
+     "d": 1.41,
+     "txt": "la cuenta que importa es"
+    },
+    {
+     "t": 8.011,
+     "d": 1.41,
+     "txt": "cuánto pagás por hora de"
+    },
+    {
+     "t": 9.421,
+     "d": 0.282,
+     "txt": "uso."
+    }
+   ],
+   "cap": "Resumen"
+  },
+  {
+   "type": "beat",
+   "start": 451.981,
+   "dur": 10.119,
+   "audio": 9.619,
+   "text": "Y la próxima vez que veas un número gigante en las noticias, hacete tres preguntas: ¿quién lo dice?, ¿es venta o es ganancia?, ¿y cuánto de eso llega de verdad a alguien?",
+   "vis": {
+    "tipo": "lista",
+    "titulo": "Tres preguntas ante un número viral",
+    "items": [
+     "¿Quién lo dice?",
+     "¿Es venta o es ganancia?",
+     "¿Cuánto llega de verdad?"
+    ]
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.181,
+     "txt": "Y la próxima vez que"
+    },
+    {
+     "t": 1.181,
+     "d": 1.463,
+     "txt": "veas un número gigante en"
+    },
+    {
+     "t": 2.644,
+     "d": 0.788,
+     "txt": "las noticias,"
+    },
+    {
+     "t": 3.431,
+     "d": 1.294,
+     "txt": "hacete tres preguntas:"
+    },
+    {
+     "t": 4.725,
+     "d": 0.956,
+     "txt": "¿quién lo dice?,"
+    },
+    {
+     "t": 5.681,
+     "d": 1.463,
+     "txt": "¿es venta o es ganancia?,"
+    },
+    {
+     "t": 7.144,
+     "d": 1.294,
+     "txt": "¿y cuánto de eso llega"
+    },
+    {
+     "t": 8.438,
+     "d": 1.181,
+     "txt": "de verdad a alguien?"
+    }
+   ],
+   "cap": "Resumen"
+  },
+  {
+   "type": "beat",
+   "start": 462.1,
+   "dur": 10.573,
+   "audio": 10.073,
+   "text": "Contame en los comentarios: ¿lo compraste o lo vas a esperar en oferta? ¿Y cuántas horas pensás meterle? Si te sirvió, suscribite: acá contamos la plata detrás de todo.",
+   "vis": {
+    "tipo": "pregunta",
+    "texto": "¿Lo compraste?",
+    "sub": "contame en los comentarios"
+   },
+   "subs": [
+    {
+     "t": 0.0,
+     "d": 1.669,
+     "txt": "Contame en los comentarios:"
+    },
+    {
+     "t": 1.669,
+     "d": 1.371,
+     "txt": "¿lo compraste o lo vas"
+    },
+    {
+     "t": 3.04,
+     "d": 1.252,
+     "txt": "a esperar en oferta?"
+    },
+    {
+     "t": 4.291,
+     "d": 1.967,
+     "txt": "¿Y cuántas horas pensás meterle?"
+    },
+    {
+     "t": 6.258,
+     "d": 0.834,
+     "txt": "Si te sirvió,"
+    },
+    {
+     "t": 7.093,
+     "d": 2.027,
+     "txt": "suscribite: acá contamos la plata"
+    },
+    {
+     "t": 9.119,
+     "d": 0.954,
+     "txt": "detrás de todo."
+    }
+   ],
+   "cap": "Resumen"
+  },
+  {
+   "type": "outro",
+   "start": 472.673,
+   "dur": 12.0
+  }
+ ],
+ "chapters": [
+  {
+   "t": 0.25,
+   "title": "El récord"
+  },
+  {
+   "t": 81.6,
+   "title": "¿Cuántas copias son?"
+  },
+  {
+   "t": 166.6,
+   "title": "¿A dónde va cada dólar?"
+  },
+  {
+   "t": 247.13,
+   "title": "Lo que nadie sabe"
+  },
+  {
+   "t": 277.72,
+   "title": "El negocio que dura años"
+  },
+  {
+   "t": 333.74,
+   "title": "Un cálculo para vos"
+  },
+  {
+   "t": 418.44,
+   "title": "Resumen"
+  }
+ ],
+ "descripcion": "GTA VI vendió 3.790 millones de dólares en su primer día, según Take-Two. Pero no toda esa plata es de Rockstar. En este video: el récord en números, cuántas copias son, a dónde va cada dólar, lo que nadie sabe del costo y un cálculo que te sirve a vos.\n\n⏱️ Capítulos\n00:00 El récord\n01:21 ¿Cuántas copias son?\n02:46 ¿A dónde va cada dólar?\n04:07 Lo que nadie sabe\n04:37 El negocio que dura años\n05:33 Un cálculo para vos\n06:58 Resumen\n\n📺 Moni Finanzas: la plata detrás de todo. Videos nuevos cuatro veces por semana y shorts todos los días.\n\n📚 Fuentes y supuestos:\n• Take-Two Interactive, comunicado del 20/11/2026: USD 3.790 M en ventas minoristas el primer día (estimación de la empresa, hasta el cierre del 19/11) y 32,5 M de unidades vendidas antes del lanzamiento.\n• Precio: edición estándar USD 79,99 y Ultimate USD 99,99 (anuncio de Take-Two; cobertura de TechRadar y Complex).\n• GTA V (2013): más de USD 800 M el primer día y USD 1.000 M en tres días (comunicados de Take-Two, septiembre de 2013; GameSpot).\n• GTA V: más de 230 M de unidades colocadas; la saga, casi 475 M (Take-Two, resultados del primer trimestre fiscal 2027, agosto de 2026).\n• Avengers: Endgame, estreno mundial de abril de 2019: USD 1.209 M (The Hollywood Reporter).\n• Alinea Analytics, 27/11/2026: estimación de 53 M de copias y unos USD 4.700 M en la primera semana (estimación de un analista, no dato oficial).\n• Fecha de salida: 19/11/2026, después de más de un retraso (Take-Two).\n• Comisión habitual de las tiendas digitales de consola: 30 % (cobertura de Microsoft y Sony; puede variar por acuerdo).\n• GTA Online: la compra de dinero virtual con dinero real (Shark Cards) es un modelo público de Rockstar.\n• Forbes, deportistas mejor pagados 2026: Messi USD 140 M. INDEC, censo 2022: unos 46 M de habitantes en la Argentina.\n• Cálculos propios: 3.790 M / 24 = 158 M por hora; 79,99 × 30 % = 24; 5 × 52 = 260; 800 × 30 % = 240; 80 / 240 = 1/3; 3.790 M / 86.400 s = USD 43.866 por segundo; 3.790 / 1.209 = 3,1; 3.790 / 800 = 4,7; 3.790 M / 79,99 = 47 M de copias si todas fueran estándar; 80 / 100 h = 0,80 por hora; 0,80 / 2 = 0,40; 10 / 2 h = 5 por hora (ejemplos ilustrativos).\n\nContenido educativo. No es asesoramiento financiero. Voz y animaciones creadas con herramientas digitales.\n\n#finanzaspersonales #educacionfinanciera #monifinanzas"
+}

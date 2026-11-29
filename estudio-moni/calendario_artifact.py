@@ -77,6 +77,29 @@ for it in items:
     it.update(EXTRA.get(it["id"], {}))
     if it.get("grupo") == "tanda 2":
         it["lista"] = {"Plata de famosos": "Plata de famosos", "Trucos de precios": "Trucos de precios"}.get(it["nicho"], "Gastos hormiga (Shorts)")
+# Videos largos explicativos (sin personajes) del formato nuevo: explica/out/timeline/<slug>.json
+import glob
+for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.json"))):
+    tl = json.load(open(f, encoding="utf-8")); M = tl["meta"]; slug = tl["slug"]; h = M["hora"]
+    th = os.path.join(HERE, "explica", "out", "thumbs", f"{slug}.jpg")
+    if os.path.exists(th):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", th, "-q:v", "3", os.path.join(OUT, "mini", f"x_{slug}.jpg")], check=True)
+    hm = lambda d: f"{int(h[:2]) - d:02d}{h[2:]}"
+    it = dict(id=f"x_{slug}", tipo="largo", fecha=M["fecha"], hora=h, hora_mx=hm(3), hora_co=hm(2), titulo=M["titulo"], alt="",
+              descripcion=tl["descripcion"], etiquetas=M["tags"], lista="La plata detrás de todo", shorts_rel=[],
+              duracion=f"{int(tl['total'] // 60)}:{int(tl['total'] % 60):02d}", archivo=f"{slug}.mp4", subtitulos="",
+              thumbs=[f"mini/x_{slug}.jpg"] if os.path.exists(th) else [], categoria=CATEGORIA, n=M["n"],
+              comentario="¿Lo compraste o lo vas a esperar en oferta? Te leo 👇", aviso="Formato nuevo: sin personajes y con una sola miniatura.")
+    if f"largo_{slug}" in assets:
+        it.update(assets[f"largo_{slug}"])
+    items.append(it)
+    if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 16:00
+        items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="16:00", hora_mx="13:00", hora_co="14:00",
+                          titulo=M["miniatura"]["top"] + ": " + M["miniatura"]["big"] + " " + M["miniatura"]["sub"].lower() + " 🎮",
+                          descripcion=M["descripcion_intro"] + "\n\nVideo completo en el canal.\n\nContenido educativo, no es asesoramiento financiero.\n\n#shorts #finanzas",
+                          comentario="El video completo ya está en el canal 👆", archivo=f"{slug}_short.mp4", grupo="del video largo", nicho="",
+                          provisorio=False, video=assets[f"short_{slug}"], formato="Del video largo", categoria=CATEGORIA,
+                          etiquetas=M["tags"], lista="La plata detrás de todo", relacionado=M["titulo"]))
 # Fechas movidas por el plan del 29/11 (4 largos por semana): n → (fecha, hora AR)
 MOVIDOS = {15: ("2026-11-30", "18:00")}
 for it in items:
