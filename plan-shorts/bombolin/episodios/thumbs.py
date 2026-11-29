@@ -174,7 +174,7 @@ T4 = {
     4: dict(star="ZUMBI", obj="flag", bg=("violeta", "azul", "rojo"), pair=("ZUMBI", "ABU"), q="ABU",
             obj3="medal", w1=("¡A", "CORRER!"), w2="¡YA!", w3=("¿QUIÉN", "GANA?"),
             e1=("READY,", "GO!"), e2="GO!", e3=("WHO", "WINS?")),
-    5: dict(star="TOTO", obj="🪥", bg=("azul", "violeta", "magenta"), pair=("TOTO", "PIPO"), q="PIPO",
+    5: dict(star="TOTO", obj="toothbrush", bg=("azul", "violeta", "magenta"), pair=("TOTO", "PIPO"), q="PIPO",
             w1=("¿Y MI", "CEPILLO?"), w2="¿DÓNDE?", w3=("¿DÓNDE", "ESTÁ?"),
             e1=("MY", "TOOTHBRUSH?"), e2="WHERE?", e3=("WHERE", "IS IT?")),
     6: dict(star="PIPO", obj="🐧", bg=("magenta", "cian", "naranja"), pair=("PIPO", "ZUMBI"), q="ZUMBI",
