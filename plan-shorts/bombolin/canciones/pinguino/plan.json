@@ -1,0 +1,20 @@
+{"composition_plan": {
+ "positive_global_styles": ["children's song", "preschool cartoon theme", "cheerful", "cozy winter", "sleigh bells", "ukulele", "glockenspiel", "hand claps", "soft drums", "bright warm female lead vocal", "playful kids-style backing vocals", "Latin American Spanish lyrics", "108 bpm", "major key"],
+ "negative_global_styles": ["sad", "dark", "aggressive", "distorted", "rap", "heavy bass", "explicit", "christmas carol"],
+ "sections": [
+  {"section_name": "Intro", "positive_local_styles": ["sleigh bells", "wind whoosh", "light"], "negative_local_styles": [], "duration_ms": 6000, "lines": []},
+  {"section_name": "Verse 1", "positive_local_styles": ["storytelling", "gentle"], "negative_local_styles": [], "duration_ms": 16000,
+   "lines": ["Cae la nieve, todo es blanco,", "brr, brr, brr, ¡qué frío hace!", "Los pingüinos se acurrucan,", "¡todos juntos, apretaditos!"]},
+  {"section_name": "Chorus", "positive_local_styles": ["catchy", "sing-along", "claps", "waddle rhythm"], "negative_local_styles": [], "duration_ms": 16000,
+   "lines": ["¡Abrazo de pingüino, abrazo de verdad!", "¡Uno afuera, otro adentro, nos vamos a turnar!", "Si compartimos el lugar,", "¡nadie tiene frío ya!"]},
+  {"section_name": "Verse 2", "positive_local_styles": ["playful", "a bit softer"], "negative_local_styles": [], "duration_ms": 16000,
+   "lines": ["Traje el trineo, ¿quién va primero?", "¡Primero vos y después yo!", "Esperar también es lindo,", "¡wiii, qué divertido!"]},
+  {"section_name": "Chorus", "positive_local_styles": ["catchy", "sing-along", "claps", "bigger"], "negative_local_styles": [], "duration_ms": 16000,
+   "lines": ["¡Abrazo de pingüino, abrazo de verdad!", "¡Uno afuera, otro adentro, nos vamos a turnar!", "Si compartimos el lugar,", "¡nadie tiene frío ya!"]},
+  {"section_name": "Bridge", "positive_local_styles": ["call and response", "waddle", "fun"], "negative_local_styles": [], "duration_ms": 12000,
+   "lines": ["Caminamos como pingüinos: ¡tip, tap, tip!", "Movemos las aletas: ¡flap, flap, flap!"]},
+  {"section_name": "Final Chorus", "positive_local_styles": ["joyful", "everyone sings", "key change"], "negative_local_styles": [], "duration_ms": 16000,
+   "lines": ["¡Abrazo de pingüino, abrazo de verdad!", "¡Uno afuera, otro adentro, nos vamos a turnar!", "Si compartimos el lugar,", "¡nadie tiene frío ya!"]},
+  {"section_name": "Outro", "positive_local_styles": ["happy ending", "spoken-sung tag"], "negative_local_styles": [], "duration_ms": 7000,
+   "lines": ["¡Un, dos, tres, a descubrir otra vez!"]}
+ ]}}

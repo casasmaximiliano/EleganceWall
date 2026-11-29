@@ -135,7 +135,7 @@ EXTRA = {
    ("LULA", "Yo hago la música.")])),
  (2, ("room", ["🎵", "🎹"], "PIPO LULA:calm ZUMBI", [
    ("LULA", "Ensayemos la canción del cumpleaños. ¡Despacito, que Abu no escuche!"),
-   ("ALL", "¡Que los cumpla feliz, Abu Tortu, que los cumpla feliz!"),
+   ("ALL", "¡Feliz, feliz, feliz cumple, Abu Tortu!"),
    ("ZUMBI", "¡Shhh! ¡Más bajito!")])),
  (4, ("room", ["🍓", "🍌"], "PIPO LULA:happy TOTO", [
    ("PIPO", "La torta nueva es de frutas: frutillas, bananas y uvas."),

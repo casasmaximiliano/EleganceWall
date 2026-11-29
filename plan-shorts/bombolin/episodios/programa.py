@@ -44,11 +44,12 @@ LABEL = {"B": ("💡", "¿Sabías qué?"), "F": ("🎸", "¡Hora de cantar!"), "
 # letra karaoke; las rimas habladas de la biblioteca («F») ya no entran en el programa.
 PATTERN = [("B", 1), ("SONG", 1), ("E", 2), ("C", 2), ("OTRA", 1), ("E", 2), ("C", 2), ("B", 2), ("SONG", 1), ("E", 2),
            ("C", 2), ("B", 2), ("E", 2)]
-SONG_LIST = ["plic", "correr", "cepillo"]
-SONG_DAY = {4: ["correr", "plic"], 5: ["cepillo", "correr"]}  # el día de cada historia abre con su canción
+SONG_LIST = ["plic", "correr", "cepillo", "pinguino", "cumple"]
+SONG_DAY = {4: ["correr", "plic"], 5: ["cepillo", "correr"], 6: ["pinguino", "plic"], 7: ["cumple", "cepillo"]}  # el día de cada historia abre con su canción
 # Renglones de la historia que se cantan con la canción de verdad: texto → (canción, primer renglón, último renglón)
 SUNG = {"¡Plic, plic, ploc, llueve despacito, plic, plic, ploc, ya sale el solcito!": ("plic", 0, 1),
-        "Arriba, abajo, chiki-chiki-brilla, dos minutos, ¡sí!, mañana y noche, ¡sí!": ("cepillo", 4, 5)}
+        "Arriba, abajo, chiki-chiki-brilla, dos minutos, ¡sí!, mañana y noche, ¡sí!": ("cepillo", 4, 5),
+        "¡Feliz, feliz, feliz cumple, Abu Tortu!": ("cumple", 4, 4)}
 
 
 def day_songs(n):

@@ -100,10 +100,43 @@ ESCENAS_CEPILLO = {
                                                          dict(mode="sparkle", who="PIPO")])],
 }
 
+# «¡Abrazo de pingüino!» (día 6, nieve)
+ESCENAS_PINGUINO = {
+    "Intro": [("snow", "PIPO ZUMBI", [dict(sp="snowflake", em="❄", mode="rise", n=8)])],
+    "Verse 1": [("snow", "PIPO ZUMBI TOTO", [dict(sp="snowflake", em="❄", mode="rise", n=8)]),
+                ("snow", "PIPO G:Pingüino", [dict(sp="snowman", em="⛄", mode="ground", x=0.85, size=0.4, back=True)])],
+    "Chorus": [("snow", "PIPO ZUMBI TOTO G:Pingüino", [dict(sp="heart", em="💛", mode="sky", x=0.5, y=0.2, size=0.14)]),
+               ("snow", "PIPO TOTO LULA:happy G:Pingüino", [dict(sp="snowman", em="⛄", mode="ground", x=0.88, size=0.4, back=True)])],
+    "Verse 2": [("snow", "PIPO TOTO ZUMBI", [dict(sp="sled", em="🛷", mode="ground", x=0.5, size=0.16)]),
+                ("snow", "PIPO TOTO", [dict(sp="sled", em="🛷", mode="ground", x=0.5, size=0.16)])],
+    "Bridge": [("snow", "PIPO G:Pingüino", [dict(sp="snowflake", em="❄", mode="rise", n=6)]),
+               ("snow", "TOTO G:Pingüino", [])],
+    "Final Chorus": [("snow", "PIPO TOTO LULA:happy ZUMBI G:Pingüino", [dict(sp="heart", em="💛", mode="sky", x=0.5, y=0.2, size=0.14)])],
+    "Outro": [("snow", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="snowman", em="⛄", mode="ground", x=0.88, size=0.4, back=True)])],
+}
+
+# «¡Feliz cumple, Abu Tortu!» (día 7, fiesta sorpresa)
+ESCENAS_CUMPLE = {
+    "Intro": [("room", "PIPO TOTO", [dict(sp="balloon", em="🎈", mode="ground", x=0.1, size=0.3, back=True)])],
+    "Verse 1": [("room", "PIPO TOTO ZUMBI", [dict(sp="balloon", em="🎈", mode="ground", x=0.1, size=0.3, back=True)]),
+                ("room", "PIPO LULA:happy TOTO", [dict(sp="fruit_cake", em="🎂", mode="ground", x=0.5, size=0.18)])],
+    "Chorus": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2),
+                                                          dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)]),
+               ("room", "PIPO ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2)])],
+    "Verse 2": [("room", "PIPO ZUMBI", [dict(sp="painted_stone", em="🪨", mode="on", who="ZUMBI", at=(0.0, 0.6), w=0.5)]),
+                ("room", "ZUMBI ABU", [dict(sp="painted_stone", em="🪨", mode="on", who="ABU", at=(0.3, 0.45), w=0.25)])],
+    "Bridge": [("room", "PIPO TOTO ABU", [dict(mode="sparkle", who="ABU")])],
+    "Final Chorus": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2),
+                                                                dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)])],
+    "Outro": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="blue_balloons", em="💙", mode="ground", x=0.88, size=0.35, back=True)])],
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     "correr": dict(escenas=ESCENAS_CORRER, bpm=124, titulo="¡A CORRER!", nombre="¡A correr!"),
     "cepillo": dict(escenas=ESCENAS_CEPILLO, bpm=116, titulo="¡CHIKI-CHIKI-BRILLA!", nombre="Chiki-chiki-brilla"),
+    "pinguino": dict(escenas=ESCENAS_PINGUINO, bpm=108, titulo="¡ABRAZO DE PINGÜINO!", nombre="¡Abrazo de pingüino!"),
+    "cumple": dict(escenas=ESCENAS_CUMPLE, bpm=116, titulo="¡FELIZ CUMPLE!", nombre="¡Feliz cumple, Abu Tortu!"),
 }
 
 

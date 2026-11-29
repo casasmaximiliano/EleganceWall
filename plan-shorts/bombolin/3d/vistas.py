@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room bath meadow night show (show = escenario con telón, tarima y foco).
+Temas: room bath meadow night show snow (show = escenario con telón, tarima y foco).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -489,6 +489,81 @@ def show_extra():
         rod((s * 11.5, 11.25, 1.12), (s * 13.1, 11.25, 1.12), 0.05, mat("goldtrim", (255, 200, 60), 0.25, emis=0.4))
 
 
+LOMA = dict(c=(7.8, 6.6), alto=1.6, sigma=1.8)  # loma para tirarse en trineo (campana de Gauss)
+
+
+def loma_z(x, y):
+    (cx, cy), h, sg = LOMA["c"], LOMA["alto"], LOMA["sigma"]
+    return h * math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sg * sg))
+
+
+def snow_extra():
+    """Nieve para el mundo 3D: saca el muñeco ya armado (la historia lo arma), los copos fijos (el motor los anima)
+    y el montón que queda debajo de la loma; agrega la loma de trineo con huellas y banderita, y decorado a los
+    costados (pinos, lomas, montañas, piso grande y nubes) para las vistas izq y der."""
+    for o in list(bpy.data.objects):
+        if o.type not in ("MESH",) or not o.material_slots or not o.material_slots[0].material:
+            continue
+        n, (x, y, z) = o.material_slots[0].material.name, o.location
+        if math.hypot(x - 4.4, y - 3.8) < 1.7 and z < 4.2:  # muñeco de nieve
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif n.startswith("flake"):
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif n.startswith("snowpile") and math.hypot(x - 9.8, y - 5.5) < 1.2:
+            bpy.data.objects.remove(o, do_unlink=True)
+    W = mat("snowg", (236, 243, 255), 0.65)
+    # la loma: malla con forma de campana, apenas hundida en los bordes para que se funda con el piso
+    (cx, cy) = LOMA["c"]
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=90, y_subdivisions=90, size=14, location=(cx, cy, 0))
+    g = bpy.context.object
+    for v in g.data.vertices:
+        x, y = v.co.x + cx, v.co.y + cy
+        v.co.z = loma_z(x, y) - 0.25 * (1 - math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * 1.8 ** 2)))
+    bpy.ops.object.shade_smooth()
+    g.data.materials.append(W)
+    # huellas de trineo bajando hacia abajo_loma
+    TR = mat("sledtrack", (205, 222, 250), 0.6)
+    (bx, by) = (5.2, 3.2)
+    for off in (-0.32, 0.32):
+        for k in range(40):
+            t = k / 39
+            x = cx + (bx - cx) * t + off * 0.78
+            y = cy + (by - cy) * t - off * 0.62
+            o = sph((x, y, loma_z(x, y) + 0.005), (0.09, 0.09, 0.02), TR, seg=10)
+    # banderita roja arriba de la loma
+    fx, fy = cx + 0.9, cy + 0.8
+    fz = loma_z(fx, fy)
+    cyl((fx, fy, fz + 0.8), 0.04, 1.7, mat("flagpole", (255, 255, 255), 0.4))
+    flat([(0, 0), (0.6, -0.17), (0, -0.34)], mat("flagred", (235, 60, 70), 0.6), (fx + 0.02, fy, fz + 1.62), 0.02)
+    # piso grande, lomas y montañas a los costados, pinos y nubes (fuera de la vista general)
+    cyl((0, 0, -0.4), 160, 0.5, W, v=96)
+    for (x, y, sx, sz, c) in [(-46, 20, 16, 9, (225, 235, 255)), (-44, -2, 14, 7, (232, 240, 255)),
+                              (-40, -22, 14, 6, (225, 235, 255)), (-34, 8, 10, 4.5, (240, 246, 255)),
+                              (46, 20, 16, 9, (215, 228, 252)), (44, -2, 14, 7, (225, 235, 255)),
+                              (40, -22, 14, 6, (232, 240, 255)), (-30, 46, 20, 8, (225, 235, 255)), (30, 46, 20, 8, (225, 235, 255))]:
+        sph((x, y, -1), (6, sx, sz) if abs(x) > abs(y) else (sx, 6, sz), mat("hill" + str(c), c, 0.8), seg=48)
+    for (x, y, r, h, c) in [(-60, 10, 14, 18, (175, 195, 240)), (60, 14, 15, 19, (160, 180, 235)),
+                            (-58, -18, 12, 15, (160, 180, 235)), (58, -16, 12, 16, (175, 195, 240))]:
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r, radius2=0, depth=h, location=(x, y, h / 2 - 2))
+        o = bpy.context.object
+        bpy.ops.object.shade_smooth()
+        o.data.materials.append(mat(f"mount{c}", c, 0.9))
+        f = 0.32
+        cone((x, y, h - 2 - f * h / 2 + 0.2), r * f * 1.06, 0.0, f * h * 1.04, mat("mcap(250, 252, 255)", (250, 252, 255), 0.7))
+    for (x, y, sc, gc) in [(-17, 3, 1.3, (45, 150, 100)), (-21, 11, 1.5, (55, 160, 95)), (-16, -5, 1.1, (60, 165, 100)),
+                           (-25, -2, 1.4, (40, 140, 105)), (17, 1, 1.2, (50, 155, 110)), (21, 9, 1.5, (45, 145, 105)),
+                           (16, -6, 1.1, (55, 155, 95)), (25, -1, 1.4, (60, 165, 105)), (-30, 18, 1.6, (45, 150, 100)),
+                           (30, 17, 1.6, (55, 160, 95)), (-19, -10, 1.2, (50, 150, 110)), (19, -11, 1.2, (45, 150, 100))]:
+        S.snowy_pine(x, y, sc, gc)
+    S.snow_piles([(-13.5, -2, 1.2), (13.5, -1.5, 1.1), (-12.5, 6, 1.0), (12.0, 4.0, 0.9)], mat("snowpile", (250, 252, 255), 0.6))
+    S.clouds(seed=9, z=8)
+    mb = [o for o in bpy.data.objects if o.type == "META"][-1]
+    mb.rotation_euler = (0, 0, math.radians(70))
+    S.clouds(seed=10, z=8)
+    mb = [o for o in bpy.data.objects if o.type == "META"][-1]
+    mb.rotation_euler = (0, 0, math.radians(-70))
+
+
 def ellipse_front(cx, cy, rx, ry, n=13):
     """Puntos del borde de la tarima (elipse) de derecha a izquierda pasando por adelante."""
     pts = []
@@ -691,6 +766,36 @@ TEMAS["show"] = dict(
              "escalera": (0, 3.9), "escalon_1": (0, 4.8), "escalon_2": (0, 5.3)},
     lugares_z={"tarima": 0.6, "tarima_izq": 0.6, "tarima_der": 0.6, "escalon_1": 0.2, "escalon_2": 0.4},
 )
+TEMAS["snow"] = dict(
+    build=lambda: (S.snow(False), snow_extra()), sun="snow", near=0.1, far=120.0,
+    vistas={
+        "general": GENERAL,
+        "izq": dict(loc=(4.0, -8.5, 2.4), target=(-8.0, 9.0, 1.2), lens=32),
+        "der": dict(loc=(-4.0, -8.5, 2.4), target=(8.5, 8.0, 1.3), lens=32),
+        # la loma del trineo de cerca (con el laguito y el tobogán de los pingüinos atrás)
+        "detalle": dict(loc=(1.8, -1.2, 2.3), target=(7.8, 7.4, 1.2), lens=32),
+    },
+    caminable=R((-14, -6), (14, -6), (14, 20), (-14, 20)),
+    # la loma es caminable: la altura del piso ahí es «relieve» (campana de Gauss); los lugares sobre ella traen lugares_z
+    relieve=[dict(tipo="gauss", c=list(LOMA["c"]), alto=LOMA["alto"], sigma=LOMA["sigma"])],
+    obstaculos=[dict(c=[-6.5, 11.5], r=2.3, nombre="iglú"), dict(rect=[-7.4, 8.6, -5.6, 10.0], nombre="entrada del iglú"),
+                dict(c=[11.4, 14.1], r=2.1, nombre="tobogán"), dict(c=[-4.6, 3.0], r=0.9, nombre="trineo", alto=0.6),
+                dict(c=[-4.2, 6.2], r=0.35, nombre="casita de pájaros"), dict(c=[-2.6, 8.5], r=0.6, nombre="arbolito"),
+                dict(c=[-6.5, 1.5], r=1.2, nombre="montón", alto=0.55), dict(c=[6.8, 2.0], r=1.0, nombre="montón", alto=0.45),
+                dict(c=[-9.5, 5.5], r=1.4, nombre="montón", alto=0.7), dict(c=[3.6, 8.5], r=0.8, nombre="montón", alto=0.36),
+                dict(c=[-3.2, 12.5], r=0.9, nombre="montón", alto=0.4)]
+               + [dict(c=[x, y], r=0.6, nombre="cerca", alto=1.1) for (x, y) in [(-4.8, 4.0), (-5.96, 4.79), (-7.12, 5.58), (-8.28, 6.37), (-9.44, 7.16), (-10.6, 7.95)]]
+               + [dict(c=[x, y], r=1.0 * sc, nombre="pino") for (x, y, sc) in
+                  [(-7.5, 7, 1.0), (13.0, 9.0, 1.15), (-11, 13, 1.35), (15.0, 13, 1.2), (-4, 21, 1.0), (5, 23, 0.95),
+                   (-9.3, 9.5, 0.7), (2.8, 17.5, 0.75)]],
+    lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.2, 0.2), "derecha": (3.5, 0.5), "fondo": (0.8, 14.0),
+             "arriba_loma": (7.8, 6.6), "mitad_loma": (6.5, 4.9), "abajo_loma": (5.2, 3.2), "muneco": (2.6, 5.4),
+             "lago": (8.0, 11.9), "orilla_lago": (5.6, 10.3), "iglu": (-6.5, 8.0), "trineo": (-3.5, 2.4),
+             "casita_pajaros": (-3.6, 5.6), "detras_monton": (6.9, 3.2), "tobogan": (8.6, 10.6)},
+    lugares_z={"arriba_loma": round(1.6, 3), "mitad_loma": 0.0, "abajo_loma": 0.0, "lago": 0.1},
+)
+for _k in ("arriba_loma", "mitad_loma", "abajo_loma", "detras_monton"):
+    TEMAS["snow"]["lugares_z"][_k] = round(loma_z(*TEMAS["snow"]["lugares"][_k]), 3)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 
@@ -788,7 +893,7 @@ def view_json(tema, vista, cfg, vc):
             "near": cfg["near"], "far": cfg["far"], "piso_z": 0.0,
             "caminable": [[round(x, 3), round(y, 3)] for x, y in poly],
             "caminable_mundo": cfg["caminable"],
-            "lugares": lug, "lugares_visibles": vis, "lugares_z": cfg.get("lugares_z", {}),
+            "lugares": lug, "lugares_visibles": vis, "lugares_z": cfg.get("lugares_z", {}), "relieve": cfg.get("relieve", []),
             "obstaculos": cfg.get("obstaculos", []),
             "alto_personajes": alto, "vuelo": vuelo}
 
