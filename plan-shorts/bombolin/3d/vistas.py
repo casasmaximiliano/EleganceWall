@@ -293,6 +293,29 @@ def room_extra():
 
 
 def bath_extra():
+    # el canasto de la ropa se corre hacia adentro para que no quede cortado
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith(("basket", "laundry")):
+            o.location.x -= 0.5
+            o.location.y -= 0.4
+    # alfombra de baño ovalada en el centro y juguetes en el piso (patito, barquito y pelota)
+    o = cyl((0, 2.4, 0.03), 1.0, 0.05, mat("cmat", (255, 170, 205), 0.95), v=64)
+    o.scale = (2.3, 1.4, 1)
+    torus((0, 2.4, 0.06), 1.0, 0.07, mat("cmatrim", (255, 255, 255), 0.95), sc=(2.3, 1.4, 0.5))
+    for k in range(9):
+        a = k * 2 * math.pi / 9
+        sph((1.3 * math.cos(a), 2.4 + 0.75 * math.sin(a), 0.07), (0.16, 0.16, 0.04), mat("cmatdot", (255, 235, 245), 0.9), seg=12)
+    S.rubber_duck(-2.4, 0.5, 0.0, 0.9)
+    o = cube((1.0, 1.0, 0.17), (0.42, 0.18, 0.15), mat("boat", (90, 160, 255), 0.4), 0.1)
+    o.rotation_euler = (0, 0, 0.4)
+    rod((1.0, 1.0, 0.3), (1.0, 1.0, 0.85), 0.03, mat("mast", (255, 255, 255), 0.5), v=8)
+    f = flat([(0, 0), (0.36, 0), (0, 0.45)], mat("sail", (255, 90, 90), 0.6), (1.02, 1.0, 0.36), 0.02)
+    f.rotation_euler = (0, 0, 0.4)
+    sph((-1.1, 3.9, 0.32), (0.32,) * 3, mat("bball", (120, 200, 255), 0.4))
+    for k in range(3):
+        rod((-1.1 + 0.32 * math.cos(k * 2.1), 3.9, 0.0), (-1.1 + 0.32 * math.cos(k * 2.1 + 1), 3.9, 0.64), 0.03,
+            mat("ballstripe2", (255, 230, 90)), v=6)
     # pared izquierda: puerta, inodoro con tapa, portarrollos y percha con bata
     door(-10.72, -0.6, 1, (255, 200, 120))
     TX, TY = -10.05, 4.0
@@ -435,14 +458,18 @@ TEMAS = {
                     (-8.9, 2.9), (-10.5, 2.9)),
         obstaculos=[dict(rect=[7.6, -3.7, 10.8, 1.7], nombre="bañera"), dict(rect=[-6.5, 7.3, -3.9, 8.8], nombre="lavatorio"),
                     dict(rect=[-10.8, 3.1, -9.0, 4.9], nombre="inodoro"), dict(c=[-9.4, 6.6], r=1.0, nombre="planta"),
-                    dict(c=[8.6, 6.4], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito"),
-                    dict(c=[2.4, 4.6], r=0.6, nombre="taburete", alto=0.95)],
+                    dict(c=[8.1, 6.0], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito"),
+                    dict(c=[2.4, 4.6], r=0.6, nombre="taburete", alto=0.95),
+                    dict(c=[-2.4, 0.5], r=0.35, nombre="patito", alto=0.6), dict(c=[1.0, 1.0], r=0.45, nombre="barquito", alto=0.85),
+                    dict(c=[-1.1, 3.9], r=0.35, nombre="pelota", alto=0.64)],
         lugares={"centro": (0, 1.5), "frente": (0, -2.6), "lavabo": (-5.2, 5.6), "espejo": (-5.2, 5.6),
                  "banquito": (-5.2, 5.6), "banera": (6.6, -1.0), "bañera": (6.6, -1.0), "bañera_centro": (0, 2.0),
-                 "inodoro": (-8.2, 4.0), "puerta": (-9.6, -0.6), "toallero": (7.9, 7.4), "toalla": (7.9, 7.4),
-                 "ventana": (0, 7.6), "estante": (4.1, 7.6), "canasto": (7.4, 5.0), "alfombra": (-4.6, 5.0),
+                 "inodoro": (-8.2, 4.0), "puerta": (-9.6, -0.6), "toallero": (7.2, 7.4), "toalla": (7.2, 7.4),
+                 "ventana": (0, 7.6), "estante": (4.1, 7.6), "canasto": (7.0, 4.7), "alfombra": (-4.6, 5.0),
                  "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6),
-                 "taburete": (2.4, 3.4), "detras_taburete": (2.4, 5.7)},
+                 "taburete": (2.4, 3.4), "detras_taburete": (2.4, 5.7), "dentro_banera": (9.2, -1.0)},
+        # altura de los pies sobre el piso en lugares elevados (dentro de la bañera: tapado de la cintura para abajo)
+        lugares_z={"dentro_banera": 0.5},
     ),
     "meadow": dict(
         build=lambda: (S.meadow(False), meadow_extra()), sun="meadow", near=0.1, far=120.0,
@@ -548,7 +575,15 @@ def view_json(tema, vista, cfg, vc):
                 cam.halfplane("d<=", 1e9)]:
         poly = clip(poly, hp_)
     lug = {k: [float(x), float(y)] for k, (x, y) in cfg["lugares"].items()}
-    vis = [k for k, p in lug.items() if len(poly) > 2 and inside(poly, p)]
+    lz = cfg.get("lugares_z", {})
+
+    def en_cuadro(k, p):
+        if k not in lz:
+            return len(poly) > 2 and inside(poly, p)
+        u0, v0, d0 = cam.project((p[0], p[1], lz[k]))
+        u1, v1, _ = cam.project((p[0], p[1], lz[k] + hp))
+        return d0 > 0.5 and mw <= u0 <= 2560 - mw and 0 <= v1 and v0 <= 1440
+    vis = [k for k, p in lug.items() if en_cuadro(k, p)]
     return {"tema": tema, "vista": vista, "res": [2560, 1440],
             "camara": {"loc": [float(v) for v in vc["loc"]], "rot_euler": [round(v, 6) for v in rot],
                        "lens_mm": float(vc.get("lens", LENS)), "sensor_w_mm": SENSOR, "shift": [0.0, 0.0],
@@ -556,7 +591,7 @@ def view_json(tema, vista, cfg, vc):
             "near": cfg["near"], "far": cfg["far"], "piso_z": 0.0,
             "caminable": [[round(x, 3), round(y, 3)] for x, y in poly],
             "caminable_mundo": cfg["caminable"],
-            "lugares": lug, "lugares_visibles": vis,
+            "lugares": lug, "lugares_visibles": vis, "lugares_z": cfg.get("lugares_z", {}),
             "obstaculos": cfg.get("obstaculos", []),
             "alto_personajes": alto, "vuelo": vuelo}
 
@@ -602,10 +637,11 @@ def hoja(tema, cfg, nombres):
             dc.line(pts + [pts[0]], fill=(255, 230, 0, 255), width=3)
         hp = js["alto_personajes"]["PIPO"]
         for k, (x, y) in js["lugares"].items():
-            u, vv, dd = cam.project((x, y, js["piso_z"]))
+            z0 = js["piso_z"] + js.get("lugares_z", {}).get(k, 0.0)
+            u, vv, dd = cam.project((x, y, z0))
             if dd <= 0.2 or not (-50 < u < TW + 50 and -50 < vv < TH + 50):
                 continue
-            ut, vt, _ = cam.project((x, y, js["piso_z"] + hp))
+            ut, vt, _ = cam.project((x, y, z0 + hp))
             dc.line([(u, vv), (ut, vt)], fill=(255, 60, 60, 200), width=3)  # alto de Bombolín en ese lugar
             dc.ellipse([u - 6, vv - 6, u + 6, vv + 6], fill=(255, 40, 40, 255), outline=(255, 255, 255, 255), width=2)
             dc.text((u + 8, vv - 20), k, fill=(255, 255, 255, 255), font=font, stroke_width=3, stroke_fill=(0, 0, 0, 255))
