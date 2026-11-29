@@ -34,6 +34,14 @@ window.setup3d = function (data) {
   TL.scenes.forEach(s => { if (s.type === 'line') s.beats = planBeats(s) });
   R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); R.setSize(W, H); R.setPixelRatio(1);
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.SRGBColorSpace;
+  if (M3.STYLE === 'v2') {  // 3D suave: tono fílmico y un entorno de estudio para los reflejos (oro, vidrio, plástico)
+    R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .92;
+    const env = new THREE.Scene(); env.background = new THREE.Color('#E9D9C2');
+    const panel = (w, h, c, p, r) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: c, side: THREE.DoubleSide})); m.position.set(...p); m.rotation.set(...r); env.add(m) };
+    panel(14, 6, '#FFFFFF', [0, 7, 0], [Math.PI / 2, 0, 0]); panel(8, 6, '#FFE2B0', [-8, 2, 2], [0, Math.PI / 2, 0]); panel(6, 4, '#FFFFFF', [8, 3, -2], [0, -Math.PI / 2, 0]); panel(10, 3, '#FFF6E8', [0, 2, 9], [0, 0, 0]);
+    panel(30, 30, '#A27B55', [0, -4, 0], [Math.PI / 2, 0, 0]);
+    const pm = new THREE.PMREMGenerator(R); M3.ENV = pm.fromScene(env, .03).texture;
+  }
   document.body.appendChild(R.domElement);
   cam = new THREE.PerspectiveCamera(36, W / H, .1, 400);
   Object.keys(KIND).forEach(k => { CH[k] = M3.personaje(KIND[k]) });
@@ -180,6 +188,7 @@ window.frame3d = function (t) {
     cam.setViewOffset(W, H, sh._off, 0, W, H) } else cam.clearViewOffset();
   cam.updateProjectionMatrix();
   cam.position.set(pos[0] + hand[0], pos[1] + hand[1], pos[2]); cam.lookAt(...C.look);
+  if (M3.ENV && scene.environment !== M3.ENV) { scene.environment = M3.ENV; scene.traverse(o => { if (o.isHemisphereLight) o.intensity *= .8 }) }
   R.render(scene, cam);
   // subtítulos y títulos
   const capEl = document.getElementById('cap');

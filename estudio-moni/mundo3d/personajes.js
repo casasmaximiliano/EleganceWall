@@ -68,7 +68,7 @@ function animate(c, t, st) {
 // ───── MONI: moneda dorada con canto, borde, $ grabado y brote ─────
 function moni() {
   const c = new THREE.Group(); const B = rig(c, {height: 3.3});
-  const gold = toon('#F8C02E'), goldD = toon('#D99A16'), goldE = toon('#E8AE22');
+  const gold = toon('#FFC020', {metal: .4, rough: .3, clear: .8}), goldD = toon('#E0A21C', {metal: .7, rough: .28}), goldE = toon('#F2B82A', {metal: .6, rough: .32});
   const coin = cyl(1, 1, .34, gold, {seg: 64}); coin.rotation.x = Math.PI / 2; coin.position.y = 2.05; B.add(coin);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(.97, .075, 14, 64), goldD); rim.position.set(0, 2.05, .17); B.add(rim);
   const rimB = rim.clone(); rimB.position.z = -.17; B.add(rimB);
@@ -77,14 +77,19 @@ function moni() {
   dollar.position.set(0, 2.72, .176); B.add(dollar);
   const stem = cyl(.045, .055, .38, toon('#2E8B57'), {seg: 10}); stem.position.set(0, 3.22, 0); B.add(stem);
   [-1, 1].forEach(s => { const leaf = sph(.24, toon('#3FBF6B')); leaf.scale.set(1.6, .32, .85); leaf.position.set(s * .3, 3.43, 0); leaf.rotation.z = s * .45; B.add(leaf) });
-  c.face = M3.face(B, {y: 2.02, z: .2, s: 1, lidColor: '#F3B524'});
+  c.face = M3.face(B, {y: 2.02, z: .2, s: 1, lidColor: '#F3B524', iris: '#3E7A4E'});
+  if (M3.STYLE === 'v2') {  // toque formal: moño azul marino
+    const navy = toon('#1E2F55', {rough: .45, clear: .3}), bow = new THREE.Group(); bow.position.set(0, 1.27, .22); B.add(bow);
+    [-1, 1].forEach(s => { const w = M3.cyl(.0, .17, .32, navy, {seg: 20}); w.rotation.z = s * Math.PI / 2; w.position.x = s * .17; w.scale.z = .45; bow.add(w) });
+    const knot = M3.sph(.075, navy); knot.scale.z = .6; bow.add(knot);
+  }
   attachLimbs(c, B, {armX: .97, armY: 2.0, limb: '#8A5A1F', hand: '#F7BC2B', legX: .38, legY: 1.05, legLen: .85});
   c.legY0 = 1.05; c.sitDrop = .75; c.anim = (t, st) => animate(c, t, st); c.eye = new THREE.Vector3(0, 2.1, 0); return c;
 }
 // ───── CENTAVITO: moneda de cobre más chica, primo de Moni ─────
 function centavito() {
   const c = new THREE.Group(); const B = rig(c, {height: 2.4});
-  const cu = toon('#D9824A'), cuD = toon('#9E5527');
+  const cu = toon('#E08A50', {metal: .5, rough: .32, clear: .7}), cuD = toon('#A85C2C', {metal: .65, rough: .3});
   const coin = cyl(.72, .72, .26, cu, {seg: 56}); coin.rotation.x = Math.PI / 2; coin.position.y = 1.6; B.add(coin);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(.7, .06, 12, 56), cuD); rim.position.set(0, 1.6, .13); B.add(rim);
   c.face = M3.face(B, {y: 1.58, z: .15, s: .78, lidColor: '#D07A40'});

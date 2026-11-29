@@ -77,6 +77,11 @@ for it in items:
     it.update(EXTRA.get(it["id"], {}))
     if it.get("grupo") == "tanda 2":
         it["lista"] = {"Plata de famosos": "Plata de famosos", "Trucos de precios": "Trucos de precios"}.get(it["nicho"], "Gastos hormiga (Shorts)")
+# Fechas movidas por el plan del 29/11 (4 largos por semana): n → (fecha, hora AR)
+MOVIDOS = {15: ("2026-11-30", "18:00")}
+for it in items:
+    if it["tipo"] == "largo" and it.get("n") in MOVIDOS:
+        f, h = MOVIDOS[it["n"]]; it.update(fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}")
 # Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
 HOY = "2026-11-29"
 items = [it for it in items if it["fecha"] >= HOY and not (it["tipo"] == "largo" and "en 3D" not in it["archivo"] and "3D" not in it["archivo"])]

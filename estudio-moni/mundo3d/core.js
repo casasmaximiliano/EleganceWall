@@ -6,16 +6,24 @@ const OUTLINE = 0.032;                       // grosor del contorno en unidades 
 M3.grad = (() => { const d = new Uint8Array([105, 185, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t })();
 M3.outlineMat = new THREE.MeshBasicMaterial({color: '#1d140f', side: THREE.BackSide});
 
-M3.toon = (color, o = {}) => new THREE.MeshToonMaterial(Object.assign({color, gradientMap: M3.grad}, o));
+// Estilo: 'v1' = toon con contorno (original) · 'v2' = 3D suave moderno (materiales físicos, reflejos, sin contorno).
+M3.STYLE = window.M3_STYLE || (/[?&]style=v2/.test(location.search) ? 'v2' : 'v1');
+M3.toon = (color, o = {}) => {
+  const {rough, metal, clear, ...rest} = o;
+  if (M3.STYLE !== 'v2') return new THREE.MeshToonMaterial(Object.assign({color, gradientMap: M3.grad}, rest));
+  const base = Object.assign({color, roughness: rough ?? .58, metalness: metal ?? 0}, rest);
+  return clear ? new THREE.MeshPhysicalMaterial(Object.assign(base, {clearcoat: clear, clearcoatRoughness: .25})) : new THREE.MeshStandardMaterial(base);
+};
 M3.flat = (color, o = {}) => new THREE.MeshBasicMaterial(Object.assign({color}, o));
 
 // Contorno por "casco invertido": un duplicado negro apenas más grande, visto por dentro.
 M3.outline = function (mesh, t = OUTLINE) {
+  if (M3.STYLE === 'v2') return mesh;
   mesh.geometry.computeBoundingBox(); const s = new THREE.Vector3(); mesh.geometry.boundingBox.getSize(s);
   const k = v => v < 1e-3 ? 1 : Math.min(1.7, 1 + 2 * t / v);
   const h = new THREE.Mesh(mesh.geometry, M3.outlineMat); h.scale.set(k(s.x), k(s.y), k(s.z)); h.userData.outline = true; mesh.add(h); return mesh;
 };
-function finish(m, o = {}) { m.castShadow = o.shadow !== false; m.receiveShadow = true; if (o.outline !== false) M3.outline(m, o.t); return m }
+function finish(m, o = {}) { m.castShadow = o.shadow !== false; m.receiveShadow = true; if (o.outline !== false && M3.STYLE !== 'v2') M3.outline(m, o.t); return m }
 M3.box = (w, h, d, mat, o) => finish(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat), o);
 M3.rbox = (w, h, d, r, mat, o) => finish(new THREE.Mesh(roundedBox(w, h, d, r), mat), o);
 M3.cyl = (rt, rb, h, mat, o = {}) => finish(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, o.seg || 32), mat), o);
@@ -62,12 +70,14 @@ const EXPR = {
 M3.EXPR = EXPR;
 M3.face = function (parent, o = {}) {
   const s = o.s || 1, F = new THREE.Group(); F.position.set(o.x || 0, o.y || 0, o.z || 0); F.scale.setScalar(s); parent.add(F);
-  const white = M3.toon('#FFFFFF'), black = M3.flat('#141010'), skinD = M3.toon(o.lidColor || '#E0A21C');
+  const white = M3.toon('#FFFFFF', {rough: .18, clear: 1}), black = M3.flat('#141010'), skinD = M3.toon(o.lidColor || '#E0A21C');
+  const V2 = M3.STYLE === 'v2';
   const eyes = [];
   [-1, 1].forEach(side => {
     const g = new THREE.Group(); g.position.set(side * .3, .05, 0); F.add(g);
     const ball = M3.sph(.2, white, {t: .022}); ball.scale.set(1, 1.15, .55); g.add(ball);
     const pupil = new THREE.Mesh(new THREE.SphereGeometry(.105, 20, 14), black); pupil.scale.z = .5; pupil.position.z = .085; g.add(pupil);
+    if (V2) { const iris = new THREE.Mesh(new THREE.SphereGeometry(.135, 24, 16), M3.toon(o.iris || '#6B4A2A', {rough: .2})); iris.scale.z = .45; iris.position.z = -.012; pupil.add(iris); pupil.scale.set(.82, .82, .5) }
     const hi = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), M3.flat('#fff')); hi.position.set(.04, .05, .14); g.add(hi);
     const lid = null;
     const brow = M3.rbox(.3, .065, .05, .03, M3.toon(o.browColor || '#3b2410'), {t: .0}); brow.position.set(0, .33, .05); g.add(brow);
@@ -102,11 +112,13 @@ M3.face = function (parent, o = {}) {
 // Brazo de dos tramos con mano tipo mitón. Devuelve el hombro (Group) para rotar.
 M3.arm = function (parent, o) {
   const sh = new THREE.Group(); sh.position.set(o.x, o.y, o.z || 0); parent.add(sh);
-  const mat = M3.toon(o.color || '#8A5A1F');
-  const up = M3.cyl(o.r || .055, o.r || .055, o.len || .5, mat, {seg: 12}); up.position.y = -(o.len || .5) / 2; sh.add(up);
+  const V2 = M3.STYLE === 'v2', r = (o.r || .055) * (V2 ? 1.35 : 1);
+  const mat = M3.toon(o.color || '#8A5A1F', {rough: .5});
+  const up = M3.cyl(r, r, o.len || .5, mat, {seg: 12}); up.position.y = -(o.len || .5) / 2; sh.add(up);
   const el = new THREE.Group(); el.position.y = -(o.len || .5); sh.add(el);
-  const lo = M3.cyl(o.r || .055, o.r || .055, o.len2 || .45, mat, {seg: 12}); lo.position.y = -(o.len2 || .45) / 2; el.add(lo);
-  const hand = M3.sph(o.hand || .13, M3.toon(o.handColor || '#F2B12A'), {seg: 16}); hand.position.y = -(o.len2 || .45) - .05; el.add(hand);
+  const lo = M3.cyl(r, r * .9, o.len2 || .45, mat, {seg: 12}); lo.position.y = -(o.len2 || .45) / 2; el.add(lo);
+  const hand = M3.sph((o.hand || .13) * (V2 ? 1.15 : 1), V2 ? M3.toon('#FAFAF7', {rough: .42, clear: .4}) : M3.toon(o.handColor || '#F2B12A'), {seg: 20}); hand.position.y = -(o.len2 || .45) - .05; el.add(hand);
+  if (V2) { const cuff = M3.cyl(.11, .1, .07, M3.toon('#FAFAF7', {rough: .42}), {seg: 18}); cuff.position.y = -(o.len2 || .45) + .07; el.add(cuff) }  // guantes blancos
   sh.userData = {el, side: o.side}; return sh;
 };
 M3.leg = function (parent, o) {
