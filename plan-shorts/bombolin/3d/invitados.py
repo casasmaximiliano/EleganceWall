@@ -1494,17 +1494,16 @@ def tiburon(o):
     sphere(bc, br, B, name="body")
     lc, lr = (0, 0.15, 0.56), (0.47, 0.88, 0.38)
     sphere(lc, lr, W, name="belly")
-    eyes(bc, br, 0.23, 0.9, 0.13, (40, 90, 190), B, lashes=False)
-    cheeks(bc, br, 0.38, 0.72, 0.08)
+    for sx in (-1, 1):  # ojos un poco salidos del cuerpo para que no queden «tapados» arriba
+        x = sx * 0.22
+        eye(x, surf_y(bc, br, x, 0.88) - 0.01, 0.88, 0.13, (40, 90, 190), False, B)
+    cheeks(bc, br, 0.3, 0.72, 0.075)
     zm = 0.62
     ym = min(min(surf_y(bc, br, x, z), surf_y(lc, lr, x, z)) for x in (0, 0.15) for z in (0.55, 0.62, 0.7)) - 0.02
     mouth(0, ym, zm, 0.3, o)
     if o:  # boca abierta: fila de dientitos triangulares arriba
         for k in range(-2, 3):
-            cone((k * 0.045, ym - 0.03, zm + 0.0), 0.02, 0.0, 0.06, T, rot=(math.radians(180), 0, 0), name="tooth")
-    else:  # sonrisa: dos dientitos colgando
-        for s in (-1, 1):
-            cone((s * 0.05, ym - 0.02, zm - 0.04), 0.022, 0.0, 0.055, T, rot=(math.radians(180), 0, 0), name="tooth")
+            cone((k * 0.055, ym - 0.06, zm + 0.01), 0.03, 0.0, 0.075, T, rot=(math.radians(180), 0, 0), name="tooth")
     # aleta del lomo
     d = cone((0, 0.3, 1.33), 0.3, 0.02, 0.48, B, rot=(math.radians(-22), 0, 0), name="dorsal")
     d.scale = (0.3, 1, 1)
