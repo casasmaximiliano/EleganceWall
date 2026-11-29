@@ -93,8 +93,8 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
     if f"largo_{slug}" in assets:
         it.update(assets[f"largo_{slug}"])
     items.append(it)
-    if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 16:00
-        items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="16:00", hora_mx="13:00", hora_co="14:00",
+    if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 17:00 (una hora antes del largo)
+        items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="17:00", hora_mx="14:00", hora_co="15:00",
                           titulo=M["miniatura"]["top"] + ": " + M["miniatura"]["big"] + " " + M["miniatura"]["sub"].lower() + " 🎮",
                           descripcion=M["descripcion_intro"] + "\n\nVideo completo en el canal.\n\nContenido educativo, no es asesoramiento financiero.\n\n#shorts #finanzas",
                           comentario="El video completo ya está en el canal 👆", archivo=f"{slug}_short.mp4", grupo="del video largo", nicho="",
