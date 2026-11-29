@@ -57,7 +57,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(a.out))) as td:
         log = os.path.join(td, "x265")
         base = ["ffmpeg", "-v", "error", "-y", "-i", a.orig, "-c:v", "libx265", "-preset", "medium", "-b:v", f"{vk}k",
-                "-pix_fmt", "yuv420p"]
+                "-pix_fmt", "yuv420p",
+                "-fps_mode", "passthrough"]  # las 2 pasadas leen los mismos cuadros (si no, falla en videos empalmados)
         subprocess.run(base + ["-x265-params", f"pass=1:stats={log}:log-level=error", "-an", "-f", "null", "-"], check=True)
         subprocess.run(base + ["-x265-params", f"pass=2:stats={log}:log-level=error", "-tag:v", "hvc1",
                                "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", a.out], check=True)
