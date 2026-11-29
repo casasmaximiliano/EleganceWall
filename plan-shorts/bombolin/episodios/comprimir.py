@@ -53,7 +53,8 @@ def main():
         return
     d = dur(a.orig)
     vk = int(a.max_mb * 8 * 2 ** 20 / 1000 / d) - 140  # kb/s de video (deja lugar al audio de 128 kb/s)
-    with tempfile.TemporaryDirectory() as td:
+    # los archivos temporales van junto a la salida (si /tmp se limpia a mitad de camino, la 2.ª pasada falla)
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(a.out))) as td:
         log = os.path.join(td, "x265")
         base = ["ffmpeg", "-v", "error", "-y", "-i", a.orig, "-c:v", "libx265", "-preset", "medium", "-b:v", f"{vk}k",
                 "-pix_fmt", "yuv420p"]
