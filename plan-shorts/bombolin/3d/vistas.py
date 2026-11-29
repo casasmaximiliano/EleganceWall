@@ -307,10 +307,10 @@ def bath_extra():
         a = k * 2 * math.pi / 9
         sph((1.3 * math.cos(a), 2.4 + 0.75 * math.sin(a), 0.07), (0.16, 0.16, 0.04), mat("cmatdot", (255, 235, 245), 0.9), seg=12)
     S.rubber_duck(-2.4, 0.5, 0.0, 0.9)
-    o = cube((1.0, 1.0, 0.17), (0.42, 0.18, 0.15), mat("boat", (90, 160, 255), 0.4), 0.1)
+    o = cube((-1.5, 2.6, 0.17), (0.42, 0.18, 0.15), mat("boat", (90, 160, 255), 0.4), 0.1)
     o.rotation_euler = (0, 0, 0.4)
-    rod((1.0, 1.0, 0.3), (1.0, 1.0, 0.85), 0.03, mat("mast", (255, 255, 255), 0.5), v=8)
-    f = flat([(0, 0), (0.36, 0), (0, 0.45)], mat("sail", (255, 90, 90), 0.6), (1.02, 1.0, 0.36), 0.02)
+    rod((-1.5, 2.6, 0.3), (-1.5, 2.6, 0.85), 0.03, mat("mast", (255, 255, 255), 0.5), v=8)
+    f = flat([(0, 0), (0.36, 0), (0, 0.45)], mat("sail", (255, 90, 90), 0.6), (-1.48, 2.6, 0.36), 0.02)
     f.rotation_euler = (0, 0, 0.4)
     sph((-1.1, 3.9, 0.32), (0.32,) * 3, mat("bball", (120, 200, 255), 0.4))
     for k in range(3):
@@ -387,7 +387,9 @@ def meadow_extra(night=False):
                               (-30, -10, 9, 3.5, (110, 200, 105)), (46, 20, 16, 9, (140, 195, 175)),
                               (44, -2, 14, 7, (150, 205, 170)), (40, -22, 14, 6, (140, 200, 165)),
                               (-30, 46, 20, 8, (150, 205, 170)), (30, 46, 20, 8, (150, 205, 170))]:
-        sph((x, y, -1), (6, sx, sz) if abs(x) > abs(y) else (sx, 6, sz), mat("hill" + str(c), C(c), 0.9), seg=48)
+        # las lomas de la derecha quedan a contraluz: un poco de brillo propio para que no se vean negras
+        m = mat("hill" + str(c) + ("r" if x > 0 else ""), C(c), 0.9, emis=0.35 if x > 0 else 0.0)
+        sph((x, y, -1), (6, sx, sz) if abs(x) > abs(y) else (sx, 6, sz), m, seg=48)
     # árboles y arbustos a los costados (fuera de la vista general)
     for (x, y, s, col, fr) in [(-17, 3, 1.2, (80, 190, 80), True), (-21, 11, 1.4, (65, 180, 90), False),
                                (-16, -5, 1.0, (100, 200, 75), False), (-25, -2, 1.3, (70, 185, 85), False),
@@ -460,7 +462,7 @@ TEMAS = {
                     dict(rect=[-10.8, 3.1, -9.0, 4.9], nombre="inodoro"), dict(c=[-9.4, 6.6], r=1.0, nombre="planta"),
                     dict(c=[8.1, 6.0], r=0.85, nombre="canasto"), dict(rect=[-5.9, 6.2, -4.5, 7.0], nombre="banquito"),
                     dict(c=[2.4, 4.6], r=0.6, nombre="taburete", alto=0.95),
-                    dict(c=[-2.4, 0.5], r=0.35, nombre="patito", alto=0.6), dict(c=[1.0, 1.0], r=0.45, nombre="barquito", alto=0.85),
+                    dict(c=[-2.4, 0.5], r=0.35, nombre="patito", alto=0.6), dict(c=[-1.5, 2.6], r=0.45, nombre="barquito", alto=0.85),
                     dict(c=[-1.1, 3.9], r=0.35, nombre="pelota", alto=0.64)],
         lugares={"centro": (0, 1.5), "frente": (0, -2.6), "lavabo": (-5.2, 5.6), "espejo": (-5.2, 5.6),
                  "banquito": (-5.2, 5.6), "banera": (6.6, -1.0), "bañera": (6.6, -1.0), "bañera_centro": (0, 2.0),
