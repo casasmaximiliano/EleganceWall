@@ -466,9 +466,17 @@ class Escena:
                     L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
                 vel = wk.get("vel", 1.6 * self.alto.get(who.split(":")[0], 1.3))  # en alturas por segundo
                 dur = wk.get("dur") or max(0.9, L[-1] / max(0.2, vel))
-                if ez != ecur:
-                    dur += 0.35  # el saltito para meterse (o salir) lleva su tiempo
-                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez))
+                salto = None
+                if ez > ecur and len(L) >= 3:
+                    # se mete de un salto: camina hasta el borde y el último tramo (por encima del borde hasta su
+                    # lugar adentro) lo hace en el aire, en un arco corto
+                    hop = max(0.35, min(0.5, 0.2 * (L[-1] - L[-2])))
+                    tw = max(0.6, L[-2] / max(0.2, vel))
+                    dur = tw + hop + 0.05
+                    salto = (tw, hop)
+                elif ez != ecur:
+                    dur += 0.35
+                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto))
                 ecur = ez
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
@@ -509,20 +517,17 @@ class Escena:
                 return e0
             d = sg["t1"] - sg["t0"]
             L = sg["L"]
-            if e1 > e0 and len(L) >= 2:
-                # se mete: el saltito empieza justo donde deja el piso (el último tramo, el que entra al mueble)
-                dist = _ease((tt - sg["t0"]) / d) * L[-1]
-                largo = max(0.05, min(1.0, L[-1] - L[-2]))
-                f = (dist - L[-2]) / largo
+            if sg.get("salto"):  # el arco corto del salto (sube y baja rápido)
+                tw, hop = sg["salto"]
+                f = (tt - sg["t0"] - tw) / hop
             else:
-                hop = min(0.55, 0.45 * d)
-                f = (tt - sg["t0"]) / hop
+                f = (tt - sg["t0"]) / 0.4
             if f <= 0:
                 return e0
             if f >= 1:
                 return e1
             k = f * f * (3 - 2 * f)
-            return e0 + (e1 - e0) * k + (0.6 + 0.5 * abs(e1 - e0)) * math.sin(math.pi * f)
+            return e0 + (e1 - e0) * k + (0.35 + 0.3 * abs(e1 - e0)) * 4 * f * (1 - f)
         return e
 
     def _pt(self, at, libre=False):
@@ -979,6 +984,15 @@ class Escena:
             # arranca y frena suave (pero camina casi todo el tiempo a velocidad pareja)
             e = _ease(k)
             dist = e * L[-1]
+            if s.get("salto"):  # camina hasta el borde y el último tramo va en el aire
+                tw, hop = s["salto"]
+                if tt - s["t0"] < tw:
+                    k = (tt - s["t0"]) / tw
+                    dist = _ease(k) * L[-2]
+                else:
+                    f = min(1.0, (tt - s["t0"] - tw) / hop)
+                    dist = L[-2] + (L[-1] - L[-2]) * f
+                    k = 0.5
             j = min(len(L) - 2, int(np.searchsorted(L, dist, side="right") - 1))
             seg = max(1e-9, L[j + 1] - L[j])
             q = path[j] + (path[j + 1] - path[j]) * (dist - L[j]) / seg
