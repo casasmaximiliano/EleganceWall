@@ -131,3 +131,15 @@ Carpeta `estudio-moni/mundo3d/`. Usa el mismo audio y timeline de `build_long.py
 - Los de 12-14 s se ven enteros o se repiten; los de 20 s o más pierden la mitad. Apuntar a 12-16 s.
 - Casi todo el tráfico es el feed de Shorts (98-99 %): la búsqueda no trae nada todavía.
 - Títulos reescritos con este criterio en `calendario.py` (`TITULO_NUEVO`).
+
+### Plan de crecimiento (acordado el 29/11/2026)
+
+Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Docs). Lo acordado:
+- **Datos al 29/11:** el tema y el primer segundo explican casi todo. Con la misma animación 2D, "Cuánto gana Messi" retuvo 65,4 % (2.300 vistas) y "Pagué el mínimo de la tarjeta" (Mito o verdad) 12,6 % (406). Los temas de banco y deuda pierden; famosos, trucos de precios y gasto cotidiano en primera persona ganan. La duración no decide (Messi: 23 s).
+- **Centro del canal:** "la plata detrás de lo que ya te interesa". Series de Shorts con nombre fijo: "Cuánto gana…" (famosos, GTA VI, cuánto paga YouTube), "Trucos de precios", "Gasté de más", "Hábitos del dinero" (prueba) y la plata de la IA y la automatización (prueba, con un robot asistente de Moni en 3D).
+- **Fuera:** Mito o verdad, Pizarra y los 21 largos en 2D (`PAUSA` en `calendario.py`).
+- **Gancho:** primer cartel y título = la misma pregunta con número sobre algo conocido, dicha en los primeros 2 s. Nunca "MITO", fechas ni multiplicadores. Cierre: "¿A quién calculamos ahora?" y loop.
+- **3D:** prueba de una semana, 1 Short 3D por día en las series ganadoras. Se pasa todo a 3D si el 3D le saca 5 puntos al 2D en "se quedaron a mirar". Los largos ya van en 3D.
+- **Volumen:** más contenido aprobado. Propuesta pendiente de confirmar: 4 Shorts por día (12, 16, 19 y 22 h AR) y 3 largos por semana (mié historia, vie cuánto gana/paga, dom guía o hábitos).
+- **Nicho:** se queda Moni en finanzas. Los tutoriales de automatización serían otro canal solo si las pruebas de esos temas retienen más que "Cuánto gana…".
+- **Revisión:** cada lunes el usuario pasa estadísticas. Metas: un Short con 70 % o más; 40 suscriptores en la semana 1, 80 en la 2, 150 a fin de diciembre.
