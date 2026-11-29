@@ -145,25 +145,31 @@ def window():
     return sc
 
 
-def _foot(m, mirror=1):
-    """Huella de pie de nene: planta con talón y empeine (metaball) y cinco deditos."""
-    el = [((0.0, 0, -0.3), (0.16, 0.05, 0.19)), ((0.03 * mirror, 0, 0.0), (0.15, 0.05, 0.2)),
-          ((0.05 * mirror, 0, 0.18), (0.22, 0.05, 0.17))]
+def _foot(m, mirror=1, th=0.05, k=1.0):
+    """Huella de pie de nene: planta con talón y empeine (metaball) y cinco deditos. th = grosor, k = escala."""
+    el = [((0.0, 0, -0.3 * k), (0.16 * k, th, 0.19 * k)), ((0.03 * mirror * k, 0, 0.0), (0.15 * k, th, 0.2 * k)),
+          ((0.05 * mirror * k, 0, 0.18 * k), (0.22 * k, th, 0.17 * k))]
     parts = [meta(_tag("foot"), m, el)]
     toes = [(-0.17, 0.42, 0.085), (-0.04, 0.46, 0.07), (0.07, 0.44, 0.06), (0.16, 0.39, 0.052), (0.23, 0.32, 0.045)]
     for x, z, r in toes:
-        parts.append(sphere((x * mirror, 0, z), (r, 0.05, r * 1.1), m))
+        parts.append(sphere((x * mirror * k, 0, z * k), (r * k, th, r * 1.1 * k), m))
     return parts
 
 
 def footprints():
-    """Dos huellitas de pie (izquierdo y derecho) caminando, apenas inclinadas como en el piso."""
+    """Rastro de cuatro huellas de pie (izquierda, derecha, izquierda, derecha) marcadas en el barro, que se alejan.
+    Cada huella es una marca chata oscura con un bordecito de arena más clara alrededor, vista desde unos 45°."""
     sc = setup()
-    P = mat("footprint", (120, 80, 200), 0.45)
-    a = group(_foot(P, -1) + [shine((-0.06, -0.06, 0.2), 0.7, rot=(0, R(-30), 0))], (-0.36, 0, 0.05), (0, R(-12), 0))
-    b = group(_foot(P, 1) + [shine((-0.06, -0.06, 0.2), 0.7, rot=(0, R(-30), 0))], (0.36, 0, 0.95), (0, R(10), 0))
-    group([a, b], (0, 0, 0), (R(-30), 0, 0))
-    cam(sc, (0, 0, 0.5), 2.5, height=1.8)
+    Md = mat("footmud", (105, 68, 42), 0.75)
+    Rim = mat("footrim", (200, 150, 95), 0.8)
+    for n in range(4):
+        mirror = -1 if n % 2 == 0 else 1  # izquierdo, derecho, izquierdo...
+        x = -0.28 if mirror == -1 else 0.28
+        yaw = R(6) if mirror == -1 else R(-6)
+        loc = (x, n * 1.05, 0.0)
+        group(_foot(Md, mirror, th=0.025), loc, (R(-90), 0, yaw))
+        group(_foot(Rim, mirror, th=0.018, k=1.13), (x + 0.0, n * 1.05 - 0.015, -0.02), (R(-90), 0, yaw))
+    cam(sc, (0, 1.6, 0), 4.5, height=6.2)  # cámara a ~45° desde arriba
     return sc
 
 
