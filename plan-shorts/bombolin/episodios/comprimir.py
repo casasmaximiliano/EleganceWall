@@ -27,11 +27,12 @@ def dur(p):
 
 
 def check(orig, out):
-    """SSIM cuadro por cuadro; devuelve (promedio, peor segundo, lista de segundos malos)."""
+    """SSIM cuadro por cuadro, emparejados por número de cuadro (por tiempo, un video empalmado se desfasa 1 cuadro
+    y la carrera da falsos errores); devuelve (promedio, peor segundo, lista de segundos malos)."""
     with tempfile.TemporaryDirectory() as td:
         st = os.path.join(td, "ssim.txt")
         subprocess.run(["ffmpeg", "-v", "error", "-i", out, "-i", orig, "-lavfi",
-                        f"[0:v][1:v]ssim=stats_file={st}", "-f", "null", "-"], check=True)
+                        f"[0:v]setpts=N/60/TB[a];[1:v]setpts=N/60/TB[b];[a][b]ssim=stats_file={st}", "-f", "null", "-"], check=True)
         vals = [float(m.group(1)) for m in re.finditer(r"All:([0-9.]+)", open(st).read())]
     fps = len(vals) / max(1e-6, dur(orig))
     per = int(round(fps)) or 60
