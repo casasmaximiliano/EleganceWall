@@ -215,8 +215,45 @@ function lumi() {
   c.eye = new THREE.Vector3(0, 2.4, 0); return c;
 }
 
+// ───── ROBOT: humanoide moderno y elegante (blanco brillante + visor negro con ojos de luz). Diseño propio. ─────
+function ledFace(parent, o) {  // misma interfaz que M3.face (set/update) pero con ojos y boca de luz en el visor
+  const F = new THREE.Group(); F.position.set(0, o.y, o.z); parent.add(F);
+  const glow = toon('#7FE9FF', {emissive: '#46D8FF', emissiveIntensity: 1.4});
+  const eyes = [-1, 1].map(s => { const e = M3.cap(.075, .1, glow, {outline: false, shadow: false}); e.rotation.z = Math.PI / 2; e.position.set(s * .22, .06, 0); F.add(e); return e });
+  const mouth = M3.cap(.03, .2, glow, {outline: false, shadow: false}); mouth.rotation.z = Math.PI / 2; mouth.position.set(0, -.2, 0); F.add(mouth);
+  let ex = 'happy';
+  F.set = name => { ex = name };
+  F.update = (t, talk, seed = 0, lookX = 0) => {
+    const bp = (t + seed * 1.37) % 3.7, blink = bp < .1 ? 1 - Math.abs(bp - .05) / .05 : 0;
+    eyes.forEach((e, i) => { e.scale.y = Math.max(.15, 1 - blink); e.position.x = (i ? 1 : -1) * .22 + lookX * .4;
+      e.rotation.z = Math.PI / 2 + (ex === 'angry' ? (i ? .35 : -.35) : ex === 'think' ? (i ? .2 : 0) : 0);
+      e.scale.x = ex === 'shock' ? 1.35 : ex === 'happy' ? .85 : 1 });
+    mouth.scale.set(1, 1 + talk * 2.4 + (ex === 'shock' ? 1.5 : 0), 1); mouth.position.y = -.2 - talk * .02;
+  };
+  return F;
+}
+function robot() {
+  const c = new THREE.Group(); const B = rig(c, {height: 4.3});
+  const white = toon('#F2F4F6', {rough: .22, clear: 1}), black = toon('#101418', {rough: .12, clear: 1, metal: .3}), joint = toon('#2A2F36', {rough: .35, metal: .5});
+  const head = sph(.5, white, {seg: 36}); head.scale.set(.92, 1.08, .96); head.position.y = 3.75; B.add(head);
+  const visor = sph(.44, black, {seg: 36}); visor.scale.set(.9, .6, .7); visor.position.set(0, 3.74, .22); B.add(visor);
+  const neck = cyl(.13, .16, .3, joint, {seg: 16}); neck.position.y = 3.2; B.add(neck);
+  const chest = rbox(1.05, .95, .6, .28, white); chest.position.y = 2.65; B.add(chest);
+  const plate = rbox(.62, .5, .05, .14, black); plate.position.set(0, 2.72, .31); B.add(plate);
+  const core = cyl(.07, .07, .03, toon('#7FE9FF', {emissive: '#46D8FF', emissiveIntensity: 1.2}), {seg: 20}); core.rotation.x = Math.PI / 2; core.position.set(0, 2.72, .345); B.add(core);
+  const waist = cyl(.3, .36, .32, joint, {seg: 24}); waist.position.y = 2.02; B.add(waist);
+  const hips = rbox(.86, .38, .52, .18, white); hips.position.y = 1.72; B.add(hips);
+  [-1, 1].forEach(s => { const sh = sph(.2, white); sh.position.set(s * .62, 3.0, 0); B.add(sh) });
+  c.face = ledFace(B, {y: 3.74, z: .55});
+  c.arms = [-1, 1].map(side => M3.arm(B, {x: side * .68, y: 2.95, color: '#E9ECEF', handColor: '#2A2F36', side, len: .6, len2: .55, r: .085, glove: false}));
+  c.legs = [-1, 1].map(side => M3.leg(c, {x: side * .24, y: 1.55, color: '#E9ECEF', len: 1.4, r: .11, shoe: '#20252B'}));
+  c.legY0 = 1.55; c.sitDrop = .95;
+  c.anim = (t, st) => { animate(c, t, st); core.material.emissiveIntensity = 1 + Math.sin(t * 3) * .3 };
+  c.eye = new THREE.Vector3(0, 3.75, 0); return c;
+}
+
 M3.personaje = function (tipo) {
-  const f = {moni, centavito, tarjetin, card: tarjetin, cafecito, cup: cafecito, delivy, bag: delivy, zombi: () => zombi(), gymzombi: () => zombi({gym: true, cloth: '#3FAE6B', skin: '#9AD08A'}), infla, ghost: infla, autito, car: autito, chip, lumi}[tipo];
+  const f = {moni, centavito, tarjetin, card: tarjetin, cafecito, cup: cafecito, delivy, bag: delivy, zombi: () => zombi(), gymzombi: () => zombi({gym: true, cloth: '#3FAE6B', skin: '#9AD08A'}), infla, ghost: infla, autito, car: autito, chip, lumi, robot}[tipo];
   if (!f) throw new Error('personaje desconocido ' + tipo);
   const c = f(); c.tipo = tipo; return c;
 };

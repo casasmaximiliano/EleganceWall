@@ -117,13 +117,13 @@ M3.arm = function (parent, o) {
   const up = M3.cyl(r, r, o.len || .5, mat, {seg: 12}); up.position.y = -(o.len || .5) / 2; sh.add(up);
   const el = new THREE.Group(); el.position.y = -(o.len || .5); sh.add(el);
   const lo = M3.cyl(r, r * .9, o.len2 || .45, mat, {seg: 12}); lo.position.y = -(o.len2 || .45) / 2; el.add(lo);
-  const hand = M3.sph((o.hand || .13) * (V2 ? 1.15 : 1), V2 ? M3.toon('#FAFAF7', {rough: .42, clear: .4}) : M3.toon(o.handColor || '#F2B12A'), {seg: 20}); hand.position.y = -(o.len2 || .45) - .05; el.add(hand);
-  if (V2) { const cuff = M3.cyl(.11, .1, .07, M3.toon('#FAFAF7', {rough: .42}), {seg: 18}); cuff.position.y = -(o.len2 || .45) + .07; el.add(cuff) }  // guantes blancos
+  const hand = M3.sph((o.hand || .13) * (V2 ? 1.15 : 1), V2 && o.glove !== false ? M3.toon('#FAFAF7', {rough: .42, clear: .4}) : M3.toon(o.handColor || '#F2B12A', {rough: .4}), {seg: 20}); hand.position.y = -(o.len2 || .45) - .05; el.add(hand);
+  if (V2 && o.glove !== false) { const cuff = M3.cyl(.11, .1, .07, M3.toon('#FAFAF7', {rough: .42}), {seg: 18}); cuff.position.y = -(o.len2 || .45) + .07; el.add(cuff) }  // guantes blancos
   sh.userData = {el, side: o.side}; return sh;
 };
 M3.leg = function (parent, o) {
   const hip = new THREE.Group(); hip.position.set(o.x, o.y, 0); parent.add(hip);
-  const l = M3.cyl(o.r || .06, o.r || .06, o.len || .8, M3.toon(o.color || '#8A5A1F'), {seg: 12}); l.position.y = -(o.len || .8) / 2; hip.add(l);
+  const l = M3.cyl(o.r || .06, (o.r || .06) * .85, o.len || .8, M3.toon(o.color || '#8A5A1F', {rough: .3, clear: .6}), {seg: 14}); l.position.y = -(o.len || .8) / 2; hip.add(l);
   const shoe = M3.sph(.17, M3.toon(o.shoe || '#222222'), {seg: 16}); shoe.scale.set(1.2, .65, 1.6); shoe.position.set(0, -(o.len || .8) - .02, .1); hip.add(shoe);
   return hip;
 };

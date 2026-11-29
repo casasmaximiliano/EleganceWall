@@ -19,3 +19,7 @@ Se activa con `?style=v2` en `page.html` o `window.M3_STYLE = 'v2'`. El estilo v
 3. Animación: caminar por el lugar, gestos más amplios, mirar a cámara en el gancho.
 4. Personajes de fondo mejor modelados (mismo estilo v2).
 5. Iluminación por escena: luz principal cálida + contraluz frío para separar a los personajes del fondo.
+
+### Día 1 (cont.) · 29/11
+- Robot humanoide nuevo (`robot` en `personajes.js`): blanco brillante, visor negro con ojos y boca de luz (`ledFace`, misma interfaz que `M3.face`), núcleo de luz en el pecho. Diseño propio, inspirado en los humanoides modernos sin copiar ninguno. Reemplaza a Chip; Lumi queda como alternativa.
+- Reglas de YouTube a cuidar (julio de 2026): no presentar a ningún personaje como asesor o experto financiero (las "personas de IA" que dan consejos de finanzas pierden la monetización) y no repetir plantilla: cada Short con lugar, estructura y música distintos al anterior.
