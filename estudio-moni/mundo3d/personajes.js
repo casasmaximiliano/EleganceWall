@@ -178,8 +178,40 @@ function autito() {
   c.anim = (t, st) => { animate(c, t, Object.assign({}, st, {sit: false})); B.position.y += Math.abs(Math.sin(t * 9)) * (st.talk ? .03 : 0) };
   c.eye = new THREE.Vector3(0, 2.0, 0); return c;
 }
+
+// ───── CHIP: robot asistente de Moni (temas de IA y automatización): pantalla-cara, antena con luz ─────
+function chip() {
+  const c = new THREE.Group(); const B = rig(c, {height: 3.4});
+  const shell = toon('#EEF3F7'), trim = toon('#4FB8C9');
+  const head = rbox(1.7, 1.25, 1.1, .32, shell); head.position.y = 2.75; B.add(head);
+  const screen = rbox(1.36, .92, .06, .2, toon('#1F2A3A')); screen.position.set(0, 2.75, .6); B.add(screen);
+  [-1, 1].forEach(s => { const ear = cyl(.2, .2, .16, trim, {seg: 20}); ear.rotation.z = Math.PI / 2; ear.position.set(s * .9, 2.75, 0); B.add(ear) });
+  const stick = cyl(.04, .04, .4, toon('#9AA8B5'), {seg: 8}); stick.position.set(0, 3.55, 0); B.add(stick);
+  const bulb = sph(.13, toon('#7FE6F2', {emissive: '#4FD6E8', emissiveIntensity: .6})); bulb.position.set(0, 3.8, 0); B.add(bulb);
+  const body = rbox(1.15, 1.05, .8, .28, shell); body.position.y = 1.62; B.add(body);
+  const belly = rbox(.62, .38, .04, .1, trim); belly.position.set(0, 1.66, .41); B.add(belly);
+  c.face = M3.face(B, {y: 2.75, z: .64, s: .82, lidColor: '#1F2A3A', cheek: '#4FB8C9'});
+  attachLimbs(c, B, {armX: .66, armY: 1.95, limb: '#9AA8B5', hand: '#4FB8C9', legX: .3, legY: 1.1, legLen: .9});
+  c.legY0 = 1.1; c.sitDrop = .8;
+  c.anim = (t, st) => { animate(c, t, st); bulb.material.emissiveIntensity = .45 + Math.sin(t * 4) * .25 };
+  c.eye = new THREE.Vector3(0, 2.8, 0); return c;
+}
+// ───── LUMI: asistente de IA original, una esfera de luz lila que flota con un anillo ─────
+function lumi() {
+  const c = new THREE.Group(); const B = rig(c, {height: 3.4});
+  const mat = toon('#C9B8FF', {emissive: '#9B7BFF', emissiveIntensity: .18}), glow = toon('#F1ECFF', {transparent: true, opacity: .18});
+  const orb = sph(1.0, mat, {seg: 40}); orb.position.y = 2.35; B.add(orb);
+  const halo = sph(1.12, glow, {seg: 32}); halo.position.y = 2.35; B.add(halo);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.35, .06, 12, 64), toon('#FFD36B')); ring.position.y = 2.35; ring.rotation.x = 1.25; B.add(ring);
+  c.face = M3.face(B, {y: 2.4, z: .95, s: .9, lidColor: '#A48DEB', cheek: '#F3B6E0'});
+  c.arms = [-1, 1].map(side => M3.arm(B, {x: side * .98, y: 2.0, color: '#9C86E6', handColor: '#B9A4F5', side, len: .42, len2: .38}));
+  c.legs = []; c.legY0 = 0; c.sitDrop = 0;
+  c.anim = (t, st) => { animate(c, t, Object.assign({}, st, {sit: false})); B.position.y = .45 + Math.sin(t * 1.8) * .15; ring.rotation.z = t * .8 };
+  c.eye = new THREE.Vector3(0, 2.4, 0); return c;
+}
+
 M3.personaje = function (tipo) {
-  const f = {moni, centavito, tarjetin, card: tarjetin, cafecito, cup: cafecito, delivy, bag: delivy, zombi: () => zombi(), gymzombi: () => zombi({gym: true, cloth: '#3FAE6B', skin: '#9AD08A'}), infla, ghost: infla, autito, car: autito}[tipo];
+  const f = {moni, centavito, tarjetin, card: tarjetin, cafecito, cup: cafecito, delivy, bag: delivy, zombi: () => zombi(), gymzombi: () => zombi({gym: true, cloth: '#3FAE6B', skin: '#9AD08A'}), infla, ghost: infla, autito, car: autito, chip, lumi}[tipo];
   if (!f) throw new Error('personaje desconocido ' + tipo);
   const c = f(); c.tipo = tipo; return c;
 };

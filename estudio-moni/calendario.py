@@ -48,14 +48,13 @@ E_FASE1 = [(101, "10:00"), (103, "19:00"),   # día 1: negocios por dentro · tr
            (106, "10:00"), (108, "19:00"),   # día 5
            (110, "13:00"), (112, "22:00")]   # día 6
 # Datos al 29/11: "Mito o verdad" retuvo 12,6 % (el peor) y la pizarra ya había fallado → en pausa, no se publican.
-PAUSA = {83, 85, 87, 91, 92, 94, 96, 100,  # Mito o verdad
+PAUSA = {89, 83, 85, 87, 91, 92, 94, 96, 100,  # Mito o verdad
          29, 36, 37, 39, 43, 47, 50}       # Pizarra express
 # Tanda 2 (lo que ganó: famosos, trucos de precios, gasto cotidiano): 1 por día a las 19:00 desde el 30/11.
 GANA_DESDE = 5
 # Lugares fijos que no se mueven: (día, hora) → short. El 24 va en 3D el 1/12 a las 22 h (prueba acordada).
-FIJOS = {(6, "22:00"): 24}
 NICHO = {113: "Plata de famosos", 114: "Plata de famosos", 115: "Trucos de precios", 116: "Trucos de precios",
-         117: "Gasto cotidiano", 101: "Negocios por dentro", 102: "Negocios por dentro", 103: "Trucos de precios", 104: "Trucos de precios",
+         117: "Gasto cotidiano", 118: "Negocios gigantes", 119: "Hábitos del dinero", 101: "Negocios por dentro", 102: "Negocios por dentro", 103: "Trucos de precios", 104: "Trucos de precios",
          105: "Historias de empresas", 106: "Historias de empresas", 107: "Acciones", 108: "Acciones",
          109: "Cuánto gana un negocio", 110: "Cuánto gana un negocio", 111: "Plata de famosos", 112: "Plata de famosos"}
 
@@ -79,31 +78,31 @@ for d in range(3):  # 25 al 27/11 (ya publicados o programados): A + B + 2 de ex
     e[free[0]] = first.pop(0); e[free[1]] = second.pop(0)
     for slot in SLOTS:
         plan.append((d, slot, e[slot], "exploración" if e[slot] in EXPLORACION else ("A" if e[slot] in A else "B")))
-# Desde el 28/11: 3 por día (se saca las 10:00, que en México son las 7). Un short de exploración por día hasta
-# terminar los 6 que faltan, rotando de horario; el resto alterna A y B.
-expl = [n for n, _ in E_FASE1[6:]]
-gan = list(NUEVOS_2)
-a = [n for n in a if n not in PAUSA and n not in FIJOS.values()]
-b = [n for n in b if n not in PAUSA and n not in FIJOS.values()]
+# Desde el 28/11. Plan de crecimiento (29/11): desde el 30/11 van 4 por día (12, 16, 19 y 22 h AR).
+# Días armados a mano con las series ganadoras; después, relleno con lo que queda (A y B alternados) hasta tener más.
+SLOTS4 = ["12:00", "16:00", "19:00", "22:00"]
+DIA = {3: {"13:00": 102, "19:00": 63, "22:00": 88},                     # 28/11 (publicado)
+       4: {"13:00": 60, "19:00": 104, "22:00": 113},                    # 29/11: Cristiano reemplaza al Mito de las 22
+       5: {"12:00": 54, "16:00": 119, "19:00": 118, "22:00": 114},      # 30/11: 2x1 · hábitos · GTA VI · MrBeast
+       6: {"12:00": 115, "16:00": 106, "19:00": 110, "22:00": 24},      # 1/12: señuelo · Kodak · chofer · gimnasio 3D
+       7: {"12:00": 116, "16:00": 117, "19:00": 112, "22:00": 108}}     # 2/12: tachado · pan · Taylor · acción
+usados = {n for v in DIA.values() for n in v.values()}
 GRUPO = lambda n: "exploración" if n in EXPLORACION else ("tanda 2" if n in NUEVOS_2 else ("A" if n in A else "B"))
+resto = []
+a = [n for n in a if n not in PAUSA and n not in usados]
+b = [n for n in b if n not in PAUSA and n not in usados]
+rest_e = [n for n, _ in E_FASE1[6:] if n not in usados] + [n for n in NUEVOS_2 if n not in usados]
+while a or b or rest_e:
+    for src in (a, b, rest_e):
+        if src: resto.append(src.pop(0))
 d = 3
-while a or b or expl or gan:
-    fijo = {slot: n for (dd, slot), n in FIJOS.items() if dd == d}
-    if d >= GANA_DESDE and gan and "19:00" not in fijo:
-        fijo["19:00"] = gan.pop(0)
-    hoy = []
-    if expl: hoy.append(expl.pop(0))
-    while len(hoy) < len(SLOTS3) - len(fijo):
-        src = (a if (len(hoy) + d) % 2 == 0 else b) if (a and b) else (a or b)
-        if not src: break
-        hoy.append(src.pop(0))
-    libres = [x for x in SLOTS3 if x not in fijo]
-    k = d % len(libres) if libres else 0  # la exploración rota de horario
-    hoy = hoy[-k:] + hoy[:-k] if k else hoy
-    dia = dict(zip(libres, hoy)); dia.update(fijo)
-    for slot in SLOTS3:
-        if slot in dia:
-            plan.append((d, slot, dia[slot], GRUPO(dia[slot])))
+while d in DIA or resto:
+    if d in DIA:
+        for slot in sorted(DIA[d]):
+            plan.append((d, slot, DIA[d][slot], GRUPO(DIA[d][slot])))
+    else:
+        for slot in SLOTS4:
+            if resto: n = resto.pop(0); plan.append((d, slot, n, GRUPO(n)))
     d += 1
 
 def slug(t):

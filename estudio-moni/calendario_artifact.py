@@ -63,6 +63,8 @@ for v in largos:
                       shorts_rel=[f"{s['titulo']}" for s in v["shorts_rel"]], duracion=f"{int(dur // 60)}:{int(dur % 60):02d}",
                       archivo=f"video {n:02d} {'en 3D ' if tres_d else ''}(mp4 original que te mandé por el chat)", subtitulos=f"subtitulos_{n}.srt",
                       thumbs=thumbs, categoria=CATEGORIA, comentario="¿Y a vos qué te pasó con esto? Te leo en los comentarios 👇", n=n))
+    if f"largo_{n}" in assets:  # video largo subido en partes: la página las une y lo guarda entero (sin perder calidad)
+        items[-1].update(assets[f"largo_{n}"]); items[-1]["archivo"] = assets[f"largo_{n}"]["archivo"]
     if n in REEMPLAZOS:  # el video ya publicado se reemplaza por la versión 3D: tarjeta aparte en el día del reemplazo
         f, h, aviso = REEMPLAZOS[n]
         items.append(dict(items[-1], id=f"l{n}r", fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}", aviso=aviso))
@@ -75,6 +77,9 @@ for it in items:
     it.update(EXTRA.get(it["id"], {}))
     if it.get("grupo") == "tanda 2":
         it["lista"] = {"Plata de famosos": "Plata de famosos", "Trucos de precios": "Trucos de precios"}.get(it["nicho"], "Gastos hormiga (Shorts)")
+# Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
+HOY = "2026-11-29"
+items = [it for it in items if it["fecha"] >= HOY and not (it["tipo"] == "largo" and "en 3D" not in it["archivo"] and "3D" not in it["archivo"])]
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(len(items), "items ·", sum(1 for i in items if i["tipo"] == "short"), "shorts ·", sum(1 for i in items if i["tipo"] == "largo"), "largos ·",

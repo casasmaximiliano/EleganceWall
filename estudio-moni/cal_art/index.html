@@ -155,7 +155,7 @@ function pickStart() {
 function stats() {
   const n = PLAN.length, k = PLAN.filter(i => done[i.id]).length;
   const s = PLAN.filter(i => i.tipo === 'short').length, l = PLAN.filter(i => i.tipo === 'largo' && !i.aviso?.startsWith('REEMPLAZO')).length;
-  $('#stats').innerHTML = `<div><b>${k} / ${n}</b>subidos o programados</div><div><b>${s}</b>shorts, 3 por día desde el 28/11</div><div><b>${l}</b>videos largos, miércoles y domingos</div><div><b>${DATES.length}</b>días con publicaciones</div>`;
+  $('#stats').innerHTML = `<div><b>${k} / ${n}</b>subidos o programados</div><div><b>${s}</b>shorts, 4 por día desde el 30/11</div><div><b>${l}</b>videos largos en 3D</div><div><b>${DATES.length}</b>días con publicaciones</div>`;
 }
 function strip() {
   const S = $('#strip'); S.innerHTML = '';
@@ -193,7 +193,7 @@ function card(it) {
     body += `<p class="file">${esc(it.archivo)}</p>`;
     if (it.aviso) body = `<p class="aviso">${esc(it.aviso)}</p>` + body;
   }
-  body += `<div class="row"><label class="chk"><input type="checkbox" data-done="${esc(it.id)}" ${done[it.id] ? 'checked' : ''}> ${done[it.id] ? 'Subido' : 'Marcar como subido'}</label>${!isL && it.video ? `<button class="btn" data-dl="${esc(it.id)}">Descargar video</button>` : ''}</div>`;
+  body += `<div class="row"><label class="chk"><input type="checkbox" data-done="${esc(it.id)}" ${done[it.id] ? 'checked' : ''}> ${done[it.id] ? 'Subido' : 'Marcar como subido'}</label>${!isL && it.video ? `<button class="btn" data-dl="${esc(it.id)}">Descargar video</button>` : ''}${isL && it.partes ? `<button class="btn" data-dll="${esc(it.id)}">Descargar video (${Math.round(it.bytes / 1e6)} MB)</button>` : ''}</div>`;
   return `<article class="post ${cls}${done[it.id] ? ' done' : ''}" data-id="${esc(it.id)}"><div class="when"><div class="t">${esc(hourOf(it))}<small>${tzSel.value === 'ar' ? 'hora Argentina' : tzSel.value === 'mx' ? 'hora México' : 'hora Colombia/Perú'}</small></div>${media}</div><div class="body">${body}</div></article>`;
 }
 function render() {
@@ -228,6 +228,24 @@ document.addEventListener('click', async e => {
     try { for (const [url, name] of list) { btn.textContent = 'Descargando…'; const blob = await (await fetch(url)).blob(); await downloads.save({filename: name, data: blob}) } btn.textContent = 'Descargada' + (list.length > 1 ? 's' : '') }
     catch (err) { btn.textContent = err && err.code === 'cancelled' ? label : 'No se pudo descargar' }
     btn.disabled = false; return;
+  }
+  const dl = e.target.closest('[data-dll]');
+  if (dl) {  // video largo: se baja en partes y se une acá, byte por byte (mismo archivo, misma calidad)
+    const it = PLAN.find(i => i.id === dl.dataset.dll); if (!it) return;
+    if (!downloads) { dl.textContent = 'Abrilo en la app de Claude para guardarlo'; return }
+    dl.disabled = true; const parts = [];
+    try {
+      for (let k = 0; k < it.partes.length; k++) {
+        dl.textContent = `Bajando ${Math.round(k / it.partes.length * 100)} %…`;
+        const r = await fetch(it.partes[k]); if (!r.ok) throw new Error('parte ' + k);
+        parts.push(await r.blob());
+      }
+      const blob = new Blob(parts, {type: 'video/mp4'});
+      if (blob.size !== it.bytes) throw new Error('tamaño');
+      dl.textContent = 'Listo: elegí “Guardar video”';
+      await downloads.save({filename: it.archivo, data: blob}); dl.textContent = 'Descargado';
+    } catch (err) { dl.textContent = err && err.code === 'declined' ? `Descargar video (${Math.round(it.bytes / 1e6)} MB)` : 'No se pudo: tocá para reintentar' }
+    dl.disabled = false; return;
   }
   const d = e.target.closest('[data-dl]');
   if (d) {
