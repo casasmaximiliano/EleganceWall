@@ -1522,7 +1522,7 @@ def tiburon(o):
     # girarlo para que se vea de costado (aleta y cola)
     bpy.context.view_layer.update()
     from mathutils import Matrix
-    Rz = Matrix.Rotation(math.radians(-22), 4, "Z")
+    Rz = Matrix.Rotation(math.radians(-6), 4, "Z")
     for ob in list(sc.objects):
         if ob.type == "MESH" and ob.parent is None:
             ob.matrix_world = Rz @ ob.matrix_world

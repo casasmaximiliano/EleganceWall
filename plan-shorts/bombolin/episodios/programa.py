@@ -262,7 +262,7 @@ def render_job(job):
     ep = E.EPISODES[n]
     fecha = START + dt.timedelta(days=n - 1)
     if kind == "prog":
-        W, H = 1920, 1080
+        W, H = (2560, 1440) if os.environ.get("BOMBOLIN_RES") == "1440" else (1920, 1080)  # 1440p desde el día 5
         segs, events, total = build_program(n, vdir, cache)
         name = f"Bombolin_Dia{n:02d}_{fecha.strftime('%d-%m')}_{R.safe(ep['tes'])}"
         hook = ep["thumb"]["t1_es"] if E.STYLE2 else None
@@ -283,7 +283,7 @@ def render_job(job):
     P = E.Painter(W, H, ep, "es", segs, events, nf, kind == "short")
     mp4 = os.path.join(out, name + ".mp4")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", wav_p, "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-g", "120",
+           "-i", "-", "-i", wav_p, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if W >= 2560 else "21", "-g", "120",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", mp4]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for fi in range(nf):

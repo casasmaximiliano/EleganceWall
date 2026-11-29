@@ -44,4 +44,8 @@ EMOJI3D = {
     "❤️": ("prop", "heart"), "❤": ("prop", "heart"), "💛": ("prop", "heart"), "🥕": ("prop", "carrot"),
     "🍎": ("prop", "apple"), "🍪": ("prop", "cookie"), "🌊": ("prop", "sea_wave"), "🌴": ("prop", "palm"),
     "🍄": ("prop", "mushroom"), "❄": ("prop", "snowflake"), "❄️": ("prop", "snowflake"),
+    # día 5: animales (invitados.py) y objetos (objetos5.py)
+    "🦦": ("guest", "Nutria"), "🦓": ("guest", "Cebra"), "🦛": ("guest", "Hipopótamo"), "🦈": ("guest", "Tiburón"),
+    "🪟": ("prop", "window"), "👣": ("prop", "footprints"), "⏳": ("prop", "hourglass"), "⌛": ("prop", "hourglass"),
+    "🔍": ("prop", "magnifier"), "🔎": ("prop", "magnifier"), "👒": ("prop", "sunhat"),
 }

@@ -231,7 +231,7 @@ def sunhat():
         v.z -= 0.6 * max(0.0, rr - 0.45) ** 2 - 0.12 * math.sin(5 * math.atan2(v.y, v.x) + 0.6) * max(0.0, rr - 0.6)
         return v
     deform(brim, droop)
-    for rr in (0.7, 0.88):  # trenzado de la paja en el ala
+    for rr in (0.52, 0.58):  # trenzado de la paja junto a la copa (donde el ala todavía no ondula)
         torus((0, 0, 0.34 - 0.6 * (rr - 0.45) ** 2), rr, 0.012, St2)
     crown = sphere((0, 0, 0.42), (0.44, 0.44, 0.44), St)  # copa, con la base plana escondida bajo el ala
     deform(crown, lambda v: Vector((v.x, v.y, max(v.z, -0.3))))

@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room bath meadow night show.
+Temas: room bath meadow night show (show = escenario con telón, tarima y foco).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -424,6 +424,56 @@ def meadow_extra(night=False):
         mb.rotation_euler = (0, 0, math.radians(-70))
 
 
+def show_extra():
+    """Paredes de los costados del escenario (terciopelo violeta con bombitas y estrellas), telones laterales y
+    utilería entre bastidores, para que las vistas de costado no muestren el vacío."""
+    W = mat("sidewall", (70, 55, 170), 0.85)
+    for s in (-1, 1):
+        cube((s * 14.2, 1.5, 8), (0.2, 12.5, 9), W, 0.01)
+        xi = s * 13.95
+        # marco dorado con bombitas, como el de los camarines
+        for (y0, y1) in [(-6.5, -1.0), (1.5, 7.0)]:
+            yc, hw = (y0 + y1) / 2, (y1 - y0) / 2
+            cube((xi, yc, 3.6), (0.05, hw, 2.2), mat("sideframe", (255, 200, 60), 0.25, emis=0.4), 0.05)
+            cube((xi - s * 0.04, yc, 3.6), (0.05, hw - 0.25, 1.95), mat("sideposter", (110, 80, 200), 0.6), 0.03)
+            for k in range(int(hw * 2 / 0.7) + 1):
+                yy = y0 + 0.2 + k * 0.7
+                if yy > y1 - 0.1:
+                    break
+                for zz in (1.45, 5.75):
+                    S.nomix(sph((xi - s * 0.1, yy, zz), (0.1,) * 3, mat("sbulb", (255, 250, 220), 0.3, emis=6.0), seg=10))
+            o = star((0, 0, 0), 1.1, mat("bstar", (255, 215, 70), 0.35, emis=1.2), 0.12)
+            side_flat(o, xi - s * 0.12, yc, 3.6, -s)
+        rnd = __import__("random").Random(7 + s)
+        SP = [(255, 230, 120), (255, 255, 255), (255, 150, 220), (140, 220, 255)]
+        for k in range(40):
+            yy, zz = rnd.uniform(-9, 12.5), rnd.uniform(6.5, 14)
+            o = disc((0, 0, 0), rnd.uniform(0.05, 0.1), mat(f"spk{SP[k % 4]}", SP[k % 4], 0.3, emis=2.5), 0.02, v=12)
+            o.location = (xi - s * 0.02, yy, zz)
+            o.rotation_euler = (math.pi / 2, 0, math.pi / 2)
+        # telón lateral recogido junto a la pared, adelante
+        for k in range(6):
+            col = [(215, 40, 75), (185, 30, 65)][k % 2]
+            o = cyl((s * (13.6 - 0.05 * (k % 2)), -8.6 + k * 0.55, 7), 0.36, 14, mat(f"curt{col}", col, 0.75), v=20)
+            o.scale = (0.7, 1, 1)
+        # utilería entre bastidores: cajas de colores y un baúl de disfraces
+        for k, (yy, c) in enumerate([(11.3, (255, 120, 150)), (12.1, (120, 200, 255))]):
+            cube((s * 11.0, yy, 0.45), (0.5, 0.4, 0.45), mat(f"bxp{k}", c, 0.5), 0.06)
+        cube((s * 12.3, 11.8, 0.55), (0.8, 0.55, 0.55), mat("trunkbox", (170, 100, 220), 0.5), 0.08)
+        rod((s * 11.5, 11.25, 1.12), (s * 13.1, 11.25, 1.12), 0.05, mat("goldtrim", (255, 200, 60), 0.25, emis=0.4))
+
+
+def ellipse_front(cx, cy, rx, ry, n=13):
+    """Puntos del borde de la tarima (elipse) de derecha a izquierda pasando por adelante."""
+    pts = []
+    y_top = 12.6
+    t0 = math.asin(max(-1, min(1, (y_top - cy) / ry)))
+    for k in range(n):
+        t = t0 - (math.pi + 2 * t0) * k / (n - 1)  # de arriba a la derecha, por abajo, hasta arriba a la izquierda
+        pts.append((round(cx + rx * math.cos(t), 3), round(cy + ry * math.sin(t), 3)))
+    return pts
+
+
 # ------------------------------------------------------------------ temas: cámaras, piso caminable y lugares
 def R(*p):
     return [list(map(float, q)) for q in p]
@@ -504,6 +554,25 @@ TEMAS = {
                  "detras_hongos": (-3.7, 2.5), "detras_piedras": (3.9, 3.7), "junto_arbol": (-7.0, 8.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
     ),
 }
+TEMAS["show"] = dict(
+    build=lambda: (S.show(False), show_extra()), sun="show", near=0.1, far=60.0,
+    vistas={
+        "general": GENERAL,
+        "izq": dict(loc=(4.0, -8.5, 2.6), target=(-6.5, 6.5, 1.8), lens=32),
+        "der": dict(loc=(-4.0, -8.5, 2.6), target=(6.5, 6.5, 1.8), lens=32),
+        # el foco: la tarima del centro con la gran estrella, de cerca
+        "detalle": dict(loc=(0.0, -1.0, 2.2), target=(0.0, 10.0, 2.0), lens=32),
+    },
+    caminable=R(*([(-12.8, -6), (12.8, -6), (12.8, 12.6)] + ellipse_front(0, 9.5, 7.9, 4.1) + [(-12.8, 12.6)])),
+    obstaculos=[dict(rect=[7.8, 10.0, 13.0, 11.0], nombre="telón der"), dict(rect=[-13.0, 10.0, -7.8, 11.0], nombre="telón izq"),
+                dict(rect=[4.6, 0.2, 8.0, 4.7], nombre="candilejas der"), dict(rect=[-8.0, 0.2, -4.6, 4.7], nombre="candilejas izq"),
+                dict(c=[0, 9.5], r=7.5, nombre="tarima", alto=0.6)],
+    lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.5, 0.5), "derecha": (3.5, 0.5),
+             "foco": (0, 3.6), "tarima": (0, 8.2), "tarima_izq": (-3.6, 8.6), "tarima_der": (3.6, 8.6),
+             "telon_izq": (-7.4, 5.6), "telon_der": (7.4, 5.6),
+             "detras_telon_izq": (-10.3, 11.8), "detras_telon_der": (10.3, 11.8)},
+    lugares_z={"tarima": 0.6, "tarima_izq": 0.6, "tarima_der": 0.6},
+)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (S.meadow(False, night=True), meadow_extra(night=True)), sun="night")
 
