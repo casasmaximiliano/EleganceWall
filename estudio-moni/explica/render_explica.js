@@ -62,6 +62,6 @@ async function page(browser) {
   const out = path.join(OUT, 'mp4', `${slug}${SHORT ? '_short' : ''}.mp4`);
   const audio = path.join(OUT, 'audio', `${slug}.wav`);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-ss', String(t0), '-t', String(t1 - t0), '-i', audio,
-    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `loudnorm=I=-14:TP=-1.5:LRA=11${SHORT ? `,afade=t=out:st=${(t1 - t0 - .6).toFixed(2)}:d=.6` : ''}`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out]);
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', `loudnorm=I=-14:TP=-1.5:LRA=11${SHORT ? `,afade=t=out:st=${(t1 - t0 - .6).toFixed(2)}:d=0.6` : ''}`, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out]);
   console.log('listo', out, ((Date.now() - st) / 60000).toFixed(1), 'min');
 })();

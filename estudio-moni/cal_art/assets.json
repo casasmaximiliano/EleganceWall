@@ -93,5 +93,21 @@
    "/_blob/538e331819c6e6e9ace467041234ab9e",
    "/_blob/7e21c2ebbafd47bc1741426f5aa7f22e"
   ]
- }
+ },
+ "largo_e01_gta6": {
+  "archivo": "GTA_VI_3790_millones_en_un_dia.mp4",
+  "bytes": 123981237,
+  "partes": [
+   "/_blob/9a06b2523ab499ca5ee8ef38d93bbcb7",
+   "/_blob/6f6a80885423b114c13ad9b62b970646",
+   "/_blob/67125ca5a031e5808834a0c8343514bb",
+   "/_blob/5d64560fae9e6e082011ba18b7c09843",
+   "/_blob/a7c3ffde63b30008966f36726f238234",
+   "/_blob/0a123f5eb0ef9745092df9c8a06c44b3",
+   "/_blob/11a44192d53a92f3a124d0af558512cc",
+   "/_blob/d9d24953a1a0eb2530054b339b72cb75",
+   "/_blob/f2c134aa7036e7e7796e428e3f05c606"
+  ]
+ },
+ "short_e01_gta6": "/_blob/9b3a4abf4ff172dd3ab31afa21257128"
 }

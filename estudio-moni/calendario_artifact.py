@@ -107,7 +107,7 @@ for it in items:
         f, h = MOVIDOS[it["n"]]; it.update(fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}")
 # Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
 HOY = "2026-11-29"
-items = [it for it in items if it["fecha"] >= HOY and not (it["tipo"] == "largo" and "en 3D" not in it["archivo"] and "3D" not in it["archivo"])]
+items = [it for it in items if it["fecha"] >= HOY and not (it["tipo"] == "largo" and not it["id"].startswith("x_") and "3D" not in it["archivo"])]
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(len(items), "items ·", sum(1 for i in items if i["tipo"] == "short"), "shorts ·", sum(1 for i in items if i["tipo"] == "largo"), "largos ·",
