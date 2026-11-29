@@ -14,9 +14,9 @@ LISTA = {"Sitcom": "Gastos hormiga (Shorts)", "Telenovela del dinero": "Telenove
 # Video largo relacionado por tema (en orden de preferencia); se usa el primero que ya esté publicado a la hora del short.
 TEMAS = [(r"tarjet|cuota|m[ií]nimo|adelanto", [4, 13, 16, 25]), (r"inflaci|infla|fantasma|reduflaci|colch[oó]n|aumentaron", [18, 23, 11, 21]),
          (r"pr[eé]stamo|deuda|presté|endeudar", [16, 4, 25]), (r"emergencia|imprevist|se me rompi|heladera", [14, 25]),
-         (r"cripto|amigo me jur|fomo", [19, 3, 25]), (r"acci[oó]n|coca-cola|bolsa", [22, 12, 15, 25]),
-         (r"blockbuster|kodak|mcdonald|netflix|empresa", [15, 25]), (r"messi|taylor|gira", [1, 15, 25]),
-         (r"kiosco|chofer|negocio", [15, 25, 21]), (r"s[uú]per|oferta|precio|pochoclo|9,99|black friday|2x1|env[ií]o", [9, 17, 21]),
+         (r"cripto|amigo me jur|fomo", [19, 3, 25]), (r"acci[oó]n\b|coca-cola|\bbolsa\b(?! llena)", [22, 12, 15, 25]),
+         (r"blockbuster|kodak|mcdonald|netflix|empresa", [15, 25]), (r"messi|taylor|gira|cristiano|mrbeast", [1, 15, 25]),
+         (r"kiosco|chofer|negocio", [15, 25, 21]), (r"s[uú]per|oferta|precio|pochoclo|9,99|black friday|2x1|env[ií]o|tachado|nadie elige|\bpan\b", [9, 17, 21]),
          (r"merezco|invito yo|capricho", [17, 21]), (r"auto\b|celular|remera|agua|cajero|gimnasio|suscrip|zombie|delivery|caf[eé]|cafecito", [21, 25]),
          (r".", [25, 21])]
 import datetime as dt, re
@@ -67,6 +67,14 @@ for v in largos:
         f, h, aviso = REEMPLAZOS[n]
         items.append(dict(items[-1], id=f"l{n}r", fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}", aviso=aviso))
         items[-2]["aviso"] = f"Esta versión se reemplaza el {f[8:]}/{f[5:7]} por la versión 3D (mirá ese día)."
+# Datos fijos de shorts puntuales (versión en 3D, etc.)
+EXTRA = {"s24": dict(archivo="Short_01-12_22h_El_gimnasio_al_que_no_voy_me_costo_480_3D.mp4",
+                     aviso="Versión en 3D (prueba): subí este video en lugar del 2D. El resto de los datos es el mismo."),
+         "s113": dict(aviso="Responde al comentario de @JuanPablo-v5i en el Short de Messi: respondele con el link a este Short cuando se publique.")}
+for it in items:
+    it.update(EXTRA.get(it["id"], {}))
+    if it.get("grupo") == "tanda 2":
+        it["lista"] = {"Plata de famosos": "Plata de famosos", "Trucos de precios": "Trucos de precios"}.get(it["nicho"], "Gastos hormiga (Shorts)")
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(len(items), "items ·", sum(1 for i in items if i["tipo"] == "short"), "shorts ·", sum(1 for i in items if i["tipo"] == "largo"), "largos ·",

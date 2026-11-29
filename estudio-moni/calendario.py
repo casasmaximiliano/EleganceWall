@@ -13,7 +13,7 @@ import csv, datetime as dt, json, os, re, shutil, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from shorts_data import DESCARTADOS, EXPLORACION
+from shorts_data import DESCARTADOS, EXPLORACION, NUEVOS_2
 
 VID = os.path.join(HERE, "video", "out")
 START = dt.date(2026, 11, 25)
@@ -47,13 +47,21 @@ E_FASE1 = [(101, "10:00"), (103, "19:00"),   # día 1: negocios por dentro · tr
            (102, "13:00"), (104, "22:00"),   # día 4
            (106, "10:00"), (108, "19:00"),   # día 5
            (110, "13:00"), (112, "22:00")]   # día 6
-NICHO = {101: "Negocios por dentro", 102: "Negocios por dentro", 103: "Trucos de precios", 104: "Trucos de precios",
+# Datos al 29/11: "Mito o verdad" retuvo 12,6 % (el peor) y la pizarra ya había fallado → en pausa, no se publican.
+PAUSA = {83, 85, 87, 91, 92, 94, 96, 100,  # Mito o verdad
+         29, 36, 37, 39, 43, 47, 50}       # Pizarra express
+# Tanda 2 (lo que ganó: famosos, trucos de precios, gasto cotidiano): 1 por día a las 19:00 desde el 30/11.
+GANA_DESDE = 5
+# Lugares fijos que no se mueven: (día, hora) → short. El 24 va en 3D el 1/12 a las 22 h (prueba acordada).
+FIJOS = {(6, "22:00"): 24}
+NICHO = {113: "Plata de famosos", 114: "Plata de famosos", 115: "Trucos de precios", 116: "Trucos de precios",
+         117: "Gasto cotidiano", 101: "Negocios por dentro", 102: "Negocios por dentro", 103: "Trucos de precios", 104: "Trucos de precios",
          105: "Historias de empresas", 106: "Historias de empresas", 107: "Acciones", 108: "Acciones",
          109: "Cuánto gana un negocio", 110: "Cuánto gana un negocio", 111: "Plata de famosos", 112: "Plata de famosos"}
 
 data = json.load(open(os.path.join(HERE, "shorts.json"), encoding="utf-8"))
 by_n = {s["n"]: s for s in data["shorts"]}
-todos = set(A) | set(B) | set(EXPLORACION) | set(PUBLICADOS) | DESCARTADOS
+todos = set(A) | set(B) | set(EXPLORACION) | set(NUEVOS_2) | set(PUBLICADOS) | DESCARTADOS
 assert len(A) == 23 and len(B) == 34 and not (set(A) & set(B)), (len(A), len(B))
 assert todos == set(by_n), sorted(set(by_n) - todos)
 assert sorted(n for n, _ in E_FASE1) == EXPLORACION
@@ -74,18 +82,28 @@ for d in range(3):  # 25 al 27/11 (ya publicados o programados): A + B + 2 de ex
 # Desde el 28/11: 3 por día (se saca las 10:00, que en México son las 7). Un short de exploración por día hasta
 # terminar los 6 que faltan, rotando de horario; el resto alterna A y B.
 expl = [n for n, _ in E_FASE1[6:]]
+gan = list(NUEVOS_2)
+a = [n for n in a if n not in PAUSA and n not in FIJOS.values()]
+b = [n for n in b if n not in PAUSA and n not in FIJOS.values()]
+GRUPO = lambda n: "exploración" if n in EXPLORACION else ("tanda 2" if n in NUEVOS_2 else ("A" if n in A else "B"))
 d = 3
-while a or b or expl:
+while a or b or expl or gan:
+    fijo = {slot: n for (dd, slot), n in FIJOS.items() if dd == d}
+    if d >= GANA_DESDE and gan and "19:00" not in fijo:
+        fijo["19:00"] = gan.pop(0)
     hoy = []
     if expl: hoy.append(expl.pop(0))
-    while len(hoy) < len(SLOTS3):
+    while len(hoy) < len(SLOTS3) - len(fijo):
         src = (a if (len(hoy) + d) % 2 == 0 else b) if (a and b) else (a or b)
         if not src: break
         hoy.append(src.pop(0))
-    k = d % len(SLOTS3)  # la exploración rota de horario
+    libres = [x for x in SLOTS3 if x not in fijo]
+    k = d % len(libres) if libres else 0  # la exploración rota de horario
     hoy = hoy[-k:] + hoy[:-k] if k else hoy
-    for slot, n in zip(SLOTS3, hoy):
-        plan.append((d, slot, n, "exploración" if n in EXPLORACION else ("A" if n in A else "B")))
+    dia = dict(zip(libres, hoy)); dia.update(fijo)
+    for slot in SLOTS3:
+        if slot in dia:
+            plan.append((d, slot, dia[slot], GRUPO(dia[slot])))
     d += 1
 
 def slug(t):

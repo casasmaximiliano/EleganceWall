@@ -94,4 +94,9 @@ PANTALLA = {
  110: ["$1.200|facturado (ejemplo)", "−25 %|comisión de la app", "−$400|nafta y desgaste", "≈ $3 / HORA|160 horas", "FACTURAR ≠ GANAR|"],
  111: ["⚽ $ ?|por día", "$65 M|jugando (Forbes 2024)", "≈ $178.000|por día", "+$70 M|fuera de la cancha", "SU NOMBRE|es el negocio"],
  112: ["🎤 $ ?|", "$2.200 M|gira Eras (Pollstar)", "≈ $14,8 M|por show · 149 shows", "10 M|entradas", "🏨 ✈️ 🍕|la ciudad también gana"],
+ 113: ["⚽ CR7 $ ?|por día", "$300 M|en un año (Forbes 2026)", "≈ $822.000|por día", "≈ $34.000|por hora 😴", "×2 MESSI|¿a quién calculamos?"],
+ 114: ["🎥 $ ?|", "$300 M|en un año (Forbes 2026)", "= CR7 ⚽|", "🍫 MARCAS|la mayor parte", "VIDEO = VIDRIERA|"],
+ 115: ["$59 · $125 · $125|", "NADIE|elige la del medio", "84 %|eligió el combo", "32 %|sin la opción inútil", "🤫|efecto señuelo (Ariely)"],
+ 116: ["$100 → $70|", "¿QUIÉN PAGÓ $100?|", "EFECTO ANCLA|", "$60|en otro lado", "COMPARÁ|el precio, no el cartel"],
+ 117: ["🥖 $1,50|", "+ facturas + gaseosa|+ galletitas", "$40|total", "< 4 %|era el pan", "📝 LISTA|y sin hambre"],
 }

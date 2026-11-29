@@ -1248,8 +1248,68 @@ explora("la plata de los famosos", "Lo que dejó la gira de Taylor Swift 🎤",
  "Pollstar (diciembre de 2024): la gira Eras recaudó ~USD 2.200 M en 149 shows y vendió 10.055.000 entradas. 2.200 M / 149 = USD 14,8 M por show.",
  "Estadio de noche con luces, Ofertín con megáfono, Moni con una calculadora")
 
-assert len(S) == 112, len(S)
+# ───────────── TANDA 2 (29/11/2026): lo que ganó en los datos ─────────────
+# Ganaron la plata de los famosos (Messi: 2,3 K vistas, 65 % se quedó), los trucos de precios ($9,99: 1,6 K)
+# y el gasto cotidiano en primera persona ($20 por $5 de envío: 3 K). Perdió "Mito o verdad" (12,6 %).
+explora("la plata de los famosos", "Cuánto gana Cristiano Ronaldo por día ⚽",
+ "Según Forbes, Cristiano ganó 300 millones de dólares entre mayo de 2025 y mayo de 2026. Lo pidieron en los comentarios del de Messi.",
+ "#cristianoronaldo #cr7 #futbol #dinero #moni",
+ "Centavito con camiseta: “Me pidieron a Cristiano. ¿Gana más que Messi?”",
+ ["Centavito: Me pidieron a Cristiano en los comentarios. ¿Gana más que Messi?",
+  "Moni: Según Forbes, en el último año ganó trescientos millones de dólares.",
+  "Moni: Dividido por trescientos sesenta y cinco: unos ochocientos veintidós mil por día.",
+  "Moni: Unos treinta y cuatro mil dólares por hora. Incluso mientras duerme.",
+  "Centavito: ¡Más del doble que Messi! ¿Y a quién calculamos ahora?"],
+ "Forbes, Los deportistas mejor pagados 2026 (mayo de 2026, período mayo 2025-mayo 2026): Cristiano Ronaldo USD 300 M; Messi USD 140 M. 300 M / 365 = USD 821.918 por día; / 24 = USD 34.247 por hora.",
+ "Living con una pelota y una tele, Centavito con camiseta de fútbol, Moni con una calculadora")
+explora("la plata de los famosos", "MrBeast gana lo mismo que Cristiano Ronaldo 🎥",
+ "Según Forbes, MrBeast ganó unos 300 millones de dólares: lo mismo que el deportista mejor pago del mundo.",
+ "#mrbeast #youtube #creadores #dinero #moni",
+ "Celulín filmándose: “¿Cuánto puede ganar alguien que sube videos?”",
+ ["Celulín: ¿Cuánto puede ganar alguien que sube videos a YouTube?",
+  "Moni: Según Forbes, MrBeast ganó unos trescientos millones de dólares en un año.",
+  "Moni: Lo mismo que Cristiano Ronaldo, el deportista mejor pago del mundo.",
+  "Moni: Pero la mayor parte no viene de los videos: viene de sus marcas, como sus chocolates.",
+  "Celulín: O sea que el video es la vidriera… ¡y el negocio está atrás!"],
+ "Forbes Top Creators 2026 (junio de 2026): MrBeast, USD 300 M estimados (bruto). Forbes, deportistas mejor pagados 2026: Cristiano Ronaldo USD 300 M. Feastables es su marca de chocolates.",
+ "Cuarto con un aro de luz y una cámara, Celulín, un celular con cara, filmándose con Moni")
+explora("los trucos de precios", "La opción que nadie elige existe para que elijas la cara 🤯",
+ "El experimento de Dan Ariely con las suscripciones de The Economist: agregar una opción inútil cambió lo que elegía la gente.",
+ "#precios #marketing #psicologia #compras #moni",
+ "Ofertín con tres carteles de precios: “¿Quién compraría la del medio?”",
+ ["Ofertín: Digital, cincuenta y nueve dólares. Papel, ciento veinticinco. Papel más digital… ¡ciento veinticinco!",
+  "Moni: Nadie elige solo papel. No está para venderse: está para que el combo parezca regalado.",
+  "Moni: Con esa opción, el ochenta y cuatro por ciento eligió el combo de ciento veinticinco.",
+  "Moni: Sin ella, solo el treinta y dos por ciento. La opción inútil hizo todo el trabajo.",
+  "Ofertín: ¡Shhh! Si te das cuenta, ya no funciona."],
+ "Dan Ariely, Las trampas del deseo (Predictably Irrational, 2008): experimento con unos 100 estudiantes del MIT y la suscripción de The Economist (web USD 59, papel USD 125, papel + web USD 125): 16 % / 0 % / 84 %. Sin la opción de papel: 68 % web y 32 % combo.",
+ "Vidriera de una tienda con tres carteles de precios, Ofertín con megáfono, Moni con una lupa")
+explora("los trucos de precios", "“Antes $100, ahora $70”: el truco del precio tachado 🏷️",
+ "El precio tachado es un ancla: el cerebro compara contra ese número y no contra lo que vale. Ejemplo ilustrativo.",
+ "#ofertas #precios #compras #blackfriday #moni",
+ "Ofertín con un cartel rojo: “¡Antes cien, ahora setenta!”",
+ ["Ofertín: ¡Antes cien dólares, ahora setenta! ¡Treinta de ahorro!",
+  "Moni: ¿Y quién pagó alguna vez cien? Ese número está ahí para que compares.",
+  "Moni: Se llama efecto ancla: el primer número que ves te cambia lo que parece caro o barato.",
+  "Moni: Si en otro lado sale sesenta, tus treinta de ahorro son diez de más.",
+  "Ofertín: ¡Pero el cartel era rojo! ¡Rojo es oferta!"],
+ "Ejemplo ilustrativo: 100 − 70 = 30 de “ahorro”; si el mismo producto cuesta 60 en otro lado, pagás 10 de más. Efecto ancla: Tversky y Kahneman, “Judgment under Uncertainty: Heuristics and Biases”, Science, 1974.",
+ "Pasillo de una tienda con carteles rojos de oferta, Ofertín con un cartel tachado, Moni con una calculadora")
+explora("el día a día", "Fui a comprar pan y gasté $40 🥖",
+ "Entraste por una cosa y saliste con una bolsa llena. Ejemplo ilustrativo de cómo se suman las compras por impulso.",
+ "#gastoshormiga #supermercado #ahorro #compras #moni",
+ "Carrito lleno hasta arriba: “¡Solo vinimos por pan!”",
+ ["Carrito: ¡Solo vinimos por pan! Un dólar con cincuenta.",
+  "Moni: Y ya que estaba: facturas, una gaseosa y galletitas.",
+  "Moni: Un queso en promo, un jabón y un chocolate en la caja. Total: cuarenta dólares.",
+  "Moni: El pan era menos del cuatro por ciento. El resto fue el “ya que estoy”.",
+  "Carrito: La próxima venimos con lista… ¡y sin hambre!"],
+ "Ejemplo ilustrativo: pan 1,50 + facturas 6 + gaseosa 3,50 + galletitas 4 + queso 12 + chocolate 8 + jabón 5 = USD 40; 1,50 / 40 = 3,75 %.",
+ "Supermercado, Carrito, un carrito de compras con cara lleno hasta arriba, Moni con una bolsa de pan")
+
+assert len(S) == 117, len(S)
 EXPLORACION = list(range(101, 113))
+NUEVOS_2 = list(range(113, 118))
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 
