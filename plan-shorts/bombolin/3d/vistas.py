@@ -518,7 +518,7 @@ def snow_extra():
     g = bpy.context.object
     for v in g.data.vertices:
         x, y = v.co.x + cx, v.co.y + cy
-        v.co.z = loma_z(x, y) - 0.25 * (1 - math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * 1.8 ** 2)))
+        v.co.z = loma_z(x, y) - 0.25 * min(1.0, max(0.0, (math.hypot(x - cx, y - cy) - 4.5) / 2.5))
     bpy.ops.object.shade_smooth()
     g.data.materials.append(W)
     # huellas de trineo bajando hacia abajo_loma
@@ -788,7 +788,7 @@ TEMAS["snow"] = dict(
                + [dict(c=[x, y], r=1.0 * sc, nombre="pino") for (x, y, sc) in
                   [(-7.5, 7, 1.0), (13.0, 9.0, 1.15), (-11, 13, 1.35), (15.0, 13, 1.2), (-4, 21, 1.0), (5, 23, 0.95),
                    (-9.3, 9.5, 0.7), (2.8, 17.5, 0.75)]],
-    lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.2, 0.2), "derecha": (3.5, 0.5), "fondo": (0.8, 14.0),
+    lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.2, 0.2), "derecha": (3.5, 0.5), "fondo": (0.8, 12.5),
              "arriba_loma": (7.8, 6.6), "mitad_loma": (6.5, 4.9), "abajo_loma": (5.2, 3.2), "muneco": (2.6, 5.4),
              "lago": (8.0, 11.9), "orilla_lago": (5.6, 10.3), "iglu": (-6.5, 8.0), "trineo": (-3.5, 2.4),
              "casita_pajaros": (-3.6, 5.6), "detras_monton": (6.9, 3.2), "tobogan": (8.6, 10.6)},
