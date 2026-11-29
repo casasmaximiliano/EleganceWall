@@ -536,6 +536,9 @@ def night_build():
         if m.name.startswith(("mcap", "mdot")):  # hongos que brillan suavecito
             b.inputs["Emission Color"].default_value = tuple(S.srgb2lin(x) for x in ((255, 120, 90) if m.name.startswith("mcap") else (255, 240, 200))) + (1,)
             b.inputs["Emission Strength"].default_value = 1.4 if m.name.startswith("mcap") else 0.8
+    for m in bpy.data.materials:  # de noche, las lomas lejanas de la derecha sin brillo propio (como las demás)
+        if m.name.startswith("hill") and m.name.rstrip(".0123456789").endswith("r") and m.node_tree:
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.0
     # luz de luna, borde frío desde atrás y ambiente lavanda
     luna, borde, amb = NIGHT_LUZ
     for o in bpy.data.objects:
@@ -557,12 +560,30 @@ def night_build():
     # reflejo de la luna en la laguna
     o = cyl((-5.6, 15.6, 0.18), 0.5, 0.02, mat("moonrefl", (230, 235, 255), 0.2, emis=1.2), v=32)
     o.scale = (1.0, 0.35, 1)
-    # farolito junto al comienzo de la cerca, con luz cálida
-    cyl((4.85, 5.5, 1.1), 0.05, 2.2, mat("lamppost", (70, 60, 80), 0.5))
-    rod((4.85, 5.5, 2.15), (4.85, 5.2, 2.15), 0.04, mat("lamppost", (70, 60, 80), 0.5))
-    cube((4.85, 5.2, 1.9), (0.14, 0.14, 0.18), mat("lanternglow", (255, 210, 120), 0.3, emis=6.0), 0.04)
-    cone((4.85, 5.2, 2.13), 0.2, 0.04, 0.12, mat("lamppost", (70, 60, 80), 0.5))
-    S.point((4.85, 5.2, 1.9), 120, (255, 200, 120), 0.2)
+    # farolito junto al comienzo de la cerca: poste, brazo, farol con techito, vidrio con marco, llama cálida,
+    # halo suave y círculo de luz en el piso
+    POST = mat("lamppost", (60, 55, 75), 0.45)
+    cyl((4.85, 5.5, 1.15), 0.06, 2.3, POST)
+    sph((4.85, 5.5, 2.32), (0.09,) * 3, POST, seg=12)
+    rod((4.85, 5.5, 2.25), (4.85, 5.15, 2.25), 0.035, POST, v=8)
+    LX, LY, LZ = 4.85, 5.15, 1.88
+    rod((LX, LY, 2.25), (LX, LY, 2.12), 0.02, POST, v=8)
+    cube((LX, LY, LZ - 0.2), (0.17, 0.17, 0.03), POST, 0.02)  # base
+    for dx in (-0.15, 0.15):  # marco del vidrio
+        for dy in (-0.15, 0.15):
+            rod((LX + dx, LY + dy, LZ - 0.18), (LX + dx, LY + dy, LZ + 0.18), 0.018, POST, v=6)
+    cube((LX, LY, LZ), (0.14, 0.14, 0.17), mat("lanternglass", (255, 200, 110), 0.1, emis=1.2, alpha=0.55), 0.01)
+    sph((LX, LY, LZ - 0.02), (0.07, 0.07, 0.1), mat("lanternflame", (255, 170, 60), 0.3, emis=4.0), seg=12)
+    o = cone((LX, LY, LZ + 0.29), 0.27, 0.02, 0.2, POST)  # techito de cuatro aguas
+    o.rotation_euler = (0, 0, math.pi / 4)
+    sph((LX, LY, LZ + 0.42), (0.05,) * 3, POST, seg=10)
+    for r, al in ((0.45, 0.16), (0.75, 0.07)):  # halo
+        h = sph((LX, LY, LZ), (r, r, r), mat(f"lanternhalo{r}", (255, 190, 100), 0.5, emis=1.5, alpha=al), seg=24)
+        h.visible_shadow = False
+    for r, al in ((1.3, 0.22), (2.0, 0.1)):  # círculo de luz en el piso
+        d = cyl((LX, LY - 0.2, 0.03), r, 0.01, mat(f"lanternpool{r}", (255, 200, 120), 0.5, emis=0.8, alpha=al), v=48)
+        d.visible_shadow = False
+    S.point((LX, LY, LZ), 160, (255, 185, 100), 0.15)
     # luz cálida suave sobre los hongos que brillan
     S.point((-3.7, 1.4, 0.9), 40, (255, 150, 110), 0.3, shadow=False)
     S.point((4.6, 1.3, 0.8), 25, (255, 150, 110), 0.3, shadow=False)
