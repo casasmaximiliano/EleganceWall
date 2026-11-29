@@ -145,3 +145,11 @@ Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Do
 - **Personajes nuevos en 3D:** `chip` (robot asistente) y `lumi` (esfera de IA) en `personajes.js`, a elegir por el usuario. Nada que imite la marca de Claude u otra empresa.
 - **Nicho:** se queda Moni en finanzas. Los tutoriales de automatización serían otro canal solo si las pruebas de esos temas retienen más que "Cuánto gana…".
 - **Revisión:** cada lunes el usuario pasa estadísticas. Metas: un Short con 70 % o más; 40 suscriptores en la semana 1, 80 en la 2, 150 a fin de diciembre.
+
+### Cambio de rumbo (29/11/2026, noche) — manda sobre lo anterior
+- **Meta:** entrar al Programa de Socios antes del 31/1/2027 (1.000 suscriptores + 4.000 horas, o 10 M de vistas de Shorts en 90 días). Desde el 1/2/2027 se duplica (8.000 h o 20 M).
+- **Videos largos sin personajes:** explicativos con voz, subtítulos, flechas, zoom a donde tiene que ir la vista, gráficos, mapas y datos con fuente. El narrador no es un personaje ni un experto: no se presenta con títulos ni da consejos personales.
+- **Miniatura:** una sola (el usuario sube desde el iPhone, sin "Probar y comparar"), sin personajes: el contenido y 2-3 puntos claros.
+- **Shorts:** con personajes mejorados; los días de video largo, 1 Short extra sacado del largo (en vertical).
+- **Moni como persona:** descartado (riesgo con la regla de "personas de IA" en finanzas).
+- **Temas:** solo de alta demanda o tendencia, verificados al producirlos.
