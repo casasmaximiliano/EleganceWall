@@ -427,6 +427,32 @@ def meadow_extra(night=False):
 def show_extra():
     """Paredes de los costados del escenario (terciopelo violeta con bombitas y estrellas), telones laterales y
     utilería entre bastidores, para que las vistas de costado no muestren el vacío."""
+    # telones del frente más cortos (empiezan en |x| = 9): queda un paso de ~1,7 m entre el telón y la tarima
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or not o.material_slots or not o.material_slots[0].material:
+            continue
+        n, (x, y, z) = o.material_slots[0].material.name, o.location
+        if n.startswith("curt") and 9.5 < y < 11 and abs(x) < 9.0:
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif n.startswith("goldtrim") and 9.7 < y < 10.3 and abs(x) > 7 and (abs(z - 3.2) < 0.3 or abs(z - 0.25) < 0.1):
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif n.startswith("goldt") and not n.startswith("goldtrim") and abs(abs(x) - 7.75) < 0.1 and z < 4:
+            bpy.data.objects.remove(o, do_unlink=True)
+    G = mat("goldtrim", (255, 200, 60), 0.25, emis=0.4)
+    for sg in (-1, 1):
+        rod((sg * 9.0, 10.1, 0.25), (sg * 13.2, 10.1, 0.25), 0.12, G)
+        rod((sg * 9.1, 9.85, 3.1), (sg * 10.4, 9.85, 3.35), 0.1, G)
+        sph((sg * 9.1, 9.8, 3.1), (0.18,) * 3, G, seg=16)
+        S.tassel(sg * 9.1, 9.75, 2.85, 1.5)
+    # escalones para subir a la tarima (dos, de 0,2 y 0,4; la tarima mide 0,6)
+    STEP = mat("step", (140, 75, 200), 0.5)
+    cube((0, 4.8, 0.1), (1.8, 0.25, 0.1), STEP, 0.04)
+    cube((0, 5.525, 0.2), (1.8, 0.475, 0.2), STEP, 0.04)
+    for (yy, zz) in ((4.55, 0.2), (5.05, 0.4)):
+        rod((-1.8, yy, zz), (1.8, yy, zz), 0.04, G)
+        for k in range(10):
+            S.nomix(sph((-1.58 + k * 0.35, yy - 0.02, zz - 0.1), (0.05, 0.03, 0.05),
+                        mat("foot", (255, 230, 150), 0.3, emis=5.0), seg=8))
     W = mat("sidewall", (70, 55, 170), 0.85)
     for s in (-1, 1):
         cube((s * 14.2, 1.5, 8), (0.2, 12.5, 9), W, 0.01)
@@ -472,6 +498,74 @@ def ellipse_front(cx, cy, rx, ry, n=13):
         t = t0 - (math.pi + 2 * t0) * k / (n - 1)  # de arriba a la derecha, por abajo, hasta arriba a la izquierda
         pts.append((round(cx + rx * math.cos(t), 3), round(cy + ry * math.sin(t), 3)))
     return pts
+
+
+NIGHT_TINT = [float(v) for v in os.environ.get("NOCHE_TINTE", "0.5,8,0.47,10,0.74,32").split(",")]
+NIGHT_LUZ = [float(v) for v in os.environ.get("NOCHE_LUZ", "0.82,0.9,0.35").split(",")]  # luna, borde, ambiente
+
+
+def night_build():
+    """Noche mágica: el prado de día pasado a colores de noche (más fríos pero con color), luz de luna lavanda,
+    luz de borde fría desde atrás, camino claro, hongos que brillan, un farolito y la luna con halo."""
+    S.meadow(False)
+    meadow_extra(night=False)
+    for o in list(bpy.data.objects):  # sin nubes ni sol
+        if o.type == "META" or (o.type == "MESH" and o.material_slots and o.material_slots[0].material and
+                                o.material_slots[0].material.name.startswith("sunball")):
+            bpy.data.objects.remove(o, do_unlink=True)
+    a_r, k_r, a_g, k_g, a_b, k_b = NIGHT_TINT
+
+    def lin2srgb(v):
+        return 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055
+    for m in bpy.data.materials:
+        if not m.node_tree or "Principled BSDF" not in m.node_tree.nodes:
+            continue
+        b = m.node_tree.nodes["Principled BSDF"]
+        bc = b.inputs["Base Color"]
+        if bc.is_linked:
+            continue
+        r, g, bb = (lin2srgb(x) * 255 for x in bc.default_value[:3])
+        if m.name.startswith("path"):
+            c = (125, 135, 180)  # arena azulada clarita: guía la vista
+        elif m.name.startswith("pond") and not m.name.startswith("pondrim"):
+            c = (35, 60, 130)
+            b.inputs["Roughness"].default_value = 0.3
+        else:
+            c = (a_r * r + k_r, a_g * g + k_g, a_b * bb + k_b)
+        bc.default_value = tuple(S.srgb2lin(min(255, x)) for x in c) + (1,)
+        if m.name.startswith(("mcap", "mdot")):  # hongos que brillan suavecito
+            b.inputs["Emission Color"].default_value = tuple(S.srgb2lin(x) for x in ((255, 120, 90) if m.name.startswith("mcap") else (255, 240, 200))) + (1,)
+            b.inputs["Emission Strength"].default_value = 1.4 if m.name.startswith("mcap") else 0.8
+    # luz de luna, borde frío desde atrás y ambiente lavanda
+    luna, borde, amb = NIGHT_LUZ
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.energy, o.data.color = luna, (0.72, 0.76, 1.0)
+    L = bpy.data.lights.new("rim", "SUN")
+    L.energy, L.color, L.angle = borde, (0.55, 0.72, 1.0), 0.15
+    ro = bpy.data.objects.new("rim", L)
+    bpy.context.scene.collection.objects.link(ro)
+    ro.rotation_euler = (-1.0, 0, 0.35)
+    bg = bpy.context.scene.world.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = (0.30, 0.32, 0.62, 1)
+    bg.inputs[1].default_value = amb
+    # luna con halo suave (el cielo de estrellas del programa no trae luna)
+    sph((-12, 40, 14), (2.0, 2.0, 2.0), mat("moon", (255, 245, 200), 0.5, emis=2.5))
+    for r, al in ((2.5, 0.16), (3.1, 0.09), (3.9, 0.05)):
+        h = sph((-12, 40.5, 14), (r, r, r), mat(f"moonhalo{r}", (255, 250, 220), 0.5, emis=1.5, alpha=al))
+        h.visible_shadow = False
+    # reflejo de la luna en la laguna
+    o = cyl((-5.6, 15.6, 0.18), 0.5, 0.02, mat("moonrefl", (230, 235, 255), 0.2, emis=1.2), v=32)
+    o.scale = (1.0, 0.35, 1)
+    # farolito junto al comienzo de la cerca, con luz cálida
+    cyl((4.85, 5.5, 1.1), 0.05, 2.2, mat("lamppost", (70, 60, 80), 0.5))
+    rod((4.85, 5.5, 2.15), (4.85, 5.2, 2.15), 0.04, mat("lamppost", (70, 60, 80), 0.5))
+    cube((4.85, 5.2, 1.9), (0.14, 0.14, 0.18), mat("lanternglow", (255, 210, 120), 0.3, emis=6.0), 0.04)
+    cone((4.85, 5.2, 2.13), 0.2, 0.04, 0.12, mat("lamppost", (70, 60, 80), 0.5))
+    S.point((4.85, 5.2, 1.9), 120, (255, 200, 120), 0.2)
+    # luz cálida suave sobre los hongos que brillan
+    S.point((-3.7, 1.4, 0.9), 40, (255, 150, 110), 0.3, shadow=False)
+    S.point((4.6, 1.3, 0.8), 25, (255, 150, 110), 0.3, shadow=False)
 
 
 # ------------------------------------------------------------------ temas: cámaras, piso caminable y lugares
@@ -564,17 +658,20 @@ TEMAS["show"] = dict(
         "detalle": dict(loc=(0.0, -1.0, 2.2), target=(0.0, 10.0, 2.0), lens=32),
     },
     caminable=R(*([(-12.8, -6), (12.8, -6), (12.8, 12.6)] + ellipse_front(0, 9.5, 7.9, 4.1) + [(-12.8, 12.6)])),
-    obstaculos=[dict(rect=[7.8, 10.0, 13.0, 11.0], nombre="telón der"), dict(rect=[-13.0, 10.0, -7.8, 11.0], nombre="telón izq"),
+    obstaculos=[dict(rect=[8.9, 10.0, 13.0, 11.0], nombre="telón der"), dict(rect=[-13.0, 10.0, -8.9, 11.0], nombre="telón izq"),
+                dict(rect=[-1.8, 4.55, 1.8, 6.0], nombre="escalones", alto=0.4),
                 dict(rect=[4.6, 0.2, 8.0, 4.7], nombre="candilejas der"), dict(rect=[-8.0, 0.2, -4.6, 4.7], nombre="candilejas izq"),
                 dict(c=[0, 9.5], r=7.5, nombre="tarima", alto=0.6)],
     lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.5, 0.5), "derecha": (3.5, 0.5),
-             "foco": (0, 3.6), "tarima": (0, 8.2), "tarima_izq": (-3.6, 8.6), "tarima_der": (3.6, 8.6),
+             "foco": (0, 3.0), "tarima": (0, 8.2), "tarima_izq": (-3.6, 8.6), "tarima_der": (3.6, 8.6),
              "telon_izq": (-7.4, 5.6), "telon_der": (7.4, 5.6),
-             "detras_telon_izq": (-10.3, 11.8), "detras_telon_der": (10.3, 11.8)},
-    lugares_z={"tarima": 0.6, "tarima_izq": 0.6, "tarima_der": 0.6},
+             "detras_telon_izq": (-10.3, 11.8), "detras_telon_der": (10.3, 11.8),
+             "paso_telon_izq": (-8.1, 10.5), "paso_telon_der": (8.1, 10.5),
+             "escalera": (0, 3.9), "escalon_1": (0, 4.8), "escalon_2": (0, 5.3)},
+    lugares_z={"tarima": 0.6, "tarima_izq": 0.6, "tarima_der": 0.6, "escalon_1": 0.2, "escalon_2": 0.4},
 )
 # la noche es el mismo prado, más oscuro y con luna
-TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (S.meadow(False, night=True), meadow_extra(night=True)), sun="night")
+TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 
 
 # ------------------------------------------------------------------ render
@@ -704,7 +801,7 @@ def hoja(tema, cfg, nombres):
             continue
         js = json.load(open(base + ".json"))
         col = Image.open(base + ".png").convert("RGBA")
-        bgc = Image.new("RGBA", col.size, (150, 200, 250, 255))  # cielo de prueba
+        bgc = Image.new("RGBA", col.size, (25, 35, 95, 255) if tema == "night" else (150, 200, 250, 255))  # cielo de prueba
         bgc.alpha_composite(col)
         col = bgc.convert("RGB").resize((TW, TH), Image.LANCZOS)
         cam = Cam(js["camara"]["loc"], js["camara"]["rot_euler"], js["camara"]["lens_mm"], TW, TH)
