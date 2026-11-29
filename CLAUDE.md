@@ -2,6 +2,8 @@
 
 Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/`, el proyecto de un **canal infantil de shorts animados**. Conversar con el usuario en **español** (tuteo con «tú»).
 
+> **IMPORTANTE: el usuario solo entiende español.** Todo lo que vea tiene que estar en español: los mensajes, los resúmenes, las descripciones cortas de cada comando o paso, los títulos de las tareas y los textos de los archivos que se le mandan. Nunca escribirle en inglés.
+
 ## Canal infantil: decisiones tomadas
 - **Nombre del canal:** **«Bombolín y sus amigos»** (español) y **«Bombolín & Friends»** (inglés). Son dos canales separados, uno por idioma, en YouTube, Instagram y TikTok.
 - **Usuarios sugeridos:** @BombolinYSusAmigos y @BombolinAndFriends (sin tilde en el usuario; con tilde en el nombre visible).
