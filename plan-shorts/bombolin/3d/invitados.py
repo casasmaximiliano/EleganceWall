@@ -1367,6 +1367,166 @@ def mariposa(o):
     return sc
 
 
+# ------------------------------------------------------------------ día 5 (nutria, cebra, hipopótamo, tiburón)
+def nutria(o):
+    """Nutria marina: carita clara, bigotes, orejitas redondas y una conchita en las manos sobre la panza."""
+    sc = setup()
+    Br = mat("otter", (150, 95, 60), 0.6)
+    C = mat("otterface", (245, 222, 190), 0.6)
+    D = mat("otterdark", (105, 65, 45), 0.6)
+    Hd = mat("otterhead", (222, 188, 145), 0.6)  # la nutria marina tiene la cabeza clara y el cuerpo oscuro
+    hc, hr = chibi(Br, mat("otterbelly", (200, 150, 105), 0.6), D, hr=(0.48, 0.44, 0.42), br=(0.44, 0.4, 0.5))
+    for ob in sc.objects:
+        if ob.name.startswith("head"):
+            ob.data.materials[0] = Hd
+    mc, mr = (0, -0.36, 1.2), (0.23, 0.15, 0.14)
+    sphere(mc, mr, C, name="muzzle")
+    eyes(hc, hr, 0.19, 1.43, 0.13, (90, 55, 30), Hd, lashes=True)
+    nose(mc, mr, 1.28, 0.075, (60, 40, 35))
+    put_mouth(mc, mr, 1.15, 0.19, o)
+    cheeks(hc, hr, 0.35, 1.25)
+    for s in (-1, 1):
+        sphere((s * 0.42, 0.0, 1.62), (0.09, 0.06, 0.09), Br, name="ear")
+        sphere((s * 0.42, -0.04, 1.62), (0.05, 0.03, 0.05), mat("earin", (230, 160, 150), 0.6), name="earin")
+        for k in (-1, 1):  # bigotes
+            p0 = (s * 0.14, mc[1] - 0.1, 1.2 + k * 0.03)
+            tube(p0, (s * 0.44, mc[1] - 0.04, 1.22 + k * 0.07), 0.008, 0.006, mat("whisk", (255, 250, 240), 0.5), caps=False)
+    # conchita rosada sostenida con las dos manos delante de la panza
+    Sh = mat("shell", (255, 175, 190), 0.4)
+    cc = (0, -0.47, 0.66)
+    sh = sphere(cc, (0.17, 0.07, 0.13), Sh, name="shell")
+    sh.rotation_euler = (math.radians(-15), 0, 0)
+    for a in (-50, -25, 0, 25, 50):  # nervaduras en abanico
+        ax = math.radians(a)
+        r = cyl((cc[0] + 0.07 * math.sin(ax), cc[1] - 0.06, cc[2] + 0.04 * math.cos(ax)), 0.012, 0.2,
+                mat("shellr", (235, 130, 155), 0.4), rot=(math.radians(-15), ax, 0), name="shellrib")
+    for s in (-1, 1):
+        sphere((s * 0.19, -0.44, 0.64), (0.08, 0.08, 0.09), D, name="hand")
+    # cola gruesa y achatada
+    f = bez((0.15, 0.3, 0.25), (0.55, 0.55, 0.1), (0.7, 0.45, 0.35))
+    chain(f, lambda t: 0.13 - 0.07 * t, Br, n=40)
+    frame(sc)
+    return sc
+
+
+def cebra(o):
+    """Cebra: blanca con rayas negras finas y verticales, hocico gris, crin parada y orejas largas."""
+    sc = setup()
+    W = mat("zebra", (252, 252, 248), 0.55)
+    K = mat("zstripe", (45, 40, 55), 0.55)
+    G = mat("zmuzzle", (95, 90, 110), 0.5)
+    hc, hr = chibi(W, None, K, hr=(0.46, 0.43, 0.46), br=(0.42, 0.38, 0.48), foot_scale=(0.16, 0.21, 0.1))
+    mc, mr = (0, -0.36, 1.17), (0.26, 0.18, 0.18)
+    sphere(mc, mr, G, name="muzzle")
+    for s in (-1, 1):
+        sphere((s * 0.1, surf_y(mc, mr, s * 0.1, 1.24) + 0.01, 1.24), (0.04, 0.02, 0.03), mat("nostril", (40, 35, 50), 0.4), name="nostril")
+    eyes(hc, hr, 0.19, 1.45, 0.13, (110, 70, 40), W, lashes=True)
+    put_mouth(mc, mr, 1.09, 0.2, o, lip=(30, 25, 40))
+    cheeks(hc, hr, 0.35, 1.28)
+    # rayas de la cabeza (a los costados y en la frente, sin tapar los ojos)
+    spots(hc, hr, K, [(-62, 25, 1), (-80, 5, 1), (62, 25, 1), (80, 5, 1), (-45, 58, 0.8), (45, 58, 0.8),
+                      (0, 66, 0.8), (-90, -20, 0.9), (90, -20, 0.9)], 0.13, flat=0.15)
+    for c in list(sc.objects):  # las manchas de spots son redondas: afinarlas para que sean rayas
+        if c.name.startswith("patch"):
+            c.scale = (c.scale[0] * 0.28, c.scale[1] * 1.0, c.scale[2])
+    for el in (35, 12, -12, -35):
+        for az in (-80, -55, 55, 80):
+            patch((0, 0, 0.6), (0.42, 0.38, 0.48), az, el, 0.13, K, flat=0.15, sx=0.3)
+    # orejas largas y paradas (blancas por fuera, rosadas por dentro, puntita negra)
+    for s in (-1, 1):
+        e = sphere((s * 0.27, 0.0, 1.86), (0.09, 0.06, 0.2), W, name="ear")
+        e.rotation_euler = (0, s * math.radians(22), 0)
+        e = sphere((s * 0.27, -0.04, 1.85), (0.05, 0.03, 0.13), mat("earin", (255, 170, 180), 0.6), name="earin")
+        e.rotation_euler = (0, s * math.radians(22), 0)
+        sphere((s * 0.335, 0.0, 2.02), (0.05, 0.045, 0.05), K, name="eartip")
+    # crin parada: mechones negros y blancos de la frente a la nuca
+    for k in range(7):
+        a = math.radians(-35 + k * 22)
+        p = (0, hc[1] + hr[1] * math.sin(a) * 1.02, hc[2] + hr[2] * math.cos(a) * 1.02)
+        m = sphere(p, (0.05, 0.08, 0.12), K if k % 2 == 0 else W, name="mane")
+        m.rotation_euler = (a, 0, 0)
+    # cola finita con el pompón negro
+    f = bez((0.1, 0.33, 0.45), (0.35, 0.6, 0.45), (0.45, 0.55, 0.15))
+    chain(f, lambda t: 0.03, W, n=30)
+    sphere(f(1.0), (0.07, 0.07, 0.1), K, name="tailtuft")
+    frame(sc)
+    return sc
+
+
+def hipopotamo(o):
+    """Hipopótamo lila: hocico enorme con fosas arriba, ojitos y orejitas en lo alto de la cabeza."""
+    sc = setup()
+    P = mat("hippo", (170, 150, 220), 0.45)
+    L = mat("hippomuz", (200, 182, 240), 0.45)
+    Pk = mat("hippobelly", (245, 190, 220), 0.5)
+    hc, hr = chibi(P, Pk, P, hz=1.32, hr=(0.52, 0.46, 0.43), br=(0.52, 0.46, 0.5), foot_scale=(0.2, 0.24, 0.11))
+    mc, mr = (0, -0.3, 1.13), (0.42, 0.28, 0.25)
+    sphere(mc, mr, L, name="muzzle")
+    for s in (-1, 1):
+        sphere((s * 0.15, mc[1] - 0.12, 1.32), (0.055, 0.04, 0.035), mat("hnostril", (110, 85, 150), 0.4), name="nostril")
+        for k in range(3):
+            sphere((s * 0.24 + (k - 1) * 0.08, -0.34, 0.06), (0.04, 0.02, 0.035), mat("toenail", (255, 250, 240), 0.4), name="nail")
+        sphere((s * 0.36, 0.0, 1.72), (0.09, 0.06, 0.08), P, name="ear")
+        sphere((s * 0.36, -0.04, 1.72), (0.05, 0.03, 0.05), mat("earin", (255, 165, 195), 0.6), name="earin")
+    eyes(hc, hr, 0.2, 1.53, 0.12, (90, 70, 160), P, lashes=True)
+    put_mouth(mc, mr, 1.07, 0.28, o)
+    if not o:  # dos dientitos asomando debajo de la sonrisa
+        for s in (-1, 1):
+            sphere((s * 0.08, surf_y(mc, mr, s * 0.08, 0.99) - 0.012, 0.99), (0.03, 0.02, 0.04), mat("tooth", (255, 255, 255), 0.3), name="tooth")
+    for s in (-1, 1):
+        sphere((s * 0.33, surf_y(mc, mr, s * 0.33, 1.1) + 0.005, 1.1), (0.07, 0.03, 0.05), mat("cheek", PINK, 0.6), name="cheek")
+    sphere((0.0, 0.47, 0.5), (0.06, 0.08, 0.08), P, name="tail")
+    frame(sc)
+    return sc
+
+
+def tiburon(o):
+    """Tiburón amigable: azul con panza blanca, aleta en el lomo, cola de dos puntas y sonrisa con dientitos."""
+    sc = setup()
+    B = mat("shark", (95, 150, 215), 0.4)
+    W = mat("sharkbelly", (240, 246, 255), 0.5)
+    Dk = mat("gill", (60, 100, 160), 0.45)
+    T = mat("tooth", (255, 255, 255), 0.3)
+    bc, br = (0, 0.25, 0.72), (0.55, 0.95, 0.52)
+    sphere(bc, br, B, name="body")
+    lc, lr = (0, 0.15, 0.56), (0.47, 0.88, 0.38)
+    sphere(lc, lr, W, name="belly")
+    eyes(bc, br, 0.23, 0.9, 0.13, (40, 90, 190), B, lashes=False)
+    cheeks(bc, br, 0.38, 0.72, 0.08)
+    zm = 0.62
+    ym = min(min(surf_y(bc, br, x, z), surf_y(lc, lr, x, z)) for x in (0, 0.15) for z in (0.55, 0.62, 0.7)) - 0.02
+    mouth(0, ym, zm, 0.3, o)
+    if o:  # boca abierta: fila de dientitos triangulares arriba
+        for k in range(-2, 3):
+            cone((k * 0.045, ym - 0.03, zm + 0.0), 0.02, 0.0, 0.06, T, rot=(math.radians(180), 0, 0), name="tooth")
+    else:  # sonrisa: dos dientitos colgando
+        for s in (-1, 1):
+            cone((s * 0.05, ym - 0.02, zm - 0.04), 0.022, 0.0, 0.055, T, rot=(math.radians(180), 0, 0), name="tooth")
+    # aleta del lomo
+    d = cone((0, 0.3, 1.33), 0.3, 0.02, 0.48, B, rot=(math.radians(-22), 0, 0), name="dorsal")
+    d.scale = (0.3, 1, 1)
+    # cola de dos puntas
+    chain(bez((0, 0.95, 0.7), (0, 1.2, 0.72), (0, 1.35, 0.75)), lambda t: 0.2 - 0.12 * t, B, n=30)
+    e = sphere((0, 1.45, 1.0), (0.07, 0.14, 0.33), B, name="tailU")
+    e.rotation_euler = (math.radians(-30), 0, 0)
+    e = sphere((0, 1.42, 0.5), (0.07, 0.12, 0.22), B, name="tailL")
+    e.rotation_euler = (math.radians(35), 0, 0)
+    for s in (-1, 1):  # aletas de los costados
+        e = sphere((s * 0.55, 0.05, 0.4), (0.25, 0.12, 0.06), B, name="pfin")
+        e.rotation_euler = (math.radians(20), s * math.radians(-35), s * math.radians(25))
+        for k in range(3):  # branquias
+            patch(bc, br, s * (62 + k * 7), 5, 0.1, Dk, flat=0.15, sx=0.22)
+    # girarlo para que se vea de costado (aleta y cola)
+    bpy.context.view_layer.update()
+    from mathutils import Matrix
+    Rz = Matrix.Rotation(math.radians(-22), 4, "Z")
+    for ob in list(sc.objects):
+        if ob.type == "MESH" and ob.parent is None:
+            ob.matrix_world = Rz @ ob.matrix_world
+    frame(sc)
+    return sc
+
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1376,6 +1536,7 @@ ANIMALS = {
     "Camaleón": camaleon, "Caracol": caracol, "Murciélago": murcielago, "Pez": pez, "Braquiosaurio": braquiosaurio,
     "Tricerátops": triceratops, "Flamenco": flamenco, "Hormiga": hormiga, "Perezoso": perezoso, "Tortuga": tortuga,
     "Abeja": abeja, "Mariposa": mariposa,
+    "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
 }
 
 

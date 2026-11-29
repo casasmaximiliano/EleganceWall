@@ -244,6 +244,17 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
 MW.ALTO_INVITADO = lambda key: GUEST_SIZE.get(GUEST_ALIAS.get(key, (key,))[0], 1.0)  # noqa: E731
 
 
+def _aspecto_objeto(sp):
+    """Ancho/alto del objeto 3D (para que la cámara sepa cuánto ocupa)."""
+    if sp and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, sp + ".png")):
+        im = prop_img(sp)
+        return im.width / max(1, im.height)
+    return 1.0
+
+
+MW.ASPECTO_OBJETO = _aspecto_objeto
+
+
 def guest_img(name, mouth, h):
     """Invitado modelado en 3D (si existe), con contorno como los personajes; None si no hay."""
     if not GUEST3D_DIR:
@@ -912,7 +923,7 @@ class Painter:
             W, H = self.W, self.H
             g = esc.g
             if it.get("at") is not None:
-                fx, fy = esc._pt(it["at"])
+                fx, fy = esc._pt(it["at"], True)  # un objeto puede estar fuera del piso caminable
             else:
                 fl = g.to_floor(it["x"] * W, self._base_y() - (0.10 * H if it.get("back") else 0.025 * H), W, H)
                 fx, fy = fl or (0.0, 0.0)

@@ -42,6 +42,8 @@ ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.5}  # an
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
 ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)
+ASPECTO_OBJETO = lambda sp: 1.0  # noqa: E731  (ancho/alto de cada objeto 3D; episode.py lo reemplaza)
+OBJ_MIN = 0.08  # un objeto que hay que mostrar tiene que medir al menos esto (fracción de H) para leerse
 VIS_MIN = 0.60     # parte de la cara del que habla que tiene que verse (si no, se reencuadra o se cambia de vista)
 MARGEN = 0.08      # margen de seguridad en los bordes del cuadro
 Z_MAX = 1.55       # zoom máximo planeado (con el vaivén queda < 1,6; hasta 1,33 el render de 2560 se ve nítido)
@@ -421,6 +423,12 @@ class Escena:
                 self.cams.append((t, c["vista"], c.get("trans", "circulo")))
         # --- recorte horizontal en vertical: centrado en los personajes (lo calcula start())
         self.ox = {}
+        # objetos que hay que mostrar (mostrar=True): punto del piso, alto y desde qué frase
+        self.mostrar = []
+        for it in cfg.get("mostrar", []):
+            fx, fy = self._pt(it["at"], True)
+            self.mostrar.append(dict(x=fx, y=fy, alto=it.get("alto", 0.6), frm=it.get("frm", 0),
+                                     asp=ASPECTO_OBJETO(it.get("sp")), nombre=it.get("sp") or it.get("em", "?")))
         # --- lugares iniciales y caminatas
         pos = {}
         self.hidden = {}  # quién está escondido (a propósito) y desde/hasta cuándo: [(t0, t1)]
@@ -431,6 +439,7 @@ class Escena:
             elev0[p["who"]] = ez
             if p.get("escondido"):
                 self.hidden.setdefault(p["who"], []).append([t0, 1e9])
+        pos = {w: self._sin_objetos(p, w) for w, p in pos.items()}
         auto = [w for w in items if w not in pos]
         self._auto_layout(items, pos, auto)
         self.tracks = {}
@@ -457,6 +466,7 @@ class Escena:
                 for o, q in finales.items():
                     if o != who and not libre and math.hypot(q[0] - tgt[0], q[1] - tgt[1]) < 0.9 * self._ancho(who, o):
                         tgt = self._al_lado(tgt, q, who, o)
+                tgt = self._sin_objetos(tgt, who)
                 if libre:  # fuera del piso caminable (asomarse detrás de un mueble): camina por adentro y sale al final
                     path = camino(cur, _closest_inside(tgt, self.poly), self.poly) + [tgt]
                 else:
@@ -484,6 +494,61 @@ class Escena:
                 finales[who] = cur
             self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
         self._plan(evs, t0)
+
+    def _sin_objetos(self, p, who):
+        """Nadie se para encima (ni delante) de un objeto que hay que mostrar: si el lugar cae sobre uno, se corre
+        al costado que quede más lejos de todos los objetos y cerca del lugar pedido."""
+        a = self.alto.get(who, 1.3)
+        if not any(math.hypot(p[0] - o["x"], p[1] - o["y"]) < 0.45 * a + 0.4 for o in self.mostrar):
+            return p
+        best, bs = p, -1e9
+        for ang in range(0, 360, 30):
+            for d in (0.6 * a + 0.5, 0.9 * a + 0.7):
+                c = (p[0] + d * math.cos(math.radians(ang)), p[1] + d * math.sin(math.radians(ang)))
+                if not _inside(c, self.poly):
+                    continue
+                lejos = min(math.hypot(c[0] - o["x"], c[1] - o["y"]) for o in self.mostrar)
+                sc = min(lejos, 2.0) - 0.3 * d - 1.5 * self._tapa_objetos(c, a, who) - 3.0 * self._fuera_de_cuadro(c, who)
+                if sc > bs:
+                    bs, best = sc, c
+        return best
+
+    def _fuera_de_cuadro(self, c, who):
+        """Cuántas de las vistas que pide la escena dejarían afuera la cara de alguien parado en c."""
+        W, H = self.W, self.H
+        pedidas = {cm["vista"] for cm in self.cam_items if cm["vista"] in self.vistas} or {"general"}
+        n = 0
+        for vn in pedidas:
+            V = self.vistas[vn]
+            u, v, z = V.project((c[0], c[1], V.piso), W, H)
+            if z < 0.6:
+                n += 1
+                continue
+            b = face_box(who, u, v, V.ppu(z, W, H), self.alto.get(who, 1.3), self.vuelo.get(who, 0.0))
+            if b[0] < 0.06 * W or b[2] > 0.94 * W or b[1] < 0.04 * H or b[3] > 0.96 * H:
+                n += 1
+        return n
+
+    def _tapa_objetos(self, c, a, who=None):
+        """En cuántas vistas un personaje parado en c (alto a) quedaría delante de algún objeto a mostrar."""
+        W, H = self.W, self.H
+        n = 0
+        pedidas = {cm["vista"] for cm in self.cam_items if cm["vista"] in self.vistas} or {"general"}
+        for V in [self.vistas[vn] for vn in pedidas | {"general"}]:
+            u, v, z = V.project((c[0], c[1], V.piso), W, H)
+            if z < 0.6:
+                continue
+            hh = a * V.ppu(z, W, H)
+            for o in self.mostrar:
+                ou, ov, oz = V.project((o["x"], o["y"], V.piso), W, H)
+                if oz < z + 0.2:
+                    continue
+                oh = o["alto"] * V.ppu(oz, W, H)
+                if abs(ou - u) < (0.5 * ASPECT.get(who, 0.9) + 0.12) * hh + 0.5 * oh * o["asp"] and ov - oh < v \
+                        and ov > v - hh:
+                    n += 1
+                    break
+        return n
 
     def _ancho(self, a, b):
         return 0.5 * (self.alto.get(a, 1.3) + self.alto.get(b, 1.3)) * 0.9
@@ -801,12 +866,29 @@ class Escena:
                     if alt:
                         chosen, corte = min(alt, key=zneed), True
                         seen.add(chosen)
+            objs = [o for o in self.mostrar if o["frm"] <= k <= o["frm"] + 1]
+            conj = None
+            if objs:
+                # «que se vea lo que se dice»: el que habla y los objetos que nombra, enteros y legibles
+                orden = [chosen] + [vn for vn in cand if vn != chosen] + [vn for vn in self.vistas if vn not in cand]
+                for vn in orden:
+                    conj = self._conjunto(vn, sp, objs, ts)
+                    if conj:
+                        if vn != chosen:
+                            chosen, corte = vn, True
+                        break
+                if conj is None:
+                    msg = (f"AVISO mundo: escena {self.label}, frase {k}: no hay vista donde se vean "
+                           f"{', '.join(o['nombre'] for o in objs)} junto con {e['sp']} (enteros y de al menos "
+                           f"{OBJ_MIN:.0%} del alto)")
+                    self.avisos.append(msg)
+                    print(msg, flush=True)
             tercio = False
-            if kind == 2 and self._alto_px(sp, chosen, tm) * Z_MAX < META[2] * H:
+            if conj is None and kind == 2 and self._alto_px(sp, chosen, tm) * Z_MAX < META[2] * H:
                 # el primer plano no llega a su meta: plano medio de dos, con el que habla en un tercio y el que
                 # está más cerca corrido al borde o afuera (así no parece que habla el otro)
                 kind, tercio = 1, True
-            sh = self._encuadrar(kind, chosen, sp, lis, ts, tm, tercio=tercio)
+            sh = conj or self._encuadrar(kind, chosen, sp, lis, ts, tm, tercio=tercio)
             pedido = 2 if tercio else sh["kind"]
             if pedido and sh["alto"] < META[pedido] * H:
                 msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): el {NOMBRE_PLANO[pedido]} no llega "
@@ -837,6 +919,85 @@ class Escena:
         sb = face_box(who, u, v, ppu, alto, vuelo)
         cx, cy = self.encuadre(3, z, sb, None, (v - (vuelo + alto) * ppu, v - vuelo * ppu))
         return cx + dx, cy
+
+    def obj_box(self, o, vn):
+        V = self.vistas[vn]
+        u, v, z = V.project((o["x"], o["y"], V.piso), self.W, self.H)
+        h = o["alto"] * V.ppu(z, self.W, self.H)
+        w = h * o["asp"]
+        return (float(u - w / 2), float(v - h), float(u + w / 2), float(v)), float(z)
+
+    def _conjunto(self, vn, sp, objs, ts):
+        """Plano que muestra al que habla junto con los objetos que se nombran: una ventana fija que cubre su cara
+        (en toda la frase) y los objetos enteros, lo más cerca posible. None si no se puede en esta vista."""
+        W, H = self.W, self.H
+        V = self.vistas[vn]
+        D = V.depth(W, H)
+        cajas = []
+        dbg = os.environ.get("MUNDO_DBG")
+        for o in objs:
+            b, z = self.obj_box(o, vn)
+            if z < 0.6 or visible_frac(b, z, D, (0, 0, W, H)) < VIS_MIN:
+                if dbg:
+                    print("   conj", vn, "objeto tapado/afuera", o["nombre"])
+                return None  # el objeto queda afuera de la vista o tapado
+            cajas.append((b, z))
+        if sp and any(self.track(sp, t)[2] > 0.05 for t in ts[:1]):
+            ts = ts[1:]  # viene caminando: alcanza con que se lo vea desde la mitad de la frase
+        # que ningún personaje tape el objeto (el que está más cerca de la cámara y encima de su caja)
+        for o in objs:
+            b, zo = self.obj_box(o, vn)
+            for t in ts:
+                tapado = np.zeros((8, 8), bool)
+                X, Y = np.meshgrid(np.linspace(b[0], b[2], 8), np.linspace(b[1], b[3], 8))
+                for w, q in self.places(V, t).items():
+                    if not q["vis"] or q["z"] > zo - 0.2:
+                        continue
+                    hh = q["alto"] * q["ppu"]
+                    hw = 0.5 * ASPECT.get(w, 0.9) * hh
+                    top = q["by"] - (q["vuelo"] + q["alto"]) * q["ppu"]
+                    tapado |= (X >= q["px"] - hw) & (X <= q["px"] + hw) & (Y >= top) & (Y <= top + hh)
+                if tapado.mean() > 0.15:  # el objeto tiene que verse casi entero
+                    if dbg:
+                        print("   conj", vn, "un personaje tapa", o["nombre"])
+                    return None
+        if sp:
+            for t in ts:
+                u, v, zz, ppu, alto, vuelo = self._place(sp, V, t)
+                cajas.append((face_box(sp, u, v, ppu, alto, vuelo), zz))
+        x0 = min(b[0] for b, _ in cajas)
+        y0 = min(b[1] for b, _ in cajas)
+        x1 = max(b[2] for b, _ in cajas)
+        y1 = max(b[3] for b, _ in cajas)
+        ZC = 1.58  # este plano puede llegar un poco más cerca (con el vaivén queda en ×1,6)
+        zfit = min(W / max(1.0, (x1 - x0) * 1.30), H / max(1.0, (y1 - y0) * 1.45), ZC)
+        # legible: el lado más largo del objeto (un auto es más ancho que alto)
+        omin = min(max(b[3] - b[1], b[2] - b[0]) for b, _ in cajas[:len(objs)])
+        for z in sorted({max(1.04, zfit), max(1.04, zfit * 0.9), 1.10, 1.04}, reverse=True):
+            if z > zfit + 1e-6 and z > 1.04:
+                continue
+            if omin * z < OBJ_MIN * H:
+                if dbg:
+                    print("   conj", vn, round(z, 2), "objeto chico", round(omin * z / H, 3), "zfit", round(zfit, 2))
+                continue
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 - 0.04 * H / z
+            for dx in (0.0, 0.04, -0.04, 0.08, -0.08):
+                win = self.ventana(z, cx + dx * W / z, cy)
+                mx, my = 0.03 * (win[2] - win[0]), 0.03 * (win[3] - win[1])
+                if not all(b[0] >= win[0] + mx and b[2] <= win[2] - mx and b[1] >= win[1] + my and b[3] <= win[3] - my
+                           for b, _ in cajas[:len(objs)]):
+                    continue
+                if sp and any(self.face_vis(sp, vn, t, win, boca=True) < VIS_MIN for t in ts):
+                    if dbg:
+                        print("   conj", vn, z, "no se ve la boca", [round(self.face_vis(sp, vn, t, win, boca=True), 2) for t in ts])
+                    continue
+                if not all(self.bordes_ok(vn, t, win) for t in ts):
+                    if dbg:
+                        print("   conj", vn, z, "bordes")
+                    continue
+                return dict(kind=0, z=z, lis=None, dx=0.0, dy=0.0, cx=cx + dx * W / z, cy=cy,
+                            alto=(self._alto_px(sp, vn, ts[1]) * z) if sp else 0.0, bordes=True, objs=omin * z / H)
+        return None
 
     def _alto_px(self, who, vn, t):
         u, v, z, ppu, alto, vuelo = self._place(who, self.vistas[vn], t)

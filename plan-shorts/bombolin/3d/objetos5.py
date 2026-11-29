@@ -9,8 +9,8 @@ import os
 import bpy  # noqa: F401  (carga mathutils)
 
 from objetos import cam, setup
-from objetos4 import meta, group, fit, R
-from modelos import mat, sphere
+from objetos4 import meta, group, fit, R, box, deform, shine
+from modelos import mat, sphere, cyl, torus, cone
 import modelos as M
 
 
@@ -86,7 +86,175 @@ def seahorse():
     return sc
 
 
-OBJS = dict(seahorse=seahorse)
+# ------------------------------------------------------------------ día 5: ventana, huellas, reloj de arena, lupa, sombrero
+def _tag(base):
+    """Nombre único por pieza de metaball (los que comparten nombre base se funden entre sí)."""
+    global _N
+    _N += 1
+    return f"{base}{_N}x"
+
+
+def window():
+    """Ventana de madera con cuatro vidrios celestes, cortinas rosadas atadas y alféizar con una macetita."""
+    sc = setup()
+    Wd = mat("winwood", (205, 130, 75), 0.5)
+    Wd2 = mat("winwood2", (175, 105, 60), 0.5)
+    G = mat("winglass", (165, 215, 255), 0.08)
+    G2 = mat("winglass2", (205, 235, 255), 0.08)
+    cz, w, h = 0.95, 1.3, 1.4
+    box((0, 0.03, cz), (w, 0.04, h), G)
+    box((0, 0.02, cz + h * 0.22), (w, 0.03, h * 0.5), G2)  # el cielo más claro arriba
+    for x in (-w / 2, w / 2):  # marco
+        box((x, -0.02, cz), (0.14, 0.14, h + 0.14), Wd, 0.04)
+    for z in (cz - h / 2, cz + h / 2):
+        box((0, -0.02, z), (w + 0.14, 0.14, 0.14), Wd, 0.04)
+    box((0, -0.04, cz), (0.08, 0.08, h), Wd2, 0.03)  # cruz del medio
+    box((0, -0.04, cz), (w, 0.08, 0.08), Wd2, 0.03)
+    for px, pz in [(-1, 1), (1, 1), (-1, -1), (1, -1)]:  # brillos en diagonal en cada vidrio
+        x0, z0 = px * w / 4, cz + pz * h / 4
+        box((x0 - 0.08, -0.01, z0 + 0.05), (0.06, 0.01, 0.34), mat("winshine", (255, 255, 255), 0.1, emis=0.6, alpha=0.8), 0.02, rot=(0, R(35), 0))
+        box((x0 + 0.04, -0.01, z0 + 0.1), (0.03, 0.01, 0.18), mat("winshine", (255, 255, 255), 0.1, emis=0.6, alpha=0.8), 0.01, rot=(0, R(35), 0))
+    box((0, -0.16, cz - h / 2 - 0.1), (w + 0.4, 0.38, 0.1), Wd, 0.04)  # alféizar
+    # macetita con una flor
+    cyl((0.38, -0.2, cz - h / 2 - 0.0), 0.11, 0.18, mat("pot", (230, 110, 70), 0.5))
+    torus((0.38, -0.2, cz - h / 2 + 0.09), 0.11, 0.025, mat("pot", (230, 110, 70), 0.5))
+    cyl((0.38, -0.2, cz - h / 2 + 0.2), 0.012, 0.22, mat("stem", (70, 170, 70), 0.5))
+    for k in range(5):
+        a = k / 5 * 2 * math.pi
+        sphere((0.38 + 0.06 * math.cos(a), -0.24, cz - h / 2 + 0.33 + 0.06 * math.sin(a)), (0.05, 0.02, 0.05), mat("petal", (255, 220, 60), 0.4))
+    sphere((0.38, -0.26, cz - h / 2 + 0.33), (0.035, 0.02, 0.035), mat("fcenter", (240, 120, 50), 0.4))
+    # barral y cortinas con pliegues, atadas a media altura
+    Pk = mat("curtain", (255, 135, 175), 0.6)
+    top = cz + h / 2 + 0.17
+    cyl((0, -0.14, top), 0.03, w + 0.75, mat("rod", (240, 190, 60), 0.3, metal=0.5), rot=(0, R(90), 0))
+    for s in (-1, 1):
+        sphere((s * (w / 2 + 0.38), -0.14, top), (0.06, 0.06, 0.06), mat("rod", (240, 190, 60), 0.3, metal=0.5))
+        el = []
+        for k in range(16):
+            t = k / 15
+            z = top - 0.05 - t * (h + 0.2)
+            wid = 0.26 * (1 - 0.65 * math.exp(-((t - 0.55) / 0.12) ** 2))  # cintura donde va el lazo
+            x = s * (w / 2 + 0.12 - 0.1 * math.exp(-((t - 0.55) / 0.2) ** 2))
+            for j in (-1, 0, 1):  # tres pliegues
+                el.append(((x + j * wid * 0.6, -0.16 + abs(j) * 0.03, z), (wid * 0.45, 0.07, 0.1)))
+        meta(_tag("curt"), Pk, el, res=0.025)
+        tie = torus((s * (w / 2 + 0.02), -0.15, top - 0.05 - 0.55 * (h + 0.2)), 0.11, 0.035, mat("tie", (255, 210, 70), 0.4))
+        tie.scale = (1.0, 0.75, 1.0)  # lazo horizontal que abraza la cortina
+    cam(sc, (0, 0, cz), 2.4, height=1.3)
+    return sc
+
+
+def _foot(m, mirror=1):
+    """Huella de pie de nene: planta con talón y empeine (metaball) y cinco deditos."""
+    el = [((0.0, 0, -0.3), (0.16, 0.05, 0.19)), ((0.03 * mirror, 0, 0.0), (0.15, 0.05, 0.2)),
+          ((0.05 * mirror, 0, 0.18), (0.22, 0.05, 0.17))]
+    parts = [meta(_tag("foot"), m, el)]
+    toes = [(-0.17, 0.42, 0.085), (-0.04, 0.46, 0.07), (0.07, 0.44, 0.06), (0.16, 0.39, 0.052), (0.23, 0.32, 0.045)]
+    for x, z, r in toes:
+        parts.append(sphere((x * mirror, 0, z), (r, 0.05, r * 1.1), m))
+    return parts
+
+
+def footprints():
+    """Dos huellitas de pie (izquierdo y derecho) caminando, apenas inclinadas como en el piso."""
+    sc = setup()
+    P = mat("footprint", (120, 80, 200), 0.45)
+    a = group(_foot(P, -1) + [shine((-0.06, -0.06, 0.2), 0.7, rot=(0, R(-30), 0))], (-0.36, 0, 0.05), (0, R(-12), 0))
+    b = group(_foot(P, 1) + [shine((-0.06, -0.06, 0.2), 0.7, rot=(0, R(-30), 0))], (0.36, 0, 0.95), (0, R(10), 0))
+    group([a, b], (0, 0, 0), (R(-30), 0, 0))
+    cam(sc, (0, 0, 0.5), 2.5, height=1.8)
+    return sc
+
+
+def hourglass():
+    """Reloj de arena: tapas y columnas de madera, vidrio transparente y arena amarilla que cae."""
+    sc = setup()
+    Wd = mat("hgwood", (205, 125, 70), 0.45)
+    Wd2 = mat("hgwood2", (170, 100, 55), 0.45)
+    G = mat("hgglass", (200, 235, 255), 0.05, alpha=0.18)
+    Sd = mat("hgsand", (255, 175, 25), 0.55)
+    for z in (0.09, 1.71):
+        cyl((0, 0, z), 0.58, 0.14, Wd)
+        for dz in (-0.07, 0.07):
+            torus((0, 0, z + dz), 0.56, 0.035, Wd)
+    for k in range(3):
+        a = R(-90 + k * 120 + 30)
+        x, y = 0.47 * math.cos(a), 0.47 * math.sin(a)
+        cyl((x, y, 0.9), 0.04, 1.5, Wd2)
+        for z in (0.35, 0.9, 1.45):
+            sphere((x, y, z), (0.065, 0.065, 0.065), Wd2)
+    meta(_tag("hgG"), G, [((0, 0, 0.52), (0.38, 0.38, 0.38)), ((0, 0, 1.28), (0.38, 0.38, 0.38)),
+                          ((0, 0, 0.9), (0.07, 0.07, 0.16))], res=0.02)
+    # arena: montañita abajo, embudo arriba y el chorrito
+    meta(_tag("hgSb"), Sd, [((0, 0, 0.27), (0.33, 0.33, 0.13)), ((0, 0, 0.36), (0.16, 0.16, 0.13))])
+    meta(_tag("hgSt"), Sd, [((0, 0, 1.12), (0.29, 0.29, 0.13)), ((0, 0, 1.0), (0.12, 0.12, 0.1))])
+    cyl((0, 0, 0.7), 0.017, 0.56, Sd)
+    shine((-0.2, -0.33, 0.62), 1.0, rot=(0, R(-60), 0))
+    shine((-0.2, -0.33, 1.38), 1.0, rot=(0, R(-60), 0))
+    cam(sc, (0, 0, 0.9), 2.0, height=1.2)
+    return sc
+
+
+def magnifier():
+    """Lupa de juguete: aro dorado, vidrio celeste con brillo y mango rojo con la puntita redonda."""
+    sc = setup()
+    Rm = mat("lupa_rim", (255, 195, 50), 0.25, metal=0.4)
+    Hd = mat("lupa_handle", (235, 65, 75), 0.35)
+    G = mat("lupa_glass", (175, 222, 255), 0.03, alpha=0.5)
+    parts = [torus((0, 0, 0), 0.5, 0.075, Rm, rot=(R(90), 0, 0))]
+    parts.append(sphere((0, 0, 0), (0.47, 0.05, 0.47), G))
+    parts.append(cyl((0, 0, -0.62), 0.07, 0.2, Rm))
+    parts.append(torus((0, 0, -0.72), 0.075, 0.025, Rm))
+    parts.append(cyl((0, 0, -1.05), 0.09, 0.6, Hd))
+    parts.append(sphere((0, 0, -1.36), (0.11, 0.11, 0.09), Hd))
+    for z in (-0.88, -1.2):
+        parts.append(torus((0, 0, z), 0.09, 0.02, mat("lupa_band", (255, 255, 255), 0.4)))
+    parts.append(shine((-0.2, -0.08, 0.22), 1.6, rot=(0, R(-45), 0)))
+    parts.append(shine((-0.05, -0.08, 0.32), 0.7, rot=(0, R(-45), 0)))
+    group(parts, (0, 0, 0.9), (0, R(-35), 0))
+    cam(sc, (0, 0, 0.8), 2.2, height=1.1)
+    return sc
+
+
+def sunhat():
+    """Sombrero de paja para el sol: ala ancha y ondulada, cinta rosada con moño y una florcita."""
+    sc = setup()
+    St = mat("straw", (250, 210, 110), 0.65)
+    St2 = mat("straw2", (220, 175, 80), 0.65)
+    Rb = mat("ribbon", (255, 105, 160), 0.4)
+    brim = sphere((0, 0, 0.3), (1.05, 1.05, 0.05), St, seg=64)
+    bpy.ops.object.transform_apply(scale=True)
+
+    def droop(v):
+        rr = math.hypot(v.x, v.y)
+        v.z -= 0.35 * max(0.0, rr - 0.5) ** 2 - 0.03 * math.sin(6 * math.atan2(v.y, v.x)) * max(0.0, rr - 0.6)
+        return v
+    deform(brim, droop)
+    for rr in (0.7, 0.88):  # trenzado de la paja en el ala
+        torus((0, 0, 0.33 - 0.35 * (rr - 0.5) ** 2), rr, 0.012, St2)
+    sphere((0, 0, 0.32), (0.5, 0.5, 0.45), St)  # copa
+    cyl((0, 0, 0.42), 0.5, 0.14, Rb)
+    # moño al costado (hacia la cámara)
+    bx, by, bz = 0.25, -0.44, 0.44
+    for s in (-1, 1):
+        o = sphere((bx + s * 0.13, by, bz + 0.03), (0.13, 0.05, 0.08), Rb)
+        o.rotation_euler = (0, R(s * 20), 0)
+        o = sphere((bx + s * 0.07, by - 0.02, bz - 0.13), (0.035, 0.03, 0.12), Rb)
+        o.rotation_euler = (0, R(s * 25), 0)
+    sphere((bx, by - 0.03, bz), (0.05, 0.04, 0.05), mat("ribbon2", (230, 70, 130), 0.4))
+    # florcita blanca del otro lado de la cinta
+    fx, fy = -0.3, -0.39
+    for k in range(5):
+        a = k / 5 * 2 * math.pi
+        sphere((fx + 0.07 * math.cos(a), fy, 0.44 + 0.07 * math.sin(a)), (0.055, 0.025, 0.055), mat("hpetal", (255, 255, 255), 0.4))
+    sphere((fx, fy - 0.02, 0.44), (0.04, 0.025, 0.04), mat("hcenter", (255, 200, 40), 0.4))
+    shine((-0.15, -0.3, 0.68), 0.9, rot=(0, R(-40), 0))
+    cam(sc, (0, 0, 0.4), 2.4, height=2.2)
+    return sc
+
+
+OBJS = dict(seahorse=seahorse, window=window, footprints=footprints, hourglass=hourglass, magnifier=magnifier,
+            sunhat=sunhat)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():
