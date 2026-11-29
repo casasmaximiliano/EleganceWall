@@ -99,4 +99,6 @@ PANTALLA = {
  115: ["$59 · $125 · $125|", "NADIE|elige la del medio", "84 %|eligió el combo", "32 %|sin la opción inútil", "🤫|efecto señuelo (Ariely)"],
  116: ["$100 → $70|", "¿QUIÉN PAGÓ $100?|", "EFECTO ANCLA|", "$60|en otro lado", "COMPARÁ|el precio, no el cartel"],
  117: ["🥖 $1,50|", "+ facturas + gaseosa|+ galletitas", "$40|total", "< 4 %|era el pan", "📝 LISTA|y sin hambre"],
+ 118: ["🎮 GTA VI|¿cuánto en 1 día?", "$3.790 M|en 1 día (Take-Two)", "≈ $44.000|por segundo", "×3 ENDGAME|todo su estreno", "⛽ $0|en el juego"],
+ 119: ["🗓️ 21 DÍAS|¿hábito?", "MITO|", "66 DÍAS|en promedio (UCL, 2010)", "1 DÍA|no arruina nada", "SEGUÍ|el miércoles"],
 }

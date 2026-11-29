@@ -1307,9 +1307,32 @@ explora("el día a día", "Fui a comprar pan y gasté $40 🥖",
  "Ejemplo ilustrativo: pan 1,50 + facturas 6 + gaseosa 3,50 + galletitas 4 + queso 12 + chocolate 8 + jabón 5 = USD 40; 1,50 / 40 = 3,75 %.",
  "Supermercado, Carrito, un carrito de compras con cara lleno hasta arriba, Moni con una bolsa de pan")
 
-assert len(S) == 117, len(S)
+explora("negocios gigantes", "GTA VI hizo $3.790 millones en un día 🎮",
+ "Según Take-Two, la dueña de Rockstar, GTA VI vendió 3.790 millones de dólares en su primer día: récord para cualquier estreno de entretenimiento.",
+ "#gta6 #gtavi #videojuegos #rockstar #dinero #moni",
+ "Autito con un joystick: “¡Salió GTA VI! ¿Cuánta plata hizo?”",
+ ["Autito: ¡Salió GTA seis! ¿Cuánta plata hizo el primer día?",
+  "Moni: Según Take-Two, la dueña de Rockstar: tres mil setecientos noventa millones de dólares. En un día.",
+  "Moni: Son unos cuarenta y cuatro mil dólares por segundo.",
+  "Moni: Más del triple que Avengers Endgame en todo su fin de semana de estreno.",
+  "Autito: ¡Y encima en el juego no pagás la nafta!"],
+ "Take-Two Interactive, comunicado del 20/11/2026: USD 3.790 M en ventas minoristas el primer día (estimación de la empresa, hasta el cierre del 19/11) y 32,5 M de unidades vendidas antes del lanzamiento. 3.790 M / 86.400 s = USD 43.866 por segundo. Avengers: Endgame, estreno mundial de abril de 2019: USD 1.209 M (The Hollywood Reporter); 3.790 / 1.209 = 3,1.",
+ "Cuarto gamer con una tele grande y luces de colores, Autito, un auto pequeño con cara, con un joystick, Moni con una calculadora")
+explora("hábitos del dinero", "Ahorrar no tarda 21 días en volverse hábito 🗓️",
+ "El famoso “21 días” es un mito. Un estudio del University College London midió cuánto tarda de verdad un hábito nuevo.",
+ "#habitos #ahorro #disciplina #finanzaspersonales #moni",
+ "Centavito tachando un calendario: “¡Día veintiuno! ¿Ya es un hábito?”",
+ ["Centavito: Empecé a ahorrar hace veintiún días. ¡Ya es un hábito!, ¿no?",
+  "Moni: Lo de los veintiún días es un mito. En Londres midieron cuánto tarda de verdad.",
+  "Moni: En promedio, sesenta y seis días. A algunos les llevó dieciocho; a otros, muchísimo más.",
+  "Moni: Y lo mejor: saltearte un día no arruina nada. Lo que lo arruina es abandonar.",
+  "Centavito: O sea que si fallo el martes… ¡el miércoles sigo!"],
+ "Lally, van Jaarsveld, Potts y Wardle, “How are habits formed”, European Journal of Social Psychology, 2010 (40): 66 días en promedio hasta la automaticidad, con un rango de 18 a 254 días (proyectado); saltearse una vez no afectó el proceso.",
+ "Living con un calendario en la pared, Centavito con un marcador tachando días, Moni con una alcancía")
+
+assert len(S) == 119, len(S)
 EXPLORACION = list(range(101, 113))
-NUEVOS_2 = list(range(113, 118))
+NUEVOS_2 = list(range(113, 120))
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 
