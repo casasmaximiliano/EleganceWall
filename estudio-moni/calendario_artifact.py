@@ -102,12 +102,13 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
                           etiquetas=M["tags"], lista="La plata detrás de todo", relacionado=M["titulo"]))
 # Fechas movidas por el plan del 29/11 (4 largos por semana): n → (fecha, hora AR)
 MOVIDOS = {15: ("2026-11-30", "18:00")}
+DESCARTADOS_LARGOS = {15}  # 29/11: Blockbuster (con personajes) no se publica; el lunes va GTA VI en el formato nuevo
 for it in items:
     if it["tipo"] == "largo" and it.get("n") in MOVIDOS:
         f, h = MOVIDOS[it["n"]]; it.update(fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}")
 # Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
 HOY = "2026-11-29"
-items = [it for it in items if it["fecha"] >= HOY and not (it["tipo"] == "largo" and not it["id"].startswith("x_") and "3D" not in it["archivo"])]
+items = [it for it in items if not (it["tipo"] == "largo" and it.get("n") in DESCARTADOS_LARGOS) and it["fecha"] >= HOY and not (it["tipo"] == "largo" and not it["id"].startswith("x_") and "3D" not in it["archivo"])]
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
 print(len(items), "items ·", sum(1 for i in items if i["tipo"] == "short"), "shorts ·", sum(1 for i in items if i["tipo"] == "largo"), "largos ·",

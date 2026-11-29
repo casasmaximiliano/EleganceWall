@@ -1,7 +1,7 @@
 # Video largo explicativo (sin personajes) · GTA VI: la plata detrás del lanzamiento más grande de la historia.
 # Cada número está verificado en FUENTES (y calculado en Python antes de escribirlo).
 META = dict(
-    n=101, slug="gta6", fecha="2026-12-02", hora="18:00",
+    n=101, slug="gta6", fecha="2026-11-30", hora="18:00",
     titulo="GTA VI hizo $3.790 millones en un día: ¿a dónde va esa plata?",
     miniatura=dict(top="GTA VI", big="$3.790 M", sub="EN 1 SOLO DÍA", puntos=["$44.000 por segundo", "×3 Avengers Endgame", "¿Cuánto le queda a Rockstar?"], icon="🎮"),
     tags="gta 6, gta vi, gta 6 ventas, gta 6 precio, rockstar, take-two, cuánto ganó gta 6, videojuegos, finanzas, moni finanzas",
