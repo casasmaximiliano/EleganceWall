@@ -7,6 +7,7 @@ import math
 import os
 
 import bpy  # noqa: F401  (carga mathutils)
+from mathutils import Vector
 
 from objetos import cam, setup
 from objetos4 import meta, group, fit, R, box, deform, shine
@@ -227,15 +228,16 @@ def sunhat():
 
     def droop(v):
         rr = math.hypot(v.x, v.y)
-        v.z -= 0.35 * max(0.0, rr - 0.5) ** 2 - 0.03 * math.sin(6 * math.atan2(v.y, v.x)) * max(0.0, rr - 0.6)
+        v.z -= 0.6 * max(0.0, rr - 0.45) ** 2 - 0.12 * math.sin(5 * math.atan2(v.y, v.x) + 0.6) * max(0.0, rr - 0.6)
         return v
     deform(brim, droop)
     for rr in (0.7, 0.88):  # trenzado de la paja en el ala
-        torus((0, 0, 0.33 - 0.35 * (rr - 0.5) ** 2), rr, 0.012, St2)
-    sphere((0, 0, 0.32), (0.5, 0.5, 0.45), St)  # copa
-    cyl((0, 0, 0.42), 0.5, 0.14, Rb)
+        torus((0, 0, 0.34 - 0.6 * (rr - 0.45) ** 2), rr, 0.012, St2)
+    crown = sphere((0, 0, 0.42), (0.44, 0.44, 0.44), St)  # copa, con la base plana escondida bajo el ala
+    deform(crown, lambda v: Vector((v.x, v.y, max(v.z, -0.3))))
+    cyl((0, 0, 0.44), 0.45, 0.14, Rb)
     # moño al costado (hacia la cámara)
-    bx, by, bz = 0.25, -0.44, 0.44
+    bx, by, bz = 0.22, -0.4, 0.46
     for s in (-1, 1):
         o = sphere((bx + s * 0.13, by, bz + 0.03), (0.13, 0.05, 0.08), Rb)
         o.rotation_euler = (0, R(s * 20), 0)
@@ -243,11 +245,11 @@ def sunhat():
         o.rotation_euler = (0, R(s * 25), 0)
     sphere((bx, by - 0.03, bz), (0.05, 0.04, 0.05), mat("ribbon2", (230, 70, 130), 0.4))
     # florcita blanca del otro lado de la cinta
-    fx, fy = -0.3, -0.39
+    fx, fy = -0.27, -0.37
     for k in range(5):
         a = k / 5 * 2 * math.pi
-        sphere((fx + 0.07 * math.cos(a), fy, 0.44 + 0.07 * math.sin(a)), (0.055, 0.025, 0.055), mat("hpetal", (255, 255, 255), 0.4))
-    sphere((fx, fy - 0.02, 0.44), (0.04, 0.025, 0.04), mat("hcenter", (255, 200, 40), 0.4))
+        sphere((fx + 0.07 * math.cos(a), fy, 0.46 + 0.07 * math.sin(a)), (0.055, 0.025, 0.055), mat("hpetal", (255, 255, 255), 0.4))
+    sphere((fx, fy - 0.02, 0.46), (0.04, 0.025, 0.04), mat("hcenter", (255, 200, 40), 0.4))
     shine((-0.15, -0.3, 0.68), 0.9, rot=(0, R(-40), 0))
     cam(sc, (0, 0, 0.4), 2.4, height=2.2)
     return sc

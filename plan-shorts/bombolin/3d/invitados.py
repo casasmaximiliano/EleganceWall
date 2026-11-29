@@ -1421,7 +1421,7 @@ def cebra(o):
     for s in (-1, 1):
         sphere((s * 0.1, surf_y(mc, mr, s * 0.1, 1.24) + 0.01, 1.24), (0.04, 0.02, 0.03), mat("nostril", (40, 35, 50), 0.4), name="nostril")
     eyes(hc, hr, 0.19, 1.45, 0.13, (110, 70, 40), W, lashes=True)
-    put_mouth(mc, mr, 1.09, 0.2, o, lip=(30, 25, 40))
+    put_mouth(mc, mr, 1.09, 0.24, o, lip=(30, 25, 40))
     cheeks(hc, hr, 0.35, 1.28)
     # rayas de la cabeza (a los costados y en la frente, sin tapar los ojos)
     spots(hc, hr, K, [(-62, 25, 1), (-80, 5, 1), (62, 25, 1), (80, 5, 1), (-45, 58, 0.8), (45, 58, 0.8),
@@ -1432,6 +1432,9 @@ def cebra(o):
     for el in (35, 12, -12, -35):
         for az in (-80, -55, 55, 80):
             patch((0, 0, 0.6), (0.42, 0.38, 0.48), az, el, 0.13, K, flat=0.15, sx=0.3)
+    for el in (28, 0, -28):  # rayas también al frente, que se vean entre los brazos
+        for az in (-30, 30):
+            patch((0, 0, 0.6), (0.42, 0.38, 0.48), az, el, 0.12, K, flat=0.15, sx=0.28)
     # orejas largas y paradas (blancas por fuera, rosadas por dentro, puntita negra)
     for s in (-1, 1):
         e = sphere((s * 0.27, 0.0, 1.86), (0.09, 0.06, 0.2), W, name="ear")
@@ -1472,7 +1475,7 @@ def hipopotamo(o):
     put_mouth(mc, mr, 1.07, 0.28, o)
     if not o:  # dos dientitos asomando debajo de la sonrisa
         for s in (-1, 1):
-            sphere((s * 0.08, surf_y(mc, mr, s * 0.08, 0.99) - 0.012, 0.99), (0.03, 0.02, 0.04), mat("tooth", (255, 255, 255), 0.3), name="tooth")
+            sphere((s * 0.055, surf_y(mc, mr, s * 0.055, 0.955) - 0.02, 0.955), (0.032, 0.022, 0.042), mat("tooth", (255, 255, 255), 0.3), name="tooth")
     for s in (-1, 1):
         sphere((s * 0.33, surf_y(mc, mr, s * 0.33, 1.1) + 0.005, 1.1), (0.07, 0.03, 0.05), mat("cheek", PINK, 0.6), name="cheek")
     sphere((0.0, 0.47, 0.5), (0.06, 0.08, 0.08), P, name="tail")
