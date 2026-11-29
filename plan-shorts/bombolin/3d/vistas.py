@@ -476,7 +476,7 @@ TEMAS = {
                  "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 7.6),
                  "taburete": (2.4, 3.4), "detras_taburete": (2.4, 5.7), "dentro_banera": (9.2, -1.0)},
         # altura de los pies sobre el piso en lugares elevados (dentro de la bañera: tapado de la cintura para abajo)
-        lugares_z={"dentro_banera": 0.5},
+        lugares_z={"dentro_banera": 0.95},
     ),
     "meadow": dict(
         build=lambda: (S.meadow(False), meadow_extra()), sun="meadow", near=0.1, far=120.0,
