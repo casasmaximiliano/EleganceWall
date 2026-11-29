@@ -398,6 +398,11 @@ class Escena:
         for v in self.vistas.values():
             for k, p in v.lugares.items():
                 self.lugares.setdefault(k, p)
+        # lugares que no están a la altura del piso (dentro de la bañera): altura de los pies
+        self.lugares_z = {}
+        for v in self.vistas.values():
+            for k, zz in v.cfg.get("lugares_z", {}).items():
+                self.lugares_z.setdefault(k, float(zz))
         self.poly = g.caminable_mundo
         self.alto, self.vuelo = g.alto, g.vuelo
         # --- vistas por frase: (t desde, vista, transición)
@@ -419,8 +424,11 @@ class Escena:
         # --- lugares iniciales y caminatas
         pos = {}
         self.hidden = {}  # quién está escondido (a propósito) y desde/hasta cuándo: [(t0, t1)]
+        elev0 = {}
         for p in cfg.get("pos", []):
-            pos[p["who"]] = self._pt(p.get("at"), p.get("libre", False) or p.get("escondido", False))
+            ez = self._zof(p.get("at"))
+            pos[p["who"]] = self._pt(p.get("at"), p.get("libre", False) or p.get("escondido", False) or ez > 0)
+            elev0[p["who"]] = ez
             if p.get("escondido"):
                 self.hidden.setdefault(p["who"], []).append([t0, 1e9])
         auto = [w for w in items if w not in pos]
@@ -429,7 +437,7 @@ class Escena:
         walks = sorted(cfg.get("walk", []), key=lambda w: w.get("frm", 0))
         finales = {w: pos[w] for w in items}
         for who in items:
-            segs, cur = [], pos[who]
+            segs, cur, ecur = [], pos[who], elev0.get(who, 0.0)
             for wk in walks:
                 if wk["who"] != who:
                     continue
@@ -440,7 +448,8 @@ class Escena:
                 t += wk.get("delay", 0.0)
                 if segs:  # no empieza una caminata antes de terminar la anterior
                     t = max(t, segs[-1]["t1"] + 0.1)
-                libre = wk.get("libre", False) or wk.get("escondido", False)
+                ez = self._zof(wk.get("to"))
+                libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0
                 for iv in self.hidden.get(who, []):  # sale de su escondite al empezar a caminar
                     iv[1] = min(iv[1], t)
                 tgt = self._pt(wk.get("to"), libre)
@@ -457,12 +466,15 @@ class Escena:
                     L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
                 vel = wk.get("vel", 1.6 * self.alto.get(who.split(":")[0], 1.3))  # en alturas por segundo
                 dur = wk.get("dur") or max(0.9, L[-1] / max(0.2, vel))
-                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L)))
+                if ez != ecur:
+                    dur += 0.35  # el saltito para meterse (o salir) lleva su tiempo
+                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez))
+                ecur = ez
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
                 cur = path[-1]
                 finales[who] = cur
-            self.tracks[who] = dict(p0=pos[who], segs=segs)
+            self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
         self._plan(evs, t0)
 
     def _ancho(self, a, b):
@@ -475,6 +487,43 @@ class Escena:
             if _inside(c, self.poly):
                 return c
         return tgt
+
+    def _zof(self, at):
+        return self.lugares_z.get(at, 0.0) if isinstance(at, str) else 0.0
+
+    def elev(self, who, tt):
+        """Altura de los pies sobre el piso (dentro de la bañera): al llegar a un lugar más alto sube con un saltito
+        al final de la caminata; al salir, salta al principio."""
+        tr = self.tracks.get(who)
+        if tr is None:
+            return 0.0
+        e = tr.get("e0", 0.0)
+        for sg in tr["segs"]:
+            if tt < sg["t0"]:
+                break
+            e0, e1 = sg.get("e0", 0.0), sg.get("e1", 0.0)
+            if tt >= sg["t1"]:
+                e = e1
+                continue
+            if e0 == e1:
+                return e0
+            d = sg["t1"] - sg["t0"]
+            L = sg["L"]
+            if e1 > e0 and len(L) >= 2:
+                # se mete: el saltito empieza justo donde deja el piso (el último tramo, el que entra al mueble)
+                dist = _ease((tt - sg["t0"]) / d) * L[-1]
+                largo = max(0.05, min(1.0, L[-1] - L[-2]))
+                f = (dist - L[-2]) / largo
+            else:
+                hop = min(0.55, 0.45 * d)
+                f = (tt - sg["t0"]) / hop
+            if f <= 0:
+                return e0
+            if f >= 1:
+                return e1
+            k = f * f * (3 - 2 * f)
+            return e0 + (e1 - e0) * k + (0.6 + 0.5 * abs(e1 - e0)) * math.sin(math.pi * f)
+        return e
 
     def _pt(self, at, libre=False):
         """Lugar con nombre o (x, y) → punto del piso (dentro del caminable salvo libre=True)."""
@@ -539,7 +588,7 @@ class Escena:
             out = {}
             for who in self.tracks:
                 x, y = self.track(who, t)[:2]
-                u, v, z = V.project((x, y, V.piso), W, H)
+                u, v, z = V.project((x, y, V.piso + self.elev(who, t)), W, H)
                 key = who[2:] if who.startswith("G:") else who
                 alto = self.alto.get(key, self.alto.get("TOTO", 1.3) * ALTO_INVITADO(key))
                 vu = self.vuelo.get(key, 0.0)

@@ -882,7 +882,7 @@ class Painter:
         for it in items:
             key = it[2:] if it.startswith("G:") else it
             x, y, spd, (dx, dy), walked = esc.track(it, tt)
-            u, v, z = V.project((x, y, V.piso), W, H, ox)
+            u, v, z = V.project((x, y, V.piso + esc.elev(it, tt)), W, H, ox)  # pies más arriba: dentro de la bañera
             ppu = V.ppu(z, W, H)
             face, dirx, gaze = 0, 0.0, (0.0, 0.0)
             if dx or dy:  # dirección en pantalla (la de la caminata, o la última si ya llegó)

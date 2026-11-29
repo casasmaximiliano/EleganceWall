@@ -379,6 +379,11 @@ def bath_extra():
 def meadow_extra(night=False):
     def C(c):
         return c if not night else tuple(int(v * 0.38 + k) for v, k in zip(c, (22, 34, 70)))
+    # sin mariposas fijas: el motor agrega mariposas animadas
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith(("bfly", "bbody")):
+            bpy.data.objects.remove(o, do_unlink=True)
     # piso grande debajo (para que en las vistas de costado nunca se vea el borde del mundo)
     cyl((0, 0, -0.35), 160, 0.5, mat("grass", C((165, 225, 85)), 0.9), v=96)
     # lomas a los costados y atrás de la cámara de costado (más azuladas lejos)
@@ -492,8 +497,11 @@ TEMAS = {
         lugares={"centro": (0, 1.0), "frente": (0, -2.4), "camino": (0.6, 6.0), "lejos": (0.6, 13.0),
                  "laguna": (-5.4, 13.0), "orilla": (-7.5, 13.1), "arbol": (-7.3, 5.7), "manzano": (-7.3, 5.7),
                  "hongos": (-2.7, 0.7), "flores": (-4.8, -1.2), "piedras": (2.7, 1.6), "cerca": (6.4, 5.3),
-                 "arbusto": (4.6, 3.6), "detras_arbusto": (-5.4, 4.9), "detras_hongos": (-3.7, 2.5),
-                 "detras_piedras": (3.9, 3.7), "detras_arbol": (-7.0, 8.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
+                 "arbusto": (-5.4, 2.3), "detras_arbusto": (-5.4, 4.9),
+                 "arbusto_izq": (-5.4, 2.3), "detras_arbusto_izq": (-5.4, 4.9),
+                 "arbusto_der": (4.6, 3.3), "detras_arbusto_der": (5.6, 5.35),
+                 "escondite": (-9.5, 5.5), "detras_arbusto_grande": (-9.5, 5.5), "arbusto_grande": (-9.0, 2.5),
+                 "detras_hongos": (-3.7, 2.5), "detras_piedras": (3.9, 3.7), "junto_arbol": (-7.0, 8.0), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5)},
     ),
 }
 # la noche es el mismo prado, más oscuro y con luna
