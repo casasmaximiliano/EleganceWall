@@ -111,5 +111,20 @@
  },
  "short_e01_gta6": "/_blob/9b3a4abf4ff172dd3ab31afa21257128",
  "short_e02_imprimir": "/_blob/2ddad819c48aef4e445bdd512a62ec90",
- "short_e03_mrbeast": "/_blob/25a42bb81f324f42e1a21132a92fa60b"
+ "short_e03_mrbeast": "/_blob/25a42bb81f324f42e1a21132a92fa60b",
+ "largo_e03_mrbeast": {
+  "archivo": "MrBeast_pierde_plata_y_vale_5200_millones.mp4",
+  "bytes": 122673276,
+  "partes": [
+   "/_blob/08def10f31b8c099c27c299740a60a5c",
+   "/_blob/5dec5a10f7fd4ec521581659cb1c807c",
+   "/_blob/ca51dbca33cc9ffeaa2b845a502393a6",
+   "/_blob/2bad40afff0aa33a335910f5f940ef30",
+   "/_blob/be43ad01c6ad67236230a4c42190d475",
+   "/_blob/58a596018b79b5b8c8eaddd37ead8fd8",
+   "/_blob/b6ab3634674e4e64b14cd1ca5885d137",
+   "/_blob/0b6e4c43c9e593876ea6ac5b466c8f3b",
+   "/_blob/16643674e202aee3669a04a536226933"
+  ]
+ }
 }

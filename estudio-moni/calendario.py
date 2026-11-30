@@ -119,7 +119,7 @@ for i, (d, slot, n, grupo) in enumerate(plan, 1):
                      nicho=NICHO.get(n, ""), provisorio=d >= 6, formato=s["formato"], titulo=TITULO_NUEVO.get(n, s["titulo"]),
                      descripcion=f"{s['desc']}\n\n{('Fuente: ' + s['dato'] + chr(10) + chr(10)) if n in EXPLORACION else ''}"
                                  f"Contenido educativo, no es asesoramiento financiero.\n\n{s['tags']} #shorts",
-                     comentario_fijado=f"¿Y a vos te pasó? Contame en los comentarios 👇",
+                     comentario_fijado=f"¿Qué tema querés que calculemos ahora? Te leo 👇" if date >= dt.date(2026, 12, 1) else f"¿Y a vos te pasó? Contame en los comentarios 👇",
                      archivo=f"{i:03d}_{date.strftime('%m-%d')}_{DIAS[date.weekday()]}_{slot.replace(':', 'h')}_{slug(s['titulo'])}.mp4"))
 
 json.dump(rows, open(os.path.join(HERE, "calendario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
