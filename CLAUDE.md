@@ -45,6 +45,11 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/`, el proye
     4. **El 70 % se iba en los primeros 30 s.** Llegan desde videos de canciones infantiles (Estrellita, Baby Shark, Hola Don Pepito), y el cartel del título (segundo 6 a 12) era donde se iban. Desde el 29/11 la presentación es corta: solo «¡Bombolín y sus amigos!», unos 2,5 s. Al usuario le gusta el comienzo con la historia y quiere mantenerlo, solo más corto.
     5. **Videos de canciones:** empezar directo con el estribillo y los personajes bailando, sin intro instrumental.
   - El usuario cambia las miniaturas a mano si se las mando. Para el domingo se le mandó «¡QUÉ RÁPIDO!» (guepardo y Bombolín sorprendido).
+- **Defectos detectados por el usuario en el día 5 (30/11), a corregir para el 1/12 (esperar sus estadísticas del 30/11 antes de editar):**
+  1. En la carrera corren de frente a la cámara (el piso se mueve pero ellos no miran hacia donde corren). Hace falta renderizar en Blender poses de perfil y de 3/4 de cada personaje con un ciclo de correr y caminar (piernas que se mueven), y usarlas también en las caminatas del mundo 3D.
+  2. Traspasos: personajes que se pisan entre sí (Bombolín metido dentro de Toto en el baño, con el cepillo atravesándolo), el mástil de la bandera de la meta atravesando a Abu Tortu, burbujas tapando la cara. Los objetos sueltos y la pista de carrera no tienen profundidad. Hace falta separación mínima entre personajes, objetos con profundidad y la pista como escenario 3D del mundo.
+  3. Usar más perspectivas: la carrera tiene una sola vista lateral; sumar vistas (de frente cuando llegan, desde atrás, primer plano corriendo, la meta).
+  4. Caras cortadas en el borde (Bombolín a la izquierda en la carrera).
 - **Idioma:** el usuario solo entiende español. TODO lo que ve debe estar en español, incluidas las descripciones cortas de cada comando o paso.
 - **Límite de Metricool gratis:** 20 publicaciones por mes (cuentan las publicadas, no las programadas). No se paga ninguna suscripción en noviembre 2026.
 - **Análisis de mercado:** `plan-shorts/bombolin/analisis-mercado.md`. Público principal: niños de 2 a 6 años; deciden los padres, que suelen ver los videos con ellos. Riesgo principal: la regla de YouTube contra el contenido repetitivo o hecho en serie, por lo que conviene más historia original y menos bloques repetidos.
