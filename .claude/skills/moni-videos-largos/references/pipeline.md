@@ -153,3 +153,10 @@ Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Do
 - **Shorts:** con personajes mejorados; los días de video largo, 1 Short extra sacado del largo (en vertical).
 - **Moni como persona:** descartado (riesgo con la regla de "personas de IA" en finanzas).
 - **Temas:** solo de alta demanda o tendencia, verificados al producirlos.
+
+### Shorts: reglas de guion desde el 30/11/2026 (30 Shorts analizados)
+- Todos retienen ~0:11-0:13 sin importar la duración: la gente se va apenas escucha la respuesta. Nunca dar el número o la respuesta antes del 60 % del Short.
+- Primera frase = afirmación misteriosa con el dato más fuerte, sin rodeos ni referencias ("me pidieron en los comentarios" mató al de Cristiano: 37,7 % contra 65,4 % del de Messi). El primer cuadro se ve completo, con el número ya visible.
+- Segundo gancho a la mitad ("¿Y qué hicieron?"), un dato o imagen nueva cada 3-4 s, cierre con giro y pregunta.
+- La plantilla repetida (mismo living, mismos 2 personajes, mismo cartel) cansa: las vistas cayeron de 1-3 K (25-27/11) a 300-800 (28-29/11) con cualquier tema. Rotar formato y lugar: 2D, 3D (calle, café, banco, videoclub) y explicativo vertical sin personajes (`explica/`, `META.solo_short`).
+- Responder comentarios con un Short (el del 1/12 responde a "¿por qué no imprimen plata?").

@@ -81,6 +81,14 @@ for it in items:
 import glob
 for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.json"))):
     tl = json.load(open(f, encoding="utf-8")); M = tl["meta"]; slug = tl["slug"]; h = M["hora"]
+    if M.get("solo_short"):  # Short explicativo vertical sin video largo
+        if f"short_{slug}" in assets:
+            items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}",
+                              titulo=M["titulo"], descripcion=M["descripcion_intro"] + "\n\nFuentes: " + " · ".join(json.load(open(f, encoding="utf-8")).get("fuentes", [])) + "\n\nContenido educativo, no es asesoramiento financiero.\n\n#shorts #finanzas #inflacion",
+                              comentario="¿Qué querés que expliquemos ahora? 👇", archivo=f"{slug}_short.mp4", grupo="explicativo", nicho="", provisorio=False,
+                              video=assets[f"short_{slug}"], formato="Explicativo (sin personajes)", categoria=CATEGORIA, etiquetas=M["tags"],
+                              lista="La plata detrás de todo", relacionado="", aviso=M.get("aviso", "")))
+        continue
     th = os.path.join(HERE, "explica", "out", "thumbs", f"{slug}.jpg")
     if os.path.exists(th):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", th, "-q:v", "3", os.path.join(OUT, "mini", f"x_{slug}.jpg")], check=True)

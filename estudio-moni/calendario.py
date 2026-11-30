@@ -84,7 +84,7 @@ SLOTS4 = ["12:00", "16:00", "19:00", "22:00"]
 DIA = {3: {"13:00": 102, "19:00": 63, "22:00": 88},                     # 28/11 (publicado)
        4: {"13:00": 60, "19:00": 104, "22:00": 113},                    # 29/11: Cristiano reemplaza al Mito de las 22
        5: {"12:00": 54, "16:00": 119, "19:00": 112, "22:00": 114},      # 30/11: 2x1 · hábitos · Taylor · MrBeast (el GTA VI largo sale a las 18)
-       6: {"12:00": 115, "16:00": 106, "19:00": 110, "22:00": 24},      # 1/12: señuelo · Kodak · chofer · gimnasio 3D
+       6: {"16:00": 106, "19:00": 110, "22:00": 24},                    # 1/12: (12 h: Short explicativo "imprimir plata") · Kodak v2 · chofer 3D · gimnasio 3D
        7: {"12:00": 116, "16:00": 117, "19:00": 118, "22:00": 108}}     # 2/12: tachado · pan · GTA VI (recordatorio) · acción
 usados = {n for v in DIA.values() for n in v.values()}
 GRUPO = lambda n: "exploración" if n in EXPLORACION else ("tanda 2" if n in NUEVOS_2 else ("A" if n in A else "B"))

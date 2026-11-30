@@ -22,7 +22,7 @@ async function page(browser) {
   const p = await browser.newPage({viewport: {width: W, height: H}});
   p.on('pageerror', e => console.error('pageerror', e.message));
   await p.goto('file://' + path.join(HERE, 'explica.html'));
-  await p.evaluate(({tl, o}) => window.setup(tl, o), {tl: TL, o: {w: W, h: H, cta: SHORT ? 'Video completo en el canal 👆' : null}});
+  await p.evaluate(({tl, o}) => window.setup(tl, o), {tl: TL, o: {w: W, h: H, cta: SHORT ? (TL.meta.cta || 'Video completo en el canal 👆') : null}});
   return p;
 }
 (async () => {

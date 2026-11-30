@@ -99,7 +99,7 @@ def build(slug):
     desc = (f"{M['descripcion_intro']}\n\n⏱️ Capítulos\n{chap}\n\n📺 Moni Finanzas: la plata detrás de todo. Videos nuevos cuatro veces por semana y shorts todos los días.\n\n"
             "📚 Fuentes y supuestos:\n" + "\n".join("• " + f for f in g.FUENTES) +
             "\n\nContenido educativo. No es asesoramiento financiero. Voz y animaciones creadas con herramientas digitales.\n\n#finanzaspersonales #educacionfinanciera #monifinanzas")
-    tl = dict(slug=slug, meta=M, total=total, outro=round(outro, 3), scenes=scenes, chapters=chapters, descripcion=desc)
+    tl = dict(slug=slug, meta=M, fuentes=g.FUENTES, total=total, outro=round(outro, 3), scenes=scenes, chapters=chapters, descripcion=desc)
     json.dump(tl, open(os.path.join(OUT, "timeline", f"{slug}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     words = sum(len(s["text"].split()) for s in scenes if s["type"] == "beat")
     return total, words, len(chapters)
