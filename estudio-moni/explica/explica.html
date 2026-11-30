@@ -85,7 +85,7 @@ html,body{margin:0;overflow:hidden;background:#000}
 #thumb .pts{position:absolute;left:60px;top:500px;display:flex;flex-direction:column;gap:14px}
 #thumb .pts div{font:800 40px/1 "Figtree";color:#fff;display:flex;align-items:center;gap:16px}
 #thumb .pts div i{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--navy);font:900 30px/40px "Figtree";text-align:center;font-style:normal}
-#thumb .icon{position:absolute;right:-10px;top:300px;font-size:330px;z-index:-1;opacity:.95;line-height:1;transform:rotate(-8deg);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+#thumb .icon{position:absolute;right:-30px;top:330px;font-size:280px;z-index:-1;opacity:.95;line-height:1;transform:rotate(-8deg);filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
 </style></head><body><div id="stage"><div id="grid"></div><div id="glow"></div><div id="cam"><div id="vis"></div></div>
 <svg id="arrow"></svg><div id="chap"></div><div id="wm"><i></i>@moni.finanzas</div><div id="subs"></div><div id="thumb"></div></div>
 <script>
@@ -172,7 +172,7 @@ window.frame = function (t) {
 };
 window.thumb = function (m) {
   document.body.classList.add('thumb'); W = 1280; H = 720; const st = $('#stage'); st.style.width = '1280px'; st.style.height = '720px';
-  $('#thumb').innerHTML = `<div class="top">${esc(m.top)}</div><div class="big">${esc(m.big)}</div><div class="sub">${esc(m.sub)}</div><div class="pts">${m.puntos.map(p => `<div><i>✓</i>${esc(p)}</div>`).join('')}</div>${m.icon ? `<div class="icon">${m.icon}</div>` : ''}`;
+  $('#thumb').innerHTML = `<div class="top">${esc(m.top)}</div><div class="big" style="white-space:nowrap;font-size:${Math.min(230, Math.floor(2100 / Math.max(6, m.big.length)))}px">${esc(m.big)}</div><div class="sub">${esc(m.sub)}</div><div class="pts">${m.puntos.map(p => `<div><i>✓</i>${esc(p)}</div>`).join('')}</div>${m.icon ? `<div class="icon">${m.icon}</div>` : ''}`;
   $('#glow').style.left = '700px'; $('#glow').style.top = '-200px';
   return document.fonts.ready;
 };
