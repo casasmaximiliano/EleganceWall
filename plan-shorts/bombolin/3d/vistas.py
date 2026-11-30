@@ -834,8 +834,9 @@ def _pista_cfg():
         lug[f"meta_{k}"] = (P.META_X, y)
         lug[f"despues_meta_{k}"] = (P.META_X + 3.0, y)
         lug[f"centro_{k}"] = (0.0, y)
+        lug[f"lateral_{k}"] = (8.0, y)  # delante de la cámara lateral_cerca
     # al costado de la pista, para los que miran (Abu Tortu, el que da la largada): fuera de los carriles
-    lug.update({"costado_largada": (P.LARGADA_X + 1.5, -5.6), "costado_meta": (P.META_X - 2.0, -6.4),
+    lug.update({"costado_largada": (P.LARGADA_X + 1.5, -5.6), "costado_meta": (P.META_X - 6.0, -6.2),
                 "costado_centro": (0.0, -5.6), "tribuna_meta": (P.META_X - 2.0, 6.0)})
     return dict(
         build=lambda: P.pista_build(), sun="meadow", near=0.1, far=160.0, armar_una_vez=True,
@@ -845,15 +846,15 @@ def _pista_cfg():
             # desde atrás y un poco arriba de la línea de largada, mirando hacia la meta
             "largada": dict(loc=(P.LARGADA_X - 9.5, 0.0, 3.4), target=(P.LARGADA_X + 14.0, 0.0, 0.7), lens=30, dmax=45.0),
             # de frente, desde detrás del arco de llegada: se ven venir los corredores por debajo del cartel
-            "llegada": dict(loc=(P.META_X + 11.0, 0.0, 2.2), target=(P.META_X - 12.0, 0.0, 1.5), lens=30, dmax=45.0),
+            "llegada": dict(loc=(P.META_X + 14.0, 0.0, 2.4), target=(P.META_X - 12.0, 0.0, 2.4), lens=30, dmax=45.0),
             # de costado y de cerca, cámara baja (primeros planos corriendo), cerca de la meta
             "lateral_cerca": dict(loc=(8.0, -9.4, 1.35), target=(8.0, 0.0, 1.05), lens=32),
-            # 3/4 desde adelante: la izquierda (la largada) y la derecha (la meta)
-            "izq": dict(loc=(4.0, -13.5, 3.2), target=(-14.0, 2.0, 0.9), lens=32),
-            "der": dict(loc=(-4.0, -13.5, 3.2), target=(14.0, 2.0, 0.9), lens=32),
+            # 3/4 desde adelante y más cerca: la izquierda muestra la largada y la derecha el arco de llegada
+            "izq": dict(loc=(-15.0, -12.0, 3.0), target=(-24.0, 0.5, 1.4), lens=32),
+            "der": dict(loc=(14.0, -14.5, 3.0), target=(24.0, 0.5, 2.0), lens=28),
             # tira ancha de costado para seguir a los que corren de punta a punta (ver mundo3d.md, «Pista de carrera»):
-            # 10240 x 1440, cámara lejos (60 m) con lente larga: poca deformación en los bordes
-            "seguimiento": dict(loc=(0.0, -60.0, 7.0), target=(0.0, 0.0, 0.9), lens=42.7, res=(10240, 1440), dmax=80.0),
+            # 10240 x 1440, cámara lejos (60 m) con lente larga: poca deformación en los bordes; cubre x = -28 … 28
+            "seguimiento": dict(loc=(0.0, -60.0, 7.0), target=(0.0, 0.0, 2.8), lens=37.9, res=(10240, 1440), dmax=80.0),
         },
         caminable=R((-34, -5.0), (34, -5.0), (34, 5.0), (-34, 5.0)),
         obstaculos=[dict(c=[P.META_X, s * P.POSTE_META_Y], r=0.45, nombre="poste de la meta") for s in (-1, 1)]
@@ -1067,7 +1068,8 @@ def hoja(tema, cfg, nombres):
         sheet.paste(col, (10, y0))
         z = np.array(Image.open(base + "_z.png")).astype(np.float32) / 65535
         dep = js["near"] + z * (js["far"] - js["near"])
-        t = np.clip(dep / 30.0, 0, 1) ** 0.6
+        esc = 30.0 if rw * 9 == rh * 16 else 90.0  # la tira de seguimiento está a más de 50 m
+        t = np.clip(dep / esc, 0, 1) ** 0.6
         img = turbo(t)
         img[z >= 0.99999] = (20, 20, 20)
         if tw == TW:

@@ -272,13 +272,22 @@ def pista_build():
         mushroom(-37 + 8 * k + rnd.uniform(-1, 1), CERCA_Y + 1.9, rnd.uniform(0.6, 0.9))
     marca('# flores, hongos y a')
     # flores, hongos y arbustos del lado de adelante (lejos de la pista, para las vistas de las puntas)
+    # (nada entre x = -8 y x = 14: ahí quedarían cortados abajo en las vistas general y lateral_cerca)
+    def libre_adelante(x):
+        return not (-8.0 < x < 14.0)
     for k in range(15):
-        flower_bunch(-42 + 6 * k + rnd.uniform(-0.8, 0.8), -BORDE_Y - 2.6 - 0.4 * (k % 2), 5, 50 + k)
-        compactar()
+        x = -42 + 6 * k + rnd.uniform(-0.8, 0.8)
+        if libre_adelante(x):
+            flower_bunch(x, -BORDE_Y - 2.6 - 0.4 * (k % 2), 5, 50 + k)
+            compactar()
     for k in range(10):
-        bush(-40 + 8.5 * k + rnd.uniform(-1, 1), -BORDE_Y - 4.4, rnd.uniform(0.8, 1.0), 70 + k, face=1)
+        x = -40 + 8.5 * k + rnd.uniform(-1, 1)
+        if libre_adelante(x):
+            bush(x, -BORDE_Y - 4.4, rnd.uniform(0.8, 1.0), 70 + k, face=1)
     for k in range(6):
-        mushroom(-33 + 12 * k + rnd.uniform(-1, 1), -BORDE_Y - 3.4, rnd.uniform(0.6, 0.8))
+        x = -33 + 12 * k + rnd.uniform(-1, 1)
+        if libre_adelante(x):
+            mushroom(x, -BORDE_Y - 3.4, rnd.uniform(0.6, 0.8))
     marca('# árboles redondos d')
     # árboles redondos detrás (dos filas) y del lado de adelante (para las vistas de las puntas y de costado)
     cols = [(70, 190, 75), (95, 200, 70), (60, 175, 90), (110, 205, 80), (80, 195, 85)]
@@ -291,6 +300,8 @@ def pista_build():
     for k in range(14):
         x = -44 + 6.8 * k + rnd.uniform(-1, 1)
         compactar()
+        if abs(x) < 24:  # del lado de adelante, solo cerca de las puntas: si no, tapan la cámara de «seguimiento»
+            continue
         tree(x, -15.5 - (k % 3) * 1.2, 1.1 + 0.2 * (k % 3), col=cols[(k + 1) % 5], fruit=(255, 80, 80) if k % 4 == 1 else None)
     marca('# cierre de las punt')
     # cierre de las puntas: árboles y arbustos más allá de donde termina la tierra
@@ -306,8 +317,8 @@ def pista_build():
                                   (35, 62, 28, 8, 12, (140, 195, 175)), (-45, 58, 22, 8, 10, (150, 205, 170)),
                                   (70, 0, 8, 26, 9, (125, 210, 115)), (-70, 0, 8, 26, 9, (115, 200, 105)),
                                   (90, 20, 8, 30, 13, (150, 205, 170)), (-90, 20, 8, 30, 13, (140, 195, 175)),
-                                  (0, -50, 30, 8, 8, (125, 210, 115)), (-40, -46, 22, 8, 7, (100, 190, 95)),
-                                  (40, -48, 24, 8, 8, (115, 200, 105))]:
+                                  (0, -95, 30, 8, 8, (125, 210, 115)), (-40, -92, 22, 8, 7, (100, 190, 95)),
+                                  (40, -94, 24, 8, 8, (115, 200, 105))]:
         sph((x, y, -1), (sx, sy, sz), mat("hill" + str(c), c, 0.9), seg=48)
     for k, (x, y) in enumerate([(-36, 33), (-22, 35), (-4, 37), (14, 36), (30, 34), (62, -8), (63, 10), (-62, -6), (-63, 9)]):
         tree(x, y, 0.8, col=[(70, 175, 95), (90, 190, 85)][k % 2])
@@ -315,6 +326,6 @@ def pista_build():
     # nubes (detrás de la pista y sobre las dos puntas)
     clouds_at([(-24, 45, 10, 1.0), (-4, 50, 11, 1.1), (16, 46, 9.5, 1.0), (34, 52, 11, 1.0),
                (75, -10, 10, 1.0), (78, 12, 11, 1.1), (-75, -8, 10, 1.0), (-78, 14, 11, 1.1),
-               (-20, -60, 10, 1.0), (15, -62, 11, 1.0)], 5)
+               (-20, -105, 10, 1.0), (15, -108, 11, 1.0)], 5)
     sph((30, 80, 18), (2.6, 2.6, 2.6), mat("sunball", (255, 225, 90), 0.5, emis=3))
     marca("listo")

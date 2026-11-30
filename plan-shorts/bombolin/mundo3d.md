@@ -140,9 +140,14 @@ Ya no hace falta poner la meta como objeto suelto: está en el escenario y el mo
 **JSON** (además del contrato): `"carriles"`: una línea [[x0, y0], [x1, y1]] por carril (de x = -28 a x = +30),
 `"carriles_y"`, `"ancho_carril"`, `"largada_x"`, `"meta_x"`, `"sentido"` ([1, 0]: se corre hacia +x) y
 `"cartel_meta_z"`. Lugares: `largada_1..5` (sobre el círculo de cada carril, detrás de la línea), `largada`,
-`meta_1..5`, `meta`, `antes_meta`, `despues_meta`, `despues_meta_1..5`, `centro`, `centro_1..5`, `mitad`, y para
+`meta_1..5`, `meta`, `antes_meta`, `despues_meta`, `despues_meta_1..5`, `centro`, `centro_1..5`, `mitad`,
+`lateral_1..5` (en x = 8, delante de `lateral_cerca`), y para
 los que miran desde afuera (Abu Tortu, el que da la largada): `costado_largada`, `costado_centro`, `costado_meta`,
 `tribuna_meta` (estos están fuera del caminable, que es solo la tierra de x = -34 a 34).
+Tapados a propósito (profundidad, no traspasos): en `seguimiento` el poste cercano de la largada queda delante de
+`largada_1` y el poste cercano del arco delante de quien pasa la meta por el carril 4; en `der`, ese mismo poste
+tapa en parte `despues_meta_1`. Para esos momentos conviene
+cortar a `largada`, `izq`, `llegada` o `der`.
 
 **Vistas.**
 - `general`: de costado, centrada en la mitad (x = 0); en el carril 3 entran unos 15 m de pista.
@@ -151,10 +156,11 @@ los que miran desde afuera (Abu Tortu, el que da la largada): `costado_largada`,
 - `llegada`: de frente, desde detrás del arco de llegada; los corredores vienen hacia la cámara por debajo del cartel.
   Hacen falta poses de frente corriendo (las de hoy sirven para el que llega).
 - `lateral_cerca`: de costado, cámara baja y cerca, en x = 8 (primeros planos corriendo, perfil).
-- `izq` / `der`: de 3/4 desde adelante; la izquierda muestra la largada y la derecha la meta.
+- `izq` / `der`: de 3/4 desde adelante y de cerca: la izquierda muestra la largada y la derecha el arco de llegada.
 - `seguimiento`: tira ancha de costado de **10240 x 1440** (`res` en el JSON) con la cámara a 60 m y lente larga
-  (42,7 mm sobre 36 mm de sensor a lo ancho de los 10240 px): cubre los ~50 m de la pista entera con poca deformación
-  en los bordes, y Bombolín mide ~360 px (25 % del alto) en cualquier carril.
+  (37,9 mm sobre 36 mm de sensor a lo ancho de los 10240 px): cubre de x = -28 a x = +28 (la largada y la meta
+  enteras) con poca deformación en los bordes, y Bombolín mide ~320 px (22 % del alto) en cualquier carril. Del lado
+  de la cámara no hay árboles en el medio (taparían esta cámara lejana): solo cerca de las puntas.
 
 **Cómo seguir a alguien que corre 40 m (motor).** La `general` no alcanza (15 m). Para seguir a un corredor se usa
 `seguimiento`: en cada cuadro se recorta una ventana de 2560 x 1440 de la tira, centrada en el corredor (con suavizado
@@ -181,6 +187,9 @@ píxel en el frente, el perfil y el 3/4 (no salta de tamaño ni de altura de pie
 - `perfil`: cuerpo a 90° de la cámara mirando a la DERECHA; la cara 72° (Toto 60°) para que se vean ojo y boca.
 - `tres4`: cuerpo 45°, cara 35°. La izquierda la hace el motor espejando.
 - Abu Tortu de costado va sin bastón (las 4 patas caminan) y con las patas en rectángulo según la marcha.
+- Si el personaje girado no entra en el lienzo (Abu: la cabeza se salía por la derecha) se corre la cámara de costado
+  sin cambiar la escala: `"corrimiento_px"` en el `rig.json` (Abu perfil 85, Abu 3/4 30; el resto 0). Por eso el motor
+  tiene que alinear con `"centro_x"`/`"pies_y"` del `rig.json`, no con el píxel del frente. `"escala"` = 1,0 siempre.
 
 Archivos en `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/`:
 - `body_m{m}_c{c}.png` (Toto, Zumbi; Lula: `body_<ánimo>_m{m}_c{c}.png` y `body_m{m}_c{c}.png` = calm) o
@@ -195,8 +204,9 @@ Archivos en `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/`:
 - `arm_adelante.png` / `arm_atras.png` (+ `_front`), `wing_adelante` / `wing_atras` (+ `_front`), `tail.png`
   (Bombolín, + `_front`): adelante/atrás = cerca/lejos de la cámara. Pivotes en `rig.json` `"arms"`, `"wings"`
   (con «adelante» primero: `rig.Orient` le da +brazos y al otro −brazos) y `"tail"`.
-- `pupil.png`, `eyes_mask.png`, `"eyes"` (solo los ojos visibles; de perfil puede asomar el de atrás), rangos de
-  la pupila como de frente (`pupil_range_xy`; x = hacia adelante).
+- `pupil.png`, `eyes_mask.png`, `"eyes"`: de costado **solo el ojo de adelante** (el más cercano a la cámara) lleva
+  pupila móvil; el iris del ojo de atrás (que de perfil apenas asoma) va pintado fijo en la cabeza o el cuerpo,
+  porque la misma pupila no entra en los dos. Rangos de la pupila como de frente (`pupil_range_xy`; x = adelante).
 - `rig.json`: lo de frente + `"ancla"` [x, y] y `"pies_y"`, `"centro_x"` (= x del ancla), `"adelante"` [dx, dy]
   (vector unitario en pantalla hacia donde camina), `"px_por_unidad"`, `"order"`,
   `"ciclos": {"caminar": {"n": 8, "zancada": px}, "correr": {...}}` (zancada = lo que avanza el cuerpo en un ciclo,

@@ -186,7 +186,7 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
     return sc
 
 
-MARGEN = 24  # px libres a cada lado del lienzo
+MARGEN = 60  # px libres a cada lado del lienzo
 
 
 def encuadre(sc, who):
@@ -345,6 +345,23 @@ def eye_groups(who):
     return whites, g
 
 
+FIJO = set()  # iris del ojo de ATRÁS: va pintado fijo en la cabeza/cuerpo (casi no se ve; una pupila móvil no entra)
+
+
+def ojo_cercano(sc):
+    """De costado solo el ojo más cercano a la cámara lleva pupila móvil; el de atrás queda fijo (FIJO)."""
+    FIJO.clear()
+    whites, eg = eye_groups(None)
+    if len(whites) < 2:
+        return whites, eg
+    inv = sc.camera.matrix_world.inverted()
+    near = max(whites, key=lambda w: (inv @ w.matrix_world.translation).z)
+    for w in whites:
+        if w is not near:
+            FIJO.update(eg[w.name])
+    return [near], {near.name: eg[near.name]}
+
+
 def passes(who, orient):
     cf = CHAR[who]
     d = os.path.join(OUT, who, orient)
@@ -357,7 +374,7 @@ def passes(who, orient):
     if who == "LULA":  # BOMBOLIN_LULA_ANIMOS=calm para hacer primero solo ese ánimo
         moods = [a for a in os.environ.get("BOMBOLIN_LULA_ANIMOS", ",".join(M.LULA_COL)).split(",") if a]
     mcs = [(m, 0) for m in (0, 1)] if guest else [(m, c) for m in (0, 1) for c in (0, 1)]
-    iris = lambda o: base(o) in P.IRIS and not guest  # noqa: E731
+    iris = lambda o: base(o) in P.IRIS and not guest and o.name not in FIJO  # noqa: E731
     mov = lambda o: mov_kind(who, o) is not None  # noqa: E731
     foot = lambda o: is_foot(who, o)  # noqa: E731
     rig = {"canvas": [W, H], "orient": orient}
@@ -372,19 +389,21 @@ def passes(who, orient):
             if not first and all(os.path.exists(p) for p in todo):
                 continue
             sc = scene(who, orient, m, c, v)
+            near_w, near_g = ojo_cercano(sc)
             if v in (None, "calm"):
                 render_pass(sc, fullp, lambda o: True)
             if bodyp:
                 render_pass(sc, bodyp, lambda o: not iris(o) and not mov(o) and not foot(o),
                             shadow=lambda o: mov(o))
             if headp:
-                render_pass(sc, headp, lambda o: base(o) in hset,
+                render_pass(sc, headp, lambda o: base(o) in hset or o.name in FIJO,
                             holdout=lambda o: not iris(o) and not mov(o) and not foot(o))
             if not first:
                 continue
             if head:
                 render_pass(sc, os.path.join(d, "body.png"),
-                            lambda o: base(o) not in hset and not iris(o) and not mov(o) and not foot(o),
+                            lambda o: base(o) not in hset and o.name not in FIJO and not iris(o) and not mov(o)
+                            and not foot(o),
                             shadow=lambda o: base(o) in hset or mov(o))
             # partes que el motor gira: la de atrás y la de adelante (respecto de la cámara) por separado
             kinds = {}
@@ -421,12 +440,13 @@ def passes(who, orient):
                     elif kd == "tail":
                         rig["tail"] = {"pivot": pv}
             if not guest:
-                whites, eg = eye_groups(who)
+                whites, eg = near_w, near_g
+                wn = {w.name for w in whites}
                 for i, w in enumerate(whites):
                     names = set(eg[w.name])
                     render_pass(sc, os.path.join(ref, f"iris_{i}.png"), lambda o, names=names: o.name in names,
                                 holdout=lambda o: not iris(o))
-                render_pass(sc, os.path.join(d, "eyes_mask.png"), lambda o: base(o) == "eyew",
+                render_pass(sc, os.path.join(d, "eyes_mask.png"), lambda o: o.name in wn,
                             holdout=lambda o: not iris(o))
                 rig["_eyes_raw"] = [{"c": px(sc, _iris_center(eg[w.name])), "ref": f"iris_{i}.png"}
                                     for i, w in enumerate(whites)]
@@ -443,6 +463,7 @@ def passes(who, orient):
                 continue
             cy, k = (None, 0) if cyk == "parado" else (cyk.split("_")[0], int(cyk.split("_")[1]))
             sc = scene(who, orient, 0, 0, "calm" if who == "LULA" else None, cy, k)
+            ojo_cercano(sc)
             if entera:
                 render_pass(sc, lp, foot, shadow=lambda o: not foot(o) and not iris(o), samples=32)
             render_pass(sc, lf, foot, holdout=lambda o: not foot(o) and not iris(o), samples=32)
@@ -789,6 +810,7 @@ def finish(who, orient, rig):
         if kk in rig:
             rig[kk] = {s_: rig[kk][s_] for s_ in ("adelante", "atras") if s_ in rig[kk]}
     rig["centro_x"] = rig["ancla"][0]
+    rig["escala"] = 1.0  # misma cámara y lienzo que el frente: mismo tamaño
     tag0 = "calm_m0_c0" if who == "LULA" else ("m0" if guest else "m0_c0")
     rig["order"] = choose_order(who, rig, d, tag0)
     rig["ciclos_info"] = cycle_info(who, rig)
