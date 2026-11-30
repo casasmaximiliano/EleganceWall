@@ -126,5 +126,22 @@
    "/_blob/0b6e4c43c9e593876ea6ac5b466c8f3b",
    "/_blob/16643674e202aee3669a04a536226933"
   ]
- }
+ },
+ "largo_e04_youtube_paga": {
+  "archivo": "Cuanto_paga_YouTube_por_1_millon_de_vistas.mp4",
+  "bytes": 138128922,
+  "partes": [
+   "/_blob/e6252cd4b9f06113733e2712eb88cca1",
+   "/_blob/fa550441eb645fa5cfd1a8e493c07b25",
+   "/_blob/4fb1aad1d3c35fab091223ea22625163",
+   "/_blob/df907afd43dc1a3ca8bada7b19f1ba85",
+   "/_blob/6b7b6ef423f5eda2169752ff6039a16d",
+   "/_blob/b97fcec88147da916ae486b755fd503a",
+   "/_blob/8f28b8b00d7d8ce50a970cbdeeda43d4",
+   "/_blob/df48d27d09a1cd011caa43e10b8ada7d",
+   "/_blob/fec3278f21edd7ba7f6173fe2fe3bf8a",
+   "/_blob/f92dba27db60b79a053078430585c151"
+  ]
+ },
+ "short_e04_youtube_paga": "/_blob/a4bf19b15ef69df7cf13102568013272"
 }
