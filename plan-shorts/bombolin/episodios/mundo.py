@@ -181,16 +181,30 @@ class Vista:
         self.alto = dict(ALTO_DEF, **cfg.get("alto_personajes", {}))
         self.vuelo = dict(VUELO_DEF, **cfg.get("vuelo", {}))
         self._cache = {}
+        self.ox0 = 0.0  # corrimiento de la ventana en uso (lo pone la Escena en cada instante; en una tira, sigue)
+        self.tira = self.Wv / self.Hv > 2.5  # tira ancha (pista «seguimiento», 10240 px): la ventana se mueve
+        self.relieve = cfg.get("relieve") or []
+
+    def terreno(self, x, y):
+        """Altura del piso en (x, y) por el relieve del JSON (lomas en campana); 0 si es plano."""
+        z = 0.0
+        for r in self.relieve:
+            if r.get("tipo", "gauss") == "gauss":
+                c, sg = r["c"], max(1e-3, r.get("sigma", 1.0))
+                z += r.get("alto", 0.0) * math.exp(-((x - c[0]) ** 2 + (y - c[1]) ** 2) / (2 * sg * sg))
+        return z
 
     # --- mapeo vista → salida (cubrir el cuadro; ox = corrimiento horizontal en píxeles de la vista)
-    def mapping(self, W, H, ox=0.0):
+    def mapping(self, W, H, ox=None):
+        if ox is None:
+            ox = self.ox0
         s = max(W / self.Wv, H / self.Hv)
         x0 = (W - self.Wv * s) / 2 - ox * s
         lim = max(0.0, (self.Wv * s - W) / 2)
         x0 = min(max(x0, (W - self.Wv * s) / 2 - lim), (W - self.Wv * s) / 2 + lim)
         return s, x0, (H - self.Hv * s) / 2
 
-    def project(self, P, W, H, ox=0.0):
+    def project(self, P, W, H, ox=None):
         """Punto(s) del mundo → (u, v, profundidad) en píxeles de la salida. P: (..., 3)."""
         s, x0, y0 = self.mapping(W, H, ox)
         d = np.asarray(P, float) - self.loc
@@ -204,7 +218,7 @@ class Vista:
         """Píxeles de la salida por unidad del mundo a esa profundidad."""
         return self.fv * self.mapping(W, H)[0] / depth
 
-    def to_floor(self, u, v, W, H, ox=0.0, z=None):
+    def to_floor(self, u, v, W, H, ox=None, z=None):
         """Píxel de la salida → punto del piso (x, y) o None si el rayo no toca el piso."""
         s, x0, y0 = self.mapping(W, H, ox)
         xv, yv = (u - x0) / s, (v - y0) / s
@@ -219,7 +233,33 @@ class Vista:
         return float(p[0]), float(p[1])
 
     # --- imágenes escaladas (en caché por resolución y recorte)
-    def color(self, W, H, ox=0.0):
+    def angosta(self, W, H):
+        """¿La salida es más angosta que la vista (tira, o vertical)? Entonces se escala una vez y se recorta."""
+        return self.tira or W / H < self.Wv / self.Hv - 1e-3
+
+    def _tira_x0(self, W, H, ox):
+        s, x0, _ = self.mapping(W, H, ox)
+        return int(round(x0))
+
+    def color(self, W, H, ox=None):
+        if ox is None:
+            ox = self.ox0
+        if self.angosta(W, H):  # la vista entera escalada una sola vez; cada cuadro recorta su ventana
+            kf = ("cf", W, H)
+            if kf not in self._cache:
+                s = max(W / self.Wv, H / self.Hv)
+                im = Image.open(self.base + ".png").convert("RGBA")
+                self._cache[kf] = im.resize((max(1, round(self.Wv * s)), max(1, round(self.Hv * s))), Image.LANCZOS)
+            x0 = self._tira_x0(W, H, ox)
+            return self._cache[kf].crop((-x0, 0, -x0 + W, H))
+        return self._color_ventana(W, H, ox)
+
+    def color_tira(self, W, H):
+        """La tira entera escalada a la altura de la salida (para armar el fondo una sola vez)."""
+        self.color(W, H, 0.0)
+        return self._cache[("cf", W, H)]
+
+    def _color_ventana(self, W, H, ox):
         k = ("c", W, H, round(ox))
         if k not in self._cache:
             s, x0, y0 = self.mapping(W, H, ox)
@@ -232,21 +272,25 @@ class Vista:
             self._cache[k] = out
         return self._cache[k]
 
-    def depth(self, W, H, ox=0.0):
+    def depth(self, W, H, ox=None):
         """Profundidad (z de vista, float32 H×W) a la resolución de salida; cielo = inf."""
+        if ox is None:
+            ox = self.ox0
+        if self.angosta(W, H):
+            kf = ("zf", W, H)
+            if kf not in self._cache:
+                s = max(W / self.Wv, H / self.Hv)
+                Wt = max(1, round(self.Wv * s))
+                full = self._depth_raw()
+                dd = Image.fromarray(full.astype(np.float32), "F").resize((Wt, H), Image.NEAREST)
+                self._cache[kf] = np.asarray(dd)
+            x0 = self._tira_x0(W, H, ox)
+            a = self._cache[kf]
+            return a[:H, -x0:-x0 + W]
         k = ("z", W, H, round(ox))
         if k not in self._cache:
             s, x0, y0 = self.mapping(W, H, ox)
-            pz = self.base + "_z.png"
-            if os.path.exists(pz):
-                raw = np.asarray(Image.open(pz)).astype(np.float32)
-                if raw.ndim == 3:
-                    raw = raw[..., 0]
-                dmax = 65535.0 if raw.max() > 255 else 255.0
-                d = self.near + raw / dmax * (self.far - self.near)
-                d[raw >= dmax - 0.5] = np.inf
-            else:  # sin profundidad: solo el piso (y lo demás «al infinito»)
-                d = self._floor_depth()
+            d = self._depth_raw()
             dd = Image.fromarray(d.astype(np.float32), "F")
             sw, shh = max(1, round(self.Wv * s)), max(1, round(self.Hv * s))
             if (sw, shh) != dd.size:
@@ -262,10 +306,25 @@ class Vista:
             self._cache[k] = out
         return self._cache[k]
 
+    def _depth_raw(self):
+        pz = self.base + "_z.png"
+        if os.path.exists(pz):
+            raw = np.asarray(Image.open(pz)).astype(np.float32)
+            if raw.ndim == 3:
+                raw = raw[..., 0]
+            dmax = 65535.0 if raw.max() > 255 else 255.0
+            d = self.near + raw / dmax * (self.far - self.near)
+            d[raw >= dmax - 0.5] = np.inf
+            return d
+        return self._floor_depth()  # sin profundidad: solo el piso (y lo demás «al infinito»)
+
     def floor_depth(self, W, H):
         """Profundidad que tendría el piso solo, a la resolución de salida (para distinguir muebles del piso)."""
-        k = ("f", W, H)
+        k = ("f", W, H, round(self.ox0) if self.tira else 0)
         if k not in self._cache:
+            if self.tira and len(self._cache) > 40:
+                for kk_ in [q for q in self._cache if q[0] == "f"]:
+                    del self._cache[kk_]
             s, x0, y0 = self.mapping(W, H)
             yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
             xv, yv = (xx - x0) / s, (yy - y0) / s
@@ -407,6 +466,7 @@ class Escena:
             for k, zz in v.cfg.get("lugares_z", {}).items():
                 self.lugares_z.setdefault(k, float(zz))
         self.poly = g.caminable_mundo
+        self.relieve = next((v for v in self.vistas.values() if v.relieve), None)
         self.alto, self.vuelo = g.alto, g.vuelo
         # --- vistas por frase: (t desde, vista, transición)
         self.items = items
@@ -572,9 +632,26 @@ class Escena:
         return tgt
 
     def _zof(self, at):
-        return self.lugares_z.get(at, 0.0) if isinstance(at, str) else 0.0
+        if not isinstance(at, str):
+            return 0.0
+        z = self.lugares_z.get(at, 0.0)
+        if self.relieve is not None and at in self.lugares and abs(z - self.terreno(*self.lugares[at])) < 0.25:
+            return 0.0  # está sobre la loma: la altura la da el relieve, se sube caminando (sin saltito)
+        return z
+
+    def terreno(self, x, y):
+        """Altura del piso por el relieve del JSON (la loma de la nieve); 0 si el escenario es plano."""
+        return self.relieve.terreno(x, y) if self.relieve is not None else 0.0
 
     def elev(self, who, tt):
+        """Altura de los pies: la del relieve donde está parado más la de los lugares altos (bañera, hielo)."""
+        e = self._elev_base(who, tt)
+        if self.relieve is not None:
+            x, y = self.track(who, tt)[:2]
+            e += self.terreno(x, y)
+        return e
+
+    def _elev_base(self, who, tt):
         """Altura de los pies sobre el piso (dentro de la bañera): al llegar a un lugar más alto sube con un saltito
         al final de la caminata; al salir, salta al principio."""
         tr = self.tracks.get(who)
@@ -663,6 +740,7 @@ class Escena:
         k = (id(V), round(t, 4))
         if not hasattr(self, "_pc"):
             self._pc = {}
+        self._usar(V, t)
         if k not in self._pc:
             W, H = self.W, self.H
             out = {}
@@ -681,6 +759,39 @@ class Escena:
                 self._pc.clear()
             self._pc[k] = out
         return self._pc[k]
+
+    def sigue(self, V):
+        """¿La ventana de esta vista sigue a los personajes? En la tira de seguimiento siempre; en vertical, en las
+        carreras (en las demás escenas, el recorte fijo de siempre)."""
+        return V.tira or (self.carrera is not None and V.angosta(self.W, self.H))
+
+    def _usar(self, V, t):
+        """Si la ventana sigue a los corredores, deja puesto el corrimiento de ese instante."""
+        if self.sigue(V):
+            V.ox0 = self.ox_at(V, t)
+
+    def ox_at(self, V, t):
+        """Corrimiento de la ventana (px de la vista desde el centro): en una tira, centrada en los que corren (o en
+        todos), promediando el último medio segundo y adelantada hacia donde van. En las demás vistas, el de siempre."""
+        if not self.sigue(V):
+            return 0.0
+        k = (id(V), round(t, 3))
+        if not hasattr(self, "_oxc"):
+            self._oxc = {}
+        if k not in self._oxc:
+            quien = (self.carrera["quien"] if self.carrera else list(self.tracks))
+            us, dirs = [], []
+            for dt_ in (0.0, 0.15, 0.3, 0.45, 0.6):
+                pts = [self._track_raw(w, t - dt_) for w in quien]
+                for x, y, spd, (dx, dy), _ in pts:
+                    us.append(float(V.project((x, y, V.piso), V.Wv, V.Hv, ox=0.0)[0]))
+                    dirs.append(dx * spd)
+            ventana = self.W * V.Hv / self.H  # ancho de la ventana en px de la vista
+            lead = 0.12 * ventana * max(-1.0, min(1.0, float(np.mean(dirs)) * 2)) if dirs else 0.0
+            if len(self._oxc) > 20000:
+                self._oxc.clear()
+            self._oxc[k] = (float(np.mean(us)) - V.Wv / 2 + lead) if us else 0.0
+        return self._oxc[k]
 
     def _place(self, who, V, t):
         o = self.places(V, t)[who]
@@ -808,7 +919,13 @@ class Escena:
                     cand.append(vn)
             best, bsc, chosen, sin_bordes = None, -1.0, None, None
             for vn in cand:
-                vs = min(self.face_vis(sp, vn, t, boca=True) for t in ts) if sp else 1.0
+                if sp:
+                    vs = min(self.face_vis(sp, vn, t, boca=True) for t in ts)
+                else:  # hablan todos (o nadie en particular): que se vea al menos la mitad
+                    vis_ = [min(self.face_vis(w, vn, t) for t in ts) >= VIS_MIN for w in self.tracks
+                            if not any(self._escondido(w, t) for t in ts)]
+                    fr_ = sum(vis_) / max(1, len(vis_))
+                    vs = 1.0 if fr_ >= 0.5 else fr_
                 vl = min(self.face_vis(lis, vn, t) for t in ts) if lis else 1.0
                 sc = min(vs, vl)
                 if sc > bsc:
@@ -942,6 +1059,7 @@ class Escena:
         (en toda la frase) y los objetos enteros, lo más cerca posible. None si no se puede en esta vista."""
         W, H = self.W, self.H
         V = self.vistas[vn]
+        self._usar(V, ts[len(ts) // 2])
         D = V.depth(W, H)
         cajas = []
         dbg = os.environ.get("MUNDO_DBG")
@@ -1018,6 +1136,7 @@ class Escena:
         vista, y ninguna cara cortada por el borde. Si no alcanza, abre el plano; al final, el general."""
         W, H = self.W, self.H
         V = self.vistas[vn]
+        self._usar(V, tm)
         res = dict(kind=0, z=1.04, lis=None, dx=0.0, dy=0.0, cx=W / 2, cy=0.55 * H, alto=0.0, bordes=True)
         if sp:
             res["alto"] = self._alto_px(sp, vn, tm) * 1.04
@@ -1150,7 +1269,7 @@ class Escena:
         if k not in self._tc:
             raw = {w: list(self._track_raw(w, tt)) for w in self.tracks}
             P = {w: np.array(r[:2], float) for w, r in raw.items()}
-            act = [w for w in raw if not self._escondido(w, tt) and self.elev(w, tt) < 0.05]
+            act = [w for w in raw if not self._escondido(w, tt) and self._elev_base(w, tt) < 0.05]
             run = set(self.carrera["quien"]) if self.carrera else set()
             for _ in range(3):
                 for i, a in enumerate(act):
@@ -1217,8 +1336,10 @@ class Escena:
             o = "frente"
         elif ang < 62:
             o = "tres4"
-        else:
+        elif ang < 125:
             o = "perfil"
+        else:
+            o = "espalda"  # se aleja de la cámara (la vista largada de la pista); sin esas capas, de perfil
         if spd < 0.35 and o == "perfil":
             o = "tres4"  # arranca o frena: gira pasando por tres cuartos
         return o, der
@@ -1338,7 +1459,8 @@ class Escena:
         llegada al final, y en el medio se alterna la lateral cercana con la general y los costados."""
         c = self.carrera
         L = min(k["L"][-1] for k in c["car"])
-        medio = [v for v in ("lateral_cerca", "general", "izq", "lateral_cerca", "der") if v in self.vistas]
+        medio = [v for v in ("seguimiento", "lateral_cerca", "seguimiento", "izq", "general", "der")
+                 if v in self.vistas]
         out, prev, n = [], None, 0
         for k, e in enumerate(evs):
             s = float(c["s"][self._idx_carrera(e["t"] + 0.5 * e.get("dur", 1.0))]) / max(1e-6, L)
@@ -1400,7 +1522,7 @@ class Escena:
         if k not in self.ox:
             v = self.vistas[name]
             ox = 0.0
-            if W / H < v.Wv / v.Hv - 1e-3:
+            if W / H < v.Wv / v.Hv - 1e-3 and not v.tira:
                 us = [v.project((p["p0"][0], p["p0"][1], v.piso), v.Wv, v.Hv)[0] for p in self.tracks.values()]
                 if us:
                     ox = float(np.mean(us)) - v.Wv / 2

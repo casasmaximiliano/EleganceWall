@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import wave
 import zlib
 from multiprocessing import Pool
@@ -741,8 +742,9 @@ class Painter:
     def __init__(self, W, H, ep, lang, segs, events, nf, short):
         self.W, self.H, self.ep, self.lang, self.segs, self.events, self.short = W, H, ep, lang, segs, events, short
         self.sp = load_3d_sprites(SPRITE_DIR) if SPRITE_DIR else build_sprites()
-        from rig import load_rigs
+        from rig import load_rigs, load_guest_rigs
         self.rigs = load_rigs(os.environ.get("BOMBOLIN_RIG"), self.sp) if STYLE2 else {}
+        self.grigs = load_guest_rigs(os.environ.get("BOMBOLIN_RIG")) if STYLE2 else {}
         self.heads = {}
         self.talk = talk_env(events, nf)
         self.nf = nf
@@ -860,6 +862,26 @@ class Painter:
     def mundo_bg(self, theme, vn, V, ox):
         """Color de la vista escalado a la salida, con el cielo de siempre, colores vivos, desenfoque suave y viñeta
         (en caché: se arma una vez por vista)."""
+        if V.tira or (ox and V.angosta(self.W, self.H) and self.mcur is not None and self.mcur["esc"].sigue(V)):
+            # la tira entera (o la vista en vertical) se arma una vez (cielo, color, desenfoque) y cada cuadro
+            # recorta su ventana
+            kt = (theme, vn, "tira")
+            if kt not in self._mbg:
+                from PIL import ImageEnhance, ImageFilter
+                ks = max(1.0, min(1.6, V.Hv / self.H))
+                W, H = round(self.W * ks), round(self.H * ks)
+                full = V.color_tira(W, H)
+                c1, c2 = SKY.get(theme, SKY["meadow"])
+                im = vgrad(full.width, H, c1, c2).convert("RGBA")
+                im.alpha_composite(full)
+                im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
+                if STYLE2:
+                    im = im.filter(ImageFilter.GaussianBlur(1.2 * W / 1920))
+                self._mbg[kt] = (im, ks)
+            im, ks = self._mbg[kt]
+            W, H = round(self.W * ks), round(self.H * ks)
+            x0 = V._tira_x0(W, H, ox)
+            return im.crop((-x0, 0, -x0 + W, H)), ks
         k = (theme, vn, round(ox))
         if k not in self._mbg:
             # se arma más grande que la salida (hasta la resolución de la vista, ×1,6 como mucho): así el zoom de
@@ -983,6 +1005,40 @@ class Painter:
                     g3 = guest_img(g, 1 if (talking and int(tt * 8) % 2 == 0) else 0,
                                    int(gh * (1 + 0.04 * abs(math.sin(tt * 7))) if talking else gh))
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
+                gr = self.grigs.get(unicodedata.normalize("NFC", GUEST_ALIAS.get(g, (g, 1.0))[0]))
+                if g3 is not None and gr is not None:
+                    # invitado con capas de costado (pingüino, guepardo, canguro): al caminar o correr va de perfil
+                    # o de 3/4 con su ciclo de piernas; quieto, el sprite de frente de siempre
+                    ori, der, ciclo, dist = self._orient(it, sg, pl, run, tt, i, e.height)
+                    O = self._capa_orient(gr.orients, ori)
+                    if O is not None:
+                        talking_m = 1 if (talking and int(tt * 8) % 2 == 0) else 0
+                        alto_g = pl[it]["alto"] if mc else e.height
+                        s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, None, ciclo, dist, alto_g,
+                                                                         e.height, der, tt, i)
+                        s2 = outline(s2, px=max(2, int(7 * e.height / 500)))
+                        if osh is not None:
+                            im_s, (sax, say) = osh
+                            if mc:
+                                self._put(frame, im_s, (int(px - sax), int(by_ - say)), zc)
+                            else:
+                                frame.alpha_composite(im_s, (max(0, int(px - sax)), max(0, int(by_ - say))))
+                        else:
+                            shd = soft_shadow(int(e.width * 0.45), 0.5)
+                            self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
+                        up = int(sube or 0)
+                        xy = (int(px - anc[0]), int(by_ - anc[1] - up))
+                        if mc:
+                            self._put(frame, s2, xy, zc)
+                            self.zd[it], self.foot[it] = zc, by_
+                        else:
+                            frame.alpha_composite(s2, (max(0, xy[0]), max(0, xy[1])))
+                        top = int(by_ - e.height - up)
+                        self.heads[it] = (px, top + e.height * 0.3)
+                        self.box[it] = (px, top, gw, e.height)
+                        pos[it] = px
+                        self._pegados(frame, it, tt, None)
+                        continue
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
                     self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
@@ -1093,7 +1149,7 @@ class Painter:
                 ww = int(ww * (1 + 0.25 * crouch))
             rg = self.rigs.get(c) if not self.variant.get(c) else None
             rig_pad = 0
-            o_anc = None
+            o_anc = o_sombra = None
             if rg is not None:
                 # personaje articulado: brazos, cabeza, ojos y alas según lo que pasa en la escena
                 ev_ = self.cur_ev
@@ -1141,27 +1197,19 @@ class Painter:
                     rb = 35 * abs(math.sin(math.pi * beat + math.pi / 2))
                     head = 8 * math.sin(math.pi * beat / 2 + i)
                 ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
-                O = getattr(rg, "orients", {}).get(ori) if ori != "frente" else None
+                O = self._capa_orient(getattr(rg, "orients", {}), ori)
                 if O is not None:
-                    # de costado (perfil o tres cuartos): piernas del ciclo sincronizadas con lo que avanza (sin
-                    # patinar), brazos que se balancean y mirada hacia adelante; a la izquierda se espeja
-                    n_, zf = O.ciclo(ciclo)
-                    fase = dist / max(1e-6, zf * (pl[c]["alto"] if mc else bh * sc_))
-                    kf = int(math.floor(fase * n_)) % n_
-                    amp_b = 40 if ciclo == "correr" else 26
-                    comp = O.compose_o(mouth, bl, sg.get("mood", "calm"), ciclo, kf,
-                                       head=1.5 * math.sin(tt * 3.0 + i), brazos=amp_b * math.sin(2 * math.pi * fase),
-                                       wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1)
-                    kk = hh / O.core_h
-                    s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
-                    o_anc = [O.ancla[0] * kk, O.ancla[1] * kk]
-                    if not der:
-                        s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
-                        o_anc[0] = s2.width - o_anc[0]
-                    ww = int(O.core_w * kk)
+                    # de costado (perfil o tres cuartos) o de espalda: piernas del ciclo sincronizadas con lo que
+                    # avanza (sin patinar), rebote y sombra de cada cuadro, brazos y cola que se balancean y mirada
+                    # hacia adelante; a la izquierda se espeja
+                    s2, o_anc, o_sombra, kk, sube, ww = self._dibujo_orient(
+                        O, mouth, bl, sg.get("mood", "calm"), ciclo, dist, (pl[c]["alto"] if mc else bh * sc_), hh,
+                        der, tt, i)
                     self._flip[c] = der  # la cabeza de Abu (corrida en x) queda del lado hacia el que mira
-                    if O.tiene_piernas(ciclo):
-                        bounce *= 0.5  # las piernas ya dan el paso: el rebote del cuerpo es más chico
+                    if sube is not None:  # las piernas dan el paso: el rebote es el del ciclo y se inclina hacia adelante
+                        bounce = sube
+                        vel_ = pl[c]["walk"] if mc else run
+                        tilt = (-6.0 if ciclo == "correr" else -2.5) * vel_ * (1 if der else -1)
                 else:
                     comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
@@ -1193,7 +1241,14 @@ class Painter:
                 air = min(1.0, (bounce + lift) / (0.12 * uH))
                 sw_ = int(ww * 0.46 * (1 - 0.45 * air))
                 shd = soft_shadow(sw_, 0.55 * (1 - 0.6 * air))
-                if mc:
+                if o_sombra is not None:  # la sombra de los pies de ese cuadro del ciclo (no rebota)
+                    im_s, (sax, say) = o_sombra
+                    xy_s = (int(px - sax), int(by_ - say))
+                    if mc:
+                        self._put(frame, im_s, xy_s, zc)
+                    else:
+                        frame.alpha_composite(im_s, (max(0, xy_s[0]), max(0, xy_s[1])))
+                elif mc:
                     if lift > 0:  # vuela: la sombra se achica y aclara con la altura
                         hk = lift / max(1.0, hh)
                         shd = soft_shadow(int(sw_ / (1 + 0.6 * hk)), 0.55 * (1 - 0.6 * air) / (1 + 0.9 * hk))
@@ -1234,6 +1289,44 @@ class Painter:
         return pos
 
     # ------------------------------------------------------------ orientación, traspasos y bordes
+    RESPALDO = {"espalda": ("espalda", "perfil", "tres4"), "tres4": ("tres4", "perfil"), "perfil": ("perfil", "tres4")}
+
+    def _capa_orient(self, orients, ori):
+        """La orientación pedida o la más parecida que exista (sin espalda: perfil; sin 3/4: perfil); None = frente."""
+        if ori == "frente" or not orients:
+            return None
+        for o in self.RESPALDO.get(ori, (ori,)):
+            if o in orients:
+                return orients[o]
+        return None
+
+    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i):
+        """Arma el personaje de costado: (imagen, ancla de los pies, (sombra, ancla), escala, rebote en px o None si
+        no tiene piernas, ancho del cuerpo)."""
+        if not O.tiene_piernas(ciclo):
+            ciclo = "caminar" if O.tiene_piernas("caminar") else ciclo  # el pingüino solo camina
+        n_, zf = O.ciclo(ciclo)
+        fase = dist / max(1e-6, zf * alto)
+        kf = int(math.floor(fase * n_)) % n_
+        info = O.cfg.get("ciclos_info", {}).get(ciclo, {})
+        amp_b = info.get("brazos_grados_sugerido", 35 if ciclo == "correr" else 18)
+        comp = O.compose_o(mouth, bl, mood, ciclo, kf, head=1.5 * math.sin(tt * 3.0 + i),
+                           brazos=amp_b * math.sin(2 * math.pi * fase), wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1,
+                           cola=6 * math.sin(2 * math.pi * fase))
+        kk = hh / O.core_h
+        size = (max(1, int(comp.width * kk)), max(1, int(comp.height * kk)))
+        s2 = comp.resize(size, Image.BILINEAR)
+        anc = [O.ancla[0] * kk, O.ancla[1] * kk]
+        sh = O.sombra(ciclo, kf) if O.tiene_piernas(ciclo) else None
+        if sh is not None:
+            sh = sh.resize(size, Image.BILINEAR)
+        if not der:
+            s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
+            anc[0] = s2.width - anc[0]
+            if sh is not None:
+                sh = sh.transpose(Image.FLIP_LEFT_RIGHT)
+        sube = O.rebote(ciclo, kf) * kk if O.tiene_piernas(ciclo) else None
+        return s2, anc, ((sh, tuple(anc)) if sh is not None else None), kk, sube, int(O.core_w * kk)
     def _orient(self, c, sg, pl, run, tt, i, hpx):
         """(orientación, mira a la derecha, ciclo, distancia recorrida) para elegir las capas de costado.
         Mundo 3D: según la dirección de la caminata respecto de la cámara (mundo.orientacion). Carrera: de perfil
@@ -1431,7 +1524,7 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
-        u, v, z = V.project((fx, fy, V.piso), W, H, ox)
+        u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy)), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return None
         return float(z)
@@ -1441,7 +1534,7 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
-        u, v, z = V.project((fx, fy, V.piso), W, H, ox)
+        u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy)), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return  # detrás de la cámara en esta vista
         sz = max(8, int(hw * V.ppu(z, W, H)))
@@ -1845,7 +1938,11 @@ class Painter:
             if esc is not None:  # mundo 3D: la vista de esta frase, con su profundidad escalada (en caché)
                 vn, since_cam, trans = esc.vista_at(tt)
                 V = esc.vistas[vn]
-                ox = esc.offset_x(vn, W, H)
+                if esc.sigue(V):  # la tira de seguimiento (o la carrera en vertical): la ventana sigue a los corredores
+                    ox = esc.ox_at(V, tt)
+                    V.ox0 = ox
+                else:
+                    ox = esc.offset_x(vn, W, H)
                 self.mcur = dict(esc=esc, V=V, ox=ox, D=V.depth(W, H, ox), vn=vn, since=since_cam, trans=trans)
                 self.race_v = 0.0
                 bgl = None  # se recorta del fondo grande cuando se sabe el encuadre

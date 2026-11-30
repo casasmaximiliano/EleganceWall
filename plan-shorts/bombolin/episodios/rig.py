@@ -34,6 +34,7 @@ class Rig:
         self.core_h = (y1 - y0) * WS
         self.core_w = (x1 - x0) * WS
         self.pad_top = (y0 * WS) - self.crop[1]
+        self.box = box  # cuadro del cuerpo en px de 900 (los pies en box[3])
 
     def img(self, fname):
         if fname not in self.cache:
@@ -173,22 +174,23 @@ class Rig:
         return out.crop(self.crop)
 
 
-ORIENTS = ("perfil", "tres4")
+ORIENTS = ("perfil", "tres4", "espalda")
 # zancada por defecto (avance del cuerpo en un ciclo completo de piernas, en fracciones del alto del cuerpo) si el
 # rig.json de la orientación no la trae en "ciclos"
 ZANCADA_DEF = {"caminar": 0.62, "correr": 1.15}
+NO_RECORTE = ("pupil.png", "eyes_mask.png")
 
 
 class Orient(Rig):
-    """Una orientación de costado del personaje (perfil o tres cuartos), mirando a la DERECHA de la pantalla.
+    """Una orientación del personaje de costado (perfil, tres4) o de espalda, mirando a la DERECHA de la pantalla
+    (contrato en mundo3d.md, «Orientaciones y ciclos»; capas de 3d/perfiles.py).
 
-    Contrato (carpeta <rig>/<PERSONAJE>/<orient>/): rig.json como el de frente + "ciclos", "pies_y", "adelante";
-    body_m{m}_c{c}.png (o body_<mood>_m{m}_c{c}.png, o body.png + head_m{m}_c{c}.png), legs_caminar_{0..7}.png,
-    legs_correr_{0..7}.png, brazos/alas en capas con pivote en rig.json. Mismo lienzo y misma escala que las capas de
-    frente (así el personaje mide lo mismo al girar). Lula y Zumbi vuelan: sin piernas.
-    "ciclos": {"caminar": {"n": 8, "zancada": px}, "correr": {...}} (zancada = cuánto avanza el cuerpo en un ciclo
-    completo, en px del lienzo de 900; también se acepta {"caminar": 8}). "pies_y": altura de los pies en px del
-    lienzo (si falta, el borde de abajo de cuerpo + piernas). "adelante": hacia dónde mira ("derecha" por contrato)."""
+    Misma cámara ortográfica, lienzo de 900 y escala que el frente: el ancla (centro de los pies, el eje del giro) es
+    ("centro_x", pies). Se alinea con eso y no con el píxel del frente (Abu, guepardo y canguro corren la cámara:
+    "corrimiento_px"). Capas: body (body_<ánimo>_m{m}_c{c} | body_m{m}_c{c} | body_m{m} | body.png) + head_m{m}_c{c},
+    legs_parado / legs_<ciclo>_{k} (delante del cuerpo), legs_parado_entera (detrás, solo parado), shadow_<ciclo>_{k},
+    arm_adelante / arm_atras (+_front), wing_adelante / wing_atras (+_front), tail (+_front). front = el Rig de frente
+    (None para los invitados, que de frente son un sprite quieto)."""
 
     def __init__(self, folder, name, orient, front):
         self.dir = os.path.join(folder, name, orient)
@@ -197,26 +199,31 @@ class Orient(Rig):
         self.cache, self.lru = {}, OrderedDict()
         self.front = front
         self.name, self.orient = name, orient
-        # recorte: todo lo que puede ocupar (cuerpo, cabeza y todas las piernas), con margen para los brazos
-        bb = None
-        for f in os.listdir(self.dir):
-            if f.endswith(".png") and (f.startswith(("body", "head", "legs_"))):
+        files = [f for f in os.listdir(self.dir) if f.endswith(".png") and f not in NO_RECORTE]
+        if not any(f.startswith("body") for f in files):
+            raise ValueError("orientación sin cuerpo")
+
+        def bbox(fs):
+            bb = None
+            for f in fs:
                 b = Image.open(os.path.join(self.dir, f)).getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
                 if b:
                     bb = b if bb is None else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
-        if bb is None:
-            raise ValueError("orientación sin capas")
-        sz = Image.open(os.path.join(self.dir, next(f for f in os.listdir(self.dir) if f.startswith("body")))).size
-        k9 = 900.0 / sz[0]  # las capas pueden venir a otra resolución que 900: se pasa todo a px de 900
-        bb = tuple(v * k9 for v in bb)
-        mx, my = (bb[2] - bb[0]) * 0.22, (bb[3] - bb[1]) * 0.12
-        self.crop = tuple(int(v * WS) for v in (max(0, bb[0] - mx), max(0, bb[1] - my), min(900, bb[2] + mx), bb[3]))
-        self.core_h = front.core_h * self.cfg.get("escala", 1.0)
-        self.core_w = (bb[2] - bb[0]) * WS
-        pies = self.cfg.get("pies_y", bb[3])
-        cx = self.cfg.get("centro_x", (bb[0] + bb[2]) / 2)
+            return bb
+        bb = bbox(files)  # todo lo que puede ocupar (cola, brazos, piernas, sombras)
+        mx, my = (bb[2] - bb[0]) * 0.10, (bb[3] - bb[1]) * 0.08
+        self.crop = tuple(int(v * WS) for v in (max(0, bb[0] - mx), max(0, bb[1] - my), min(900, bb[2] + mx),
+                                                   min(900, bb[3] + my)))
+        quieto = bbox([f for f in files if f.startswith(("body", "head")) or f == "legs_parado.png"])
+        if front is not None:
+            self.core_h = front.core_h * self.cfg.get("escala", 1.0)
+            pies = front.box[3]  # misma cámara: los pies caen a la misma altura que de frente
+        else:  # invitado: el alto del cuerpo entero parado (girar no cambia la altura)
+            self.core_h = (quieto[3] - quieto[1]) * WS
+            pies = quieto[3]
+        self.core_w = (quieto[2] - quieto[0]) * WS
+        cx = self.cfg.get("centro_x", self.cfg.get("ancla", [450, 0])[0])
         self.ancla = (cx * WS - self.crop[0], pies * WS - self.crop[1])  # pies del personaje dentro del recorte
-        self.pad_top = 0
 
     def ciclo(self, kind):
         """(cantidad de cuadros, zancada en fracciones del alto del cuerpo) del ciclo de piernas."""
@@ -229,31 +236,44 @@ class Orient(Rig):
             zan = c.get("zancada", c.get("paso", c.get("avance")))
         if zan is None:
             return n, ZANCADA_DEF.get(kind, 0.8)
-        return n, float(zan) * WS / max(1.0, self.front.core_h)
+        return n, float(zan) * WS / max(1.0, self.core_h)
 
     def tiene_piernas(self, kind):
         return os.path.exists(os.path.join(self.dir, f"legs_{kind}_0.png"))
 
-    def compose_o(self, m, c, mood=None, kind="caminar", k=0, head=0.0, brazos=0.0, wings=0.0, gx=0.0, gy=0.0):
-        """Cuadro del personaje de costado: piernas del ciclo (cuadro k), cuerpo, cabeza, brazos que se balancean
-        (brazos = ángulo del de adelante; el de atrás va al revés) y alas. Devuelve el recorte (ancla en self.ancla)."""
+    def rebote(self, kind, k):
+        """Cuánto sube el cuerpo en ese cuadro del ciclo (px del recorte, positivo = arriba)."""
+        r = self.cfg.get("ciclos_info", {}).get(kind, {}).get("rebote_px")
+        return -float(r[int(k) % len(r)]) * WS if r else 0.0
+
+    def sombra(self, kind, k):
+        """Sombra de los pies en el piso para ese cuadro (recortada igual que el personaje) o None."""
+        f = f"shadow_{kind}_{int(k)}.png" if kind != "parado" else "shadow_parado.png"
+        im = self.img(f)
+        return im.crop(self.crop) if im is not None else None
+
+    def compose_o(self, m, c, mood=None, kind="caminar", k=0, head=0.0, brazos=0.0, wings=0.0, gx=0.0, gy=0.0,
+                  cola=0.0):
+        """Cuadro del personaje: piernas del ciclo (cuadro k; kind="parado" = quieto), cuerpo, cabeza, brazos que
+        se balancean (brazos = ángulo del de adelante; el de atrás va al revés), alas y cola. Solo el ojo de
+        adelante lleva pupila móvil. Devuelve el recorte (los pies en self.ancla)."""
         cfg = self.cfg
         q = lambda v: round(v * 4) / 4  # noqa: E731
         gx, gy = q(gx), q(gy)
-        order = list(cfg.get("order", ["legs", "body", "head"]))
-        if "legs" not in order:
-            order = ["legs"] + order
+        order = list(cfg.get("order", ["body", "legs", "head"]))
         has_head = "head" in order and os.path.exists(os.path.join(self.dir, f"head_m{m}_c{c}.png"))
-        cands = ([f"body_{mood}_m{m}_c{c}.png"] if mood else []) + [f"body_m{m}_c{c}.png", "body.png"]
+        cands = ([f"body_{mood}_m{m}_c{c}.png"] if mood else []) + [f"body_m{m}_c{c}.png", f"body_m{m}.png",
+                                                                     "body_m0.png", "body.png"]
         body_f = next((f for f in cands if os.path.exists(os.path.join(self.dir, f))), "body.png")
-        ojos = "eyes" in cfg and self.img("eyes_mask.png") is not None and self.img("pupil.png") is not None
-        arms = list(cfg.get("arms", {}).keys())
+        ojos = bool(cfg.get("eyes")) and self.img("eyes_mask.png") is not None and self.img("pupil.png") is not None
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in order:
             lay = None
             if name == "legs":
-                if self.tiene_piernas(kind):
-                    lay = self.img(f"legs_{kind}_{int(k)}.png")
+                lay = self.img("legs_parado.png" if kind == "parado" else f"legs_{kind}_{int(k)}.png")
+            elif name == "legs_entera":
+                if kind == "parado":
+                    lay = self.img("legs_parado_entera.png")
             elif name == "body":
                 if not has_head and c == 0 and ojos:
                     lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
@@ -270,23 +290,50 @@ class Orient(Rig):
                     base = self._with_pupils(self.img(hf), gx, gy) if (c == 0 and ojos) else self.img(hf)
                     return base.rotate(hd, resample=Image.BICUBIC, center=(hp[0] * WS, hp[1] * WS)) if hd else base
                 lay = self._memo(("head", hf, gx, gy, hd), mk)
-            elif name.startswith("arm_"):
-                side = name[4:].replace("_front", "")
-                piv = cfg.get("arms", {}).get(side, {}).get("pivot")
-                if piv is None:
-                    lay = self.img(name + ".png")
-                else:
-                    sgn = 1 if (arms and side == arms[0]) else -1
-                    lay = self._rot(name + ".png", sgn * brazos, piv)
-            elif name.startswith("wing_"):
-                side = name[5:].replace("_front", "")
-                piv = cfg.get("wings", {}).get(side, {}).get("pivot")
-                lay = self._rot(name + ".png", wings, piv) if piv else self.img(name + ".png")
+            elif name.startswith(("arm_", "wing_")):
+                grupo = "arms" if name.startswith("arm_") else "wings"
+                side = name.split("_", 1)[1].replace("_front", "")
+                piv = cfg.get(grupo, {}).get(side, {}).get("pivot")
+                ang = (brazos if side in ("adelante", "R") else -brazos) if grupo == "arms" else wings
+                lay = self._rot(name + ".png", ang, piv) if piv else self.img(name + ".png")
+            elif name.startswith("tail"):
+                piv = cfg.get("tail", {}).get("pivot")
+                lay = self._rot(name + ".png", cola, piv) if piv else self.img(name + ".png")
             else:
                 lay = self.img(name + ".png")
             if lay is not None:
                 out.alpha_composite(lay)
         return out.crop(self.crop)
+
+
+class Invitado:
+    """Invitado 3D con capas de costado (Pingüino, Guepardo, Canguro): de frente sigue siendo el sprite quieto."""
+
+    def __init__(self, folder, name):
+        self.orients = {}
+        for o in ORIENTS:
+            if os.path.exists(os.path.join(folder, name, o, "rig.json")):
+                try:
+                    self.orients[o] = Orient(folder, name, o, None)
+                except Exception as ex:
+                    print(f"AVISO rig: invitado {name}/{o} no se pudo cargar ({ex})", flush=True)
+
+
+def load_guest_rigs(folder):
+    """{nombre del invitado (NFC): Invitado} para las carpetas de invitados con perfil o tres4."""
+    import unicodedata
+    out = {}
+    if not folder or not os.path.isdir(folder):
+        return out
+    for d in os.listdir(folder):
+        if d in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU") or d.startswith("_"):
+            continue
+        if os.path.isdir(os.path.join(folder, d)) and any(
+                os.path.exists(os.path.join(folder, d, o, "rig.json")) for o in ORIENTS):
+            g = Invitado(folder, d)
+            if g.orients:
+                out[unicodedata.normalize("NFC", d)] = g
+    return out
 
 
 def load_rigs(folder, sprites):

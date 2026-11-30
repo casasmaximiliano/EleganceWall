@@ -101,6 +101,21 @@ JSON `"carriles"`: polilíneas en el piso de la largada a la meta (lista de list
   `solo3d=True` / `solo25d=True` marcan los objetos que van solo en uno de los dos modos.
 - En pantalla, de perfil y con el ciclo de correr (si están las capas).
 
+### Motor conectado a las capas y vistas reales (30/11, tarde)
+
+- `rig.Orient` alinea con `"centro_x"` y con la altura de los pies del frente (misma cámara); usa `rebote_px` y
+  `shadow_<ciclo>_<k>` de cada cuadro, brazos adelante/atrás, alas, cola y la pupila del ojo de adelante. Respaldo:
+  sin `espalda` → perfil; sin `tres4` → perfil. Los invitados con capas (`rig.load_guest_rigs`: Pingüino, Guepardo,
+  Canguro) caminan y corren de costado (con contorno); quietos siguen con su sprite de frente.
+- Espalda: cuando se alejan de la cámara (más de 125°), si existen esas capas.
+- Tira `seguimiento` (y cualquier vista en vertical durante una carrera): la vista se escala una sola vez y cada
+  cuadro recorta su ventana, que sigue a los corredores (promedio del último medio segundo, adelantada hacia donde
+  van). `Escena.ox_at`, `Escena.sigue`, `Vista.angosta`.
+- Relieve (`"relieve"` en el JSON, lomas en campana): los pies siguen la altura del piso al caminar; los lugares que
+  el relieve ya explica (arriba_loma) se suben caminando, sin saltito. Los objetos del piso también se apoyan en él.
+- Frases de todos («ALL»): la vista elegida tiene que mostrar al menos a la mitad.
+- Día 4: las escenas (4,3), (4,4) y (4,11) ya están en `race3d` (con su `race` de respaldo).
+
 ## Equipo
 
 - Agente de escenarios (`3d/vistas.py`): vistas, profundidad, JSON y lugares.
