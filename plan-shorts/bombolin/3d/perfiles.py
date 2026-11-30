@@ -182,7 +182,38 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
     bpy.context.view_layer.update()
     XF["cuerpo"], XF["cara"] = Mb, Mf
     sc["fwd_deg"] = front_b + rot_b
+    encuadre(sc, who)
     return sc
+
+
+MARGEN = 24  # px libres a cada lado del lienzo
+
+
+def encuadre(sc, who):
+    """Si el personaje girado no entra en el lienzo (Abu de perfil: la cabeza se salía por la derecha), se corre la
+    cámara de costado lo justo, SIN cambiar la escala. Se mide solo con piezas que no cambian entre pasadas (sin pies,
+    ojos, boca ni adornos de los ánimos), así todas las capas quedan con el mismo corrimiento."""
+    cf = CHAR[who]
+    skip = cf["feet"] | FACE_EYES | FACE_MOUTH | P.IRIS | {"rainbow", "drop", "bolt"}
+    xs = []
+    for o in geo():
+        if base(o) in skip:
+            continue
+        for v in o.bound_box:
+            xs.append(px(sc, o.matrix_world @ Vector(v))[0])
+    x0, x1 = min(xs), max(xs)
+    sh = 0.0
+    if x1 > W - MARGEN or x0 < MARGEN:
+        sh = max(x1 - (W - MARGEN), 0) - max(MARGEN - x0, 0)
+        if x0 - sh < MARGEN or x1 - sh > W - MARGEN:  # no entra de ninguna forma: centrado
+            sh = (x0 + x1) / 2 - W / 2
+        sh = round(sh / 5) * 5
+    if sh:
+        cam = sc.camera
+        right = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
+        cam.location = cam.location + right * (sh * cam.data.ortho_scale / W)
+        bpy.context.view_layer.update()
+    sc["corrimiento_px"] = sh
 
 
 def _abu_legs(neck_dir, piv):
@@ -455,6 +486,7 @@ def geometry(sc, who, orient):
     piv = cf["pivot"]
     a = px(sc, (piv[0], piv[1], 0))
     g["ancla"] = a
+    g["corrimiento_px"] = sc.get("corrimiento_px", 0.0)  # cámara corrida de costado: el ancla queda a esa distancia
     g["pies_y"] = a[1]
     fwd = math.radians(sc["fwd_deg"])
     b = px(sc, (piv[0] + math.cos(fwd), piv[1] + math.sin(fwd), 0))
