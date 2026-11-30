@@ -166,3 +166,7 @@ Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Do
 - **Shorts a las 09:00, 13:00 y 21:00 AR** (`SLOTS_D` en `calendario.py`), para que a la mañana siempre haya algo nuevo.
 - Orden de temas: MrBeast (1/12), cuánto paga YouTube, Spotify, Messi contra Cristiano, imprimir plata, sin plata a fin de mes, aguinaldo y Navidad. Cada dato se verifica al producirlo.
 - Variedad del formato explicativo: color de acento por video (`META.color`), pantallas `icono`, `linea`, `barras`, `calc`, `versus`, `lista`, `numero`, `titulo`, `pregunta`.
+
+### Duración de los videos largos (acordado el 30/11/2026)
+- Desde el 2/12: la duración la decide el contenido verificado. Base de 11-12 min; 15, 20 o más solo si el material alcanza para mantenerlo entretenido (cortes, ganchos cada ~90 s, datos nuevos). Nunca estirar el guion.
+- Antes de producir el del 2/12, esperar las estadísticas de GTA VI y MrBeast que manda el usuario (retención por minuto).
