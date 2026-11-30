@@ -72,6 +72,8 @@ for v in largos:
 # Datos fijos de shorts puntuales (versión en 3D, etc.)
 EXTRA = {"s24": dict(archivo="Short_01-12_22h_El_gimnasio_al_que_no_voy_me_costo_480_3D.mp4",
                      aviso="Versión en 3D (prueba): subí este video en lugar del 2D. El resto de los datos es el mismo."),
+         "s110": dict(aviso="Versión en 3D con el guion nuevo (prueba de formato)."),
+         "s106": dict(aviso="Guion nuevo: la respuesta llega al final (prueba de estructura)."),
          "s113": dict(aviso="Responde al comentario de @JuanPablo-v5i en el Short de Messi: respondele con el link a este Short cuando se publique.")}
 for it in items:
     it.update(EXTRA.get(it["id"], {}))
