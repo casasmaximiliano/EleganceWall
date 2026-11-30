@@ -782,7 +782,7 @@ TEMAS["show"] = dict(
     lugares_z={"tarima": 0.6, "tarima_izq": 0.6, "tarima_der": 0.6, "escalon_1": 0.2, "escalon_2": 0.4},
 )
 TEMAS["snow"] = dict(
-    build=lambda: (S.snow(False), snow_extra()), sun="snow", near=0.1, far=120.0,
+    build=lambda: (S.snow(False), snow_extra()), sun="snow", near=0.1, far=120.0, armar_una_vez=True,
     vistas={
         "general": GENERAL,
         "izq": dict(loc=(4.0, -8.5, 2.4), target=(-8.0, 9.0, 1.2), lens=32),
@@ -790,7 +790,7 @@ TEMAS["snow"] = dict(
         # la loma del trineo de cerca (con el laguito y el tobogán de los pingüinos atrás)
         "detalle": dict(loc=(1.8, -1.2, 2.3), target=(7.8, 7.4, 1.2), lens=32),
         # el lago congelado con los pingüinos y su tobogán de hielo, de cerca (la escena de los pingüinos)
-        "lago": dict(loc=(1.2, 3.4, 2.3), target=(7.6, 12.6, 0.8), lens=30),
+        "lago": dict(loc=(-0.6, 6.2, 2.1), target=(7.4, 12.8, 0.7), lens=32),
     },
     caminable=R((-14, -6), (14, -6), (14, 20), (-14, 20)),
     # la loma es caminable: la altura del piso ahí es «relieve» (campana de Gauss); los lugares sobre ella traen lugares_z
@@ -838,7 +838,7 @@ def _pista_cfg():
     lug.update({"costado_largada": (P.LARGADA_X + 1.5, -5.6), "costado_meta": (P.META_X - 2.0, -6.4),
                 "costado_centro": (0.0, -5.6), "tribuna_meta": (P.META_X - 2.0, 6.0)})
     return dict(
-        build=lambda: P.pista_build(), sun="meadow", near=0.1, far=160.0,
+        build=lambda: P.pista_build(), sun="meadow", near=0.1, far=160.0, armar_una_vez=True,
         vistas={
             # de costado, como la carrera de hoy, centrada en la mitad de la pista (unos 15 m de ancho en el carril 3)
             "general": dict(loc=(0.0, -13.0, 2.8), target=(0.0, 0.0, 0.9), lens=32),
@@ -933,6 +933,45 @@ def render_view(tema, vista, cfg, vc, base):
         write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
     shutil.rmtree(tmp, ignore_errors=True)
     print("OK", tema, vista, flush=True)
+
+
+def render_views_once(tema, cfg, nombres, carpeta):
+    """Arma el escenario UNA vez y renderiza todas las vistas pedidas moviendo la cámara (para escenarios con
+    miles de objetos, como la pista: armarlo de nuevo por vista tarda mucho)."""
+    sc = S.reset(W, H)
+    sc.eevee.taa_render_samples = 1 if PREVIEW else SAMPLES
+    S.camera(sc, False)
+    cam = sc.camera
+    e, c = S.SUN[cfg["sun"]]
+    S.sun(sc, e, c)
+    cfg["build"]()
+    fo = None
+    if not PREVIEW:
+        depth_compositor(sc, carpeta)
+        fo = [n for n in sc.compositing_node_group.nodes if n.bl_idname == "CompositorNodeOutputFile"][0]
+    for v in nombres:
+        vc = cfg["vistas"][v]
+        base = os.path.join(carpeta, f"{tema}_{v}")
+        rw, rh = vc.get("res", (2560, 1440))
+        sc.render.resolution_x, sc.render.resolution_y = rw * W // 2560, rh * H // 1440
+        cam.location = vc["loc"]
+        cam.data.lens = vc.get("lens", LENS)
+        cam.data.sensor_width = SENSOR
+        cam.data.sensor_fit = "HORIZONTAL"
+        cam.rotation_euler = look_euler(vc["loc"], vc["target"])
+        cam.data.clip_start, cam.data.clip_end = cfg["near"], 400.0
+        tmp = base + "_tmpz"
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        if fo is not None:
+            fo.directory = tmp + "/"
+        sc.render.filepath = base + ".png"
+        bpy.ops.render.render(write_still=True)
+        if not PREVIEW:
+            exr = glob.glob(tmp + "/*.exr")[0]
+            write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
+        shutil.rmtree(tmp, ignore_errors=True)
+        print("OK", tema, v, flush=True)
 
 
 def view_json(tema, vista, cfg, vc):
@@ -1048,6 +1087,20 @@ def main():
     for tema in temas:
         cfg = TEMAS[tema]
         nombres = [v for v in cfg["vistas"] if not VISTAS_PEDIDAS or v in VISTAS_PEDIDAS]
+        if cfg.get("armar_una_vez") and not SOLO_HOJAS:
+            carpeta = os.path.join(OUT, "preview") if PREVIEW else OUT
+            os.makedirs(carpeta, exist_ok=True)
+            falta = [v for v in nombres if PREVIEW or FORCE or not (
+                os.path.exists(os.path.join(OUT, f"{tema}_{v}.png")) and os.path.exists(os.path.join(OUT, f"{tema}_{v}_z.png")))]
+            if falta:
+                render_views_once(tema, cfg, falta, carpeta)
+            if PREVIEW:
+                continue
+            for v in nombres:
+                with open(os.path.join(OUT, f"{tema}_{v}.json"), "w") as f:
+                    json.dump(view_json(tema, v, cfg, cfg["vistas"][v]), f, ensure_ascii=False, indent=1)
+            hoja(tema, cfg, list(cfg["vistas"]))
+            continue
         for v in nombres:
             vc = cfg["vistas"][v]
             if PREVIEW:

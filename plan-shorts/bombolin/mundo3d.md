@@ -169,3 +169,43 @@ cuando el corredor pasa por x ≈ 8, y a `llegada` en los últimos metros.
 **Personajes que corren.** El piso ya no se mueve: los personajes avanzan de verdad por su carril (x crece con el
 tiempo) y la cámara los sigue. En las vistas de costado van de perfil mirando a +x (a la derecha de la pantalla); en
 `largada`, de espalda; en `llegada`, de frente. `carrera.py` queda para los videos viejos.
+
+## Orientaciones y ciclos (capas de perfil y de 3/4, `3d/perfiles.py`)
+
+`python3 3d/perfiles.py $BOMBOLIN_RIG [PIPO TOTO ABU LULA ZUMBI Pingüino Guepardo Canguro] [--orient perfil,tres4]`.
+Usa los constructores de `modelos.py` / `invitados.py` y las pasadas de `partes.py` (que no cambia). No repite lo
+que ya existe. Misma cámara, lienzo 900x900, luz y escala que el frente: el personaje se gira alrededor de un eje
+vertical que pasa por el centro de sus pies (el **ancla**), y como la cámara es ortográfica el ancla cae en el MISMO
+píxel en el frente, el perfil y el 3/4 (no salta de tamaño ni de altura de pies).
+
+- `perfil`: cuerpo a 90° de la cámara mirando a la DERECHA; la cara 72° (Toto 60°) para que se vean ojo y boca.
+- `tres4`: cuerpo 45°, cara 35°. La izquierda la hace el motor espejando.
+- Abu Tortu de costado va sin bastón (las 4 patas caminan) y con las patas en rectángulo según la marcha.
+
+Archivos en `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/`:
+- `body_m{m}_c{c}.png` (Toto, Zumbi; Lula: `body_<ánimo>_m{m}_c{c}.png` y `body_m{m}_c{c}.png` = calm) o
+  `body.png` + `head_m{m}_c{c}.png` (Bombolín y Abu, con `head_pivot`). Sin pies ni partes que se mueven.
+- `legs_parado.png`, `legs_caminar_{0..7}.png`, `legs_correr_{0..7}.png`: **solo la parte visible** de los pies
+  (lo que tapa el cuerpo ya viene recortado): se dibuja DELANTE del cuerpo (en `order`, `"legs"` va justo después de
+  `"body"`). `legs_<...>_entera.png`: los pies enteros, para dibujar DETRÁS de todo (`"legs_entera"`, primero en
+  `order`); por tiempo de render solo existe `legs_parado_entera.png` (opcional: tapa huecos si el motor inclina
+  el cuerpo). Lula y Zumbi no tienen piernas.
+- `shadow_parado.png`, `shadow_<ciclo>_<k>.png`: sombra suave de los pies en el piso (más chica si el pie está
+  levantado). Va debajo de todo y no rebota.
+- `arm_adelante.png` / `arm_atras.png` (+ `_front`), `wing_adelante` / `wing_atras` (+ `_front`), `tail.png`
+  (Bombolín, + `_front`): adelante/atrás = cerca/lejos de la cámara. Pivotes en `rig.json` `"arms"`, `"wings"`
+  (con «adelante» primero: `rig.Orient` le da +brazos y al otro −brazos) y `"tail"`.
+- `pupil.png`, `eyes_mask.png`, `"eyes"` (solo los ojos visibles; de perfil puede asomar el de atrás), rangos de
+  la pupila como de frente (`pupil_range_xy`; x = hacia adelante).
+- `rig.json`: lo de frente + `"ancla"` [x, y] y `"pies_y"`, `"centro_x"` (= x del ancla), `"adelante"` [dx, dy]
+  (vector unitario en pantalla hacia donde camina), `"px_por_unidad"`, `"order"`,
+  `"ciclos": {"caminar": {"n": 8, "zancada": px}, "correr": {...}}` (zancada = lo que avanza el cuerpo en un ciclo,
+  en px del lienzo de 900, para que no patine), `"ciclos_info"` (además `rebote_px` por cuadro, cuadros por segundo
+  y grados de brazos sugeridos), `"angulos"`, `"verify"` (error de las capas contra el render normal).
+- Ciclo: 8 cuadros; caminar con medio ciclo de apoyo por pie, correr con 3/8 de apoyo (hay cuadros con los dos
+  pies en el aire); los pies se levantan, se adelantan y se inclinan (talón arriba al despegar, punta arriba al
+  llegar). Abu: diagonales en fase. Canguro: salta con los dos pies juntos.
+- Invitados (`Pingüino`, `Guepardo`, `Canguro`): `body_m{m}.png` (m = boca; ojos pintados en el cuerpo), piernas,
+  brazos/aletas y sombra igual que arriba. Pingüino solo caminar.
+- Hojas de revisión: `$BOMBOLIN_RIG/<PERSONAJE>/contact_<orient>.png` (capas contra render) y
+  `$SCRATCH/perfiles_rev/<PERSONAJE>_<orient>_{300,110}_{verde,cielo,noche}.png` + GIF de cada ciclo.

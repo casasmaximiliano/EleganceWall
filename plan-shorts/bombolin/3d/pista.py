@@ -33,6 +33,25 @@ POSTE_LARGADA_Y = 5.4
 LANE_COLS = [(255, 95, 110), (255, 200, 60), (110, 200, 110), (100, 170, 255), (190, 130, 255)]
 
 
+_HECHOS = set()
+
+
+def compactar():
+    """Junta en una sola malla todos los objetos de malla creados desde la última vez (con sus modificadores ya
+    aplicados). Blender se vuelve cada vez más lento al agregar objetos cuando hay miles: así quedan pocos."""
+    nuevos = [o for o in bpy.data.objects if o.type == "MESH" and o.name not in _HECHOS]
+    if len(nuevos) > 1:
+        for o in bpy.context.view_layer.objects:
+            o.select_set(False)
+        for o in nuevos:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = nuevos[0]
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.join()
+    for o in bpy.data.objects:
+        _HECHOS.add(o.name)
+
+
 def checker_mat(name, c1, c2, size):
     """Material a cuadros (cuadros de `size` metros, en coordenadas del mundo: no se estiran con la escala)."""
     if name in bpy.data.materials:
@@ -107,8 +126,8 @@ def garland(p0, p1, z0, sag, cols, n, size=0.42):
     (x0, y0), (x1, y1) = p0, p1
     S_ = mat("string", (250, 250, 250), 0.6)
     pts = []
-    for k in range(21):
-        t = k / 20
+    for k in range(9):
+        t = k / 8
         pts.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, z0 - sag * 4 * t * (1 - t)))
     for a, b in zip(pts, pts[1:]):
         rod(a, b, 0.02, S_, v=6)
@@ -200,6 +219,12 @@ def largada():
 
 
 def pista_build():
+    import time
+    t0 = time.time()
+
+    def marca(q):
+        compactar()
+        print(f'pista: {q} {time.time() - t0:.0f} s, {len(bpy.data.objects)} objetos', flush=True)
     rnd = random.Random(3)
     # piso de pasto grande y plano (los pies del motor van a z = 0)
     cyl((0, 0, -0.25), 180, 0.5, mat("grass", (165, 225, 85), 0.9), v=96)
@@ -213,13 +238,16 @@ def pista_build():
     for s in (-1, 1):
         o = cyl((s * TRACK_X[1], 0, 0.01), BORDE_Y + 0.55, 0.02, mat("track", (236, 190, 125), 0.95), v=48)
     # piedritas sobre la tierra (dan sensación de velocidad al pasar)
-    for k in range(140):
+    for k in range(50):
         x, y = rnd.uniform(*TRACK_X), rnd.uniform(-BORDE_Y + 0.2, BORDE_Y - 0.2)
         if min(abs(y - c) for c in (-2.7, -0.9, 0.9, 2.7)) < 0.15:
             continue
         sph((x, y, 0.02), (0.09, 0.07, 0.03), mat("pebble", (205, 160, 105), 0.9), seg=10)
+    compactar()
+    marca('largada()')
     largada()
     meta_arch()
+    marca('# cerca blanca del l')
     # cerca blanca del lado de atrás, mástiles con guirnaldas de banderines a lo largo
     fence(CERCA_Y, TRACK_X[0], TRACK_X[1])
     PC = [(255, 90, 120), (255, 210, 70), (110, 190, 255), (130, 215, 120), (190, 140, 255)]
@@ -228,40 +256,50 @@ def pista_build():
         pole(x, CERCA_Y + 0.6)
     for a, b in zip(xs, xs[1:]):
         garland((a, CERCA_Y + 0.6), (b, CERCA_Y + 0.6), 3.05, 0.6, PC, 10)
+        compactar()
     # del lado de la cámara de costado: solo mástiles lejos del centro y flores bajas (no tapan a nadie)
     for x in (-36, -30, 30, 36):
         pole(x, -BORDE_Y - 1.6, 2.6)
+    marca('# flores, hongos y a')
     # flores, hongos y arbustos detrás de la cerca
-    for k in range(22):
-        x = -42 + 4 * k + rnd.uniform(-0.8, 0.8)
+    for k in range(17):
+        x = -42 + 5.2 * k + rnd.uniform(-0.8, 0.8)
         flower_bunch(x, CERCA_Y + 1.3 + 0.4 * (k % 2), 6, k + 1)
+        compactar()
     for k in range(11):
         bush(-41 + 8 * k + rnd.uniform(-1, 1), CERCA_Y + 2.8, rnd.uniform(0.85, 1.1), k + 7)
     for k in range(10):
         mushroom(-37 + 8 * k + rnd.uniform(-1, 1), CERCA_Y + 1.9, rnd.uniform(0.6, 0.9))
+    marca('# flores, hongos y a')
     # flores, hongos y arbustos del lado de adelante (lejos de la pista, para las vistas de las puntas)
-    for k in range(22):
-        flower_bunch(-42 + 4 * k + rnd.uniform(-0.8, 0.8), -BORDE_Y - 2.6 - 0.4 * (k % 2), 5, 50 + k)
+    for k in range(15):
+        flower_bunch(-42 + 6 * k + rnd.uniform(-0.8, 0.8), -BORDE_Y - 2.6 - 0.4 * (k % 2), 5, 50 + k)
+        compactar()
     for k in range(10):
         bush(-40 + 8.5 * k + rnd.uniform(-1, 1), -BORDE_Y - 4.4, rnd.uniform(0.8, 1.0), 70 + k, face=1)
     for k in range(6):
         mushroom(-33 + 12 * k + rnd.uniform(-1, 1), -BORDE_Y - 3.4, rnd.uniform(0.6, 0.8))
+    marca('# árboles redondos d')
     # árboles redondos detrás (dos filas) y del lado de adelante (para las vistas de las puntas y de costado)
     cols = [(70, 190, 75), (95, 200, 70), (60, 175, 90), (110, 205, 80), (80, 195, 85)]
     for k in range(17):
         x = -44 + 5.5 * k + rnd.uniform(-1, 1)
+        compactar()
         tree(x, 12.5 + (k % 3) * 1.0, 1.0 + 0.25 * ((k * 7) % 3), col=cols[k % 5], fruit=(255, 80, 80) if k % 3 == 0 else None)
     for k in range(12):
         tree(-42 + 7.6 * k + rnd.uniform(-1, 1), 19.0 + (k % 2) * 1.5, 1.3 + 0.2 * (k % 3), col=cols[(k + 2) % 5])
     for k in range(14):
         x = -44 + 6.8 * k + rnd.uniform(-1, 1)
+        compactar()
         tree(x, -15.5 - (k % 3) * 1.2, 1.1 + 0.2 * (k % 3), col=cols[(k + 1) % 5], fruit=(255, 80, 80) if k % 4 == 1 else None)
+    marca('# cierre de las punt')
     # cierre de las puntas: árboles y arbustos más allá de donde termina la tierra
     for s in (-1, 1):
         for k, y in enumerate([-12, -8.5, -5, -1.5, 2, 5.5, 9, 12.5]):
             tree(s * (49 + (k % 2) * 1.5), y, 1.2 + 0.2 * (k % 3), col=cols[k % 5], fruit=(255, 80, 80) if k % 3 == 0 else None)
         for k, y in enumerate([-10, -6.5, -3, 0.5, 4, 7.5, 11]):
             bush(s * 46.5, y, 1.0, 90 + k + (10 if s > 0 else 0), face=-s)
+    marca('# lomas en capas')
     # lomas en capas alrededor (más azuladas las de lejos)
     for (x, y, sx, sy, sz, c) in [(-30, 40, 22, 8, 7, (125, 210, 115)), (10, 44, 26, 8, 8, (100, 190, 95)),
                                   (42, 38, 20, 8, 6, (115, 200, 105)), (-10, 60, 30, 8, 11, (150, 205, 170)),
@@ -273,8 +311,10 @@ def pista_build():
         sph((x, y, -1), (sx, sy, sz), mat("hill" + str(c), c, 0.9), seg=48)
     for k, (x, y) in enumerate([(-36, 33), (-22, 35), (-4, 37), (14, 36), (30, 34), (62, -8), (63, 10), (-62, -6), (-63, 9)]):
         tree(x, y, 0.8, col=[(70, 175, 95), (90, 190, 85)][k % 2])
+    marca('# nubes (detrás')
     # nubes (detrás de la pista y sobre las dos puntas)
     clouds_at([(-24, 45, 10, 1.0), (-4, 50, 11, 1.1), (16, 46, 9.5, 1.0), (34, 52, 11, 1.0),
                (75, -10, 10, 1.0), (78, 12, 11, 1.1), (-75, -8, 10, 1.0), (-78, 14, 11, 1.1),
                (-20, -60, 10, 1.0), (15, -62, 11, 1.0)], 5)
     sph((30, 80, 18), (2.6, 2.6, 2.6), mat("sunball", (255, 225, 90), 0.5, emis=3))
+    marca("listo")

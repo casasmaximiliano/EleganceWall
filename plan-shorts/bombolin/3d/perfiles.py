@@ -66,7 +66,7 @@ CHAR = {
     "PIPO": dict(pivot=(0, 0), front=-90, face=P.HEAD["PIPO"] | P.IRIS, face_c=(0, -0.02), sep_head=True,
                  feet={"shoe", "lace"}, hip=None, mov={"arm": "arm", "tail": "tail"},
                  amp={"caminar": (0.13, 0.12, 22), "correr": (0.22, 0.24, 38)}),
-    "TOTO": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"horn"}, face_c=(0, 0),
+    "TOTO": dict(pivot=(0, 0), front=-90, cara={"perfil": 60.0}, face=FACE_EYES | FACE_MOUTH | {"horn"}, face_c=(0, 0),
                  feet={"foot"}, hip=None, mov={},
                  amp={"caminar": (0.15, 0.13, 20), "correr": (0.25, 0.25, 34)}),
     "ABU": dict(pivot=(0.25, 0.25), front=None, face=P.HEAD["ABU"] | P.IRIS, face_c=None, sep_head=True,
@@ -148,6 +148,7 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
             bpy.data.objects.remove(o, do_unlink=True)
     piv = cf["pivot"]
     th_b, th_f = ANG[orient]
+    th_f = cf.get("cara", {}).get(orient, th_f)  # Toto: la boca casi no se veía de perfil
     if who == "ABU":
         hc = head_center()
         neck_dir = math.degrees(math.atan2(hc[1] - piv[1], hc[0] - piv[0]))  # ≈ 215°: la cabeza va adelante
@@ -321,7 +322,9 @@ def passes(who, orient):
     guest = cf.get("guest")
     head = cf.get("sep_head") and not guest
     hset = P.HEAD.get(who, set())
-    moods = list(M.LULA_COL) if who == "LULA" else [None]
+    moods = [None]
+    if who == "LULA":  # BOMBOLIN_LULA_ANIMOS=calm para hacer primero solo ese ánimo
+        moods = [a for a in os.environ.get("BOMBOLIN_LULA_ANIMOS", ",".join(M.LULA_COL)).split(",") if a]
     mcs = [(m, 0) for m in (0, 1)] if guest else [(m, c) for m in (0, 1) for c in (0, 1)]
     iris = lambda o: base(o) in P.IRIS and not guest  # noqa: E731
     mov = lambda o: mov_kind(who, o) is not None  # noqa: E731
@@ -338,7 +341,8 @@ def passes(who, orient):
             if not first and all(os.path.exists(p) for p in todo):
                 continue
             sc = scene(who, orient, m, c, v)
-            render_pass(sc, fullp, lambda o: True)
+            if v in (None, "calm"):
+                render_pass(sc, fullp, lambda o: True)
             if bodyp:
                 render_pass(sc, bodyp, lambda o: not iris(o) and not mov(o) and not foot(o),
                             shadow=lambda o: mov(o))
@@ -379,7 +383,12 @@ def passes(who, orient):
                     render_pass(sc, os.path.join(d, nm + ".png"), mine, rest)
                     render_pass(sc, os.path.join(d, nm + "_front.png"), mine, lambda o: False,
                                 lambda o: not mov(o) and not iris(o))
-                    rig["moviles"][nm] = {"tipo": kd, "pivot": pivot_of(sc, kd, objs2)}
+                    pv = pivot_of(sc, kd, objs2)
+                    rig["moviles"][nm] = {"tipo": kd, "pivot": pv}
+                    if kd in ("arm", "wing") and sfx:
+                        rig.setdefault(kd + "s", {})[sfx[1:]] = {"pivot": pv}
+                    elif kd == "tail":
+                        rig["tail"] = {"pivot": pv}
             if not guest:
                 whites, eg = eye_groups(who)
                 for i, w in enumerate(whites):
@@ -395,19 +404,22 @@ def passes(who, orient):
     cycles = ["parado"] + [f"{cy}_{k}" for cy in cf.get("amp", {}) for k in range(NK)]
     if cf["feet"]:
         for cyk in cycles:
-            lp = os.path.join(d, f"legs_{cyk}.png")
-            lf = os.path.join(d, f"legs_{cyk}_front.png")
-            if os.path.exists(lp) and os.path.exists(lf) and os.path.exists(os.path.join(d, f"shadow_{cyk}.png")):
+            lp = os.path.join(d, f"legs_{cyk}_entera.png")  # pies enteros (detrás del cuerpo, opcional)
+            lf = os.path.join(d, f"legs_{cyk}.png")  # solo lo que se ve (delante del cuerpo)
+            entera = cyk == "parado"  # los pies enteros solo de la pose quieta (cada render tarda 1-2 min sin GPU)
+            if (os.path.exists(lp) or not entera) and os.path.exists(lf) and \
+                    os.path.exists(os.path.join(d, f"shadow_{cyk}.png")):
                 continue
             cy, k = (None, 0) if cyk == "parado" else (cyk.split("_")[0], int(cyk.split("_")[1]))
             sc = scene(who, orient, 0, 0, "calm" if who == "LULA" else None, cy, k)
-            render_pass(sc, lp, foot, shadow=lambda o: not foot(o) and not iris(o), samples=48)
-            render_pass(sc, lf, foot, holdout=lambda o: not foot(o) and not iris(o), samples=48)
+            if entera:
+                render_pass(sc, lp, foot, shadow=lambda o: not foot(o) and not iris(o), samples=32)
+            render_pass(sc, lf, foot, holdout=lambda o: not foot(o) and not iris(o), samples=32)
             shadow_layer(sc, who, os.path.join(d, f"shadow_{cyk}.png"))
         # renders completos con los pies en movimiento, para verificar el armado
         for cyk in [f"{cy}_2" for cy in cf.get("amp", {})]:
             p = os.path.join(ref, f"full_{cyk}.png")
-            if not os.path.exists(p):
+            if not os.path.exists(p) and os.path.exists(os.path.join(d, "legs_parado_entera.png")):
                 cy, k = cyk.split("_")
                 sc = scene(who, orient, 0, 0, None, cy, int(k))
                 render_pass(sc, p, lambda o: True)
@@ -582,8 +594,12 @@ def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(
             cv = P.paste(cv, load(os.path.join(d, f"head_{m_c}.png")), rot=head_rot, pivot=rig["head_pivot"])
             if not closed:
                 cv = put_pupils(cv, rig, pup, mask, look, head_rot, rig["head_pivot"])
-        elif lay in ("legs", "legs_front"):
-            cv = P.paste(cv, load(os.path.join(d, f"legs_{legs}{lay[4:]}.png")))
+        elif lay == "legs":
+            cv = P.paste(cv, load(os.path.join(d, f"legs_{legs}.png")))
+        elif lay == "legs_entera":
+            pe = os.path.join(d, f"legs_{legs}_entera.png")
+            if os.path.exists(pe):
+                cv = P.paste(cv, load(pe))
         else:
             nm = lay[:-6] if lay.endswith("_front") else lay
             cv = P.paste(cv, load(os.path.join(d, lay + ".png")), rot=rot.get(nm, 0),
@@ -595,7 +611,9 @@ def choose_order(who, rig, d, tag):
     ref = load(os.path.join(d, "_ref", f"full_{tag}.png"))
     cf = CHAR[who]
     order = ["body"] + (["head"] if cf.get("sep_head") and not cf.get("guest") else [])
-    parts = (["legs"] if cf["feet"] else []) + sorted(rig.get("moviles", {}))
+    if cf["feet"]:  # pies enteros detrás de todo y la parte visible justo delante del cuerpo
+        order = ["legs_entera"] + order[:1] + ["legs"] + order[1:]
+    parts = sorted(rig.get("moviles", {}), key=lambda n: (0 if "adelante" in n else 1, n))
     for p in parts:
         back = [p] + order
         i = order.index("body") + 1
@@ -735,10 +753,14 @@ def finish(who, orient, rig):
         pup = pupil_sprite(d, rig)
         pupil_range(d, rig, pup)
     rig.pop("_eyes_raw", None)
+    for kk in ("arms", "wings"):  # rig.py gira el primero con +brazos y el otro al revés: «adelante» primero
+        if kk in rig:
+            rig[kk] = {s_: rig[kk][s_] for s_ in ("adelante", "atras") if s_ in rig[kk]}
+    rig["centro_x"] = rig["ancla"][0]
     tag0 = "calm_m0_c0" if who == "LULA" else ("m0" if guest else "m0_c0")
     rig["order"] = choose_order(who, rig, d, tag0)
-    rig["ciclos"] = {cy: NK for cy in cf.get("amp", {})}
     rig["ciclos_info"] = cycle_info(who, rig)
+    rig["ciclos"] = {cy: {"n": NK, "zancada": i["avance_por_ciclo_px"]} for cy, i in rig["ciclos_info"].items()}
     tags = ["m0", "m1"] if guest else [f"m{m}_c{c}" for m in (0, 1) for c in (0, 1)]
     if who == "LULA":
         tags = [f"calm_{t}" for t in tags]
@@ -751,7 +773,7 @@ def finish(who, orient, rig):
                     e = P.err(compose(who, rig, d, tg, rig["order"], shadow=False),
                               load(os.path.join(d, "_ref", f"full_{tg}.png")))
                     rig["verify"][tg] = {"mean": round(e[0], 3), "p99.9": round(e[1], 1)}
-    rig["angulos"] = {"cuerpo": ANG[orient][0], "cara": ANG[orient][1],
+    rig["angulos"] = {"cuerpo": ANG[orient][0], "cara": cf.get("cara", {}).get(orient, ANG[orient][1]),
                       "nota": "grados respecto de la cámara: 0 = mira a cámara, 90 = mira a la derecha de la pantalla"}
     if who == "LULA":
         rig["body_files"] = "body_{ánimo}_m{m}_c{c}.png (ánimos: " + ", ".join(M.LULA_COL) + "); body_m{m}_c{c}.png = calm"
@@ -762,8 +784,10 @@ def finish(who, orient, rig):
     else:
         rig["body_files"] = "body_m{m}_c{c}.png"
     rig["notes"] = {
-        "order": "capas de atrás hacia adelante. 'legs' = legs_<ciclo>_<k>.png (o legs_parado.png) y 'legs_front' = "
-                 "su parte que va delante del cuerpo. X_front.png se dibuja además de X.png con la misma rotación",
+        "order": "capas de atrás hacia adelante. 'legs' = legs_<ciclo>_<k>.png (o legs_parado.png): SOLO la parte de "
+                 "los pies que se ve (lo que tapa el cuerpo ya está recortado), va delante del cuerpo. 'legs_entera' = "
+                 "legs_<ciclo>_<k>_entera.png: los pies enteros, detrás de todo (opcional: tapa huecos si el motor "
+                 "inclina el cuerpo). X_front.png se dibuja además de X.png con la misma rotación",
         "sombra": "shadow_<ciclo>_<k>.png va debajo de todo y NO rebota (es la sombra de los pies en el piso)",
         "ancla": "punto del piso bajo el centro de los pies: es el MISMO píxel que en el frente; alinear por ahí y "
                  "usar la misma escala que el frente (no recalcular el tamaño con el recorte de estas capas)",
