@@ -99,13 +99,13 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
               descripcion=tl["descripcion"], etiquetas=M["tags"], lista="La plata detrás de todo", shorts_rel=[],
               duracion=f"{int(tl['total'] // 60)}:{int(tl['total'] % 60):02d}", archivo=f"{slug}.mp4", subtitulos="",
               thumbs=[f"mini/x_{slug}.jpg"] if os.path.exists(th) else [], categoria=CATEGORIA, n=M["n"],
-              comentario="¿Lo compraste o lo vas a esperar en oferta? Te leo 👇", aviso="Formato nuevo: sin personajes y con una sola miniatura.")
+              comentario=M.get("comentario", "¿Qué opinás? Te leo 👇"), aviso="Formato nuevo: sin personajes y con una sola miniatura.")
     if f"largo_{slug}" in assets:
         it.update(assets[f"largo_{slug}"])
     items.append(it)
     if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 17:00 (una hora antes del largo)
         items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="17:00", hora_mx="14:00", hora_co="15:00",
-                          titulo=M["miniatura"]["top"] + ": " + M["miniatura"]["big"] + " " + M["miniatura"]["sub"].lower() + " 🎮",
+                          titulo=M.get("short_titulo") or (M["miniatura"]["top"] + ": " + M["miniatura"]["big"] + " " + M["miniatura"]["sub"].lower() + " 🎮"),
                           descripcion=M["descripcion_intro"] + "\n\nVideo completo en el canal.\n\nContenido educativo, no es asesoramiento financiero.\n\n#shorts #finanzas",
                           comentario="El video completo ya está en el canal 👆", archivo=f"{slug}_short.mp4", grupo="del video largo", nicho="",
                           provisorio=False, video=assets[f"short_{slug}"], formato="Del video largo", categoria=CATEGORIA,

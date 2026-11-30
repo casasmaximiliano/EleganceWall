@@ -51,6 +51,7 @@ html,body{margin:0;overflow:hidden;background:#000}
 .tl .pt.f{background:var(--gold)}
 .tl .pl{position:absolute;top:40px;width:420px;margin-left:-210px;font:800 56px/1.1 "Bricolage Grotesque"}
 .tl .ps{position:absolute;top:290px;width:420px;margin-left:-210px;font:700 40px/1.1 "Figtree";color:var(--muted)}
+  .ico{font-size:260px;line-height:1;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}.vert .ico{font-size:200px}
 #arrow{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 #subs{position:absolute;left:0;right:0;bottom:120px;text-align:center;font:800 64px/1.1 "Figtree";color:#fff;-webkit-text-stroke:12px #050A12;paint-order:stroke fill}
 #subs b{color:var(--gold)}
@@ -97,6 +98,7 @@ window.setup = function (tl, o = {}) {
   TL = tl; W = o.w || 1920; H = o.h || 1080; VERT = H > W;
   const st = $('#stage'); st.style.width = W + 'px'; st.style.height = H + 'px'; document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
   document.body.classList.toggle('vert', VERT);
+  if (tl.meta && tl.meta.color) { const r = document.documentElement.style; r.setProperty('--gold', tl.meta.color[0]); r.setProperty('--gold2', tl.meta.color[1]) }
   if (o.cta && !$('#cta')) { const c = document.createElement('div'); c.id = 'cta'; c.textContent = o.cta; st.appendChild(c) }
   return document.fonts.ready;
 };
@@ -111,6 +113,7 @@ function html(v) {
     return `<div class="v"><div class="bars"><div class="unit">${esc(v.unidad)}</div>${v.items.map((it, i) => `<div class="bar ${i === v.foco ? 'f' : ''}" ${i === v.foco ? 'data-focus' : ''}><div class="bl">${esc(it[0])}</div><div class="bt"><div class="bf" data-w="${it[1] / mx}"></div><div class="bv" data-v="${it[1]}"></div></div></div>`).join('')}</div></div>${src}` }
   if (k === 'versus') return `<div class="v"><div class="vs"><div class="vc"><div class="t">${esc(v.a[0])}</div><div class="${v.a[1].length > 10 ? 's' : 'b'}">${esc(v.a[1])}</div></div><div class="vsx">VS</div><div class="vc f" data-focus data-late><div class="t">${esc(v.b2[0])}</div><div class="${v.b2[1].length > 10 ? 's' : 'b'}">${esc(v.b2[1])}</div></div></div></div>${src}`;
   if (k === 'lista') return `<div class="v"><div class="list"><h2>${esc(v.titulo)}</h2>${v.items.map((it, i) => `<div class="li" data-li="${i}"><i>${i + 1}</i>${esc(it)}</div>`).join('')}</div></div>`;
+  if (k === 'icono') return `<div class="v"><div class="ico">${v.emoji}</div><div class="huge" style="font-size:120px;margin:10px 0">${esc(v.texto)}</div>${v.sub ? `<div class="qs" data-late>${esc(v.sub)}</div>` : ''}</div>${src}`;
   if (k === 'linea') { const n = v.puntos.length;
     return `<div class="v"><div class="tl"><div class="ln"></div>${v.puntos.map((p, i) => { const x = (i + .5) / n * 100; return `<div class="pl" style="left:${x}%">${esc(p[0])}</div><div class="pt ${i === v.foco ? 'f' : ''}" style="left:${x}%" ${i === v.foco ? 'data-focus' : ''}></div><div class="ps" style="left:${x}%">${esc(p[1])}</div>` }).join('')}</div></div>` }
   return '';

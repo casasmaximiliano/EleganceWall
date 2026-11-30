@@ -1,7 +1,7 @@
 # Short explicativo vertical (sin personajes) · responde a un comentario: "¿Por qué el gobierno no imprime plata para que todos seamos ricos?"
 # Estructura nueva (30/11): la respuesta no se dice al principio; un dato fuerte cada 3-5 s y un segundo gancho a la mitad.
 META = dict(
-    n=201, slug="imprimir", fecha="2026-12-01", hora="12:00",
+    n=201, slug="imprimir", fecha="2026-12-01", hora="09:00",
     titulo="¿Por qué no imprimen plata para que todos seamos ricos? 💵",
     miniatura=dict(top="ZIMBABUE 2008", big="100 BILLONES", sub="Y NO ALCANZABA", puntos=[]),
     tags="inflacion, imprimir dinero, hiperinflacion, zimbabue, alemania 1923, economia, finanzas, moni finanzas",

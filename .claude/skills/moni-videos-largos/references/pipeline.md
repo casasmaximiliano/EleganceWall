@@ -160,3 +160,9 @@ Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Do
 - Segundo gancho a la mitad ("¿Y qué hicieron?"), un dato o imagen nueva cada 3-4 s, cierre con giro y pregunta.
 - La plantilla repetida (mismo living, mismos 2 personajes, mismo cartel) cansa: las vistas cayeron de 1-3 K (25-27/11) a 300-800 (28-29/11) con cualquier tema. Rotar formato y lugar: 2D, 3D (calle, café, banco, videoclub) y explicativo vertical sin personajes (`explica/`, `META.solo_short`).
 - Responder comentarios con un Short (el del 1/12 responde a "¿por qué no imprimen plata?").
+
+### Calendario desde el 1/12/2026 (público: 48,2 % Argentina, 12,5 % México, 4,3 % Perú)
+- **Un video largo explicativo por día a las 18:00 AR** (`explica/guiones/eNN_*.py`, `build_explica.py`, `render_explica.js`), con su Short vertical a las 17:00 (`META.short`, `short_titulo`, `comentario`).
+- **Shorts a las 09:00, 13:00 y 21:00 AR** (`SLOTS_D` en `calendario.py`), para que a la mañana siempre haya algo nuevo.
+- Orden de temas: MrBeast (1/12), cuánto paga YouTube, Spotify, Messi contra Cristiano, imprimir plata, sin plata a fin de mes, aguinaldo y Navidad. Cada dato se verifica al producirlo.
+- Variedad del formato explicativo: color de acento por video (`META.color`), pantallas `icono`, `linea`, `barras`, `calc`, `versus`, `lista`, `numero`, `titulo`, `pregunta`.

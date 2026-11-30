@@ -6,7 +6,7 @@ META = dict(
     miniatura=dict(top="GTA VI", big="$3.790 M", sub="EN 1 SOLO DÍA", puntos=["$44.000 por segundo", "×3 Avengers Endgame", "¿Cuánto le queda a Rockstar?"], icon="🎮"),
     tags="gta 6, gta vi, gta 6 ventas, gta 6 precio, rockstar, take-two, cuánto ganó gta 6, videojuegos, finanzas, moni finanzas",
     descripcion_intro="GTA VI vendió 3.790 millones de dólares en su primer día, según Take-Two. Pero no toda esa plata es de Rockstar. En este video: el récord en números, cuántas copias son, a dónde va cada dólar, lo que nadie sabe del costo y un cálculo que te sirve a vos.",
-    short=(0, 6),  # beats que se usan para el Short extra en vertical
+    short=(0, 6), comentario="¿Lo compraste o lo vas a esperar en oferta? Te leo 👇",  # beats que se usan para el Short extra en vertical
 )
 FUENTES = [
     "Take-Two Interactive, comunicado del 20/11/2026: USD 3.790 M en ventas minoristas el primer día (estimación de la empresa, hasta el cierre del 19/11) y 32,5 M de unidades vendidas antes del lanzamiento.",
