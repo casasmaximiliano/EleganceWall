@@ -186,6 +186,12 @@ píxel en el frente, el perfil y el 3/4 (no salta de tamaño ni de altura de pie
 
 - `perfil`: cuerpo a 90° de la cámara mirando a la DERECHA; la cara 72° (Toto 60°) para que se vean ojo y boca.
 - `tres4`: cuerpo 45°, cara 35°. La izquierda la hace el motor espejando.
+- `espalda`: de atrás (180°), para la vista `largada` de la pista. Solo `body.png` (sin cabeza aparte, bocas ni
+  pupilas: no se ve la cara; Lula en calm), piernas `legs_caminar/correr_{0..7}`, brazos/alas, sombras y `rig.json`
+  (`"adelante"` ≈ [0, -1]: hacia el fondo).
+- Lula es una nube plana: girada quedaba finita y con la cara flotando. De perfil y 3/4 la nube NO se gira; la cara
+  se corre hacia la derecha por el frente de la nube (0,36 / 0,2 unidades) y cada rasgo mira a la derecha (40° / 22°).
+  De espalda sí se gira entera.
 - Abu Tortu de costado va sin bastón (las 4 patas caminan) y con las patas en rectángulo según la marcha.
 - Si el personaje girado no entra en el lienzo (Abu: la cabeza se salía por la derecha) se corre la cámara de costado
   sin cambiar la escala: `"corrimiento_px"` en el `rig.json` (Abu perfil 85, Abu 3/4 30; el resto 0). Por eso el motor
@@ -210,7 +216,8 @@ Archivos en `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/`:
 - `rig.json`: lo de frente + `"ancla"` [x, y] y `"pies_y"`, `"centro_x"` (= x del ancla), `"adelante"` [dx, dy]
   (vector unitario en pantalla hacia donde camina), `"px_por_unidad"`, `"order"`,
   `"ciclos": {"caminar": {"n": 8, "zancada": px}, "correr": {...}}` (zancada = lo que avanza el cuerpo en un ciclo,
-  en px del lienzo de 900, para que no patine), `"ciclos_info"` (además `rebote_px` por cuadro, cuadros por segundo
+  en px del lienzo de 900 a la escala del personaje, largo REAL sin escorzo: el motor lo pasa a fracción del alto;
+  `ciclos_info.<ciclo>.avance_en_pantalla_px` es lo proyectado en esa orientación), `"ciclos_info"` (además `rebote_px` por cuadro, cuadros por segundo
   y grados de brazos sugeridos), `"angulos"`, `"verify"` (error de las capas contra el render normal).
 - Ciclo: 8 cuadros; caminar con medio ciclo de apoyo por pie, correr con 3/8 de apoyo (hay cuadros con los dos
   pies en el aire); los pies se levantan, se adelantan y se inclinan (talón arriba al despegar, punta arriba al

@@ -51,7 +51,7 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 W = H = 900
-ANG = {"perfil": (90.0, 72.0), "tres4": (45.0, 35.0)}  # (cuerpo, cara) respecto de la cámara
+ANG = {"perfil": (90.0, 72.0), "tres4": (45.0, 35.0), "espalda": (180.0, 180.0)}  # (cuerpo, cara) respecto de la cámara
 CAM_AZ = 18.0  # modelos.camera_and_lights pone la cámara 18° hacia +X
 TO_CAM = -90.0 + CAM_AZ  # ángulo (en planta) de la dirección «hacia la cámara»: -72°
 
@@ -72,7 +72,10 @@ CHAR = {
     "ABU": dict(pivot=(0.25, 0.25), front=None, face=P.HEAD["ABU"] | P.IRIS, face_c=None, sep_head=True,
                 feet={"leg", "foot", "toe"}, hip=0.45, quad=True, mov={}, drop={"cane", "leaf"},
                 amp={"caminar": (0.1, 0.08, 14), "correr": (0.16, 0.14, 22)}),
-    "LULA": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH, face_c=(0, 0), feet=set(), mov={}),
+    # Lula es una nube plana: girada quedaba finita y con la cara flotando. No se gira el cuerpo; la cara se desliza
+    # hacia el costado sobre la superficie de la nube (cara_sobre="cloud")
+    "LULA": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH, face_c=(0, 0), feet=set(), mov={},
+                 cara_sobre="cloud", desliz={"perfil": (0.36, 40.0), "tres4": (0.2, 22.0)}),
     "ZUMBI": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"face", "ant", "heart", "heartc"},
                   face_c=(0, 0), feet=set(), mov={"wing": "wing"}),
     # invitados (3d/invitados.py): cuerpo chibi, pies «foot»
@@ -165,14 +168,19 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
         fobjs = [o for o in geo() if o.name in face]
     else:
         fobjs = [o for o in geo() if base(o) in cf["face"]]
+    desliz = cf.get("desliz", {}).get(orient)  # (corrimiento a la derecha, giro de cada rasgo)
+    if desliz:
+        anclas = _anclas_cara(sc, cf["cara_sobre"], fobjs)
     # 1) giro de todo el cuerpo alrededor del ancla
-    rot_b = (TO_CAM + th_b) - front_b
+    rot_b = 0.0 if desliz else (TO_CAM + th_b) - front_b
     Mb = rz(rot_b, piv)
     apply(geo(), Mb)
     bpy.context.view_layer.update()
     # 2) la cara (o la cabeza entera) se gira además hacia la cámara alrededor de su centro
     rot_f = (TO_CAM + th_f) - (front_f + rot_b)
     rot_f = (rot_f + 180) % 360 - 180
+    if desliz:
+        rot_f = 0.0
     if who == "ABU":
         fc = head_center()
     else:
@@ -180,10 +188,61 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
     Mf = rz(rot_f, fc)
     apply(fobjs, Mf)
     bpy.context.view_layer.update()
+    if desliz:
+        _pegar_cara(sc, cf["cara_sobre"], anclas, *desliz)
     XF["cuerpo"], XF["cara"] = Mb, Mf
-    sc["fwd_deg"] = front_b + rot_b
+    sc["fwd_deg"] = (TO_CAM + th_b) if desliz else front_b + rot_b
     encuadre(sc, who)
     return sc
+
+
+def _frente(sc, nombre, x, z):
+    """y de la cara de adelante (-Y) del objeto `nombre` en (x, z), con un rayo desde adelante."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    o, d = Vector((x, -4, z)), Vector((0, 1, 0))
+    for _ in range(20):
+        hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, o, d)
+        if not hit:
+            return None
+        if base(ob) == nombre:
+            return loc.y
+        o = loc + d * 1e-3  # pasa de largo lo que no es la nube (ojos, mejillas)
+    return None
+
+
+def _anclas_cara(sc, nombre, fobjs):
+    """Grupos de la cara (cada ojo, la boca, cada mejilla) con cuánto sobresalen del frente de la nube."""
+    bpy.context.view_layer.update()
+    heads = [o for o in fobjs if base(o) in ("eyew", "lid", "mouth", "smile", "cheek")]
+    grupos = {h.name: [h] for h in heads}
+    for o in fobjs:
+        if o in heads:
+            continue
+        t = o.matrix_world.translation
+        h = min(heads, key=lambda h: (h.matrix_world.translation - t).length)
+        grupos[h.name].append(o)
+    out = []
+    for h in heads:
+        t = h.matrix_world.translation
+        y0 = _frente(sc, nombre, t.x, t.z)
+        out.append((grupos[h.name], (t.y - y0) if y0 is not None else 0.0))
+    return out
+
+
+def _pegar_cara(sc, nombre, anclas, dx, giro):
+    """La cara se corre dx hacia la derecha por el frente de la nube (queda igual de pegada) y cada rasgo gira
+    `giro` grados mirando hacia la derecha."""
+    bpy.context.view_layer.update()
+    for objs, sale in anclas:
+        t = objs[0].matrix_world.translation.copy()
+        y1 = _frente(sc, nombre, t.x + dx, t.z)
+        if y1 is None:
+            continue
+        nt = Vector((t.x + dx, y1 + sale, t.z))
+        Mx = Matrix.Translation(nt) @ Matrix.Rotation(math.radians(giro), 4, "Z") @ Matrix.Translation(-t)
+        for o in objs:
+            o.matrix_world = Mx @ o.matrix_world
+    bpy.context.view_layer.update()
 
 
 MARGEN = 60  # px libres a cada lado del lienzo
@@ -368,12 +427,15 @@ def passes(who, orient):
     ref = os.path.join(d, "_ref")
     os.makedirs(ref, exist_ok=True)
     guest = cf.get("guest")
-    head = cf.get("sep_head") and not guest
+    esp = orient == "espalda"  # de espalda no se ve la cara: un solo body.png, sin bocas ni pupilas
+    head = cf.get("sep_head") and not guest and not esp
     hset = P.HEAD.get(who, set())
     moods = [None]
     if who == "LULA":  # BOMBOLIN_LULA_ANIMOS=calm para hacer primero solo ese ánimo
         moods = [a for a in os.environ.get("BOMBOLIN_LULA_ANIMOS", ",".join(M.LULA_COL)).split(",") if a]
     mcs = [(m, 0) for m in (0, 1)] if guest else [(m, c) for m in (0, 1) for c in (0, 1)]
+    if esp:
+        moods, mcs = (["calm"] if who == "LULA" else [None]), [(0, 0)]
     iris = lambda o: base(o) in P.IRIS and not guest and o.name not in FIJO  # noqa: E731
     mov = lambda o: mov_kind(who, o) is not None  # noqa: E731
     foot = lambda o: is_foot(who, o)  # noqa: E731
@@ -381,8 +443,10 @@ def passes(who, orient):
     for v in moods:
         for (m, c) in mcs:
             tag = (f"{v}_" if v else "") + (f"m{m}" if guest else f"m{m}_c{c}")
+            if esp:
+                tag = "m0_c0"
             fullp = os.path.join(ref, f"full_{tag}.png")
-            bodyp = None if head else os.path.join(d, f"body_{tag}.png")
+            bodyp = None if head else os.path.join(d, "body.png" if esp else f"body_{tag}.png")
             headp = os.path.join(d, f"head_m{m}_c{c}.png") if head else None
             first = v == moods[0] and m == 0 and c == 0
             todo = [p for p in (fullp, bodyp, headp) if p]
@@ -439,7 +503,7 @@ def passes(who, orient):
                         rig.setdefault(kd + "s", {})[sfx[1:]] = {"pivot": pv}
                     elif kd == "tail":
                         rig["tail"] = {"pivot": pv}
-            if not guest:
+            if not guest and not esp:
                 whites, eg = near_w, near_g
                 wn = {w.name for w in whites}
                 for i, w in enumerate(whites):
@@ -514,7 +578,8 @@ def geometry(sc, who, orient):
     dx, dy = b[0] - a[0], b[1] - a[1]
     n = math.hypot(dx, dy)
     g["adelante"] = [round(dx / n, 3), round(dy / n, 3)]
-    g["px_por_unidad"] = round(n, 2)  # px de lienzo por unidad del mundo a lo largo de la marcha (proyectada)
+    g["px_por_unidad"] = round(n, 2)
+    g["px_por_unidad_real"] = round(W / sc.camera.data.ortho_scale, 2)  # largo real (sin escorzo)  # px de lienzo por unidad del mundo a lo largo de la marcha (proyectada)
     g["px_por_unidad_vertical"] = round(px(sc, (piv[0], piv[1], 0))[1] - px(sc, (piv[0], piv[1], 1))[1], 2)
     g["eyes_on"] = "head" if cf.get("sep_head") and not cf.get("guest") else "body"
     if cf.get("sep_head") and not cf.get("guest"):
@@ -639,9 +704,10 @@ def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(
         cv = P.paste(cv, load(os.path.join(d, f"shadow_{legs}.png")))
     for lay in order:
         if lay == "body":
-            f = "body.png" if (cf.get("sep_head") and not guest) else f"body_{tag}.png"
+            f = "body.png" if ((cf.get("sep_head") and not guest) or rig.get("orient") == "espalda") \
+                else f"body_{tag}.png"
             cv = P.paste(cv, load(os.path.join(d, f)))
-            if rig["eyes_on"] == "body" and not closed and not guest:
+            if rig["eyes_on"] == "body" and not closed and not guest and "eyes" in rig:
                 cv = put_pupils(cv, rig, pup, mask, look)
         elif lay == "head":
             cv = P.paste(cv, load(os.path.join(d, f"head_{m_c}.png")), rot=head_rot, pivot=rig["head_pivot"])
@@ -663,7 +729,8 @@ def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(
 def choose_order(who, rig, d, tag):
     ref = load(os.path.join(d, "_ref", f"full_{tag}.png"))
     cf = CHAR[who]
-    order = ["body"] + (["head"] if cf.get("sep_head") and not cf.get("guest") else [])
+    order = ["body"] + (["head"] if cf.get("sep_head") and not cf.get("guest") and rig.get("orient") != "espalda"
+                        else [])
     if cf["feet"]:  # pies enteros detrás de todo y la parte visible justo delante del cuerpo
         order = ["legs_entera"] + order[:1] + ["legs"] + order[1:]
     parts = sorted(rig.get("moviles", {}), key=lambda n: (0 if "adelante" in n else 1, n))
@@ -743,8 +810,12 @@ def review_sheets(who, rig, d):
     os.makedirs(rev, exist_ok=True)
     cf = CHAR[who]
     tag = "calm_m0_c0" if who == "LULA" else ("m0" if cf.get("guest") else "m0_c0")
+    if rig["orient"] == "espalda":
+        tag = "m0_c0"
     tiles = [("parado", compose(who, rig, d, tag, rig["order"]))]
-    if not cf.get("guest"):
+    if rig["orient"] == "espalda":
+        pass
+    elif not cf.get("guest"):
         tiles.append(("habla, ojos cerr.", compose(who, rig, d, tag.replace("m0_c0", "m1_c1"), rig["order"])))
         r = rig["pupil_range_xy"]
         tiles.append(("mira adelante", compose(who, rig, d, tag, rig["order"], look=(r["x"], 0))))
@@ -791,7 +862,9 @@ def cycle_info(who, rig):
                    for k in range(NK)]
         else:
             reb = [-b * abs(math.sin(math.pi * ((k % (NK // 2)) / (NK / 2)))) for k in range(NK)]
-        info[cy] = {"cuadros": NK, "avance_por_ciclo_px": round(adv * ppu, 1),
+        real = rig.get("px_por_unidad_real", ppu)
+        info[cy] = {"cuadros": NK, "avance_por_ciclo_px": round(adv * real, 1),
+                    "avance_en_pantalla_px": round(adv * ppu, 1),
                     "rebote_px": [round(r, 1) for r in reb],
                     "cuadros_por_segundo_sugerido": 8 if cy == "caminar" else 14,
                     "brazos_grados_sugerido": 18 if cy == "caminar" else 35}
@@ -802,7 +875,8 @@ def finish(who, orient, rig):
     cf = CHAR[who]
     d = os.path.join(OUT, who, orient)
     guest = cf.get("guest")
-    if not guest:
+    esp = orient == "espalda"
+    if not guest and not esp:
         pup = pupil_sprite(d, rig)
         pupil_range(d, rig, pup)
     rig.pop("_eyes_raw", None)
@@ -811,12 +885,14 @@ def finish(who, orient, rig):
             rig[kk] = {s_: rig[kk][s_] for s_ in ("adelante", "atras") if s_ in rig[kk]}
     rig["centro_x"] = rig["ancla"][0]
     rig["escala"] = 1.0  # misma cámara y lienzo que el frente: mismo tamaño
-    tag0 = "calm_m0_c0" if who == "LULA" else ("m0" if guest else "m0_c0")
+    tag0 = "calm_m0_c0" if who == "LULA" and not esp else ("m0" if guest and not esp else "m0_c0")
     rig["order"] = choose_order(who, rig, d, tag0)
     rig["ciclos_info"] = cycle_info(who, rig)
     rig["ciclos"] = {cy: {"n": NK, "zancada": i["avance_por_ciclo_px"]} for cy, i in rig["ciclos_info"].items()}
     tags = ["m0", "m1"] if guest else [f"m{m}_c{c}" for m in (0, 1) for c in (0, 1)]
-    if who == "LULA":
+    if esp:
+        tags = ["m0_c0"]
+    elif who == "LULA":
         tags = [f"calm_{t}" for t in tags]
     contact(who, rig, d, tags)
     if who == "LULA":
@@ -829,7 +905,9 @@ def finish(who, orient, rig):
                     rig["verify"][tg] = {"mean": round(e[0], 3), "p99.9": round(e[1], 1)}
     rig["angulos"] = {"cuerpo": ANG[orient][0], "cara": cf.get("cara", {}).get(orient, ANG[orient][1]),
                       "nota": "grados respecto de la cámara: 0 = mira a cámara, 90 = mira a la derecha de la pantalla"}
-    if who == "LULA":
+    if esp:
+        rig["body_files"] = "body.png (de espalda: una sola imagen para todas las bocas y ojos; Lula en calm)"
+    elif who == "LULA":
         rig["body_files"] = "body_{ánimo}_m{m}_c{c}.png (ánimos: " + ", ".join(M.LULA_COL) + "); body_m{m}_c{c}.png = calm"
     elif cf.get("sep_head") and not guest:
         rig["body_files"] = "body.png (fija) + head_m{m}_c{c}.png"
