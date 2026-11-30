@@ -907,7 +907,8 @@ class Painter:
             vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
             out[it] = dict(px=float(u), by=float(v), z=float(z), ppu=float(ppu), u=float(ppu * ref), vis=vis,
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
-                           face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None)
+                           face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
+                           walked=walked)
         self._separar(out)
         return out
 
@@ -946,8 +947,14 @@ class Painter:
         pl = self.mundo_places(items, tt) if mc else {}
         # en el mundo 3D se dibuja del más lejano al más cercano (el de adelante tapa al de atrás)
         order = sorted(range(len(items)), key=lambda j: -pl[items[j]]["z"]) if mc else range(len(items))
+        self._cajas = self._cajas_aprox(items, pl) if mc else dict(getattr(self, "_box_prev", {}))
+        grounds = list(self._grounds) if mc else []  # objetos del piso: intercalados por profundidad
         for i in order:
             it = items[i]
+            if grounds and pl[it]["vis"]:
+                for g in [g for g in grounds if g[0] >= pl[it]["z"]]:
+                    self._ground_mundo(frame, g[1], tt)
+                    grounds.remove(g)
             u_ = pl[it]["u"] if mc else 1.0  # escala respecto del reparto de siempre (saltos, desplazamientos)
             uH = H * u_
             by_ = pl[it]["by"] if mc else base_y
@@ -1002,6 +1009,7 @@ class Painter:
                     self.heads[it] = (px, top + e.height * 0.3)
                     self.box[it] = (px, top, e.width, e.height)
                     pos[it] = px
+                    self._pegados(frame, it, tt, None)
                     continue
                 bob = int(8 * math.sin(tt * 3 + i))
                 sh = ImageDraw.Draw(frame, "RGBA")
@@ -1085,6 +1093,7 @@ class Painter:
                 ww = int(ww * (1 + 0.25 * crouch))
             rg = self.rigs.get(c) if not self.variant.get(c) else None
             rig_pad = 0
+            o_anc = None
             if rg is not None:
                 # personaje articulado: brazos, cabeza, ojos y alas según lo que pasa en la escena
                 ev_ = self.cur_ev
@@ -1131,22 +1140,47 @@ class Painter:
                     ra = 35 * abs(math.sin(math.pi * beat))
                     rb = 35 * abs(math.sin(math.pi * beat + math.pi / 2))
                     head = 8 * math.sin(math.pi * beat / 2 + i)
-                comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
-                                  wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
-                kk = hh / rg.core_h
-                s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
-                rig_pad = int(rg.pad_top * kk)
-                ww = int(rg.core_w * kk)
-                if flip:
-                    s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
+                ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
+                O = getattr(rg, "orients", {}).get(ori) if ori != "frente" else None
+                if O is not None:
+                    # de costado (perfil o tres cuartos): piernas del ciclo sincronizadas con lo que avanza (sin
+                    # patinar), brazos que se balancean y mirada hacia adelante; a la izquierda se espeja
+                    n_, zf = O.ciclo(ciclo)
+                    fase = dist / max(1e-6, zf * (pl[c]["alto"] if mc else bh * sc_))
+                    kf = int(math.floor(fase * n_)) % n_
+                    amp_b = 40 if ciclo == "correr" else 26
+                    comp = O.compose_o(mouth, bl, sg.get("mood", "calm"), ciclo, kf,
+                                       head=1.5 * math.sin(tt * 3.0 + i), brazos=amp_b * math.sin(2 * math.pi * fase),
+                                       wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1)
+                    kk = hh / O.core_h
+                    s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
+                    o_anc = [O.ancla[0] * kk, O.ancla[1] * kk]
+                    if not der:
+                        s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
+                        o_anc[0] = s2.width - o_anc[0]
+                    ww = int(O.core_w * kk)
+                    self._flip[c] = der  # la cabeza de Abu (corrida en x) queda del lado hacia el que mira
+                    if O.tiene_piernas(ciclo):
+                        bounce *= 0.5  # las piernas ya dan el paso: el rebote del cuerpo es más chico
+                else:
+                    comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
+                                      wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
+                    kk = hh / rg.core_h
+                    s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
+                    rig_pad = int(rg.pad_top * kk)
+                    ww = int(rg.core_w * kk)
+                    if flip:
+                        s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
             else:
                 s2 = spr.resize((ww, hh), Image.BILINEAR)
                 if mc and FACING.get(c, 0) * pl[c]["face"] < 0:
                     s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
             if tilt:
-                h0 = s2.height
+                h0, w0 = s2.height, s2.width
                 s2 = s2.rotate(tilt, resample=Image.BICUBIC, expand=True)
-                if rg is not None:
+                if o_anc is not None:
+                    o_anc = [o_anc[0] + (s2.width - w0) / 2, o_anc[1] + (s2.height - h0) / 2]
+                elif rg is not None:
                     rig_pad += (s2.height - h0) // 2
                 else:
                     ww = s2.width
@@ -1178,16 +1212,128 @@ class Painter:
             hide = self.hide.get(c, 0.0)
             if hide < 0:
                 top += int(hide * hh)
+            if not mc and STYLE2 and not (tt - sg.get("t0", 0) < 0.55 and not sg.get("closing")):
+                px = self._dentro_o_fuera(c, px, top, ww, hh)  # ninguna cara cortada por el borde del cuadro
             self.box[c] = (px, top, ww, hh)
             if mc:
-                self._put(frame, s2, (px - s2.width // 2, top - rig_pad), zc, paste=True)
                 self.zd[c], self.foot[c] = zc, by_
+            self._pegados(frame, c, tt, "antes")  # lo que sostiene por detrás (un mástil largo)
+            xy = (int(px - o_anc[0]), int(top + hh - o_anc[1])) if o_anc is not None else (px - s2.width // 2,
+                                                                                           top - rig_pad)
+            if mc:
+                self._put(frame, s2, xy, zc, paste=True)
             else:
-                frame.paste(s2, (px - s2.width // 2, top - rig_pad), s2)
+                frame.paste(s2, xy, s2)
             self.heads[c] = (px, top + hh * (0.32 if c in ("PIPO", "ABU") else 0.42))
             pos[c] = px
+            self._pegados(frame, c, tt, "despues")  # lo que lleva encima o en la mano (queda tapado por los de adelante)
+        for g in grounds:  # los objetos del piso más cerca de la cámara que todos
+            self._ground_mundo(frame, g[1], tt)
         self.last_pos = dict(pos)
+        self._box_prev = {w: self._caja_cuerpo(w) for w in self.box}
         return pos
+
+    # ------------------------------------------------------------ orientación, traspasos y bordes
+    def _orient(self, c, sg, pl, run, tt, i, hpx):
+        """(orientación, mira a la derecha, ciclo, distancia recorrida) para elegir las capas de costado.
+        Mundo 3D: según la dirección de la caminata respecto de la cámara (mundo.orientacion). Carrera: de perfil
+        hacia la derecha mientras corre (al arrancar y frenar, tres cuartos). La distancia va en unidades del mundo
+        (mundo) o en píxeles de la salida (carrera), para que el paso coincida con lo que se mueve el piso."""
+        mc = self.mcur
+        if mc is not None:
+            esc = mc["esc"]
+            o, der = esc.orientacion(c, mc["V"], tt)
+            return o, der, ("correr" if esc.corre(c, tt) else "caminar"), pl[c].get("walked", 0.0)
+        if self.race_cur and run > 0.02:
+            o = "frente" if run < 0.12 else ("tres4" if run < 0.4 else "perfil")
+            return o, True, ("correr" if self.race_v > 0.2 else "caminar"), self.race_off + self.lead_dx(c) * self.W
+        return "frente", True, "caminar", 0.0
+
+    def _caja_cuerpo(self, w):
+        px, top, ww, hh = self.box[w]
+        return (px - 0.42 * ww, top + 0.05 * hh, px + 0.42 * ww, top + hh)
+
+    def _cajas_aprox(self, items, pl):
+        """Cajas del cuerpo de todos antes de dibujar (para que un objeto en la mano no atraviese a otro)."""
+        out = {}
+        for w in items:
+            o = pl[w]
+            if not o["vis"]:
+                continue
+            key = w[2:] if w.startswith("G:") else w
+            hh = o["alto"] * o["ppu"]
+            hw = 0.38 * MW.ASPECT.get(key, 0.9) * hh
+            top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
+            out[w] = (o["px"] - hw, top, o["px"] + hw, top + hh)
+        return out
+
+    def cara(self, w):
+        """Caja de la cara de w en este cuadro (píxeles de la capa de personajes)."""
+        px, top, ww, hh = self.box[w]
+        key = w[2:] if w.startswith("G:") else w
+        (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
+        cx = px + xo * hh * (-1 if FACING.get(key, 0) and self._flip.get(w) else 1)
+        return cx - hw * hh, top + f0 * hh, cx + hw * hh, top + f1 * hh
+
+    def _tapa_cara(self, b, menos=None):
+        """¿La caja b se mete en la cara de alguien? Devuelve esa cara o None."""
+        for w in self.box:
+            if w == menos:
+                continue
+            f = self.cara(w)
+            if b[0] < f[2] and f[0] < b[2] and b[1] < f[3] and f[1] < b[3]:
+                return f
+        return None
+
+    def _dentro_o_fuera(self, c, px, top, ww, hh):
+        """Sin cámara 3D: si la cara de c queda cortada por el borde izquierdo o derecho, se lo corre adentro (si
+        más de la mitad de la cara ya estaba adentro) o del todo afuera."""
+        W = self.W
+        self.box[c] = (px, top, ww, hh)
+        x0, _, x1, _ = self.cara(c)
+        m = 0.03 * W
+        fw = x1 - x0
+        if x0 < m and x1 > 0:
+            px += (m - x0) if x1 > fw / 2 else -x1 - 2
+        elif x1 > W - m and x0 < W:
+            px -= (x1 - (W - m)) if (W - x0) > fw / 2 else -(W - x0) - 2
+        return int(px)
+
+    def sin_cortes(self, cx, cy, z, speaking):
+        """Cámara sin mundo 3D (carrera, escenas de siempre): mueve la ventana (y si hace falta abre el plano) hasta
+        que ninguna cara quede cortada por el borde: cada una adentro con margen o del todo afuera, y la del que
+        habla siempre adentro."""
+        W, H = self.W, self.H
+        caras = {w: self.cara(w) for w in self.box}
+        if not caras:
+            return cx, cy, z
+
+        def ok(cx_, z_):
+            if z_ <= 1.001:
+                win = (0, 0, W, H)
+            else:
+                cw, ch = W / z_, H / z_
+                x0 = min(max(cx_ - cw / 2, 0), W - cw)
+                y0 = min(max(cy - ch / 2, 0), H - ch)
+                win = (x0, y0, x0 + cw, y0 + ch)
+            mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
+            for w, f in caras.items():
+                fuera = f[2] <= win[0] or f[0] >= win[2] or f[3] <= win[1] or f[1] >= win[3]
+                dentro = f[0] >= win[0] + mx and f[2] <= win[2] - mx and f[1] >= win[1] + my and f[3] <= win[3] - my
+                if w == speaking and not dentro:
+                    return False
+                if not (fuera or dentro):
+                    return False
+            return True
+        if ok(cx, z):
+            return cx, cy, z
+        zz = z
+        while zz > 1.0:
+            for d in (0.0, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.17, -0.17, 0.23, -0.23, 0.3, -0.3):
+                if ok(cx + d * W / zz, zz):
+                    return cx + d * W / zz, cy, zz
+            zz = max(1.0, zz - 0.08)
+        return W / 2, cy, 1.0
 
     def dust(self, frame, px, ww, base_y, tt, i, run):
         """Nubecitas de polvo que quedan atrás de los pies al correr."""
@@ -1266,19 +1412,8 @@ class Painter:
                 d.ellipse([cx - w / 2, cy - w * 0.09, cx + w / 2, cy + w * 0.09], fill=c + (240,))
                 d.ellipse([cx - w * 0.3, cy - w * 0.05, cx + w * 0.05, cy - w * 0.01],
                           fill=tuple(min(255, v + 50) for v in c) + (200,))
-            elif m == "ground" and self.mcur is not None:  # mundo 3D: apoyado en su punto del piso
-                V, ox = self.mcur["V"], self.mcur["ox"]
-                fx, fy, hw = self._ground_world(it)
-                u, v, z = V.project((fx, fy, V.piso), W, H, ox)
-                if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
-                    continue  # detrás de la cámara en esta vista
-                sz = max(8, int(hw * V.ppu(z, W, H)))
-                e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
-                if u < -e.width or u > W + e.width:
-                    continue
-                shd = soft_shadow(int(e.width * 0.42), 0.45)
-                self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z))
-                self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z))
+            elif m == "ground" and self.mcur is not None:
+                continue  # mundo 3D: se dibuja junto con los personajes, en orden de profundidad (draw_cast)
             elif m == "ground":
                 sz = int(it["size"] * H)
                 e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
@@ -1291,14 +1426,53 @@ class Painter:
                 y = int(bot - e.height * 0.92 + 3 * math.sin(tt * 1.5 + cx))
                 layer.alpha_composite(e, (int(cx - e.width / 2), max(0, y)))
 
-    def stage_front(self, layer, items, tt):
-        """Lo que va delante o encima de los personajes: cama, bañera, cosas pegadas, moscas, burbujas."""
+    def _z_ground(self, it):
+        """Profundidad de un objeto del piso en la vista activa del mundo 3D (None si no se ve)."""
+        W, H = self.W, self.H
+        V, ox = self.mcur["V"], self.mcur["ox"]
+        fx, fy, hw = self._ground_world(it)
+        u, v, z = V.project((fx, fy, V.piso), W, H, ox)
+        if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
+            return None
+        return float(z)
+
+    def _ground_mundo(self, layer, it, tt):
+        """Objeto apoyado en su punto del piso del mundo 3D, con sombra y tapado por lo que tenga delante."""
+        W, H = self.W, self.H
+        V, ox = self.mcur["V"], self.mcur["ox"]
+        fx, fy, hw = self._ground_world(it)
+        u, v, z = V.project((fx, fy, V.piso), W, H, ox)
+        if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
+            return  # detrás de la cámara en esta vista
+        sz = max(8, int(hw * V.ppu(z, W, H)))
+        e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
+        if u < -e.width or u > W + e.width:
+            return
+        shd = soft_shadow(int(e.width * 0.42), 0.45)
+        self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z))
+        self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z))
+
+    PEGADOS = ("on", "front")  # (lo que vuela alrededor va al final: tiene que conocer todas las caras)
+
+    def _pegados(self, frame, who, tt, fase):
+        """Objetos pegados a un personaje, dibujados junto con él (no en una capa final): así el que está delante
+        los tapa y no atraviesan a nadie. fase «antes» = los que sostiene por detrás; «despues» = el resto."""
+        its = [it for it in getattr(self, "_stage_items", []) if it.get("who") == who and it["mode"] in self.PEGADOS]
+        if its:
+            self.stage_front(frame, its, tt, fase=fase)
+            self._hechos.update(id(it) for it in its if fase != "antes")
+
+    def stage_front(self, layer, items, tt, fase=None):
+        """Lo que va delante o encima de los personajes: cama, bañera, cosas pegadas, moscas, burbujas.
+        fase: None = todo; «antes» = solo los objetos «on» que van detrás del cuerpo; «despues» = los demás."""
         W, H = self.W, self.H
         by = self._base_y()
         for it in items:
             m = it["mode"]
             who = it.get("who")
             if who is not None and who not in self.box:
+                continue
+            if fase == "antes" and m != "on":
                 continue
             zw = self.zd.get(who) if self.mcur is not None else None  # profundidad del personaje (mundo 3D)
             if m == "front":
@@ -1325,15 +1499,43 @@ class Painter:
                     e = prop_img(it["sp"], w=max(16, int(it.get("w", 0.4) * ww)))
                 else:
                     e = emoji(it["em"], max(24, int(it["size"] * hh)))
-                if it.get("rot"):
-                    e = e.rotate(it["rot"] + 3 * math.sin(tt * 3), resample=Image.BICUBIC, expand=True)
                 dx, dy = it["at"]
+                rot = it.get("rot", 0)
+                # un objeto en la mano no atraviesa a otro personaje: si del lado pedido se mete en otro cuerpo,
+                # pasa a la otra mano (espejado)
+                ew0 = e.width
+                for o, ob in getattr(self, "_cajas", {}).items():
+                    if o == who or abs(dx) < 0.15:
+                        continue
+                    ox_ = px + dx * ww
+                    if ob[0] < ox_ + ew0 / 2 and ox_ - ew0 / 2 < ob[2] and ob[1] < top + dy * hh < ob[3]:
+                        ox2 = px - dx * ww
+                        if not (ob[0] < ox2 + ew0 / 2 and ox2 - ew0 / 2 < ob[2]):
+                            dx, rot = -dx, -rot
+                            e = e.transpose(Image.FLIP_LEFT_RIGHT)
+                        break
+                if rot:
+                    e = e.rotate(rot + 3 * math.sin(tt * 3), resample=Image.BICUBIC, expand=True)
                 y = top + dy * hh - (e.height if it.get("anchor") == "bottom" else e.height / 2)
+                # un objeto largo (un mástil, un palo) que cruza el cuerpo va DETRÁS (lo sostiene del otro lado):
+                # automático, o a mano con detras=True / detras=False
+                x0e, x1e = px + dx * ww - e.width / 2, px + dx * ww + e.width / 2
+                bx0, bx1 = px - 0.35 * ww, px + 0.35 * ww
+                ov = max(0.0, min(x1e, bx1) - max(x0e, bx0)) * max(0.0, min(y + e.height, top + hh) - max(y, top + 0.1 * hh))
+                detras = it.get("detras")
+                if detras is None:
+                    detras = e.height > 0.45 * hh and ov > 0.2 * e.width * e.height
+                if os.environ.get("MOTOR_DBG"):
+                    print("on", who, it.get("sp"), "h", e.height, "hh", hh, "ov", round(ov / max(1, e.width * e.height), 2), detras)
+                if fase == "antes" and not detras or fase == "despues" and detras:
+                    continue
                 if zw is not None:  # pegado al personaje: lo tapa lo mismo que lo tapa a él
                     self._put(layer, e, (int(px + dx * ww - e.width / 2), max(0, int(y))), zw)
                 else:
                     layer.alpha_composite(e, (int(px + dx * ww - e.width / 2), max(0, int(y))))
             elif m == "orbit":
+                if fase == "antes":
+                    continue
                 hx, hy = self.heads.get(who, (self.box[who][0], self.box[who][1]))
                 ww = self.box[who][2]
                 n = it.get("n", 3)
@@ -1345,6 +1547,10 @@ class Painter:
                     y = hy - 0.16 * H + 0.25 * r * math.sin(a) + 6 * math.sin(tt * 9 + k)  # por arriba de la cabeza
                     if zw is not None:
                         y = hy - 0.35 * self.box[who][3] + 0.25 * r * math.sin(a) + 6 * math.sin(tt * 9 + k)
+                    f = self._tapa_cara((x - e.width / 2, y - e.height / 2, x + e.width / 2, y + e.height / 2))
+                    if f is not None:  # nunca delante de una cara: pasa por arriba de ella
+                        y = min(y, f[1] - e.height / 2)
+                    if zw is not None:
                         self._put(layer, e, (int(x - e.width / 2), max(0, int(y - e.height / 2))), zw)
                     else:
                         layer.alpha_composite(e, (int(x - e.width / 2), max(0, int(y - e.height / 2))))
@@ -1356,6 +1562,7 @@ class Painter:
                     y = by - ph * H * 0.95
                     sz = int((0.06 + 0.05 * ((k * 7) % 5) / 5) * H)
                     e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
+                    x = self._esquivar_caras(x, y, e.width / 2, e.height / 2)
                     if 0 < y < H:
                         layer.alpha_composite(e, (int(x - e.width / 2), int(y - e.height / 2)))
             elif m == "rain":  # gotas que caen en diagonal
@@ -1370,6 +1577,25 @@ class Painter:
                 if hd:
                     cyc = int(tt / 1.2)
                     self.sparkles(layer, hd, tt - cyc * 1.2, cyc * 7.31 + 1)
+
+    def _esquivar_caras(self, x, y, rx, ry):
+        """Las burbujas que suben se desvían de costado al pasar por una cara (suave: el desvío crece al acercarse
+        a la franja de la cara y se va al dejarla atrás)."""
+        for w in list(self.box):
+            f0, f1, f2, f3 = self.cara(w)
+            m = 1.2 * ry
+            if not (f1 - ry - m < y < f3 + ry + m):
+                continue
+            dy = max(0.0, f1 - ry - y, y - (f3 + ry))
+            k = 1.0 - min(1.0, dy / m)
+            k = k * k * (3 - 2 * k)
+            cxf = (f0 + f2) / 2
+            if x < cxf:
+                need = min(0.0, (f0 - rx) - x)
+            else:
+                need = max(0.0, (f2 + rx) - x)
+            x += need * k
+        return x
 
     def sparkles(self, layer, head, since, seed):
         if since < 0 or since > 1.2:
@@ -1388,6 +1614,8 @@ class Painter:
             r = (0.012 * self.H) * (1 - k) * (0.6 + rng.random())
             if r < 1:
                 continue
+            if self._tapa_cara((x - 2 * r, y - 2 * r, x + 2 * r, y + 2 * r)) is not None:
+                continue  # las chispas nunca tapan una cara
             c = cols[j % len(cols)] + (int(255 * (1 - k)),)
             d.polygon([(x, y - r * 2), (x + r * 0.6, y - r * 0.6), (x + r * 2, y), (x + r * 0.6, y + r * 0.6),
                        (x, y + r * 2), (x - r * 0.6, y + r * 0.6), (x - r * 2, y), (x - r * 0.6, y - r * 0.6)], fill=c)
@@ -1559,6 +1787,7 @@ class Painter:
     def frame(self, fi, hook=None):
         self.variant = {}
         self.mcur = None
+        self._stage_items, self._hechos, self._grounds = [], set(), []
         tt = fi / FPS
         self.now = tt
         W, H = self.W, self.H
@@ -1657,11 +1886,20 @@ class Painter:
             self.variant = {it["who"]: f'{it["who"]}-{it["name"]}' for it in items if it["mode"] == "variant"}
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")
                          and not self.variant.get(it["who"])}
+            self._stage_items, self._hechos = items, set()
+            self._grounds = []
+            if self.mcur is not None:
+                for it in items:
+                    if it["mode"] == "ground":
+                        zg = self._z_ground(it)
+                        if zg is not None:
+                            self._grounds.append((zg, it))
+                self._grounds.sort(key=lambda g: -g[0])
             if items:
                 self.stage_back(layer, items, tt)
             pos = self.draw_cast(layer, sg, fi, tt, speaking)
             if items:
-                self.stage_front(layer, items, tt)
+                self.stage_front(layer, [it for it in items if id(it) not in self._hechos], tt)
             if STYLE2 and ev is not None and ev["text"].strip().endswith("!") and speaking in self.heads:
                 self.sparkles(layer, self.heads[speaking], tt - ev["t"], ev["t"])
             cx, cy, z = self.camera(si, sg, st, tt, ev, speaking)
@@ -1669,6 +1907,8 @@ class Painter:
                 since = tt - ev["t"]
                 if 0 <= since < 0.35:
                     z *= 1 + 0.03 * (1 - since / 0.35)
+            if STYLE2 and self.mcur is None and not sg.get("clip"):
+                cx, cy, z = self.sin_cortes(cx, cy, z, speaking if speaking in self.box else None)
             # paralaje: el fondo se mueve y acerca menos que los personajes (sensación de profundidad)
             zb = 1 + (z - 1) * 0.55
             bx, by = W / 2 + (cx - W / 2) * 0.55, H / 2 + (cy - H / 2) * 0.55

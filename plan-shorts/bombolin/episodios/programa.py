@@ -81,7 +81,12 @@ def story(n):
     return out
 
 
-MUNDO_MODES = ("mundo", "pos", "walk", "cam")
+MUNDO_MODES = ("mundo", "pos", "walk", "cam", "race3d")
+
+
+def pista3d():
+    """¿Ya está renderizado el tema «pista» del mundo 3D (vista general con carriles)?"""
+    return "general" in E.MW.temas_disponibles("pista")
 
 
 def scene_seg(sc, key=None):
@@ -91,13 +96,24 @@ def scene_seg(sc, key=None):
                lines=[(x[0].replace("_", " "), x[1]) for x in lines], idx=0)
     if E.STYLE2 and key in STAGE:
         seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES]
-        if any(it["mode"] == "mundo" for it in STAGE[key]):  # mundo 3D: lugares, caminatas y cámaras (mundo.py)
+        r3 = next((it for it in STAGE[key] if it["mode"] == "race3d"), None)
+        en_pista = r3 is not None and pista3d()
+        if r3 is not None and not en_pista:
+            # todavía no está la pista 3D: queda la carrera de siempre (si la escena trae su dict(mode="race"))
+            seg["stage"] = [it for it in seg["stage"] if not it.get("solo3d")]
+        else:
+            seg["stage"] = [it for it in seg["stage"] if not it.get("solo25d")]
+        if any(it["mode"] == "mundo" for it in STAGE[key]) and (r3 is None or en_pista):
+            # mundo 3D: lugares, caminatas y cámaras (mundo.py)
             seg["mundo"] = {m: [it for it in STAGE[key] if it["mode"] == m] for m in ("pos", "walk", "cam")}
             # objetos que se nombran y tienen que verse (la cámara los incluye en las frases desde su "frm")
             seg["mundo"]["mostrar"] = [it for it in STAGE[key] if it.get("mostrar") and it.get("at") is not None]
             seg["key"] = key
+            if en_pista:  # carrera dentro del mundo: corren por sus carriles de la pista 3D
+                seg["mundo"]["race3d"] = r3
+                seg["theme"] = "pista"
         for it in STAGE[key]:
-            if it["mode"] == "race":  # carrera: pista que se mueve (3d/carrera.py); si no está, la pradera de siempre
+            if it["mode"] == "race" and not en_pista:  # carrera: pista que se mueve (3d/carrera.py); si no está, la pradera de siempre
                 seg["race"] = it
                 if os.path.exists(os.path.join(E.BG3D_DIR or "", "track_near_h.png")):
                     seg["theme"] = "track"

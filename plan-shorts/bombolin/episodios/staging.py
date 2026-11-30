@@ -27,6 +27,13 @@ Mundo 3D (episodios/mundo.py, contrato en mundo3d.md); solo si el tema tiene vis
 - "escondido=True" en "pos" o "walk": está escondido a propósito (detrás de la cama); alcanza con que se le vean
   los ojos y no se lo busca como el que escucha. "solo=True" en "cam": plano de uno solo a propósito.
 
+- "walk" con correr=True: va corriendo (más rápido y con el ciclo de correr si están las capas de costado).
+- "race3d": carrera por los carriles de la pista 3D (tema «pista»); ver mundo3d.md. Si la pista no está, se usa el
+  dict(mode="race") de la escena. "solo3d=True" / "solo25d=True": el objeto va solo en uno de los dos modos.
+- "on" con detras=True (o False): el objeto va detrás del cuerpo (un mástil que sostiene); si no se dice, se decide
+  solo (un objeto largo que cruza el cuerpo va detrás). Los objetos pegados se dibujan con su personaje: el de
+  adelante los tapa, y si atravesarían a otro personaje pasan a la otra mano.
+
 Reglas de puesta en escena en el mundo 3D (el motor elige vista y plano por frase y avisa con «AVISO mundo» lo que
 no puede resolver; auditoria.py los cuenta):
 - Las frases importantes de los personajes chicos (Lula, Zumbi) van en la vista donde estén cerca de la cámara, o
@@ -108,10 +115,10 @@ STAGE = {
              dict(sp="banana", em="🍌", mode="on", who="ZUMBI", at=(0.0, 0.5), w=0.45, rot=-20, frm=2)],
     (4, 2): [dict(mode="race", v=[0.0], lead=dict(ZUMBI=[0.0, 0.32, 0.32, 0.0])),
              dict(sp="start_line", em="🏁", mode="ground", x=0.5, size=0.1),
-             dict(sp="flag", em="🚩", mode="on", who="ABU", at=(0.2, -0.05), w=0.45, rot=10)],
+             dict(sp="flag", em="🚩", mode="on", who="ABU", at=(0.2, -0.05), w=0.45, rot=10, detras=True)],
     (4, 3): [dict(mode="race", v=[0.0, 0.32], lead=dict(TOTO=[0.0, -0.06], ZUMBI=[0.0, 0.06])),
              dict(sp="start_line", em="🏁", mode="ground", x=0.5, size=0.1, world="start"),
-             dict(sp="flag", em="🚩", mode="on", who="ABU", at=(0.2, -0.05), w=0.45, rot=10)],
+             dict(sp="flag", em="🚩", mode="on", who="ABU", at=(0.2, -0.05), w=0.45, rot=10, detras=True)],
     (4, 4): [dict(mode="race", v0=0.35, v=[0.45, 0.35, 0.35], lead={"G:Guepardo": [0.0]}),
              dict(sp="wind", em="💨", mode="sky", x=0.2, y=0.45, size=0.16)],
     (4, 5): [dict(mode="race", v0=0.32, v=[0.32]),

@@ -47,6 +47,7 @@ OBJ_MIN = 0.08  # un objeto que hay que mostrar tiene que medir al menos esto (f
 VIS_MIN = 0.60     # parte de la cara del que habla que tiene que verse (si no, se reencuadra o se cambia de vista)
 MARGEN = 0.08      # margen de seguridad en los bordes del cuadro
 Z_MAX = 1.55       # zoom máximo planeado (con el vaivén queda < 1,6; hasta 1,33 el render de 2560 se ve nítido)
+RADIO = 0.40       # radio de cada personaje en el piso = RADIO × ancho/alto × alto (separación mínima entre ellos)
 EPS_OCL = 0.30   # lo que está apenas delante de los pies (alfombra, zócalo) no tapa: margen en unidades del mundo
 SUAVE_OCL = 0.12  # borde suave de la oclusión (unidades del mundo)
 
@@ -409,7 +410,12 @@ class Escena:
         self.alto, self.vuelo = g.alto, g.vuelo
         # --- vistas por frase: (t desde, vista, transición)
         self.items = items
+        self.carrera = None
+        if cfg.get("race3d"):
+            self._armar_carrera(cfg["race3d"], items, cfg, evs, t0)
         cams = sorted([c for c in cfg.get("cam", [])], key=lambda c: c.get("frm", 0))
+        if self.carrera and not cams:
+            cams = self._cams_carrera(evs, t0)
         self.cam_items = cams
         self.cams = [(t0, "general", "corte")]
         for c in cams:
@@ -440,6 +446,9 @@ class Escena:
             if p.get("escondido"):
                 self.hidden.setdefault(p["who"], []).append([t0, 1e9])
         pos = {w: self._sin_objetos(p, w) for w, p in pos.items()}
+        if self.carrera:  # los corredores arrancan en su carril
+            for w in self.carrera["quien"]:
+                pos[w] = self._en_carril(w, 0.0)
         auto = [w for w in items if w not in pos]
         self._auto_layout(items, pos, auto)
         self.tracks = {}
@@ -448,7 +457,7 @@ class Escena:
         for who in items:
             segs, cur, ecur = [], pos[who], elev0.get(who, 0.0)
             for wk in walks:
-                if wk["who"] != who:
+                if wk["who"] != who or (self.carrera and who in self.carrera["quien"]):
                     continue
                 fr = wk.get("frm", 0)
                 t = (ev_times[fr] if fr < len(ev_times) else None) if fr > 0 else t0 + 0.6
@@ -474,7 +483,7 @@ class Escena:
                 L = [0.0]
                 for a, b in zip(path, path[1:]):
                     L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
-                vel = wk.get("vel", 1.6 * self.alto.get(who.split(":")[0], 1.3))  # en alturas por segundo
+                vel = wk.get("vel", (3.2 if wk.get("correr") else 1.6) * self.alto.get(who.split(":")[0], 1.3))
                 dur = wk.get("dur") or max(0.9, L[-1] / max(0.2, vel))
                 salto = None
                 if ez > ecur and len(L) >= 3:
@@ -486,7 +495,8 @@ class Escena:
                     salto = (tw, hop)
                 elif ez != ecur:
                     dur += 0.35
-                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto))
+                segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto,
+                                 correr=bool(wk.get("correr"))))
                 ecur = ez
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
@@ -1124,9 +1134,231 @@ class Escena:
             last = vn = p["vista"]
         return vn, since, tr
 
+    # ------------------------------------------------------------------ separación entre personajes
+    def radio(self, who):
+        key = who[2:] if who.startswith("G:") else who
+        alto = self.alto.get(key, self.alto.get("TOTO", 1.3) * ALTO_INVITADO(key))
+        return RADIO * ASPECT.get(key, 0.9) * alto
+
     def track(self, who, tt):
+        """Como _track_raw, pero nadie se pisa con nadie: si dos quedan más cerca que la suma de sus radios, se
+        separan (el que camina rodea al que está quieto, corriéndose de costado; el quieto apenas se hace a un
+        lado). Los escondidos a propósito y los corredores entre sí (cada uno en su carril) no cuentan."""
+        if not hasattr(self, "_tc"):
+            self._tc = {}
+        k = round(tt, 4)
+        if k not in self._tc:
+            raw = {w: list(self._track_raw(w, tt)) for w in self.tracks}
+            P = {w: np.array(r[:2], float) for w, r in raw.items()}
+            act = [w for w in raw if not self._escondido(w, tt) and self.elev(w, tt) < 0.05]
+            run = set(self.carrera["quien"]) if self.carrera else set()
+            for _ in range(3):
+                for i, a in enumerate(act):
+                    for b in act[i + 1:]:
+                        if a in run and b in run:
+                            continue
+                        R_ = self.radio(a) + self.radio(b)
+                        dv = P[a] - P[b]
+                        d = float(np.hypot(*dv))
+                        if d >= R_:
+                            continue
+                        if d < 1e-6:  # en el mismo punto: el de la derecha de la lista se corre a la derecha
+                            n, d = np.array([-1.0, 0.0]), 0.0
+                        else:
+                            n = dv / d
+                        falta = R_ - d
+                        wa, wb = raw[a][2], raw[b][2]
+                        ka = 0.5 if abs(wa - wb) < 0.05 else (0.8 if wa > wb else 0.2)
+                        for w, sg, kw in ((a, 1, ka), (b, -1, 1 - ka)):
+                            mv = sg * n * falta * kw
+                            if raw[w][2] > 0.05:  # el que camina además se abre de costado (lo rodea)
+                                dr = np.array(raw[w][3], float)
+                                perp = np.array([-dr[1], dr[0]])
+                                if perp @ (sg * n) < 0:
+                                    perp = -perp
+                                mv = mv + perp * falta * kw * 0.7
+                            q = P[w] + mv
+                            if not self.poly or _inside(tuple(q), self.poly):
+                                P[w] = q
+                            else:  # contra el borde del piso: el otro se corre todo lo que falta
+                                o = b if w == a else a
+                                q2 = P[o] - mv
+                                if not self.poly or _inside(tuple(q2), self.poly):
+                                    P[o] = q2
+            for w in raw:
+                raw[w][0], raw[w][1] = float(P[w][0]), float(P[w][1])
+            if len(self._tc) > 6000:
+                self._tc.clear()
+            self._tc[k] = {w: tuple(r) for w, r in raw.items()}
+        return self._tc[k].get(who, (0.0, 0.0, 0.0, (0.0, 0.0), 0.0))
+
+    def corre(self, who, tt):
+        """¿Va corriendo (y no caminando)? Las caminatas con correr=True y la carrera."""
+        if self.carrera and who in self.carrera["quien"]:
+            return self._vel_carrera(tt) > 0.45 * self.carrera["vmax"]
+        tr = self.tracks.get(who)
+        for s in (tr["segs"] if tr else []):
+            if s["t0"] <= tt < s["t1"]:
+                return s.get("correr", False)
+        return False
+
+    def orientacion(self, who, V, tt):
+        """Hacia dónde se lo ve según cómo se mueve respecto de la cámara de la vista V:
+        ("frente" | "tres4" | "perfil", mira_a_la_derecha). De frente si está quieto o viene hacia la cámara; de
+        perfil si se desplaza de costado; tres cuartos en diagonal y, al arrancar o frenar, como paso intermedio."""
+        x, y, spd, (dx, dy), _ = self.track(who, tt)
+        if spd < 0.12 or not (dx or dy):
+            return "frente", True
+        lat = dx * V.right[0] + dy * V.right[1]
+        prof = dx * V.fwd[0] + dy * V.fwd[1]  # > 0: se aleja de la cámara
+        ang = math.degrees(math.atan2(abs(lat), -prof))  # 0 = hacia la cámara, 90 = de costado, 180 = de espaldas
+        der = lat >= 0
+        if ang < 28:
+            o = "frente"
+        elif ang < 62:
+            o = "tres4"
+        else:
+            o = "perfil"
+        if spd < 0.35 and o == "perfil":
+            o = "tres4"  # arranca o frena: gira pasando por tres cuartos
+        return o, der
+
+    # ------------------------------------------------------------------ carrera en la pista 3D (race3d)
+    def _carriles(self):
+        """Carriles del JSON de las vistas (polilíneas de la largada a la meta, en el piso). Acepta una lista de
+        listas de puntos, una lista de dicts con "puntos" (o "p0"/"p1") o un dict nombre → puntos."""
+        raw = None
+        for v in self.vistas.values():
+            raw = v.cfg.get("carriles")
+            if raw:
+                break
+        if not raw:
+            return []
+        if isinstance(raw, dict):
+            raw = [raw[k] for k in sorted(raw)]
+        out = []
+        for c in raw:
+            if isinstance(c, dict):
+                pts = c.get("puntos") or c.get("pts") or [c.get("p0"), c.get("p1")]
+            else:
+                pts = c
+            pts = [tuple(map(float, p[:2])) for p in pts if p is not None]
+            if len(pts) >= 2:
+                arr = np.array(pts)
+                L = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(arr, axis=0).T))])
+                out.append(dict(p=arr, L=L))
+        return out
+
+    def _armar_carrera(self, rc, items, cfg, evs, t0):
+        """Prepara la carrera: quién corre en qué carril y la distancia recorrida en cada instante (integrando la
+        velocidad de cada frase, en unidades del mundo por segundo, con arranques suaves). La escena recorre el
+        tramo (desde, hasta) del carril (fracciones del largo): la distancia se reescala para terminar justo ahí."""
+        car = self._carriles()
+        if not car:
+            msg = f"AVISO mundo: escena {self.label}: race3d sin «carriles» en las vistas de {self.theme}"
+            self.avisos.append(msg)
+            print(msg, flush=True)
+            return
+        fijos = {p["who"] for p in cfg.get("pos", [])}
+        quien = rc.get("corredores") or [w for w in items if w not in fijos]
+        asig = dict(rc.get("carril", {}))
+        libres = [i for i in range(len(car)) if i not in asig.values()]
+        for w in quien:
+            if w not in asig:
+                asig[w] = libres.pop(0) if libres else len(asig) % len(car)
+        ev_t = [e["t"] for e in evs]
+        t1 = (evs[-1]["t"] + evs[-1].get("dur", 1.0) + 1.0) if evs else t0 + 4.0
+        dt = 1 / 60.0
+        ts = np.arange(t0, t1 + dt, dt)
+        vl = rc.get("v", [4.0])
+        v, vs = rc.get("v0", 0.0), []
+        for t in ts:
+            if "stop_at" in rc:
+                v = rc.get("v0", 4.0) * max(0.0, 1 - (t - t0) / rc["stop_at"])
+            else:
+                li = sum(1 for x in ev_t if x <= t) - 1
+                tgt = rc.get("v0", 0.0) if li < 0 else vl[min(li, len(vl) - 1)]
+                v += (tgt - v) * min(1.0, dt / 0.35)
+            vs.append(v)
+        vs = np.array(vs)
+        s = np.concatenate([[0.0], np.cumsum(vs[:-1] * dt)])
+        L = min(c["L"][-1] for c in car)
+        a, b = rc.get("tramo", (0.0, 1.0))
+        if s[-1] > 1e-6:
+            k = (b - a) * L / s[-1]
+            s, vs = a * L + s * k, vs * k
+        else:
+            s = s + a * L
+        self.carrera = dict(quien=quien, carril=asig, car=car, ts=ts, s=s, v=vs, vmax=max(1e-3, float(vs.max())),
+                            lead=rc.get("lead", {}), ev_t=ev_t, t0=t0, cfg=rc)
+
+    def _idx_carrera(self, tt):
+        c = self.carrera
+        return int(min(len(c["ts"]) - 1, max(0, round((tt - c["t0"]) * 60))))
+
+    def _vel_carrera(self, tt):
+        return float(self.carrera["v"][self._idx_carrera(tt)])
+
+    def _lead(self, who, tt):
+        """Corrimiento (unidades del mundo) del corredor según la frase: se adelanta o se queda atrás (suave)."""
+        c = self.carrera
+        vals = c["lead"].get(who)
+        if not vals:
+            return 0.0
+        mine = [t for t in c["ev_t"] if t <= tt]
+        li, since = len(mine) - 1, (tt - mine[-1]) if mine else 9.0
+        cur = vals[min(max(li, 0), len(vals) - 1)]
+        prev = vals[min(max(li - 1, 0), len(vals) - 1)]
+        k = 1 - (1 - min(1.0, since / 0.8)) ** 3
+        return prev + (cur - prev) * k
+
+    def _en_carril(self, who, s):
+        c = self.carrera
+        car = c["car"][c["carril"][who] % len(c["car"])]
+        s = max(0.0, min(float(car["L"][-1]), s))
+        j = min(len(car["L"]) - 2, int(np.searchsorted(car["L"], s, side="right") - 1))
+        seg = max(1e-9, car["L"][j + 1] - car["L"][j])
+        q = car["p"][j] + (car["p"][j + 1] - car["p"][j]) * (s - car["L"][j]) / seg
+        return float(q[0]), float(q[1])
+
+    def _pos_carrera(self, who, tt):
+        c = self.carrera
+        i = self._idx_carrera(tt)
+        s = float(c["s"][i]) + self._lead(who, tt)
+        car = c["car"][c["carril"][who] % len(c["car"])]
+        x, y = self._en_carril(who, s)
+        j = min(len(car["L"]) - 2, int(np.searchsorted(car["L"], max(0.0, s), side="right") - 1))
+        dv = car["p"][j + 1] - car["p"][j]
+        dv = dv / max(1e-9, float(np.hypot(*dv)))
+        spd = min(1.0, float(c["v"][i]) / c["vmax"])
+        return x, y, spd, (float(dv[0]), float(dv[1])), s
+
+    def _cams_carrera(self, evs, t0):
+        """Cámaras automáticas de la carrera, frase por frase según por dónde van: largada al principio del carril,
+        llegada al final, y en el medio se alterna la lateral cercana con la general y los costados."""
+        c = self.carrera
+        L = min(k["L"][-1] for k in c["car"])
+        medio = [v for v in ("lateral_cerca", "general", "izq", "lateral_cerca", "der") if v in self.vistas]
+        out, prev, n = [], None, 0
+        for k, e in enumerate(evs):
+            s = float(c["s"][self._idx_carrera(e["t"] + 0.5 * e.get("dur", 1.0))]) / max(1e-6, L)
+            if s < 0.2 and "largada" in self.vistas:
+                vn = "largada"
+            elif s > 0.8 and "llegada" in self.vistas:
+                vn = "llegada"
+            else:
+                vn = medio[n % len(medio)] if medio else "general"
+                n += 1
+            if vn != prev:
+                out.append(dict(mode="cam", vista=vn, frm=k, trans="corte"))
+                prev = vn
+        return out
+
+    def _track_raw(self, who, tt):
         """(x, y, velocidad 0..1, dirección (dx, dy) en el mundo, distancia recorrida). Quieto, la dirección es la
         de la última caminata (para que siga mirando hacia donde fue); (0, 0) si nunca caminó."""
+        if self.carrera and who in self.carrera["quien"]:
+            return self._pos_carrera(who, tt)
         tr = self.tracks.get(who)
         if tr is None:
             return 0.0, 0.0, 0.0, (0.0, 0.0), 0.0
