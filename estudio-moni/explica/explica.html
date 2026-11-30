@@ -106,7 +106,7 @@ function sceneAt(t) { let s = TL.scenes[0]; for (const x of TL.scenes) { if (x.s
 function html(v) {
   const k = v.tipo, src = v.fuente ? `<div class="src">${esc(v.fuente)}</div>` : '';
   if (k === 'numero') return `<div class="v"><div class="num" data-n></div><div class="lab">${esc(v.label)}</div></div>${src}`;
-  if (k === 'titulo') return `<div class="v"><div class="kicker">${esc(v.kicker)}</div><div class="huge">${esc(v.texto)}</div>${v.marca ? `<div class="mark" data-late>${esc(v.marca)}</div>` : ''}</div>`;
+  if (k === 'titulo') return `<div class="v"><div class="kicker">${esc(v.kicker)}</div><div class="huge" style="font-size:${Math.min(VERT ? 118 : 170, Math.floor((VERT ? 1900 : 2900) / Math.max(10, v.texto.length)))}px">${esc(v.texto)}</div>${v.marca ? `<div class="mark" data-late>${esc(v.marca)}</div>` : ''}</div>`;
   if (k === 'pregunta') return `<div class="v"><div class="q">?</div><div class="qt">${esc(v.texto)}</div>${v.sub ? `<div class="qs" data-late>${esc(v.sub)}</div>` : ''}</div>`;
   if (k === 'calc') return `<div class="v"><div class="calc">${v.filas.map((r, i) => `<div class="row" data-step="${i}">${esc(r[0])}</div>`).join('')}<hr data-step="${v.filas.length}"><div class="res" data-step="${v.filas.length}" data-focus>${esc(v.res)}</div></div>${v.nota ? `<div class="note">${esc(v.nota)}</div>` : ''}</div>${src}`;
   if (k === 'barras') { const mx = Math.max(...v.items.map(i => i[1]));
