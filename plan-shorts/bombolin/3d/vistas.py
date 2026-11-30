@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room bath meadow night show snow (show = escenario con telón, tarima y foco).
+Temas: room bath meadow night show snow pista (show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -521,15 +521,30 @@ def snow_extra():
         v.co.z = loma_z(x, y) - 0.25 * min(1.0, max(0.0, (math.hypot(x - cx, y - cy) - 4.5) / 2.5))
     bpy.ops.object.shade_smooth()
     g.data.materials.append(W)
-    # huellas de trineo bajando hacia abajo_loma
-    TR = mat("sledtrack", (205, 222, 250), 0.6)
+    # el piso con menos relieve (los pies del motor van a z = 0: con bultos de ±17 cm se hundían o flotaban)
+    for o in bpy.data.objects:
+        for md in getattr(o, "modifiers", []):
+            if md.type == "DISPLACE" and md.strength > 0.3:
+                md.strength = 0.14
+    # huellas de trineo bajando hacia abajo_loma: dos cintas lisas apoyadas sobre la loma (antes eran bolitas)
+    TR = mat("sledtrack", (200, 218, 250), 0.6)
     (bx, by) = (5.2, 3.2)
     for off in (-0.32, 0.32):
-        for k in range(40):
-            t = k / 39
+        verts, faces, n = [], [], 60
+        for k in range(n):
+            t = k / (n - 1)
             x = cx + (bx - cx) * t + off * 0.78
             y = cy + (by - cy) * t - off * 0.62
-            o = sph((x, y, loma_z(x, y) + 0.005), (0.09, 0.09, 0.02), TR, seg=10)
+            for s in (-1, 1):
+                px, py = x + s * 0.07 * 0.78, y - s * 0.07 * 0.62
+                verts.append((px, py, loma_z(px, py) + 0.012))
+            if k:
+                faces.append([2 * k - 2, 2 * k - 1, 2 * k + 1, 2 * k])
+        me = bpy.data.meshes.new("sledtrack")
+        me.from_pydata(verts, [], faces)
+        o = bpy.data.objects.new("sledtrack", me)
+        bpy.context.scene.collection.objects.link(o)
+        o.data.materials.append(TR)
     # banderita roja arriba de la loma
     fx, fy = cx + 0.9, cy + 0.8
     fz = loma_z(fx, fy)
@@ -774,6 +789,8 @@ TEMAS["snow"] = dict(
         "der": dict(loc=(-4.0, -8.5, 2.4), target=(8.5, 8.0, 1.3), lens=32),
         # la loma del trineo de cerca (con el laguito y el tobogán de los pingüinos atrás)
         "detalle": dict(loc=(1.8, -1.2, 2.3), target=(7.8, 7.4, 1.2), lens=32),
+        # el lago congelado con los pingüinos y su tobogán de hielo, de cerca (la escena de los pingüinos)
+        "lago": dict(loc=(1.2, 3.4, 2.3), target=(7.6, 12.6, 0.8), lens=30),
     },
     caminable=R((-14, -6), (14, -6), (14, 20), (-14, 20)),
     # la loma es caminable: la altura del piso ahí es «relieve» (campana de Gauss); los lugares sobre ella traen lugares_z
@@ -791,13 +808,68 @@ TEMAS["snow"] = dict(
     lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.2, 0.2), "derecha": (3.5, 0.5), "fondo": (0.8, 12.5),
              "arriba_loma": (7.8, 6.6), "mitad_loma": (6.5, 4.9), "abajo_loma": (5.2, 3.2), "muneco": (2.6, 5.4),
              "lago": (8.0, 11.9), "orilla_lago": (5.6, 10.3), "iglu": (-6.5, 8.0), "trineo": (-3.5, 2.4),
-             "casita_pajaros": (-3.6, 5.6), "detras_monton": (6.9, 3.2), "tobogan": (8.6, 10.6)},
-    lugares_z={"arriba_loma": round(1.6, 3), "mitad_loma": 0.0, "abajo_loma": 0.0, "lago": 0.1},
+             "casita_pajaros": (-3.6, 5.6), "detras_monton": (6.9, 3.2), "tobogan": (8.6, 10.6),
+             # para «Nieve: Bombolín conoce a los pingüinos»: la fila para esperar el turno del trineo (al pie de la
+             # loma), el pingüino que habla (delante del lago, sin taparse con los pingüinos de adorno), la ronda del
+             # «abrazo de pingüino» y el hielo del lago
+             "fila_1": (4.1, 2.3), "fila_2": (2.6, 1.6), "fila_3": (1.1, 0.9),
+             "pinguino": (4.2, 9.6), "pinguinos": (4.2, 9.6), "junto_pinguino": (2.6, 9.0),
+             "ronda": (0.6, 4.6), "hielo": (6.4, 12.0), "junto_iglu": (-4.2, 8.6)},
+    lugares_z={"arriba_loma": round(1.6, 3), "mitad_loma": 0.0, "abajo_loma": 0.0, "lago": 0.1, "hielo": 0.1},
 )
 for _k in ("arriba_loma", "mitad_loma", "abajo_loma", "detras_monton"):
     TEMAS["snow"]["lugares_z"][_k] = round(loma_z(*TEMAS["snow"]["lugares"][_k]), 3)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
+
+
+def _pista_cfg():
+    """Pista de carrera recta (3d/pista.py): largada en x = -24, meta en x = +24, 5 carriles a lo largo de X."""
+    import pista as P
+    cy = P.CARRILES_Y
+    lug = {"centro": (0.0, 0.0), "largada": (P.LARGADA_X - 0.8, 0.0), "meta": (P.META_X, 0.0),
+           "despues_meta": (P.META_X + 3.0, 0.0), "antes_meta": (P.META_X - 4.0, 0.0), "mitad": (0.0, 0.0)}
+    for k, y in enumerate(cy, 1):
+        lug[f"largada_{k}"] = (P.LARGADA_X - 0.8, y)  # parados detrás de la línea, sobre el círculo de su carril
+        lug[f"meta_{k}"] = (P.META_X, y)
+        lug[f"despues_meta_{k}"] = (P.META_X + 3.0, y)
+        lug[f"centro_{k}"] = (0.0, y)
+    # al costado de la pista, para los que miran (Abu Tortu, el que da la largada): fuera de los carriles
+    lug.update({"costado_largada": (P.LARGADA_X + 1.5, -5.6), "costado_meta": (P.META_X - 2.0, -6.4),
+                "costado_centro": (0.0, -5.6), "tribuna_meta": (P.META_X - 2.0, 6.0)})
+    return dict(
+        build=lambda: P.pista_build(), sun="meadow", near=0.1, far=160.0,
+        vistas={
+            # de costado, como la carrera de hoy, centrada en la mitad de la pista (unos 15 m de ancho en el carril 3)
+            "general": dict(loc=(0.0, -13.0, 2.8), target=(0.0, 0.0, 0.9), lens=32),
+            # desde atrás y un poco arriba de la línea de largada, mirando hacia la meta
+            "largada": dict(loc=(P.LARGADA_X - 9.5, 0.0, 3.4), target=(P.LARGADA_X + 14.0, 0.0, 0.7), lens=30, dmax=45.0),
+            # de frente, desde detrás del arco de llegada: se ven venir los corredores por debajo del cartel
+            "llegada": dict(loc=(P.META_X + 11.0, 0.0, 2.2), target=(P.META_X - 12.0, 0.0, 1.5), lens=30, dmax=45.0),
+            # de costado y de cerca, cámara baja (primeros planos corriendo), cerca de la meta
+            "lateral_cerca": dict(loc=(8.0, -9.4, 1.35), target=(8.0, 0.0, 1.05), lens=32),
+            # 3/4 desde adelante: la izquierda (la largada) y la derecha (la meta)
+            "izq": dict(loc=(4.0, -13.5, 3.2), target=(-14.0, 2.0, 0.9), lens=32),
+            "der": dict(loc=(-4.0, -13.5, 3.2), target=(14.0, 2.0, 0.9), lens=32),
+            # tira ancha de costado para seguir a los que corren de punta a punta (ver mundo3d.md, «Pista de carrera»):
+            # 10240 x 1440, cámara lejos (60 m) con lente larga: poca deformación en los bordes
+            "seguimiento": dict(loc=(0.0, -60.0, 7.0), target=(0.0, 0.0, 0.9), lens=42.7, res=(10240, 1440), dmax=80.0),
+        },
+        caminable=R((-34, -5.0), (34, -5.0), (34, 5.0), (-34, 5.0)),
+        obstaculos=[dict(c=[P.META_X, s * P.POSTE_META_Y], r=0.45, nombre="poste de la meta") for s in (-1, 1)]
+                   + [dict(c=[P.LARGADA_X, s * P.POSTE_LARGADA_Y], r=0.35, nombre="poste de la largada") for s in (-1, 1)]
+                   + [dict(c=[P.META_X + 1.2, s * (P.POSTE_META_Y + 1.0)], r=0.2, nombre="bandera a cuadros") for s in (-1, 1)]
+                   + [dict(rect=[-44, P.CERCA_Y - 0.25, 44, P.CERCA_Y + 0.25], nombre="cerca", alto=1.3)],
+        lugares=lug,
+        # datos propios de la pista (además del contrato)
+        extra_json={"carriles": [[[-28.0, y], [30.0, y]] for y in cy],
+                    "carriles_y": cy, "ancho_carril": P.CARRIL_W, "largada_x": P.LARGADA_X, "meta_x": P.META_X,
+                    "sentido": [1.0, 0.0], "cartel_meta_z": 3.85,
+                    "nota": "carril 1 = el más cercano a la cámara de costado (y = -3,6); se corre hacia +x"},
+    )
+
+
+TEMAS["pista"] = _pista_cfg()
 
 
 # ------------------------------------------------------------------ render
@@ -835,7 +907,8 @@ def write_depth(exr, path, near, far):
 
 
 def render_view(tema, vista, cfg, vc, base):
-    sc = S.reset(W, H)
+    rw, rh = vc.get("res", (2560, 1440))
+    sc = S.reset(rw * W // 2560, rh * H // 1440)
     sc.eevee.taa_render_samples = 1 if PREVIEW else SAMPLES
     S.camera(sc, False)
     cam = sc.camera
@@ -864,16 +937,17 @@ def render_view(tema, vista, cfg, vc, base):
 
 def view_json(tema, vista, cfg, vc):
     rot = look_euler(vc["loc"], vc["target"])
-    cam = Cam(vc["loc"], rot, vc.get("lens", LENS), 2560, 1440)
+    RW, RH = vc.get("res", (2560, 1440))
+    cam = Cam(vc["loc"], rot, vc.get("lens", LENS), RW, RH)
     alto, vuelo, _ = heights(0.0)
     hp = alto["PIPO"]
     poly = [tuple(p) for p in cfg["caminable"]]
     # zona del piso donde un personaje entero entra en cuadro: pies arriba de 0,97 H, cabeza abajo de 0,03 H,
     # dentro de los costados (6 %) y no más lejos que 60 % del far (o 22 m afuera) para que no quede diminuto
     mw = 0.06 * 2560
-    dmax = min(cfg["far"] * 0.6, 24.0)
-    for hp_ in [cam.halfplane("v<=", 0.97 * 1440), cam.halfplane("v>=", 0.03 * 1440, height=hp),
-                cam.halfplane("u>=", mw), cam.halfplane("u<=", 2560 - mw), cam.halfplane("d<=", dmax),
+    dmax = vc.get("dmax", min(cfg["far"] * 0.6, 24.0))
+    for hp_ in [cam.halfplane("v<=", 0.97 * RH), cam.halfplane("v>=", 0.03 * RH, height=hp),
+                cam.halfplane("u>=", mw), cam.halfplane("u<=", RW - mw), cam.halfplane("d<=", dmax),
                 cam.halfplane("d<=", 1e9)]:
         poly = clip(poly, hp_)
     lug = {k: [float(x), float(y)] for k, (x, y) in cfg["lugares"].items()}
@@ -884,9 +958,9 @@ def view_json(tema, vista, cfg, vc):
             return len(poly) > 2 and inside(poly, p)
         u0, v0, d0 = cam.project((p[0], p[1], lz[k]))
         u1, v1, _ = cam.project((p[0], p[1], lz[k] + hp))
-        return d0 > 0.5 and mw <= u0 <= 2560 - mw and 0 <= v1 and v0 <= 1440
+        return d0 > 0.5 and mw <= u0 <= RW - mw and 0 <= v1 and v0 <= RH
     vis = [k for k, p in lug.items() if en_cuadro(k, p)]
-    return {"tema": tema, "vista": vista, "res": [2560, 1440],
+    out = {"tema": tema, "vista": vista, "res": [RW, RH],
             "camara": {"loc": [float(v) for v in vc["loc"]], "rot_euler": [round(v, 6) for v in rot],
                        "lens_mm": float(vc.get("lens", LENS)), "sensor_w_mm": SENSOR, "shift": [0.0, 0.0],
                        "target": [float(v) for v in vc["target"]]},
@@ -896,6 +970,8 @@ def view_json(tema, vista, cfg, vc):
             "lugares": lug, "lugares_visibles": vis, "lugares_z": cfg.get("lugares_z", {}), "relieve": cfg.get("relieve", []),
             "obstaculos": cfg.get("obstaculos", []),
             "alto_personajes": alto, "vuelo": vuelo}
+    out.update(cfg.get("extra_json", {}))
+    return out
 
 
 # ------------------------------------------------------------------ hoja de control
@@ -929,8 +1005,10 @@ def hoja(tema, cfg, nombres):
         col = Image.open(base + ".png").convert("RGBA")
         bgc = Image.new("RGBA", col.size, (25, 35, 95, 255) if tema == "night" else (150, 200, 250, 255))  # cielo de prueba
         bgc.alpha_composite(col)
-        col = bgc.convert("RGB").resize((TW, TH), Image.LANCZOS)
-        cam = Cam(js["camara"]["loc"], js["camara"]["rot_euler"], js["camara"]["lens_mm"], TW, TH)
+        rw, rh = js["res"]
+        tw, th = (TW, TH) if rw * 9 == rh * 16 else (2 * TW + 10, int((2 * TW + 10) * rh / rw))  # vistas anchas: a lo ancho
+        col = bgc.convert("RGB").resize((tw, th), Image.LANCZOS)
+        cam = Cam(js["camara"]["loc"], js["camara"]["rot_euler"], js["camara"]["lens_mm"], tw, th)
         dc = ImageDraw.Draw(col, "RGBA")
         poly = js["caminable"]
         if len(poly) > 2:
@@ -941,7 +1019,7 @@ def hoja(tema, cfg, nombres):
         for k, (x, y) in js["lugares"].items():
             z0 = js["piso_z"] + js.get("lugares_z", {}).get(k, 0.0)
             u, vv, dd = cam.project((x, y, z0))
-            if dd <= 0.2 or not (-50 < u < TW + 50 and -50 < vv < TH + 50):
+            if dd <= 0.2 or not (-50 < u < tw + 50 and -50 < vv < th + 50):
                 continue
             ut, vt, _ = cam.project((x, y, z0 + hp))
             dc.line([(u, vv), (ut, vt)], fill=(255, 60, 60, 200), width=3)  # alto de Bombolín en ese lugar
@@ -953,8 +1031,12 @@ def hoja(tema, cfg, nombres):
         t = np.clip(dep / 30.0, 0, 1) ** 0.6
         img = turbo(t)
         img[z >= 0.99999] = (20, 20, 20)
-        zi = Image.fromarray(img).resize((TW, TH), Image.NEAREST)
-        sheet.paste(zi, (TW + 20, y0))
+        if tw == TW:
+            zi = Image.fromarray(img).resize((TW, TH), Image.NEAREST)
+            sheet.paste(zi, (TW + 20, y0))
+        else:  # vista ancha: la profundidad va debajo del color
+            zi = Image.fromarray(img).resize((tw, th), Image.NEAREST)
+            sheet.paste(zi, (10, y0 + th + 4))
         d.text((10, y0 + TH + 4), f"{v}  cam {js['camara']['loc']} -> {js['camara']['target']}  lente {js['camara']['lens_mm']:g}  "
                f"PIPO {hp:.2f} m   |   profundidad: azul cerca, rojo lejos, gris = cielo (0-30 m)", fill=(230, 230, 230), font=font)
         d.text((10, y0 + TH + 28), f"visibles: {', '.join(js['lugares_visibles'])}", fill=(200, 220, 200), font=font)

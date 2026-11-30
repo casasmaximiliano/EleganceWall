@@ -48,9 +48,124 @@ lavabo, la laguna). Temas en orden: `room`, `bath`, `meadow`; después `night`, 
 - `dict(mode="cam", vista="izq", frm=2)`: desde la frase `frm` se ve desde esa vista (corte con la transición
   de círculo o corte directo); dentro de cada vista sigue el movimiento suave y los planos general/medio/primer plano.
 
+## Personajes de costado, traspasos y bordes (desde el 30/11)
+
+- **Orientación** (`rig.py` `Orient`, `mundo.Escena.orientacion`, `episode.Painter._orient`): si existe
+  `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/rig.json` (`orient` = `perfil` | `tres4`, mirando a la DERECHA; a la izquierda
+  se espeja), el personaje se dibuja de costado: de perfil cuando se desplaza de costado respecto de la cámara, de
+  tres cuartos en diagonal (y como paso intermedio al arrancar y al frenar), y de frente quieto o viniendo hacia la
+  cámara. Capas: `body_m{m}_c{c}.png` (o `body.png` + `head_m{m}_c{c}.png`), `legs_caminar_{0..7}.png`,
+  `legs_correr_{0..7}.png`, brazos y alas con pivote. `rig.json` como el de frente + `"ciclos"`
+  (`{"caminar": {"n": 8, "zancada": px}, "correr": {...}}`; zancada = lo que avanza el cuerpo en un ciclo, en px del
+  lienzo de 900), `"pies_y"` (px), `"adelante"`; opcionales `"centro_x"` y `"escala"`. Mismo lienzo y escala que las
+  capas de frente. El cuadro de piernas sale de la distancia recorrida / zancada (no patina) y la boca sigue
+  moviéndose. En la carrera 2.5D (`race`) corren de perfil hacia la derecha. Sin esas capas, todo queda como antes.
+- **Separación mínima** (`Escena.track`): nadie se pisa. Radio de cada uno = `RADIO` × ancho/alto × alto; el que
+  camina rodea al que está quieto. No cuenta para los escondidos ni para los que están dentro de la bañera.
+- **Objetos pegados** (`on`, `front`): se dibujan junto con su personaje (el de adelante los tapa). Un objeto largo
+  que cruza el cuerpo (un mástil) va detrás: automático o con `detras=True` / `detras=False`. Si del lado pedido se
+  mete en otro personaje, pasa a la otra mano.
+- **Objetos del piso** (`ground`) en el mundo 3D: se intercalan por profundidad con los personajes.
+- **Burbujas, moscas y chispas**: esquivan las caras (las burbujas se desvían de costado; las moscas pasan por arriba).
+- **Bordes**: fuera del mundo 3D (carrera 2.5D y escenas de siempre) la cámara se corre o abre el plano hasta que
+  ninguna cara quede cortada (`Painter.sin_cortes`) y, con el plano abierto, el personaje se corre adentro o del todo
+  afuera (`_dentro_o_fuera`).
+
+## Carrera en la pista 3D (`race3d`)
+
+Tema `pista` (agente de escenarios): vistas `general`, `largada`, `llegada`, `lateral_cerca`, `izq`, `der` y en el
+JSON `"carriles"`: polilíneas en el piso de la largada a la meta (lista de listas de `[x, y]`, o dicts con
+`"puntos"`, o `{"1": [...], ...}`), y lugares `largada` y `meta`.
+
+```python
+(4, 3): [dict(mode="mundo"),
+         dict(mode="race3d", v=[0.0, 4.0], v0=0.0, tramo=(0.0, 0.3),
+              corredores=["PIPO", "TOTO", "ZUMBI"], carril={"PIPO": 1},
+              lead={"TOTO": [0.0, -0.8]}),
+         dict(mode="pos", who="ABU", at="meta"),
+         dict(sp="finish", em="🏁", mode="ground", at="meta", alto=2.2, solo3d=True),
+         dict(mode="race", v=[0.0, 0.32]),                       # respaldo 2.5D mientras no esté la pista
+         dict(sp="start_line", em="🏁", mode="ground", x=0.5, size=0.1, world="start", solo25d=True)]
+```
+
+- `v`: velocidad de cada frase (unidades del mundo por segundo; con arranques suaves), `v0` la inicial,
+  `stop_at` (segundos) frena hasta parar. `tramo=(desde, hasta)`: parte del carril (fracciones del largo) que
+  recorre la escena; la distancia se reescala para terminar justo ahí (las escenas de una carrera se encadenan:
+  0–0,3, 0,3–0,7, 0,7–1).
+- `corredores` (por defecto, todos los que no tienen `pos`), `carril` (por defecto, en orden), `lead` (corrimiento
+  en unidades del mundo por frase: se adelanta o se queda atrás).
+- Cámara: si la escena no trae `cam`, se elige sola por frase según por dónde van (largada al principio, llegada al
+  final, en el medio lateral cercana, general y costados); el que habla corriendo va con plano de seguimiento.
+- La meta y la línea de largada van como objetos `ground` con `at="meta"` / `at="largada"` (con profundidad).
+- Respaldo: si la pista todavía no está renderizada, la escena usa su `dict(mode="race")` de siempre.
+  `solo3d=True` / `solo25d=True` marcan los objetos que van solo en uno de los dos modos.
+- En pantalla, de perfil y con el ciclo de correr (si están las capas).
+
 ## Equipo
 
 - Agente de escenarios (`3d/vistas.py`): vistas, profundidad, JSON y lugares.
 - Agente de motor (`episodios/mundo.py` + `episode.py`): proyección, tamaño por distancia, oclusión por
   profundidad, caminatas, orden de dibujo, cámaras por frase; compatible con todo lo anterior.
 - Agente de control de calidad: revisa hojas de cada vista y cuadros de prueba, aprueba o devuelve a corregir.
+
+## Nieve (tema `snow`, para «¡Nieve! Bombolín conoce a los pingüinos»)
+
+Vistas: `general` (la misma cámara de siempre), `izq` (iglú, cerca, casita de pájaros y trineo), `der` (loma del
+trineo y lago), `detalle` (la loma del trineo de cerca) y `lago` (el lago congelado con los pingüinos y el tobogán).
+La loma es una campana (`relieve` en el JSON); los lugares sobre ella traen su altura en `lugares_z` (arriba_loma 1,6).
+El motor todavía no lee `relieve`: para subir a la loma hay que caminar a `arriba_loma` (sube con un saltito, como a la
+bañera); no dejar a nadie parado sobre la falda de la loma con altura 0 porque queda hundido.
+Lugares para la historia: `trineo`, `fila_1..3` (la fila para esperar el turno, al pie de la loma), `abajo_loma`,
+`mitad_loma`, `arriba_loma`, `pinguino`/`pinguinos` (donde se para el pingüino que habla, delante del lago, sin
+taparse con los pingüinos de adorno), `junto_pinguino`, `ronda` (el «abrazo de pingüino», en el medio y bien visible),
+`hielo` y `lago` (sobre el hielo, z 0,1), `orilla_lago`, `iglu`, `junto_iglu`, `casita_pajaros`, `detras_monton`
+(escondido a propósito), `centro`, `frente`, `izquierda`, `derecha`, `fondo`.
+
+## Pista de carrera (tema `pista`)
+
+Reemplaza a las dos capas planas de `3d/carrera.py` (modo «race»). Modelo en `3d/pista.py`, vistas en `3d/vistas.py`.
+
+**Medidas.** La pista corre a lo largo del eje X, hacia +x. Largada en x = -24 (línea blanca y círculos de color de
+cada carril en x = -25), meta en x = +24 (línea a cuadros): 48 m de carrera. La tierra sigue de -44 a +44 y las puntas
+se cierran con árboles y lomas, así nunca se ve el fin del mundo. 5 carriles de 1,8 m: carril 1 en y = -3,6 (el más
+cercano a la cámara de costado) … carril 5 en y = +3,6. Bombolín mide 1,78, así que dos corredores en carriles vecinos
+no se pisan nunca.
+
+**Objetos con profundidad y fuera de los carriles.** Los postes de la largada (y = ±5,4) y del arco de llegada
+(y = ±5,7, a rayas rojas y blancas, con globos) están afuera de la tierra; el cartel a cuadros de la meta pasa por arriba
+a 3,85–4,75 m (más alto que todos, también Lula y Zumbi volando). La cerca blanca y los mástiles con banderines van del
+lado de atrás (y = +7); del lado de la cámara de costado no hay cerca (taparía los pies): solo flores bajas lejos.
+Ya no hace falta poner la meta como objeto suelto: está en el escenario y el motor la tapa bien por profundidad.
+
+**JSON** (además del contrato): `"carriles"`: una línea [[x0, y0], [x1, y1]] por carril (de x = -28 a x = +30),
+`"carriles_y"`, `"ancho_carril"`, `"largada_x"`, `"meta_x"`, `"sentido"` ([1, 0]: se corre hacia +x) y
+`"cartel_meta_z"`. Lugares: `largada_1..5` (sobre el círculo de cada carril, detrás de la línea), `largada`,
+`meta_1..5`, `meta`, `antes_meta`, `despues_meta`, `despues_meta_1..5`, `centro`, `centro_1..5`, `mitad`, y para
+los que miran desde afuera (Abu Tortu, el que da la largada): `costado_largada`, `costado_centro`, `costado_meta`,
+`tribuna_meta` (estos están fuera del caminable, que es solo la tierra de x = -34 a 34).
+
+**Vistas.**
+- `general`: de costado, centrada en la mitad (x = 0); en el carril 3 entran unos 15 m de pista.
+- `largada`: desde atrás y un poco arriba de la línea de largada, mirando hacia la meta (se ve el arco al fondo).
+  Los corredores se ven DE ESPALDA: hacen falta poses de espalda (o de 3/4 de atrás) de cada personaje.
+- `llegada`: de frente, desde detrás del arco de llegada; los corredores vienen hacia la cámara por debajo del cartel.
+  Hacen falta poses de frente corriendo (las de hoy sirven para el que llega).
+- `lateral_cerca`: de costado, cámara baja y cerca, en x = 8 (primeros planos corriendo, perfil).
+- `izq` / `der`: de 3/4 desde adelante; la izquierda muestra la largada y la derecha la meta.
+- `seguimiento`: tira ancha de costado de **10240 x 1440** (`res` en el JSON) con la cámara a 60 m y lente larga
+  (42,7 mm sobre 36 mm de sensor a lo ancho de los 10240 px): cubre los ~50 m de la pista entera con poca deformación
+  en los bordes, y Bombolín mide ~360 px (25 % del alto) en cualquier carril.
+
+**Cómo seguir a alguien que corre 40 m (motor).** La `general` no alcanza (15 m). Para seguir a un corredor se usa
+`seguimiento`: en cada cuadro se recorta una ventana de 2560 x 1440 de la tira, centrada en el corredor (con suavizado
+y adelantando un poco la ventana hacia donde corre), y se limita a [0, 10240 - 2560]. Recortar una ventana corrida
+`ox` píxeles es exactamente una cámara con el mismo lugar y giro y un corrimiento de lente: para proyectar un punto se
+usa la cámara del JSON con el ancho completo (f = lens/sensor·10240) y después u_ventana = u - ox. Profundidad y
+oclusión, igual que siempre (la `_z.png` también mide 10240 de ancho). Los planos medio y primer plano se recortan
+dentro de esa ventana. Como el fondo está quieto y la ventana se mueve, el paralaje entre la pista, los árboles y las
+lomas sale solo (la tira tiene perspectiva real). Para los primeros planos corriendo, mejor cortar a `lateral_cerca`
+cuando el corredor pasa por x ≈ 8, y a `llegada` en los últimos metros.
+
+**Personajes que corren.** El piso ya no se mueve: los personajes avanzan de verdad por su carril (x crece con el
+tiempo) y la cámara los sigue. En las vistas de costado van de perfil mirando a +x (a la derecha de la pantalla); en
+`largada`, de espalda; en `llegada`, de frente. `carrera.py` queda para los videos viejos.
