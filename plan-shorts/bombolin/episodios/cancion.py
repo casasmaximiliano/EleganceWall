@@ -4,7 +4,15 @@ La canción se genera aparte (ElevenLabs Music, con plan de composición en JSON
 Este script arma las escenas siguiendo las secciones, hace bailar a los personajes al ritmo y muestra la letra.
 
 Uso: python3 cancion.py ID SALIDA.mp4 [--vertical] [--desde S --hasta S]   (ID = carpeta en canciones/: plic, correr)
-Variables: las mismas del programa (BOMBOLIN_ESTILO=2, BOMBOLIN_SPRITES3D, BOMBOLIN_BG3D, BOMBOLIN_OBJ3D).
+Variables: las mismas del programa (BOMBOLIN_ESTILO=2, BOMBOLIN_SPRITES3D, BOMBOLIN_BG3D, BOMBOLIN_OBJ3D,
+BOMBOLIN_VISTAS y BOMBOLIN_RIG para el mundo 3D).
+
+Montaje (1/12): si la canción trae «apertura» en SONGS (lista de secciones), el video arranca con esas secciones
+(p. ej. el primer estribillo, con los personajes corriendo) y después va la canción entera desde el principio; con
+--vertical y «short», el short es solo esas secciones (p. ej. estribillos y final, menos de 60 s). La letra karaoke
+usa los tiempos de cada palabra en las dos partes (montaje()). --orden original lo desactiva.
+Escenas en el mundo 3D: dict(mode="mundo", tema="pista") + race3d/pos/cam como en staging.py (ver _escena()).
+Pruebas: --res 960x540 --cuadros 0.5,4,10 SALIDA_CARPETA guarda PNG sueltos e imprime la vista de cada frase.
 """
 import argparse
 import json
@@ -93,10 +101,11 @@ def para_vertical(segs):
             cams.append(c)
         mu["cam"] = cams
         if any(c["vista"] == "llegada" for c in cams):
+            elenco = sg.get("vert_elenco") or _LLEGADA_V
             # de frente en la llegada no entran cinco en el plano angosto (el motor se iba a la meta de 3/4, de lejos):
             # quedan Bombolín en el medio, Toto y Zumbi
-            fuera = [w for w in sg["chars"] if w not in _LLEGADA_V]
-            sg["chars"] = [w for w in sg["chars"] if w in _LLEGADA_V]
+            fuera = [w for w in sg["chars"] if w not in elenco]
+            sg["chars"] = [w for w in sg["chars"] if w in elenco]
             mu["pos"] = [x for x in mu.get("pos", []) if x["who"] not in fuera]
             if mu.get("race3d"):
                 mu["race3d"] = dict(mu["race3d"], corredores=[w for w in mu["race3d"]["corredores"] if w not in fuera])
@@ -193,7 +202,7 @@ ESCENAS_CORRER = {
         # «¡el mejor premio es la amistad!»: cruzan la meta de frente y frenan; confeti
         ("meadow", "PIPO TOTO ZUMBI ABU LULA:happy", [
             _M, _r3((0.85, 0.95), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, stop_at=3.0), _cam("llegada"),
-            _LULA_META, _CONF, dict(mode="race", v0=0.8, stop_at=1.4),
+            _LULA_META, _CONF, dict(mode="vertical", elenco=["PIPO", "TOTO"]), dict(mode="race", v0=0.8, stop_at=1.4),
             dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True, world="end", solo25d=True)])],
     # «¡Un, dos, tres, a descubrir otra vez!»: todos pasando la meta, de frente, bailando
     "Outro": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [
@@ -303,7 +312,10 @@ def _escena(th, cast, stage, bpm):
     mu = next((it for it in stage if it["mode"] == "mundo"), None)
     tema = (mu or {}).get("tema", th)
     en_mundo = bool(E.STYLE2 and mu is not None and "general" in E.MW.temas_disponibles(tema))
-    sg["stage"] = [it for it in stage if it["mode"] not in ("race",) + MUNDO_MODES
+    vert = next((it for it in stage if it["mode"] == "vertical"), None)
+    if vert:  # elenco reducido para el short vertical (lo usa para_vertical)
+        sg["vert_elenco"] = list(vert["elenco"])
+    sg["stage"] = [it for it in stage if it["mode"] not in ("race", "vertical") + MUNDO_MODES
                    and not it.get("solo25d" if en_mundo else "solo3d")]
     if en_mundo:
         sg["theme"] = tema
