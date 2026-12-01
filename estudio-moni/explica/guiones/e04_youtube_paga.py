@@ -1,9 +1,9 @@
 # Video largo explicativo · ¿Cuánto paga YouTube por un millón de vistas? (miércoles 2/12/2026, 18:00)
 META = dict(
     n=104, slug="youtube_paga", fecha="2026-12-02", hora="18:00", color=["#FF4D4D", "#FF9A8F"],
-    titulo="¿Cuánto paga YouTube por 1 millón de vistas? (no es lo que pensás)",
+    titulo="Cuánto paga YouTube por 1 millón de vistas en 2026 (Argentina vs. EE.UU.)",
     miniatura=dict(top="1.000.000 DE VISTAS", big="¿$400 o $12.000?", sub="LO QUE PAGA YOUTUBE", puntos=["Shorts vs. videos largos", "Argentina vs. EE.UU.", "Cuántas vistas para vivir"], icon="▶️"),
-    tags="cuanto paga youtube, cuanto paga youtube por 1 millon de vistas, rpm, cpm, monetizar youtube, programa de socios, ganar dinero en youtube, finanzas, moni finanzas",
+    tags="cuanto paga youtube por 1 millon de vistas, cuanto paga youtube por 1000 vistas, cuanto paga youtube en argentina, cuanto paga youtube 2026, cuanto paga youtube, rpm, cpm, monetizar youtube, programa de socios, ganar dinero en youtube, finanzas, moni finanzas",
     descripcion_intro="¿Cuánto paga YouTube por un millón de vistas? Depende de si es un Short o un video largo, del país del público y de mucho más. En este video: cómo se reparte la plata de los anuncios, qué es el RPM, cuánto deja un millón de vistas en cada caso y cuántas vistas harían falta para vivir de esto.",
     short=(0, 6), short_titulo="Un millón de vistas en YouTube: ¿$400 o $12.000? ▶️",
     comentario="¿Cuánto creías que pagaba YouTube por un millón de vistas? 👇",

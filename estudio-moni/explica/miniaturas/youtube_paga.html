@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@800;900&display=swap">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#140a0c}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em}
+#h1{left:44px;top:28px;font-size:86px;color:#fff;-webkit-text-stroke:9px #1a0508;paint-order:stroke fill;text-shadow:0 6px 0 #1a0508}
+#h2{left:44px;top:118px;font-size:124px;color:#FFD54A;-webkit-text-stroke:9px #1a0508;paint-order:stroke fill;
+  text-shadow:0 2px 0 #c98a00,0 5px 0 #a86a00,0 8px 0 #7a4600,0 16px 30px rgba(0,0,0,.6)}
+.lab{position:absolute;text-align:center;font-family:"Figtree";font-weight:900;color:#fff;text-shadow:0 3px 0 #1a0508}
+.lab b{display:block;font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.03em;-webkit-text-stroke:6px #1a0508;paint-order:stroke fill}
+.flag{font-size:44px;display:block;margin-bottom:4px}
+</style></head><body>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="bg" cx=".75" cy=".55" r=".8"><stop offset="0" stop-color="#5a1420"/><stop offset=".6" stop-color="#2a0a10"/><stop offset="1" stop-color="#120507"/></radialGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a33"/><stop offset="1" stop-color="#0d0d12"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#c8102e"/></linearGradient>
+    <linearGradient id="bill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be7a0"/><stop offset=".5" stop-color="#4fbf6a"/><stop offset="1" stop-color="#2e8f4a"/></linearGradient>
+    <linearGradient id="billSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7df"/><stop offset="1" stop-color="#b9d9b0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd54a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity=".05" stroke-width="2"><path id="rays"/></g>
+  <ellipse cx="900" cy="520" rx="420" ry="230" fill="url(#glow)"/>
+  <!-- celular con el contador de vistas -->
+  <g transform="translate(70,300) rotate(-6)">
+    <rect x="0" y="0" width="250" height="400" rx="34" fill="url(#phone)" stroke="#000" stroke-width="5"/>
+    <rect x="14" y="16" width="222" height="368" rx="24" fill="#1b1b22"/>
+    <rect x="14" y="16" width="222" height="130" rx="24" fill="url(#screen)"/>
+    <polygon points="105,55 105,110 150,82" fill="#fff"/>
+    <rect x="30" y="160" width="190" height="10" rx="5" fill="#3a3a46"/><rect x="30" y="160" width="150" height="10" rx="5" fill="#ff3b3b"/>
+    <circle cx="180" cy="165" r="10" fill="#ff3b3b"/>
+    <text x="125" y="238" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="46" fill="#fff">1.000.000</text>
+    <text x="125" y="272" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="26" fill="#bdbdc8">VISTAS</text>
+    <rect x="40" y="300" width="170" height="16" rx="8" fill="#2b2b35"/><rect x="40" y="328" width="120" height="16" rx="8" fill="#2b2b35"/>
+  </g>
+  <!-- flecha del celular a las pilas -->
+  <path d="M330,500 C390,470 400,430 440,420" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M452,416 l-44,-10 l18,40 z" fill="#FFD54A"/>
+  <g id="stacks"></g>
+</svg>
+<div class="t" id="h1">1 MILLÓN DE VISTAS</div>
+<div class="t" id="h2">¿CUÁNTO PAGA?</div>
+<div class="lab" id="a"></div><div class="lab" id="b"></div><div class="lab" id="c"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// rayos de fondo
+let d = ''; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; d += `M900,520 L${900 + Math.cos(a) * 1200},${520 + Math.sin(a) * 1200} ` } document.getElementById('rays').setAttribute('d', d);
+const stacks = document.getElementById('stacks');
+function stack(cx, base, layers) { const w = 150, dd = 24;
+  for (let i = 0; i < layers; i++) { const y = base - i * 10, jx = (rnd() - .5) * 5;
+    el('path', {d: `M${cx - w / 2 + jx},${y} l${w},0 l${dd},-${dd * .45} l-${w},0 z`, fill: 'url(#billSide)'}, stacks);
+    el('rect', {x: cx - w / 2 + jx, y, width: w, height: 10, fill: 'url(#bill)', stroke: '#1f6b35', 'stroke-width': 1}, stacks);
+    el('path', {d: `M${cx + w / 2 + jx},${y} l${dd},-${dd * .45} l0,10 l-${dd},${dd * .45} z`, fill: '#2b7d43'}, stacks) }
+  el('rect', {x: cx - 16, y: base - layers * 10 + 4, width: 32, height: layers * 10 - 4, fill: '#f2e6c9', opacity: .9}, stacks);
+  return base - layers * 10 }
+// alto proporcional a la raíz para que entren las tres (405 · 1.500 · 12.000)
+const vals = [405, 1500, 12000], L = vals.map(v => Math.max(2, Math.round(Math.sqrt(v) * .42)));
+const xs = [560, 790, 1060], tops = xs.map((x, i) => stack(x, 650, L[i]));
+const labs = [['a', 'Short', '$405', '▶️', '#ffffff'], ['b', 'Video largo · Argentina', '$1.500', '🇦🇷', '#9be7a0'], ['c', 'Video largo · EE.UU.', '$12.000', '🇺🇸', '#FFD54A']];
+labs.forEach(([id, t, v, f, col], i) => { const e = document.getElementById(id), big = i === 2;
+  e.style.cssText = `left:${xs[i] - (big ? 190 : 140)}px;top:${tops[i] - (big ? 160 : 132)}px;width:${big ? 380 : 280}px;font-size:${big ? 26 : 22}px;line-height:1.05`;
+  e.innerHTML = `<span class="flag">${f}</span>${t}<b style="color:${col};font-size:${big ? 66 : 48}px">${i ? '<small style="font-size:.45em">hasta </small>' : ''}${v}</b>` });
+</script></body></html>
