@@ -54,6 +54,11 @@ EMOJI3D = {
     "☕": ("prop", "mug"), "🧣": ("prop", "scarf"), "🍯": ("prop", "honey"), "🌍": ("prop", "globe"),
     "🌎": ("prop", "globe"), "🌏": ("prop", "globe"), "🏢": ("prop", "building"), "🏬": ("prop", "building"),
     "🚌": ("prop", "bus"), "🚍": ("prop", "bus"),
+    # día 7: cumpleaños de Abu Tortu (objetos7.py); 🎊 sigue como confeti (la guirnalda es «garland»)
+    "🎂": ("prop", "cake"), "📝": ("prop", "list"), "🎹": ("prop", "keyboard"), "🎵": ("prop", "music_notes"),
+    "🎶": ("prop", "music_notes"), "🪨": ("prop", "painted_rock"), "🎨": ("prop", "paints"), "🚀": ("prop", "rocket"),
+    "☁": ("prop", "cloud"), "☁️": ("prop", "cloud"), "🎁": ("prop", "gift"), "🍇": ("prop", "grapes"),
+    "💙": ("prop", "balloon_blue"), "🔵": ("prop", "balloon_blue"),  # «decoro con cosas azules»
     # ideas, no objetos: no se dibujan
-    "😢": ("none", ""), "😭": ("none", ""), "🔄": ("none", ""), "🔁": ("none", ""),
+    "🤫": ("none", ""), "👀": ("none", ""), "😢": ("none", ""), "😭": ("none", ""), "🔄": ("none", ""), "🔁": ("none", ""),
 }
