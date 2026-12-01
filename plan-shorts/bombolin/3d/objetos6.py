@@ -43,8 +43,7 @@ def snowman():
     sphere((0, 0, 1.4), (0.45, 0.45, 0.42), Sn, seg=64)
     sphere((0, 0, 2.05), (0.33, 0.33, 0.32), Sn, seg=64)
     # montoncitos de nieve irregulares en la base
-    for (x, y, r) in [(-0.45, -0.25, 0.22), (0.5, -0.2, 0.2), (0.1, -0.55, 0.16), (-0.1, 0.4, 0.2)]:
-        sphere((x, y, 0.05), (r, r * 0.9, r * 0.45), Sn2)
+    sphere((0, 0, 0.06), (0.66, 0.62, 0.1), Sn2)  # nieve aplastada justo debajo (casi tapada por la bola)
     # carita: ojos de carbón grandes con brillo, boca de piedritas y cachetes
     for sx in (-1, 1):
         sphere((sx * 0.12, -0.3, 2.12), (0.055, 0.04, 0.065), Co)
@@ -151,7 +150,7 @@ def mug():
     torus((0, 0, 1.0), 0.48, 0.045, Cu)
     cyl((0, 0, 0.95), 0.47, 0.04, Ch)
     # lunares blancos en la taza (de cara a la cámara)
-    for (a, z) in [(-50, 0.35), (-20, 0.65), (15, 0.3), (-55, 0.75), (35, 0.6)]:
+    for (a, z) in [(-12, 0.32), (8, 0.66), (32, 0.36), (-28, 0.62), (50, 0.68)]:
         x, y = 0.5 * math.sin(R(a)), -0.5 * math.cos(R(a))
         o = sphere((x * 1.0, y * 1.0, z), (0.065, 0.02, 0.065), Cw)
         o.rotation_euler = (0, 0, R(a))
@@ -169,7 +168,6 @@ def mug():
             z = 1.02 + j * 0.14
             pts.append((x0 + 0.07 * math.sin(j * 1.3 + k * 1.5), -0.05, z))
         tube(pts, 0.04, St, radii=[1.0, 1.0, 0.95, 0.85, 0.7, 0.5, 0.3])
-    shine((-0.3, -0.45, 0.7), 1.2, rot=(0, R(-20), 0))
     cam(sc, (0, 0, 0.8), 2.4, height=1.6)
     return sc
 
@@ -184,21 +182,23 @@ def scarf():
     n = 18
     for k in range(n):
         a = k / n * 2 * math.pi
-        o = box((0.42 * math.cos(a), 0.42 * math.sin(a), 1.6), (0.17, 0.16, 0.3), cols[k % 3], 0.06)
+        o = box((0.42 * math.cos(a), 0.42 * math.sin(a), 1.6), (0.16, 0.13, 0.3), cols[k % 3], 0.012)
         o.rotation_euler = (0, 0, a + R(90))
+    for z in (1.45, 1.75):  # bordes redondeados del aro (la lana no tiene esquinas)
+        torus((0, 0, z), 0.42, 0.06, cols[0])
     # dos puntas que caen adelante: una larga y una más corta, en tiritas de colores
     for side, (x0, ln, tilt) in enumerate([(-0.16, 9, 6), (0.2, 7, -10)]):
         for k in range(ln):
             z = 1.38 - k * 0.15
             x = x0 + math.sin(k * 0.5) * 0.03 * (1 if side else -1) + k * 0.006 * (1 if side else -1)
-            box((x, -0.44 - 0.01 * k, z), (0.3, 0.1, 0.16), cols[k % 3], 0.045, rot=(R(-5), R(tilt), 0))
-        zf = 1.38 - ln * 0.15 + 0.03
-        for j in range(6):  # flecos
+            box((x, -0.44 - 0.01 * k, z), (0.3, 0.1, 0.155), cols[k % 3], 0.012, rot=(R(-5), R(tilt), 0))
+        zl = 1.38 - (ln - 1) * 0.15  # centro de la última tirita
+        for j in range(6):  # flecos pegados al borde de abajo
             xx = x + (-0.12 + j * 0.048)
-            cyl((xx, -0.44 - 0.01 * ln, zf - 0.06), 0.018, 0.14, Fr)
-            sphere((xx, -0.44 - 0.01 * ln, zf - 0.14), (0.025, 0.025, 0.025), Fr)
-    # nudito donde se cruzan
-    sphere((0.0, -0.45, 1.5), (0.2, 0.12, 0.16), cols[0])
+            cyl((xx, -0.44 - 0.01 * (ln - 1), zl - 0.12), 0.018, 0.14, Fr)
+            sphere((xx, -0.44 - 0.01 * (ln - 1), zl - 0.19), (0.025, 0.025, 0.025), Fr)
+    # nudo donde se cruzan: chato, del ancho de las puntas
+    box((0.02, -0.47, 1.47), (0.4, 0.14, 0.2), cols[0], 0.06, rot=(0, R(-8), 0))
     cam(sc, (0, 0, 1.0), 2.4, height=2.0)
     return sc
 
@@ -261,9 +261,7 @@ def globe():
     sc = setup()
     Oc = mat("ocean6", (40, 120, 235), 0.25)
     Gr = mat("land6", (85, 195, 85), 0.6)
-    Ds = mat("desert6", (235, 200, 110), 0.7)
     Ic = mat("ice6", (245, 250, 255), 0.5)
-    Cl = mat("cloud6", (255, 255, 255), 0.6, alpha=0.9)
     Rr = 1.0
     sphere((0, 0, 0), (Rr, Rr, Rr), Oc, seg=64)
 
@@ -287,13 +285,12 @@ def globe():
             (-25, -60, 0.18, 0.12), (60, -55, 0.15, 0.1)]
     for lat, lon, sx, sz in land:
         blob(lat, lon, sx, sz, Gr)
-    for lat, lon, sx, sz in [(-15, 20, 0.08, 0.08), (25, 62, 0.12, 0.1), (38, -18, 0.08, 0.06)]:
-        blob(lat, lon, sx, sz, Ds, rr=1.02, th=0.04)
-    sphere((0, 0, 0.93), (0.42, 0.42, 0.12), Ic)  # polos
-    sphere((0, 0, -0.93), (0.42, 0.42, 0.12), Ic)
-    for lat, lon, sx, sz in [(25, 25, 0.16, 0.05), (-35, -20, 0.2, 0.05), (5, -40, 0.14, 0.04), (45, 40, 0.12, 0.04)]:
-        blob(lat, lon, sx, sz, Cl, rr=1.05, th=0.04)
-    shine((-0.45, -0.85, 0.45), 2.0, rot=(0, R(-40), R(-25)))
+    # hielo de los polos: casquetes que copian la curva de la esfera
+    for sgn in (1, -1):
+        cap = sphere((0, 0, 0), (1.012, 1.012, 1.012), Ic, seg=64)
+        deform(cap, lambda v, sgn=sgn: v if sgn * v.z > 0.9 else Vector((v.x, v.y, sgn * 0.9)) * 0.0
+               + Vector((v.x * 0.0, v.y * 0.0, sgn * 0.95)))
+    shine((-0.38, -0.86, 0.42), 0.7, rot=(0, R(-40), R(-25)))
     cam(sc, (0, 0, 0), 2.4, height=0.6)
     return sc
 
@@ -373,8 +370,8 @@ def bus():
     box((0.98, -Wd / 2 - 0.02, 0.95), (0.03, 0.02, 0.85), Bk, 0.01)
     # cartel rojo de PARE (octógono) al costado
     oct_ = rounded([(0.15 * math.cos(R(22.5 + 45 * k)), 0.15 * math.sin(R(22.5 + 45 * k))) for k in range(8)], 0.01)
-    shape(oct_, mat("stop6", (235, 40, 50), 0.4), depth=0.015, bevel=0.01, loc=(0.6, -Wd / 2 - 0.04, 0.95))
-    torus((0.6, -Wd / 2 - 0.07, 0.95), 0.11, 0.012, mat("stopw6", (255, 255, 255), 0.4), rot=(R(90), 0, 0))
+    shape(oct_, mat("stop6", (235, 40, 50), 0.4), depth=0.015, bevel=0.01, loc=(0.55, -Wd / 2 - 0.04, 0.72))
+    torus((0.55, -Wd / 2 - 0.07, 0.72), 0.11, 0.012, mat("stopw6", (255, 255, 255), 0.4), rot=(R(90), 0, 0))
     # faros y luces
     for y in (-0.33, 0.33):
         sphere((1.76, y, 0.75), (0.04, 0.09, 0.09), mat("hlight", (255, 240, 150), 0.1, emis=2.0))
@@ -389,7 +386,6 @@ def bus():
     # espejo retrovisor
     cyl((1.25, -Wd / 2 - 0.1, 1.1), 0.015, 0.3, Bk)
     box((1.25, -Wd / 2 - 0.12, 1.28), (0.06, 0.04, 0.14), Bk, 0.02)
-    shine((-1.1, -Wd / 2 - 0.02, 1.48), 1.4)
     cam(sc, (0, 0, 0.8), 3.8, height=1.5)
     return sc
 

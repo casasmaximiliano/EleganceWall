@@ -134,7 +134,7 @@ STAGE = {
                   corredores=["PIPO", "ZUMBI", "G:Guepardo"], carril={"ZUMBI": 0, "PIPO": 1, "G:Guepardo": 2},
                   lead={"G:Guepardo": [3.0, 2.2, 1.8]}, vuelo={"ZUMBI": 0.35}),
              dict(mode="race", v0=0.35, v=[0.45, 0.35, 0.35], lead={"G:Guepardo": [0.0]}),
-             dict(sp="wind", em="💨", mode="sky", x=0.2, y=0.45, size=0.16)],
+             dict(sp="wind", em="💨", mode="sky", x=0.2, y=0.45, size=0.16, solo25d=True)],
     (4, 5): [dict(mode="race", v0=0.32, v=[0.32]),
              dict(sp="flower_big", em="🌸", mode="ground", x=0.08, size=0.18, back=True, world="start")],
     (4, 6): [dict(sp="car", em="🚗", mode="ground", x=0.8, size=0.16, frm=0)],
@@ -149,7 +149,7 @@ STAGE = {
               dict(mode="race3d", v0=5.0, stop_at=2.6, tramo=(0.80, 0.955),
                    corredores=["PIPO", "ZUMBI", "ABU", "TOTO"], carril={"ZUMBI": 0, "PIPO": 1, "TOTO": 2, "ABU": 3},
                    vuelo={"ZUMBI": 0.35}),
-              dict(mode="pos", who="LULA", at="costado_meta", libre=True),
+              dict(mode="pos", who="LULA", at=(21.0, -4.6), libre=True),  # antes de la meta: se la ve desde la llegada
               dict(mode="race", v0=0.8, stop_at=1.4),
               dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True, world="end", solo25d=True),
               dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3, frm=0),

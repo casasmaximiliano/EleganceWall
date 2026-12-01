@@ -841,7 +841,7 @@ class Escena:
                 # vertical: la ventana se centra sobre todo en el que habla (que nunca quede afuera)
                 us_sp = [float(V.project((x, y, V.piso), V.Wv, V.Hv, ox=0.0)[0]) for x, y, *_ in
                          (self._track_raw(sp, t - dt_) for dt_ in (0.0, 0.15, 0.3, 0.45, 0.6))]
-                us = us_sp * 3 + us
+                us = us_sp * (3 * max(1, len(us)) // max(1, len(us_sp))) + us  # el que habla pesa el 75 %
             ventana = self.W * V.Hv / self.H  # ancho de la ventana en px de la vista
             lead = 0.12 * ventana * max(-1.0, min(1.0, float(np.mean(dirs)) * 2)) if dirs else 0.0
             if len(self._oxc) > 20000:
@@ -989,7 +989,7 @@ class Escena:
                 sc = min(vs, vl)
                 if sc > bsc:
                     best, bsc = vn, sc
-                if vs >= VIS_MIN and vl >= VIS_MIN:
+                if vs >= VIS_MIN and (vl >= VIS_MIN or W < H):  # (en vertical alcanza con el que habla)
                     # mejor una vista donde ninguna cara quede cortada por el borde ni cruzada por algo fino
                     limpio = not any(self.fino(w, vn, t) for w in (sp, lis) if w for t in ts)
                     tm_ = (ta + tb) / 2
@@ -998,7 +998,7 @@ class Escena:
                     if W < H:  # vertical: mejor menos personajes que caras cortadas, y nunca todos chiquitos
                         if sp:
                             okb = okb or self._encuadrar(1, vn, sp, None, ts, tm_)["bordes"]
-                            chico = self._alto_px(sp, vn, tm_) < 0.10 * H
+                            chico = self._alto_px(sp, vn, tm_) < 0.14 * H
                         else:
                             g_ = self._grupo(vn, ts, tm_)
                             pl_ = self.places(self.vistas[vn], tm_)
