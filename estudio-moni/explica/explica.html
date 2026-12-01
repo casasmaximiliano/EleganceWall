@@ -170,6 +170,17 @@ window.frame = function (t) {
   drawArrow(v.tipo === 'barras' ? root.querySelector('.bar.f .bv') : null, ease((bl - 1.4) / .6));
   $('#subs').innerHTML = subsAt(s, lt);
 };
+window.thumb2 = function (m) {  // miniatura de alto contraste: 3 elementos, pocas palabras, se lee en el celular
+  document.body.classList.add('thumb'); W = 1280; H = 720; const st = $('#stage'); st.style.width = '1280px'; st.style.height = '720px';
+  st.style.background = m.bg || 'linear-gradient(135deg,#FF5FA8 0%,#B03BE0 45%,#2A1450 100%)';
+  $('#grid').style.display = 'none'; $('#glow').style.display = 'none';
+  $('#thumb').innerHTML = `<div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 80% 60%,rgba(255,214,90,.35),transparent 70%)"></div>
+    <div style="position:absolute;left:54px;top:40px;font:900 150px/1 'Bricolage Grotesque';color:#fff;letter-spacing:-.04em;-webkit-text-stroke:14px #14081f;paint-order:stroke fill">${esc(m.top)}</div>
+    <div style="position:absolute;left:46px;top:205px;white-space:nowrap;font:900 ${Math.min(250, Math.floor(2000 / Math.max(6, m.big.length)))}px/1 'Bricolage Grotesque';color:#FFE14D;letter-spacing:-.05em;-webkit-text-stroke:18px #14081f;paint-order:stroke fill;text-shadow:0 12px 0 #14081f">${esc(m.big)}</div>
+    <div style="position:absolute;left:60px;top:500px;font:900 76px/1 'Figtree';color:#14081f;background:#fff;padding:16px 30px;border-radius:18px;transform:rotate(-2deg)">${esc(m.sub)}</div>
+    <div style="position:absolute;right:-20px;top:330px;font-size:290px;line-height:1;z-index:-1;transform:rotate(8deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))">${m.icon || ''}</div>`;
+  return document.fonts.ready;
+};
 window.thumb = function (m) {
   document.body.classList.add('thumb'); W = 1280; H = 720; const st = $('#stage'); st.style.width = '1280px'; st.style.height = '720px';
   $('#thumb').innerHTML = `<div class="top">${esc(m.top)}</div><div class="big" style="white-space:nowrap;font-size:${Math.min(230, Math.floor(2100 / Math.max(6, m.big.length)))}px">${esc(m.big)}</div><div class="sub">${esc(m.sub)}</div><div class="pts">${m.puntos.map(p => `<div><i>✓</i>${esc(p)}</div>`).join('')}</div>${m.icon ? `<div class="icon">${m.icon}</div>` : ''}`;

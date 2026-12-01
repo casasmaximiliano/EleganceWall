@@ -2,9 +2,9 @@
 # Cada número está verificado en FUENTES (y calculado en Python antes de escribirlo).
 META = dict(
     n=101, slug="gta6", fecha="2026-11-30", hora="18:00",
-    titulo="GTA VI hizo $3.790 millones en un día: ¿a dónde va esa plata?",
-    miniatura=dict(top="GTA VI", big="$3.790 M", sub="EN 1 SOLO DÍA", puntos=["$44.000 por segundo", "×3 Avengers Endgame", "¿Cuánto le queda a Rockstar?"], icon="🎮"),
-    tags="gta 6, gta vi, gta 6 ventas, gta 6 precio, rockstar, take-two, cuánto ganó gta 6, videojuegos, finanzas, moni finanzas",
+    titulo="Cuánto vendió GTA 6: $3.790 millones en 1 día y a dónde va la plata",
+    miniatura=dict(v2=True, top="GTA 6", big="$3.790 M", sub="EN 24 HORAS", icon="💰", puntos=[]),
+    tags="cuanto vendio gta 6, gta 6 ventas, cuanto gano gta 6, gta 6 recaudacion, gta 6, gta vi, gta 6 precio, rockstar, take-two, cuánto ganó gta 6, videojuegos, finanzas, moni finanzas",
     descripcion_intro="GTA VI vendió 3.790 millones de dólares en su primer día, según Take-Two. Pero no toda esa plata es de Rockstar. En este video: el récord en números, cuántas copias son, a dónde va cada dólar, lo que nadie sabe del costo y un cálculo que te sirve a vos.",
     short=(0, 6), comentario="¿Lo compraste o lo vas a esperar en oferta? Te leo 👇",  # beats que se usan para el Short extra en vertical
 )

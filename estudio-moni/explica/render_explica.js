@@ -29,7 +29,7 @@ async function page(browser) {
   const browser = await chromium.launch({args: browserArgs});
   if (args.includes('--thumb')) {
     const p = await browser.newPage({viewport: {width: 1280, height: 720}}); await p.goto('file://' + path.join(HERE, 'explica.html'));
-    await p.evaluate(m => window.thumb(m), TL.meta.miniatura);
+    await p.evaluate(m => m.v2 ? window.thumb2(m) : window.thumb(m), TL.meta.miniatura);
     const f = path.join(OUT, 'thumbs', `${slug}.jpg`); await p.screenshot({path: f, type: 'jpeg', quality: 92}); console.log('ok', f);
     await browser.close(); return;
   }
