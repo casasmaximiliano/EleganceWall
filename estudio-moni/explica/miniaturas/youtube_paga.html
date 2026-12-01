@@ -62,5 +62,5 @@ const xs = [560, 790, 1060], tops = xs.map((x, i) => stack(x, 650, L[i]));
 const labs = [['a', 'Short', '$405', '▶️', '#ffffff'], ['b', 'Video largo · Argentina', '$1.500', '🇦🇷', '#9be7a0'], ['c', 'Video largo · EE.UU.', '$12.000', '🇺🇸', '#FFD54A']];
 labs.forEach(([id, t, v, f, col], i) => { const e = document.getElementById(id), big = i === 2;
   e.style.cssText = `left:${xs[i] - (big ? 190 : 140)}px;top:${tops[i] - (big ? 160 : 132)}px;width:${big ? 380 : 280}px;font-size:${big ? 26 : 22}px;line-height:1.05`;
-  e.innerHTML = `<span class="flag">${f}</span>${t}<b style="color:${col};font-size:${big ? 66 : 48}px">${i ? '<small style="font-size:.45em">hasta </small>' : ''}${v}</b>` });
+  e.innerHTML = `<span class="flag">${f}</span>${t}<span style="position:relative;display:block"><b style="color:${col};font-size:${big ? 66 : 48}px;filter:blur(${big ? 13 : 11}px);opacity:.9">${v}</b><i style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);font-style:normal;font-family:'Bricolage Grotesque';font-weight:800;font-size:${big ? 64 : 46}px;color:#1a0508;background:${col};padding:2px 20px;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.35)">$ ???</i></span>` });
 </script></body></html>
