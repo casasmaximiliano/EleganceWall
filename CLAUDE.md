@@ -45,6 +45,16 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/`, el proye
     4. **El 70 % se iba en los primeros 30 s.** Llegan desde videos de canciones infantiles (Estrellita, Baby Shark, Hola Don Pepito), y el cartel del título (segundo 6 a 12) era donde se iban. Desde el 29/11 la presentación es corta: solo «¡Bombolín y sus amigos!», unos 2,5 s. Al usuario le gusta el comienzo con la historia y quiere mantenerlo, solo más corto.
     5. **Videos de canciones:** empezar directo con el estribillo y los personajes bailando, sin intro instrumental.
   - El usuario cambia las miniaturas a mano si se las mando. Para el domingo se le mandó «¡QUÉ RÁPIDO!» (guepardo y Bombolín sorprendido).
+- **Estadísticas del 30/11 a las 23:30 (cambio de miniaturas confirmado):**
+  - Domingo, carrera («¡QUÉ RÁPIDO!»): de 10 a 774 vistas, 25 700 impresiones, 2,4 % de clics, 1:36 de promedio, 37 % sigue a los 30 s, 66,7 % de me gusta.
+  - Canción «Plic» («¡A SALTAR!»): de 96 a 589 vistas, 26 100 impresiones, 1,9 %, 0:28 de promedio (antes 0:15).
+  - Lunes, cepillo: 474 vistas en unas 6 h (el mejor arranque), 3,2 % de clics (el mejor del canal), 1:01 de promedio (todavía sin curva), 67 % en celular y 26 % en TV.
+  - Público: madres y padres de 25 a 34 años (71 %), mayoría mujeres, de México (22–28 %), Perú, Colombia, EE. UU. y Argentina (10 %). Llegan como «sugeridos» desde canciones y dibujos infantiles (Zibu, Plim Plim, 5 monos, Estrellita).
+  - Decisiones:
+    1. La miniatura manda: cambiarla multiplicó las vistas por 6 a 77. Siempre cara grande con emoción, 2 palabras, objeto 3D y fondo que contraste, legible en celular y en TV. Se hacen 3 y se manda la mejor al usuario.
+    2. El 60–70 % se va en los primeros 30 s: en el gancho de 3 s va el momento más llamativo de la historia (acción, no texto solo), y después la historia como siempre (corta, como quiere el usuario).
+    3. Vocabulario neutro latinoamericano en guiones y títulos nuevos (público sobre todo mexicano): fresa en vez de frutilla, autobús en vez de colectivo, alberca/piscina en vez de pileta.
+    4. Seguir con mundo 3D, canciones cantadas y acción (lo que más retiene).
 - **Defectos detectados por el usuario en el día 5 (30/11), a corregir para el 1/12 (esperar sus estadísticas del 30/11 antes de editar):**
   1. En la carrera corren de frente a la cámara (el piso se mueve pero ellos no miran hacia donde corren). Hace falta renderizar en Blender poses de perfil y de 3/4 de cada personaje con un ciclo de correr y caminar (piernas que se mueven), y usarlas también en las caminatas del mundo 3D.
   2. Traspasos: personajes que se pisan entre sí (Bombolín metido dentro de Toto en el baño, con el cepillo atravesándolo), el mástil de la bandera de la meta atravesando a Abu Tortu, burbujas tapando la cara. Los objetos sueltos y la pista de carrera no tienen profundidad. Hace falta separación mínima entre personajes, objetos con profundidad y la pista como escenario 3D del mundo.
