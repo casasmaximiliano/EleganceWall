@@ -1,20 +1,151 @@
-{"composition_plan": {
- "positive_global_styles": ["children's birthday party song", "preschool cartoon theme", "joyful", "festive", "ukulele", "xylophone", "party horns", "hand claps", "soft drums", "bright warm female lead vocal", "playful kids-style backing vocals", "Latin American Spanish lyrics", "116 bpm", "major key"],
- "negative_global_styles": ["sad", "dark", "aggressive", "distorted", "rap", "heavy bass", "explicit", "happy birthday to you melody"],
- "sections": [
-  {"section_name": "Intro", "positive_local_styles": ["party horn", "giggles", "light"], "negative_local_styles": [], "duration_ms": 6000, "lines": []},
-  {"section_name": "Verse 1", "positive_local_styles": ["whispered then sung", "storytelling"], "negative_local_styles": [], "duration_ms": 16000,
-   "lines": ["Shhh, shhh, que no se entere,", "preparamos una sorpresa.", "Globos, guirnaldas y una torta,", "¡con frutillas y bananas!"]},
-  {"section_name": "Chorus", "positive_local_styles": ["catchy", "sing-along", "claps", "party"], "negative_local_styles": [], "duration_ms": 16000,
-   "lines": ["¡Feliz, feliz, feliz cumple, Abu Tortu!", "¡Soplá las velitas, uno, dos, tres!", "Un abrazo grande y un besito,", "¡te queremos mucho, ya lo ves!"]},
-  {"section_name": "Verse 2", "positive_local_styles": ["playful", "a bit softer"], "negative_local_styles": [], "duration_ms": 16000,
-   "lines": ["No tenemos regalo caro,", "pintamos una piedrita.", "Con un corazón muy grande,", "¡hecha con amor, chiquita!"]},
-  {"section_name": "Chorus", "positive_local_styles": ["catchy", "sing-along", "claps", "bigger"], "negative_local_styles": [], "duration_ms": 16000,
-   "lines": ["¡Feliz, feliz, feliz cumple, Abu Tortu!", "¡Soplá las velitas, uno, dos, tres!", "Un abrazo grande y un besito,", "¡te queremos mucho, ya lo ves!"]},
-  {"section_name": "Bridge", "positive_local_styles": ["call and response", "fun", "party horns"], "negative_local_styles": [], "duration_ms": 12000,
-   "lines": ["¿Cuántos años cumple Abu? ¡Muchos, muchos, muchos!", "¡Y sigue tan linda como siempre!"]},
-  {"section_name": "Final Chorus", "positive_local_styles": ["joyful", "everyone sings", "key change", "cheering"], "negative_local_styles": [], "duration_ms": 16000,
-   "lines": ["¡Feliz, feliz, feliz cumple, Abu Tortu!", "¡Soplá las velitas, uno, dos, tres!", "Un abrazo grande y un besito,", "¡te queremos mucho, ya lo ves!"]},
-  {"section_name": "Outro", "positive_local_styles": ["happy ending", "cheer", "spoken-sung tag"], "negative_local_styles": [], "duration_ms": 7000,
-   "lines": ["¡Un, dos, tres, a descubrir otra vez!"]}
- ]}}
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's birthday party song",
+   "preschool cartoon theme",
+   "joyful",
+   "festive",
+   "ukulele",
+   "xylophone",
+   "party horns",
+   "hand claps",
+   "soft drums",
+   "bright warm female lead vocal",
+   "playful kids-style backing vocals",
+   "Latin American Spanish lyrics",
+   "116 bpm",
+   "major key"
+  ],
+  "negative_global_styles": [
+   "sad",
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "happy birthday to you melody"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "party horn",
+     "giggles",
+     "light"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6000,
+    "lines": []
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "whispered then sung",
+     "storytelling"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "Shhh, shhh, que no se entere,",
+     "preparamos una sorpresa.",
+     "Globos, guirnaldas y un pastel,",
+     "¡con fresas y con plátanos!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "claps",
+     "party"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Feliz, feliz, feliz cumple, Abu Tortu!",
+     "¡Sopla las velitas, uno, dos, tres!",
+     "Un abrazo grande y un besito,",
+     "¡te queremos mucho, ya lo ves!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "a bit softer"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "No tenemos regalo caro,",
+     "pintamos una piedrita.",
+     "Con un corazón muy grande,",
+     "¡hecha con amor, chiquita!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "claps",
+     "bigger"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Feliz, feliz, feliz cumple, Abu Tortu!",
+     "¡Sopla las velitas, uno, dos, tres!",
+     "Un abrazo grande y un besito,",
+     "¡te queremos mucho, ya lo ves!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "fun",
+     "party horns"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Cuántos años cumple Abu? ¡Muchos, muchos, muchos!",
+     "¡Y sigue tan linda como siempre!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "joyful",
+     "everyone sings",
+     "key change",
+     "cheering"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Feliz, feliz, feliz cumple, Abu Tortu!",
+     "¡Sopla las velitas, uno, dos, tres!",
+     "Un abrazo grande y un besito,",
+     "¡te queremos mucho, ya lo ves!"
+    ]
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "happy ending",
+     "cheer",
+     "spoken-sung tag"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 7000,
+    "lines": [
+     "¡Un, dos, tres, a descubrir otra vez!"
+    ]
+   }
+  ]
+ }
+}
