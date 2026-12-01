@@ -1550,6 +1550,25 @@ class Painter:
                 y = int(bot - e.height * 0.92 + 3 * math.sin(tt * 1.5 + cx))
                 layer.alpha_composite(e, (int(cx - e.width / 2), max(0, y)))
 
+    def _a_tiempo(self, it, si, tt):
+        """Objetos que aparecen o se van en una palabra (para cambiar algo justo cuando se canta): «desde_palabra»
+        = índice de la palabra de su frase «frm» desde la que se ve; «hasta» = (frase, palabra) desde la que ya no.
+        Sin esas claves (lo de siempre) siempre es True."""
+        if "desde_palabra" not in it and "hasta" not in it:
+            return True
+        evs = [e for e in self.events if e["seg"] == si]
+
+        def t_pal(k, w):
+            if k >= len(evs):
+                return float("inf")
+            ws = evs[k].get("words")
+            return ws[min(w, len(ws) - 1)][0] if ws else evs[k]["t"]
+        if "desde_palabra" in it and tt < t_pal(it.get("frm", 0), it["desde_palabra"]):
+            return False
+        if "hasta" in it and tt >= t_pal(*it["hasta"]):
+            return False
+        return True
+
     def _z_ground(self, it):
         """Profundidad de un objeto del piso en la vista activa del mundo 3D (None si no se ve)."""
         W, H = self.W, self.H
@@ -1625,6 +1644,8 @@ class Painter:
                     e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
                 dx, dy = it["at"]
                 rot = it.get("rot", 0)
+                if it.get("espejo"):  # mirando al otro lado (el soplido de Abu hacia la izquierda, donde tiene la cabeza)
+                    e = e.transpose(Image.FLIP_LEFT_RIGHT)
                 # un objeto en la mano no atraviesa a otro personaje: si del lado pedido se mete en otro cuerpo,
                 # pasa a la otra mano (espejado)
                 ew0 = e.width
@@ -2019,7 +2040,7 @@ class Painter:
                     stage = [dict(em=e, mode="ground", x=x, size=0.18 if W > H else 0.11, back=(k == 2))
                              for k, (e, x) in enumerate(zip(pr, xs))]
             li = sum(1 for e in self.events if e["seg"] == si and e["t"] <= tt) - 1
-            items = [it for it in stage if li >= it.get("frm", 0)]
+            items = [it for it in stage if li >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
             self.variant = {it["who"]: f'{it["who"]}-{it["name"]}' for it in items if it["mode"] == "variant"}
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")
                          and not self.variant.get(it["who"])}

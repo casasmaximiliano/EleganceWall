@@ -108,8 +108,9 @@ def _candle(x, y, z, col, lit=True, tilt=(0, 0, 0)):
     return group(since(build), (x, y, z), tilt)
 
 
-def cake_build(wet=False):
+def cake_build(wet=False, lit=None):
     sc = setup()
+    lit = (not wet) if lit is None else lit
     rough = 0.12 if wet else 0.4
     Pk = mat("pinkside7", (245, 125, 170) if not wet else (225, 105, 150), rough)
     Wt = mat("whitecap7", (255, 252, 245) if not wet else (240, 240, 250), rough)
@@ -139,7 +140,7 @@ def cake_build(wet=False):
         for k in range(5):
             a = R(-72 + k * 72)
             tl = (R(random.uniform(-22, 22)), R(random.uniform(-22, 22)), 0) if wet else (0, 0, 0)
-            _candle(0.36 * math.cos(a), 0.36 * math.sin(a), zt - 0.02, cols[k], lit=not wet, tilt=tl)
+            _candle(0.36 * math.cos(a), 0.36 * math.sin(a), zt - 0.02, cols[k], lit=lit, tilt=tl)
         berry((0, 0, zt + 0.12), 1.25)
     tp = [o for o in since(top) if o.parent is None]
     if wet:  # el piso de arriba se resbaló y se ladeó
@@ -165,6 +166,11 @@ def cake():
     """Pastel de cumpleaños de dos pisos: rosado con chorreado blanco abajo, blanco con chorreado rosado arriba,
     fresas, copitos de crema y cinco velitas encendidas, sobre un plato celeste."""
     return cake_build(False)
+
+
+def cake_out():
+    """El mismo pastel con las cinco velitas recién sopladas (apagadas, con humito): para «¡Sopla las velitas!»."""
+    return cake_build(False, lit=False)
 
 
 def cake_wet():
@@ -652,7 +658,7 @@ def balloon_blue():
     return sc
 
 
-OBJS = dict(cake=cake, cake_wet=cake_wet, fruit_cake=fruit_cake, list=list_, keyboard=keyboard,
+OBJS = dict(cake=cake, cake_out=cake_out, cake_wet=cake_wet, fruit_cake=fruit_cake, list=list_, keyboard=keyboard,
             music_notes=music_notes, painted_rock=painted_rock, paints=paints, rocket=rocket, cloud=cloud,
             garland=garland, gift=gift, grapes=grapes, balloon_blue=balloon_blue)
 

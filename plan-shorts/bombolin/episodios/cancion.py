@@ -258,20 +258,147 @@ ESCENAS_PINGUINO = {
     "Outro": [("snow", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="snowman", em="⛄", mode="ground", x=0.88, size=0.4, back=True)])],
 }
 
-# «¡Feliz cumple, Abu Tortu!» (día 7, fiesta sorpresa)
+# «¡Feliz cumple, Abu Tortu!» (día 7, fiesta sorpresa) en el mundo 3D: la pradera para el secreto («Shhh, que no se
+# entere», con Abu lejos junto al árbol) y la habitación decorada para la fiesta. Un renglón por escena; lo que se
+# canta se ve: globos, guirnalda y pastel; fresas y plátanos; la piedrita pintada con el corazón; Abu sopla las
+# velitas y en el «¡tres!» el pastel encendido pasa a «cake_out» (velitas apagadas con humito; desde_palabra/hasta).
+_MU = dict(mode="mundo")
+
+
+def _pos(**kw):
+    return [dict(mode="pos", who=w, at=at) for w, at in kw.items()]
+
+
+_GUIRN = dict(sp="garland", em="🎊", mode="sky", x=0.5, y=0.1, size=0.16)
+_CONFE = dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)
+_CORAZON = dict(sp="heart", em="💛", mode="orbit", who="ABU", n=3, size=0.06)
+_GLOBOS = [dict(sp="balloon", em="🎈", mode="ground", at=(-3.6, 3.4), alto=1.4),
+           dict(sp="balloon_blue", em="🔵", mode="ground", at=(3.8, 3.4), alto=1.4)]
+
+
+def _torta(at, alto=0.9, frm=0, palabra=5, mostrar=True):
+    """Pastel encendido hasta la palabra «palabra» de la frase «frm» («tres!»), después con las velitas apagadas."""
+    return [dict(sp="cake", em="🎂", mode="ground", at=at, alto=alto, mostrar=mostrar, hasta=(frm, palabra)),
+            dict(sp="cake_out", em="🎂", mode="ground", at=at, alto=alto * 1.065, frm=frm, desde_palabra=palabra)]
+
+
+# soplido desde «uno», hacia la izquierda (Abu tiene la cabeza de ese lado y ahí va el pastel)
+_SOPLO = dict(sp="wind", em="💨", mode="on", who="ABU", at=(-0.78, 0.4), w=0.42, espejo=True, mano=False,
+              desde_palabra=3)
+
+
+def _coro(final=False, vistas=("general", "general", "general", "general"), espejo=False):
+    """Las cuatro escenas del estribillo: feliz cumple, sopla las velitas, abrazo y te queremos. espejo: los lugares
+    al revés (izquierda ↔ derecha), menos en «Sopla las velitas» (el pastel va del lado de la cabeza de Abu)."""
+    v = vistas
+    esc = [
+        # «¡Feliz, feliz, feliz cumple, Abu Tortu!»: Abu en el medio, todos bailando, confeti
+        ("room", "ABU PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(ABU=(0.0, 1.4), PIPO=(2.6, 1.6), TOTO=(-2.7, 1.8),
+                                                             LULA=(-1.4, 3.6), ZUMBI=(1.5, 3.4)),
+                                                    _cam(v[0]), _GUIRN, _CONFE, *_GLOBOS]),
+        # «¡Sopla las velitas, uno, dos, tres!»: Abu junto al pastel, sopla y se apagan en el «¡tres!»
+        ("room", "ABU PIPO TOTO LULA:happy", [_MU, *_pos(ABU=(0.9, 1.3), PIPO=(2.9, 2.0), TOTO=(-2.9, 2.1),
+                                                        LULA=(1.9, 3.8)),
+                                              _cam(v[1]), _GUIRN, *_torta((-0.55, 0.9), alto=1.05), _SOPLO,
+                                              dict(_CONFE, frm=0, desde_palabra=5)]),
+        # «Un abrazo grande y un besito»: todos juntitos alrededor de Abu, con corazones
+        ("room", "ABU PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(ABU=(0.0, 1.6), PIPO=(1.5, 1.4), TOTO=(-1.6, 1.6),
+                                                             LULA=(-2.5, 3.4), ZUMBI=(2.4, 3.2)),
+                                                    dict(_cam(v[2]), grupo=True), _GUIRN, _CORAZON]),
+        # «¡te queremos mucho, ya lo ves!»
+        ("room", "ABU PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(ABU=(0.0, 1.8), PIPO=(2.2, 1.2), TOTO=(-2.3, 1.4),
+                                                             LULA=(-1.2, 3.4), ZUMBI=(1.3, 3.3)),
+                                                    dict(_cam(v[3]), grupo=True), _GUIRN, _CORAZON, *_GLOBOS] + ([_CONFE] if final else [])),
+    ]
+    if espejo:
+        def fl(it):
+            if it.get("mode") in ("pos", "ground") and isinstance(it.get("at"), tuple):
+                return dict(it, at=(-it["at"][0], it["at"][1]))
+            return it
+        esc = [e if i == 1 else (e[0], e[1], [fl(it) for it in e[2]]) for i, e in enumerate(esc)]
+    return esc
+
+
+_PRADERA = ("meadow", "PIPO TOTO ZUMBI ABU", [_MU, *_pos(PIPO=(-1.0, -0.4), TOTO=(1.5, 0.0), ZUMBI=(0.3, 0.9),
+                                                         ABU="lejos"),
+                                              dict(sp="balloon", em="🎈", mode="on", who="PIPO", at=(0.42, 0.40),
+                                                   w=0.35, frm=-1),
+                                              dict(sp="gift", em="🎁", mode="on", who="TOTO", at=(0.45, 0.5), w=0.3,
+                                                   frm=-1)])
 ESCENAS_CUMPLE = {
-    "Intro": [("room", "PIPO TOTO", [dict(sp="balloon", em="🎈", mode="ground", x=0.1, size=0.3, back=True)])],
-    "Verse 1": [("room", "PIPO TOTO ZUMBI", [dict(sp="balloon", em="🎈", mode="ground", x=0.1, size=0.3, back=True)]),
-                ("room", "PIPO LULA:happy TOTO", [dict(sp="fruit_cake", em="🎂", mode="ground", x=0.5, size=0.18)])],
-    "Chorus": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2),
-                                                          dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)]),
-               ("room", "PIPO ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2)])],
-    "Verse 2": [("room", "PIPO ZUMBI", [dict(sp="painted_stone", em="🪨", mode="on", who="ZUMBI", at=(0.0, 0.6), w=0.5)]),
-                ("room", "ZUMBI ABU", [dict(sp="painted_stone", em="🪨", mode="on", who="ABU", at=(0.3, 0.45), w=0.25)])],
-    "Bridge": [("room", "PIPO TOTO ABU", [dict(mode="sparkle", who="ABU")])],
-    "Final Chorus": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="birthday_cake", em="🎂", mode="ground", x=0.5, size=0.2),
-                                                                dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)])],
-    "Outro": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(sp="blue_balloons", em="💙", mode="ground", x=0.88, size=0.35, back=True)])],
+    "Intro": [_PRADERA],
+    "Verse 1": [
+        # «Que no se entere»: los amigos de cerca, Abu lejos junto al árbol
+        _PRADERA,
+        # «preparamos una sorpresa»: en la habitación, el regalo y la guirnalda
+        ("room", "PIPO TOTO ZUMBI LULA:happy", [_MU, *_pos(PIPO=(1.6, 1.4), TOTO=(-1.8, 1.6), ZUMBI=(0.0, 3.2),
+                                                           LULA=(-3.4, 3.4)),
+                                                _GUIRN, dict(sp="gift", em="🎁", mode="ground", at=(0.0, 0.9), alto=0.7,
+                                                             mostrar=True)]),
+        # «Globos, guirnaldas y un pastel»
+        ("room", "PIPO TOTO LULA:happy", [_MU, *_pos(PIPO=(1.9, 1.5), TOTO=(-2.0, 1.7), LULA=(0.0, 3.6)),
+                                          _GUIRN,
+                                          dict(sp="balloon", em="🎈", mode="ground", at=(4.8, 4.6), alto=1.4),
+                                          dict(sp="balloon_blue", em="🔵", mode="ground", at=(4.3, 3.3), alto=1.4),
+                                          dict(sp="garland", em="🎊", mode="on", who="TOTO", at=(-0.8, 0.32), w=1.25,
+                                               mano=False),
+                                          dict(sp="cake", em="🎂", mode="ground", at=(0.0, 1.1), alto=0.85, mostrar=True)]),
+        # «¡con fresas y con plátanos!»: el pastel de frutas; Toto con una fresa y Bombolín con un plátano
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO=(1.4, 1.5), TOTO=(-1.4, 1.6)), _GUIRN,
+                               dict(sp="fruit_cake", em="🎂", mode="ground", at=(0.0, 0.8), alto=0.7, mostrar=True),
+                               dict(sp="strawberry", em="🍓", mode="on", who="TOTO", at=(0.42, 0.45), w=0.22),
+                               dict(sp="banana", em="🍌", mode="on", who="PIPO", at=(0.42, 0.45), w=0.3, rot=-20)]),
+    ],
+    "Chorus": _coro(),
+    "Chorus#1": _coro(espejo=True),  # la segunda vez, los lugares al revés (la vista izq dejaba a la mitad afuera)
+    "Verse 2": [
+        # «No tenemos regalo caro»: lo que sí tienen son pinturas
+        ("room", "PIPO ZUMBI TOTO", [_MU, *_pos(PIPO=(1.3, 1.3), ZUMBI=(-1.2, 1.8), TOTO=(-2.8, 2.6)), _GUIRN,
+                                     dict(sp="paints", em="🎨", mode="ground", at=(0.0, 0.6), alto=0.5, mostrar=True)]),
+        # «pintamos una piedrita»
+        ("room", "PIPO ZUMBI", [_MU, *_pos(PIPO=(1.3, 1.3), ZUMBI=(-1.2, 1.6)), _GUIRN,
+                                dict(sp="paints", em="🎨", mode="ground", at=(-0.7, 0.5), alto=0.45, mostrar=True),
+                                dict(sp="painted_rock", em="🪨", mode="ground", at=(0.5, 0.5), alto=0.6, mostrar=True)]),
+        # «Con un corazón muy grande»: Bombolín la muestra de cerca
+        ("room", "PIPO", [_MU, *_pos(PIPO=(0.0, 0.6)), dict(_cam("general"), grupo=True), _GUIRN,
+                          dict(sp="painted_rock", em="🪨", mode="on", who="PIPO", at=(0.0, 0.74), w=0.66)]),
+        # «¡hecha con amor, chiquita!»: Abu la recibe, con un corazón arriba
+        ("room", "ABU PIPO", [_MU, *_pos(ABU=(-0.5, 0.8), PIPO=(1.2, 1.0)), dict(_cam("general"), grupo=True),
+                              _GUIRN, _CORAZON,
+                              dict(sp="painted_rock", em="🪨", mode="on", who="ABU", at=(0.45, 0.45), w=0.45)]),
+    ],
+    "Bridge": [
+        # «¿Cuántos años tienes, Abu?»
+        ("room", "ABU PIPO TOTO ZUMBI", [_MU, *_pos(ABU=(0.0, 1.6), PIPO=(2.0, 1.2), TOTO=(-2.2, 1.4), ZUMBI=(1.0, 3.2)),
+                                         _cam("der"), _GUIRN, *_GLOBOS]),
+        # «¡Muchos, muchos, muchos!»: el pastel con todas las velitas, todos saltando
+        ("room", "ABU PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(ABU=(-1.0, 1.4), PIPO=(2.4, 1.7), TOTO=(-2.9, 2.0),
+                                                             LULA=(-0.6, 3.6), ZUMBI=(1.2, 3.3)),
+                                                    _cam("general"), _GUIRN, _CONFE,
+                                                    dict(sp="cake", em="🎂", mode="ground", at=(0.45, 0.9), alto=0.9,
+                                                         mostrar=True)]),
+    ],
+    "Final Chorus": _coro(final=True),
+    # «¡Un, dos, tres!»: todos, con los regalos y el confeti
+    "Outro": [("room", "ABU PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(ABU=(0.0, 1.6), PIPO=(2.3, 1.4), TOTO=(-2.4, 1.6),
+                                                                   LULA=(-1.2, 3.5), ZUMBI=(1.3, 3.4)),
+                                                          _GUIRN, _CONFE, *_GLOBOS,
+                                                          dict(sp="gift", em="🎁", mode="ground", at=(-0.9, 0.4),
+                                                               alto=0.8, frm=-1),
+                                                          dict(sp="painted_rock", em="🪨", mode="ground", at=(0.9, 0.4),
+                                                               alto=0.55, frm=-1)])],
+}
+
+# Karaoke del puente y del final: lo que de verdad se canta (transcripción de cancion.mp3, stt1.json y tramos
+# sueltos): «¿Cuántos años tienes, Abu?» y cinco «muchos»; «¡Y sigue tan linda como siempre!» no se entiende y no se
+# muestra; al final se oye «Un, dos, dos, tres» (no «a descubrir otra vez»); el «Shhh» del principio no se oye.
+LETRA_CUMPLE = {
+    0: [("Que no se entere,", [(7.52, 7.68), (7.76, 7.90), (7.98, 8.06), (8.10, 9.06)])],
+    16: [("¿Cuántos años tienes, Abu?", [(71.04, 73.46), (73.58, 73.92), (74.0, 74.7), (74.82, 75.0)]),
+         ("¡Muchos, muchos, muchos, muchos, muchos!", [(76.10, 76.54), (76.60, 77.08), (77.14, 77.40), (77.40, 78.04),
+                                                      (78.16, 78.60)])],
+    17: [],
+    22: [("¡Un, dos, dos, tres!", [(99.42, 99.58), (99.64, 99.80), (99.92, 100.20), (100.40, 100.86)])],
 }
 
 SONGS = {
@@ -282,7 +409,9 @@ SONGS = {
                    vertical=para_vertical),
     "cepillo": dict(escenas=ESCENAS_CEPILLO, bpm=116, titulo="¡CHIKI-CHIKI-BRILLA!", nombre="Chiki-chiki-brilla"),
     "pinguino": dict(escenas=ESCENAS_PINGUINO, bpm=108, titulo="¡ABRAZO DE PINGÜINO!", nombre="¡Abrazo de pingüino!"),
-    "cumple": dict(escenas=ESCENAS_CUMPLE, bpm=116, titulo="¡FELIZ CUMPLE!", nombre="¡Feliz cumple, Abu Tortu!"),
+    # apertura: el primer estribillo y después la canción entera (como «correr»)
+    "cumple": dict(escenas=ESCENAS_CUMPLE, bpm=116, titulo="¡FELIZ CUMPLE!", nombre="¡Feliz cumple, Abu Tortu!",
+                   rotar=False, apertura=[("Chorus", 0)], letra=LETRA_CUMPLE),
 }
 
 
@@ -345,8 +474,12 @@ def _escena(th, cast, stage, bpm):
     return sg
 
 
-def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True):
+def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None):
+    """letra: {n.º de renglón: [(texto, [(inicio, fin) de cada palabra]), ...]} reemplaza el karaoke de ese renglón
+    por lo que de verdad se oye (lista vacía: ese renglón no se muestra). escenas["Chorus#1"]: escenas propias de la
+    segunda vez que aparece esa sección (si no, se repiten las de "Chorus")."""
     escenas = escenas or ESCENAS
+    letra = letra or {}
     secs = plan["composition_plan"]["sections"]
     total = len(song) / SR
     lt_all = line_times(plan, align) if align else None
@@ -355,6 +488,11 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True):
     for si_, sec in enumerate(secs):
         dur = sec["duration_ms"] / 1000
         for j, x in enumerate(sec["lines"]):
+            if li in letra:
+                for tx, ws in letra[li]:
+                    rows.append(dict(sec=si_, text=tx, st=ws[0][0], en=ws[-1][1], words=list(ws)))
+                li += 1
+                continue
             if lt_all and lt_all[li]:
                 st, en, ws = lt_all[li][0][0], lt_all[li][-1][1], lt_all[li]
             else:
@@ -369,7 +507,7 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True):
         name = sec["section_name"]
         k = seen.get(name, 0)
         seen[name] = k + 1
-        opts = escenas.get(name, escenas["Chorus"])
+        opts = escenas.get(f"{name}#{k}") or escenas.get(name, escenas["Chorus"])
         mine = [r for r in rows if r["sec"] == si_]
         nxt = [r for r in rows if r["sec"] > si_]
         sec_end = (nxt[0]["st"] - 0.25) if nxt else total
@@ -422,7 +560,7 @@ def clip(sid, a=None, b=None):
     Por defecto, desde un poco antes de la primera estrofa hasta el final del primer estribillo."""
     cfg = SONGS[sid]
     plan, song, align = load_song(sid)
-    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True))
+    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True), cfg.get("letra"))
     if a is None or b is None:
         secs = plan["composition_plan"]["sections"]
         names = [s_["section_name"] for s_ in secs]
@@ -577,7 +715,7 @@ def main():
     a.titulo = a.titulo or cfg["titulo"]
     a.song = os.path.join(CANC, a.sid, "cancion.mp3")
     plan, song, align = load_song(a.sid)
-    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True))
+    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True), cfg.get("letra"))
     lista = cfg.get("short") if a.vertical and cfg.get("short") else cfg.get("apertura")
     audio = None
     if a.orden == "auto" and lista:
