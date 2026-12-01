@@ -136,6 +136,12 @@ _em_master, _em = {}, {}
 MISSING_3D = set()  # emojis que se dibujaron sin modelo 3D (la auditoría los lista)
 
 
+def visible_props(lst):
+    """Saca de la lista los emojis que son ideas y no objetos (EMOJI3D = ("none", "")): no se dibujan."""
+    from props3d import EMOJI3D
+    return [e for e in lst if EMOJI3D.get(e, ("",))[0] != "none"]
+
+
 def emoji(ch, size):
     """Emoji en caché: se dibuja una vez y se reescala a tamaños cuantizados (rápido).
     En estilo 2 se usa el modelo 3D equivalente si existe (regla del canal: nada de emojis en pantalla)."""
@@ -143,6 +149,8 @@ def emoji(ch, size):
     if STYLE2:
         from props3d import EMOJI3D
         m3 = EMOJI3D.get(ch)
+        if m3 and m3[0] == "none":  # idea, no objeto: imagen transparente (no se ve nada)
+            return Image.new("RGBA", (size, size), (0, 0, 0, 0))
         key3 = ("3d", ch, size)
         if key3 in _em:
             return _em[key3]
@@ -209,7 +217,8 @@ def prop_img(name, h=None, w=None):
     if base is None:
         from PIL import ImageEnhance
         im = Image.open(os.path.join(OBJ3D_DIR, name + ".png")).convert("RGBA")
-        a = im.getchannel("A")
+        # la sombra tenue que trae el render (alfa bajo) se recortaba en un rectángulo gris bajo los pies: afuera
+        a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)
         im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
         im.putalpha(a)
         im = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox())
@@ -271,7 +280,7 @@ def guest_img(name, mouth, h):
         else:
             from PIL import ImageEnhance
             im = Image.open(p).convert("RGBA")
-            a = im.getchannel("A")
+            a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)  # sin la sombra tenue (caja gris)
             im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
             im.putalpha(a)
             _GST[key] = outline(im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()))
@@ -783,6 +792,7 @@ class Painter:
         # mundo 3D: escenas con dict(mode="mundo") cuyo tema tiene vistas renderizadas (si no, como siempre)
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
         self.zd, self.foot, self._flip = {}, {}, {}
+        self.manos = {}
         for si, s in enumerate(segs):
             if not s.get("mundo") or s.get("kind") != "scene" or s.get("race"):
                 continue
@@ -936,6 +946,7 @@ class Painter:
 
     def _separar(self, out):
         MW.separar(out, self.W)
+        MW.postes(out, self.mcur["D"], self.W)  # ningún poste «saliendo» de una cabeza
 
     def _ground_world(self, it):
         """Objeto «ground» en el mundo 3D: su punto del piso y su alto en unidades del mundo (se calcula una vez con
@@ -951,7 +962,7 @@ class Painter:
                 fl = g.to_floor(it["x"] * W, self._base_y() - (0.10 * H if it.get("back") else 0.025 * H), W, H)
                 fx, fy = fl or (0.0, 0.0)
             z = g.project((fx, fy, g.piso), W, H)[2]
-            hw = it.get("alto") or it["size"] * H / g.ppu(z, W, H)
+            hw = it.get("alto") or it.get("size", 0.12) * H / g.ppu(z, W, H)
             self._mground[k] = (fx, fy, hw)
         return self._mground[k]
 
@@ -1015,8 +1026,7 @@ class Painter:
                         talking_m = 1 if (talking and int(tt * 8) % 2 == 0) else 0
                         alto_g = pl[it]["alto"] if mc else e.height
                         s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, None, ciclo, dist, alto_g,
-                                                                         e.height, der, tt, i)
-                        s2 = outline(s2, px=max(2, int(7 * e.height / 500)))
+                                                                         e.height, der, tt, i, contorno=True)
                         if osh is not None:
                             im_s, (sax, say) = osh
                             if mc:
@@ -1150,6 +1160,8 @@ class Painter:
             rg = self.rigs.get(c) if not self.variant.get(c) else None
             rig_pad = 0
             o_anc = o_sombra = None
+            manos_l = None
+            self.manos.pop(c, None)
             if rg is not None:
                 # personaje articulado: brazos, cabeza, ojos y alas según lo que pasa en la escena
                 ev_ = self.cur_ev
@@ -1213,6 +1225,7 @@ class Painter:
                 else:
                     comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
+                    manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
                     kk = hh / rg.core_h
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
                     rig_pad = int(rg.pad_top * kk)
@@ -1272,6 +1285,14 @@ class Painter:
             self.box[c] = (px, top, ww, hh)
             if mc:
                 self.zd[c], self.foot[c] = zc, by_
+            if manos_l:  # manos en la pantalla (con el espejado), por lado de la pantalla
+                fl_ = bool(self._flip.get(c)) and o_anc is None
+                mm = {}
+                for (hx_, hy_) in manos_l.values():
+                    xx = (s2.width - hx_ * kk) if fl_ else hx_ * kk
+                    X, Y = px - s2.width // 2 + xx, top - rig_pad + hy_ * kk
+                    mm["der" if X >= px else "izq"] = (X, Y)
+                self.manos[c] = mm
             self._pegados(frame, c, tt, "antes")  # lo que sostiene por detrás (un mástil largo)
             xy = (int(px - o_anc[0]), int(top + hh - o_anc[1])) if o_anc is not None else (px - s2.width // 2,
                                                                                            top - rig_pad)
@@ -1300,7 +1321,7 @@ class Painter:
                 return orients[o]
         return None
 
-    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i):
+    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i, contorno=False):
         """Arma el personaje de costado: (imagen, ancla de los pies, (sombra, ancla), escala, rebote en px o None si
         no tiene piernas, ancho del cuerpo)."""
         if not O.tiene_piernas(ciclo):
@@ -1313,9 +1334,11 @@ class Painter:
         comp = O.compose_o(mouth, bl, mood, ciclo, kf, head=1.5 * math.sin(tt * 3.0 + i),
                            brazos=amp_b * math.sin(2 * math.pi * fase), wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1,
                            cola=6 * math.sin(2 * math.pi * fase))
+        if contorno:  # invitados: el mismo contorno fino que su sprite de frente (a la resolución del lienzo)
+            comp = outline(comp, px=5)
         kk = hh / O.core_h
         size = (max(1, int(comp.width * kk)), max(1, int(comp.height * kk)))
-        s2 = comp.resize(size, Image.BILINEAR)
+        s2 = comp.resize(size, Image.LANCZOS if contorno else Image.BILINEAR)
         anc = [O.ancla[0] * kk, O.ancla[1] * kk]
         sh = O.sombra(ciclo, kf) if O.tiene_piernas(ciclo) else None
         if sh is not None:
@@ -1400,14 +1423,16 @@ class Painter:
         caras = {w: self.cara(w) for w in self.box}
         if not caras:
             return cx, cy, z
+        sp_c = (caras[speaking][0] + caras[speaking][2]) / 2 if speaking in caras else None
 
-        def ok(cx_, z_):
+        def ok(cx_, z_, cy_=None):
+            cy_ = cy if cy_ is None else cy_
             if z_ <= 1.001:
                 win = (0, 0, W, H)
             else:
                 cw, ch = W / z_, H / z_
                 x0 = min(max(cx_ - cw / 2, 0), W - cw)
-                y0 = min(max(cy - ch / 2, 0), H - ch)
+                y0 = min(max(cy_ - ch / 2, 0), H - ch)
                 win = (x0, y0, x0 + cw, y0 + ch)
             mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
             for w, f in caras.items():
@@ -1420,13 +1445,19 @@ class Painter:
             return True
         if ok(cx, z):
             return cx, cy, z
-        zz = z
-        while zz > 1.0:
-            for d in (0.0, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.17, -0.17, 0.23, -0.23, 0.3, -0.3):
-                if ok(cx + d * W / zz, zz):
-                    return cx + d * W / zz, cy, zz
-            zz = max(1.0, zz - 0.08)
-        return W / 2, cy, 1.0
+        dxs = (0.0, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.17, -0.17, 0.23, -0.23, 0.3, -0.3, 0.38, -0.38,
+               0.45, -0.45)
+        # primero se abre el plano; si no alcanza, se acerca para dejar del todo afuera al que quedaría cortado
+        # (en vertical manda la regla: mejor menos personajes que una cara cortada)
+        zs = [z - 0.08 * k for k in range(0, 40) if z - 0.08 * k > 1.0] + [1.0] + \
+             [max(z, 1.0) + 0.1 * k for k in range(1, 7)]
+        for zz in zs:
+            for dyf in (0.0, 0.06, -0.06):
+                for d in dxs:
+                    cx_ = (sp_c if sp_c is not None else cx) + d * W / zz
+                    if ok(cx_, zz, cy + dyf * H / zz):
+                        return cx_, cy + dyf * H / zz, zz
+        return cx, cy, z
 
     def dust(self, frame, px, ww, base_y, tt, i, run):
         """Nubecitas de polvo que quedan atrás de los pies al correr."""
@@ -1581,7 +1612,7 @@ class Painter:
                         layer.alpha_composite(shd, (int(px - shd.width / 2), int(by - shd.height / 2)))
                         layer.alpha_composite(e, (int(px - e.width / 2), int(by + 0.01 * H - e.height)))
                 else:
-                    e = emoji(it["em"], int(it["size"] * hh * 1.45))
+                    e = emoji(it["em"], int(it.get("size", 0.6) * hh * 1.45))
                     if zw is not None:
                         self._put(layer, e, (int(px - e.width / 2), int(byw - e.height * 0.86)), zw)
                     else:
@@ -1590,8 +1621,8 @@ class Painter:
                 px, top, ww, hh = self.box[who]
                 if has_prop(it):
                     e = prop_img(it["sp"], w=max(16, int(it.get("w", 0.4) * ww)))
-                else:
-                    e = emoji(it["em"], max(24, int(it["size"] * hh)))
+                else:  # sin modelo 3D todavía: el emoji de respaldo, del ancho pedido
+                    e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
                 dx, dy = it["at"]
                 rot = it.get("rot", 0)
                 # un objeto en la mano no atraviesa a otro personaje: si del lado pedido se mete en otro cuerpo,
@@ -1610,6 +1641,11 @@ class Painter:
                 if rot:
                     e = e.rotate(rot + 3 * math.sin(tt * 3), resample=Image.BICUBIC, expand=True)
                 y = top + dy * hh - (e.height if it.get("anchor") == "bottom" else e.height / 2)
+                mano = self.manos.get(who, {}).get("der" if dx > 0 else "izq")
+                if mano is not None and it.get("mano", abs(dx) >= 0.3 and 0.2 <= dy <= 0.8):
+                    # lo sostiene con la mano (cepillo, botella): centrado en la mano, no flotando al costado
+                    dx = (mano[0] - px) / max(1, ww)
+                    y = mano[1] - e.height * 0.5
                 # un objeto largo (un mástil, un palo) que cruza el cuerpo va DETRÁS (lo sostiene del otro lado):
                 # automático, o a mano con detras=True / detras=False
                 x0e, x1e = px + dx * ww - e.width / 2, px + dx * ww + e.width / 2
@@ -1955,7 +1991,9 @@ class Painter:
             else:
                 self.race_v = 0.0
                 bgl = self.bg(si, theme).copy()
-            sg = dict(sg, props=self.props_now(sg, si, tt)) if sg.get("line_props") else sg
+            if sg.get("kind") == "scene" and (sg.get("line_props") or sg.get("props")):
+                # las ideas que no son objetos («none» en props3d: tristeza, turnarse...) no se dibujan
+                sg = dict(sg, props=visible_props(self.props_now(sg, si, tt)))
             if bgl is not None:
                 self.draw_props(bgl, sg, st, tt)
                 if STYLE2:
@@ -1966,7 +2004,9 @@ class Painter:
             self.zd, self.foot = {}, {}
             stage = sg.get("stage") or []
             if STYLE2 and not stage and not sg.get("race") and not sg.get("clip") and sg.get("theme") != "board" \
-                    and sg.get("props"):
+                    and sg.get("props") and self.mcur is None:
+                # (en el mundo 3D no: los objetos que no se nombran quedaban cortados en los bordes; ahí cada
+                # objeto va con su lugar en staging.py)
                 pr = list(sg["props"])[:3]
                 if sg.get("closing"):
                     stage = [dict(em=pr[0], mode="ground", x=0.88, size=0.15 if W > H else 0.10)]
@@ -2004,7 +2044,7 @@ class Painter:
                 since = tt - ev["t"]
                 if 0 <= since < 0.35:
                     z *= 1 + 0.03 * (1 - since / 0.35)
-            if STYLE2 and self.mcur is None and not sg.get("clip"):
+            if STYLE2 and not sg.get("clip"):  # ninguna cara cortada por el borde (también en el mundo 3D)
                 cx, cy, z = self.sin_cortes(cx, cy, z, speaking if speaking in self.box else None)
             # paralaje: el fondo se mueve y acerca menos que los personajes (sensación de profundidad)
             zb = 1 + (z - 1) * 0.55

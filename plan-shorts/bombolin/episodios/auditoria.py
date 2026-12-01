@@ -19,6 +19,8 @@ def ok3d(ch):
     m = EMOJI3D.get(ch)
     if not m:
         return False
+    if m[0] == "none":  # idea que no se dibuja (tristeza, turnarse...): no falta nada
+        return True
     if m[0] == "prop":
         return bool(E.OBJ3D_DIR and os.path.exists(os.path.join(E.OBJ3D_DIR, m[1] + ".png")))
     base = E.GUEST_ALIAS.get(m[1], (m[1], 1))[0]

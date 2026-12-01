@@ -1,6 +1,7 @@
 """Reemplazo de emojis por modelos 3D. Regla del canal: NADA de emojis en pantalla (emoji = baja calidad).
 
 EMOJI3D[emoji] = ("prop", nombre) para objetos de BOMBOLIN_OBJ3D, o ("guest", nombre) para animales de BOMBOLIN_GUESTS3D.
+Las ideas que no son objetos (tristeza, turnarse...) van como ("none", "") y no se dibujan (ni modelo ni emoji).
 La auditoría (auditoria.py) lista los emojis que todavía no tienen modelo para un día dado.
 """
 EMOJI3D = {
@@ -48,4 +49,11 @@ EMOJI3D = {
     "🦦": ("guest", "Nutria"), "🦓": ("guest", "Cebra"), "🦛": ("guest", "Hipopótamo"), "🦈": ("guest", "Tiburón"),
     "🪟": ("prop", "window"), "👣": ("prop", "footprints"), "⏳": ("prop", "hourglass"), "⌛": ("prop", "hourglass"),
     "🔍": ("prop", "magnifier"), "🔎": ("prop", "magnifier"), "👒": ("prop", "sunhat"),
+    # día 6: invierno y ciudad (objetos6.py)
+    "⛄": ("prop", "snowman"), "☃️": ("prop", "snowman"), "☃": ("prop", "snowman"), "🛷": ("prop", "sled"),
+    "☕": ("prop", "mug"), "🧣": ("prop", "scarf"), "🍯": ("prop", "honey"), "🌍": ("prop", "globe"),
+    "🌎": ("prop", "globe"), "🌏": ("prop", "globe"), "🏢": ("prop", "building"), "🏬": ("prop", "building"),
+    "🚌": ("prop", "bus"), "🚍": ("prop", "bus"),
+    # ideas, no objetos: no se dibujan
+    "😢": ("none", ""), "😭": ("none", ""), "🔄": ("none", ""), "🔁": ("none", ""),
 }

@@ -7,6 +7,7 @@ Carpeta en BOMBOLIN_RIG (una subcarpeta por personaje con rig.json). Convencione
 - ángulos antihorarios (PIL), L/R = izquierda/derecha de la pantalla.
 """
 import json
+import math
 import os
 from collections import OrderedDict
 
@@ -135,6 +136,34 @@ class Rig:
             lay.putalpha(a)
         out = base.copy()
         out.alpha_composite(lay)
+        return out
+
+    def manos(self, arm_l=0.0, arm_r=0.0):
+        """Dónde quedan las manos (punta de cada brazo) con esos ángulos, en px del recorte: {"L": (x, y), "R": ...}.
+        La punta es el punto del brazo más lejano a su pivote."""
+        import numpy as np
+        out = {}
+        for side, ang in (("L", arm_l), ("R", arm_r)):
+            arm = self.cfg.get("arms", {}).get(side)
+            im = self.img(f"arm_{side}.png")
+            if not arm or im is None:
+                continue
+            if not hasattr(self, "_punta"):
+                self._punta = {}
+            if side not in self._punta:
+                a = np.asarray(im.getchannel("A")) > 100
+                ys, xs = np.nonzero(a)
+                px, py = arm["pivot"][0] * WS, arm["pivot"][1] * WS
+                if len(xs) == 0:
+                    continue
+                k = int(np.argmax((xs - px) ** 2 + (ys - py) ** 2))
+                # un poco hacia adentro de la punta: el centro de la mano
+                self._punta[side] = (px + 0.85 * (xs[k] - px), py + 0.85 * (ys[k] - py), px, py)
+            tx, ty, px, py = self._punta[side]
+            r = math.radians(ang)  # antihorario, como PIL
+            x = px + (tx - px) * math.cos(r) + (ty - py) * math.sin(r)
+            y = py - (tx - px) * math.sin(r) + (ty - py) * math.cos(r)
+            out[side] = (x - self.crop[0], y - self.crop[1])
         return out
 
     def compose(self, m, c, mood=None, head=0.0, arm_l=0.0, arm_r=0.0, wings=0.0, gx=0.0, gy=0.0):

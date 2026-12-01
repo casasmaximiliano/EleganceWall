@@ -136,6 +136,50 @@ def separar(out, W):
             break
 
 
+def postes(out, D, W):
+    """Un poste fino (mástil, poste del arco, bandera) que sube justo por detrás de la cabeza parece salir de ella:
+    si hay uno a menos de medio ancho de cabeza del borde de la cara, se corre al personaje en pantalla.
+    out como en separar (se modifica px). D = profundidad de la vista en la salida."""
+    H_, W_ = D.shape
+    for k, o in out.items():
+        if not o["vis"] or o["z"] < 0.6:
+            continue
+        hh = o["alto"] * o["ppu"]
+        top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
+        fb = face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
+        fw = fb[2] - fb[0]
+        if fw < 6:
+            continue
+        xs = np.linspace(fb[0] - 0.8 * fw, fb[2] + 0.8 * fw, 40)
+        ys = np.linspace(top - 0.55 * hh, top + 0.05 * hh, 14)
+        xi = np.clip(xs.astype(int), 0, W_ - 1)
+        yi = np.clip(ys.astype(int), 0, H_ - 1)
+        if ys[-1] < 0:
+            continue
+        d = D[np.ix_(yi, xi)]
+        occ = ((d > o["z"] - 0.3) & (d < o["z"] + 8.0)).mean(0)
+        col = occ > 0.75
+        j = 0
+        cx_h = (fb[0] + fb[2]) / 2
+        shift = 0.0
+        while j < len(col):
+            if not col[j]:
+                j += 1
+                continue
+            j0 = j
+            while j < len(col) and col[j]:
+                j += 1
+            ancho = xs[min(j, len(xs) - 1)] - xs[j0]
+            lados = [occ[j0 - 1] if j0 > 0 else 0.0, occ[j] if j < len(col) else 0.0]
+            if ancho < 0.35 * fw and max(lados) < 0.45:  # una columna angosta y sola: un poste
+                xp = (xs[j0] + xs[min(j, len(xs) - 1)]) / 2
+                dx = cx_h - xp
+                if abs(dx) < fw:
+                    shift = (1 if dx >= 0 else -1) * (fw - abs(dx))
+        if shift:
+            o["px"] += max(-1.2 * fw, min(1.2 * fw, shift))
+
+
 def temas_disponibles(theme):
     """Vistas que existen para un tema (diccionario nombre → ruta del JSON)."""
     out = {}
@@ -471,6 +515,10 @@ class Escena:
         # --- vistas por frase: (t desde, vista, transición)
         self.items = items
         self.carrera = None
+        if cfg.get("race3d", {}).get("vuelo"):  # en la carrera los que vuelan van más bajo (no detrás del cerco)
+            for v in self.vistas.values():
+                v.vuelo = dict(v.vuelo, **cfg["race3d"]["vuelo"])
+            self.vuelo = dict(self.vuelo, **cfg["race3d"]["vuelo"])
         if cfg.get("race3d"):
             self._armar_carrera(cfg["race3d"], items, cfg, evs, t0)
         cams = sorted([c for c in cfg.get("cam", [])], key=lambda c: c.get("frm", 0))
@@ -755,6 +803,7 @@ class Escena:
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
                 out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis)
             separar(out, W)
+            postes(out, V.depth(W, H), W)
             if len(self._pc) > 4000:
                 self._pc.clear()
             self._pc[k] = out
@@ -907,6 +956,9 @@ class Escena:
             # (el que está escondido a propósito no cuenta: que no se vea es lo que cuenta la historia)
             lis = next((w for n_, w in NOMBRES.items() if n_ in txt and w in self.tracks and w != sp
                         and not escondido(w)), None)
+            if lis is None:  # el que se mueve durante la frase (y no habla) también tiene que verse
+                lis = next((w for w in self.tracks if w != sp and not escondido(w) and
+                            any(self.track(w, t)[2] > 0.3 for t in ts)), None)
             if lis is None and prev_sp and prev_sp != sp and prev_sp in self.tracks and not escondido(prev_sp):
                 lis = prev_sp
             if lis is None and prev_lis and prev_lis != sp and prev_lis in self.tracks and not escondido(prev_lis):
@@ -973,7 +1025,7 @@ class Escena:
             elif anda_sp:
                 kind = 3  # camina el que habla: plano de seguimiento (que mida al menos 25 % del alto)
             elif anda_lis and kind:
-                lis = None  # el que escucha va caminando: plano del que habla solo
+                kind = 0  # el que escucha va caminando: plano abierto, para que se vean los dos
             if kind == 0 and prev_kind == 0 and prev_small and sp and self._alto_px(sp, chosen, tm) < CHICO * H:
                 kind = 1  # nunca dos generales seguidos con el que habla chiquito
             if sp and min(self.face_vis(sp, chosen, t, boca=True) for t in ts) < VIS_MIN:
@@ -1032,6 +1084,10 @@ class Escena:
                 msg = f"AVISO mundo: escena {self.label}, frase {k}: una cara queda cortada por el borde en {chosen}"
                 self.avisos.append(msg)
                 print(msg, flush=True)
+            if sp is None and W < H and not conj and sh["kind"] == 0:
+                g_ = self._grupo(chosen, ts, tm)
+                if g_:
+                    sh = dict(sh, **g_)
             self.plan.append(dict(t=ta, vista=chosen, trans="corte" if corte else (trans if chosen == req else "circulo"),
                                   sp=sp, tercio=tercio and sh["kind"] == 1,
                                   **{k_: sh[k_] for k_ in ("kind", "z", "lis", "dx", "dy", "cx", "cy")}))
@@ -1039,6 +1095,32 @@ class Escena:
             prev_kind = sh["kind"]
             prev_lis = lis
             prev_small = sp is not None and self._alto_px(sp, chosen, tm) * sh["z"] < CHICO * H
+
+    def _grupo(self, vn, ts, tm):
+        """Vertical, frase de todos: plano que encuadra al grupo lo más cerca posible sin ninguna cara cortada; si
+        no entran todos, se van dejando afuera los de las puntas."""
+        W, H = self.W, self.H
+        V = self.vistas[vn]
+        self._usar(V, tm)
+        pl = self.places(V, tm)
+        cara = {w: face_box(w, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"]) for w, o in pl.items()
+                if o["vis"] and self.face_vis(w, vn, tm) >= VIS_MIN}
+        quien = sorted(cara, key=lambda w: (cara[w][0] + cara[w][2]) / 2)
+        while quien:
+            bs = [cara[w] for w in quien]
+            x0, y0 = min(b[0] for b in bs), min(b[1] for b in bs)
+            x1, y1 = max(b[2] for b in bs), max(b[3] for b in bs)
+            z = min(Z_MAX, 0.8 * W / max(1.0, x1 - x0), 0.5 * H / max(1.0, y1 - y0))
+            if z >= 1.04:
+                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 0.12 * H / z
+                if all(self.bordes_ok(vn, t, self.ventana(z, cx, cy)) for t in ts):
+                    return dict(z=z, cx=cx, cy=cy, alto=0.0)
+            if len(quien) == 1:
+                break
+            # afuera el de la punta más lejos del centro del grupo
+            mid = (x0 + x1) / 2
+            quien.remove(max((quien[0], quien[-1]), key=lambda w: abs((cara[w][0] + cara[w][2]) / 2 - mid)))
+        return None
 
     def _sigue(self, who, vn, t, z, dx=0.0):
         """Centro del plano de seguimiento en el instante t (la cara en el tercio de arriba)."""

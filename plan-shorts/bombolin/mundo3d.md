@@ -237,7 +237,12 @@ Archivos en `$BOMBOLIN_RIG/<PERSONAJE>/<orient>/`:
 - Ciclo: 8 cuadros; caminar con medio ciclo de apoyo por pie, correr con 3/8 de apoyo (hay cuadros con los dos
   pies en el aire); los pies se levantan, se adelantan y se inclinan (talón arriba al despegar, punta arriba al
   llegar). Abu: diagonales en fase. Canguro: salta con los dos pies juntos.
+- Al correr el personaje entero se inclina hacia adelante: `"ciclos".<ciclo>."inclinacion"` (= `ciclos_info.<ciclo>.inclinacion_grados`,
+  grados, girando alrededor del ancla hacia «adelante»; Toto 14° al correr, el resto 9°; caminar 3°; ya viene
+  multiplicado por cuánto mira de costado, en espalda es 0). Las capas NO vienen inclinadas: lo hace el motor.
+- Ojos cerrados de costado (Toto, Zumbi): el párpado va hundido en el cuerpo (antes salía como un disco).
 - Invitados (`Pingüino`, `Guepardo`, `Canguro`): `body_m{m}.png` (m = boca; ojos pintados en el cuerpo), piernas,
-  brazos/aletas y sombra igual que arriba. Pingüino solo caminar.
+  brazos/aletas y sombra igual que arriba. Pingüino: caminar y correr, con material mate (el azul brillante parecía de vidrio). Guepardo: vincha que gira
+  con la cabeza y ajustada a ella, cara a 60° de perfil para que se vea la boca.
 - Hojas de revisión: `$BOMBOLIN_RIG/<PERSONAJE>/contact_<orient>.png` (capas contra render) y
   `$SCRATCH/perfiles_rev/<PERSONAJE>_<orient>_{300,110}_{verde,cielo,noche}.png` + GIF de cada ciclo.

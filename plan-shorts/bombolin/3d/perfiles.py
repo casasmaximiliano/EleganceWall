@@ -67,7 +67,7 @@ CHAR = {
                  feet={"shoe", "lace"}, hip=None, mov={"arm": "arm", "tail": "tail"},
                  amp={"caminar": (0.13, 0.12, 22), "correr": (0.22, 0.24, 38)}),
     "TOTO": dict(pivot=(0, 0), front=-90, cara={"perfil": 60.0}, face=FACE_EYES | FACE_MOUTH | {"horn"}, face_c=(0, 0),
-                 feet={"foot"}, hip=None, mov={},
+                 feet={"foot"}, hip=None, mov={}, hundir_parpados=True, incl={"correr": 14.0},
                  amp={"caminar": (0.15, 0.13, 20), "correr": (0.25, 0.25, 34)}),
     "ABU": dict(pivot=(0.25, 0.25), front=None, face=P.HEAD["ABU"] | P.IRIS, face_c=None, sep_head=True,
                 feet={"leg", "foot", "toe"}, hip=0.45, quad=True, mov={}, drop={"cane", "leaf"},
@@ -77,12 +77,15 @@ CHAR = {
     "LULA": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH, face_c=(0, 0), feet=set(), mov={},
                  cara_sobre="cloud", desliz={"perfil": (0.36, 40.0), "tres4": (0.2, 22.0)}),
     "ZUMBI": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"face", "ant", "heart", "heartc"},
-                  face_c=(0, 0), feet=set(), mov={"wing": "wing"}),
+                  face_c=(0, 0), feet=set(), mov={"wing": "wing"}, hundir_parpados=True),
     # invitados (3d/invitados.py): cuerpo chibi, pies «foot»
     "Pingüino": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"beakU", "beakL", "mouthin"},
                      face_c=(0, 0), feet={"foot"}, hip=None, mov={"flipper": "arm"}, guest=True,
-                     amp={"caminar": (0.09, 0.08, 18)}),
-    "Guepardo": dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), sep_head=False,
+                     mate="peng",  # el azul oscuro brillante parecía de vidrio: material mate
+                     amp={"caminar": (0.09, 0.08, 18), "correr": (0.15, 0.16, 28)}),
+    # vincha: gira con la cara y se ajusta a la cabeza (de perfil parecía un aro flotando); cara más a cámara
+    "Guepardo": dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), sep_head=False, cara={"perfil": 60.0},
+                     face_extra={"headband"}, ajustar={"headband": (0.95, 0.86)},
                      feet={"foot", "sole", "lace"}, hip=None, mov={"arm": "arm"}, guest=True,
                      amp={"caminar": (0.13, 0.12, 20), "correr": (0.24, 0.26, 38)}),
     "Canguro": dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None,
@@ -118,6 +121,21 @@ def guest_build(name, m):
     import invitados as I
     M._mats.clear()
     sc = I.ANIMALS[name](m)
+    cf = CHAR[name]
+    if cf.get("mate"):
+        for mt in bpy.data.materials:
+            if mt.name.startswith(cf["mate"]) and mt.node_tree:
+                b = mt.node_tree.nodes.get("Principled BSDF")
+                if b:
+                    b.inputs["Roughness"].default_value = 0.72
+                    if "Coat Weight" in b.inputs:
+                        b.inputs["Coat Weight"].default_value = 0.0
+                    if "Specular IOR Level" in b.inputs:
+                        b.inputs["Specular IOR Level"].default_value = 0.3
+    for o in list(sc.objects):
+        k = cf.get("ajustar", {}).get(o.name.split(".")[0])
+        if k:  # (x, y): la cabeza es más angosta de adelante hacia atrás que de lado a lado
+            o.scale = (o.scale[0] * k[0], o.scale[1] * k[1], o.scale[2])
     bpy.context.view_layer.update()
     return sc
 
@@ -164,7 +182,7 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
         pose_feet(who, feet, front_b, cycle, k)
     # la cara se elige ANTES de girar (los invitados la eligen por posición: adelante y arriba)
     if cf.get("guest"):
-        face = guest_face(sc, who)
+        face = guest_face(sc, who) | {o.name for o in geo() if base(o) in cf.get("face_extra", ())}
         fobjs = [o for o in geo() if o.name in face]
     else:
         fobjs = [o for o in geo() if base(o) in cf["face"]]
@@ -192,6 +210,8 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
         _pegar_cara(sc, cf["cara_sobre"], anclas, *desliz)
     XF["cuerpo"], XF["cara"] = Mb, Mf
     sc["fwd_deg"] = (TO_CAM + th_b) if desliz else front_b + rot_b
+    if c and cf.get("hundir_parpados"):
+        hundir_parpados(cf)
     encuadre(sc, who)
     return sc
 
@@ -242,6 +262,23 @@ def _pegar_cara(sc, nombre, anclas, dx, giro):
         Mx = Matrix.Translation(nt) @ Matrix.Rotation(math.radians(giro), 4, "Z") @ Matrix.Translation(-t)
         for o in objs:
             o.matrix_world = Mx @ o.matrix_world
+    bpy.context.view_layer.update()
+
+
+def hundir_parpados(cf):
+    """Ojos cerrados de costado: el párpado (una esfera de piel del tamaño del ojo) salía de la silueta como un disco
+    y parecían anteojos. Se lo mete en el cuerpo, hacia el centro, junto con su rayita."""
+    bpy.context.view_layer.update()
+    lids = [o for o in geo() if base(o) == "lid"]
+    for o in geo():
+        if base(o) not in ("lid", "lidline") or not lids:
+            continue
+        lid = o if base(o) == "lid" else min(lids, key=lambda l: (l.matrix_world.translation
+                                                                  - o.matrix_world.translation).length)
+        t = lid.matrix_world.translation
+        dirr = Vector((t.x - cf["face_c"][0], t.y - cf["face_c"][1], 0)).normalized()
+        r = lid.dimensions.x / 2.08
+        o.matrix_world = Matrix.Translation(-dirr * r * 0.6) @ o.matrix_world
     bpy.context.view_layer.update()
 
 
@@ -798,6 +835,9 @@ def cycle_frames(who, rig, d, tag, cy, arms=True):
         bob = rig["ciclos_info"][cy]["rebote_px"][k]
         body = compose(who, rig, d, tag, rig["order"], legs=f"{cy}_{k}", rot=rot, shadow=False)
         body = body.transform(body.size, Image.AFFINE, (1, 0, 0, 0, 1, -bob), resample=Image.BICUBIC)
+        inc = rig["ciclos_info"][cy].get("inclinacion_grados", 0)
+        if inc:  # se inclina hacia adelante, girando alrededor de los pies (como lo haría el motor)
+            body = body.rotate(-inc, resample=Image.BICUBIC, center=tuple(rig["ancla"]))
         # la sombra no rebota
         im2 = Image.alpha_composite(load(os.path.join(d, f"shadow_{cy}_{k}.png")), body)
         out.append(im2)
@@ -867,7 +907,10 @@ def cycle_info(who, rig):
                     "avance_en_pantalla_px": round(adv * ppu, 1),
                     "rebote_px": [round(r, 1) for r in reb],
                     "cuadros_por_segundo_sugerido": 8 if cy == "caminar" else 14,
-                    "brazos_grados_sugerido": 18 if cy == "caminar" else 35}
+                    "brazos_grados_sugerido": 18 if cy == "caminar" else 35,
+                    # inclinación hacia adelante del personaje entero (alrededor del ancla, hacia «adelante»)
+                    "inclinacion_grados": round(cf.get("incl", {}).get(cy, 3.0 if cy == "caminar" else 9.0)
+                                                * abs(rig["adelante"][0]), 1)}
     return info
 
 
@@ -888,7 +931,8 @@ def finish(who, orient, rig):
     tag0 = "calm_m0_c0" if who == "LULA" and not esp else ("m0" if guest and not esp else "m0_c0")
     rig["order"] = choose_order(who, rig, d, tag0)
     rig["ciclos_info"] = cycle_info(who, rig)
-    rig["ciclos"] = {cy: {"n": NK, "zancada": i["avance_por_ciclo_px"]} for cy, i in rig["ciclos_info"].items()}
+    rig["ciclos"] = {cy: {"n": NK, "zancada": i["avance_por_ciclo_px"], "inclinacion": i["inclinacion_grados"]}
+                     for cy, i in rig["ciclos_info"].items()}
     tags = ["m0", "m1"] if guest else [f"m{m}_c{c}" for m in (0, 1) for c in (0, 1)]
     if esp:
         tags = ["m0_c0"]
