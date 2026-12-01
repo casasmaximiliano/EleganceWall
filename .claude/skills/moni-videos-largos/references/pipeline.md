@@ -170,3 +170,4 @@ Documento completo: https://claude.ai/artifact/4rcBiEKZqnqR4Gv8WRJGG1 (Claude Do
 ### Duración de los videos largos (acordado el 30/11/2026)
 - Desde el 2/12: la duración la decide el contenido verificado. Base de 11-12 min; 15, 20 o más solo si el material alcanza para mantenerlo entretenido (cortes, ganchos cada ~90 s, datos nuevos). Nunca estirar el guion.
 - Antes de producir el del 2/12, esperar las estadísticas de GTA VI y MrBeast que manda el usuario (retención por minuto).
+- **Miniaturas de los videos largos (1/12/2026):** una ilustración propia por video en `explica/miniaturas/<slug>.html` (fondo dibujado, objetos del tema, comparación visual, número grande con relieve, 1 pregunta), renderizada con `node render_explica.js <slug> --thumb`. Nada de "3 palabras + emoji": la versión simple bajó a 0,2-0,3 % de clics.
