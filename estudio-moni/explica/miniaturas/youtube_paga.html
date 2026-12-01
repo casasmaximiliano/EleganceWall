@@ -4,8 +4,7 @@
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#140a0c}
 svg{position:absolute;left:0;top:0}
 .t{position:absolute;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em}
-#h1{left:44px;top:28px;font-size:86px;color:#fff;-webkit-text-stroke:9px #1a0508;paint-order:stroke fill;text-shadow:0 6px 0 #1a0508}
-#h2{left:44px;top:118px;font-size:124px;color:#FFD54A;-webkit-text-stroke:9px #1a0508;paint-order:stroke fill;
+#h2{left:36px;top:14px;font-size:104px;line-height:.92;color:#FFD54A;-webkit-text-stroke:9px #1a0508;paint-order:stroke fill;
   text-shadow:0 2px 0 #c98a00,0 5px 0 #a86a00,0 8px 0 #7a4600,0 16px 30px rgba(0,0,0,.6)}
 .lab{position:absolute;text-align:center;font-family:"Figtree";font-weight:900;color:#fff;text-shadow:0 3px 0 #1a0508}
 .lab b{display:block;font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.03em;-webkit-text-stroke:6px #1a0508;paint-order:stroke fill}
@@ -24,24 +23,23 @@ svg{position:absolute;left:0;top:0}
   <g stroke="#ffffff" stroke-opacity=".05" stroke-width="2"><path id="rays"/></g>
   <ellipse cx="900" cy="520" rx="420" ry="230" fill="url(#glow)"/>
   <!-- celular con el contador de vistas -->
-  <g transform="translate(70,300) rotate(-6)">
+  <g transform="translate(70,270) rotate(-6) scale(1.05)">
     <rect x="0" y="0" width="250" height="400" rx="34" fill="url(#phone)" stroke="#000" stroke-width="5"/>
     <rect x="14" y="16" width="222" height="368" rx="24" fill="#1b1b22"/>
     <rect x="14" y="16" width="222" height="130" rx="24" fill="url(#screen)"/>
     <polygon points="105,55 105,110 150,82" fill="#fff"/>
     <rect x="30" y="160" width="190" height="10" rx="5" fill="#3a3a46"/><rect x="30" y="160" width="150" height="10" rx="5" fill="#ff3b3b"/>
     <circle cx="180" cy="165" r="10" fill="#ff3b3b"/>
-    <text x="125" y="238" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="46" fill="#fff">1.000.000</text>
+    <text x="125" y="238" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" fill="#fff">1.000.000</text>
     <text x="125" y="272" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="26" fill="#bdbdc8">VISTAS</text>
     <rect x="40" y="300" width="170" height="16" rx="8" fill="#2b2b35"/><rect x="40" y="328" width="120" height="16" rx="8" fill="#2b2b35"/>
   </g>
   <!-- flecha del celular a las pilas -->
-  <path d="M330,500 C390,470 400,430 440,420" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/>
-  <path d="M452,416 l-44,-10 l18,40 z" fill="#FFD54A"/>
+  <path d="M350,520 C400,490 420,460 470,450" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M482,446 l-44,-10 l18,40 z" fill="#FFD54A"/>
   <g id="stacks"></g>
 </svg>
-<div class="t" id="h1">1 MILLÓN DE VISTAS</div>
-<div class="t" id="h2">¿CUÁNTO PAGA?</div>
+<div class="t" id="h2">¿CUÁNTO<br>TE QUEDA?</div>
 <div class="lab" id="a"></div><div class="lab" id="b"></div><div class="lab" id="c"></div>
 <script>
 const NS = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
@@ -57,10 +55,14 @@ function stack(cx, base, layers) { const w = 150, dd = 24;
   el('rect', {x: cx - 16, y: base - layers * 10 + 4, width: 32, height: layers * 10 - 4, fill: '#f2e6c9', opacity: .9}, stacks);
   return base - layers * 10 }
 // alto proporcional a la raíz para que entren las tres (405 · 1.500 · 12.000)
-const vals = [405, 1500, 12000], L = vals.map(v => Math.max(2, Math.round(Math.sqrt(v) * .42)));
-const xs = [560, 790, 1060], tops = xs.map((x, i) => stack(x, 650, L[i]));
-const labs = [['a', 'Short', '$405', '▶️', '#ffffff'], ['b', 'Video largo · Argentina', '$1.500', '🇦🇷', '#9be7a0'], ['c', 'Video largo · EE.UU.', '$12.000', '🇺🇸', '#FFD54A']];
-labs.forEach(([id, t, v, f, col], i) => { const e = document.getElementById(id), big = i === 2;
-  e.style.cssText = `left:${xs[i] - (big ? 190 : 140)}px;top:${tops[i] - (big ? 160 : 132)}px;width:${big ? 380 : 280}px;font-size:${big ? 26 : 22}px;line-height:1.05`;
-  e.innerHTML = `<span class="flag">${f}</span>${t}<span style="position:relative;display:block"><b style="color:${col};font-size:${big ? 66 : 48}px;filter:blur(${big ? 13 : 11}px);opacity:.9">${v}</b><i style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);font-style:normal;font-family:'Bricolage Grotesque';font-weight:800;font-size:${big ? 64 : 46}px;color:#1a0508;background:${col};padding:2px 20px;border-radius:12px;box-shadow:0 6px 0 rgba(0,0,0,.35)">$ ???</i></span>` });
+const vals = [405, 1500, 12000], L = vals.map(v => Math.max(2, Math.round(Math.sqrt(v) * .40)));
+const xs = [585, 820, 1080], tops = xs.map((x, i) => stack(x, 680, L[i]));
+// variante: ?v=b muestra el monto del Short y deja oculto el de EE.UU.
+const B = location.search.includes('v=b');
+const labs = [['a', 'SHORTS', '$400', '▶️', '#ffffff'], ['b', 'ARGENTINA', '$1.500', '🇦🇷', '#9be7a0'], ['c', 'EE.UU.', '$12.000', '🇺🇸', '#FFD54A']];
+labs.forEach(([id, t, v, f, col], i) => { const e = document.getElementById(id), big = i === 2, show = B && i === 0;
+  e.style.whiteSpace='nowrap'; e.style.cssText += '';e.style.cssText = `white-space:nowrap;left:${xs[i] - (big ? 200 : 140)}px;top:${tops[i] - (big ? 205 : 175)}px;width:${big ? 400 : 280}px;line-height:1`;
+  const amt = show ? `<b style="color:${col};font-size:70px">${v}</b>`
+    : `<i style="display:inline-block;font-style:normal;font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.03em;font-size:${big ? 86 : 64}px;color:#1a0508;background:${col};padding:0 22px 6px;border-radius:16px;border:5px solid #1a0508;transform:rotate(-4deg);box-shadow:0 8px 0 rgba(0,0,0,.4)">$ ???</i>`;
+  e.innerHTML = `<span style="display:inline-block;font-size:${big ? 46 : 38}px;color:#fff;background:#1a0508;border:3px solid ${col};padding:6px 16px;border-radius:12px;margin-bottom:12px">${f}&nbsp;${t}</span><br>${amt}` });
 </script></body></html>

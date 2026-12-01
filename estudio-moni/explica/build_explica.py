@@ -18,7 +18,7 @@ SPEED = 0.9      # un poco más pausado que en los Shorts
 GAP = 0.5        # silencio entre frases
 CARD = 1.9        # placa de capítulo
 INTRO = 0.25
-OUTRO = 12.0      # pantalla final (suscribite + video recomendado)
+OUTRO = 6.0       # pantalla final corta: alcanza para la pantalla final de YouTube (mínimo 5 s) sin que la gente se vaya
 
 def load(slug):
     p = os.path.join(HERE, "guiones", slug + ".py")

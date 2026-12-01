@@ -28,8 +28,6 @@ def b(voz, **vis): B.append(dict(voz=voz, vis=vis))
 cap("Un millón de vistas")
 b("Un millón de vistas en YouTube. ¿Cuánta plata es? Puede ser cuatrocientos dólares… o doce mil.", tipo="versus", a=["Un millón de vistas", "¿$400?"], b2=["El mismo millón", "¿$12.000?"], fuente="estimaciones · ver la descripción")
 b("La diferencia entre un número y el otro no es suerte. Depende de cuatro cosas que casi nadie explica, y al final te las resumo en una cuenta que podés hacer vos.", tipo="lista", titulo="De qué depende", items=["Si es un Short o un video largo", "De qué país es el público", "De qué trata el video", "Si el canal cobra o no"])
-b("Y algo para que dimensiones el negocio: según YouTube, en los últimos cuatro años le pagó más de cien mil millones de dólares a creadores, artistas y empresas de medios.", tipo="numero", valor=100000, pre="+$", suf=" M", label="pagados por YouTube en cuatro años", fuente="YouTube, Made on YouTube 2025")
-b("Es muchísima plata. Pero repartida entre millones de canales, y muy desparejo. Vamos por partes.", tipo="titulo", kicker="LA PREGUNTA", texto="¿Cuánto le toca a cada uno?", marca="vamos por partes")
 
 cap("Primero: ¿quién cobra?")
 b("Lo primero que hay que saber: no todos los canales cobran. Un video con un millón de vistas en un canal que no está en el Programa de Socios no cobra nada por los anuncios.", tipo="numero", valor=0, pre="$", suf="", label="lo que cobra un canal fuera del Programa de Socios", fuente="YouTube, Programa de Socios")
@@ -71,6 +69,7 @@ b("Y la duración importa: en los videos de más de ocho minutos se pueden poner
 
 cap("Lo que no se ve")
 b("Ahora, lo que no te muestran: para los canales grandes, la publicidad de YouTube muchas veces no es la parte más grande del ingreso.", tipo="pregunta", texto="¿De dónde sale el resto?", sub="lo que no se ve")
+b("Para dimensionar: según YouTube, en los últimos cuatro años pagó más de cien mil millones de dólares a creadores, artistas y empresas de medios. Pero repartidos entre millones de canales, y muy desparejo.", tipo="numero", valor=100000, pre="+$", suf=" M", label="pagados por YouTube en cuatro años", fuente="YouTube, Made on YouTube 2025")
 b("Están las marcas que pagan por aparecer en un video, las membresías del canal, las donaciones en los directos y, sobre todo, los productos propios.", tipo="lista", titulo="Otros ingresos de un canal", items=["Marcas que pagan por aparecer", "Membresías del canal", "Donaciones y Super Thanks", "Productos propios"])
 b("Ya lo vimos con MrBeast: según Forbes generó unos trescientos millones en un año, y sus chocolates le dejan más ganancia que los videos.", tipo="versus", a=["Videos", "la vidriera"], b2=["Chocolates", "el negocio"], fuente="Forbes 2026 · Bloomberg 2025")
 b("La publicidad de YouTube es el piso. El techo lo pone lo que construís con la gente que te mira.", tipo="titulo", kicker="LA IDEA", texto="Anuncios = piso", marca="el techo es lo que construís")
