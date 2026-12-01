@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@800;900&display=swap">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#12051f}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+#gta{left:46px;top:34px;font-size:128px;color:#fff;
+  background:linear-gradient(180deg,#ffffff 0%,#ffe1f3 45%,#ff7ac8 52%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,80,190,.9)) drop-shadow(0 6px 0 #2a0a3d)}
+#big{left:38px;top:168px;font-size:178px;color:#FFD54A;-webkit-text-stroke:6px #3a1200;paint-order:stroke fill;
+  text-shadow:0 2px 0 #c98a00,0 4px 0 #b97a00,0 6px 0 #a86a00,0 8px 0 #965a00,0 10px 0 #7a4600,0 14px 0 #4a2600,0 24px 40px rgba(0,0,0,.6)}
+#tag{left:52px;top:408px;font-family:"Figtree";font-weight:900;font-size:58px;letter-spacing:.01em;color:#fff;background:#E8243C;padding:10px 26px 14px;border-radius:14px;transform:rotate(-3deg);
+  box-shadow:0 10px 0 #7d0a1a,0 18px 30px rgba(0,0,0,.45)}
+#q{left:54px;top:540px;font-family:"Figtree";font-weight:900;font-size:44px;color:#fff;letter-spacing:0;text-shadow:0 3px 0 #2a0a3d,0 0 20px rgba(0,0,0,.6)}
+#q b{color:#FFD54A}
+.lab{position:absolute;font-family:"Figtree";font-weight:900;text-align:center;color:#fff;text-shadow:0 3px 0 #1c0730}
+</style></head><body>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0638"/><stop offset=".45" stop-color="#6d1a8a"/><stop offset=".72" stop-color="#e2407f"/><stop offset=".86" stop-color="#ff9a4d"/></linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset=".6" stop-color="#ff7a59"/><stop offset="1" stop-color="#ff3d8a"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a44"/><stop offset="1" stop-color="#0c0318"/></linearGradient>
+    <linearGradient id="bill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be7a0"/><stop offset=".5" stop-color="#4fbf6a"/><stop offset="1" stop-color="#2e8f4a"/></linearGradient>
+    <linearGradient id="billSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7df"/><stop offset="1" stop-color="#b9d9b0"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></radialGradient>
+    <filter id="blur4"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="blur1"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <clipPath id="sunclip"><rect x="0" y="0" width="1280" height="455"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <!-- sol con franjas -->
+  <g clip-path="url(#sunclip)">
+    <circle cx="900" cy="420" r="230" fill="url(#sun)"/>
+    <g fill="#6d1a8a" opacity=".9"><rect x="600" y="360" width="600" height="7"/><rect x="600" y="385" width="600" height="10"/><rect x="600" y="412" width="600" height="13"/><rect x="600" y="440" width="600" height="16"/></g>
+  </g>
+  <!-- skyline -->
+  <g id="city" fill="#2b0b45"></g>
+  <!-- piso con grilla neón -->
+  <rect x="0" y="455" width="1280" height="265" fill="url(#floor)"/>
+  <g id="grid" stroke="#ff4fb0" stroke-width="2" opacity=".55"></g>
+  <!-- palmeras -->
+  <g id="palms" fill="#14041f"></g>
+  <!-- brillo detrás de las pilas -->
+  <ellipse cx="1000" cy="470" rx="300" ry="230" fill="url(#glow)"/>
+  <!-- pilas de billetes -->
+  <g id="stacks"></g>
+  <!-- lluvia de billetes -->
+  <g id="rain"></g>
+</svg>
+<div class="t" id="gta">GTA 6</div>
+<div class="t" id="big">$3.790 M</div>
+<div class="t" id="tag">EN UN SOLO DÍA</div>
+<div class="t" id="q">¿Y cuánto le queda a <b>Rockstar</b>?</div>
+<div class="lab" id="l1"></div><div class="lab" id="l2"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// skyline con ventanas encendidas
+const city = document.getElementById('city');
+for (let x = 560, i = 0; x < 1290; i++) { const w = 40 + rnd() * 50, h = 60 + rnd() * 150; el('rect', {x, y: 455 - h, width: w, height: h}, city);
+  for (let wy = 455 - h + 10; wy < 445; wy += 16) for (let wx = x + 6; wx < x + w - 8; wx += 12) if (rnd() > .62) el('rect', {x: wx, y: wy, width: 5, height: 7, fill: rnd() > .5 ? '#ffd27a' : '#ff8fd0', opacity: .85}, city);
+  x += w + 4 }
+// grilla en perspectiva
+const grid = document.getElementById('grid'), vx = 900;
+for (let i = -14; i <= 14; i++) el('line', {x1: vx + i * 18, y1: 455, x2: vx + i * 160, y2: 720}, grid);
+for (let k = 0; k < 9; k++) { const y = 455 + Math.pow(k / 8, 1.8) * 265; el('line', {x1: 0, y1: y, x2: 1280, y2: y}, grid) }
+// palmeras (silueta)
+function palm(x, base, h, s, flip) { const g = el('g', {transform: `translate(${x},${base}) scale(${flip ? -s : s},${s})`}, document.getElementById('palms'));
+  el('path', {d: `M0,0 C10,-${h * .4} -6,-${h * .75} 14,-${h}`, stroke: '#14041f', 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round'}, g);
+  const top = [14, -h];
+  [[-120, -20], [-90, 35], [-30, 60], [40, 55], [100, 25], [120, -15], [10, -60], [-60, -55]].forEach(([dx, dy]) => {
+    el('path', {d: `M${top[0]},${top[1]} Q${top[0] + dx * .5},${top[1] + dy - 40} ${top[0] + dx},${top[1] + dy + 10} Q${top[0] + dx * .55},${top[1] + dy - 15} ${top[0]},${top[1]}`}, g) }) }
+palm(600, 470, 230, 1, false); palm(1240, 480, 260, 1.05, true); palm(700, 465, 170, .8, true);
+// pilas de billetes: Endgame (chica) vs GTA 6 (grande), alto proporcional (1.209 vs 3.790)
+const stacks = document.getElementById('stacks');
+function stack(cx, base, layers, label, val) { const w = 170, d = 26;
+  for (let i = 0; i < layers; i++) { const y = base - i * 11, jx = (rnd() - .5) * 6;
+    el('path', {d: `M${cx - w / 2 + jx},${y} l${w},0 l${d},-${d * .45} l-${w},0 z`, fill: 'url(#billSide)'}, stacks);
+    el('rect', {x: cx - w / 2 + jx, y: y, width: w, height: 11, fill: 'url(#bill)', stroke: '#1f6b35', 'stroke-width': 1}, stacks);
+    el('path', {d: `M${cx + w / 2 + jx},${y} l${d},-${d * .45} l0,11 l-${d},${d * .45} z`, fill: '#2b7d43'}, stacks) }
+  const ty = base - layers * 11; el('rect', {x: cx - w / 2 + 4, y: ty - 4, width: w + 18, height: 6, fill: '#c9f0c0', transform: `skewX(-30)`, 'transform-origin': `${cx} ${ty}`}, stacks);
+  const ring = el('g', {}, stacks); el('rect', {x: cx - 18, y: base - layers * 11 + 4, width: 36, height: layers * 11 - 4, fill: '#f2e6c9', opacity: .9}, ring);
+  return ty }
+const t1 = stack(865, 600, 14), t2 = stack(1090, 600, 42);
+const l1 = document.getElementById('l1'), l2 = document.getElementById('l2');
+l1.style.cssText = `left:${865 - 110}px;top:${t1 - 150}px;width:240px;font-size:30px;line-height:1.05`; l1.innerHTML = 'Avengers Endgame<br><span style="font-size:22px;opacity:.85">todo su estreno</span><br><span style="color:#9be7a0;font-size:40px">$1.209 M</span>';
+l2.style.cssText = `left:${1090 - 120}px;top:${t2 - 118}px;width:260px;font-size:34px;line-height:1.05`; l2.innerHTML = 'GTA 6<br><span style="font-size:22px;opacity:.85">en 1 día</span><br><span style="color:#FFD54A;font-size:46px">×3</span>';
+// lluvia de billetes con profundidad
+const rain = document.getElementById('rain');
+for (let i = 0, n = 0; n < 16 && i < 200; i++) { const x = 520 + rnd() * 760, y = -20 + rnd() * 360; if ((x > 960 && y > 40) || (x > 760 && x < 960 && y > 250)) continue; n++; const _ = 0, s = .45 + rnd() * .9, r = rnd() * 360, far = s < .7;
+  const g = el('g', {transform: `translate(${x},${y}) rotate(${r}) scale(${s})`, opacity: far ? .55 : .95, filter: far ? 'url(#blur4)' : (s > 1.2 ? 'url(#blur1)' : '')}, rain);
+  el('rect', {x: -60, y: -28, width: 120, height: 56, rx: 4, fill: 'url(#bill)', stroke: '#1f6b35', 'stroke-width': 2}, g);
+  el('circle', {cx: 0, cy: 0, r: 17, fill: '#dff5d6', stroke: '#1f6b35', 'stroke-width': 2}, g);
+  const t = el('text', {x: 0, y: 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 900, fill: '#1f6b35', 'font-family': 'Figtree'}, g); t.textContent = '$';
+  el('rect', {x: -52, y: -21, width: 104, height: 42, rx: 2, fill: 'none', stroke: '#e9f7df', 'stroke-width': 1.5, opacity: .7}, g) }
+</script></body></html>

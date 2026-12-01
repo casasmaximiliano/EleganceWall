@@ -27,6 +27,10 @@ async function page(browser) {
 }
 (async () => {
   const browser = await chromium.launch({args: browserArgs});
+  if (args.includes('--thumb') && fs.existsSync(path.join(HERE, 'miniaturas', `${TL.meta.slug}.html`))) {  // miniatura ilustrada hecha a mano
+    const p = await browser.newPage({viewport: {width: 1280, height: 720}}); await p.goto('file://' + path.join(HERE, 'miniaturas', `${TL.meta.slug}.html`)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+    const f = path.join(OUT, 'thumbs', `${slug}.jpg`); await p.screenshot({path: f, type: 'jpeg', quality: 93}); console.log('ok', f); await browser.close(); return;
+  }
   if (args.includes('--thumb')) {
     const p = await browser.newPage({viewport: {width: 1280, height: 720}}); await p.goto('file://' + path.join(HERE, 'explica.html'));
     await p.evaluate(m => m.v2 ? window.thumb2(m) : window.thumb(m), TL.meta.miniatura);
