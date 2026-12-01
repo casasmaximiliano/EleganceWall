@@ -952,10 +952,11 @@ class Escena:
             ts = [ta + 0.15, (ta + tb) / 2, tb]
             sp = e["sp"] if e["sp"] in self.tracks else None
             # vista pedida (y si es un plano de uno solo a propósito)
-            req, solo, trans = self.cams[0][1], False, "corte"
+            req, solo, trans, grupo = self.cams[0][1], False, "corte", False
             for c in self.cam_items:
                 if c.get("frm", 0) <= k and c["vista"] in self.vistas:
                     req, solo, trans = c["vista"], c.get("solo", False), c.get("trans", "circulo")
+                    grupo = c.get("grupo", False)  # frase de todos: encuadrar al grupo también en horizontal
             # el que escucha: el nombrado en la frase o el que habló antes
             txt = e.get("text", "").lower()
             def escondido(w):
@@ -1104,7 +1105,7 @@ class Escena:
                 msg = f"AVISO mundo: escena {self.label}, frase {k}: una cara queda cortada por el borde en {chosen}"
                 self.avisos.append(msg)
                 print(msg, flush=True)
-            if sp is None and W < H and not conj and sh["kind"] == 0:
+            if sp is None and (W < H or (grupo and chosen == req)) and not conj and sh["kind"] == 0:
                 g_ = self._grupo(chosen, ts, tm)
                 if g_:
                     sh = dict(sh, **g_)
@@ -1501,6 +1502,8 @@ class Escena:
             else:
                 li = sum(1 for x in ev_t if x <= t) - 1
                 tgt = rc.get("v0", 0.0) if li < 0 else vl[min(li, len(vl) - 1)]
+                if "arranque" in rc:  # quietos en la largada hasta ese segundo de la escena (el «¡ya!»)
+                    tgt = 0.0 if t - t0 < rc["arranque"] else vl[min(max(li, 0), len(vl) - 1)]
                 v += (tgt - v) * min(1.0, dt / 0.35)
             vs.append(v)
         vs = np.array(vs)

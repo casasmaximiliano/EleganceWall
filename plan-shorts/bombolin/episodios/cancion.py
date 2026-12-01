@@ -53,31 +53,153 @@ ESCENAS = {
 }
 
 
-# «¡A correr!» (la canción de la carrera): en la pista que se mueve (mode="race", ver staging.py)
-_RUN = dict(mode="race", v0=0.35, v=[0.35])
+# «¡A correr!» (la canción de la carrera) en la pista 3D del mundo (tema «pista», race3d): corren de perfil por sus
+# carriles y la cámara cambia (largada de 3/4, seguimiento, lateral cerca, la meta de 3/4 y la llegada de frente).
+# Un renglón por escena (cortes cada 4-6 s) y sin rotar las opciones: cada renglón tiene su tramo y su cámara.
+# carril 0 = el más cercano a la cámara de costado. Si la pista no está renderizada, queda la carrera 2.5D («race»).
+_M = dict(mode="mundo", tema="pista")
+_VUELO = {"ZUMBI": 0.35}
+_CARR = {"PIPO": 0, "ZUMBI": 1, "TOTO": 2, "ABU": 3, "G:Guepardo": 2, "G:Canguro": 2}
+
+
+def _r3(tramo, quien, **kw):
+    return dict(mode="race3d", tramo=tramo, corredores=quien, carril={w: _CARR[w] for w in quien}, vuelo=_VUELO, **kw)
+
+
+def _cam(vista, frm=0):
+    return dict(mode="cam", vista=vista, frm=frm, grupo=(vista == "seguimiento"))
+
+
+# En vertical: la lateral cercana no deja encuadrar al grupo sin cortar caras (el motor caía en «largada», de
+# lejos), así que va el seguimiento con un tramo más largo; Bombolín en el carril del medio (el encuadre del
+# grupo deja afuera a los de las puntas) y los corrimientos a la mitad (todos dentro del plano angosto).
+_VERT_CAM = {"lateral_cerca": ("seguimiento", (0.45, 0.72))}
+_LLEGADA_V = ("PIPO", "TOTO", "ZUMBI")
+_CARR_V = {"PIPO": 2, "TOTO": 1, "ZUMBI": 3, "ABU": 4, "G:Guepardo": 1, "G:Canguro": 1}
+
+
+def para_vertical(segs):
+    """Ajusta las escenas del mundo 3D de «¡A correr!» al short vertical (ver _VERT_CAM y _CARR_V)."""
+    for sg in segs:
+        mu = sg.get("mundo")
+        if not mu:
+            continue
+        mu = sg["mundo"] = dict(mu)
+        cams, tramo = [], None
+        for c in mu.get("cam", []):
+            if c["vista"] in _VERT_CAM:
+                v, tramo = _VERT_CAM[c["vista"]]
+                c = dict(c, vista=v, grupo=True)
+            cams.append(c)
+        mu["cam"] = cams
+        if any(c["vista"] == "llegada" for c in cams):
+            # de frente en la llegada no entran cinco en el plano angosto (el motor se iba a la meta de 3/4, de lejos):
+            # quedan Bombolín en el medio, Toto y Zumbi
+            fuera = [w for w in sg["chars"] if w not in _LLEGADA_V]
+            sg["chars"] = [w for w in sg["chars"] if w in _LLEGADA_V]
+            mu["pos"] = [x for x in mu.get("pos", []) if x["who"] not in fuera]
+            if mu.get("race3d"):
+                mu["race3d"] = dict(mu["race3d"], corredores=[w for w in mu["race3d"]["corredores"] if w not in fuera])
+        r3 = mu.get("race3d")
+        if r3:
+            r3 = dict(r3, carril={w: _CARR_V.get(w, i) for i, w in enumerate(r3["corredores"])},
+                      lead={w: [x * 0.5 for x in v] for w, v in r3.get("lead", {}).items()})
+            if tramo:
+                r3["tramo"] = tramo
+            mu["race3d"] = r3
+    return segs
+
+
+_LULA_META = dict(mode="pos", who="LULA", at=(21.0, -4.6), libre=True)  # antes de la meta, fuera de los carriles
+_CONF = dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)
+_ESTRIBILLO_CORRER = [
+    # «¡A correr, a correr, un pasito y otro más!»: todos corriendo de perfil, la cámara los sigue
+    ("meadow", "PIPO TOTO ZUMBI", [_M, _r3((0.14, 0.52), ["PIPO", "TOTO", "ZUMBI"], v0=4.0, v=[4.0],
+                                            lead=dict(ZUMBI=[1.6], TOTO=[-1.4])), _cam("seguimiento"),
+                                   dict(mode="race", v0=0.4, v=[0.42])]),
+    # «¡A correr, a correr, nadie se queda atrás!»: de cerca, pasando por x = 8 (lateral_cerca)
+    ("meadow", "PIPO TOTO ZUMBI", [_M, _r3((0.59, 0.65), ["PIPO", "TOTO", "ZUMBI"], v0=3.0, v=[3.0],
+                                            lead=dict(ZUMBI=[0.6], TOTO=[-1.0])), _cam("lateral_cerca"),
+                                   dict(mode="race", v0=0.4, v=[0.42])]),
+    # «Si un amigo se cayó»: la meta de 3/4
+    ("meadow", "PIPO TOTO ZUMBI", [_M, _r3((0.765, 0.855), ["PIPO", "TOTO", "ZUMBI"], v0=4.0, v=[4.0]), _cam("der"),
+                                   _LULA_META, dict(mode="race", v0=0.35, v=[0.35])]),
+    # «¡lo ayudamos, sí señor!»: llegan de frente y frenan después de la meta
+    ("meadow", "PIPO TOTO ZUMBI LULA:happy", [_M, _r3((0.85, 0.95), ["PIPO", "TOTO", "ZUMBI"], v0=4.0, stop_at=3.2),
+                                              _cam("llegada"), _LULA_META,
+                                              dict(mode="race", v0=0.6, stop_at=1.4)]),
+]
 ESCENAS_CORRER = {
-    "Intro": [("meadow", "PIPO ZUMBI TOTO ABU", [dict(mode="race", v=[0.0]),
-                                               dict(sp="start_line", em="🏁", mode="ground", x=0.5, size=0.1),
-                                               dict(sp="flag", em="🚩", mode="on", who="ABU", at=(0.2, -0.05), w=0.45, rot=10)])],
-    "Verse 1": [("meadow", "PIPO ZUMBI TOTO ABU", [dict(mode="race", v0=0.3, v=[0.35], lead=dict(ZUMBI=[0.08], ABU=[-0.05]))]),
-                ("meadow", "PIPO TOTO ABU", [dict(mode="race", v0=0.3, v=[0.3])])],
-    "Chorus": [("meadow", "PIPO TOTO LULA:happy ZUMBI", [dict(mode="race", v0=0.4, v=[0.42])]),
-               ("meadow", "PIPO ZUMBI ABU G:Mariquita", [dict(mode="race", v0=0.3, v=[0.3, 0.0], lead={"G:Mariquita": [1.2, 0.0]})])],
-    "Verse 2": [("meadow", "PIPO ZUMBI", [dict(mode="race", v=[0.0]),
-                                         dict(sp="water_bottle", em="💧", mode="on", who="PIPO", at=(0.42, 0.45), w=0.28, rot=-10)]),
-                ("meadow", "PIPO ZUMBI ABU", [dict(mode="race", v0=0.12, v=[0.12])])],
-    "Bridge": [("meadow", "PIPO G:Guepardo", [dict(mode="race", v0=0.55, v=[0.6], lead={"G:Guepardo": [0.05]})]),
-               ("meadow", "PIPO ABU", [dict(mode="race", v0=0.08, v=[0.08])]),
-               ("meadow", "PIPO G:Canguro", [dict(mode="race", v0=0.32, v=[0.32])])],
-    "Final Chorus": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [dict(mode="race", v0=0.35, v=[0.35])]),
-                     ("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [
-                         dict(mode="race", v0=0.8, stop_at=1.4),
-                         dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True, world="end"),
-                         dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3)])],
+    # «¡En sus marcas, listos... ya!»: en la largada de 3/4 y arrancan con el «¡ya!». Abu da la largada desde el
+    # costado de enfrente, con la bandera clavada en el piso a su lado (no en la mano: así no la atraviesa)
+    "Intro": [("meadow", "PIPO ZUMBI TOTO ABU", [
+        _M, _r3((0.069, 0.20), ["PIPO", "ZUMBI", "TOTO"], v0=0.0, v=[3.0], arranque=5.35), _cam("izq"),
+        dict(mode="pos", who="ABU", at=(-21.5, 5.8), libre=True),
+        dict(sp="flag", em="🚩", mode="ground", at=(-20.4, 6.4), alto=1.5, solo3d=True),
+        dict(mode="race", v=[0.0]), dict(sp="start_line", em="🏁", mode="ground", x=0.5, size=0.1, solo25d=True)])],
+    "Verse 1": [
+        # «Zumbi vuela, zum, zum, zum»
+        ("meadow", "PIPO ZUMBI TOTO ABU", [_M, _r3((0.20, 0.42), ["PIPO", "ZUMBI", "TOTO", "ABU"], v0=3.0, v=[3.2],
+                                                   lead=dict(ZUMBI=[1.6], TOTO=[-1.2], ABU=[-2.8])), _cam("seguimiento"),
+                                           dict(mode="race", v0=0.3, v=[0.35], lead=dict(ZUMBI=[0.08], ABU=[-0.05]))]),
+        # «Toto rueda, pum, pum, pum»
+        ("meadow", "PIPO ZUMBI TOTO ABU", [_M, _r3((0.42, 0.56), ["PIPO", "ZUMBI", "TOTO", "ABU"], v0=3.0, v=[3.0],
+                                                   lead=dict(TOTO=[1.5], ZUMBI=[-1.4], ABU=[-3.0])), _cam("general"),
+                                           dict(mode="race", v0=0.3, v=[0.3])]),
+        # «Bombolín salta sin parar»: de cerca
+        ("meadow", "PIPO ZUMBI TOTO", [_M, _r3((0.59, 0.65), ["PIPO", "ZUMBI", "TOTO"], v0=3.0, v=[3.0],
+                                               lead=dict(PIPO=[0.6])), _cam("lateral_cerca"),
+                                       dict(mode="race", v0=0.3, v=[0.3])]),
+        # «¡y Abu Tortu va a llegar!»: la cámara sigue a Abu, que viene atrás tranquila
+        ("meadow", "ABU PIPO", [_M, _r3((0.30, 0.40), ["ABU", "PIPO"], v0=2.0, v=[2.0], lead=dict(PIPO=[1.0])),
+                                _cam("seguimiento"), dict(mode="race", v0=0.12, v=[0.12])]),
+    ],
+    "Chorus": _ESTRIBILLO_CORRER,
+    "Verse 2": [
+        # «Hace calor, ¡qué sed, qué sed!, tomo agüita y sigo después»: descansan pasando la meta, con la botella
+        ("meadow", "PIPO ZUMBI TOTO", [_M, dict(mode="pos", who="ZUMBI", at="despues_meta_1"),
+                                       dict(mode="pos", who="PIPO", at="despues_meta_2"),
+                                       dict(mode="pos", who="TOTO", at="despues_meta_3"),
+                                       _cam("llegada"), _cam("der", 1),
+                                       dict(sp="water_bottle", em="💧", mode="on", who="PIPO", at=(0.42, 0.45), w=0.28,
+                                            rot=-10)]),
+        # «Despacito, sin parar, ¡paso a paso vamos a llegar!»: Abu y Bombolín al trote, de cerca
+        ("meadow", "PIPO ABU", [_M, _r3((0.595, 0.65), ["PIPO", "ABU"], v0=1.6, v=[1.6], lead=dict(PIPO=[0.4])),
+                                _cam("lateral_cerca"), dict(mode="race", v0=0.12, v=[0.12])]),
+    ],
+    "Bridge": [
+        # «Rápido como el guepardo, ¡fiuuum!»
+        ("meadow", "PIPO G:Guepardo", [_M, _r3((0.15, 0.60), ["PIPO", "G:Guepardo"], v0=5.0, v=[5.0],
+                                               lead={"G:Guepardo": [3.5]}), _cam("seguimiento"),
+                                       dict(mode="race", v0=0.55, v=[0.6], lead={"G:Guepardo": [0.05]})]),
+        # «Lento como la tortuga, ¡mmm!»
+        ("meadow", "PIPO ABU", [_M, _r3((0.60, 0.645), ["PIPO", "ABU"], v0=1.2, v=[1.2], lead=dict(PIPO=[0.3])),
+                                _cam("lateral_cerca"), dict(mode="race", v0=0.08, v=[0.08])]),
+        # «Salto como el canguro, ¡hop, hop, hop!»
+        ("meadow", "PIPO G:Canguro", [_M, _r3((0.30, 0.55), ["PIPO", "G:Canguro"], v0=4.0, v=[4.0],
+                                              lead={"G:Canguro": [1.0]}), _cam("seguimiento"),
+                                      dict(mode="race", v0=0.32, v=[0.32])]),
+    ],
+    "Final Chorus": [
+        ("meadow", "PIPO TOTO ZUMBI ABU", [_M, _r3((0.16, 0.54), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, v=[4.0],
+                                                   lead=dict(ZUMBI=[1.6], TOTO=[-1.4], ABU=[-2.8])), _cam("seguimiento"),
+                                           dict(mode="race", v0=0.35, v=[0.35])]),
+        ("meadow", "PIPO TOTO ZUMBI", [_M, _r3((0.59, 0.65), ["PIPO", "TOTO", "ZUMBI"], v0=3.0, v=[3.0],
+                                               lead=dict(ZUMBI=[0.6], TOTO=[-1.0])), _cam("lateral_cerca"),
+                                       dict(mode="race", v0=0.35, v=[0.35])]),
+        # «Llegamos todos juntos»: la meta de 3/4, todos a la par
+        ("meadow", "PIPO TOTO ZUMBI ABU", [_M, _r3((0.765, 0.855), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, v=[4.0]),
+                                           _cam("der"), _LULA_META, dict(mode="race", v0=0.35, v=[0.35])]),
+        # «¡el mejor premio es la amistad!»: cruzan la meta de frente y frenan; confeti
+        ("meadow", "PIPO TOTO ZUMBI ABU LULA:happy", [
+            _M, _r3((0.85, 0.95), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, stop_at=3.0), _cam("llegada"),
+            _LULA_META, _CONF, dict(mode="race", v0=0.8, stop_at=1.4),
+            dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True, world="end", solo25d=True)])],
+    # «¡Un, dos, tres, a descubrir otra vez!»: todos pasando la meta, de frente, bailando
     "Outro": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [
-        dict(mode="race", v=[0.0]), dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True),
-        dict(sp="confetti", em="🎉", mode="sky", x=0.5, y=0.2, size=0.3),
-        dict(sp="medal", em="🏅", mode="on", who="ZUMBI", at=(0.0, 0.55), w=0.3)])],
+        _M, dict(mode="pos", who="LULA", at="despues_meta_1"), dict(mode="pos", who="TOTO", at="despues_meta_2"),
+        dict(mode="pos", who="PIPO", at="despues_meta_3"), dict(mode="pos", who="ZUMBI", at="despues_meta_4"),
+        dict(mode="pos", who="ABU", at="despues_meta_5"), _cam("llegada"), _CONF])],
 }
 
 # «Chiki-chiki-brilla» (la canción del cepillo, día 5)
@@ -133,7 +255,10 @@ ESCENAS_CUMPLE = {
 
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
-    "correr": dict(escenas=ESCENAS_CORRER, bpm=124, titulo="¡A CORRER!", nombre="¡A correr!"),
+    # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
+    "correr": dict(escenas=ESCENAS_CORRER, bpm=124, titulo="¡A CORRER!", nombre="¡A correr!", rotar=False,
+                   apertura=[("Chorus", 0)], short=[("Chorus", 0), ("Final Chorus", 0), ("Outro", 0)],
+                   vertical=para_vertical),
     "cepillo": dict(escenas=ESCENAS_CEPILLO, bpm=116, titulo="¡CHIKI-CHIKI-BRILLA!", nombre="Chiki-chiki-brilla"),
     "pinguino": dict(escenas=ESCENAS_PINGUINO, bpm=108, titulo="¡ABRAZO DE PINGÜINO!", nombre="¡Abrazo de pingüino!"),
     "cumple": dict(escenas=ESCENAS_CUMPLE, bpm=116, titulo="¡FELIZ CUMPLE!", nombre="¡Feliz cumple, Abu Tortu!"),
@@ -166,7 +291,37 @@ def line_times(plan, align):
     return out
 
 
-def build(plan, song, align=None, escenas=None, bpm=BPM):
+MUNDO_MODES = ("mundo", "pos", "walk", "cam", "race3d")
+
+
+def _escena(th, cast, stage, bpm):
+    """Escena del video musical. Con dict(mode="mundo", tema=...) y las vistas de ese tema renderizadas, va en el
+    mundo 3D (lugares, cámaras y, con race3d, la carrera por los carriles de la pista); si no, como siempre (y con
+    dict(mode="race"), la pista 2.5D que se mueve). solo3d / solo25d: objetos que van solo en uno de los dos modos."""
+    chars, guests, mood = E.parse_cast(cast)
+    sg = dict(kind="scene", theme=th, props=[], chars=chars, guests=guests, mood=mood, idx=0, dance=bpm)
+    mu = next((it for it in stage if it["mode"] == "mundo"), None)
+    tema = (mu or {}).get("tema", th)
+    en_mundo = bool(E.STYLE2 and mu is not None and "general" in E.MW.temas_disponibles(tema))
+    sg["stage"] = [it for it in stage if it["mode"] not in ("race",) + MUNDO_MODES
+                   and not it.get("solo25d" if en_mundo else "solo3d")]
+    if en_mundo:
+        sg["theme"] = tema
+        sg["mundo"] = {m: [it for it in stage if it["mode"] == m] for m in ("pos", "walk", "cam")}
+        sg["mundo"]["mostrar"] = [it for it in stage if it.get("mostrar") and it.get("at") is not None]
+        r3 = next((it for it in stage if it["mode"] == "race3d"), None)
+        if r3 is not None:
+            sg["mundo"]["race3d"] = r3
+    else:
+        for it in stage:
+            if it["mode"] == "race":  # carrera: pista que se mueve (si está renderizada)
+                sg["race"] = it
+                if os.path.exists(os.path.join(E.BG3D_DIR or "", "track_near_h.png")):
+                    sg["theme"] = "track"
+    return sg
+
+
+def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True):
     escenas = escenas or ESCENAS
     secs = plan["composition_plan"]["sections"]
     total = len(song) / SR
@@ -200,18 +355,11 @@ def build(plan, song, align=None, escenas=None, bpm=BPM):
             per = max(1, math.ceil(len(mine) / len(opts)))
             groups = [mine[i:i + per] for i in range(0, len(mine), per)]
         for j, g in enumerate(groups):
-            th, cast, stage = opts[(j + k) % len(opts)]
-            chars, guests, mood = E.parse_cast(cast)
+            th, cast, stage = opts[((j + k) if rotar else j) % len(opts)]
             t0 = sec_start if j == 0 else g[0]["st"] - 0.25
             t1 = (groups[j + 1][0]["st"] - 0.25) if j + 1 < len(groups) else sec_end
-            sg = dict(kind="scene", theme=th, props=[], chars=chars, guests=guests, mood=mood, idx=0,
-                      lines=[("ALL", r["text"]) for r in g] or [("ALL", "♪")],
-                      stage=[it for it in stage if it["mode"] != "race"], dance=bpm, t0=t0, t1=t1)
-            for it in stage:
-                if it["mode"] == "race":  # carrera: pista que se mueve (si está renderizada)
-                    sg["race"] = it
-                    if os.path.exists(os.path.join(E.BG3D_DIR or "", "track_near_h.png")):
-                        sg["theme"] = "track"
+            sg = _escena(th, cast, stage, bpm)
+            sg.update(lines=[("ALL", r["text"]) for r in g] or [("ALL", "♪")], t0=t0, t1=t1, sec=si_)
             segs.append(sg)
             for r in g:
                 a = song[int(r["st"] * SR):int(r["en"] * SR)]
@@ -230,13 +378,13 @@ def karaoke(P, d, ev, tt):
         k = sum(1 for (ws, we) in ev["words"] if ws <= tt) - 1
     else:
         k = min(len(words) - 1, int((tt - ev["t"]) / dur * len(words) * 1.05))
-    sz = int(0.062 * H) if W > H else 74
+    sz = int(0.062 * H) if W > H else int(74 * H / 1920)
     f = E.font(E.F700, sz)
     full = " ".join(words)
-    while d.textlength(full, font=f) > W - 100 and sz > 36:
+    while d.textlength(full, font=f) > W - 100 * W / 1080 and sz > 36 * H / 1920:
         sz -= 4
         f = E.font(E.F700, sz)
-    y = int(0.91 * H) if W > H else 1560
+    y = int(0.91 * H) if W > H else int(1560 * H / 1920)
     x = (W - d.textlength(full, font=f)) / 2
     d.rounded_rectangle([x - 30, y - sz * 0.8, W - x + 30, y + sz * 0.8], 30, fill=(40, 30, 70, 150))
     for j, w in enumerate(words):
@@ -250,7 +398,7 @@ def clip(sid, a=None, b=None):
     Por defecto, desde un poco antes de la primera estrofa hasta el final del primer estribillo."""
     cfg = SONGS[sid]
     plan, song, align = load_song(sid)
-    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"])
+    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True))
     if a is None or b is None:
         secs = plan["composition_plan"]["sections"]
         names = [s_["section_name"] for s_ in secs]
@@ -281,6 +429,70 @@ def clip(sid, a=None, b=None):
     out[0]["clip"]["first"] = True
     out[-1]["clip"]["t1"] = b - a
     return out
+
+
+def seccion(plan, align, nombre, k=0):
+    """(inicio, fin) en segundos de la k-ésima sección con ese nombre: desde 0,25 s antes de su primera palabra
+    hasta 1 s después de la última (la última sección, hasta el final de la canción)."""
+    secs = plan["composition_plan"]["sections"]
+    lt = line_times(plan, align)
+    li, vistos = 0, 0
+    for i, sec in enumerate(secs):
+        n = len(sec["lines"])
+        if sec["section_name"] == nombre:
+            if vistos == k:
+                ws = [w for x in lt[li:li + n] for w in x]
+                a = max(0.0, ws[0][0] - 0.25)
+                return a, (None if i == len(secs) - 1 else ws[-1][1] + 1.0)
+            vistos += 1
+        li += n
+    raise KeyError(f"no hay sección {nombre} n.º {k}")
+
+
+def partes_de(plan, align, lista):
+    """Lista de secciones [(nombre, k), ...] → tramos (a, b) del audio; secciones seguidas se juntan en un tramo."""
+    out = []
+    for nombre, k in lista:
+        a, b = seccion(plan, align, nombre, k)
+        if out and out[-1][1] is not None and abs(out[-1][1] - a) < 2.5:
+            out[-1] = (out[-1][0], b)  # sigue de corrido (sin cortar el audio entre secciones vecinas)
+        else:
+            out.append((a, b))
+    return out
+
+
+def montaje(segs, events, song, partes):
+    """Arma un video con tramos de la canción en otro orden (p. ej. el estribillo como apertura y después la canción
+    entera): escenas, letra (con el tiempo de cada palabra) y audio de cada tramo, uno detrás del otro.
+    partes: [(a, b)] en segundos del audio original (b None = hasta el final). Devuelve segs, events, total, audio."""
+    total0 = len(song) / SR
+    out_s, out_e, audio, o = [], [], [], 0.0
+    fo, fi = int(0.25 * SR), int(0.04 * SR)
+    for a, b in partes:
+        b = total0 if b is None else min(b, total0)
+        primero = True
+        for si_, sg in enumerate(segs):
+            t0, t1 = max(sg["t0"], a), min(sg["t1"], b)
+            if t1 - t0 < 0.3:
+                continue
+            s2 = dict(sg)
+            s2["t0"] = o if primero else t0 - a + o
+            s2["t1"] = t1 - a + o
+            primero = False
+            out_s.append(s2)
+            for ev in events:
+                if ev["seg"] == si_ and a <= ev["t"] < b:
+                    out_e.append(dict(ev, t=ev["t"] - a + o, seg=len(out_s) - 1,
+                                      words=[(x - a + o, y - a + o) for (x, y) in ev["words"]] if ev.get("words") else None))
+        out_s[-1]["t1"] = o + (b - a)
+        x = song[int(a * SR):int(b * SR)].copy()
+        x[:fi] *= np.linspace(0, 1, fi)
+        if b < total0 - 0.05:
+            x[-fo:] *= np.linspace(1, 0, fo)
+        audio.append(x)
+        o += len(x) / SR
+    au = np.concatenate(audio)
+    return out_s, out_e, len(au) / SR, au
 
 
 def sung_line(sid, i0, i1):
@@ -314,6 +526,15 @@ class SongPainter(E.Painter):
         return fr
 
 
+def _wav(path, x):
+    import wave
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("sid", help="id de la canción en canciones/ (plic, correr)")
@@ -322,19 +543,52 @@ def main():
     ap.add_argument("--desde", type=float, default=0)
     ap.add_argument("--hasta", type=float, default=0)
     ap.add_argument("--titulo", default=None)
+    ap.add_argument("--orden", choices=("auto", "original"), default="auto",
+                    help="auto: si la canción tiene «apertura» (o «short», en vertical), ese montaje; original: tal cual")
+    ap.add_argument("--res", default=None, help="tamaño de prueba, p. ej. 960x540 (por defecto 1920x1080 / 1080x1920)")
+    ap.add_argument("--cuadros", default=None, help="solo guardar PNG de estos segundos (p. ej. 0.5,3,10) en la carpeta OUT")
     a = ap.parse_args()
     E.FPS = 60
     cfg = SONGS[a.sid]
     a.titulo = a.titulo or cfg["titulo"]
     a.song = os.path.join(CANC, a.sid, "cancion.mp3")
     plan, song, align = load_song(a.sid)
-    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"])
+    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True))
+    lista = cfg.get("short") if a.vertical and cfg.get("short") else cfg.get("apertura")
+    audio = None
+    if a.orden == "auto" and lista:
+        partes = partes_de(plan, align, lista)
+        if not (a.vertical and cfg.get("short")):
+            partes = partes + [(0.0, None)]  # apertura y después la canción entera
+        segs, events, total, audio = montaje(segs, events, song, partes)
+        print("montaje:", [(round(x, 2), None if y is None else round(y, 2)) for x, y in partes], "→", round(total, 2), "s")
+        if a.vertical and total > 59.5:
+            print("AVISO: el short pasa de 60 s", flush=True)
+    if a.vertical and cfg.get("vertical"):
+        segs = cfg["vertical"](segs)
     W, H = (1080, 1920) if a.vertical else (1920, 1080)
+    if a.res:
+        W, H = map(int, a.res.lower().split("x"))
     ep = dict(E.EPISODES[3])
     f0 = int(a.desde * E.FPS)
     f1 = int((a.hasta or total) * E.FPS)
     nf = int(total * E.FPS) + 1
     Pn = SongPainter(W, H, ep, "es", segs, events, nf, a.vertical)
+    if a.cuadros:  # prueba: cuadros sueltos (y qué vista quedó en cada frase, con la que se pidió)
+        os.makedirs(a.out, exist_ok=True)
+        for si_, esc in sorted(Pn.mundo.items()):
+            pedidas = [c["vista"] for c in esc.cam_items]
+            print(f"escena {si_} ({segs[si_]['t0']:.1f}-{segs[si_]['t1']:.1f} s) pedida {pedidas} →",
+                  [(round(p_["t"], 1), p_["vista"], p_["kind"]) for p_ in getattr(esc, "plan", [])])
+        for x in a.cuadros.split(","):
+            fi = int(float(x) * E.FPS)
+            Pn.frame(fi, a.titulo if fi < 3 * E.FPS else None).convert("RGB").save(
+                os.path.join(a.out, f"c_{float(x):07.2f}.png"))
+        print("OK cuadros", a.out)
+        return
+    if audio is not None:  # el audio del montaje va a un wav junto a la salida
+        a.song = os.path.splitext(a.out)[0] + "_audio.wav"
+        _wav(a.song, audio)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",
            "-ss", str(a.desde), "-t", str((f1 - f0) / E.FPS), "-i", a.song,
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-g", "120", "-pix_fmt", "yuv420p",
