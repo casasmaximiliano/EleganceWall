@@ -1111,7 +1111,7 @@ class Painter:
                     sq = 1 + 0.05 * math.cos(2 * math.pi * beat)
                 st_ = tt - sg.get("t0", 0)
                 # entrada: cada personaje llega saltando desde su lado
-                if st_ < 0.55 and not sg.get("closing"):
+                if st_ < 0.55 and not sg.get("closing") and not sg.get("sin_entrada"):
                     e_ = 1 - (1 - st_ / 0.55) ** 3
                     side = -1 if px < W / 2 else 1
                     px = int(px + side * (1 - e_) * 0.35 * W)

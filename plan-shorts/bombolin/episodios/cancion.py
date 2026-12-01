@@ -83,6 +83,7 @@ def _cam(vista, frm=0):
 # grupo deja afuera a los de las puntas) y los corrimientos a la mitad (todos dentro del plano angosto).
 _VERT_CAM = {"lateral_cerca": ("seguimiento", (0.45, 0.72))}
 _LLEGADA_V = ("PIPO", "TOTO", "ZUMBI")
+_SEGUIR_V = ("PIPO", "ZUMBI", "ABU", "G:Guepardo", "G:Canguro")
 _CARR_V = {"PIPO": 2, "TOTO": 1, "ZUMBI": 3, "ABU": 4, "G:Guepardo": 1, "G:Canguro": 1}
 
 
@@ -93,6 +94,7 @@ def para_vertical(segs):
         if not mu:
             continue
         mu = sg["mundo"] = dict(mu)
+        sg["sin_entrada"] = True  # sin la entrada saltando desde el borde (en el plano angosto quedaba cortado)
         cams, tramo = [], None
         for c in mu.get("cam", []):
             if c["vista"] in _VERT_CAM:
@@ -100,8 +102,12 @@ def para_vertical(segs):
                 c = dict(c, vista=v, grupo=True)
             cams.append(c)
         mu["cam"] = cams
-        if any(c["vista"] == "llegada" for c in cams):
-            elenco = sg.get("vert_elenco") or _LLEGADA_V
+        elenco = sg.get("vert_elenco")
+        if not elenco and any(c["vista"] == "llegada" for c in cams):
+            elenco = _LLEGADA_V
+        if not elenco and any(c["vista"] == "seguimiento" for c in cams):
+            elenco = _SEGUIR_V  # en el plano angosto, de a cuatro las puntas quedaban cortadas
+        if elenco:
             # de frente en la llegada no entran cinco en el plano angosto (el motor se iba a la meta de 3/4, de lejos):
             # quedan Bombolín en el medio, Toto y Zumbi
             fuera = [w for w in sg["chars"] if w not in elenco]
@@ -115,6 +121,9 @@ def para_vertical(segs):
                       lead={w: [x * 0.5 for x in v] for w, v in r3.get("lead", {}).items()})
             if tramo:
                 r3["tramo"] = tramo
+            elif any(c["vista"] == "seguimiento" for c in cams) and r3.get("tramo", (0, 1))[0] < 0.25:
+                a_, b_ = r3["tramo"]  # lejos de los postes de la largada (en el plano angosto cruzan las caras)
+                r3["tramo"] = (0.25, min(0.85, b_ + 0.25 - a_))
             mu["race3d"] = r3
     return segs
 
@@ -132,7 +141,8 @@ _ESTRIBILLO_CORRER = [
                                    dict(mode="race", v0=0.4, v=[0.42])]),
     # «Si un amigo se cayó»: la meta de 3/4
     ("meadow", "PIPO TOTO ZUMBI", [_M, _r3((0.765, 0.855), ["PIPO", "TOTO", "ZUMBI"], v0=4.0, v=[4.0]), _cam("der"),
-                                   _LULA_META, dict(mode="race", v0=0.35, v=[0.35])]),
+                                   _LULA_META, dict(mode="race", v0=0.35, v=[0.35]),
+                                   dict(mode="vertical", elenco=["PIPO", "ZUMBI"])]),
     # «¡lo ayudamos, sí señor!»: llegan de frente y frenan después de la meta
     ("meadow", "PIPO TOTO ZUMBI LULA:happy", [_M, _r3((0.85, 0.95), ["PIPO", "TOTO", "ZUMBI"], v0=4.0, stop_at=3.2),
                                               _cam("llegada"), _LULA_META,
@@ -198,17 +208,19 @@ ESCENAS_CORRER = {
                                        dict(mode="race", v0=0.35, v=[0.35])]),
         # «Llegamos todos juntos»: la meta de 3/4, todos a la par
         ("meadow", "PIPO TOTO ZUMBI ABU", [_M, _r3((0.765, 0.855), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, v=[4.0]),
-                                           _cam("der"), _LULA_META, dict(mode="race", v0=0.35, v=[0.35])]),
+                                           _cam("der"), _LULA_META, dict(mode="race", v0=0.35, v=[0.35]),
+                                           dict(mode="vertical", elenco=["PIPO", "ZUMBI"])]),
         # «¡el mejor premio es la amistad!»: cruzan la meta de frente y frenan; confeti
         ("meadow", "PIPO TOTO ZUMBI ABU LULA:happy", [
             _M, _r3((0.85, 0.95), ["PIPO", "TOTO", "ZUMBI", "ABU"], v0=4.0, stop_at=3.0), _cam("llegada"),
-            _LULA_META, _CONF, dict(mode="vertical", elenco=["PIPO", "TOTO"]), dict(mode="race", v0=0.8, stop_at=1.4),
+            _LULA_META, _CONF, dict(mode="vertical", elenco=["PIPO"]), dict(mode="race", v0=0.8, stop_at=1.4),
             dict(sp="finish", em="🏁", mode="ground", x=0.5, size=0.42, back=True, world="end", solo25d=True)])],
     # «¡Un, dos, tres, a descubrir otra vez!»: todos pasando la meta, de frente, bailando
     "Outro": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [
         _M, dict(mode="pos", who="LULA", at="despues_meta_1"), dict(mode="pos", who="TOTO", at="despues_meta_2"),
         dict(mode="pos", who="PIPO", at="despues_meta_3"), dict(mode="pos", who="ZUMBI", at="despues_meta_4"),
-        dict(mode="pos", who="ABU", at="despues_meta_5"), _cam("llegada"), _CONF])],
+        dict(mode="pos", who="ABU", at="despues_meta_5"), _cam("llegada"), _CONF,
+        dict(mode="vertical", elenco=["PIPO"])])],
 }
 
 # «Chiki-chiki-brilla» (la canción del cepillo, día 5)
