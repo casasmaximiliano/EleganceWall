@@ -850,11 +850,11 @@ class Painter:
         return self.sp[(c, mouth, blink)]
 
     # ------------------------------------------------------------ mundo 3D
-    def _put(self, frame, im, xy, z=None, paste=False):
+    def _put(self, frame, im, xy, z=None, paste=False, eps=None):
         """Pega una imagen; en el mundo 3D la tapa el escenario donde está más cerca de la cámara que z."""
         x, y = int(xy[0]), int(xy[1])
         if self.mcur is not None and z is not None:
-            a = MW.oclusion(np.asarray(im.getchannel("A")), self.mcur["D"], x, y, z)
+            a = MW.oclusion(np.asarray(im.getchannel("A")), self.mcur["D"], x, y, z, eps)
             im = im.copy()
             im.putalpha(Image.fromarray(a.clip(0, 255).astype(np.uint8)))
         if paste:
@@ -1258,14 +1258,14 @@ class Painter:
                     im_s, (sax, say) = o_sombra
                     xy_s = (int(px - sax), int(by_ - say))
                     if mc:
-                        self._put(frame, im_s, xy_s, zc)
+                        self._put(frame, im_s, xy_s, zc, eps=0.08)
                     else:
                         frame.alpha_composite(im_s, (max(0, xy_s[0]), max(0, xy_s[1])))
                 elif mc:
                     if lift > 0:  # vuela: la sombra se achica y aclara con la altura
                         hk = lift / max(1.0, hh)
                         shd = soft_shadow(int(sw_ / (1 + 0.6 * hk)), 0.55 * (1 - 0.6 * air) / (1 + 0.9 * hk))
-                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
+                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=0.08)
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
                 sink = int(0.012 * hh)  # los pies «pisan» un poco la sombra

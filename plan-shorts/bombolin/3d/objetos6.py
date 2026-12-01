@@ -38,11 +38,13 @@ def snowman():
     Sn = mat("snowman6", (245, 250, 255), 0.55)
     Sn2 = mat("snowshade6", (215, 232, 250), 0.6)
     Co = mat("coal6", COAL, 0.6)
-    # tres bolas que se funden un poquito (metaball: sin costuras raras)
-    meta(_tag("snow"), Sn, [((0, 0, 0.55), (0.62, 0.62, 0.55)), ((0, 0, 1.38), (0.46, 0.46, 0.42)),
-                            ((0, 0, 2.03), (0.34, 0.34, 0.33))], res=0.03)
-    # montoncito de nieve en la base
-    sphere((0, 0, 0.06), (0.8, 0.75, 0.12), Sn2)
+    # tres bolas bien separadas (se marca el pliegue entre una y otra)
+    sphere((0, 0, 0.55), (0.62, 0.62, 0.56), Sn, seg=64)
+    sphere((0, 0, 1.4), (0.45, 0.45, 0.42), Sn, seg=64)
+    sphere((0, 0, 2.05), (0.33, 0.33, 0.32), Sn, seg=64)
+    # montoncitos de nieve irregulares en la base
+    for (x, y, r) in [(-0.45, -0.25, 0.22), (0.5, -0.2, 0.2), (0.1, -0.55, 0.16), (-0.1, 0.4, 0.2)]:
+        sphere((x, y, 0.05), (r, r * 0.9, r * 0.45), Sn2)
     # carita: ojos de carbón grandes con brillo, boca de piedritas y cachetes
     for sx in (-1, 1):
         sphere((sx * 0.12, -0.3, 2.12), (0.055, 0.04, 0.065), Co)
@@ -53,7 +55,16 @@ def snowman():
         sphere((0.13 * math.sin(a), -0.31, 1.92 - 0.06 * math.cos(a)), (0.022, 0.02, 0.022), Co)
     # nariz de zanahoria apuntando a la cámara
     Or = mat("carrot", (255, 130, 30), 0.45)
-    cone((0.02, -0.5, 2.03), 0.065, 0.008, 0.38, Or, rot=(R(90), 0, 0))
+    d = Vector((-0.55, -0.83, -0.05)).normalized()  # apunta adelante y un poco a la izquierda: se ve de perfil
+    nose = cone((0, 0, 0), 0.085, 0.01, 0.5, Or)
+    nose.rotation_mode = "QUATERNION"
+    nose.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
+    nose.location = Vector((0.0, -0.3, 2.03)) + d * 0.25
+    for t in (0.12, 0.22, 0.32):  # rayitas de la zanahoria
+        o = torus(tuple(Vector((0.0, -0.3, 2.03)) + d * t), 0.085 * (1 - t / 0.52) + 0.006, 0.008,
+                  mat("carrotl", (220, 95, 20), 0.5))
+        o.rotation_mode = "QUATERNION"
+        o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d)
     # botones de carbón
     for z, y in [(1.5, -0.44), (1.3, -0.45), (1.1, -0.41)]:
         sphere((0, y, z), (0.055, 0.03, 0.055), Co)
@@ -121,9 +132,6 @@ def sled():
     Rp = mat("rope6", (240, 225, 180), 0.8)
     tube([(0.95, -0.45, 0.55), (1.35, -0.35, 0.35), (1.55, 0.0, 0.15), (1.35, 0.35, 0.35), (0.95, 0.45, 0.55)],
          0.025, Rp)
-    # un poco de nieve en el asiento y un brillito
-    sphere((-0.35, -0.1, 0.62), (0.22, 0.18, 0.06), mat("snowman6", (245, 250, 255), 0.55))
-    shine((-0.55, -0.48, 0.6), 1.2, rot=(0, R(-30), 0))
     group([o for o in bpy.data.objects if o.type in ("MESH", "CURVE")], (0, 0, 0), (0, 0, R(-22)))
     cam(sc, (0, 0, 0.4), 2.6, height=2.6)
     return sc
@@ -143,7 +151,7 @@ def mug():
     torus((0, 0, 1.0), 0.48, 0.045, Cu)
     cyl((0, 0, 0.95), 0.47, 0.04, Ch)
     # lunares blancos en la taza (de cara a la cámara)
-    for (a, z) in [(-60, 0.35), (-25, 0.65), (10, 0.3), (-95, 0.7), (40, 0.62)]:
+    for (a, z) in [(-50, 0.35), (-20, 0.65), (15, 0.3), (-55, 0.75), (35, 0.6)]:
         x, y = 0.5 * math.sin(R(a)), -0.5 * math.cos(R(a))
         o = sphere((x * 1.0, y * 1.0, z), (0.065, 0.02, 0.065), Cw)
         o.rotation_euler = (0, 0, R(a))
@@ -158,7 +166,7 @@ def mug():
     for k, x0 in enumerate((-0.2, 0.05, 0.28)):
         pts = []
         for j in range(7):
-            z = 1.15 + j * 0.13
+            z = 1.02 + j * 0.14
             pts.append((x0 + 0.07 * math.sin(j * 1.3 + k * 1.5), -0.05, z))
         tube(pts, 0.04, St, radii=[1.0, 1.0, 0.95, 0.85, 0.7, 0.5, 0.3])
     shine((-0.3, -0.45, 0.7), 1.2, rot=(0, R(-20), 0))
@@ -205,19 +213,25 @@ def honey():
     jar = cyl((0, 0, 0.62), 0.55, 1.1, Gl)
     bv = jar.modifiers.new("bev", "BEVEL")
     bv.width, bv.segments = 0.18, 6
-    meta(_tag("hon"), Hy, [((0, 0, 0.5), (0.48, 0.48, 0.42)), ((0, 0, 0.78), (0.48, 0.48, 0.22))], res=0.025)
-    # cuello y tapa de tela roja a cuadros (bandas), atada con cordón
+    hy = cyl((0, 0, 0.52), 0.5, 0.92, Hy)  # la miel llena el frasco hasta arriba
+    bh = hy.modifiers.new("bev", "BEVEL")
+    bh.width, bh.segments = 0.15, 6
+    # cuello y tapa de madera marrón con estrías, y un moñito de cordón
     cyl((0, 0, 1.22), 0.44, 0.1, Gl)
-    cl = sphere((0, 0, 1.3), (0.6, 0.6, 0.12), mat("cloth6", (235, 60, 70), 0.75))
-    deform(cl, lambda v: Vector((v.x, v.y, v.z - 0.6 * max(0, math.hypot(v.x, v.y) - 0.45) ** 1.2)))
-    for k in range(8):  # cuadritos blancos
-        a = R(k * 45 + 10)
-        sphere((0.36 * math.cos(a), 0.36 * math.sin(a), 1.39), (0.08, 0.08, 0.02), mat("cloth6w", (255, 245, 235), 0.75))
-    sphere((0, 0, 1.41), (0.1, 0.1, 0.02), mat("cloth6w", (255, 245, 235), 0.75))
-    torus((0, 0, 1.2), 0.47, 0.03, mat("cord6", (250, 220, 120), 0.6))
+    Lw = mat("lid6", (150, 90, 50), 0.5)
+    lid = cyl((0, 0, 1.33), 0.5, 0.2, Lw)
+    bl = lid.modifiers.new("bev", "BEVEL")
+    bl.width, bl.segments = 0.06, 4
+    for k in range(24):
+        a = R(k * 15)
+        box((0.5 * math.cos(a), 0.5 * math.sin(a), 1.33), (0.035, 0.035, 0.16), mat("lid6b", (120, 70, 40), 0.5), 0.01)
+    torus((0, 0, 1.21), 0.47, 0.03, mat("cord6", (250, 220, 120), 0.6))
+    for sx in (-1, 1):  # moñito al frente
+        o = sphere((sx * 0.09, -0.49, 1.21), (0.09, 0.04, 0.05), mat("cord6", (250, 220, 120), 0.6))
+        o.rotation_euler = (0, R(sx * 15), 0)
     # chorrito de miel que cae por el borde
-    meta(_tag("drip"), Hy, [((0.05, -0.47, 1.12), (0.12, 0.08, 0.06)), ((0.08, -0.53, 0.98), (0.06, 0.05, 0.12)),
-                            ((0.08, -0.55, 0.86), (0.07, 0.06, 0.07))])
+    meta(_tag("drip"), Hy, [((0.25, -0.5, 1.12), (0.1, 0.07, 0.05)), ((0.27, -0.55, 1.0), (0.05, 0.045, 0.1)),
+                            ((0.27, -0.56, 0.9), (0.065, 0.055, 0.065))])
     # etiqueta clara con forma de hexágono (panal) y una abejita
     hexa = rounded([(0.26 * math.cos(R(30 + 60 * k)), 0.26 * math.sin(R(30 + 60 * k))) for k in range(6)], 0.04)
     shape(hexa, mat("label6", (255, 248, 225), 0.6), depth=0.01, bevel=0.015, loc=(-0.05, -0.56, 0.55))
@@ -236,7 +250,7 @@ def honey():
         t = k * 0.07
         torus((0.47 + t * 0.45, -0.35 + t * 0.09, 0.09 + t), 0.1 - k * 0.012, 0.035, Hy if k == 1 else Wd,
               rot=(0, R(-25), 0))
-    shine((-0.28, -0.48, 0.85), 1.6, rot=(0, R(-20), 0))
+    shine((-0.36, -0.42, 0.95), 0.8, rot=(0, R(-20), 0))
     cam(sc, (0.2, 0, 0.7), 2.4, height=1.4)
     return sc
 
@@ -261,7 +275,6 @@ def globe():
         """Mancha apoyada sobre la esfera (elipsoide chato orientado hacia afuera)."""
         p = Vector(on(lat, lon, rr))
         o = sphere(tuple(p), (sx, th, sz), m)
-        o.rotation_euler = Vector((0, 0, -1)).rotation_difference(Vector((0, 0, -1))).to_euler()
         q = Vector((0, -1, 0)).rotation_difference(p.normalized())
         o.rotation_mode = "QUATERNION"
         o.rotation_quaternion = q

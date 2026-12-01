@@ -491,6 +491,7 @@ class Escena:
     def __init__(self, theme, cfg, items, evs, t0, W, H, label=""):
         """evs: frases de la escena (dicts con t, dur, sp, text). label: para los avisos (escena)."""
         self.theme, self.label, self.avisos = theme, label or theme, []
+        self._habla = [(e["t"], e["t"] + max(0.3, e.get("dur", 1.0)) + 0.4, e["sp"]) for e in evs]
         ev_times = [e["t"] for e in evs]
         self.W, self.H = W, H
         names = temas_disponibles(theme)
@@ -835,6 +836,12 @@ class Escena:
                 for x, y, spd, (dx, dy), _ in pts:
                     us.append(float(V.project((x, y, V.piso), V.Wv, V.Hv, ox=0.0)[0]))
                     dirs.append(dx * spd)
+            sp = next((w for a, b, w in self._habla if a - 0.05 <= t < b and w in self.tracks), None)
+            if sp is not None and not V.tira:
+                # vertical: la ventana se centra sobre todo en el que habla (que nunca quede afuera)
+                us_sp = [float(V.project((x, y, V.piso), V.Wv, V.Hv, ox=0.0)[0]) for x, y, *_ in
+                         (self._track_raw(sp, t - dt_) for dt_ in (0.0, 0.15, 0.3, 0.45, 0.6))]
+                us = us_sp * 3 + us
             ventana = self.W * V.Hv / self.H  # ancho de la ventana en px de la vista
             lead = 0.12 * ventana * max(-1.0, min(1.0, float(np.mean(dirs)) * 2)) if dirs else 0.0
             if len(self._oxc) > 20000:
@@ -985,7 +992,20 @@ class Escena:
                 if vs >= VIS_MIN and vl >= VIS_MIN:
                     # mejor una vista donde ninguna cara quede cortada por el borde ni cruzada por algo fino
                     limpio = not any(self.fino(w, vn, t) for w in (sp, lis) if w for t in ts)
-                    if limpio and self._encuadrar(0, vn, sp, None, ts, (ta + tb) / 2)["bordes"]:
+                    tm_ = (ta + tb) / 2
+                    okb = self._encuadrar(0, vn, sp, None, ts, tm_)["bordes"]
+                    chico = False
+                    if W < H:  # vertical: mejor menos personajes que caras cortadas, y nunca todos chiquitos
+                        if sp:
+                            okb = okb or self._encuadrar(1, vn, sp, None, ts, tm_)["bordes"]
+                            chico = self._alto_px(sp, vn, tm_) < 0.10 * H
+                        else:
+                            g_ = self._grupo(vn, ts, tm_)
+                            pl_ = self.places(self.vistas[vn], tm_)
+                            alt_ = [o["alto"] * o["ppu"] for o in pl_.values() if o["vis"]]
+                            chico = not g_ or not alt_ or float(np.median(alt_)) * g_["z"] < 0.12 * H
+                            okb = okb or bool(g_)
+                    if limpio and okb and not chico:
                         chosen = vn
                         break
                     if sin_bordes is None or (limpio and sin_bordes[1] is False):
@@ -1625,7 +1645,7 @@ def _ease(k):
     return 0.5 * vmax * a + vmax * (k - a)
 
 
-def oclusion(alpha, D, x, y, depth):
+def oclusion(alpha, D, x, y, depth, eps=None):
     """Multiplica el alfa (array uint8/float h×w de un recorte pegado en x, y) por la visibilidad: se tapa donde el
     escenario está más cerca de la cámara que el personaje (profundidad por píxel D)."""
     h, w = alpha.shape
@@ -1634,7 +1654,7 @@ def oclusion(alpha, D, x, y, depth):
     if X1 <= X0 or Y1 <= Y0:
         return alpha
     d = D[Y0:Y1, X0:X1]
-    m = np.clip((d - (depth - EPS_OCL)) / SUAVE_OCL, 0.0, 1.0)
+    m = np.clip((d - (depth - (EPS_OCL if eps is None else eps))) / SUAVE_OCL, 0.0, 1.0)
     out = alpha.astype(np.float32).copy()
     out[Y0 - y:Y1 - y, X0 - x:X1 - x] *= m
     return out
