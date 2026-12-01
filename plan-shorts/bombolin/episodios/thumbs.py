@@ -178,7 +178,7 @@ T4 = {
             w1=("¿Y MI", "CEPILLO?"), w2="¿DÓNDE?", w3=("¿DÓNDE", "ESTÁ?"),
             e1=("MY", "TOOTHBRUSH?"), e2="WHERE?", e3=("WHERE", "IS IT?")),
     6: dict(star="PIPO", obj="🐧", bg=("magenta", "cian", "naranja"), pair=("PIPO", "ZUMBI"), q="ZUMBI",
-            obj3="❄️", w1=("¡NIEVE!",), w2="¡BRRR!", w3=("¿YO", "PRIMERO?"),
+            obj3="❄️", w1=("¡UN", "PINGÜINO!"), w2="¡BRRR!", w3=("¿YO", "PRIMERO?"),
             e1=("SNOW!",), e2="BRRR!", e3=("ME", "FIRST?")),
     7: dict(star="ABU", obj="🎂", bg=("magenta", "amarillo", "azul"), pair=("ABU", "PIPO"), q="PIPO",
             obj3="🎁", w1=("¡SORPRESA!",), w2="¡FIESTA!", w3=("¿UNA", "FIESTA?"),
@@ -374,6 +374,17 @@ def prop(name, size):
         return _sharp(im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS))
     if len(name) > 3 and name.isascii():
         return None
+    # sin emojis: si el emoji tiene modelo 3D (objeto o animal invitado), se usa el mismo que en el video
+    from props3d import EMOJI3D
+    kind, nm = EMOJI3D.get(name, (None, None))
+    if kind == "prop":
+        return prop(nm, size)
+    gd = os.environ.get("BOMBOLIN_GUESTS3D")
+    if kind == "guest" and gd and os.path.exists(os.path.join(gd, nm + "_0.png")):
+        im = Image.open(os.path.join(gd, nm + "_0.png")).convert("RGBA")
+        im = im.crop(im.getbbox())
+        k = size / max(im.width, im.height)
+        return _sharp(im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS))
     return _sharp(B.emoji(name, size))
 
 
