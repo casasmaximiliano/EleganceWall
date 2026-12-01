@@ -130,7 +130,7 @@ EXTRA = {
 ],
 7: [
  (0, ("meadow", ["📝", "🎈"], "PIPO TOTO ZUMBI LULA:calm", [
-   ("PIPO", "Hagamos una lista: globos, torta, regalo… ¡y que Abu no se entere!"),
+   ("PIPO", "Hagamos una lista: globos, pastel, regalo… ¡y que Abu no se entere!"),
    ("ZUMBI", "¡Zzzí! ¡Yo vigilo desde el aire!"),
    ("LULA", "Yo hago la música.")])),
  (2, ("room", ["🎵", "🎹"], "PIPO LULA:calm ZUMBI", [
@@ -138,8 +138,8 @@ EXTRA = {
    ("ALL", "¡Feliz, feliz, feliz cumple, Abu Tortu!"),
    ("ZUMBI", "¡Shhh! ¡Más bajito!")])),
  (4, ("room", ["🍓", "🍌"], "PIPO LULA:happy TOTO", [
-   ("PIPO", "La torta nueva es de frutas: frutillas, bananas y uvas."),
-   ("TOTO", "¿Puedo probar una frutilla?"),
+   ("PIPO", "El pastel nuevo es de frutas: fresas, plátanos y uvas."),
+   ("TOTO", "¿Puedo probar una fresa?"),
    ("LULA", "¡Una sola, Toto!"),
    ("TOTO", "Ñam… ¡bueno, dos!")])),
  (5, ("meadow", ["👀", "🐢"], "PIPO ZUMBI", [
