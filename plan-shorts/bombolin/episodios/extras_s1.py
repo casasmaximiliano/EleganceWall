@@ -146,6 +146,28 @@ EXTRA = {
    ("ZUMBI", "¡Alerta! ¡Abu Tortu viene por el camino!"),
    ("PIPO", "¡Todos a sus lugares! ¡Apaguen la luz!")])),
 ],
+8: [
+ (0, ("cave", ["🔦", "💎"], "PIPO TOTO", [
+   ("PIPO", "Tranquilo, Toto. Traje mi linterna."),
+   ("TOTO", "¡Uy, uy! La cueva brilla por todos lados."),
+   ("PIPO", "¡Son piedras brillantes! ¡Qué bonitas!")])),
+ (2, ("cave", ["🦇", "🔦"], "PIPO TOTO G:Chispi", [
+   ("G:Chispi", "Cuando hago ¡clic, clic!, el sonido rebota y me dice dónde está todo."),
+   ("TOTO", "¡Clic, clic! ¡Ay! ¡Me choqué con una piedra!"),
+   ("PIPO", "¡Toto, tú no eres murciélago! ¡Usa la linterna!")])),
+ (4, ("cave", ["🦇", "💎"], "PIPO TOTO G:Chispi", [
+   ("G:Chispi", "De día, los murciélagos dormimos colgados cabeza abajo."),
+   ("TOTO", "¿Cabeza abajo? ¡Me mareo de solo pensarlo!"),
+   ("PIPO", "¡Probemos! Uno, dos… ¡uy, mejor no!")])),
+ (5, ("cave", ["💎", "🔦"], "PIPO TOTO G:Chispi", [
+   ("TOTO", "¿Y si nos perdemos y no encontramos la salida?"),
+   ("G:Chispi", "Sigan el aire fresquito. ¡Siempre lleva a la salida!"),
+   ("PIPO", "¡Ahí está! ¡Ya veo la luz!")])),
+ (6, ("night", ["🌙", "🦇"], "PIPO TOTO G:Murciélago", [
+   ("PIPO", "¡Miren! Al anochecer, todos los murciélagos salen a volar."),
+   ("TOTO", "¡Cuántos! ¡Parecen una nube que vuela!"),
+   ("PIPO", "¡Adiós, Chispi! ¡Gracias por enseñarnos tu cueva!")])),
+],
 }
 
 # Shorts de cada programa: (primera escena, última escena, texto del gancho), con índices de la historia ya alargada
@@ -157,4 +179,5 @@ SHORTS = {
  5: [(0, 1, "¿Y MI CEPILLO?"), (8, 9, "¡CHIKI-CHIKI-BRILLA!")],
  6: [(0, 1, "¡NIEVE!"), (5, 7, "¿CÓMO SE CALIENTAN?")],
  7: [(0, 1, "¡SHHH! ¡SORPRESA!"), (9, 10, "¡SORPRESAAA!")],
+ 8: [(0, 1, "¡UNA CUEVA!")],  # 1/12: ya no se publican shorts
 }

@@ -187,6 +187,19 @@ STAGE = {
              dict(sp="bubble", em="🫧", mode="rise", n=10, frm=1)],
     (5, 10): [dict(mode="sparkle", who="TOTO"), dict(sp="toothbrush", em="🪥", mode="ground", x=0.85, size=0.14, frm=1)],
     (5, 11): [dict(mode="variant", who="TOTO", name="cama"), dict(sp="moon", em="🌙", mode="sky", x=0.82, y=0.18, size=0.16)],
+    # Día 8: la cueva del eco (la cueva todavía no tiene mundo 3D: escenas en 2.5D)
+    (8, 0): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20)],
+    (8, 1): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20),
+             dict(mode="sparkle", who="TOTO")],
+    (8, 2): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20)],
+    (8, 3): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20)],
+    (8, 7): [dict(sp="crystal", em="💎", mode="ground", x=0.85, size=0.16, back=True)],
+    (8, 10): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20)],
+    (8, 4): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20, frm=2)],
+    (8, 6): [dict(sp="drop", em="💧", mode="on", who="TOTO", at=(0.0, -0.12), w=0.14, frm=0)],
+    (8, 8): [dict(mode="sparkle", who="PIPO")],
+    (8, 9): [dict(sp="flashlight", em="🔦", mode="on", who="PIPO", at=(0.42, 0.45), w=0.32, rot=-20)],
+    (8, 11): [dict(mode="sparkle", who="G:Murciélago")],  # el fondo de noche ya tiene luna
     # Día 7: ¡Feliz cumple, Abu Tortu! — fiesta sorpresa (pradera y habitación del mundo 3D)
     (7, 0): [dict(mode="mundo"), dict(mode="pos", who="PIPO", at="centro"), dict(mode="pos", who="TOTO", at="derecha"),
              dict(mode="pos", who="ZUMBI", at="frente"), dict(mode="pos", who="LULA", at="izquierda"),

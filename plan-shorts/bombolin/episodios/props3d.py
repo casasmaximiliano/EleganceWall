@@ -61,4 +61,5 @@ EMOJI3D = {
     "💙": ("prop", "balloon_blue"), "🔵": ("prop", "balloon_blue"),  # «decoro con cosas azules»
     # ideas, no objetos: no se dibujan
     "🤫": ("none", ""), "👀": ("none", ""), "😢": ("none", ""), "😭": ("none", ""), "🔄": ("none", ""), "🔁": ("none", ""),
+    "💎": ("prop", "crystal"), "🥄": ("prop", "spoon"), "〰": ("none", ""), "〰️": ("none", ""),  # día 8
 }
