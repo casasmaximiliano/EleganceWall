@@ -101,4 +101,9 @@ PANTALLA = {
  117: ["🥖 $1,50|", "$40|¿cómo pasó?", "+ facturas + gaseosa|+ galletitas", "+ queso 🧀|en promo", "+ jabón + chocolate|en la caja", "< 4 %|era el pan", "📝 LISTA|y sin hambre"],
  118: ["🎮 GTA VI|¿cuánto en 1 día?", "$3.790 M|en 1 día (Take-Two)", "≈ $44.000|por segundo", "×3 ENDGAME|todo su estreno", "⛽ $0|en el juego"],
  119: ["🗓️ 21 DÍAS|¿hábito?", "MITO|", "66 DÍAS|en promedio (UCL, 2010)", "1 DÍA|no arruina nada", "SEGUÍ|el miércoles"],
+ 120: ["🍔 $7 → $14|", "🛵 a la puerta|", "$8,50|en la app", "+$2,50 +$1,50 +$1,50|envío · servicio · propina", "×2 por semana|", "$728|al año de diferencia", "🏷️ ETIQUETÁ|al que pide todo"],
+ 121: ["⚽ 1 HORA|= tu año?", "$135 M|en 2024 (Forbes)", "$15.400|por hora", "$12.000|tu año", "47 MIN|tu año entero", "52 %|de marcas", "¿Y CRISTIANO?|te leo 👇"],
+ 122: ["📱 1 AÑO|sin usarla", "$12,99|por mes", "$156|al año", "❌ CANCELÁ|cuando quieras", "$86 → $219|creído vs. real", "¿CUÁNTAS?|", "🏷️ ETIQUETÁ|al que tiene 5"],
+ 123: ["🍫 EN LA CAJA|", "👀 a la altura|de tus ojos", "FILA + HAMBRE|", "−17 %|sin golosinas en la caja", "$2|uno solo", "$208|al año", "🍫 TE ESPERO|"],
+ 124: ["🥤 ≈ $600|en gaseosas", "$2,30|una sola", "×5|por semana", "$598|al año", "😋 GUSTITO|", "≈ $6.000|en 10 años", "🥤 ¿LO DE SIEMPRE?|"],
 }

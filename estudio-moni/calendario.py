@@ -13,7 +13,7 @@ import csv, datetime as dt, json, os, re, shutil, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from shorts_data import DESCARTADOS, EXPLORACION, NUEVOS_2
+from shorts_data import DESCARTADOS, EXPLORACION, NUEVOS_2, NUEVOS_3
 
 VID = os.path.join(HERE, "video", "out")
 START = dt.date(2026, 11, 25)
@@ -60,7 +60,7 @@ NICHO = {113: "Plata de famosos", 114: "Plata de famosos", 115: "Trucos de preci
 
 data = json.load(open(os.path.join(HERE, "shorts.json"), encoding="utf-8"))
 by_n = {s["n"]: s for s in data["shorts"]}
-todos = set(A) | set(B) | set(EXPLORACION) | set(NUEVOS_2) | set(PUBLICADOS) | DESCARTADOS
+todos = set(A) | set(B) | set(EXPLORACION) | set(NUEVOS_2) | set(NUEVOS_3) | set(PUBLICADOS) | DESCARTADOS
 assert len(A) == 23 and len(B) == 34 and not (set(A) & set(B)), (len(A), len(B))
 assert todos == set(by_n), sorted(set(by_n) - todos)
 assert sorted(n for n, _ in E_FASE1) == EXPLORACION
@@ -85,11 +85,15 @@ DIA = {3: {"13:00": 102, "19:00": 63, "22:00": 88},                     # 28/11 
        4: {"13:00": 60, "19:00": 104, "22:00": 113},                    # 29/11: Cristiano reemplaza al Mito de las 22
        5: {"12:00": 54, "16:00": 119, "19:00": 112, "22:00": 114},      # 30/11: 2x1 · hábitos · Taylor · MrBeast (el GTA VI largo sale a las 18)
        6: {"13:00": 106, "21:00": 110},                                  # 1/12: (9 h: explicativo "imprimir plata") · Kodak v2 · (17 h: Short del largo) · chofer 3D
-       7: {"09:00": 116, "13:00": 117, "21:00": 24}}                     # 2/12: tachado · pan · (17 h: Short del largo) · gimnasio 3D
+       7: {"09:00": 116, "13:00": 117, "21:00": 24},
+       8: {"09:00": 57, "13:00": 5, "21:00": 108},                       # 3/12 (publicado)
+       # Desde el 4/12, horarios según la actividad del público (Ask Studio): 13, 19:30 y 21:30; fines de semana el primero a las 14.
+       9: {"09:00": 21, "13:00": 7, "19:30": 120, "21:30": 121},         # 4/12: delivery $14 · Messi en una hora (tanda 3)
+       10: {"14:00": 122, "19:30": 123, "21:30": 124}}                   # 5/12: suscripción · chocolate de la caja · gaseosa                     # 2/12: tachado · pan · (17 h: Short del largo) · gimnasio 3D
 # Desde el 1/12 (48 % del público es de Argentina): 9, 13 y 21 h AR + el Short del video largo a las 17 y el largo a las 18.
 SLOTS_D = ["09:00", "13:00", "21:00"]
 usados = {n for v in DIA.values() for n in v.values()}
-GRUPO = lambda n: "exploración" if n in EXPLORACION else ("tanda 2" if n in NUEVOS_2 else ("A" if n in A else "B"))
+GRUPO = lambda n: "tanda 3" if n in NUEVOS_3 else "exploración" if n in EXPLORACION else ("tanda 2" if n in NUEVOS_2 else ("A" if n in A else "B"))
 resto = []
 a = [n for n in a if n not in PAUSA and n not in usados]
 b = [n for n in b if n not in PAUSA and n not in usados]
@@ -103,7 +107,7 @@ while d in DIA or resto:
         for slot in sorted(DIA[d]):
             plan.append((d, slot, DIA[d][slot], GRUPO(DIA[d][slot])))
     else:
-        for slot in (SLOTS_D if d >= 6 else SLOTS4):
+        for slot in ((["14:00", "19:30", "21:30"] if (START + dt.timedelta(days=d)).weekday() >= 5 else ["13:00", "19:30", "21:30"]) if d >= 9 else SLOTS_D if d >= 6 else SLOTS4):
             if resto: n = resto.pop(0); plan.append((d, slot, n, GRUPO(n)))
     d += 1
 
@@ -117,9 +121,9 @@ for i, (d, slot, n, grupo) in enumerate(plan, 1):
     rows.append(dict(orden=i, dia=d + 1, fecha=date.isoformat(), dia_semana=DIAS_LARGO[date.weekday()], hora_ar=slot,
                      hora_co=shift(slot, -2), hora_mx=shift(slot, -3), hora_es=shift(slot, 4), n=n, grupo=grupo,
                      nicho=NICHO.get(n, ""), provisorio=d >= 6, formato=s["formato"], titulo=TITULO_NUEVO.get(n, s["titulo"]),
-                     descripcion=f"{s['desc']}\n\n{('Fuente: ' + s['dato'] + chr(10) + chr(10)) if n in EXPLORACION else ''}"
+                     descripcion=f"{s['desc']}\n\n{('Fuente: ' + s['dato'] + chr(10) + chr(10)) if n in EXPLORACION or n in NUEVOS_3 else ''}"
                                  f"Contenido educativo, no es asesoramiento financiero.\n\n{s['tags']} #shorts",
-                     comentario_fijado=f"¿Qué tema querés que calculemos ahora? Te leo 👇" if date >= dt.date(2026, 12, 1) else f"¿Y a vos te pasó? Contame en los comentarios 👇",
+                     comentario_fijado="¿A quién se lo mandarías? Etiquetalo 👇" if n in NUEVOS_3 else f"¿Qué tema querés que calculemos ahora? Te leo 👇" if date >= dt.date(2026, 12, 1) else f"¿Y a vos te pasó? Contame en los comentarios 👇",
                      archivo=f"{i:03d}_{date.strftime('%m-%d')}_{DIAS[date.weekday()]}_{slot.replace(':', 'h')}_{slug(s['titulo'])}.mp4"))
 
 json.dump(rows, open(os.path.join(HERE, "calendario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

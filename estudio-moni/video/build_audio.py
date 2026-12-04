@@ -20,34 +20,50 @@ CACHE = os.path.join(OUT, "tts_cache")
 os.makedirs(CACHE, exist_ok=True)
 
 # hablante -> (voz Kokoro, semitonos, velocidad, tipo de personaje en pantalla)
+# Voces v2 (dic. 2026): Moni aguda y expresiva; las tentaciones más graves y "tentadoras".
+# La voz puede ser una mezcla de las tres voces en español de Kokoro: "em_santa:.6+em_alex:.4".
+# Los semitonos negativos usan rubberband con formantes preservados (suena a persona más grave,
+# no a cinta lenta); los positivos usan asetrate (más caricatura, a propósito).
 VOICES = {
- "Moni": ("ef_dora", 2, 1.08, "moni"),
+ "Moni": ("ef_dora", 3, 1.1, "moni"),
  "Narrador": ("em_alex", 0, 1.05, None),
- "Tarjetín": ("em_santa", -1, 1.0, "card"),
+ "Tarjetín": ("em_santa:.7+em_alex:.3", -3, 0.95, "card"),
  "Infla": ("ef_dora", -3, 0.98, "ghost"),
- "Préstamín": ("em_alex", 2, 1.12, "bill"),
- "Ofertín": ("em_alex", 4, 1.15, "tag"),
+ "Préstamín": ("em_alex:.6+em_santa:.4", -1, 1.0, "bill"),
+ "Ofertín": ("em_alex", 2, 1.14, "tag"),
  "Zombi": ("em_santa", -4, 0.92, "zombi"),
  "Zombis": ("em_santa", -4, 0.92, "zombi"),
  "Gym Zombi": ("em_santa", -3, 0.95, "gymzombi"),
- "Delivy": ("em_santa", 3, 1.08, "bag"),
- "Carrito": ("em_alex", 5, 1.12, "cart"),
+ "Delivy": ("em_santa:.5+em_alex:.5", -2, 1.0, "bag"),
+ "Carrito": ("em_santa:.6+em_alex:.4", -2, 0.97, "cart"),
  "Botellín": ("em_alex", 3, 1.05, "bottle"),
- "Cafecito": ("ef_dora", 5, 1.05, "cup"),
+ "Cafecito": ("ef_dora:.6+em_alex:.4", -1, 0.97, "cup"),
  "Capricho": ("ef_dora", 6, 1.1, "bow"),
  "Fomito": ("em_alex", 6, 1.15, "fomito"),
- "Cajero": ("em_santa", -2, 0.98, "atm"),
- "Snacky": ("em_alex", 6, 1.1, "chips"),
+ "Cajero": ("em_santa", -4, 0.94, "atm"),
+ "Snacky": ("em_alex", 5, 1.12, "chips"),
  "Autito": ("em_santa", 2, 1.05, "car"),
  "Centavito": ("ef_dora", 7, 1.1, "centavito"),
  "Peso": ("em_alex", 1, 1.04, "peso"),
  "Resumen": ("em_alex", -3, 0.98, "doc"),
  "Cuotín": ("ef_dora", 8, 1.12, "cuotin"),
  "Cuotines": ("ef_dora", 8, 1.12, "cuotin"),
- "Celulín": ("em_santa", -3, 0.95, "phone"),
+ "Celulín": ("em_santa:.8+ef_dora:.2", -2, 0.96, "phone"),
  "Remera": ("ef_dora", 4, 1.08, "shirt"),
  "Campera": ("em_santa", 0, 1.0, "jacket"),
 }
+VOICE_VER = "v2"
+# cadena de mezcla para todas las voces: limpia graves, saca barro, suma presencia, controla eses y nivela
+MASTER = ("highpass=f=85,equalizer=f=260:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.0:g=3,"
+          "deesser=i=0.35,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2")
+# pronunciación: nombres en inglés escritos como suenan (solo para la voz; los subtítulos no cambian)
+PRON = [(r"\bTake-Two\b", "Teik Tu"), (r"\bAvengers\b", "Avényers"), (r"\bEndgame\b", "Éndgueim"),
+        (r"\bMcDonald'?s\b", "Mac Dónalds"), (r"\bNetflix\b", "Nétflix"), (r"\bBlockbuster\b", "Blocbáster"),
+        (r"\bYouTube\b", "Iutiub"), (r"\bShorts?\b", "Chorts"), (r"\bMrBeast\b", "Míster Bist"),
+        (r"\bBlack Friday\b", "Blac Fráidei"), (r"\bdelivery\b", "delíveri"), (r"\bonline\b", "onláin"),
+        (r"\bTaylor Swift\b", "Téilor Suift"), (r"\bRockstar\b", "Rócstar"), (r"\bUber\b", "Úber"),
+        (r"\bPremium\b", "Prímium"), (r"\bstreaming\b", "estríming"), (r"\bapp\b", "ap"), (r"\bapps\b", "aps")]
+
 FRIENDLY = {"moni", "centavito", "peso", "shirt", "jacket"}
 
 _k = None
@@ -61,26 +77,45 @@ def kokoro():
 EMOJI = re.compile("[\U0001F000-\U0001FFFF☀-➿️]")
 def clean_for_tts(text):
     t = EMOJI.sub("", text).replace("…", "...").replace("“", "").replace("”", "")
+    for a, b in PRON:
+        t = re.sub(a, b, t)
     return re.sub(r"\s+", " ", t).strip()
+
+def voice_style(voice):
+    """'ef_dora' o una mezcla 'em_santa:.6+em_alex:.4' -> nombre o vector de estilo."""
+    if "+" not in voice:
+        return voice
+    mix = 0
+    for part in voice.split("+"):
+        name, w = part.split(":")
+        mix = mix + kokoro().get_voice_style(name) * float(w)
+    return mix
 
 def tts(text, speaker, speed_mult=1.0):
     voice, semis, speed, _ = VOICES[speaker]
-    speed = speed * speed_mult
+    # entonación: las exclamaciones salen un poco más rápidas y las preguntas un poco más lentas
+    tail = text.rstrip(" \"”»)").rstrip()
+    expr = 1.05 if tail.endswith("!") else 0.97 if tail.endswith("?") else 1.0
+    speed = speed * speed_mult * expr
     import hashlib
     tag = "" if speed_mult == 1.0 else f"_s{speed_mult}"
-    key = re.sub(r"[^a-z0-9]+", "_", f"{speaker}_{text}".lower())[:100] + "_" + hashlib.md5(f"{speaker}|{text}{tag}".encode()).hexdigest()[:10]
+    key = re.sub(r"[^a-z0-9]+", "_", f"{speaker}_{text}".lower())[:100] + "_" + hashlib.md5(f"{speaker}|{text}{tag}|{VOICE_VER}|{VOICES[speaker]}".encode()).hexdigest()[:10]
     path = os.path.join(CACHE, key + ".wav")
     if not os.path.exists(path):
-        samples, sr = kokoro().create(clean_for_tts(text), voice=voice, speed=speed, lang="es")
+        samples, sr = kokoro().create(clean_for_tts(text), voice=voice_style(voice), speed=speed, lang="es")
         assert sr == SR
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
             sf.write(tmp.name, samples, SR)
         f = 2 ** (semis / 12)
-        filt = f"asetrate={int(SR * f)},aresample={SR},atempo={1 / f:.5f}"
+        if semis < 0:
+            filt = f"rubberband=pitch={f:.5f}:formant=preserved"
+        else:
+            filt = f"asetrate={int(SR * f)},aresample={SR},atempo={1 / f:.5f}"
         if speaker == "Infla":
             filt += ",aecho=0.8:0.7:60:0.3"
         if speaker in ("Zombi", "Zombis", "Gym Zombi"):
             filt += ",aecho=0.8:0.6:40:0.25"
+        filt += "," + MASTER
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", tmp.name, "-af", filt, "-ar", str(SR), "-ac", "1", path], check=True)
         os.unlink(tmp.name)
     data, _ = sf.read(path, dtype="float32")
@@ -282,6 +317,9 @@ def build(short):
         if fmt == "mito" and i == 1:
             dur = max(dur, 3.3)
         panel = parse_panel(pantalla[i]) if fmt != "mito" else None
+        if i > 0 and panel and re.search(r"\d", panel["big"]):
+            t += 0.15  # respiro antes del dato fuerte
+            scenes[-1]["dur"] = round(scenes[-1]["dur"] + 0.15, 3)
         scenes.append(dict(start=round(t, 3), dur=round(dur, 3), audio=round(ad, 3), speaker=speaker,
                            kind=VOICES[speaker][3], text=text, panel=panel,
                            ex=expressions(i, len(guion), speaker, text, kinds, panel and panel["big"])))

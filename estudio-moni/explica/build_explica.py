@@ -18,6 +18,7 @@ SPEED = 0.9      # un poco más pausado que en los Shorts
 GAP = 0.5        # silencio entre frases
 CARD = 1.9        # placa de capítulo
 INTRO = 0.25
+PAUSA = 0.35      # silencio extra antes de un número grande
 OUTRO = 6.0       # pantalla final corta: alcanza para la pantalla final de YouTube (mínimo 5 s) sin que la gente se vaya
 
 def load(slug):
@@ -54,6 +55,8 @@ def build(slug):
             scenes.append({"type": "card", "start": round(t, 3), "dur": CARD, "title": it["cap"], "num": len(chapters)})
             t += CARD
             continue
+        if it["vis"].get("tipo") in ("numero", "calc") and scenes and scenes[-1]["type"] == "beat":
+            scenes[-1]["dur"] = round(scenes[-1]["dur"] + PAUSA, 3); t += PAUSA  # respiro antes del dato fuerte
         clip = A.tts(it["voz"], SPEAKER, SPEED); ad = len(clip) / SR
         scenes.append({"type": "beat", "start": round(t, 3), "dur": round(ad + GAP, 3), "audio": round(ad, 3), "text": it["voz"],
                        "vis": it["vis"], "subs": chunks(it["voz"], ad), "cap": chapters[-1]["title"] if chapters else ""})

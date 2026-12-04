@@ -1337,9 +1337,78 @@ explora("hábitos del dinero", "Ahorrar no tarda 21 días en volverse hábito �
  "Lally, van Jaarsveld, Potts y Wardle, “How are habits formed”, European Journal of Social Psychology, 2010 (40): 66 días en promedio hasta la automaticidad, con un rango de 18 a 254 días (proyectado); saltearse una vez no afectó el proceso.",
  "Living con un calendario en la pared, Centavito con un marcador tachando días, Moni con una alcancía")
 
-assert len(S) == 119, len(S)
+# ───────────── TANDA 3 (dic. 2026): reglas nuevas ─────────────
+# Primera línea = la consecuencia que duele, 15-25 s, sin cuenta regresiva, cierre para etiquetar o en bucle.
+explora("el día a día", "Pagué $14 por una hamburguesa de $7 🍔",
+ "La misma hamburguesa, pedida por app, me salió el doble. Ejemplo ilustrativo de todo lo que se suma en un delivery.",
+ "#delivery #gastoshormiga #ahorro #comida #moni",
+ "Moni con un ticket larguísimo: “¡Pagué catorce dólares por una hamburguesa de siete!”",
+ ["Moni: ¡Pagué catorce dólares por una hamburguesa de siete!",
+  "Delivy: ¡Pero te la llevé hasta la puerta!",
+  "Moni: En la app, la misma hamburguesa ya costaba ocho cincuenta.",
+  "Moni: Más dos cincuenta de envío, uno cincuenta de servicio y uno cincuenta de propina.",
+  "Delivy: ¿Y si pedís dos por semana?",
+  "Moni: Setecientos veintiocho dólares al año… solo de diferencia.",
+  "Moni: Etiquetá al que pide todo por app."],
+ "Ejemplo ilustrativo: hamburguesa en el local USD 7; en la app 8,50 + envío 2,50 + servicio 1,50 + propina 1,50 = USD 14. Diferencia 7 × 2 pedidos × 52 semanas = USD 728 al año.",
+ "Cocina de casa con una bolsa de delivery sobre la mesa, Delivy, una bolsa de comida rápida con cara, Moni con un ticket largo")
+explora("la plata de los famosos", "Messi gana mi sueldo del año en una hora ⚽",
+ "Según Forbes, en 2024 Messi ganó 135 millones de dólares. Lo pasamos a horas y lo comparamos con un sueldo de mil dólares por mes.",
+ "#messi #futbol #sueldo #dinero #moni",
+ "Centavito con camiseta de fútbol, indignado: “¡Messi gana mi sueldo del año en una hora!”",
+ ["Centavito: ¡Messi gana mi sueldo de todo un año en una hora!",
+  "Moni: A ver… según Forbes, en 2024 ganó ciento treinta y cinco millones de dólares.",
+  "Moni: Dividido por las horas del año: unos quince mil cuatrocientos dólares por hora.",
+  "Centavito: Y yo gano mil por mes… doce mil al año.",
+  "Moni: Tu año entero, Messi lo gana en cuarenta y siete minutos.",
+  "Moni: Y más de la mitad no es por jugar: le llega de marcas.",
+  "Centavito: ¿Y Cristiano? ¿Quién gana más por minuto? Te leo."],
+ "Forbes, Los deportistas mejor pagados del mundo 2024: Messi USD 135 M (65 M en la cancha, 70 M fuera). 135.000.000 / 8.760 h = USD 15.411 por hora; 12.000 / 15.411 × 60 = 46,7 min; 70 / 135 = 52 %. Sueldo de USD 1.000 por mes: supuesto ilustrativo.",
+ "Living con una pelota y una tele, Centavito con camiseta de fútbol, Moni con una calculadora")
+explora("el día a día", "Hace un año que pago algo que no uso 📱",
+ "Una suscripción olvidada de $12,99 por mes suma $156 en un año. Y no sos el único: la gente subestima cuánto gasta en suscripciones.",
+ "#suscripciones #gastoshormiga #ahorro #finanzaspersonales #moni",
+ "Moni mirando el resumen de la tarjeta: “¡Hace un año que pago algo que no uso!”",
+ ["Moni: ¡Hace un año que pago algo que no uso!",
+  "Celulín: Es poquito… doce noventa y nueve por mes.",
+  "Moni: Por doce meses: ciento cincuenta y seis dólares.",
+  "Celulín: ¡Pero la cancelás cuando quieras!",
+  "Moni: En una encuesta, la gente creía que gastaba ochenta y seis dólares por mes en suscripciones. Gastaba doscientos diecinueve.",
+  "Celulín: ¿Y vos cuántas tenés?",
+  "Moni: Etiquetá al que tiene cinco y usa una."],
+ "Ejemplo ilustrativo: 12,99 × 12 = USD 155,88. C+R Research, encuesta sobre suscripciones 2022 (EE.UU.): los consumidores estimaron USD 86 por mes y gastaban en promedio USD 219.",
+ "Living de noche con el sillón y la tele, Celulín, un celular con cara, lleno de íconos, Moni con el resumen de la tarjeta")
+explora("el día a día", "El chocolate de la caja me estaba esperando 🍫",
+ "No es casualidad que las golosinas estén en la caja. En Inglaterra hasta lo limitaron por ley, y donde las sacaron se compraron menos.",
+ "#supermercado #compras #gastoshormiga #ahorro #moni",
+ "Moni en la fila de la caja con un chocolate en la mano: “¡Este chocolate me estaba esperando!”",
+ ["Moni: ¡Este chocolate me estaba esperando en la caja!",
+  "Snacky: ¡Casualidad! Justo a la altura de tus ojos.",
+  "Moni: No es casualidad: en la fila esperás, tenés hambre y no tenés nada que hacer.",
+  "Moni: Un estudio en Inglaterra vio que, donde sacaron las golosinas de la caja, se compraban un diecisiete por ciento menos.",
+  "Snacky: ¿Uno solo, nomás? Son dos dólares…",
+  "Moni: Dos dólares, dos veces por semana: doscientos ocho al año.",
+  "Snacky: Te espero en la caja."],
+ "Ejlerskov y otros, “Supermarket policies on less-healthy food at checkouts”, PLOS Medicine, 2018: 17,3 % menos compras de golosinas, galletitas y snacks chicos en supermercados con política de cajas sin golosinas. Ejemplo ilustrativo: 2 × 2 × 52 = USD 208.",
+ "Caja de supermercado con una fila y un exhibidor de golosinas, Snacky, una bolsa de papas con cara, Moni con un chocolate en la mano")
+explora("el día a día", "La gaseosa de las 5 me cuesta $600 al año 🥤",
+ "Una gaseosa de $2,30 cada tarde de trabajo parece nada. Sumada, es casi $600 por año y casi $6.000 en diez.",
+ "#gastoshormiga #ahorro #finanzaspersonales #moni",
+ "Botellín guiñando un ojo: “Son las cinco… ¿lo de siempre?”",
+ ["Moni: ¡Me gasté casi seiscientos dólares en gaseosas!",
+  "Botellín: ¿Yo? ¡Si salgo dos con treinta!",
+  "Moni: Todas las tardes de trabajo: cinco por semana.",
+  "Moni: Cincuenta y dos semanas: quinientos noventa y ocho dólares.",
+  "Botellín: Bueno… es un gustito.",
+  "Moni: En diez años, casi seis mil. Un gustito con auto propio.",
+  "Botellín: Son las cinco… ¿lo de siempre?"],
+ "Ejemplo ilustrativo: 2,30 × 5 × 52 = USD 598 al año; × 10 = USD 5.980 (sin inflación ni intereses).",
+ "Oficina con un escritorio y una heladerita, Botellín, una botella de gaseosa con cara, Moni con una calculadora")
+
+assert len(S) == 124, len(S)
 EXPLORACION = list(range(101, 113))
 NUEVOS_2 = list(range(113, 120))
+NUEVOS_3 = list(range(120, 125))  # tanda con las reglas de diciembre (ver references/estrategia.md)
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 
