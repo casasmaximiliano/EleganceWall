@@ -62,4 +62,5 @@ EMOJI3D = {
     # ideas, no objetos: no se dibujan
     "🤫": ("none", ""), "👀": ("none", ""), "😢": ("none", ""), "😭": ("none", ""), "🔄": ("none", ""), "🔁": ("none", ""),
     "💎": ("prop", "crystal"), "🥄": ("prop", "spoon"), "〰": ("none", ""), "〰️": ("none", ""),  # día 8
+    "🎄": ("prop", "xmas_tree"), "🔴": ("prop", "ornament"), "🍦": ("prop", "ice_cream"), "✂": ("prop", "scissors"), "✂️": ("prop", "scissors"), "🛝": ("prop", "slide"), "🤔": ("none", ""),  # día 9
 }
