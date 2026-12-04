@@ -1,6 +1,7 @@
 """Miniatura con la plantilla fija del canal (4/12): personaje enorme con emoción, objeto 3D grande,
 logo chiquito en una esquina, sello redondo con los minutos y fondo de un color cálido.
 Uso: python3 mini_plantilla.py SALIDA.jpg PERSONAJE OBJETO FONDO MINUTOS [PALABRA ...]
+(FONDO = nombre de color de thumbs.BG4 o ruta a una vista del mundo 3D, p. ej. $BOMBOLIN_VISTAS/snow_general.png)
 Sin palabras = versión sin texto (como ¿Dónde está Chicky?)."""
 import os
 import sys
@@ -26,9 +27,32 @@ def main():
     words = sys.argv[6:]
     W, H = T.W, T.H
     cx, cy = W * 0.64, H * 0.46
-    im = T.radial_bg(bg, cx, cy)
-    T._glow(im, cx, cy, H * 0.45)
-    T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=-4)
+    if os.path.exists(bg):  # fondo 3D del escenario de la historia (como Sheriff Labrador o Peppa)
+        from PIL import ImageEnhance, ImageFilter
+        f0 = Image.open(bg).convert("RGBA")
+        cielo = Image.new("RGBA", f0.size)
+        dc = ImageDraw.Draw(cielo)
+        for y in range(f0.height):  # el cielo de las vistas es transparente: degradé celeste
+            t = y / f0.height
+            dc.line([(0, y), (f0.width, y)], fill=(int(120 + 110 * t), int(190 + 50 * t), 255, 255))
+        cielo.alpha_composite(f0)
+        f = cielo.convert("RGB")
+        _st = T.sticker
+        T.sticker = lambda src, px=14, shadow=True: _st(src, 4, shadow)  # en escena, sin borde blanco grueso
+        k = max(W / f.width, H / f.height)
+        f = f.resize((int(f.width * k), int(f.height * k)), Image.LANCZOS)
+        f = f.crop(((f.width - W) // 2, (f.height - H) // 2, (f.width - W) // 2 + W, (f.height - H) // 2 + H))
+        f = ImageEnhance.Color(f.filter(ImageFilter.GaussianBlur(3))).enhance(1.3)
+        im = f.convert("RGBA")
+        T._glow(im, cx, cy, H * 0.40, alpha=90)
+    else:
+        im = T.radial_bg(bg, cx, cy)
+        T._glow(im, cx, cy, H * 0.45)
+    alto = int(os.environ.get("MINI_OBJ_ALTO", "0"))
+    if alto:  # objeto grande del escenario (el árbol más alto que el personaje)
+        T.place_prop(im, obj, W * 0.27, H - alto / 2 - 10, alto, tilt=0)
+    else:
+        T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=-4)
     T.place_char(im, who, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
     if words:
         T.words(im, words, W * 0.27, H * 0.17, 140, maxw=W * 0.48)
