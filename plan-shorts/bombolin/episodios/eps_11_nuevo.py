@@ -77,10 +77,10 @@ S11 = [
         L("PIPO", "¡Ja, ja! ¡Toto, el árbol no se mueve!"),
         L("G:Koala", "Zzzzz… Zzzzz…"),
         L("LULA", "¿Qué fue eso? ¡Estoy temblando!"),
-        L("TOTO", "¡Algo ronca arriba del árbol!")]),
+        L("TOTO", "¡Algo ronca allá, junto al árbol!")]),
     # 5 · Koki el koala, campeón de dormir
     ("night", ["🐨", "🌳"], "PIPO TOTO LULA:calm G:Koala", [
-        L("PIPO", "¡Miren! ¡Arriba de la rama! ¡Es un koala!"),
+        L("PIPO", "¡Miren! ¡Junto al árbol! ¡Es un koala!"),
         L("G:Koala", "Zzz… ¿eh? Hola… Soy Koki… Aaaaah…"),
         L("LULA", "¡Uf! ¡Era un koala dormilón! Ya no tengo miedo."),
         L("G:Koala", "Shhh… Estaba durmiendo mi siesta número cinco."),
@@ -204,7 +204,7 @@ S11 = [
         L("ABU", "Buenas noches, dinosaurito. Que tengas un sueño mágico.")]),
     # 22 · el sueño mágico: Bombolín sueña que vuela entre estrellas con Koki
     ("night", ["⭐", "🌙"], "PIPO G:Koala", [
-        L("PIPO", "¡Wiii! ¡Estoy volando entre las estrellas!"),
+        L("PIPO", "¡Wiii! ¡En mi sueño salto hasta las estrellas!"),
         L("G:Koala", "¡Bienvenido a los sueños mágicos, Bombolín!"),
         L("PIPO", "¡Dormir sí es un superpoder!")]),
     # 23 · cierre: la rutina, al niño, y lo que sigue
@@ -349,3 +349,81 @@ STAGE11 = {
          dict(sp="sock", em="🧦", mode="on", who="TOTO", at=(0.75, 0.02), w=0.22, frm=1),
          A("ZUMBI", "senalar", 2, hacia="TOTO")],
 }
+
+
+# ---- correcciones después de la hoja de control (5/12, 14:30) ----
+# luciérnagas: sin estrellas (para no confundir con las estrellas de sueño); el bosque ya tiene luciérnagas propias
+STAGE11[3] = [MU, NOCHE, dict(mode="cam", vista="ventana", frm=0),
+              *_cast(("PIPO", "ventana"), ("TOTO", "lampara"), ("LULA", "fondo")),
+              A("PIPO", "senalar", 0, hacia="ventana")]
+STAGE11[4] = [it for it in STAGE11[4] if it.get("sp") != "star"]
+# gancho: Bombolín arriba de la cama (sin la camita de juguete)
+STAGE11[0] = [MU, NOCHE, dict(mode="cam", vista="detalle", frm=0),
+              *_cast(("PIPO", "en_cama"), ("TOTO", "costado_cama")),
+              A("PIPO", "saltar_alto", 0), A("TOTO", "saltar_alto", 1), A("TOTO", "caer", 1)]
+# la misión: Abu adelante y bien visible
+STAGE11[2] = [MU, NOCHE, dict(mode="cam", vista="general", frm=0),
+              *_cast(("ABU", "puerta"), ("PIPO", "izquierda"), ("TOTO", "derecha"), ("LULA", "fondo")),
+              dict(mode="walk", who="ABU", to="frente", frm=0),
+              dict(mode="mision", accion="mostrar", total=3, frm=2),
+              A("ABU", "senalar", 6, hacia="cielo"), A("LULA", "brazos_arriba", 8)]
+# el koala, cerca de la cámara cuando se lo descubre
+STAGE11[5] = [MU, dict(mode="cam", vista="general", frm=0),
+              *_cast(("G:Koala", "junto_arbol"), ("PIPO", "izquierda"), ("TOTO", "derecha"), ("LULA", "flores")),
+              A("G:Koala", "dormir", 0, hasta=1), A("PIPO", "senalar", 0, hacia="G:Koala"), A("G:Koala", "bostezar", 1),
+              dict(mode="walk", who="G:Koala", to="frente", frm=2)]
+STAGE11[6] = [MU, dict(mode="cam", vista="general", frm=0),
+              *_cast(("G:Koala", "frente"), ("PIPO", "izquierda"), ("TOTO", "derecha"), ("LULA", "flores")),
+              A("G:Koala", "brazos_arriba", 0), A("G:Koala", "dormir", 2, hasta=3),
+              A("TOTO", "senalar", 3, hacia="G:Koala")]
+STAGE11[7] = [MU, dict(mode="cam", vista="general", frm=0),
+              *_cast(("G:Koala", "frente"), ("PIPO", "izquierda"), ("TOTO", "derecha"), ("LULA", "flores"),
+                     ("ZUMBI", "lejos")),
+              dict(mode="walk", who="ZUMBI", to="camino", frm=0),
+              A("G:Koala", "bostezar", 1), A("ZUMBI", "bostezar", 2), A("TOTO", "bostezar", 3),
+              A("PIPO", "mirar_camara", 4), A("PIPO", "bostezar", 4), A("LULA", "bostezar", 5)]
+# el flamenco cerca, en la orilla
+STAGE11[8] = [MU, dict(mode="cam", vista="der", frm=0),
+              *_cast(("G:Flamenco", "orilla"), ("G:Koala", "hongos"), ("PIPO", "centro"), ("TOTO", "derecha"),
+                     ("LULA", "flores"), ("ZUMBI", "frente")),
+              A("PIPO", "senalar", 1, hacia="G:Flamenco"), A("G:Flamenco", "dormir", 1, hasta=8),
+              A("TOTO", "caer", 5), SFX("plop", 5), A("PIPO", "mirar_camara", 6),
+              dict(sp="dolphin", em="🐬", mode="ground", at="laguna", alto=0.7, frm=7, mostrar=True)]
+# estrella del baño más grande
+for it in STAGE11[11]:
+    if it.get("sp") == "star":
+        it["alto"] = 1.0
+for it in STAGE11[13]:
+    if it.get("sp") == "star":
+        it["alto"] = 0.9
+# calcetines en los cuernitos (más abajo)
+for it in STAGE11[16]:
+    if it.get("sp") == "sock" and it.get("who") == "TOTO":
+        it["at"] = (it["at"][0], 0.1)
+# Toto dormido con el osito: que nadie lo tape
+STAGE11[19] = [MU, NOCHE, dict(mode="cam", vista="izq", frm=0),
+               *_cast(("TOTO", "puf"), ("PIPO", "izquierda"), ("LULA", "baul"), ("ZUMBI", "juguetes"),
+                      ("ABU", "alfombra")),
+               A("TOTO", "dormir", 0, hasta=2), A("TOTO", "abrazar", 0, hasta=3, hacia="teddy"),
+               dict(sp="teddy", em="🧸", mode="on", who="TOTO", at=(0.45, 0.55), w=0.38, frm=0, hasta=3),
+               A("LULA", "senalar", 1, hacia="TOTO"),
+               dict(mode="walk", who="TOTO", to="centro", frm=4),
+               dict(sp="teddy", em="🧸", mode="on", who="PIPO", at=(0.45, 0.55), w=0.38, frm=4)]
+# el cuento: plano de la cama, Bombolín acostado y Abu al lado
+STAGE11[20] = [MU, NOCHE, dict(mode="cam", vista="detalle", frm=0),
+               *_cast(("PIPO", "en_cama"), ("ABU", "costado_cama"), ("TOTO", "lampara"), ("LULA", "fondo"),
+                      ("ZUMBI", "alfombra")),
+               dict(sp="book", em="📖", mode="on", who="ABU", at=(0.42, 0.5), w=0.3, frm=0),
+               dict(sp="teddy", em="🧸", mode="on", who="PIPO", at=(0.45, 0.55), w=0.34, frm=0),
+               A("PIPO", "bostezar", 4), SFX("clic", 5, at="fin"), dict(mode="luz", nivel="bajita", frm=5, at="fin")]
+# se duerme en la cama
+STAGE11[23] = [MU, NOCHE, dict(mode="cam", vista="detalle", frm=0),
+               *_cast(("PIPO", "en_cama"), ("ABU", "costado_cama"), ("TOTO", "lampara"), ("LULA", "cabecera")),
+               dict(sp="teddy", em="🧸", mode="on", who="PIPO", at=(0.45, 0.55), w=0.34, frm=0),
+               A("PIPO", "bostezar", 1), A("PIPO", "dormir", 2, hasta=4), SFX("ronquido", 3)]
+# el sueño: salta entre estrellas, Koki al costado
+STAGE11[24] = [MU, dict(mode="cam", vista="general", frm=0),
+               *_cast(("PIPO", "centro"), ("G:Koala", "izquierda")),
+               A("PIPO", "saltar_alto", 0), A("PIPO", "girar", 1), A("PIPO", "brazos_arriba", 2),
+               dict(sp="star", em="⭐", mode="orbit", who="PIPO", n=6, frm=0, size=0.07),
+               dict(sp="moon", em="🌙", mode="sky", x=0.8, y=0.15, size=0.14)]
