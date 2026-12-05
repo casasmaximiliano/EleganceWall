@@ -246,10 +246,14 @@ def toto(mouth_open, closed):
     for x in (-0.24, 0.24):
         eye(x, -0.62, 1.05, 0.16, (95, 60, 170), closed, Or)
     mouth(0, -0.74, 0.7, 0.34, mouth_open, tooth=True)
-    sock = cyl((0.7, -0.25, 0.55), 0.09, 0.32, mat("sock", (90, 160, 255), 0.6), rot=(0, math.radians(20), 0), name="sock")
-    for k in range(2):
-        cyl((0.7 + 0.03 * (k - 0.5), -0.25, 0.48 + 0.12 * k), 0.093, 0.05, mat("sockw", (255, 255, 255), 0.6),
-            rot=(0, math.radians(20), 0), name="stripe")
+    # calcetín perdido pegado al costado (es el monstruito del desorden): rojo con lunares y con su pie,
+    # para que se lea como calcetín (el azul con rayas blancas parecía la bandera argentina)
+    SR = mat("sock", (230, 60, 90), 0.7)
+    cyl((0.58, -0.56, 0.6), 0.075, 0.3, SR, rot=(math.radians(-25), math.radians(12), 0), name="sock")
+    sphere((0.56, -0.53, 0.76), (0.09, 0.09, 0.035), mat("sockw", (255, 240, 245), 0.6), name="sock")  # elástico
+    sphere((0.5, -0.66, 0.44), (0.14, 0.09, 0.075), SR, name="sock")  # el pie, con la punta hacia adentro
+    for (x, y, z) in ((0.6, -0.65, 0.66), (0.62, -0.68, 0.53), (0.42, -0.74, 0.45), (0.53, -0.75, 0.42)):
+        sphere((x, y, z), (0.022, 0.012, 0.022), mat("sockdot", (255, 255, 255), 0.5), name="sock")
     camera_and_lights(sc, target=(0, 0, 0.85), dist=6.2, height=1.4, ortho=2.5)
     return sc
 
