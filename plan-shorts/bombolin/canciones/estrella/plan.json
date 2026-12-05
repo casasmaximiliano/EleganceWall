@@ -1,0 +1,51 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "playful and warm",
+   "ukulele",
+   "glockenspiel",
+   "soft hand claps",
+   "light drums",
+   "bright warm female lead vocal",
+   "playful kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "108 bpm",
+   "major key",
+   "celebration jingle",
+   "sparkly chimes",
+   "triangle"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "slow lullaby",
+   "sleepy",
+   "twinkle twinkle melody",
+   "brahms lullaby"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy jingle",
+     "sparkle chime at the end"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9000,
+    "lines": [
+     "¡Una estrella de sueño, tilín, tilín, tilín!",
+     "¡Brilla, brilla, brilla para ti!"
+    ]
+   }
+  ]
+ }
+}

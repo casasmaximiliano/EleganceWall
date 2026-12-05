@@ -20,6 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import episode as E  # noqa: E402
+import retencion as RT  # noqa: E402  (música de fondo, efectos, contador de la misión y luz bajita)
 from extras_s1 import EXTRA, SHORTS  # noqa: E402
 from staging import STAGE  # noqa: E402
 
@@ -45,7 +46,7 @@ LABEL = {"B": ("💡", "¿Sabías qué?"), "F": ("🎸", "¡Hora de cantar!"), "
 PATTERN = [("B", 1), ("SONG", 1), ("E", 2), ("C", 2), ("OTRA", 1), ("E", 2), ("C", 2), ("B", 2), ("SONG", 1), ("E", 2),
            ("C", 2), ("B", 2), ("E", 2)]
 SONG_LIST = ["plic", "correr", "cepillo", "pinguino", "cumple"]
-ORIGINAL = {10}  # desde el 5/12: solo historia nueva (sin biblioteca ni «¡Otra aventura!»), por la regla de contenido reutilizado
+ORIGINAL = {10, 11}  # desde el 5/12: solo historia nueva (sin biblioteca ni «¡Otra aventura!»), por la regla de contenido reutilizado
 SONG_DAY = {4: ["correr", "plic"], 5: ["cepillo", "correr"], 6: ["pinguino", "plic"], 7: ["cumple", "cepillo"]}  # el día de cada historia abre con su canción
 # Renglones de la historia que se cantan con la canción de verdad: texto → (canción, primer renglón, último renglón)
 SUNG = {"¡Plic, plic, ploc, llueve despacito, plic, plic, ploc, ya sale el solcito!": ("plic", 0, 1),
@@ -96,7 +97,8 @@ def scene_seg(sc, key=None):
     seg = dict(kind="scene", theme=th, props=props, chars=chars, guests=guests, mood=mood,
                lines=[(x[0].replace("_", " "), x[1]) for x in lines], idx=0)
     if E.STYLE2 and key in STAGE:
-        seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES]
+        seg["ret"] = [it for it in STAGE[key] if it["mode"] in RT.MODOS]  # efectos, misión, música y luz
+        seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES + RT.MODOS]
         r3 = next((it for it in STAGE[key] if it["mode"] == "race3d"), None)
         en_pista = r3 is not None and pista3d()
         if r3 is not None and not en_pista:
@@ -294,7 +296,9 @@ def render_job(job):
         W, H = 1080, 1920
         segs, events, total, hook = build_short(n, k, vdir, cache)
         name = f"Bombolin_Dia{n:02d}_Short{k + 1}"
-    mix = E.mix_audio(segs, events, total, kind == "short")
+    mix = RT.mezclar(n, segs, events, total, kind == "short")  # días con música propia (RT.MUSICA)
+    if mix is None:
+        mix = E.mix_audio(segs, events, total, kind == "short")
     wav_p = os.path.join(cache, name + ".wav")
     with wave.open(wav_p, "wb") as w:
         w.setnchannels(1)
@@ -310,8 +314,11 @@ def render_job(job):
            "-i", "-", "-i", wav_p, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18" if W >= 2560 else "21", "-g", "120",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", mp4]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    luz, mision = RT.Luz(segs, events, W, H), RT.Mision(segs, events, W, H)
     for fi in range(nf):
-        pr.stdin.write(P.frame(fi, hook).convert("RGB").tobytes())
+        img = P.frame(fi, hook)
+        img = mision.aplicar(luz.aplicar(img, fi / FPS), fi / FPS)
+        pr.stdin.write(img.convert("RGB").tobytes())
     pr.stdin.close()
     pr.wait()
     os.remove(wav_p)

@@ -1,0 +1,93 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "playful lullaby",
+   "bedtime cartoon",
+   "celesta",
+   "glockenspiel",
+   "music box",
+   "pizzicato strings",
+   "soft brushed shaker",
+   "light bouncy rhythm",
+   "warm and smiley",
+   "gentle but awake",
+   "instrumental only",
+   "no vocals",
+   "96 bpm",
+   "major key",
+   "loopable background music",
+   "preschool cartoon underscore"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "voice",
+   "singing",
+   "choir",
+   "humming",
+   "lyrics",
+   "spoken word",
+   "dark",
+   "sad",
+   "aggressive",
+   "distorted",
+   "heavy bass",
+   "loud drums",
+   "sleepy drone",
+   "reverb wash"
+  ],
+  "sections": [
+   {
+    "section_name": "Theme A",
+    "positive_local_styles": [
+     "celesta melody",
+     "pizzicato bass",
+     "soft shaker"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Theme B",
+    "positive_local_styles": [
+     "glockenspiel answer",
+     "pizzicato strings",
+     "light tambourine"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Theme A again",
+    "positive_local_styles": [
+     "celesta and music box",
+     "pizzicato",
+     "soft shaker"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Bridge back",
+    "positive_local_styles": [
+     "same groove as start",
+     "no ending",
+     "no fade"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 6000,
+    "lines": []
+   }
+  ]
+ }
+}

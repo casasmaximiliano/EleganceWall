@@ -1,0 +1,167 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "cheerful bedtime routine song",
+   "playful and warm",
+   "ukulele",
+   "glockenspiel",
+   "soft hand claps",
+   "light drums",
+   "bright warm female lead vocal",
+   "playful kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "108 bpm",
+   "major key"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "slow lullaby",
+   "sleepy",
+   "twinkle twinkle melody",
+   "brahms lullaby"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "claps",
+     "bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡A dormir, a dormir, ya la luna está aquí!",
+     "Un bostezo grande, ¡aaah!, y me estiro así.",
+     "Una, dos y tres estrellitas de sueño,",
+     "¡clic!, la luz bajita, y a dormir."
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "bouncy",
+     "storytelling"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Agua tibia en la bañera, chap, chap, chap,",
+     "cepillito en los dientes, chiki-chiki, ¡ya está!",
+     "Me pongo el pijama: un bracito, otro bracito,",
+     "¡y los pies en las pantuflas, despacito!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡A dormir, a dormir, ya la luna está aquí!",
+     "Un bostezo grande, ¡aaah!, y me estiro así.",
+     "Una, dos y tres estrellitas de sueño,",
+     "¡clic!, la luz bajita, y a dormir."
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "warm",
+     "playful",
+     "storytelling"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Abu Tortu trae un cuento: había una vez…",
+     "el koala ya bosteza, ¡aaah!, y Toto también.",
+     "Un abrazo a mi peluche, fuerte, fuerte, así,",
+     "y un besito de buenas noches para ti."
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "fun",
+     "kids shouting back",
+     "stop-time claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Bostezamos! ¡Aaah!",
+     "¡Nos estiramos! ¡Uuuh!",
+     "¡Abrazamos! ¡Mmmm!",
+     "¡Y apagamos la luz! ¡Clic!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "everyone sings",
+     "joyful",
+     "bigger"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡A dormir, a dormir, ya la luna está aquí!",
+     "Un bostezo grande, ¡aaah!, y me estiro así.",
+     "Una, dos y tres estrellitas de sueño,",
+     "¡clic!, la luz bajita, y a dormir."
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "softer",
+     "gentle",
+     "music box",
+     "fewer drums",
+     "tender"
+    ],
+    "negative_local_styles": [
+     "heavy drums"
+    ],
+    "duration_ms": 15000,
+    "lines": [
+     "¡A dormir, a dormir, ya la luna está aquí!",
+     "Un bostezo grande, ¡aaah!, y me estiro así.",
+     "Una, dos y tres estrellitas de sueño,",
+     "¡clic!, la luz bajita, y a dormir."
+    ]
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "whispered-sung",
+     "music box",
+     "soft ending"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6000,
+    "lines": [
+     "Buenas noches… shhh… a dormir."
+    ]
+   }
+  ]
+ }
+}

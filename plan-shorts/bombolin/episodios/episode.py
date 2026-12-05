@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
+import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
 from eps_1_5 import EPS_A  # noqa: E402
 from eps_6_9 import EPS_B  # noqa: E402
 from eps_10_13 import EPS_C  # noqa: E402
@@ -794,14 +795,52 @@ class Painter:
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
         self.zd, self.foot, self._flip = {}, {}, {}
         self.manos = {}
+        self._sv = {}  # valores suavizados en el tiempo (ver _suave)
+        self._fi = -9
+        self._cam_st = None
+        self._inv = {}  # quién está cabeza abajo (su cara queda abajo de la caja)
+        self._acc, self._acc_cam, self._si = [], None, 0
         for si, s in enumerate(segs):
             if not s.get("mundo") or s.get("kind") != "scene" or s.get("race"):
                 continue
             items = s["chars"] + ["G:" + g for g in s["guests"]]
             evs = [dict(t=e["t"], dur=len(e["a"]) / SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
-            esc = MW.Escena(s["theme"], s["mundo"], items, evs, s["t0"], W, H, label=str(s.get("key", si)))
+            cfg = dict(s["mundo"], accion=[it for it in (s.get("stage") or []) if it.get("mode") == "accion"])
+            esc = MW.Escena(s["theme"], cfg, items, evs, s["t0"], W, H, label=str(s.get("key", si)))
             if esc.ok:
                 self.mundo[si] = esc
+
+    def boca(self, c, fi, is_sp):
+        """Boca abierta o cerrada: se abre en tramos de 1/8 s (uno sí, uno no) mientras suena su voz. Se decide
+        por tramo entero con el volumen promedio del tramo (antes, cuadro por cuadro: al final de una frase el
+        volumen cruzaba el umbral un solo cuadro y la boca se abría 1/60 s sin sonido)."""
+        arr = self.talk.get(c)
+        if not is_sp or arr is None:
+            return 0
+        slot = int(fi * 8 // FPS)
+        if slot % 2:
+            return 0
+        a, b = int(math.ceil(slot * FPS / 8)), int(math.ceil((slot + 1) * FPS / 8))
+        seg = arr[max(0, a):min(len(arr), b)]
+        return 1 if len(seg) and float(seg.mean()) > 0.06 else 0
+
+    def _suave(self, key, val, tau, tag=None):
+        """Suaviza en el tiempo un valor que el motor decide cuadro por cuadro (posición, ángulo, corrección de
+        cámara): sigue a val con una constante de tiempo tau (segundos). Si el cuadro anterior no se dibujó (cuadros
+        sueltos de una hoja de control) o cambió tag (otra escena / otro plano), arranca directo en val: así un
+        cambio de plano sigue siendo un corte limpio y lo que dura un solo cuadro ya no salta."""
+        fi = self._fi
+        v = np.asarray(val, dtype=np.float64)
+        st = self._sv.get(key)
+        if st is not None and st[0] == fi and st[2] == tag:  # se pide dos veces en el mismo cuadro
+            base = st[3]
+        elif st is not None and st[0] == fi - 1 and st[2] == tag:
+            base = st[1]
+        else:
+            base = None
+        out = v if base is None or base.shape != v.shape else base + (v - base) * (1 - math.exp(-1 / (FPS * tau)))
+        self._sv[key] = (fi, out, tag, base if base is not None else v)
+        return out if out.ndim else float(out)
 
     def track_bg(self, off):
         """Fondo de la carrera: el cielo quieto, las lomas lentas y la pista rápida (paralaje)."""
@@ -942,7 +981,14 @@ class Painter:
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
                            walked=walked)
+        px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
+        # las correcciones (no taparse caras, ningún poste «saliendo» de una cabeza) se deciden con umbrales en cada
+        # cuadro y a veces valen un solo cuadro (el poste entra y sale de la grilla de muestreo): se suavizan en el
+        # tiempo, si no el personaje (y la cámara que lo sigue) salta 1/60 s y vuelve
+        tag = (id(esc), self.mcur["vn"])
+        for k, o in out.items():
+            o["px"] = px0[k] + self._suave(("sep", k), o["px"] - px0[k], 0.15, tag)
         return out
 
     def _separar(self, out):
@@ -980,7 +1026,24 @@ class Painter:
         mc = self.mcur
         pl = self.mundo_places(items, tt) if mc else {}
         # en el mundo 3D se dibuja del más lejano al más cercano (el de adelante tapa al de atrás)
-        order = sorted(range(len(items)), key=lambda j: -pl[items[j]]["z"]) if mc else range(len(items))
+        # esconderse detrás de otro: se dibuja antes (más lejos) que aquel, así lo tapa
+        detras = {}
+        for it_ in items:
+            for e_ in self.acc_estados(it_, tt) if STYLE2 else []:
+                h_ = e_["it"].get("hacia")
+                if e_["que"] == "esconderse" and h_ in items and h_ != it_:
+                    detras[it_] = (h_, e_["k"])
+        if mc:
+            for it_, (h_, k_) in detras.items():
+                if k_ > 0.3:
+                    pl[it_]["z"] = max(pl[it_]["z"], pl[h_]["z"] + 0.35)
+        order = sorted(range(len(items)), key=lambda j: -pl[items[j]]["z"]) if mc else list(range(len(items)))
+        if not mc and detras:
+            for it_, (h_, k_) in detras.items():
+                a_, b_ = items.index(it_), items.index(h_)
+                if k_ > 0.3 and order.index(a_) > order.index(b_):
+                    order.remove(a_)
+                    order.insert(order.index(b_), a_)
         self._cajas = self._cajas_aprox(items, pl) if mc else dict(getattr(self, "_box_prev", {}))
         grounds = list(self._grounds) if mc else []  # objetos del piso: intercalados por profundidad
         for i in order:
@@ -1008,16 +1071,30 @@ class Painter:
                 talking = speaking == it
                 amp = 1.12 + 0.05 * math.sin(tt * 18) if talking else 1.0
                 g3 = None
+                acc = None
                 if STYLE2:
                     gh = int((0.40 if land else 0.0) * H * sc) or int(340 * sc)
                     if mc:
                         gh = int(0.40 * uH)
                     gbase = GUEST_ALIAS.get(g, (g, 1.0))[0]
                     gh = int(gh * GUEST_SIZE.get(gbase, 1.0))
-                    g3 = guest_img(g, 1 if (talking and int(tt * 8) % 2 == 0) else 0,
-                                   int(gh * (1 + 0.04 * abs(math.sin(tt * 7))) if talking else gh))
+                    # acciones del invitado (sin rig: se gira, se escala y se mueve el sprite entero)
+                    acc = self.acc_pose(it, px, by_ - 0.7 * gh, gh, pl, False)
+                    w_t = self._suave(("gtalk", it), 1.0 if talking else 0.0, 0.08, sg.get("t0"))
+                    if acc:
+                        w_t *= 1 - acc["quieto"]
+                        if acc["camara"]:
+                            self._acc_cam = it
+                    gm = 1 if (talking and int(tt * 8) % 2 == 0) else 0
+                    if acc and acc["boca"] is not None:
+                        gm = acc["boca"]
+                    if acc and acc["ojos"] and gm == 0:
+                        gm = "c1"  # ojos cerrados si el modelo los tiene (Koala_c1.png); si no, el de siempre
+                    g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
                 gr = self.grigs.get(unicodedata.normalize("NFC", GUEST_ALIAS.get(g, (g, 1.0))[0]))
+                if acc:
+                    gr = None  # con una acción va de frente (el sprite quieto, que se puede girar y escalar)
                 if g3 is not None and gr is not None:
                     # invitado con capas de costado (pingüino, guepardo, canguro): al caminar o correr va de perfil
                     # o de 3/4 con su ciclo de piernas; quieto, el sprite de frente de siempre
@@ -1057,9 +1134,20 @@ class Painter:
                         wk, ph_w = pl[it]["walk"], pl[it]["phase"]
                         e = e.rotate(-4 * pl[it]["dirx"] * wk + 3 * math.sin(math.pi * ph_w) * wk,
                                      resample=Image.BICUBIC, expand=True)
-                    elif talking or (speaking and speaking != it):
+                    elif (talking or (speaking and speaking != it)) and not (acc and acc["quieto"] > 0.5):
                         e = e.rotate(3 * math.sin(tt * 3 + i), resample=Image.BICUBIC, expand=True)
+                    if acc and acc["sy"] != 1.0:
+                        e = e.resize((e.width, max(1, int(e.height * acc["sy"]))), Image.BILINEAR)
+                    if acc:
+                        px = int(px + acc["dx"])
                     top = int(by_ - e.height + 0.01 * e.height)
+                    if acc:
+                        top -= int(acc["dy"])
+                        if abs(acc["rot"]) > 0.5 or acc["sx"] != 1.0 or acc["flip"] or acc["colgado"]:
+                            e, (gx0, top), _ = self.acc_transform(e, (px - e.width // 2, top), acc,
+                                                                  acc["colgado"] * 0.45 * e.height)
+                            if acc["invertido"]:
+                                self._inv[it] = True
                     if mc and pl[it]["walk"] > 0.02:
                         top -= int(abs(math.sin(math.pi * pl[it]["phase"])) * 0.03 * uH * pl[it]["walk"])
                     if run > 0.02:  # invitado corriendo (el canguro salta alto)
@@ -1073,10 +1161,13 @@ class Painter:
                         self.zd[it], self.foot[it] = zc, by_
                     else:
                         frame.alpha_composite(e, (px - e.width // 2, max(0, top)))
-                    self.heads[it] = (px, top + e.height * 0.3)
+                    self.heads[it] = (px, top + e.height * (0.7 if it in self._inv else 0.3))
                     self.box[it] = (px, top, e.width, e.height)
                     pos[it] = px
                     self._pegados(frame, it, tt, None)
+                    if acc:
+                        self.acc_fx(frame, "zzz", acc["zzz"], px, top + 0.2 * e.height, e.height, zc, tt)
+                        self.acc_fx(frame, "estrellas", acc["estrellas"], px, self.heads[it][1], e.height, zc, tt)
                     continue
                 bob = int(8 * math.sin(tt * 3 + i))
                 sh = ImageDraw.Draw(frame, "RGBA")
@@ -1090,22 +1181,37 @@ class Painter:
             arr = self.talk.get(c)
             lvl = arr[fi] if arr is not None and fi < len(arr) else 0
             is_sp = speaking == c or (speaking == "ALL" and c != "ABU")
-            mouth = 1 if (is_sp and lvl > 0.06 and int(tt * 8) % 2 == 0) else 0
+            mouth = self.boca(c, fi, is_sp)
             bl = 1 if any((fi - d) in self.blink[c] for d in range(max(3, FPS // 8))) else 0
-            spr = self.char_sprite(c, mouth, bl, fi, sg.get("mood", "calm"))
             bh = BASE_H[c] * H if land else {"PIPO": 540, "TOTO": 490, "LULA": 340, "ZUMBI": 280, "ABU": 400}[c]
             sc_ = sc
             if mc:  # alto en el mundo × píxeles por unidad a esa distancia
                 bh, sc_ = pl[c]["alto"] * pl[c]["ppu"], 1.0
             if self.variant.get(c) and (self.variant[c], 0, 0) in self.sp:
                 bh *= VAR_H.get(self.variant[c], 1.0)
+            # acciones de la puesta en escena (dormir, señalar, caer...): ojos, boca y pose
+            rg_ = self.rigs.get(c) if not self.variant.get(c) else None
+            acc = self.acc_pose(c, px, by_ - 0.7 * bh * sc_, bh * sc_, pl,
+                                bool(rg_ is not None and rg_.cfg.get("arms"))) if STYLE2 else None
+            if acc:
+                if acc["ojos"]:
+                    bl = 1
+                if acc["boca"] is not None:
+                    mouth = acc["boca"]
+                if acc["camara"]:
+                    self._acc_cam = c
+            spr = self.char_sprite(c, mouth, bl, fi, sg.get("mood", "calm"))
             bounce = abs(math.sin(tt * 7)) * 0.02 * H if is_sp else abs(math.sin(tt * 2 + i)) * 0.006 * H
             sq = 1 + (0.035 * math.sin(tt * 14) if is_sp else 0)
             tilt = 0.0
+            # cuánto «está hablando» / «está escuchando» (de 0 a 1, suave): al cambiar de frase el cuerpo, la cabeza
+            # y los brazos pasan de una actitud a la otra en ~0,1 s en vez de saltar en un cuadro
+            listen = bool(speaking) and not is_sp
+            w_sp = self._suave(("wsp", c), 1.0 if is_sp else 0.0, 0.08, sg.get("t0"))
+            w_li = self._suave(("wli", c), 1.0 if listen else 0.0, 0.08, sg.get("t0"))
             if STYLE2:
                 bounce = 0.0
-                if is_sp:  # habla «con el cuerpo»: se estira y se aplasta sin despegarse del suelo
-                    sq = 1 + 0.045 * abs(math.sin(tt * 7))
+                sq = 1 + 0.045 * abs(math.sin(tt * 7)) * w_sp  # habla «con el cuerpo» sin despegarse del suelo
                 if sg.get("dance") and run <= 0.02:  # video musical: saltitos y balanceo al ritmo de la canción
                     beat = tt * sg["dance"] / 60 + (0.5 if i % 2 else 0.0)
                     bounce = abs(math.sin(math.pi * beat)) * 0.035 * H
@@ -1119,7 +1225,7 @@ class Painter:
                     bounce += abs(math.sin(st_ * 11)) * 0.05 * uH * (1 - e_)
                 ev_ = self.cur_ev
                 if ev_ is not None and is_sp:
-                    since = tt - ev_["t"]
+                    since = max(0.0, tt - ev_["t"])  # (la frase «empieza» 0,05 s antes de sonar: sin hundirse)
                     if ev_["text"].strip().endswith("!") and since < 0.45:  # salto de entusiasmo
                         bounce += math.sin(since / 0.45 * math.pi) * 0.035 * uH
                     # se inclina hacia quien escucha
@@ -1130,9 +1236,13 @@ class Painter:
                 elif speaking and speaking in self.last_pos and speaking != c:
                     # los que escuchan miran (se corren un poco) hacia el que habla y asienten
                     dx = self.last_pos[speaking] - px
-                    px = int(px + max(-1, min(1, dx / (0.3 * W))) * 0.015 * W)
-                    sq *= 1 - 0.015 * abs(math.sin(tt * 4.5 + i))  # asiente
                     tilt = 2.5 * (1 if dx < 0 else -1)
+                sh_ = 0.0
+                if speaking and speaking in self.last_pos and speaking != c:
+                    sh_ = max(-1, min(1, (self.last_pos[speaking] - px) / (0.3 * W))) * 0.015 * W
+                px = int(px + self._suave(("lpx", c), sh_, 0.12, sg.get("t0")))
+                sq *= 1 - 0.015 * abs(math.sin(tt * 4.5 + i)) * w_li  # asiente
+                tilt = self._suave(("tilt", c), tilt, 0.10, sg.get("t0"))
                 # respiración
                 sq *= 1 + 0.012 * math.sin(tt * 2.4 + i * 1.7)
                 if sg.get("dance") and run <= 0.02:
@@ -1152,6 +1262,15 @@ class Painter:
                     bounce += abs(math.sin(math.pi * ph)) * 0.035 * H * run * amp
                     tilt += -7.0 * run
                     sq *= 1 + 0.03 * math.cos(2 * math.pi * ph) * run
+            if acc:
+                q_ = acc["quieto"]
+                if q_:  # duerme, bosteza, se cae...: sin los saltitos ni el balanceo de hablar
+                    sq = 1 + (sq - 1) * (1 - q_)
+                    bounce *= 1 - q_
+                    tilt *= 1 - q_
+                bounce += acc["dy"]
+                sq *= acc["sy"]
+                px = int(px + acc["dx"])
             hh = int(bh * sc_ * sq)
             ww = int(spr.width * hh / spr.height / sq)
             crouch = self.hide.get(c, 0.0) if STYLE2 else 0.0
@@ -1166,7 +1285,7 @@ class Painter:
             if rg is not None:
                 # personaje articulado: brazos, cabeza, ojos y alas según lo que pasa en la escena
                 ev_ = self.cur_ev
-                since = (tt - ev_["t"]) if ev_ is not None else 9.0
+                since = max(0.0, tt - ev_["t"]) if ev_ is not None else 9.0
                 excl = ev_ is not None and is_sp and ev_["text"].strip().endswith("!") and since < 0.7
                 others = [p for o, p in self.last_pos.items() if o != c]
                 if is_sp and others:
@@ -1187,6 +1306,7 @@ class Painter:
                 else:
                     head = 2 * math.sin(tt * 1.2 + i)
                     ra = rb = 3 * math.sin(tt * 1.5 + i)
+                head, ra, rb = self._suave(("rig", c), (head, ra, rb), 0.10, sg.get("t0"))
                 if excl:
                     k_ = math.sin(min(1.0, since / 0.7) * math.pi)
                     ra, rb = ra + 45 * k_, rb + 45 * k_
@@ -1210,7 +1330,17 @@ class Painter:
                     rb = 35 * abs(math.sin(math.pi * beat + math.pi / 2))
                     head = 8 * math.sin(math.pi * beat / 2 + i)
                 ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
-                O = self._capa_orient(getattr(rg, "orients", {}), ori)
+                O = self._capa_orient(getattr(rg, "orients", {}), ori) if not acc else None
+                if acc:  # la acción manda sobre brazos, cabeza y mirada (fundido con lo de siempre)
+                    if acc["brazos"] is not None:
+                        w_ = acc["w_brazos"]
+                        ra, rb = ra + (acc["brazos"][0] - ra) * w_, rb + (acc["brazos"][1] - rb) * w_
+                    head += acc["head"]
+                    if acc["mirada"] is not None:
+                        w_ = acc["w_mirada"]
+                        gx, gy = gx + (acc["mirada"][0] - gx) * w_, gy + (acc["mirada"][1] - gy) * w_
+                    if acc["ojos"]:
+                        head *= 0.6
                 if O is not None:
                     # de costado (perfil o tres cuartos) o de espalda: piernas del ciclo sincronizadas con lo que
                     # avanza (sin patinar), rebote y sombra de cada cuadro, brazos y cola que se balancean y mirada
@@ -1224,10 +1354,22 @@ class Painter:
                         vel_ = pl[c]["walk"] if mc else run
                         tilt = (-6.0 if ciclo == "correr" else -2.5) * vel_ * (1 if der else -1)
                 else:
+                    kk = hh / rg.core_h
+                    if acc and acc["apunta"] and rg.cfg.get("arms"):  # señala: el brazo de ese lado apunta ahí
+                        key_, w_ = acc["apunta"]
+                        pt = acc["puntos"].get(key_)
+                        if pt:
+                            s2w = int((rg.crop[2] - rg.crop[0]) * kk)
+                            top_est = int(by_ - hh - bounce)
+                            side_, ang_ = self.brazo_apunta(rg, flip, kk, px, top_est, int(rg.pad_top * kk), s2w,
+                                                            pt[0], pt[1])
+                            if side_ == "L":
+                                ra = ra + (ang_ - ra) * w_
+                            else:
+                                rb = rb + (ang_ - rb) * w_
                     comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
-                    kk = hh / rg.core_h
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
                     rig_pad = int(rg.pad_top * kk)
                     ww = int(rg.core_w * kk)
@@ -1297,18 +1439,197 @@ class Painter:
             self._pegados(frame, c, tt, "antes")  # lo que sostiene por detrás (un mástil largo)
             xy = (int(px - o_anc[0]), int(top + hh - o_anc[1])) if o_anc is not None else (px - s2.width // 2,
                                                                                            top - rig_pad)
+            self._inv.pop(c, None)
+            if acc and (abs(acc["rot"]) > 0.5 or acc["sx"] != 1.0 or acc["flip"] or acc["colgado"]):
+                s2, xy, (top, hh_b, ww_b) = self.acc_transform(s2, xy, acc, acc["colgado"] * 0.45 * hh)
+                if acc["invertido"]:
+                    self._inv[c] = True
+                self.box[c] = (px, top, ww if abs(acc["rot"]) < 45 else ww_b, hh_b)
             if mc:
                 self._put(frame, s2, xy, zc, paste=True)
             else:
                 frame.paste(s2, xy, s2)
-            self.heads[c] = (px, top + hh * (0.32 if c in ("PIPO", "ABU") else 0.42))
+            hy_ = top + hh * (0.32 if c in ("PIPO", "ABU") else 0.42)
+            if c in self._inv:
+                hy_ = top + self.box[c][3] * 0.68
+            self.heads[c] = (px, hy_)
+            if acc:
+                self.acc_fx(frame, "zzz", acc["zzz"], px, top + 0.25 * self.box[c][3], self.box[c][3], zc, tt)
+                self.acc_fx(frame, "estrellas", acc["estrellas"], px, hy_, self.box[c][3], zc, tt)
             pos[c] = px
             self._pegados(frame, c, tt, "despues")  # lo que lleva encima o en la mano (queda tapado por los de adelante)
         for g in grounds:  # los objetos del piso más cerca de la cámara que todos
             self._ground_mundo(frame, g[1], tt)
         self.last_pos = dict(pos)
         self._box_prev = {w: self._caja_cuerpo(w) for w in self.box}
+        self._heads_prev = dict(self.heads)
         return pos
+
+    # ------------------------------------------------------------ acciones (acciones.py)
+    def _evs_de(self, si):
+        if not hasattr(self, "_evs_cache"):
+            self._evs_cache = {}
+        if si not in self._evs_cache:
+            self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR) for e in self.events if e["seg"] == si]
+        return self._evs_cache[si]
+
+    def acc_estados(self, who, tt):
+        """Acciones activas de who en este cuadro (ver acciones.py)."""
+        its = [it for it in getattr(self, "_acc", []) if it.get("who") == who]
+        if not its:
+            return []
+        evs = self._evs_de(self._si)
+        return [e for e in (AC.estado(it, evs, tt) for it in its) if e is not None]
+
+    def _hacia(self, who, hacia, pl):
+        """Punto en la capa de personajes hacia donde apunta / mira / va who: un personaje (su cabeza), un lugar del
+        mundo 3D (a media altura), «cielo», o un objeto de la escena (su punto del piso, o el que lleva pegado).
+        Devuelve (x, y, tipo) con tipo «personaje», «lugar», «cielo», «propio» (objeto pegado a who) o None."""
+        if not hacia:
+            return None
+        W, H = self.W, self.H
+        if hacia == "cielo":
+            x = (pl[who]["px"] if who in pl else self.last_pos.get(who, W / 2))
+            return x, -10 * H, "cielo"
+        if hacia in pl and pl[hacia].get("vis", True):
+            o = pl[hacia]
+            return o["px"], o["by"] - (o["vuelo"] + 0.7 * o["alto"]) * o["ppu"], "personaje"
+        if hacia in self.last_pos:
+            hd = getattr(self, "_heads_prev", {}).get(hacia)
+            return self.last_pos[hacia], (hd[1] if hd else 0.6 * H), "personaje"
+        for it in getattr(self, "_stage_items", []):
+            if it.get("sp") == hacia or it.get("em") == hacia:
+                if it["mode"] in ("on", "front") and it.get("who") == who:
+                    return None, None, "propio"
+                if it["mode"] in ("on", "front") and it.get("who") in self.last_pos:
+                    return self.last_pos[it["who"]], 0.6 * H, "personaje"
+                if it["mode"] == "ground" and self.mcur is not None:
+                    fx, fy, hw = self._ground_world(it)
+                    V, ox = self.mcur["V"], self.mcur["ox"]
+                    u, v, z = V.project((fx, fy, V.piso + 0.5 * hw), W, H, ox)
+                    return u, v, "lugar"
+                if it["mode"] == "ground":
+                    return it.get("x", 0.5) * W, 0.75 * H, "lugar"
+        if self.mcur is not None:
+            esc = self.mcur["esc"]
+            if hacia in esc.lugares:
+                fx, fy = esc._pt(hacia, True)
+                V, ox = self.mcur["V"], self.mcur["ox"]
+                u, v, z = V.project((fx, fy, V.piso + 0.9), W, H, ox)
+                if z > 0.3:
+                    return u, v, "lugar"
+        return None
+
+    def acc_pose(self, who, px, hy, hh, pl, con_brazos):
+        """Pose de las acciones de who (None si no hace ninguna). px = x en la capa, hy = y de su cabeza, hh = alto."""
+        est = self.acc_estados(who, self.now)
+        if not est:
+            return None
+        W, H = self.W, self.H
+        dirx, tdx, mira, detras, puntos = {}, {}, {}, {}, {}
+        for e in est:
+            it = e["it"]
+            h = self._hacia(who, it.get("hacia"), pl)
+            if not h or h[2] == "propio":
+                continue
+            x, y, tipo = h
+            puntos[id(it)] = (x, y, tipo)
+            d = x - px
+            dirx[id(it)] = max(-1.0, min(1.0, d / (0.15 * W))) if abs(d) > 2 else (1.0 if tipo != "cielo" else 0.0)
+            mira[id(it)] = (max(-1.0, min(1.0, d / (0.2 * W))), max(-1.0, min(1.0, (y - hy) / (0.2 * H))))
+            if tipo == "personaje" and it["que"] in ("abrazar", "esconderse"):
+                bp = getattr(self, "_box_prev", {})
+                tgt = it.get("hacia")
+                w_t = (bp.get(tgt) or (0, 0, 0.5 * hh))[2] if tgt in bp else 0.5 * hh
+                w_o = (bp.get(who) or (0, 0, 0.5 * hh))[2] if who in bp else 0.5 * hh
+                if it["que"] == "abrazar":  # hasta tocarlo (los cuerpos apenas se pisan: sin atravesarse)
+                    gap = abs(d) - 0.5 * (w_o + w_t) * 0.82
+                    tdx[id(it)] = math.copysign(max(0.0, gap), d)
+                else:  # detrás del otro: casi en su mismo lugar (lo tapa el de adelante)
+                    tdx[id(it)] = d * 0.85
+                    detras[id(it)] = it.get("hacia")
+        m = AC.pose(est, dict(hh=hh, tt=self.now, dirx=dirx, tdx=tdx, mira=mira, detras=detras,
+                              con_brazos=con_brazos))
+        m["puntos"] = puntos
+        return m
+
+    def brazo_apunta(self, rg, flip, kk, px, top, rig_pad, s2w, x, y):
+        """Ángulos (arm_l, arm_r) para que una mano de Bombolín apunte a (x, y) de la capa (el brazo del lado del
+        punto; el otro queda abajo). Se busca el ángulo cuya mano queda más alineada con el punto."""
+        side = "R" if (x >= px) != bool(flip) else "L"
+        best, bang = None, 0.0
+        for a in range(0, 136, 5):
+            ang = -a if side == "L" else a
+            mm = rg.manos(ang if side == "L" else 0.0, ang if side == "R" else 0.0)
+            if side not in mm or side not in getattr(rg, "_punta", {}):
+                continue
+            hx, hy_ = mm[side]
+            _, _, pvx, pvy = rg._punta[side]
+            pvx, pvy = pvx - rg.crop[0], pvy - rg.crop[1]
+
+            def scr(xx, yy):
+                X = (s2w - xx * kk) if flip else xx * kk
+                return px - s2w / 2 + X, top - rig_pad + yy * kk
+            P0, P1 = scr(pvx, pvy), scr(hx, hy_)
+            v1 = (P1[0] - P0[0], P1[1] - P0[1])
+            v2 = (x - P0[0], y - P0[1])
+            n1, n2 = math.hypot(*v1) or 1, math.hypot(*v2) or 1
+            cs = (v1[0] * v2[0] + v1[1] * v2[1]) / (n1 * n2)
+            if best is None or cs > best:
+                best, bang = cs, a
+        return side, bang
+
+    def acc_fx(self, frame, kind, k, hx, hy, hh, z, tt):
+        """Extras dibujados de las acciones: letras «Z» que suben (dormir) y estrellitas que giran (caer)."""
+        if k <= 0.02:
+            return
+        if kind == "zzz":
+            for j in range(3):
+                ph = (tt * 0.45 + j / 3) % 1.0
+                sz = max(10, int(hh * (0.10 + 0.08 * ph)))
+                a = int(255 * k * math.sin(math.pi * ph))
+                im = Image.new("RGBA", (sz * 2, sz * 2), (0, 0, 0, 0))
+                d = ImageDraw.Draw(im)
+                d.text((sz, sz), "Z", font=font(F700, sz), fill=(255, 255, 255, a), anchor="mm",
+                       stroke_width=max(2, sz // 9), stroke_fill=(70, 60, 140, a))
+                im = im.rotate(12 - 20 * ph, resample=Image.BICUBIC)
+                x = hx + hh * (0.22 + 0.30 * ph) + 0.05 * hh * math.sin(ph * 6 + j)
+                y = hy - hh * (0.15 + 0.55 * ph)
+                self._put(frame, im, (int(x - sz), int(y - sz)), z)
+        elif kind == "estrellas":
+            r = max(6, int(hh * 0.07))
+            for j in range(4):
+                a = tt * 5 + j * math.pi / 2
+                x, y = hx + math.cos(a) * hh * 0.32, hy - hh * 0.05 + math.sin(a) * hh * 0.09
+                im = Image.new("RGBA", (r * 2 + 6, r * 2 + 6), (0, 0, 0, 0))
+                d = ImageDraw.Draw(im)
+                pts = [(r + 3 + (r if q % 2 == 0 else r * 0.45) * math.cos(-math.pi / 2 + q * math.pi / 5),
+                        r + 3 + (r if q % 2 == 0 else r * 0.45) * math.sin(-math.pi / 2 + q * math.pi / 5))
+                       for q in range(10)]
+                d.polygon(pts, fill=(255, 220, 40, int(255 * k)), outline=(150, 90, 0, int(255 * k)))
+                im = im.rotate(math.degrees(a) * 0.5, resample=Image.BICUBIC)
+                self._put(frame, im, (int(x - im.width / 2), int(y - im.height / 2)), z)
+
+    def acc_transform(self, s2, xy, m, colgado_px=0.0):
+        """Gira (cabeza abajo, se cae), aplasta de costado y espeja (girar) la imagen ya armada del personaje sin
+        meterlo en el piso: lo de más abajo queda donde estaban los pies y el centro donde estaba. Devuelve la imagen,
+        su nueva posición y la caja del cuerpo (top, alto, ancho)."""
+        bb = s2.getchannel("A").getbbox() or (0, 0, s2.width, s2.height)
+        cx0 = xy[0] + (bb[0] + bb[2]) / 2
+        bot0 = xy[1] + bb[3]
+        im = s2.crop(bb)
+        if m["sx"] != 1.0:
+            im = im.resize((max(1, int(im.width * m["sx"])), im.height), Image.BILINEAR)
+        if m["flip"]:
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        if abs(m["rot"]) > 0.5:
+            im = im.rotate(m["rot"], resample=Image.BICUBIC, expand=True)
+            b2 = im.getchannel("A").getbbox()
+            if b2:
+                im = im.crop(b2)
+        x = int(cx0 - im.width / 2)
+        y = int(bot0 - im.height - colgado_px)
+        return im, (x, y), (y, im.height, im.width)
 
     # ------------------------------------------------------------ orientación, traspasos y bordes
     RESPALDO = {"espalda": ("espalda", "perfil", "tres4"), "tres4": ("tres4", "perfil"), "perfil": ("perfil", "tres4")}
@@ -1389,6 +1710,8 @@ class Painter:
         px, top, ww, hh = self.box[w]
         key = w[2:] if w.startswith("G:") else w
         (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
+        if w in self._inv:  # cabeza abajo: la cara está en la parte de abajo de la caja
+            f0, f1 = 1 - f1, 1 - f0
         cx = px + xo * hh * (-1 if FACING.get(key, 0) and self._flip.get(w) else 1)
         return cx - hw * hh, top + f0 * hh, cx + hw * hh, top + f1 * hh
 
@@ -1416,6 +1739,27 @@ class Painter:
             px -= (x1 - (W - m)) if (W - x0) > fw / 2 else -(W - x0) - 2
         return int(px)
 
+    def _cam_ok(self, cx_, cy_, z_, speaking, caras=None):
+        """¿Con este recorte ninguna cara queda cortada por el borde (y la del que habla, adentro)?"""
+        W, H = self.W, self.H
+        caras = caras if caras is not None else {w: self.cara(w) for w in self.box}
+        if z_ <= 1.001:
+            win = (0, 0, W, H)
+        else:
+            cw, ch = W / z_, H / z_
+            x0 = min(max(cx_ - cw / 2, 0), W - cw)
+            y0 = min(max(cy_ - ch / 2, 0), H - ch)
+            win = (x0, y0, x0 + cw, y0 + ch)
+        mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
+        for w, f in caras.items():
+            fuera = f[2] <= win[0] or f[0] >= win[2] or f[3] <= win[1] or f[1] >= win[3]
+            dentro = f[0] >= win[0] + mx and f[2] <= win[2] - mx and f[1] >= win[1] + my and f[3] <= win[3] - my
+            if w == speaking and not dentro:
+                return False
+            if not (fuera or dentro):
+                return False
+        return True
+
     def sin_cortes(self, cx, cy, z, speaking):
         """Cámara sin mundo 3D (carrera, escenas de siempre): mueve la ventana (y si hace falta abre el plano) hasta
         que ninguna cara quede cortada por el borde: cada una adentro con margen o del todo afuera, y la del que
@@ -1427,23 +1771,7 @@ class Painter:
         sp_c = (caras[speaking][0] + caras[speaking][2]) / 2 if speaking in caras else None
 
         def ok(cx_, z_, cy_=None):
-            cy_ = cy if cy_ is None else cy_
-            if z_ <= 1.001:
-                win = (0, 0, W, H)
-            else:
-                cw, ch = W / z_, H / z_
-                x0 = min(max(cx_ - cw / 2, 0), W - cw)
-                y0 = min(max(cy_ - ch / 2, 0), H - ch)
-                win = (x0, y0, x0 + cw, y0 + ch)
-            mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
-            for w, f in caras.items():
-                fuera = f[2] <= win[0] or f[0] >= win[2] or f[3] <= win[1] or f[1] >= win[3]
-                dentro = f[0] >= win[0] + mx and f[2] <= win[2] - mx and f[1] >= win[1] + my and f[3] <= win[3] - my
-                if w == speaking and not dentro:
-                    return False
-                if not (fuera or dentro):
-                    return False
-            return True
+            return self._cam_ok(cx_, cy if cy_ is None else cy_, z_, speaking, caras)
         if ok(cx, z):
             return cx, cy, z
         dxs = (0.0, 0.04, -0.04, 0.08, -0.08, 0.12, -0.12, 0.17, -0.17, 0.23, -0.23, 0.3, -0.3, 0.38, -0.38,
@@ -1566,8 +1894,13 @@ class Painter:
             return ws[min(w, len(ws) - 1)][0] if ws else evs[k]["t"]
         if "desde_palabra" in it and tt < t_pal(it.get("frm", 0), it["desde_palabra"]):
             return False
-        if "hasta" in it and tt >= t_pal(*it["hasta"]):
-            return False
+        if "hasta" in it:
+            h = it["hasta"]
+            if isinstance(h, (int, np.integer)):  # hasta=frase: se ve hasta que termina esa frase
+                if h + 1 < len(evs) and tt >= evs[h + 1]["t"] - 0.05:
+                    return False
+            elif tt >= t_pal(*h):
+                return False
         return True
 
     def _z_ground(self, it):
@@ -1890,11 +2223,16 @@ class Painter:
         """Plano general / medio / primer plano según la frase, siempre con un movimiento lento."""
         W, H = self.W, self.H
         land = W > H
-        idx = sum(1 for e in self.events if e["seg"] == si and e["t"] <= tt) - 1
-        t_shot = tt - next((e["t"] for e in reversed(self.events) if e["seg"] == si and e["t"] <= tt), sg["t0"])
+        # el cambio de frase cuenta desde el mismo instante para todo (quién habla, el plan del mundo 3D, el plano):
+        # 0,05 s antes de que suene; antes el plano cambiaba 3 cuadros después que el resto y la cámara saltaba dos veces
+        mine = [e["t"] - 0.05 for e in self.events if e["seg"] == si and e["t"] - 0.05 <= tt]
+        idx = len(mine) - 1
+        t_shot = tt - (mine[-1] if mine else sg["t0"])
         drift = 1 + 0.035 * min(1.0, t_shot / 4.0)
         target = speaking if speaking in self.heads else None
         kind = 0 if (idx < 0 or target is None or sg.get("closing")) else (idx % 3)
+        if self._acc_cam in self.heads:  # «mirar_camara»: primer plano del que le habla al chico
+            target, kind = self._acc_cam, 2
         mc = self.mcur
         if mc is not None:
             return self.camera_mundo(si, tt, t_shot, drift)
@@ -1909,6 +2247,37 @@ class Painter:
             cy = hy + (H / z) * (0.22 if kind == 1 else 0.08)
         return cx, cy, z
 
+    def plano_id(self, si, tt, speaking):
+        """Qué plano es este cuadro: si cambia, es un corte (la cámara salta adrede); si no, se mueve suave."""
+        if self.mcur is not None:
+            p = self.mcur["esc"].plan_at(tt)
+            return (si, self.mcur["vn"]) + ((p.get("kind"), p.get("sp")) if p else (None, None))
+        idx = sum(1 for e in self.events if e["seg"] == si and e["t"] - 0.05 <= tt)
+        return (si, idx, speaking)
+
+    def camara_estable(self, si, tt, cam, speaking):
+        """La corrección «ninguna cara cortada» con memoria dentro de un mismo plano. Antes se buscaba de cero en cada
+        cuadro y, cuando una cara rozaba el borde (por el rebote al hablar, un brazo, un poste), un cuadro salía el
+        recorte corregido y el siguiente el original: la cámara saltaba 1/60 s y volvía (los «parpadeos»).
+        Ahora, dentro de un plano, se mantiene la corrección anterior mientras siga sirviendo, y cuando hace falta otra
+        la cámara va hacia ella en ~0,12 s. Al cambiar de plano se usa la corrección nueva directo (es un corte)."""
+        base = np.array(cam, dtype=np.float64)
+        raw = np.array(self.sin_cortes(*cam, speaking), dtype=np.float64)
+        key = self.plano_id(si, tt, speaking)
+        st = self._cam_st
+        if st is None or st["key"] != key or st["fi"] != self._fi - 1:
+            off = raw - base
+            bs = base
+        else:
+            a = 1 - math.exp(-1 / (FPS * 0.12))
+            bs = st["base"] + (base - st["base"]) * (1 - math.exp(-1 / (FPS * 0.06)))
+            prev = st["off"]
+            tgt = prev if self._cam_ok(*(bs + prev), speaking) else raw - bs
+            off = prev + (tgt - prev) * a
+        self._cam_st = dict(key=key, fi=self._fi, off=off, base=bs)
+        cx, cy, z = bs + off
+        return float(cx), float(cy), float(max(1.0, z))
+
     def camera_mundo(self, si, tt, t_shot, drift):
         """Mundo 3D: el plano de la frase (general / medio con el que escucha / primer plano) que planeó la Escena,
         encuadrado con las posiciones de este cuadro (la cara del que habla en el tercio de arriba)."""
@@ -1916,6 +2285,11 @@ class Painter:
         esc = self.mcur["esc"]
         p = esc.plan_at(tt)
         sp = p["sp"] if p else None
+        if p:  # el acercamiento lento cuenta desde que empezó el plano (no desde la frase: si el plano sigue, no salta)
+            j = esc.plan.index(p)
+            while j > 0 and all(esc.plan[j - 1].get(k_) == p.get(k_) for k_ in ("vista", "kind", "sp", "lis", "z")):
+                j -= 1
+            drift = 1 + 0.035 * min(1.0, (tt - (esc.plan[j]["t"] - 0.05)) / 4.0)
         if not p:
             return W / 2 + 0.006 * W * math.sin(tt * 0.35 + si), H * 0.55, 1.04 * drift
         if not p["kind"] or sp not in self.box:  # general: la ventana que eligió el plan (sin caras cortadas)
@@ -1939,6 +2313,8 @@ class Painter:
         self.variant = {}
         self.mcur = None
         self._stage_items, self._hechos, self._grounds = [], set(), []
+        self._fi = fi
+        self._acc, self._acc_cam, self._inv = [], None, {}
         tt = fi / FPS
         self.now = tt
         W, H = self.W, self.H
@@ -2041,6 +2417,10 @@ class Painter:
                     stage = [dict(em=e, mode="ground", x=x, size=0.18 if W > H else 0.11, back=(k == 2))
                              for k, (e, x) in enumerate(zip(pr, xs))]
             li = sum(1 for e in self.events if e["seg"] == si and e["t"] <= tt) - 1
+            # acciones (acciones.py): van aparte, cada personaje las aplica a su pose
+            self._acc = [it for it in stage if it.get("mode") == "accion"] if STYLE2 else []
+            self._si, self._acc_cam = si, None
+            stage = [it for it in stage if it.get("mode") != "accion"]
             items = [it for it in stage if li >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
             self.variant = {it["who"]: f'{it["who"]}-{it["name"]}' for it in items if it["mode"] == "variant"}
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")
@@ -2063,11 +2443,11 @@ class Painter:
                 self.sparkles(layer, self.heads[speaking], tt - ev["t"], ev["t"])
             cx, cy, z = self.camera(si, sg, st, tt, ev, speaking)
             if STYLE2 and ev is not None:
-                since = tt - ev["t"]
+                since = tt - (ev["t"] - 0.05)
                 if 0 <= since < 0.35:
                     z *= 1 + 0.03 * (1 - since / 0.35)
             if STYLE2 and not sg.get("clip"):  # ninguna cara cortada por el borde (también en el mundo 3D)
-                cx, cy, z = self.sin_cortes(cx, cy, z, speaking if speaking in self.box else None)
+                cx, cy, z = self.camara_estable(si, tt, (cx, cy, z), speaking if speaking in self.box else None)
             # paralaje: el fondo se mueve y acerca menos que los personajes (sensación de profundidad)
             zb = 1 + (z - 1) * 0.55
             bx, by = W / 2 + (cx - W / 2) * 0.55, H / 2 + (cy - H / 2) * 0.55

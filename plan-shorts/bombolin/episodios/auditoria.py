@@ -1,5 +1,7 @@
-"""Auditoría antes de renderizar: lista todo lo que saldría en pantalla como emoji (y no como modelo 3D) y, en las
-escenas del mundo 3D, las frases en que el que habla no se ve bien en ninguna vista (avisos de mundo.py).
+"""Auditoría antes de renderizar: lista todo lo que saldría en pantalla como emoji (y no como modelo 3D), en las
+escenas del mundo 3D las frases en que el que habla no se ve bien en ninguna vista (avisos de mundo.py), y las
+frases que describen una acción (dormir, caerse, saltar, colgarse cabeza abajo...) que ningún personaje hace en la
+puesta en escena («ACCION: ...», ver revisar_acciones.py).
 
 Uso: BOMBOLIN_ESTILO=2 BOMBOLIN_OBJ3D=... BOMBOLIN_GUESTS3D=... BOMBOLIN_BG3D=... python3 auditoria.py DIA [DIA...]
 Regla del canal: si la lista no está vacía, no se renderiza hasta modelar lo que falta.
@@ -10,6 +12,7 @@ from collections import Counter
 
 import episode as E
 import programa as P
+import revisar_acciones as RA
 from props3d import EMOJI3D
 
 R = E.R
@@ -39,7 +42,8 @@ def mundo_avisos(segs, events, W=1920, H=1080):
         if sg.get("kind") != "scene" or not sg.get("mundo") or sg.get("race") or W <= H:
             continue
         evs = [dict(t=e["t"], dur=len(e["a"]) / E.SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
-        esc = E.MW.Escena(sg["theme"], sg["mundo"], sg["chars"] + ["G:" + g for g in sg["guests"]], evs, sg["t0"],
+        cfg = dict(sg["mundo"], accion=[it for it in (sg.get("stage") or []) if it.get("mode") == "accion"])
+        esc = E.MW.Escena(sg["theme"], cfg, sg["chars"] + ["G:" + g for g in sg["guests"]], evs, sg["t0"],
                           W, H, label=str(sg.get("key", si)))
         out += esc.avisos if esc.ok else []
     return out
@@ -51,6 +55,9 @@ def audit(n, vdir, cache):
     falta = Counter()
     where = {}
     for a in mundo_avisos(segs, events):
+        falta[a] += 1
+        where.setdefault(a, set()).add("programa")
+    for a in RA.revisar(segs):  # que se haga lo que se dice
         falta[a] += 1
         where.setdefault(a, set()).add("programa")
     for tag, ss in [("programa", segs)] + [(f"short{k + 1}", s[0]) for k, s in enumerate(shorts)]:
@@ -84,9 +91,10 @@ if __name__ == "__main__":
     S = os.environ.get("BOMBOLIN_SCRATCH", ".")
     for d in sys.argv[1:]:
         falta, where = audit(int(d), os.path.join(S, "voices"), os.path.join(S, "audit_cache"))
-        print(f"== Día {d}: {len(falta)} cosas todavía sin modelo 3D o mal encuadradas en el mundo 3D")
+        print(f"== Día {d}: {len(falta)} cosas todavía sin modelo 3D, mal encuadradas en el mundo 3D o acciones que "
+              f"no se ven")
         for ch, c in falta.most_common():
-            if ch.startswith("AVISO mundo"):
+            if ch.startswith(("AVISO mundo", "ACCION")):
                 print(f"  {ch}")
             else:
                 print(f"  {ch}  x{c}  ({', '.join(sorted(where[ch]))})  -> {EMOJI3D.get(ch, 'SIN MAPEO')}")

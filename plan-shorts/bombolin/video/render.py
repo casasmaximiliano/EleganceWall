@@ -123,10 +123,11 @@ GUESTS = {  # nombre: (emoji, voz)
     "Mamá Avestruz": ("🪶", "GF"), "Rana": ("🐸", "GM"), "Colibrí": ("🐦", "GM"), "Guepardo": ("🐆", "GM"),
     "Pájaro": ("🐦", "GM"), "Pingüino": ("🐧", "PINGUINO"), "Murciélago": ("🦇", "GM"), "Chispi": ("🦇", "GF"),
     "Ardilla": ("🐿", "GF"), "Elefante": ("🐘", "GM"), "Gatito": ("🐱", "GF"), "Pajarito": ("🐤", "GM"),
-    "Castor": ("🦫", "GM"), "Pulpo": ("🐙", "GM"), "Koala": ("🐨", "GM"), "Camaleón": ("🦎", "GM"),
+    "Castor": ("🦫", "GM"), "Pulpo": ("🐙", "GM"), "Koala": ("🐨", "KOALA"), "Camaleón": ("🦎", "GM"),
     "Pez": ("🐠", "GF"), "Braquiosaurio": ("🦕", "GM"), "Caracol": ("🐌", "GF"), "Canguro": ("🦘", "GM"),
     "Tricerátops": ("🦕", "GM"), "Eco": (None, "PIPO"),
     "Reno": ("🦌", "RENO"), "Mamá Reno": ("🦌", "MAMARENO"), "Búho": ("🦉", "BUHO"),
+    "Koala dormido": ("🐨", "KOALA"), "Koala bostezo": ("🐨", "KOALA"),  # variantes del koala (día 11): G:Koala_dormido
 }
 EMOJI_KW = [
     ("huella de dinosaurio", "🐾"), ("pata", "🐾"),

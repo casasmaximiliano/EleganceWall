@@ -1,0 +1,258 @@
+"""Acciones de los personajes: que se haga lo que se dice (dict(mode="accion", ...) en staging.py / eps_*.py).
+
+    dict(mode="accion", who="PIPO" | "TOTO" | "LULA" | "ZUMBI" | "ABU" | "G:Koala", que=TIPO, frm=frase,
+         hasta=frase_final (opcional, por defecto frm), hacia="TOTO" | "G:Koala" | lugar del mundo | "cielo" |
+         nombre de un objeto de la escena (opcional), delay=segundos (opcional))
+
+La acción empieza cuando empieza la frase «frm» y dura hasta que termina la frase «hasta». Las sostenidas entran y
+salen suave (fundido de la pose); las de una vez (girar, caer, saltar_alto, bostezar) duran lo suyo desde que empieza
+la frase. Varias acciones del mismo personaje en la misma frase se combinan (mirar_camara + bostezar, dormir +
+abrazar). Tipos:
+
+- "cabeza_abajo": queda invertido (da la vuelta saltando y se apoya en la cabeza, «la vertical») con un balanceo
+  suave; con colgado=True queda colgado en el aire (como un murciélago de una rama) a la altura de su cabeza.
+- "girar":        una vuelta completa sobre sí mismo (se aplasta de costado, se espeja a la mitad) con un saltito.
+- "senalar":      Bombolín estira el brazo del lado de «hacia» apuntando ahí; los demás (sin brazos articulados) se
+                  inclinan y se estiran hacia allá. Todos lo miran. «hacia»="cielo" apunta arriba.
+- "brazos_arriba": los dos brazos arriba con saltitos de festejo (sin brazos: saltitos y se estira).
+- "estirarse":    brazos arriba lento, el cuerpo se alarga, ojos cerrados (al despertarse o con sueño).
+- "bostezar":     boca abierta sostenida ~1 s, ojos cerrados, brazos un poco arriba, se estira.
+- "dormir":       ojos cerrados, respiración lenta, cabeza ladeada, letras «Z» que suben; no salta al hablar.
+- "abrazar":      se acerca a «hacia» hasta tocarlo (sin atravesarlo) con los brazos adelante y ojos felices
+                  cerrados; si «hacia» es un objeto que lleva pegado (el peluche), lo aprieta contra el cuerpo.
+- "agacharse":    se achica en alto ~25 % y vuelve.
+- "esconderse":   detrás de «hacia» si es un personaje (se corre detrás y queda tapado), o hacia un lugar del mundo
+                  (camina hasta ahí y queda escondido); sin «hacia», se achica, se tapa con los brazos y tiembla.
+- "temblar":      vibración pequeña y rápida (miedo o frío).
+- "caer":         tropieza, cae de costado, se aplasta al tocar el piso (con estrellitas), rebota y se levanta.
+- "saltar_alto":  salto grande: se agacha, se estira en el aire y se aplasta al caer.
+- "mirar_camara": mira al espectador (pupilas al frente, cabeza derecha) y la cámara va a primer plano suyo.
+
+Este módulo solo calcula la pose (desplazamientos, escalas, giro, ojos, boca, brazos); episode.py la aplica.
+"""
+import math
+
+# tipo: (duración de una vez en s, o None = dura la ventana de frases), entrada, salida
+TIPOS = {
+    "cabeza_abajo": (None, 0.5, 0.45),
+    "girar": (0.9, 0.0, 0.0),
+    "senalar": (None, 0.25, 0.3),
+    "brazos_arriba": (None, 0.2, 0.3),
+    "estirarse": (None, 0.9, 0.5),
+    "bostezar": (1.7, 0.0, 0.0),
+    "dormir": (None, 0.6, 0.5),
+    "abrazar": (None, 0.45, 0.4),
+    "agacharse": (None, 0.3, 0.3),
+    "esconderse": (None, 0.35, 0.35),
+    "temblar": (None, 0.12, 0.2),
+    "caer": (1.7, 0.0, 0.0),
+    "saltar_alto": (1.0, 0.0, 0.0),
+    "mirar_camara": (None, 0.2, 0.25),
+}
+# brazos de Bombolín (grados; 0 = colgando, 90 = de costado, 120 = arriba; más de 140 se meten detrás del cuerpo)
+ARRIBA = 120.0
+
+
+def suave(x):
+    x = max(0.0, min(1.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def ventana(it, evs):
+    """(t desde, t hasta) de la acción: desde que empieza la frase frm hasta que termina la frase hasta.
+    evs = frases de la escena (dicts con t y dur), en orden."""
+    if not evs:
+        return None
+    a = min(max(0, it.get("frm", 0)), len(evs) - 1)
+    b = it.get("hasta", it.get("frm", 0))
+    b = min(max(a, b if isinstance(b, int) else a), len(evs) - 1)
+    ta = evs[a]["t"] - 0.05 + it.get("delay", 0.0)
+    tb = evs[b]["t"] + evs[b]["dur"]
+    return ta, tb
+
+
+def estado(it, evs, tt):
+    """None si la acción no está activa en tt; si no, dict(que, k = cuánto de la pose (0..1), p = avance de las de
+    una vez (0..1), t = segundos desde que empezó, it)."""
+    que = it.get("que")
+    if que not in TIPOS:
+        return None
+    w = ventana(it, evs)
+    if w is None:
+        return None
+    ta, tb = w
+    dur, ent, sal = TIPOS[que]
+    t = tt - ta
+    if t < 0:
+        return None
+    if dur is not None:
+        if t > dur:
+            return None
+        return dict(que=que, k=1.0, p=t / dur, t=t, it=it)
+    if tt > tb + sal:
+        return None
+    k = suave(t / ent) if ent > 0 else 1.0
+    if tt > tb:
+        k *= 1 - suave((tt - tb) / sal)
+    return dict(que=que, k=k, p=None, t=t, it=it)
+
+
+def pose(estados, ctx):
+    """Combina las acciones activas de un personaje. ctx: dict(hh = alto en px, dirx = hacia dónde está «hacia» en
+    pantalla (-1..1, por acción), tdx = cuánto hay que correrse para tocar a «hacia» (px, por acción), brazos = si
+    tiene brazos articulados, tt). Devuelve los cambios a aplicar (todos neutros si no hay acciones)."""
+    hh = ctx["hh"]
+    m = dict(dx=0.0, dy=0.0, sx=1.0, sy=1.0, rot=0.0, flip=False, ojos=False, boca=None, mirada=None, w_mirada=0.0,
+             head=0.0, brazos=None, w_brazos=0.0, quieto=0.0, zzz=0.0, estrellas=0.0, camara=False, detras=None,
+             invertido=False, colgado=0.0, apunta=None)
+    tt = ctx["tt"]
+
+    def brazos(ra, rb, w):
+        if w >= m["w_brazos"]:
+            m["brazos"], m["w_brazos"] = (ra, rb), w
+
+    def mirar(gx, gy, w):
+        if w >= m["w_mirada"]:
+            m["mirada"], m["w_mirada"] = (gx, gy), w
+
+    for e in estados:
+        q, k, p, t, it = e["que"], e["k"], e["p"], e["t"], e["it"]
+        key = id(it)
+        dirx = ctx.get("dirx", {}).get(key, 0.0)
+        side = 1 if dirx >= 0 else -1
+        if q == "cabeza_abajo":
+            # media vuelta en el aire al entrar y al salir (sin meterse en el piso: se apoya lo de más abajo)
+            m["rot"] += 180.0 * k + 5.0 * math.sin(tt * 2.2) * k
+            m["dy"] += math.sin(math.pi * k) * 0.35 * hh if 0 < k < 1 else 0.0
+            if it.get("colgado"):
+                m["colgado"] = max(m["colgado"], k)
+            m["invertido"] = m["invertido"] or k > 0.5
+            m["quieto"] = max(m["quieto"], k)
+        elif q == "girar":
+            a = 2 * math.pi * suave(p)
+            c = math.cos(a)
+            m["sx"] *= max(0.06, abs(c))
+            m["flip"] = m["flip"] ^ (c < 0)
+            m["dy"] += math.sin(math.pi * p) * 0.14 * hh
+            brazos(70.0, 70.0, math.sin(math.pi * p))
+        elif q == "senalar":
+            m["rot"] += -7.0 * side * k * (0 if ctx.get("con_brazos") else 1)  # sin brazos: se inclina hacia allá
+            m["dx"] += 0.04 * hh * side * k * (0 if ctx.get("con_brazos") else 1)
+            m["apunta"] = (key, k)
+            tgt = ctx.get("mira", {}).get(key)
+            if tgt:
+                mirar(tgt[0], tgt[1], k)
+        elif q == "brazos_arriba":
+            brazos(ARRIBA, ARRIBA, k)
+            m["dy"] += abs(math.sin(2 * math.pi * 1.6 * t)) * 0.07 * hh * k
+            m["sy"] *= 1 + 0.04 * k
+            mirar(0.0, -0.6, 0.5 * k)
+        elif q == "estirarse":
+            brazos(ARRIBA * k, ARRIBA * k, k)
+            m["sy"] *= 1 + 0.11 * k
+            m["sx"] *= 1 - 0.05 * k
+            m["ojos"] = m["ojos"] or k > 0.4
+            m["quieto"] = max(m["quieto"], k)
+        elif q == "bostezar":
+            T = p * TIPOS["bostezar"][0]
+            e_ = suave(T / 0.3) * (1 - suave((T - 1.25) / 0.45))
+            m["boca"] = 1 if e_ > 0.25 else m["boca"]
+            m["ojos"] = m["ojos"] or e_ > 0.3
+            m["sy"] *= 1 + 0.07 * e_
+            m["sx"] *= 1 - 0.03 * e_
+            m["head"] += 6.0 * e_
+            brazos(65.0 * e_, 65.0 * e_, e_)
+            m["quieto"] = max(m["quieto"], e_)
+        elif q == "dormir":
+            m["ojos"] = m["ojos"] or k > 0.3
+            r = math.sin(2 * math.pi * t / 3.2)
+            m["sy"] *= 1 + 0.035 * r * k
+            m["sx"] *= 1 - 0.015 * r * k
+            m["head"] += 12.0 * k
+            m["rot"] += 5.0 * k
+            m["boca"] = 0 if m["boca"] is None else m["boca"]
+            m["quieto"] = max(m["quieto"], k)
+            m["zzz"] = max(m["zzz"], k)
+            brazos(0.0, 0.0, 0.6 * k)
+        elif q == "abrazar":
+            m["dx"] += ctx.get("tdx", {}).get(key, 0.0) * k
+            m["rot"] += -5.0 * side * k if ctx.get("tdx", {}).get(key) else 0.0
+            brazos(75.0, 75.0, k)
+            m["ojos"] = m["ojos"] or k > 0.7
+            m["sy"] *= 1 - 0.03 * k * (0.5 + 0.5 * math.sin(t * 5))
+        elif q == "agacharse":
+            m["sy"] *= 1 - 0.25 * k
+            m["sx"] *= 1 + 0.10 * k
+        elif q == "esconderse":
+            tdx = ctx.get("tdx", {}).get(key)
+            if tdx is not None and ctx.get("detras", {}).get(key):
+                m["dx"] += tdx * k
+                m["detras"] = (ctx["detras"][key], k)
+                m["sy"] *= 1 - 0.12 * k
+            else:
+                m["sy"] *= 1 - 0.18 * k
+                m["sx"] *= 1 + 0.06 * k
+                brazos(105.0, 105.0, k)
+                m["ojos"] = m["ojos"] or k > 0.5
+                m["dx"] += 0.008 * hh * math.sin(2 * math.pi * 15 * t) * k
+        elif q == "temblar":
+            m["dx"] += 0.016 * hh * math.sin(2 * math.pi * 17 * t) * k
+            m["rot"] += 1.8 * math.sin(2 * math.pi * 11 * t) * k
+            m["sy"] *= 1 - 0.02 * k
+        elif q == "caer":
+            T = p * TIPOS["caer"][0]
+            sd = it.get("lado") or (side if key in ctx.get("dirx", {}) else 1)  # lado=-1: se cae a la izquierda
+            if T < 0.12:  # tropieza: se va para atrás
+                u = T / 0.12
+                m["rot"] += 12.0 * sd * suave(u)
+                m["dx"] -= 0.05 * hh * sd * suave(u)
+            elif T < 0.42:  # se cae de costado
+                u = (T - 0.12) / 0.30
+                m["rot"] += 12.0 * sd + (-95.0 * sd - 12.0 * sd) * (u * u)
+                m["dx"] += (-0.05 + 0.25 * u) * hh * sd
+                m["dy"] += math.sin(math.pi * u) * 0.10 * hh
+            elif T < 1.05:  # en el piso: se aplasta, rebota, estrellitas
+                u = (T - 0.42) / 0.63
+                m["rot"] += -95.0 * sd
+                m["dx"] += 0.20 * hh * sd
+                sq = math.exp(-u * 5) * math.cos(u * 14)
+                m["sy"] *= 1 - 0.28 * sq
+                m["sx"] *= 1 + 0.25 * sq
+                m["dy"] += max(0.0, math.sin(math.pi * (u - 0.2) / 0.35)) * 0.10 * hh if 0.2 < u < 0.55 else 0.0
+                m["ojos"] = m["ojos"] or u < 0.6
+                m["boca"] = 1 if u < 0.35 else m["boca"]
+                m["estrellas"] = max(m["estrellas"], min(1.0, u * 4) * (1 - suave((u - 0.7) / 0.3)))
+            else:  # se levanta de un saltito
+                u = (T - 1.05) / 0.65
+                m["rot"] += -95.0 * sd * (1 - suave(u / 0.6))
+                m["dx"] += 0.20 * hh * sd * (1 - suave(u))
+                m["dy"] += math.sin(math.pi * min(1.0, u / 0.7)) * 0.12 * hh
+                if u > 0.75:
+                    s = math.sin(math.pi * (u - 0.75) / 0.25)
+                    m["sy"] *= 1 - 0.10 * s
+                    m["sx"] *= 1 + 0.08 * s
+            m["quieto"] = 1.0
+            brazos(90.0, 90.0, 1.0 if 0.12 < T < 1.3 else 0.0)
+        elif q == "saltar_alto":
+            T = p * TIPOS["saltar_alto"][0]
+            if T < 0.15:
+                s = math.sin(math.pi * T / 0.3)
+                m["sy"] *= 1 - 0.20 * s
+                m["sx"] *= 1 + 0.12 * s
+            elif T < 0.72:
+                u = (T - 0.15) / 0.57
+                m["dy"] += 4 * u * (1 - u) * 0.60 * hh
+                m["sy"] *= 1 + 0.14 * (1 - u)
+                m["sx"] *= 1 - 0.07 * (1 - u)
+                brazos(ARRIBA, ARRIBA, math.sin(math.pi * u))
+            else:
+                u = (T - 0.72) / 0.28
+                s = math.sin(math.pi * u)
+                m["sy"] *= 1 - 0.20 * s
+                m["sx"] *= 1 + 0.14 * s
+            m["quieto"] = 1.0
+        elif q == "mirar_camara":
+            mirar(0.0, 0.0, 1.0 * k)
+            m["head"] *= 1 - k
+            m["camara"] = m["camara"] or k > 0.5
+    return m

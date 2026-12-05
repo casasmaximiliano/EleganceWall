@@ -931,7 +931,37 @@ def colibri(o):
     return sc
 
 
-def koala(o):
+def sleepy_eye(x, y, z, r, iris, skin, droop):
+    """Ojo con el párpado de arriba a media asta (cara de dormilón): ojo abierto + párpado de piel cortado con un
+    plano inclinado (la punta de afuera más baja) y una rayita oscura en el borde."""
+    eye(x, y, z, r, iris, False, skin)
+    lid = sphere((x, y, z), (r * 1.06, r * 1.12, r * 1.12), skin, name="lid")
+    zc = z - r * 0.05
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, y, zc - r * 1.5))
+    cut = bpy.context.object
+    cut.scale = (r * 4, r * 4, r * 3)
+    cut.rotation_euler = (0, droop, 0)
+    bm = lid.modifiers.new("cut", "BOOLEAN")
+    bm.operation = "DIFFERENCE"
+    bm.object = cut
+    bpy.context.view_layer.objects.active = lid
+    bpy.ops.object.modifier_apply(modifier="cut")
+    bpy.data.objects.remove(cut, do_unlink=True)
+    ln = torus((x, y, zc), r * 1.07, r * 0.07, mat("ink", INK, 0.6), rot=(0, droop, 0), name="lidline", arc=(0, -1, 0))
+    ln.scale = (1, 1.12 / 1.06, 1)  # solo la mitad de adelante (la de atrás asomaba como una ceja)
+    return lid
+
+
+def sleep_eye(x, y, z, r, skin):
+    """Ojo cerrado de dormido: párpado de piel y una rayita curva hacia abajo («∪», no «∩» de risa)."""
+    sphere((x, y + r * 0.05, z), (r * 1.04, r * 1.04, r * 1.04), skin, name="lid")
+    torus((x, y - r * 0.97, z + r * 0.12), r * 0.6, r * 0.1, mat("ink", INK, 0.6), rot=(math.radians(90), 0, 0),
+          name="lidline", arc=(0, 0, -1))
+
+
+def koala(o, ojos="medio", bostezo=False, gorro=True):
+    """Koki, el koala dormilón (día 11). ojos: "medio" (párpados a media asta), "cerrados" (dormido) o "abiertos".
+    bostezo: boca grande y redonda (con o=1, más abierta). gorro: gorrito de dormir celeste con pompón."""
     sc = setup()
     G = mat("koala", (165, 165, 180), 0.75)
     W = mat("koalaw", (250, 248, 252), 0.8)
@@ -942,9 +972,31 @@ def koala(o):
     nc = (0, surf_y(hc, hr, 0, 1.3) - 0.05, 1.3)
     sphere(nc, (0.11, 0.09, 0.15), mat("knose", (55, 50, 65), 0.25), name="nose")
     sphere((nc[0] - 0.03, nc[1] - 0.08, 1.36), (0.025, 0.01, 0.03), mat("glint", (255, 255, 255), 0.1, emis=1.0), name="nglint")
-    eyes(hc, hr, 0.24, 1.43, 0.12, (90, 60, 40), G)
-    put_mouth(hc, hr, 1.08, 0.18, o)
+    for s in (-1, 1):
+        x = s * 0.24
+        y = surf_y(hc, hr, x, 1.43) + 0.03  # (+ er * 0.25, como eyes())
+        if ojos == "cerrados" or bostezo:
+            sleep_eye(x, y, 1.43, 0.12, G)
+        elif ojos == "medio":  # la punta de afuera más baja: cara de sueño (al revés parecía enojado)
+            sleepy_eye(x, y, 1.43, 0.12, (90, 60, 40), G, s * math.radians(12))
+        else:
+            eye(x, y, 1.43, 0.12, (90, 60, 40), False, G)
+    if bostezo:  # bostezo: boca grande y redonda («O»), con lengüita
+        rx, rz, zm = (0.15, 0.16, 1.05) if o else (0.13, 0.13, 1.06)
+        y = surf_y(hc, hr, 0, zm)
+        sphere((0, y + 0.01, zm), (rx, 0.05, rz), mat("mouth", (95, 20, 40), 0.7), name="mouth")
+        sphere((0, y - 0.025, zm - rz * 0.55), (rx * 0.62, 0.03, rz * 0.32), mat("tongue", (240, 100, 125), 0.5), name="tongue")
+    else:
+        put_mouth(hc, hr, 1.08, 0.18, o)
     cheeks(hc, hr, 0.38, 1.22)
+    if gorro:  # gorrito de dormir: copa caída hacia atrás y a la izquierda, borde blanco y pompón
+        C = mat("nightcap", (120, 170, 245), 0.7)
+        brim = torus((0, 0.03, 1.71), 0.33, 0.065, mat("capbrim", (250, 250, 255), 0.85), name="capbrim")
+        brim.scale = (1, 0.9, 1)
+        brim.rotation_euler = (math.radians(-12), math.radians(-6), 0)
+        f = bez((0.0, 0.04, 1.72), (0.0, 0.1, 2.12), (-0.3, 0.25, 2.2), (-0.5, 0.32, 1.98))
+        chain(f, lambda t: 0.3 * (1 - t) + 0.035 * t, C, name="cap")
+        sphere(f(1.0), (0.095, 0.095, 0.095), mat("capbrim", (250, 250, 255), 0.85), name="pompom")
     # hojita de eucalipto en la mano
     tube((0.42, -0.3, 0.6), (0.5, -0.35, 1.0), 0.015, 0.012, mat("stem", (110, 140, 80), 0.6), caps=False)
     for (x, z, a) in [(0.47, 0.85, 40), (0.52, 0.98, -30), (0.44, 0.72, -40)]:
@@ -1571,6 +1623,7 @@ ANIMALS = {
     "Camaleón": camaleon, "Caracol": caracol, "Murciélago": murcielago, "Pez": pez, "Braquiosaurio": braquiosaurio,
     "Tricerátops": triceratops, "Flamenco": flamenco, "Hormiga": hormiga, "Perezoso": perezoso, "Tortuga": tortuga,
     "Abeja": abeja, "Mariposa": mariposa,
+    "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
     "Reno": reno, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
 }
 

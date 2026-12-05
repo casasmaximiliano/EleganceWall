@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room bath meadow night show snow pista (show = escenario con telón, tarima y foco; pista = pista de carrera recta).
+Temas: room cuarto_noche bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -679,6 +679,161 @@ def night_build():
     S.point((4.6, 1.3, 0.8), 25, (255, 150, 110), 0.3, shadow=False)
 
 
+def _lin2srgb(v):
+    return 12.92 * v if v <= 0.0031308 else 1.055 * max(v, 0) ** (1 / 2.4) - 0.055
+
+
+CUARTO_TINTE = [float(v) for v in os.environ.get("CUARTO_NOCHE_TINTE", "0.56,0,0.60,6,0.80,42").split(",")]
+CUARTO_LUZ = [float(v) for v in os.environ.get("CUARTO_NOCHE_LUZ", "1.0,1.0,1.0").split(",")]  # techo, frente, lámparas
+S.SUN["cuarto_noche"] = (0.35, (0.70, 0.78, 1.0))
+
+
+def cuarto_noche_build():
+    """El cuarto de Bombolín DE NOCHE («Bombolín no tiene sueño»): la misma geometría, cámaras y lugares que room,
+    con la ventana de cielo azul profundo, luna grande y estrellitas; la lámpara de pie y una lamparita en la mesa de
+    luz encendidas (luz ámbar con halo); luz de luna fría en el piso; guirnalda de lucecitas en los banderines y la
+    cama abierta (cobija doblada hacia los pies). Más oscuro y acogedor, pero con color (nada lúgubre)."""
+    S.room(False)
+    room_extra()
+    T, LUZ = CUARTO_TINTE, CUARTO_LUZ
+    # sin las luces de día ni las nubes de la ventana
+    for o in list(bpy.data.objects):
+        if o.type == "LIGHT" and o.data.type == "AREA":
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith("wcloud"):
+            bpy.data.objects.remove(o, do_unlink=True)
+
+    def tint(r, g, b):
+        return (min(255, T[0] * r + T[1]), min(255, T[2] * g + T[3]), min(255, T[4] * b + T[5]))
+    # colores de noche: un poco más fríos y apagados, sin perder el color (la luz hace el resto)
+    for m in bpy.data.materials:
+        if not m.node_tree or "Principled BSDF" not in m.node_tree.nodes:
+            continue
+        b = m.node_tree.nodes["Principled BSDF"]
+        bc = b.inputs["Base Color"]
+        if bc.is_linked:  # el piso de madera (rampa de color)
+            for n in m.node_tree.nodes:
+                if n.bl_idname == "ShaderNodeValToRGB":
+                    for el in n.color_ramp.elements:
+                        c = tint(*(_lin2srgb(x) * 255 for x in el.color[:3]))
+                        el.color = tuple(S.srgb2lin(x) for x in c) + (1,)
+            continue
+        c = tint(*(_lin2srgb(x) * 255 for x in bc.default_value[:3]))
+        bc.default_value = tuple(S.srgb2lin(x) for x in c) + (1,)
+        if b.inputs["Emission Strength"].default_value > 0 and not m.name.startswith(("lampshade", "dmoon", "wstar2")):
+            b.inputs["Emission Strength"].default_value *= 0.35  # los lunares del empapelado no brillan de noche
+    # ---- la ventana: cielo de noche azul profundo, luna grande con halo y estrellitas
+    WX = 3.2
+    for m in bpy.data.materials:
+        if m.name.startswith("glass"):
+            bb = m.node_tree.nodes["Principled BSDF"]
+            sky = tuple(S.srgb2lin(x) for x in (28, 42, 120)) + (1,)
+            bb.inputs["Base Color"].default_value = sky
+            bb.inputs["Emission Color"].default_value = sky
+            bb.inputs["Emission Strength"].default_value = 1.0
+    # degradé del cielo: más claro abajo (resplandor), en franjas finas delante del vidrio
+    for k in range(6):
+        z = 3.04 + k * 0.13
+        col = [(70, 85, 170), (58, 74, 160), (48, 64, 150), (40, 56, 142), (34, 49, 134), (31, 45, 127)][k]
+        S.nomix(cube((WX, 8.475, z + 0.065), (1.65, 0.004, 0.066), mat(f"nsky{k}", col, 0.8, emis=1.0), 0.0))
+    MX, MZ, MY = WX + 0.82, 4.98, 8.462
+    for k, r in enumerate((0.85, 0.75, 0.66, 0.58, 0.52)):  # halo de la luna (capas suaves)
+        S.nomix(disc((MX, MY + 0.009 - 0.001 * k, MZ), r, mat(f"nmoonhalo{r}", (170, 190, 255), 0.5, emis=1.4, alpha=0.07),
+                     0.0008, v=48))
+    S.nomix(disc((MX, MY, MZ), 0.46, mat("nmoon", (255, 246, 205), 0.5, emis=2.2), 0.012, v=48))
+    for (dx, dz, r) in [(-0.14, 0.12, 0.09), (0.15, -0.1, 0.07), (0.05, 0.2, 0.05), (-0.08, -0.17, 0.06)]:  # cráteres suaves
+        S.nomix(disc((MX + dx, MY - 0.008, MZ + dz), r, mat("ncrater", (245, 225, 170), 0.5, emis=1.6), 0.006, v=24))
+    rr = __import__("random").Random(31)
+    pts = [(1.75, 5.35), (2.25, 5.05), (2.8, 5.45), (2.0, 4.6), (2.65, 4.75), (3.45, 5.5), (3.55, 4.55), (4.75, 4.45),
+           (1.85, 3.85), (2.45, 3.4), (2.95, 3.95), (3.6, 3.75), (4.2, 3.35), (4.65, 3.9), (1.7, 3.2), (3.95, 4.05)]
+    for k, (x, z) in enumerate(pts):
+        if k % 3 == 0:
+            S.nomix(star((x, 8.459, z), rr.uniform(0.07, 0.1), mat("nstar", (255, 245, 190), 0.4, emis=3.0), 0.01,
+                         spin=rr.uniform(-0.4, 0.4)))
+        else:
+            S.nomix(disc((x, 8.459, z), rr.uniform(0.025, 0.04), mat("nstar", (255, 245, 190), 0.4, emis=3.0), 0.01, v=12))
+    def halo(p, R):
+        """Resplandor cálido suave: varias esferas transparentes, cada vez más chicas (sin borde duro)."""
+        for k in range(6):
+            r = R * (1 - 0.12 * k)
+            S.nomix(sph(p, (r, r, r), mat(f"nhalo{round(r, 3)}", (255, 196, 115), 0.5, emis=1.2, alpha=0.035), seg=32))
+
+    # ---- lámpara de pie encendida (ya corrida a (5,3; 7,4)): pantalla que brilla, foquito, halo y luz cálida
+    LX, LY = 5.3, 7.4
+    for m in bpy.data.materials:
+        if m.name.startswith("lampshade"):
+            bb = m.node_tree.nodes["Principled BSDF"]
+            c = tuple(S.srgb2lin(x) for x in (255, 214, 140)) + (1,)
+            bb.inputs["Base Color"].default_value = c
+            bb.inputs["Emission Color"].default_value = c
+            bb.inputs["Emission Strength"].default_value = 2.6 * LUZ[2]
+    S.nomix(sph((LX, LY, 2.95), (0.16,) * 3, mat("nbulb", (255, 235, 180), 0.3, emis=6.0), seg=16))
+    halo((LX, LY, 3.15), 1.05)
+    for k, r in enumerate((2.3, 1.9, 1.5, 1.1)):  # círculo de luz en el piso (capas suaves)
+        S.nomix(cyl((LX, LY - 0.3, 0.07 + 0.002 * k), r, 0.002, mat(f"nlamppool{r}", (255, 200, 120), 0.5, emis=0.8, alpha=0.07), v=48))
+    S.point((LX, LY, 3.05), 520 * LUZ[2], (255, 182, 105), 0.35)
+    S.point((LX, LY - 0.8, 3.6), 220 * LUZ[2], (255, 190, 120), 0.6, shadow=False)  # rebote cálido en la pared
+    # ---- mesa de luz a los pies de la cama (entre la cama y el ropero, fuera del piso caminable) con lamparita
+    NX, NY = 9.9, 0.85
+    cube((NX, NY, 0.5), (0.52, 0.5, 0.5), mat("nstand", tint(255, 255, 255), 0.5), 0.07)
+    cube((NX - 0.53, NY, 0.62), (0.02, 0.38, 0.17), mat("nstanddr", tint(150, 205, 255), 0.5), 0.03)
+    sph((NX - 0.57, NY, 0.62), (0.05,) * 3, mat("knob", (255, 200, 70), 0.25), seg=12)
+    cyl((NX, NY, 1.05), 0.2, 0.1, mat("nlampbase", tint(150, 205, 255), 0.4), v=24)
+    cyl((NX, NY, 1.3), 0.04, 0.45, mat("nlampbase", tint(150, 205, 255), 0.4), v=12)
+    cone((NX, NY, 1.6), 0.34, 0.16, 0.36, mat("nlampshade2", (255, 205, 150), 0.6, emis=2.6 * LUZ[2]))
+    halo((NX, NY, 1.6), 0.6)
+    S.point((NX - 0.2, NY, 1.55), 170 * LUZ[2], (255, 178, 100), 0.25)
+    # ---- guirnalda de lucecitas cálidas en los banderines (pared del fondo y paredes de los costados)
+    BULB = [(255, 214, 120), (255, 175, 110), (255, 236, 170)]
+
+    def bulb(p, k):
+        c = BULB[k % 3]
+        S.nomix(sph(p, (0.075,) * 3, mat(f"nbulbs{c}", c, 0.3, emis=5.0), seg=12))
+        S.nomix(sph(p, (0.19,) * 3, mat(f"nbulbh{c}", c, 0.5, emis=1.5, alpha=0.16), seg=12))
+    n = 25
+    for k in range(n):
+        t = k / (n - 1)
+        bulb((-10.5 + 21 * t, 8.52, 6.8 - 0.2 * 4 * t * (1 - t) - 0.06), k)
+    for s in (-1, 1):
+        for k in range(23):
+            bulb((s * 10.62, -12 + 20.6 * k / 22, 6.74), k)
+    for x in (-6, 0, 6):  # un poco de luz cálida en lo alto de la pared, de la guirnalda
+        S.point((x, 7.9, 6.4), 60 * LUZ[2], (255, 200, 130), 1.5, shadow=False)
+    # ---- cama abierta: la cobija doblada hacia los pies, sábana celeste clarita a la vista
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith("blanket"):
+            o.location.y, o.scale.y = 2.95, 1.05
+    BX = 8.6
+    cube((BX, 5.2, 1.17), (1.42, 1.55, 0.025), mat("nsheet", tint(235, 245, 255), 0.85), 0.02)
+    cyl((BX, 4.05, 1.33), 0.2, 3.1, mat("blanket", tint(255, 150, 190), 0.85), rot=(0, math.pi / 2, 0), v=24)
+    cube((BX, 3.85, 1.38), (1.55, 0.2, 0.05), mat("nblanketin", tint(255, 205, 225), 0.85), 0.04)
+    # ---- luz de luna: mancha fría en el piso con la forma de la ventana (cuatro vidrios y la cruz del marco)
+    k_y, k_x = 0.9, 0.12  # la luna entra desde arriba y un poco de la derecha
+    MOON = mat("nmoonfloor", (165, 190, 255), 0.5, emis=0.8, alpha=0.18)
+    MOON2 = mat("nmoonfloor2", (150, 175, 255), 0.5, emis=0.5, alpha=0.06)
+    for (x0, x1) in ((1.55, 3.14), (3.26, 4.85)):
+        for (z0, z1) in ((3.02, 4.24), (4.36, 5.58)):
+            q = [(x0 - k_x * z0, 8.4 - k_y * z0), (x1 - k_x * z0, 8.4 - k_y * z0),
+                 (x1 - k_x * z1, 8.4 - k_y * z1), (x0 - k_x * z1, 8.4 - k_y * z1)]
+            me = bpy.data.meshes.new("moonpatch")
+            me.from_pydata([(x, y, 0.085) for x, y in q], [], [[0, 1, 2, 3]])
+            o = bpy.data.objects.new("moonpatch", me)
+            bpy.context.scene.collection.objects.link(o)
+            o.data.materials.append(MOON)
+            S.nomix(o)
+    o = cyl((WX - 0.45, 8.4 - k_y * 4.3, 0.08), 2.4, 0.004, MOON2, v=48)  # borde suave
+    o.scale = (1.0, 0.8, 1)
+    S.nomix(o)
+    # ---- luces: ambiente lavanda, techo frío suave, relleno frontal tibio (los personajes y el cuarto se leen),
+    # luna fría entrando por la ventana
+    S.world((80, 90, 170), 0.45)
+    S.area_light((0, 2, 9), 330 * LUZ[0], 11, (0.70, 0.76, 1.0))
+    S.area_light((0, -6, 5), 230 * LUZ[1], 8, (0.92, 0.86, 1.0)).rotation_euler = (math.radians(70), 0, 0)
+    S.area_light((WX, 8.1, 4.3), 260, 3.2, (0.62, 0.74, 1.0)).rotation_euler = (math.radians(-60), 0, 0)
+
+
 # ------------------------------------------------------------------ temas: cámaras, piso caminable y lugares
 def R(*p):
     return [list(map(float, q)) for q in p]
@@ -821,6 +976,15 @@ for _k in ("arriba_loma", "mitad_loma", "abajo_loma", "detras_monton"):
     TEMAS["snow"]["lugares_z"][_k] = round(loma_z(*TEMAS["snow"]["lugares"][_k]), 3)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
+# el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).
+# Se llama «cuarto_noche» y no «room_noche»: mundo.temas_disponibles("room") toma todo archivo que empiece con
+# «room_», y las vistas de noche se colarían como vistas del cuarto de día.
+TEMAS["cuarto_noche"] = dict(
+    TEMAS["room"], build=cuarto_noche_build, sun="cuarto_noche",
+    obstaculos=TEMAS["room"]["obstaculos"] + [dict(rect=[9.3, 0.25, 10.8, 1.45], nombre="mesa de luz")],
+    lugares=dict(TEMAS["room"]["lugares"], en_cama=(8.6, 5.0)),
+    lugares_z={"en_cama": 1.2},
+)
 
 
 def _pista_cfg():

@@ -561,7 +561,13 @@ class Escena:
         auto = [w for w in items if w not in pos]
         self._auto_layout(items, pos, auto)
         self.tracks = {}
-        walks = sorted(cfg.get("walk", []), key=lambda w: w.get("frm", 0))
+        # acciones (acciones.py): «esconderse» hacia un lugar = ir caminando a esconderse ahí;
+        # «mirar_camara» = primer plano de ese personaje en esas frases (ver _plan)
+        acc = cfg.get("accion", [])
+        extra = [dict(mode="walk", who=a["who"], to=a["hacia"], frm=a.get("frm", 0), escondido=True)
+                 for a in acc if a.get("que") == "esconderse" and a.get("hacia") in self.lugares]
+        self.acc_cam = [a for a in acc if a.get("que") == "mirar_camara"]
+        walks = sorted(cfg.get("walk", []) + extra, key=lambda w: w.get("frm", 0))
         finales = {w: pos[w] for w in items}
         for who in items:
             segs, cur, ecur = [], pos[who], elev0.get(who, 0.0)
@@ -971,6 +977,11 @@ class Escena:
                 lis = prev_sp
             if lis is None and prev_lis and prev_lis != sp and prev_lis in self.tracks and not escondido(prev_lis):
                 lis = prev_lis
+            mira = next((a["who"] for a in getattr(self, "acc_cam", []) if a.get("frm", 0) <= k <=
+                         (a["hasta"] if isinstance(a.get("hasta"), int) else a.get("frm", 0)) and a["who"] in self.tracks),
+                        None)
+            if mira:  # le habla al chico: primer plano de él solo
+                sp, solo = mira, True
             if solo:
                 lis = None
             cand = []
@@ -1041,7 +1052,9 @@ class Escena:
             cyc += 1
             anda_sp = sp is not None and any(self.track(sp, t)[2] > 0.05 for t in ts)
             anda_lis = lis is not None and any(self.track(lis, t)[2] > 0.05 for t in ts)
-            if sp is None or e["sp"] == "ALL":
+            if mira and not anda_sp:
+                kind = 2
+            elif sp is None or e["sp"] == "ALL":
                 kind = 0
             elif anda_sp:
                 kind = 3  # camina el que habla: plano de seguimiento (que mida al menos 25 % del alto)
