@@ -1536,6 +1536,32 @@ def tiburon(o):
     return sc
 
 
+def reno(o):
+    """Reno bebé: marrón con panza clara, hocico grande con nariz roja brillante, astas y bufanda verde."""
+    sc = setup()
+    Br = mat("reno", (165, 110, 70), 0.6)
+    Cl = mat("renow", (245, 225, 195), 0.6)
+    Dk = mat("renohoof", (90, 60, 40), 0.6)
+    An = mat("renoant", (235, 200, 140), 0.55)
+    hc, hr = chibi(Br, Cl, Dk)
+    mc, mr = (0, -0.36, 1.22), (0.26, 0.2, 0.18)
+    sphere(mc, mr, Cl, name="muzzle")
+    eyes(hc, hr, 0.2, 1.45, 0.14, (90, 60, 40), Br)
+    sphere((0, -0.56, 1.3), (0.1, 0.08, 0.09), mat("renonose", (235, 30, 40), 0.15, emis=0.3), name="nose")
+    put_mouth(mc, mr, 1.14, 0.2, o)
+    cheeks(hc, hr, 0.34, 1.27)
+    for s in (-1, 1):
+        e = sphere((s * 0.47, 0.02, 1.52), (0.16, 0.07, 0.09), Br, name="ear")
+        e.rotation_euler = (0, s * math.radians(25), 0)
+        tube((s * 0.18, 0.05, 1.8), (s * 0.3, 0.05, 2.25), 0.045, 0.035, An, name="antler")
+        tube((s * 0.27, 0.05, 2.1), (s * 0.48, 0.05, 2.3), 0.035, 0.03, An, name="antler")
+        tube((s * 0.22, 0.05, 1.95), (s * 0.08, 0.05, 2.2), 0.035, 0.03, An, name="antler")
+    torus((0, 0, 1.0), 0.36, 0.06, mat("renoscarf", (40, 160, 80), 0.6), name="scarf")
+    sphere((0, 0.38, 0.62), (0.1, 0.08, 0.1), Cl, name="tail")
+    frame(sc)
+    return sc
+
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1545,7 +1571,7 @@ ANIMALS = {
     "Camaleón": camaleon, "Caracol": caracol, "Murciélago": murcielago, "Pez": pez, "Braquiosaurio": braquiosaurio,
     "Tricerátops": triceratops, "Flamenco": flamenco, "Hormiga": hormiga, "Perezoso": perezoso, "Tortuga": tortuga,
     "Abeja": abeja, "Mariposa": mariposa,
-    "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
+    "Reno": reno, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
 }
 
 

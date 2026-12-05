@@ -86,7 +86,33 @@ def slide():
     return sc
 
 
-OBJS = dict(xmas_tree=xmas_tree, ornament=ornament, ice_cream=ice_cream, scissors=scissors, slide=slide)
+def plate():
+    """Plato blanco con borde azul y galletitas encima."""
+    sc = setup()
+    cyl((0, 0, 0.05), 0.95, 0.08, mat("plate9", (250, 250, 252), 0.3))
+    torus((0, 0, 0.1), 0.88, 0.05, mat("platerim9", (70, 140, 235), 0.3))
+    C = mat("cookie9", (215, 160, 90), 0.8)
+    for (x, y, z, r) in [(-0.3, 0.0, 0.17, 0.32), (0.3, 0.05, 0.17, 0.32), (0.0, -0.1, 0.3, 0.32)]:
+        cyl((x, y, z), r, 0.09, C)
+        for k in range(4):
+            a = k * 1.6
+            sphere((x + 0.15 * math.cos(a), y - 0.15 * math.sin(a) - 0.02, z + 0.05), (0.05, 0.05, 0.03),
+                   mat("choc9", (90, 50, 30), 0.6), seg=12)
+    cam(sc, (0, 0, 0.2), 2.3, height=1.4)
+    return sc
+
+
+def milk():
+    """Vaso de leche con bigote de espuma."""
+    sc = setup()
+    cyl((0, 0, 0.6), 0.36, 1.2, mat("glass9", (225, 240, 255), 0.05))
+    cyl((0, 0, 0.55), 0.33, 1.05, mat("milk9", (255, 255, 250), 0.4))
+    shine((-0.15, -0.37, 0.8), 1.0, rot=(0, R(-20), 0))
+    cam(sc, (0, 0, 0.6), 1.8, height=1.0)
+    return sc
+
+
+OBJS = dict(xmas_tree=xmas_tree, ornament=ornament, ice_cream=ice_cream, scissors=scissors, slide=slide, plate=plate, milk=milk)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():

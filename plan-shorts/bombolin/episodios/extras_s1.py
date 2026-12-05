@@ -181,4 +181,5 @@ SHORTS = {
  7: [(0, 1, "¡SHHH! ¡SORPRESA!"), (9, 10, "¡SORPRESAAA!")],
  8: [(0, 1, "¡UNA CUEVA!")],  # 1/12: ya no se publican shorts
  9: [(0, 1, "¡NAVIDAD!")],
+ 10: [(0, 1, "¡UN RENO!")],
 }
