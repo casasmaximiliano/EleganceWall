@@ -427,3 +427,9 @@ STAGE11[24] = [MU, dict(mode="cam", vista="general", frm=0),
                A("PIPO", "saltar_alto", 0), A("PIPO", "girar", 1), A("PIPO", "brazos_arriba", 2),
                dict(sp="star", em="⭐", mode="orbit", who="PIPO", n=6, frm=0, size=0.07),
                dict(sp="moon", em="🌙", mode="sky", x=0.8, y=0.15, size=0.14)]
+# baño: Lula cerca de la bañera, y la estrella sobre la bañera para que entre con Bombolín
+for it in STAGE11[11]:
+    if it.get("mode") == "pos" and it["who"] == "LULA":
+        it["at"] = "toallero"
+    if it.get("sp") == "star":
+        it["at"] = "banera"
