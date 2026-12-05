@@ -4,7 +4,7 @@ Uso: python3 detectar_saltos.py VIDEO.mp4 [--umbral 1.5] [--desde SEG] [--hasta 
 
 Para cada cuadro n compara n-1 → n (cuánto cambió) y n-1 → n+1 (si volvió a como estaba). Un salto es un cuadro
 que cambia mucho y al siguiente vuelve casi igual. «cambio» = % de píxeles (a 192x108, en gris) que cambian más de
-40 niveles. Se informan todos los saltos; los que pasan el umbral (por defecto 1,5 %) son GRANDES: se ven a simple
+40 niveles. Se informan todos los saltos; los que pasan el umbral (por defecto 0,5 %) son GRANDES: se ven a simple
 vista. Termina con código 1 si hay saltos grandes (para usarlo antes de subir) y 0 si no.
 """
 import argparse
@@ -15,7 +15,7 @@ import numpy as np
 
 ap = argparse.ArgumentParser()
 ap.add_argument("video")
-ap.add_argument("--umbral", type=float, default=1.5, help="%% de píxeles cambiados desde el que un salto es grande")
+ap.add_argument("--umbral", type=float, default=0.5, help="%% de píxeles cambiados desde el que un salto es grande")
 ap.add_argument("--desde", type=float, default=0.0)
 ap.add_argument("--hasta", type=float, default=None)
 a = ap.parse_args()

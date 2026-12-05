@@ -442,6 +442,112 @@ ESCENAS_RENO = {
                                                                  _cam("general"), _ESTRELLA, _CONFE])],
 }
 
+# «¡A dormir, a dormir!» (día 11, Bombolín no tiene sueño): la rutina de la noche, con gestos. Lo que se canta se ve:
+# la luna, el bostezo de Koki (el koala), las tres estrellitas que aparecen en «una, dos y tres», la luz que baja en
+# el «¡clic!», la bañera, el cepillo, el pijama, las pantuflas, el cuento de Abu y el abrazo al peluche.
+_LUNA = dict(sp="moon", em="🌙", mode="sky", x=0.8, y=0.14, size=0.13)
+_TRES = [dict(sp="star", em="⭐", mode="sky", x=x, y=0.16, size=0.11, desde_palabra=p)
+         for x, p in ((0.3, 0), (0.5, 1), (0.7, 3))]  # «Una (0), dos (1) y tres (3)»
+_OSITO = dict(sp="teddy", em="🧸", mode="on", who="PIPO", at=(0.0, 0.55), w=0.5, detras=False)
+_CORA = dict(sp="heart", em="💛", mode="orbit", who="PIPO", n=3, size=0.06)
+
+
+def _coro_sueno(final=False):
+    """Las cuatro escenas del estribillo. final: todo en el cuarto con la luz más bajita (estribillo suave)."""
+    oscuro = [dict(mode="dark", alpha=70)] if final else []
+    luna = ("room", "PIPO TOTO LULA:happy ZUMBI G:Koala",
+            [_MU, *_pos(PIPO="centro", TOTO="izquierda", ZUMBI="juguetes", LULA="fondo", **{"G:Koala": "derecha"}),
+             _cam("ventana"), *oscuro]) if final else \
+        ("night", "PIPO TOTO LULA:happy ZUMBI G:Koala",
+         [_MU, *_pos(PIPO="frente", **{"G:Koala": "centro"}, LULA="izquierda", TOTO="derecha", ZUMBI="flores"),
+          _cam("general"), _LUNA])
+    return [
+        # «¡A dormir, a dormir, ya la luna está aquí!»
+        luna,
+        # «Un bostezo grande, ¡aaah!, y me estiro así»: Bombolín y Koki bostezan de cerca
+        ("room" if final else "night", "PIPO G:Koala",
+         [_MU, *_pos(PIPO="centro", **{"G:Koala": "frente"}), dict(_cam("general"), grupo=True), *oscuro]
+         + ([] if final else [_LUNA])),
+        # «Una, dos y tres estrellitas de sueño»: aparecen de a una
+        ("room" if final else "night", "PIPO LULA:happy ZUMBI TOTO",
+         [_MU, *_pos(PIPO="centro", LULA="izquierda", ZUMBI="derecha", TOTO="frente" if final else "flores"),
+          _cam("general"), *_TRES, *oscuro]),
+        # «¡clic!, la luz bajita, y a dormir»: en el cuarto, junto a la cama, con el osito; la luz baja
+        ("room", "PIPO TOTO LULA:calm", [_MU, *_pos(PIPO="centro", TOTO="izquierda", LULA="fondo"),
+                                         dict(_cam("general"), grupo=True), _OSITO,
+                                         dict(mode="dark", alpha=130 if final else 105)]),
+    ]
+
+
+ESCENAS_SUENO = {
+    "Chorus": _coro_sueno(),
+    "Chorus#2": _coro_sueno(),
+    "Verse 1": [
+        # «Agua tibia en la bañera, chap, chap, chap»
+        ("bath", "PIPO TOTO", [_MU, *_pos(PIPO="dentro_banera", TOTO="alfombra"), _cam("general"),
+                               dict(sp="bubble", em="🫧", mode="rise", n=10),
+                               dict(sp="duck", em="🦆", mode="ground", at="bañera_centro", alto=0.25)]),
+        # «cepillito en los dientes, chiki-chiki, ¡ya está!»
+        ("bath", "PIPO TOTO", [_MU, *_pos(PIPO="lavabo", TOTO="centro"), dict(_cam("general"), grupo=True), dict(_TB_P, detras=False),
+                               _TB_T, dict(mode="sparkle", who="PIPO")]),
+        # «Me pongo el pijama: un bracito, otro bracito»
+        ("room", "PIPO LULA:happy", [_MU, *_pos(PIPO="centro", LULA="izquierda"), dict(_cam("general"), grupo=True),
+                                     dict(sp="pajamas", em="👕", mode="on", who="PIPO", at=(0.0, 0.5), w=0.95, detras=False)]),
+        # «¡y los pies en las pantuflas, despacito!»
+        ("room", "PIPO ZUMBI", [_MU, *_pos(PIPO="centro", ZUMBI="derecha"), dict(_cam("general"), grupo=True),
+                                dict(sp="slippers", em="🩴", mode="ground", at=(0.0, 0.5), alto=0.25, mostrar=True)]),
+    ],
+    "Verse 2": [
+        # «Abu Tortu trae un cuento: había una vez…»
+        ("room", "ABU PIPO LULA:calm", [_MU, *_pos(ABU="centro", PIPO="izquierda", LULA="fondo"),
+                                        dict(_cam("general"), grupo=True),
+                                        dict(sp="book", em="📖", mode="on", who="ABU", at=(0.42, 0.5), w=0.5, detras=False)]),
+        # «el koala ya bosteza, ¡aaah!, y Toto también»
+        ("room", "TOTO G:Koala", [_MU, *_pos(TOTO="centro", **{"G:Koala": "frente"}), dict(_cam("general"), grupo=True),
+                                  dict(mode="dark", alpha=40)]),
+        # «Un abrazo a mi peluche, fuerte, fuerte, así»
+        ("room", "PIPO", [_MU, *_pos(PIPO="centro"), dict(_cam("general"), grupo=True), _OSITO, _CORA]),
+        # «y un besito de buenas noches para ti»
+        ("room", "ABU PIPO", [_MU, *_pos(ABU="centro", PIPO="derecha"), dict(_cam("general"), grupo=True), _OSITO,
+                              dict(sp="heart", em="💛", mode="orbit", who="ABU", n=3, size=0.06)]),
+    ],
+    "Bridge": [
+        # «¡Bostezamos! ¡Aaah!»
+        ("room", "PIPO TOTO ZUMBI G:Koala", [_MU, *_pos(PIPO="centro", TOTO="izquierda", ZUMBI="fondo",
+                                                        **{"G:Koala": "derecha"}), _cam("general")]),
+        # «¡Nos estiramos! ¡Uuuh!»
+        ("room", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="centro", TOTO="izquierda", ZUMBI="derecha",
+                                                           LULA="fondo"), _cam("general"),
+                                                dict(mode="sparkle", who="PIPO")]),
+        # «¡Abrazamos! ¡Mmmm!»
+        ("room", "PIPO TOTO LULA:happy", [_MU, *_pos(PIPO="centro", TOTO="izquierda", LULA="derecha"),
+                                          dict(_cam("general"), grupo=True), _OSITO, _CORA]),
+        # «¡Y apagamos la luz! ¡Clic!»
+        ("room", "PIPO TOTO LULA:calm ZUMBI ABU", [_MU, *_pos(PIPO="centro", TOTO="izquierda", LULA="fondo",
+                                                              ZUMBI="fondo", ABU="derecha"),
+                                                   _cam("general"), dict(mode="dark", alpha=120)]),
+    ],
+    "Final Chorus": _coro_sueno(final=True),
+    # «Buenas noches… shhh… a dormir»: Bombolín con el osito junto a la cama, luz bajita y la luna
+    "Outro": [("room", "PIPO", [_MU, *_pos(PIPO="centro"), dict(_cam("general"), grupo=True), _OSITO,
+                                dict(mode="dark", alpha=150), dict(sp="star", em="⭐", mode="rise", n=5)])],
+}
+
+# «¡Una estrella de sueño!» (día 11): estribillo corto que suena cada vez que juntan una estrella. Va en el guion
+# como ("SONG", "estrella"): todos festejan en el cuarto y una estrella grande brilla arriba.
+ESCENAS_ESTRELLA = {
+    "Chorus": [
+        ("room", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="centro", TOTO="izquierda", LULA="fondo",
+                                                              ZUMBI="fondo", ABU="derecha"), _cam("general"),
+                                                   dict(sp="star", em="⭐", mode="sky", x=0.5, y=0.17, size=0.17),
+                                                   dict(mode="sparkle", who="PIPO")]),
+        ("room", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="centro", TOTO="izquierda", LULA="fondo",
+                                                              ZUMBI="fondo", ABU="derecha"), _cam("general"),
+                                                   dict(sp="star", em="⭐", mode="sky", x=0.5, y=0.17, size=0.17),
+                                                   dict(sp="star", em="✨", mode="rise", n=8)]),
+    ],
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -455,6 +561,12 @@ SONGS = {
                    rotar=False, apertura=[("Chorus", 0)], letra=LETRA_CUMPLE),
     "reno": dict(escenas=ESCENAS_RENO, bpm=104, titulo="¡RESPIRA COMO UN GLOBITO!", nombre="Respira como un globito",
                  rotar=False, apertura=[("Chorus", 0)]),
+    # sin «apertura»: el archivo ya empieza con el estribillo (así también arranca con él dentro del programa)
+    "sueno": dict(escenas=ESCENAS_SUENO, bpm=108, titulo="¡A DORMIR, A DORMIR!", nombre="¡A dormir, a dormir!",
+                  rotar=False),
+    # estribillo corto de la misión (9 s): ("SONG", "estrella") en el guion
+    "estrella": dict(escenas=ESCENAS_ESTRELLA, bpm=108, titulo="¡UNA ESTRELLA DE SUEÑO!", nombre="¡Una estrella de sueño!",
+                     rotar=False),
 }
 
 
