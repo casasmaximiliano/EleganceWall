@@ -70,7 +70,7 @@ CHAR = {
                  feet={"foot"}, hip=None, mov={}, hundir_parpados=True, incl={"correr": 14.0},
                  amp={"caminar": (0.15, 0.13, 20), "correr": (0.25, 0.25, 34)}),
     "ABU": dict(pivot=(0.25, 0.25), front=None, face=P.HEAD["ABU"] | P.IRIS, face_c=None, sep_head=True,
-                feet={"leg", "foot", "toe"}, hip=0.45, quad=True, mov={}, drop={"cane", "leaf"},
+                feet={"leg", "foot", "toe"}, hip=0.45, quad=True, mov={}, drop={"cane", "leaf", "canearm", "canepaw"},
                 amp={"caminar": (0.1, 0.08, 14), "correr": (0.16, 0.14, 22)}),
     # Lula es una nube plana: girada quedaba finita y con la cara flotando. No se gira el cuerpo; la cara se desliza
     # hacia el costado sobre la superficie de la nube (cara_sobre="cloud")

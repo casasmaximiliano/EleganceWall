@@ -1978,6 +1978,12 @@ class Painter:
                     e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
                 dx, dy = it["at"]
                 rot = it.get("rot", 0)
+                if FACING.get(who) and who == "ABU" and not it.get("fijo"):
+                    # lo que lleva Abu va ADELANTE, del lado de la cabeza (antes quedaba en la cola): de fábrica
+                    # mira a la izquierda; espejada (_flip), a la derecha
+                    frente = 1 if self._flip.get(who) else -1
+                    if dx * frente < 0:
+                        dx, rot = -dx, -rot
                 if it.get("espejo"):  # mirando al otro lado (el soplido de Abu hacia la izquierda, donde tiene la cabeza)
                     e = e.transpose(Image.FLIP_LEFT_RIGHT)
                 # un objeto en la mano no atraviesa a otro personaje: si del lado pedido se mete en otro cuerpo,

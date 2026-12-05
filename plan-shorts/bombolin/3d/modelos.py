@@ -372,8 +372,15 @@ def abu(mouth_open, closed):
         sphere((x, -0.66, 1.25), (0.07, 0.03, 0.05), mat("cheek", (255, 150, 170), 0.6), name="cheek")
     mouth(-0.6, -0.74, 1.2, 0.2, mouth_open)
     torus((-0.48, -0.25, 1.02), 0.27, 0.08, mat("scarf", (190, 160, 235), 0.8), rot=(math.radians(10), math.radians(-25), 0), name="scarf")
-    cyl((1.25, -0.3, 0.75), 0.03, 1.5, mat("wood", (130, 85, 45), 0.7), name="cane")
-    leaf = sphere((1.25, -0.3, 1.55), (0.16, 0.04, 0.24), mat("leaf", (90, 190, 90), 0.5), name="leaf")
+    # el bastón va ADELANTE, junto a la pata delantera y agarrado con la patita (antes quedaba en la cola)
+    from mathutils import Vector
+    CX, CY = 0.08, -0.72
+    cyl((CX, CY, 0.75), 0.03, 1.5, mat("wood", (130, 85, 45), 0.7), name="cane")
+    leaf = sphere((CX, CY, 1.55), (0.16, 0.04, 0.24), mat("leaf", (90, 190, 90), 0.5), name="leaf")
+    a, b = Vector((-0.2, -0.42, 0.58)), Vector((CX - 0.02, CY + 0.02, 0.86))
+    d = b - a
+    cyl(tuple((a + b) / 2), 0.085, d.length, SK, rot=tuple(d.to_track_quat("Z", "Y").to_euler()), name="canearm")
+    sphere((CX - 0.01, CY - 0.01, 0.87), (0.12, 0.1, 0.1), SK, name="canepaw")
     camera_and_lights(sc, target=(0.2, 0, 0.85), dist=6.2, height=1.4, ortho=3.1)
     return sc
 

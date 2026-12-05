@@ -495,7 +495,7 @@ ESCENAS_SUENO = {
                                      dict(sp="pajamas", em="👕", mode="on", who="PIPO", at=(0.0, 0.5), w=0.95, detras=False)]),
         # «¡y los pies en las pantuflas, despacito!»
         ("cuarto_noche", "PIPO ZUMBI", [_MU, *_pos(PIPO="centro", ZUMBI="derecha"), dict(_cam("general"), grupo=True),
-                                dict(sp="slippers", em="🩴", mode="ground", at=(0.0, 0.5), alto=0.25, mostrar=True)]),
+                                dict(sp="slippers", em="🩴", mode="on", who="PIPO", at=(0.0, 0.93), w=0.8, mano=False, detras=False)]),
     ],
     "Verse 2": [
         # «Abu Tortu trae un cuento: había una vez…»

@@ -400,6 +400,10 @@ for it in STAGE11[13]:
 for it in STAGE11[16]:
     if it.get("sp") == "sock" and it.get("who") == "TOTO":
         it["at"] = (it["at"][0], 0.1)
+# (6/12) cada calcetín SOBRE su cuernito: los cuernitos están a -0,19 y +0,18 del centro de Toto, arriba de todo
+_cs = [it for it in STAGE11[16] if it.get("sp") == "sock" and it.get("who") == "TOTO"]
+for it, (x, r) in zip(_cs, ((-0.19, 12), (0.18, -12))):
+    it.update(at=(x, 0.05), rot=r, w=0.2, mano=False, detras=False)
 # Toto dormido con el osito: que nadie lo tape
 STAGE11[19] = [MU, NOCHE, dict(mode="cam", vista="izq", frm=0),
                *_cast(("TOTO", "puf"), ("PIPO", "izquierda"), ("LULA", "baul"), ("ZUMBI", "juguetes"),
