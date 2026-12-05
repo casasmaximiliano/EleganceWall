@@ -73,3 +73,23 @@ Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenid
 ## 7. Comentarios
 - Responder todos los comentarios de espectadores en las primeras 24 h.
 - Si un comentario dio pie a un video, se responde con el nombre de ese video.
+
+## 8. Lo que aprendimos de otros canales de finanzas (5/12/2026)
+Capturas de 7 canales chicos o medianos en español y prueba del autocompletado desde el celular.
+- **El que funciona (Finanzas Simplificadas):** un solo personaje ilustrado y siempre igual, escenas cálidas (living, luz de tarde, plantas), listas con número en el título ("12 reglas minimalistas…", "10 hábitos…") y una identidad aspiracional ("minimalista", "japonés", "en silencio", "discretamente ricas"). Duran 15–27 min. Sus éxitos: 386 k, 217 k, 95 k, 84 k y 76 k vistas.
+  - **Miniatura:** personaje grande con una emoción, 2 líneas de texto (blanco y amarillo o verde con borde oscuro) y antes/después (caos → orden) en la misma imagen, con fondo claro y cálido.
+- **Lo que no funciona:**
+  - Humanos realistas hechos con IA (Valito, Fredy, Sin vueltas, USA): casi siempre menos de 100 vistas.
+  - Miniaturas oscuras y cargadas, con 6 elementos.
+  - Temas genéricos ("cómo hacerte rico").
+  - Videos de 2–3 minutos.
+- **Noticias con miedo (Finanzas Cerca):** a veces explotan (burbuja de IA, 14 k), pero son irregulares y quedan fuera de nuestro nicho.
+- **Autocompletado:**
+  - "envío gratis…" sugiere tiendas (Mercado Libre, Shein, Temu, Tienda Nube), no "conviene".
+  - "cuánto gasto en delivery" no aparece; lo que se busca es "cuánto se gana como delivery".
+  - Nuestros largos se descubren desde Inicio (74 %), no desde el buscador. La prueba B pesa menos: puede reemplazarse por un video atípico de un canal parecido (prueba A).
+- **Qué aplicamos:**
+  - Títulos de largos en formato lista con número y beneficio tranquilo, dentro de nuestro nicho (por ejemplo, "9 gastos que la gente que siempre tiene plata no hace").
+  - Miniaturas con fondo claro y cálido y antes/después.
+  - Probar largos de 12–15 min con estructura de lista.
+  - Sin copiar personajes, frases ni diseños de otros canales.
