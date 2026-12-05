@@ -144,9 +144,33 @@
   ]
  },
  "short_e04_youtube_paga": "/_blob/cbe13d5b90b0f513a59a108e28a4822b",
- "short_120": "/_blob/12fb35477c3db267a36a557f56eeb34c",
+ "short_120": "/_blob/8961404a8bb901dc70c47486eb21ee84",
  "short_121": "/_blob/84ac6bba108d0d0ed8d0c14ef47008cd",
- "short_122": "/_blob/cc3dbd4f4d0753b7ef39420225dc28f8",
- "short_123": "/_blob/554a9f8f14349ea9084e86fa1a6d6996",
- "short_124": "/_blob/a02c456286160bbc7e34f727b1f45233"
+ "short_122": "/_blob/089034d75b7603e9b1507bc124344720",
+ "short_123": "/_blob/13d7339e3e7dd199a0defae0e12678be",
+ "short_124": "/_blob/fc655180c54299b51fed77d2b958093e",
+ "largo_e05_envio_gratis": {
+  "archivo": "Envio_gratis_cuanto_te_cuesta_de_verdad.mp4",
+  "bytes": 131541536,
+  "partes": [
+   "/_blob/f9da0db19a4e2f49ee868c3fea9096d7",
+   "/_blob/dff84efc071c54ee90d6e06ec3ef3fb1",
+   "/_blob/a5e1f66b20677b0e8122d1ac814e7261",
+   "/_blob/200a1592fe0471e6c633fd0cf983d329",
+   "/_blob/963161eb79e013fcf9a274ff6cefc15f",
+   "/_blob/3ad991bf22d3fde7d0738591fa30893b",
+   "/_blob/2f569314fb1809317aafe38a00ff9e43",
+   "/_blob/00ba8c8102b9af53fc30bc522febb372",
+   "/_blob/3b96bf32ee7a59946a51dfb8305fb77e"
+  ]
+ },
+ "short_e05_envio_gratis": "/_blob/79a78157abc2886be68076e6eef26851",
+ "short_125": "/_blob/8b734241e864e88c3a396aafb021c271",
+ "short_126": "/_blob/b82afcea11db7fd64429083d725b5da3",
+ "short_127": "/_blob/a1d0e1848c062cc678fa3ea901148c49",
+ "short_128": "/_blob/501b90db1bf6d23bacdd6f4983564f32",
+ "short_129": "/_blob/a67fb8940ed49c7a2ec2a509674c5a58",
+ "short_130": "/_blob/4e9b2c881662cc111df6f8e984919e97",
+ "short_131": "/_blob/ca51b99dd260f26f6684fe8ae4379b6f",
+ "short_132": "/_blob/d9c53556e7a3586a7373647623d31724"
 }
