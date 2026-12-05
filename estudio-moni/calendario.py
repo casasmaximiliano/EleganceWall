@@ -85,11 +85,12 @@ DIA = {3: {"13:00": 102, "19:00": 63, "22:00": 88},                     # 28/11 
        4: {"13:00": 60, "19:00": 104, "22:00": 113},                    # 29/11: Cristiano reemplaza al Mito de las 22
        5: {"12:00": 54, "16:00": 119, "19:00": 112, "22:00": 114},      # 30/11: 2x1 · hábitos · Taylor · MrBeast (el GTA VI largo sale a las 18)
        6: {"13:00": 106, "21:00": 110},                                  # 1/12: (9 h: explicativo "imprimir plata") · Kodak v2 · (17 h: Short del largo) · chofer 3D
-       7: {"09:00": 116, "13:00": 117, "21:00": 24},
+       7: {"09:00": 116, "13:00": 117, "21:00": 24},                     # 2/12: tachado · pan · (17 h: Short del largo) · gimnasio 3D
        8: {"09:00": 57, "13:00": 5, "21:00": 108},                       # 3/12 (publicado)
        # Desde el 4/12, horarios según la actividad del público (Ask Studio): 13, 19:30 y 21:30; fines de semana el primero a las 14.
-       9: {"09:00": 21, "13:00": 7, "19:30": 120, "21:30": 121},         # 4/12: delivery $14 · Messi en una hora (tanda 3)
-       10: {"14:00": 122, "19:30": 123, "21:30": 124}}                   # 5/12: suscripción · chocolate de la caja · gaseosa                     # 2/12: tachado · pan · (17 h: Short del largo) · gimnasio 3D
+       9: {"09:00": 21, "13:00": 7, "21:30": 121},                       # 4/12: Messi en una hora (el de las 19:30 no se subió: pasa al 6/12)
+       10: {"14:00": 122, "19:30": 123, "21:30": 124},                   # 5/12: suscripción · chocolate de la caja · gaseosa
+       11: {"14:00": 120, "19:30": 10, "21:30": 115}}                    # 6/12: la hamburguesa de $14 (movida del 4/12)
 # Desde el 1/12 (48 % del público es de Argentina): 9, 13 y 21 h AR + el Short del video largo a las 17 y el largo a las 18.
 SLOTS_D = ["09:00", "13:00", "21:00"]
 usados = {n for v in DIA.values() for n in v.values()}
