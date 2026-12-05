@@ -45,7 +45,7 @@ REGLAS = [
     (_W + r"(me escondo|se esconde|se esconden|nos escondemos|se escondió|me escondí|escondid[oa]s?|"
      r"escondiéndo(me|se))" + _E, "?", {"esconderse"}, "se esconde"),
     (_W + r"(tiemblo|tiembla|tiemblan|temblamos|temblando|tiritando|tirito)" + _E, "?", {"temblar"}, "tiembla"),
-    (_W + r"(me caigo|se cae|se caen|me caí|se cayó|se cayeron|nos caímos|resbalo|resbala|resbaló|resbalé|"
+    (_W + r"(me caigo|se cae|se caen|me caí|se cayó|se cayeron|nos caímos|resbalo|resbalé|"
      r"me resbalo|se resbala|me resbalé|se resbaló|resbalando|cayéndo(me|se))" + _E, "?", {"caer"}, "se cae"),
     (_W + r"(salto|salta|saltan|saltamos|saltó|salté|saltando|boing)" + _E, "?", {"saltar_alto"}, "salta"),
     (_W + r"(corro|corre|corren|corremos|corrió|corrí|corriendo)" + _E, "?", {"correr"}, "corre"),
@@ -90,12 +90,13 @@ def exigencias(texto):
         low = parte.lower()
         for rx, per, ok, txt in _RE:
             for m in rx.finditer(low):
-                if re.search(_W + r"(no|ni|nunca)\s+(me\s+|se\s+|nos\s+)?$", low[:m.start()]):
-                    continue  # negación: no exige
-                if m.group(0) in ("salto", "camino", "giro", "abrazo") and re.search(r"(un|el|otro|ese|este|mi)\s+$",
-                                                                                     low[:m.start()]):
-                    if m.group(0) != "abrazo":
-                        continue  # sustantivo: «el camino», «un salto»
+                if re.search(_W + r"(no|ni|nunca|casi|estaba|estaban|estabas)\s+(me\s+|se\s+|nos\s+)?$", low[:m.start()]):
+                    continue  # negación, «casi» o lo que pasaba antes: no exige
+                if m.group(0) in ("salto", "camino", "giro", "abrazo", "bostezo", "abracito", "abrazote") and \
+                        re.search(_W + r"(un|una|el|la|otro|ese|este|mi|tu|su|con|de|del|gran)\s+$", low[:m.start()]):
+                    continue  # sustantivo: «el camino», «un salto», «fue un bostezo», «cuento con abrazo»
+                if re.search(_W + r"(que|si|cuando)\s+$", low[:m.start()]):
+                    continue  # relativa o condicional: «plantitas que se esconden», «si se esconde la luna»
                 out.append((ok, m.group(0), per if per != "?" else _persona(m.group(0), low)))
     vistos, uno = set(), []
     for ok, d, p in out:  # una sola vez cada acción por persona («¡Boing, boing, boing!» es un salto)
@@ -141,11 +142,11 @@ def cubre(stage, mundo, race, k, who, ok):
 def revisar(segs):
     """Mensajes de error de las frases que describen una acción que nadie hace."""
     errores = []
-    for sg in segs:
+    for si, sg in enumerate(segs):
         if sg.get("kind") != "scene" or sg.get("clip") or sg.get("dance"):
             continue
         quienes = list(sg.get("chars", [])) + ["G:" + g for g in sg.get("guests", [])]
-        key = sg.get("key")
+        key = sg.get("key") or sg.get("_clave") or f"n.º {si}"
         for k, (sp, txt) in enumerate(sg.get("lines", [])):
             if txt in ("♪",):
                 continue
@@ -169,7 +170,10 @@ if __name__ == "__main__":
     import programa as P
     for d in sys.argv[1:]:
         n = int(d)  # (sin voces: alcanza con el guion y la puesta en escena)
-        segs = [P.scene_seg(sc, (n, i)) for i, sc in enumerate(P.story(n)) if sc[0] != "SONG"]
+        segs = []
+        for i, sc in enumerate(P.story(n)):
+            if sc[0] != "SONG":
+                segs.append(dict(P.scene_seg(sc, (n, i)), _clave=(n, i)))
         er = revisar(segs)
         print(f"== Día {d}: {len(er)} frases con acciones que no se ven")
         for e in er:
