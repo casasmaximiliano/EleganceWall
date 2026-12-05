@@ -67,7 +67,7 @@ CHAR = {
                  feet={"shoe", "lace"}, hip=None, mov={"arm": "arm", "tail": "tail"},
                  amp={"caminar": (0.13, 0.12, 22), "correr": (0.22, 0.24, 38)}),
     "TOTO": dict(pivot=(0, 0), front=-90, cara={"perfil": 60.0}, face=FACE_EYES | FACE_MOUTH | {"horn"}, face_c=(0, 0),
-                 feet={"foot"}, hip=None, mov={}, hundir_parpados=True, incl={"correr": 14.0},
+                 feet={"foot"}, hip=None, mov={}, hundir_parpados=True, drop={"sock"}, incl={"correr": 14.0},
                  amp={"caminar": (0.15, 0.13, 20), "correr": (0.25, 0.25, 34)}),
     "ABU": dict(pivot=(0.25, 0.25), front=None, face=P.HEAD["ABU"] | P.IRIS, face_c=None, sep_head=True,
                 feet={"leg", "foot", "toe"}, hip=0.45, quad=True, mov={}, drop={"cane", "leaf", "canearm", "canepaw"},
