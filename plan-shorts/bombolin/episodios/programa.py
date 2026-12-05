@@ -261,7 +261,7 @@ def lib_short(n):
 
 
 def n_shorts(n):
-    return len(SHORTS[n]) + 1
+    return len(SHORTS[n]) + 1 if n in SHORTS else 0
 
 
 def build_short(n, k, vdir, cache):
