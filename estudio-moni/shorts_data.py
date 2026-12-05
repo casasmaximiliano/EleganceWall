@@ -1405,10 +1405,88 @@ explora("el día a día", "La gaseosa de las 5 me cuesta $600 al año 🥤",
  "Ejemplo ilustrativo: 2,30 × 5 × 52 = USD 598 al año; × 10 = USD 5.980 (sin inflación ni intereses).",
  "Oficina con un escritorio y una heladerita, Botellín, una botella de gaseosa con cara, Moni con una calculadora")
 
-assert len(S) == 124, len(S)
+explora('el día a día', 'Era gratis por 7 días. Ya van 11 meses 📱',
+ 'Una prueba gratis que se renueva sola: si no la cancelás, la pagás todos los meses. Ejemplo ilustrativo.',
+ '#suscripciones #gastoshormiga #ahorro #moni',
+ 'Celulín con un cartel de PRUEBA GRATIS: “Siete días gratis, ¿qué podés perder?”',
+ ['Moni: ¡Era gratis por siete días… y ya van once meses!', 'Celulín: Te avisé… en la letra chica.', 'Moni: Nueve noventa y nueve por mes, todos los meses.', 'Moni: Once meses: ciento nueve dólares por algo que no uso.', 'Celulín: Pero la primera semana fue gratis.', 'Moni: Alarma en el celular: un día antes de que termine la prueba.', 'Celulín: ¿Siete días gratis? ¿Qué podés perder?'],
+ 'Ejemplo ilustrativo: 9,99 × 11 = USD 109,89.',
+ 'Living de noche con el sillón y la tele, Celulín, un celular con cara, Moni con el resumen de la tarjeta')
+explora('trucos de precios', 'Mismo precio, menos papas 🥔',
+ 'Cuando el paquete se achica y el precio no, pagás más por cada gramo. Se llama reduflación. Ejemplo ilustrativo.',
+ '#reduflacion #precios #supermercado #ahorro #moni',
+ 'Snacky inflado, con el paquete medio vacío: “Mismo precio, mismo paquete… casi”',
+ ['Moni: ¡Mismo precio… y el paquete viene con menos papas!', 'Snacky: Mismo paquete, mismo color, mismo precio.', 'Moni: Antes quinientos gramos. Ahora cuatrocientos cincuenta.', 'Moni: Por cada gramo, estás pagando un once por ciento más.', 'Snacky: Nadie mira los gramos…', 'Moni: Por eso: mirá el precio por kilo, no el del paquete.', 'Snacky: ¿Seguro que antes venía más?'],
+ 'Ejemplo ilustrativo: 500 / 450 = 1,111 → 11 % más caro por gramo con el mismo precio. El fenómeno se conoce como reduflación (shrinkflation).',
+ 'Supermercado, Snacky, una bolsa de papas con cara, Moni con una calculadora')
+explora('el día a día', 'Me agrandaron el combo por $1… 156 veces 🍟',
+ 'Un dólar más por agrandar parece nada. Tres veces por semana, todo el año, son 156 dólares. Ejemplo ilustrativo.',
+ '#comidarapida #gastoshormiga #ahorro #moni',
+ 'Delivy con papas gigantes: “¿Te lo agrando por un dólar?”',
+ ['Moni: ¡Gasté ciento cincuenta y seis dólares en agrandar combos!', 'Delivy: ¡Pero era un dólar nomás!', 'Moni: Un dólar, tres veces por semana.', 'Moni: Cincuenta y dos semanas: ciento cincuenta y seis.', 'Delivy: ¡Pero te llevaste más papas!', 'Moni: Papas que no me iba a terminar.', 'Delivy: ¿Te lo agrando?'],
+ 'Ejemplo ilustrativo: 1 × 3 × 52 = USD 156 por año.',
+ 'Mostrador de comida rápida, Delivy, una bolsa de comida rápida con cara, Moni con una calculadora')
+explora('la plata de las marcas', "McDonald's factura $808 por segundo 🍔",
+ "Con los ingresos de 2023, McDonald's facturó unos 808 dólares por segundo. Y el 60 % le llegó de las franquicias.",
+ '#mcdonalds #negocios #dinero #moni',
+ 'Delivy con un reloj: “Contá hasta tres… ya facturó dos mil”',
+ ["Delivy: ¡Contá hasta tres… y McDonald's ya facturó dos mil dólares!", 'Moni: En 2023 facturó veinticinco mil cuatrocientos millones.', 'Moni: Dividido por los segundos del año: unos ochocientos ocho dólares por segundo.', 'Delivy: ¿Todo en hamburguesas?', 'Moni: No: el sesenta por ciento le llega de las franquicias. Alquiler y regalías.', 'Delivy: O sea que mientras vos comés… cobra el alquiler.', 'Moni: Etiquetá al que va todas las semanas.'],
+ "McDonald's, Form 10-K 2023 (SEC): ingresos totales USD 25.494 M; ingresos de franquicias USD 15.436 M (60,5 %). 25.494.000.000 / 31.536.000 s = USD 808 por segundo. Son ingresos, no ganancia.",
+ 'Mostrador de comida rápida, Delivy, una bolsa de papel con cara, Moni con una calculadora')
+explora('el día a día', 'El café de cápsula me cuesta $400 más por año ☕',
+ 'Una cápsula puede costar varias veces más que una taza de café de filtro. Con dos por día, la diferencia es grande. Ejemplo ilustrativo.',
+ '#cafe #gastoshormiga #ahorro #moni',
+ 'Cafecito con una cápsula brillante: “Es más práctico, ¿no?”',
+ ['Moni: ¡Mi cafetera de cápsulas me sale cuatrocientos dólares más por año!', 'Cafecito: ¡Pero soy tan práctico!', 'Moni: La cápsula, setenta centavos. La taza de filtro, quince.', 'Moni: Dos por día, todo el año: cuatrocientos uno de diferencia.', 'Cafecito: Bueno… el filtro hay que lavarlo.', 'Moni: Cuatrocientos dólares por no lavar un filtro.', 'Cafecito: ¿Uno más, rapidito?'],
+ 'Ejemplo ilustrativo: (0,70 − 0,15) × 2 × 365 = USD 401,50 por año.',
+ 'Cocina de casa con una cafetera, Cafecito, una taza con cara, Moni con una calculadora')
+explora('trucos de precios', 'El envase chico me cobra 50 % más 🧴',
+ 'El envase chico parece más barato, pero por litro puede costar mucho más. Ejemplo ilustrativo.',
+ '#supermercado #precios #ahorro #moni',
+ 'Carrito con un shampoo chiquito: “Llevá el chico, que es más barato”',
+ ['Moni: ¡El shampoo chico me estaba cobrando cincuenta por ciento más!', 'Carrito: ¡Pero cuesta cuatro dólares nomás!', 'Moni: Doscientos mililitros: veinte dólares el litro.', 'Moni: El de setecientos cincuenta sale diez: trece con treinta el litro.', 'Carrito: Pero el chico entra en la mochila.', 'Moni: Mirá el precio por litro. Casi siempre está en la etiqueta, chiquito.', 'Carrito: ¿Llevamos el chico?'],
+ 'Ejemplo ilustrativo: 4 / 0,2 = USD 20 por litro; 10 / 0,75 = USD 13,33 por litro; 20 / 13,33 = 1,5 → 50 % más caro.',
+ 'Supermercado, Carrito, un carrito de compras con cara, Moni con un shampoo')
+explora('el día a día', 'Junté puntos un año y me alcanzó para $60 💳',
+ 'Los puntos de la tarjeta suelen devolver muy poco de lo que gastás. Si encima pagás mantenimiento, perdés. Ejemplo ilustrativo.',
+ '#tarjetadecredito #puntos #ahorro #moni',
+ 'Tarjetín con una lluvia de puntitos: “¡Sumaste doce mil puntos!”',
+ ['Moni: ¡Junté puntos todo un año y me alcanzó para sesenta dólares!', 'Tarjetín: ¡Pero sumaste doce mil puntos!', 'Moni: Gasté mil por mes. Un punto por dólar, y mil puntos valen cinco.', 'Moni: Me devolviste medio por ciento de lo que gasté.', 'Tarjetín: Bueno… el mantenimiento es ocho por mes.', 'Moni: Noventa y seis por año. Perdí treinta y seis por juntar puntos.', 'Tarjetín: ¡Sumaste doce mil puntos!'],
+ 'Ejemplo ilustrativo: 1.000 × 12 = 12.000 puntos; 12.000 / 1.000 × 5 = USD 60 (0,5 %); mantenimiento 8 × 12 = USD 96; 96 − 60 = USD 36.',
+ 'Living con una mesa, Tarjetín, una tarjeta de crédito con cara, Moni con el resumen')
+explora('trucos de precios', 'La impresora salió $60. La tinta, $210 por año 🖨️',
+ 'La impresora barata se paga con los cartuchos. Ejemplo ilustrativo del modelo de "la máquina barata y el repuesto caro".',
+ '#precios #compras #ahorro #moni',
+ 'Ofertín con una impresora en oferta: “¡Sesenta dólares! ¡Regalada!”',
+ ['Moni: ¡La impresora me salió sesenta… y la tinta, doscientos diez por año!', 'Ofertín: ¡Pero la impresora estaba regalada!', 'Moni: Un cartucho de treinta y cinco cada dos meses.', 'Moni: Seis por año: doscientos diez. Más de tres veces la impresora.', 'Ofertín: Es que el negocio no es la impresora…', 'Moni: Antes de comprar, mirá cuánto cuesta el repuesto.', 'Ofertín: ¡Sesenta dólares! ¡Regalada!'],
+ 'Ejemplo ilustrativo: 35 × 6 = USD 210 por año; 210 / 60 = 3,5.',
+ 'Oficina con un escritorio, Ofertín, una etiqueta de precio con cara, Moni con un cartucho')
+explora('trucos de precios', '“Solo por hoy”… todos los días ⏳',
+ 'En un control a 399 tiendas online, la Unión Europea encontró 42 con contadores de oferta falsos.',
+ '#ofertas #compras #blackfriday #moni',
+ 'Ofertín con un reloj de arena: “¡Quedan diez minutos!”',
+ ['Moni: ¡La oferta terminaba en diez minutos… y al otro día seguía!', 'Ofertín: ¡Apurate, que se termina!', 'Moni: La Unión Europea revisó trescientas noventa y nueve tiendas online.', 'Moni: Cuarenta y dos tenían contadores de oferta falsos.', 'Ofertín: El apuro vende…', 'Moni: Si te apuran, esperá un día. Si era de verdad, la oferta sigue.', 'Ofertín: ¡Quedan diez minutos!'],
+ 'Comisión Europea, control de patrones oscuros en tiendas online (comunicado del 30/1/2023): de 399 tiendas revisadas, 148 usaban al menos una práctica manipuladora y 42 tenían contadores falsos.',
+ 'Living con una compu, Ofertín, una etiqueta de precio con cara y un reloj de arena, Moni con el celular')
+explora('el día a día', 'La pantalla me pidió 20 % de propina por un café 🧾',
+ 'Cada vez más lugares sugieren propina en la pantalla de pago. En EE.UU., el 72 % dice que hoy se espera en más lugares que hace cinco años.',
+ '#propina #gastoshormiga #ahorro #moni',
+ 'Cajero con una pantalla de 20 %, 25 %, 30 %: “¿Cuánto querés dejar?”',
+ ['Moni: ¡La pantalla me pidió veinte por ciento de propina… por un café para llevar!', 'Cajero: Veinte, veinticinco o treinta. ¿Cuál tocás?', 'Moni: Un café de cuatro: ochenta centavos más.', 'Moni: Todos los días de trabajo, un año: doscientos once dólares.', 'Cajero: No sos el único: en Estados Unidos, el setenta y dos por ciento dice que hoy te la piden en más lugares.', 'Moni: Dejá propina cuando quieras… no porque te apuró la pantalla.', 'Cajero: ¿Veinte, veinticinco o treinta?'],
+ 'Pew Research Center, "Tipping Culture in America" (9/11/2023, 11.945 adultos de EE.UU.): el 72 % dice que hoy se espera propina en más lugares que hace cinco años. Ejemplo ilustrativo: 4 × 20 % = 0,80; 0,80 × 22 × 12 = USD 211.',
+ 'Cafetería con mostrador, Cajero, una caja registradora con cara, Moni con un café')
+explora('el día a día', 'Pagué $80 de garantía por una tele de $500 📺',
+ 'La garantía extendida puede costar una parte grande del precio. Antes de pagarla, fijate qué ya te cubre. Ejemplo ilustrativo.',
+ '#compras #garantia #ahorro #moni',
+ 'Ofertín con un papel de GARANTÍA: “Por las dudas, ¿no?”',
+ ['Moni: ¡Pagué ochenta dólares de garantía por una tele de quinientos!', 'Ofertín: ¡Por las dudas! ¿Y si se rompe?', 'Moni: Es el dieciséis por ciento de lo que pagué.', 'Moni: Y el primer año ya lo cubre la garantía del fabricante.', 'Ofertín: Bueno… pero es tranquilidad.', 'Moni: Antes de pagarla, fijate qué te cubre el fabricante y tu tarjeta.', 'Ofertín: ¿Le agregamos la garantía?'],
+ 'Ejemplo ilustrativo: 80 / 500 = 16 %. La garantía de fábrica y la cobertura varían según el país, el producto y el vendedor.',
+ 'Living con una tele grande, Ofertín, una etiqueta de precio con cara, Moni con un papel')
+
+assert len(S) == 135, len(S)
 EXPLORACION = list(range(101, 113))
 NUEVOS_2 = list(range(113, 120))
-NUEVOS_3 = list(range(120, 125))  # tanda con las reglas de diciembre (ver references/estrategia.md)
+NUEVOS_3 = list(range(120, 136))  # tanda con las reglas de diciembre (ver references/estrategia.md)
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 

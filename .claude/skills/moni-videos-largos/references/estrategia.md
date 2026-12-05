@@ -43,11 +43,19 @@ Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenid
 - **Pantalla final:** 6 s (mínimo de YouTube: 5 s).
 - **Títulos:** que se encuentren buscando y que planteen el problema; nada de títulos de "curso" ("el plan de Moni").
 
+### Formato decidido (5/12/2026, con datos)
+- **Video largo = explicativo + Moni 2D.** Base de placas con datos (rápida de producir, 4 por semana). Moni (PNG de `explica/poses/`, mismos personajes que los Shorts) presenta cada capítulo y aparece en escenas ilustradas (`tipo="moni"`, con `pose`, `texto`, `sub` y `otro`) cada 60–90 s. Las poses se regeneran con `node explica/mk_poses.js`.
+- **El 3D completo queda para piezas especiales:** es demasiado caro para 4 videos por semana y no rindió más (cafecito 3D: 1,1 % de CTR).
+- **Datos que respaldan la decisión:**
+  - "Cuánto paga YouTube" (explicativo, miniatura ilustrada con montos ocultos): **3,9 % de CTR**, 2:14 de duración promedio (25,7 %), 72 vistas en 2 días, 74 % desde Inicio.
+  - GTA 6 (placa oscura con texto): 0,6 % de CTR y 2:46 (34 %).
+  - La miniatura ilustrada, que se entiende sola, fue lo que más movió la aguja.
+
 ## 5. Miniaturas (largos)
 - **Prueba del segundo:** alguien que no conoce el canal ni ve el título tiene que poder decir de qué trata en 1 segundo.
 - **Siempre lleva:**
   - El **objeto reconocible** del tema (moto de delivery, carrito, tarjeta, ticket).
-  - **Moni en 3D con una emoción clara.**
+  - **Moni con una emoción clara:** la pose 2D de `explica/poses/` o la 3D.
   - **Como mucho 3 palabras.**
   - **Una sola idea:** nada de 6 textos como en MrBeast.
 - **Mostrar el problema, no la respuesta:** la cifra final va oculta ("$ ???") o no va.

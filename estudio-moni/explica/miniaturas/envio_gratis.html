@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@800;900&display=swap">
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#10213A}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em}
+#h1{left:46px;top:30px;font-size:92px;color:#fff;-webkit-text-stroke:9px #081426;paint-order:stroke fill}
+#h2{left:40px;top:112px;font-size:170px;color:#FFD54A;-webkit-text-stroke:10px #081426;paint-order:stroke fill;
+  text-shadow:0 3px 0 #c98a00,0 6px 0 #a86a00,0 10px 0 #7a4600,0 18px 34px rgba(0,0,0,.6)}
+img{position:absolute;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+#moni{left:40px;top:330px;width:400px;transform:rotate(-4deg)}
+#cart{left:760px;top:250px;width:500px}
+#tag{position:absolute;left:640px;top:520px;transform:rotate(-12deg);font:800 58px "Bricolage Grotesque";color:#1a0508;background:#FF6B5E;padding:6px 24px 10px;border-radius:14px;border:5px solid #1a0508;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+</style></head><body>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="bg" cx=".72" cy=".55" r=".85"><stop offset="0" stop-color="#28507E"/><stop offset=".6" stop-color="#14294A"/><stop offset="1" stop-color="#0A1528"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD54A" stop-opacity=".4"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B98A"/><stop offset="1" stop-color="#B9814E"/></linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".05" stroke-width="2"><path id="rays"/></g>
+  <ellipse cx="960" cy="470" rx="380" ry="260" fill="url(#glow)"/>
+  <!-- productos que desbordan del carrito -->
+  <g id="items"></g>
+  <!-- caja "GRATIS" con moño, rajada -->
+  <g transform="translate(520,380) rotate(6)">
+    <rect x="0" y="40" width="230" height="190" rx="10" fill="url(#box)" stroke="#5a3415" stroke-width="5"/>
+    <rect x="-10" y="20" width="250" height="50" rx="8" fill="#D9A06A" stroke="#5a3415" stroke-width="5"/>
+    <rect x="100" y="20" width="30" height="210" fill="#E5426A"/>
+    <path d="M115,20 C70,-40 30,0 115,20 C200,0 160,-40 115,20Z" fill="#E5426A" stroke="#8a1430" stroke-width="4"/>
+    <rect x="20" y="110" width="190" height="64" rx="10" fill="#fff"/>
+    <text x="115" y="158" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="50" fill="#1F8A4C">GRATIS</text>
+    <path d="M40,230 L70,190 L60,160 L95,130 L85,100" fill="none" stroke="#2a1406" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
+<div class="t" id="h1">ENVÍO</div>
+<div class="t" id="h2">¿GRATIS?</div>
+<img id="moni" src="../poses/moni_think.png">
+<img id="cart" src="../poses/cart_sly.png">
+<div id="tag">$ ???</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e };
+let d = ''; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; d += `M960,470 L${960 + Math.cos(a) * 1300},${470 + Math.sin(a) * 1300} ` } document.getElementById('rays').setAttribute('d', d);
+// paquetes y bolsitas apilados arriba del carrito (formas genéricas)
+const items = document.getElementById('items'), cols = ['#E5426A', '#2F9BE0', '#3DAE6A', '#F08A24', '#7B4FD1', '#F7BC2B'];
+[[950, 440, 100, 80, -8], [1040, 410, 90, 110, 6], [1120, 440, 100, 70, -4], [990, 370, 80, 66, 12], [1080, 360, 80, 60, -14], [1030, 320, 70, 56, 4]]
+  .forEach(([x, y, w, h, r], i) => { const g = el('g', {transform: `translate(${x},${y}) rotate(${r})`}, items);
+    el('rect', {x: -w / 2, y: -h / 2, width: w, height: h, rx: 8, fill: cols[i], stroke: 'rgba(0,0,0,.35)', 'stroke-width': 3}, g);
+    el('rect', {x: -w / 2 + 8, y: -6, width: w - 16, height: 12, rx: 4, fill: '#fff', opacity: .7}, g) });
+</script></body></html>

@@ -302,6 +302,36 @@ def sidekick(short):
             return kind
     return "centavito"
 
+NUMW = re.compile(r"\d|\b(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci\w+|veint\w+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\w+cientos?|mil|millones|millón)\b", re.I)
+def num_time(text, audio):
+    """Segundo (dentro de la línea) en que la voz empieza a decir el primer número: ahí aterriza el contador."""
+    m = NUMW.search(text)
+    return round(audio * m.start() / max(1, len(text)), 3) if m else None
+
+def kaching(amp=0.16):
+    """Caja registradora: golpe metálico + campanita doble."""
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    bell = (np.sin(2 * np.pi * 2093 * t) + 0.6 * np.sin(2 * np.pi * 3136 * t)) * np.exp(-t * 7)
+    bell2 = np.zeros(n); k = int(0.07 * SR); bell2[k:] = bell[: n - k] * 0.8
+    clank = np.random.default_rng(3).standard_normal(n) * np.exp(-t * 60) * 0.5
+    return ((bell + bell2 + clank) * amp / 2.4).astype(np.float32)
+
+def alert(amp=0.12):
+    """Dos pitidos cortos: Moni frena la excusa."""
+    out = np.zeros(int(0.34 * SR), np.float32)
+    for st in (0.0, 0.17):
+        n = int(0.11 * SR); t = np.arange(n) / SR
+        b = np.sign(np.sin(2 * np.pi * 988 * t)) * env(n, 0.003, 0.03) * amp
+        a = int(st * SR); out[a:a + n] += b.astype(np.float32)
+    return out
+
+def deflate(amp=0.14):
+    """Globo que se desinfla: barrido descendente con temblor (el enemigo queda expuesto)."""
+    n = int(0.9 * SR); t = np.arange(n) / SR
+    f = 620 * np.exp(-t * 1.9); ph = 2 * np.pi * np.cumsum(f) / SR
+    w = np.sin(ph) * (1 + 0.35 * np.sin(2 * np.pi * 18 * t)) * np.exp(-t * 1.2)
+    return (w * amp).astype(np.float32)
+
 def build(short):
     n = short["n"]; fmt = short["fmt"]; guion = short["guion"]
     kinds = actor_kinds(guion) or [sidekick(short)]
@@ -321,6 +351,7 @@ def build(short):
             t += 0.15  # respiro antes del dato fuerte
             scenes[-1]["dur"] = round(scenes[-1]["dur"] + 0.15, 3)
         scenes.append(dict(start=round(t, 3), dur=round(dur, 3), audio=round(ad, 3), speaker=speaker,
+                           numt=num_time(text, ad) if panel and re.search(r"\d", panel["big"]) else None,
                            kind=VOICES[speaker][3], text=text, panel=panel,
                            ex=expressions(i, len(guion), speaker, text, kinds, panel and panel["big"])))
         voice_clips.append((t, clip))
@@ -334,13 +365,22 @@ def build(short):
     # efectos
     if fmt == "novela":
         mix_at(track, thump(98, 0.5), 0.0); mix_at(track, thump(82, 0.45), 0.42)
+    def money(sc):
+        m = re.search(r"\d[\d.]*", (sc["panel"] or {}).get("big", "").replace(",", ""))
+        return float(m.group().replace(".", "")) if m else 0
+    big_i = max(range(len(scenes)), key=lambda k: money(scenes[k])) if scenes else 0
     for i, sc in enumerate(scenes):
         if i > 0:
             mix_at(track, whoosh(), sc["start"] - 0.12)
-        if sc["panel"]:
+        if sc["panel"] and i > 0:
             mix_at(track, pop(), sc["start"] + 0.08)
-            if re.search(r"\$?\d", sc["panel"]["big"]) and re.search(r"\d{2,}", sc["panel"]["big"].replace(".", "")):
-                mix_at(track, ding(), sc["start"] + 1.0)
+        if sc["panel"] and sc.get("numt") is not None:
+            land = sc["start"] + max(0.45 if i else 1.55, sc["numt"])
+            mix_at(track, kaching() if "$" in sc["panel"]["big"] else ding(), land)
+        if i == 0 and sc["speaker"] == "Moni" and "¡" in sc["text"]:
+            mix_at(track, alert(), 0.05)
+        if i == big_i + 1 and money(scenes[big_i]) > 0 and sc["kind"] and sc["kind"] not in FRIENDLY:
+            mix_at(track, deflate(), sc["start"] + 0.05)
     if fmt == "mito":
         s1 = scenes[1]
         for k in range(3):
@@ -358,7 +398,7 @@ def build(short):
         track *= 0.98 / peak
     sf.write(os.path.join(OUT, "audio", f"{n:03d}.wav"), track, SR, subtype="PCM_16")
 
-    tl = dict(n=n, fmt=fmt, serie=short["serie"], titulo=short["titulo"], total=total, kinds=kinds, scenes=scenes,
+    tl = dict(n=n, fmt=fmt, serie=short["serie"], titulo=short["titulo"], total=total, kinds=kinds, scenes=scenes, escena=short.get("escena", ""), big_i=big_i,
               cierre=short["cierre"])
     if fmt == "mito":
         tl["frase"], tl["verdict"] = mito_parts(short)
