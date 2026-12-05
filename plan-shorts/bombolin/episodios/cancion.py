@@ -401,6 +401,47 @@ LETRA_CUMPLE = {
     22: [("¡Un, dos, dos, tres!", [(99.42, 99.58), (99.64, 99.80), (99.92, 100.20), (100.40, 100.86)])],
 }
 
+
+# «Respira como un globito» (día 10, Ramito el reno): en la nieve y, al final, en el bosque de noche
+_NIEVE = dict(sp="snowflake", em="❄", mode="rise", n=8)
+_GLOBITO = dict(sp="balloon", em="🎈", mode="on", who="PIPO", at=(0.42, 0.40), w=0.32)
+_ESTRELLA = dict(sp="star", em="⭐", mode="sky", x=0.78, y=0.12, size=0.1)
+
+
+def _coro_reno(noche=False):
+    if noche:
+        return [("night", "PIPO LULA:happy TOTO ZUMBI ABU G:Reno", [_MU, *_pos(PIPO="frente", **{"G:Reno": "centro"}, LULA="izquierda",
+                                                                         TOTO="derecha", ZUMBI="flores", ABU="hongos"),
+                                                                   _cam("general"), _ESTRELLA, _GLOBITO]),
+                ("night", "PIPO LULA:happy G:Reno", [_MU, *_pos(PIPO="centro", **{"G:Reno": "frente"}, LULA="izquierda"),
+                                                     _cam("izq"), _ESTRELLA, _GLOBITO])]
+    return [("snow", "PIPO LULA:happy G:Reno", [_MU, *_pos(PIPO="frente", **{"G:Reno": "centro"}, LULA="izquierda"),
+                                                _cam("general"), _GLOBITO, _NIEVE]),
+            ("snow", "PIPO LULA:happy TOTO ZUMBI G:Reno", [_MU, *_pos(PIPO="centro", **{"G:Reno": "frente"}, LULA="izquierda",
+                                                                      TOTO="derecha", ZUMBI="fila_3"),
+                                                          _cam("der"), _GLOBITO, dict(sp="heart", em="💛", mode="orbit", who="G:Reno", n=3, size=0.06)])]
+
+
+ESCENAS_RENO = {
+    "Intro": [("snow", "G:Reno", [_MU, *_pos(**{"G:Reno": "orilla_lago"}), _cam("lago"), _NIEVE])],
+    "Verse 1": [("snow", "G:Reno", [_MU, *_pos(**{"G:Reno": "orilla_lago"}), _cam("lago"), _NIEVE]),
+                ("snow", "G:Reno LULA:sad", [_MU, *_pos(**{"G:Reno": "centro"}, LULA="frente"), _cam("der"), _NIEVE])],
+    "Chorus": _coro_reno(),
+    "Verse 2": [("snow", "PIPO ABU G:Reno", [_MU, *_pos(**{"G:Reno": "mitad_loma"}, PIPO="detras_monton", ABU="orilla_lago"),
+                                              _cam("detalle"), dict(sp="leaf", em="🌿", mode="ground", at="abajo_loma", alto=0.4, mostrar=True)]),
+                ("snow", "LULA:happy ZUMBI TOTO", [_MU, *_pos(LULA="frente", ZUMBI="centro", TOTO="derecha"), _cam("general"),
+                                                   dict(sp="wind", em="💨", mode="on", who="LULA", at=(0.55, 0.45), w=0.5)]),
+                ("snow", "TOTO PIPO", [_MU, *_pos(TOTO="abajo_loma", PIPO="detras_monton"), _cam("detalle"),
+                                       dict(sp="snowflake", em="❄", mode="orbit", who="TOTO", n=4, size=0.06)])],
+    "Bridge": [("night", "PIPO TOTO ZUMBI LULA:happy G:Reno", [_MU, *_pos(PIPO="centro", TOTO="derecha", ZUMBI="piedras",
+                                                                          LULA="izquierda", **{"G:Reno": "frente"}),
+                                                               _cam("general"), _ESTRELLA])],
+    "Final Chorus": _coro_reno(noche=True),
+    "Outro": [("night", "PIPO LULA:happy TOTO ZUMBI ABU G:Reno", [_MU, *_pos(PIPO="frente", **{"G:Reno": "centro"}, LULA="izquierda",
+                                                                         TOTO="derecha", ZUMBI="flores", ABU="hongos"),
+                                                                 _cam("general"), _ESTRELLA, _CONFE])],
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -412,6 +453,8 @@ SONGS = {
     # apertura: el primer estribillo y después la canción entera (como «correr»)
     "cumple": dict(escenas=ESCENAS_CUMPLE, bpm=116, titulo="¡FELIZ CUMPLE!", nombre="¡Feliz cumple, Abu Tortu!",
                    rotar=False, apertura=[("Chorus", 0)], letra=LETRA_CUMPLE),
+    "reno": dict(escenas=ESCENAS_RENO, bpm=104, titulo="¡RESPIRA COMO UN GLOBITO!", nombre="Respira como un globito",
+                 rotar=False, apertura=[("Chorus", 0)]),
 }
 
 

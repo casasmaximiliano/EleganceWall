@@ -121,11 +121,12 @@ NAMES = {"Bombolín": "PIPO", "Toto": "TOTO", "Lula": "LULA", "Zumbi": "ZUMBI", 
 GUESTS = {  # nombre: (emoji, voz)
     "Gallina": ("🐔", "GF"), "Mamá Cocodrilo": ("🐊", "GF"), "Cocodrilo": ("🐊", "GM"), "Avestruz bebé": ("🐣", "GF"),
     "Mamá Avestruz": ("🪶", "GF"), "Rana": ("🐸", "GM"), "Colibrí": ("🐦", "GM"), "Guepardo": ("🐆", "GM"),
-    "Pájaro": ("🐦", "GM"), "Pingüino": ("🐧", "GM"), "Murciélago": ("🦇", "GM"), "Chispi": ("🦇", "GF"),
+    "Pájaro": ("🐦", "GM"), "Pingüino": ("🐧", "PINGUINO"), "Murciélago": ("🦇", "GM"), "Chispi": ("🦇", "GF"),
     "Ardilla": ("🐿", "GF"), "Elefante": ("🐘", "GM"), "Gatito": ("🐱", "GF"), "Pajarito": ("🐤", "GM"),
     "Castor": ("🦫", "GM"), "Pulpo": ("🐙", "GM"), "Koala": ("🐨", "GM"), "Camaleón": ("🦎", "GM"),
     "Pez": ("🐠", "GF"), "Braquiosaurio": ("🦕", "GM"), "Caracol": ("🐌", "GF"), "Canguro": ("🦘", "GM"),
     "Tricerátops": ("🦕", "GM"), "Eco": (None, "PIPO"),
+    "Reno": ("🦌", "RENO"), "Mamá Reno": ("🦌", "MAMARENO"), "Búho": ("🦉", "BUHO"),
 }
 EMOJI_KW = [
     ("huella de dinosaurio", "🐾"), ("pata", "🐾"),

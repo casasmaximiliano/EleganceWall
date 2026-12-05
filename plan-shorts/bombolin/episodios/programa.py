@@ -45,6 +45,7 @@ LABEL = {"B": ("💡", "¿Sabías qué?"), "F": ("🎸", "¡Hora de cantar!"), "
 PATTERN = [("B", 1), ("SONG", 1), ("E", 2), ("C", 2), ("OTRA", 1), ("E", 2), ("C", 2), ("B", 2), ("SONG", 1), ("E", 2),
            ("C", 2), ("B", 2), ("E", 2)]
 SONG_LIST = ["plic", "correr", "cepillo", "pinguino", "cumple"]
+ORIGINAL = {10}  # desde el 5/12: solo historia nueva (sin biblioteca ni «¡Otra aventura!»), por la regla de contenido reutilizado
 SONG_DAY = {4: ["correr", "plic"], 5: ["cepillo", "correr"], 6: ["pinguino", "plic"], 7: ["cumple", "cepillo"]}  # el día de cada historia abre con su canción
 # Renglones de la historia que se cantan con la canción de verdad: texto → (canción, primer renglón, último renglón)
 SUNG = {"¡Plic, plic, ploc, llueve despacito, plic, plic, ploc, ya sale el solcito!": ("plic", 0, 1),
@@ -183,11 +184,17 @@ def build_program(n, vdir, cache):
     st = story(n)
     head = [scene_seg(st[0], (n, 0)),
             dict(kind="title", lines=[("ALL", "¡Bombolín y sus amigos!")])]  # presentación corta (29/11: los chicos se iban acá)
-    head += [scene_seg(sc, (n, i + 1)) for i, sc in enumerate(st[1:])]
+    for i, sc in enumerate(st[1:]):
+        if sc[0] == "SONG":  # canción nueva entera dentro de la historia (con karaoke y baile)
+            import cancion
+            plan_, song_, _ = cancion.load_song(sc[1])
+            head += cancion.clip(sc[1], 0.0, len(song_) / SR)
+        else:
+            head.append(scene_seg(sc, (n, i + 1)))
     # bloques de relleno (en orden), con su presentación
     used, blocks = set(), []
     songs = day_songs(n)
-    for kind, count in PATTERN:
+    for kind, count in ([] if n in ORIGINAL else PATTERN):  # programas 100 % originales: sin bloques repetidos
         icon, label = LABEL[kind]
         if kind == "SONG":
             if songs:

@@ -344,3 +344,10 @@ STAGE = {
               dict(sp="scarf", em="🧣", mode="on", who="ZUMBI", at=(0.0, 0.55), w=0.5, frm=0)],
 
 }
+
+
+# Día 10 rehecho el 5/12: «Ramito, el reno perdido», historia larga y original (eps_10_nuevo.py)
+from eps_10_nuevo import STAGE10 as _S10  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 10]:
+    del STAGE[_k]
+STAGE.update({(10, i): v for i, v in _S10.items()})

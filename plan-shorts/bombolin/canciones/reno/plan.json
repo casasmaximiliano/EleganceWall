@@ -1,0 +1,147 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "tender and cheerful",
+   "cozy Christmas Eve",
+   "sleigh bells",
+   "ukulele",
+   "glockenspiel",
+   "hand claps",
+   "soft drums",
+   "bright warm female lead vocal",
+   "playful kids-style backing vocals",
+   "Latin American Spanish lyrics",
+   "104 bpm",
+   "major key"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "jingle bells melody"
+  ],
+  "sections": [
+   {
+    "section_name": "Intro",
+    "positive_local_styles": [
+     "sleigh bells",
+     "light"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": []
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "storytelling",
+     "gentle"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "Un renito en la nieve",
+     "no sabe dónde está su casa.",
+     "Tiene frío, tiene miedo,",
+     "¡y una lágrima se le escapa!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "slow breathing feel",
+     "claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Respira, respira, como un globito!",
+     "¡Inflo la pancita y suelto despacito!",
+     "Si estás perdido, no estás solito:",
+     "¡pide ayuda a un amigo!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "Ojitos mágicos que pueden ver",
+     "las plantitas bajo la nieve.",
+     "Lula sopla, Zumbi vuela,",
+     "¡y Toto se resbala otra vez!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "claps",
+     "bigger"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Respira, respira, como un globito!",
+     "¡Inflo la pancita y suelto despacito!",
+     "Si estás perdido, no estás solito:",
+     "¡pide ayuda a un amigo!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "sleigh bells",
+     "fun"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": [
+     "Tilín, tilín, suena el cascabel,",
+     "¡tilín, tilín, ya vamos con él!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "joyful",
+     "everyone sings",
+     "key change"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 16000,
+    "lines": [
+     "¡Respira, respira, como un globito!",
+     "¡Inflo la pancita y suelto despacito!",
+     "Si estás perdido, no estás solito:",
+     "¡pide ayuda a un amigo!"
+    ]
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "happy ending",
+     "spoken-sung tag"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6000,
+    "lines": [
+     "¡Un, dos, tres, a descubrir otra vez!"
+    ]
+   }
+  ]
+ }
+}

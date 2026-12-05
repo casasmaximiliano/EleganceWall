@@ -239,7 +239,8 @@ def prop_img(name, h=None, w=None):
 
 GUEST3D_DIR = os.environ.get("BOMBOLIN_GUESTS3D")
 GUEST_ALIAS = {"Gatito": ("Gato", 1.0), "Pajarito": ("Pájaro", 1.0), "Mamá Avestruz": ("Avestruz", 1.15),
-               "Avestruz bebé": ("Avestruz", 0.7), "Mamá Cocodrilo": ("Cocodrilo", 1.1)}
+               "Avestruz bebé": ("Avestruz", 0.7), "Mamá Cocodrilo": ("Cocodrilo", 1.1),
+               "Mamá Reno": ("Reno", 1.22)}
 _GST = {}
 # Tamaño relativo de cada invitado (1 = alto normal de un invitado, parecido a Toto): una hormiga no mide como un elefante
 GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0.45, "Abeja": 0.45, "Mariposa": 0.5,

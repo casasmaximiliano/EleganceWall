@@ -1,45 +1,20 @@
 # Temporada 1: episodios 10 a 13 (mismo formato que eps_1_5.py)
 
+from eps_10_nuevo import S10
+
 EPS_C = [
-dict(n=10, slug="la-navidad-de-bombolin",
- tes="La Navidad de Bombolín", ten="Bombolín's Christmas",
+dict(n=10, slug="ramito-el-reno-perdido",
+ tes="Ramito, el reno perdido", ten="Bombolín's Christmas",
  sticker="⭐", ces="¿Qué ven los renos?", cen="What can reindeer see?",
- les="compartir hace que todos estemos felices", len="sharing makes everyone happy",
+ les="si te pierdes, te quedas quieto, respiras como un globito y pides ayuda a alguien de confianza", len="sharing makes everyone happy",
  dato_es="Los renos pueden ver la luz ultravioleta, que los ojos de las personas no ven. Eso los ayuda a encontrar comida en la nieve.",
  dato_en="Reindeer can see ultraviolet light, which human eyes can't see. It helps them find food in the snow.",
  fuente="Hogg y otros (2011), Journal of Experimental Biology, «Arctic reindeer extend their visual range into the ultraviolet».",
- sum_es="Es Nochebuena y nieva en el valle. Bombolín conoce a un reno que se perdió en la nieve… y juntos comparten la noche más linda del año.",
+ sum_es="Es Nochebuena y Ramito, un renito, se perdió en la nieve. Con Bombolín y sus amigos aprende a respirar como un globito, a pedir ayuda… ¡y a encontrar a su mamá!",
  sum_en="It's Christmas Eve and it's snowing in the valley. Bombolín meets a reindeer who got lost in the snow… and together they share the most beautiful night of the year.",
- thumb=dict(em="🦌", t1_es="¡NAVIDAD!", t1_en="CHRISTMAS!", t2_es="¡UN RENO!", t2_en="A REINDEER!", chars=["PIPO", "LULA"]),
+ thumb=dict(em="🦌", t1_es="¡UN RENO PERDIDO!", t1_en="CHRISTMAS!", t2_es="¡UN RENO!", t2_en="A REINDEER!", chars=["PIPO", "LULA"]),
  shorts=[(1, 2, "¡UN RENO PERDIDO!", "A LOST REINDEER!"), (3, 4, "¿QUÉ VEN LOS RENOS?", "WHAT DO REINDEER SEE?")],
- s=[
-  ("xmas", ["🎄", "❄"], "PIPO LULA:calm", [
-   ("PIPO", "¡Es Nochebuena! ¡Y está nevando!", "It's Christmas Eve! And it's snowing!"),
-   ("LULA", "¡Yo hice la nieve! ¡Bueno… un poquito!", "I made the snow! Well… a little bit!")]),
-  ("xmas", ["🦌", "❄"], "PIPO LULA:calm G:Reno", [
-   ("G:Reno", "Disculpen… me perdí en la nieve. ¿Saben dónde está el bosque grande?", "Excuse me… I got lost in the snow. Do you know where the big forest is?"),
-   ("PIPO", "¡Un reno! ¡Nosotros te ayudamos!", "A reindeer! We'll help you!")]),
-  ("xmas", ["🦌", "🌙"], "PIPO LULA:calm G:Reno", [
-   ("G:Reno", "Tengo un poquito de hambre. Busco unas plantitas que crecen debajo de la nieve.", "I'm a little hungry. I'm looking for small plants that grow under the snow."),
-   ("LULA", "Pero todo está blanco… ¿cómo las encuentras?", "But everything is white… how do you find them?")]),
-  ("board", ["🦌", "👀"], "PIPO ABU", [
-   ("ABU", "Los renos tienen ojos muy especiales: pueden ver la luz ultravioleta, que nosotros no vemos.", "Reindeer have very special eyes: they can see ultraviolet light, which we can't see."),
-   ("ABU", "Así, en la nieve blanca, las plantitas y los líquenes se ven oscuritos y fáciles de encontrar.", "So in the white snow, plants and lichens look dark and easy to find.")]),
-  ("xmas", ["🌿", "🦌"], "PIPO LULA:happy G:Reno", [
-   ("G:Reno", "¡Ahí están! ¡Comida!", "There they are! Food!"),
-   ("PIPO", "¡Y por allá está el bosque grande!", "And over there is the big forest!")]),
-  ("xmas", ["🍪", "🥛"], "PIPO TOTO ZUMBI LULA:happy ABU G:Reno", [
-   ("TOTO", "¡Uy, uy! ¿Quieres quedarte a cenar con nosotros?", "Uh-oh! Do you want to stay for dinner with us?"),
-   ("G:Reno", "¡Me encantaría!", "I'd love to!"),
-   ("ZUMBI", "¡Zzzí! ¡Hay galletitas para todos!", "Bzzz, yes! There are cookies for everyone!")]),
-  ("xmas", ["⭐", "🎄"], "PIPO TOTO ZUMBI LULA:happy ABU G:Reno", [
-   ("ABU", "La Navidad es más linda cuando la compartimos.", "Christmas is more beautiful when we share it."),
-   ("ALL", "¡Feliz Navidad a todos!", "Merry Christmas, everyone!")]),
-  ("night", ["⭐", "🦌"], "PIPO LULA:happy G:Reno", [
-   ("G:Reno", "¡Gracias, amigos! ¡Nunca voy a olvidar esta noche!", "Thank you, friends! I'll never forget this night!"),
-   ("PIPO", "¡Vuelve cuando quieras, amigo reno!", "Come back anytime, reindeer friend!")]),
- ]),
-
+ s=S10),
 dict(n=11, slug="no-tengo-sueno",
  tes="Bombolín no tiene sueño", ten="Bombolín Isn't Sleepy",
  sticker="🌙", ces="¿Cuánto duermen los koalas?", cen="How long do koalas sleep?",
