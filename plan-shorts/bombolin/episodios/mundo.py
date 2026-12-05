@@ -29,7 +29,7 @@ VUELO_DEF = {"LULA": 0.9, "ZUMBI": 0.8}
 # (Abu Tortu tiene la cabeza a la izquierda) y la franja de los ojos (para las escondidas)
 FACE = {"PIPO": ((0.02, 0.50), 0.30, 0.0, (0.12, 0.27)), "TOTO": ((0.05, 0.72), 0.42, 0.0, (0.28, 0.45)),
         "LULA": ((0.05, 0.80), 0.50, 0.0, (0.32, 0.50)), "ZUMBI": ((0.15, 0.68), 0.35, 0.0, (0.38, 0.52)),
-        "ABU": ((0.0, 0.40), 0.24, -0.42, (0.10, 0.24))}
+        "ABU": ((0.0, 0.40), 0.24, -0.39, (0.10, 0.24))}
 FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 # franja de la boca (fracciones del alto desde arriba): para hablar se le tiene que ver la boca
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
@@ -38,7 +38,7 @@ MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente a
 META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
 NOMBRE_PLANO = {0: "general", 1: "plano medio", 2: "primer plano", 3: "seguimiento"}
 CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en un plano medio/primer plano: AVISO
-ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.5}  # ancho / alto del cuerpo entero
+ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
 ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)

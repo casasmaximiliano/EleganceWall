@@ -154,7 +154,7 @@ BG4 = {"azul": ((110, 230, 255), (0, 60, 190)), "cian": ((150, 255, 240), (0, 12
        "rojo": ((255, 150, 120), (190, 0, 60)), "noche": ((120, 140, 255), (20, 10, 90))}
 # Dónde está la cara dentro del recorte de cada personaje (x0, y0, x1, y1 normalizados).
 FACE = {"PIPO": (0.08, 0.0, 0.92, 0.47), "TOTO": (0.0, 0.0, 1.0, 0.86), "LULA": (0.06, 0.0, 0.94, 0.78),
-        "ZUMBI": (0.12, 0.08, 0.88, 0.82), "ABU": (0.0, 0.0, 0.31, 0.46)}
+        "ZUMBI": (0.12, 0.08, 0.88, 0.82), "ABU": (0.0, 0.0, 0.32, 0.46)}
 # Cuánto de la altura ocupa la cara (los personajes «solo cara» no pueden ser tan altos).
 FACE_H = {"PIPO": 0.56, "TOTO": 0.62, "LULA": 0.58, "ZUMBI": 0.60, "ABU": 0.50}
 
