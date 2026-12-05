@@ -16,7 +16,7 @@ STAGE11: puesta en escena por número de elemento de S11.
 """
 
 MU = dict(mode="mundo")
-NOCHE = dict(mode="theme", name="room_noche")   # el cuarto de noche (lámparas encendidas, luna en la ventana)
+NOCHE = dict(mode="theme", name="cuarto_noche")   # el cuarto de noche (lámparas encendidas, luna en la ventana)
 BANO = dict(mode="theme", name="bath")
 
 
@@ -57,6 +57,8 @@ S11 = [
         L("ABU", "Entonces tienes una misión: juntar tres estrellas de sueño."),
         L("ABU", "La primera, un baño tibio. La segunda, dientes brillantes."),
         L("ABU", "Y la tercera, un cuento con abrazo."),
+        L("ABU", "Cada vez que terminen una, aparece una estrella en algún lugar. ¡Hay que encontrarla!"),
+        L("ABU", "¡Miren arriba! Ahí vamos a guardar las estrellas que encuentren."),
         L("ABU", "Si las juntas antes de que se esconda la luna, ¡tendrás un sueño mágico!"),
         L("LULA", "¡Un sueño mágico! ¡Me pongo rosita de la emoción!"),
         L("PIPO", "Mmm… pero primero… ¡un ratito de juego!")]),
@@ -130,7 +132,9 @@ S11 = [
         L("ZUMBI", "¡Splash! ¡Me mojaste las alitas, Toto!"),
         L("PIPO", "¡Cuántas burbujas! ¡Revienta burbujas conmigo! ¡Pop, pop, pop!"),
         L("LULA", "¡Pop! ¡Pop! ¡Ja, ja!"),
-        L("PIPO", "El agua tibia me hace sentir… calentito y tranquilo.")]),
+        L("PIPO", "El agua tibia me hace sentir… calentito y tranquilo."),
+        L("LULA", "¡Miren! ¡Algo brilla entre las burbujas!"),
+        L("PIPO", "¿Tú la ves? ¡Ahí, junto al patito! ¡La primera estrella de sueño!")]),
     ("SONG", "estrella"),
     # 12 · ESTRELLA 2: dientes brillantes (Toto se cepilla el pelo)
     ("bath", ["🪥", "🦷"], "PIPO TOTO LULA:happy ZUMBI", [
@@ -139,7 +143,9 @@ S11 = [
         L("LULA", "¡Toto! ¡Te estás cepillando el pelo!"),
         L("TOTO", "¡Uy, uy, uy! ¡Con razón no sentía nada en los dientes!"),
         L("PIPO", "¡Cepíllate conmigo! Arriba y abajo… y circulitos… ¡y la lengua!"),
-        L("ZUMBI", "¡Zzzí! ¡Ahora sonrían! ¡Qué dientes tan brillantes!")]),
+        L("ZUMBI", "¡Zzzí! ¡Ahora sonrían! ¡Qué dientes tan brillantes!"),
+        L("TOTO", "¡Uy! ¡Algo brilla en el espejo!"),
+        L("PIPO", "¿La ves tú también? ¡La segunda estrella de sueño!")]),
     ("SONG", "estrella"),
     # 14 · otro giro: la luna se tapa más; Lula habla con sus primas nubes
     ("room", ["🌙", "☁"], "PIPO TOTO LULA:sad ZUMBI", [
@@ -185,7 +191,9 @@ S11 = [
         L("ABU", "Y ahora, el abrazo de las buenas noches."),
         L("TOTO", "¡Abrazo de oso! ¡Bueno… de monstruito!"),
         L("LULA", "¡Un abrazo me pone rosita!"),
-        L("ZUMBI", "¡Zzzí! ¡Abrazo de abejita!")]),
+        L("ZUMBI", "¡Zzzí! ¡Abrazo de abejita!"),
+        L("LULA", "¡Miren arriba de la cama! ¡Algo brilla!"),
+        L("PIPO", "¡La tercera estrella de sueño! ¡Las encontramos todas!")]),
     ("SONG", "estrella"),
     # 21 · ¡las tres estrellas! La luna sale entera y Bombolín, por fin, se duerme
     ("room", ["🌙", "⭐"], "PIPO TOTO LULA:calm ZUMBI ABU", [
@@ -227,7 +235,7 @@ STAGE11 = {
         dict(sp="star", em="⭐", mode="orbit", who="ABU", n=3, frm=2, size=0.06),
         dict(sp="bathtub", em="🛁", mode="on", who="ABU", at=(0.5, 0.25), w=0.35, frm=3, hasta=3),
         dict(sp="book", em="📖", mode="on", who="ABU", at=(0.42, 0.5), w=0.3, frm=4),
-        A("LULA", "brazos_arriba", 6)],
+        A("ABU", "senalar", 6, hacia="cielo"), A("LULA", "brazos_arriba", 8)],
     3: [MU, NOCHE, dict(mode="cam", vista="ventana", frm=0),
         *_cast(("PIPO", "ventana"), ("TOTO", "lampara"), ("LULA", "fondo")),
         A("PIPO", "senalar", 0, hacia="ventana"),
@@ -271,14 +279,18 @@ STAGE11 = {
          dict(sp="splash", em="💦", mode="on", who="ZUMBI", at=(0.5, 0.3), w=0.5, frm=2, hasta=2),
          dict(sp="bubble", em="🫧", mode="rise", n=10, frm=3),
          dict(sp="duck", em="🦆", mode="ground", at="bañera_centro", alto=0.25, frm=0),
-         A("PIPO", "mirar_camara", 3), STAR_UP(5)],
+         A("PIPO", "mirar_camara", 3),
+         dict(sp="star", em="⭐", mode="ground", at="bañera_centro", alto=0.55, frm=6, hasta=7, mostrar=True),
+         A("LULA", "senalar", 6, hacia="star"), A("PIPO", "senalar", 7, hacia="star"), STAR_UP(7)],
     13: [MU, BANO, dict(mode="cam", vista="izq", frm=0),
          *_cast(("PIPO", "lavabo"), ("TOTO", "espejo"), ("LULA", "izquierda"), ("ZUMBI", "frente")),
          dict(sp="toothbrush", em="🪥", mode="on", who="TOTO", at=(0.5, 0.12), w=0.32, frm=1, hasta=3),
          A("LULA", "senalar", 2, hacia="TOTO"),
          dict(sp="toothbrush", em="🪥", mode="on", who="PIPO", at=(0.55, 0.42), w=0.3, frm=4),
          A("PIPO", "mirar_camara", 4),
-         dict(sp="tooth", em="🦷", mode="orbit", who="PIPO", n=3, frm=5, size=0.06), STAR_UP(5)],
+         dict(sp="tooth", em="🦷", mode="orbit", who="PIPO", n=3, frm=5, hasta=5, size=0.06),
+         dict(sp="star", em="⭐", mode="ground", at="espejo", alto=0.55, frm=6, hasta=7, mostrar=True),
+         A("TOTO", "senalar", 6, hacia="star"), A("PIPO", "senalar", 7, hacia="star"), STAR_UP(7)],
     15: [MU, NOCHE, dict(mode="cam", vista="ventana", frm=0),
          *_cast(("LULA", "ventana"), ("PIPO", "lampara"), ("TOTO", "fondo"), ("ZUMBI", "cabecera")),
          A("ZUMBI", "senalar", 0, hacia="ventana"),
@@ -307,7 +319,9 @@ STAGE11 = {
          *_cast(("PIPO", "centro"), ("ABU", "alfombra"), ("TOTO", "izquierda"), ("LULA", "derecha"), ("ZUMBI", "frente")),
          A("TOTO", "abrazar", 1, hacia="PIPO"), A("LULA", "abrazar", 2, hacia="PIPO"),
          A("ZUMBI", "abrazar", 3, hacia="PIPO"), A("ABU", "abrazar", 3, hacia="PIPO"),
-         dict(sp="heart", em="❤", mode="orbit", who="PIPO", n=4, frm=1, size=0.06), STAR_UP(3)],
+         dict(sp="heart", em="❤", mode="orbit", who="PIPO", n=4, frm=1, hasta=3, size=0.06),
+         dict(sp="star", em="⭐", mode="ground", at="cabecera", alto=0.55, frm=4, hasta=5, mostrar=True),
+         A("LULA", "senalar", 4, hacia="star"), A("PIPO", "brazos_arriba", 5), STAR_UP(5)],
     23: [MU, NOCHE, dict(mode="cam", vista="detalle", frm=0),
          *_cast(("PIPO", "cama"), ("ABU", "costado_cama"), ("TOTO", "cabecera"), ("LULA", "lampara")),
          dict(sp="teddy", em="🧸", mode="on", who="PIPO", at=(0.45, 0.55), w=0.34, frm=0),
