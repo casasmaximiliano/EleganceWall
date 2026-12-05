@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<!-- Variante B (cálida, antes/después) para Probar y comparar. La A es envio_gratis.html (oscura). -->
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#FBE3B8}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;paint-order:stroke fill}
+#h1{left:40px;top:18px;font-size:96px;color:#fff;-webkit-text-stroke:12px #3A1E08}
+#h2{left:36px;top:104px;font-size:150px;color:#FFC629;-webkit-text-stroke:13px #3A1E08;text-shadow:0 8px 0 #3A1E08}
+img{position:absolute;filter:drop-shadow(0 14px 12px rgba(80,40,0,.35))}
+#mw{left:40px;top:372px;width:330px;transform:rotate(-5deg)}
+#cart{left:300px;top:300px;width:400px}
+#mh{left:820px;top:330px;width:340px;transform:rotate(3deg)}
+#tag{position:absolute;left:470px;top:262px;transform:rotate(-10deg);font:800 52px "Bricolage Grotesque";color:#fff;background:#E5384F;padding:4px 20px 8px;border-radius:14px;border:5px solid #3A1E08;box-shadow:0 7px 0 rgba(58,30,8,.5)}
+</style></head><body>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="L" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C9A8"/><stop offset="1" stop-color="#E9A27E"/></linearGradient>
+    <linearGradient id="R" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3D9"/><stop offset="1" stop-color="#FFE1A6"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF8E6" stop-opacity=".9"/><stop offset="1" stop-color="#FFF8E6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- antes (izquierda, tono rojizo) y después (derecha, luz cálida) -->
+  <rect width="760" height="720" fill="url(#L)"/>
+  <rect x="760" width="520" height="720" fill="url(#R)"/>
+  <circle cx="1080" cy="230" r="260" fill="url(#sun)"/>
+  <!-- ventana y planta del lado tranquilo -->
+  <g transform="translate(1010,40)"><rect width="220" height="170" rx="12" fill="#CFEBFA" stroke="#C98A4B" stroke-width="10"/><path d="M110,0V170M0,85H220" stroke="#C98A4B" stroke-width="8"/></g>
+  <g transform="translate(1150,380) scale(.8)"><path d="M0,90 L20,170 H80 L100,90Z" fill="#D97B4A"/><path d="M50,92 C10,40 0,10 30,0 C50,20 55,60 50,92 C60,40 80,10 105,20 C100,50 75,80 50,92Z" fill="#4FAF6A"/></g>
+  <!-- piso -->
+  <rect y="640" width="760" height="80" fill="#C9805E"/><rect x="760" y="640" width="520" height="80" fill="#E8B77A"/>
+  <!-- paquetes que desbordan (antes) -->
+  <g id="items"></g>
+  <!-- una sola caja (después) -->
+  <g transform="translate(1140,545) rotate(-4)"><rect x="0" y="0" width="120" height="90" rx="8" fill="#E2B07D" stroke="#6B3E16" stroke-width="5"/><rect x="52" y="0" width="16" height="90" fill="#3DAE6A"/></g>
+  <!-- flecha antes → después -->
+  <g transform="translate(730,420)"><path d="M0,0 H110" stroke="#3A1E08" stroke-width="30" stroke-linecap="round"/><path d="M95,-45 L150,0 L95,45Z" fill="#3A1E08" stroke="#3A1E08" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M0,0 H110" stroke="#3DAE6A" stroke-width="16" stroke-linecap="round"/><path d="M102,-30 L138,0 L102,30Z" fill="#3DAE6A"/></g>
+  <line x1="760" y1="0" x2="760" y2="720" stroke="#3A1E08" stroke-width="6" stroke-dasharray="18 14" opacity=".35"/>
+</svg>
+<div class="t" id="h1">ENVÍO</div>
+<div class="t" id="h2">¿GRATIS?</div>
+<img id="cart" src="../poses/cart_sly.png">
+<img id="mw" src="../poses/moni_worried.png">
+<img id="mh" src="../poses/moni_happy.png">
+<div id="tag">$ ???</div>
+<script>
+const NS='http://www.w3.org/2000/svg',el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const items=document.getElementById('items'),cols=['#E5426A','#2F9BE0','#3DAE6A','#F08A24','#7B4FD1','#F7BC2B','#E5426A'];
+[[420,360,100,80,-8],[510,330,90,110,6],[600,360,100,70,-4],[460,290,80,66,12],[560,270,80,60,-14],[510,230,70,56,4],[640,300,70,60,10]]
+ .forEach(([x,y,w,h,r],i)=>{const g=el('g',{transform:`translate(${x},${y}) rotate(${r})`},items);
+  el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:8,fill:cols[i],stroke:'rgba(0,0,0,.35)','stroke-width':3},g);
+  el('rect',{x:-w/2+8,y:-6,width:w-16,height:12,rx:4,fill:'#fff',opacity:.7},g)});
+</script></body></html>

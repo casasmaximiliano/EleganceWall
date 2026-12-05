@@ -94,12 +94,15 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
     th = os.path.join(HERE, "explica", "out", "thumbs", f"{slug}.jpg")
     if os.path.exists(th):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", th, "-q:v", "3", os.path.join(OUT, "mini", f"x_{slug}.jpg")], check=True)
+    thb = os.path.join(HERE, "explica", "out", "thumbs", f"{slug}_B.jpg")  # variante cálida antes/después para Probar y comparar
+    if os.path.exists(thb):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", thb, "-q:v", "3", os.path.join(OUT, "mini", f"x_{slug}_B.jpg")], check=True)
     hm = lambda d: f"{int(h[:2]) - d:02d}{h[2:]}"
-    it = dict(id=f"x_{slug}", tipo="largo", fecha=M["fecha"], hora=h, hora_mx=hm(3), hora_co=hm(2), titulo=M["titulo"], alt="",
+    it = dict(id=f"x_{slug}", tipo="largo", fecha=M["fecha"], hora=h, hora_mx=hm(3), hora_co=hm(2), titulo=M["titulo"], alt=M.get("titulo_alt", ""),
               descripcion=tl["descripcion"], etiquetas=M["tags"], lista="La plata detrás de todo", shorts_rel=[],
               duracion=f"{int(tl['total'] // 60)}:{int(tl['total'] % 60):02d}", archivo=f"{slug}.mp4", subtitulos="",
-              thumbs=[f"mini/x_{slug}.jpg"] if os.path.exists(th) else [], categoria=CATEGORIA, n=M["n"],
-              comentario=M.get("comentario", "¿Qué opinás? Te leo 👇"), aviso="Formato nuevo: sin personajes y con una sola miniatura.")
+              thumbs=([f"mini/x_{slug}.jpg"] if os.path.exists(th) else []) + ([f"mini/x_{slug}_B.jpg"] if os.path.exists(thb) else []), categoria=CATEGORIA, n=M["n"],
+              comentario=M.get("comentario", "¿Qué opinás? Te leo 👇"), aviso=M.get("aviso", "Cargá las 2 miniaturas y los 2 títulos en Probar y comparar (Studio → Detalles)."))
     if f"largo_{slug}" in assets:
         it.update(assets[f"largo_{slug}"])
     items.append(it)

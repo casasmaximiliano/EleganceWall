@@ -1,8 +1,8 @@
 # Publicación en YouTube
 
 ## Calendario
-- Videos largos: **miércoles 18:00** (historia o simulación) y **domingos 11:00** (guía práctica), hora de Argentina (UTC−3). Colombia −2 h, México −3 h, España +4 h.
-- Shorts: lunes a viernes 13:00, 19:00 y 22:00. Sábados y domingos 12:00 y 21:00. La telenovela va a las 22:00 y sale un capítulo por día.
+- Videos largos: **lunes, miércoles, viernes y domingo a las 18:00**, hora de Argentina (UTC−3). México −3 h, Colombia y Perú −2 h.
+- Shorts: 13:00, 19:30 y 21:30 (fines de semana el primero a las 14:00), más el Short del largo a las 17:00. Ver `estrategia.md`.
 - El plan de los 24 primeros videos largos (del 25/11/2026 al 14/02/2027) está en `estudio-moni/largos/largos.json` y en la planilla `videos_largos.csv`.
 
 ## Configuración al subir un video largo

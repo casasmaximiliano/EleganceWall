@@ -4,6 +4,7 @@
 META = dict(
     n=105, slug="envio_gratis", fecha="2026-12-06", hora="18:00", color=["#F5B82E", "#FFD873"],
     titulo="Envío gratis: cuánto te cuesta de verdad comprar online",
+    titulo_alt="4 reglas para que el envío gratis no te cueste $360 al año",
     miniatura=dict(top="ENVÍO", big="¿GRATIS?", sub="", puntos=[], icon="📦"),
     tags="envio gratis, envío gratis conviene, compras online, comprar online, ahorrar dinero, gastos hormiga, finanzas personales, como ahorrar, compras por impulso, monto minimo envio gratis, educacion financiera, moni finanzas",
     descripcion_intro="¿Alguna vez agregaste algo al carrito solo para no pagar el envío? En este video hacemos la cuenta de cuánto te cuesta por año el \"envío gratis\", por qué la palabra gratis nos hace decidir mal y las 4 reglas para que no te vuelva a pasar.",

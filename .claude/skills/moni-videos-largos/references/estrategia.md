@@ -13,8 +13,8 @@ Estas reglas mandan sobre cualquier regla anterior que las contradiga.
 ## 2. Prueba de demanda (obligatoria antes de escribir)
 Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenido.md`:
 1. **Datos propios:** un Short nuestro del mismo tema con 45 % o más de "se quedó a mirar", o un comentario de un espectador que lo pida.
-2. **Búsqueda real:** la frase aparece en el autocompletado del buscador de YouTube (se prueba desde el celular), o en YouTube Studio → Analytics → **Investigación**.
-3. **Ya funcionó afuera:** 3 o más videos del último año, de canales con menos de 100.000 suscriptores, con más vistas que suscriptores.
+2. **Búsqueda real:** la frase aparece en el autocompletado del buscador de YouTube (se prueba desde el celular), o en YouTube Studio → Analytics → **Investigación**. Ojo: nuestros largos se descubren desde Inicio (74 %), así que esta prueba se puede reemplazar por la 3.
+3. **Ya funcionó afuera:** 3 o más videos del último año, de canales con menos de 100.000 suscriptores, con más vistas que suscriptores. También vale un video que haya funcionado muy por encima del resto en un canal parecido (por ejemplo, las listas de hábitos y reglas de Finanzas Simplificadas).
 
 ## 3. Shorts
 - **Formato único:** 2D en la sala cálida, Moni contra la tentación (carrito, cafecito, Tarjetín, etc.). Se pausan los Shorts explicativos de fondo oscuro, las tarjetas violetas y los 3D.
@@ -35,13 +35,16 @@ Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenid
 
 ## 4. Videos largos
 - **4 por semana,** cada uno como versión extendida de un Short que ya funcionó, y de cada largo salen 2–3 Shorts de unos 20 s con el largo como "Video relacionado". El cafecito, el único vinculado así, recibió 40 % de sus vistas desde Shorts; GTA y MrBeast, 0.
-- **Formato "Moni investiga":** 10–12 min, sin estirar.
+- **Formato "Moni investiga":** 8–15 min, sin estirar. Probar alguno de 12–15 min con estructura de lista, que es más fácil de alargar sin relleno.
   - Explicativo con placas, pero cortando la plantilla cada 60–90 s con escenas ilustradas (factura, carrito, ticket).
   - Moni presenta cada cambio de capítulo.
 - **Arranque:** la premisa en los primeros 8 s. Nada de datos de contexto antes de responder lo que prometió el gancho (ver lo que marcó Ask Studio en "Cuánto paga YouTube").
 - **Locución:** medio segundo de pausa antes de cada dato fuerte y entonación distinta para preguntas y respuestas. Los nombres en inglés se escriben de forma fonética para la voz (Take-Two → "Teik Tu", Avengers → "Avényers").
 - **Pantalla final:** 6 s (mínimo de YouTube: 5 s).
-- **Títulos:** que se encuentren buscando y que planteen el problema; nada de títulos de "curso" ("el plan de Moni").
+- **Títulos:** 2 por video para Probar y comparar.
+  - El A plantea el problema ("Envío gratis: cuánto te cuesta de verdad comprar online").
+  - El B va en formato lista, con número y beneficio tranquilo ("4 reglas para que el envío gratis no te cueste $360 al año").
+  - Nada de títulos de "curso" ("el plan de Moni") ni de copiar frases de otros canales.
 
 ### Formato decidido (5/12/2026, con datos)
 - **Video largo = explicativo + Moni 2D.** Base de placas con datos (rápida de producir, 4 por semana). Moni (PNG de `explica/poses/`, mismos personajes que los Shorts) presenta cada capítulo y aparece en escenas ilustradas (`tipo="moni"`, con `pose`, `texto`, `sub` y `otro`) cada 60–90 s. Las poses se regeneran con `node explica/mk_poses.js`.
@@ -60,7 +63,11 @@ Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenid
   - **Una sola idea:** nada de 6 textos como en MrBeast.
 - **Mostrar el problema, no la respuesta:** la cifra final va oculta ("$ ???") o no va.
 - **No repetir el título:** el título plantea la pregunta y la miniatura muestra el objeto y la emoción.
-- **Referencia de CTR:** las placas oscuras con texto dieron 0,42–0,94 %; el cafecito, con Moni 3D, 1,1 %.
+- **2 variantes por video para Probar y comparar:**
+  - **A, oscura:** fondo azul noche con resplandor.
+  - **B, cálida:** fondo claro, luz de tarde, antes/después en la misma imagen (Moni preocupada con el problema → Moni tranquila) y texto blanco y amarillo con borde marrón oscuro.
+  - Ganadora a definir con datos; la B se basa en lo que funciona en el canal más grande del rubro.
+- **Referencia de CTR:** las placas oscuras con texto dieron 0,42–0,94 %; el cafecito, con Moni 3D, 1,1 %; "Cuánto paga YouTube", ilustrada, 3,9 %.
 
 ## 6. Monetización y autenticidad
 - **Lo que mira YouTube:** no rechaza un canal por usar IA, sino el contenido "no auténtico" (en serie, repetitivo, sin aporte propio). En la revisión, una persona mira los videos recientes y los más vistos.
