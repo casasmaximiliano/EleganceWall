@@ -351,3 +351,9 @@ from eps_10_nuevo import STAGE10 as _S10  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 10]:
     del STAGE[_k]
 STAGE.update({(10, i): v for i, v in _S10.items()})
+
+# Día 11 rehecho el 5/12: «Bombolín no tiene sueño» (eps_11_nuevo.py)
+from eps_11_nuevo import STAGE11 as _S11  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 11]:
+    del STAGE[_k]
+STAGE.update({(11, i): v for i, v in _S11.items()})

@@ -125,3 +125,17 @@ dict(n=13, slug="feliz-ano-nuevo",
    ("ABU", "Nos vemos el año que viene, mis amores.", "See you next year, my little loves.")]),
  ]),
 ]
+
+# Día 11 rehecho el 5/12: «Bombolín no tiene sueño», historia larga y original (eps_11_nuevo.py)
+from eps_11_nuevo import S11  # noqa: E402
+for _e in EPS_C:
+    if _e["n"] == 11:
+        _e.update(
+            s=S11, slug="bombolin-no-tiene-sueno", tes="Bombolín no tiene sueño",
+            sticker="🌙", ces="¿Cómo duermen los animales?",
+            les="para dormir bien juntamos tres estrellas de sueño: baño tibio, dientes brillantes y cuento con abrazo",
+            dato_es="Los koalas duermen o descansan unas 20 horas por día, los flamencos duermen parados en una pata y los delfines duermen con un ojo abierto.",
+            fuente="Australian Koala Foundation; San Diego Zoo Wildlife Alliance (flamencos); Rattenborg y otros (2000), sueño unihemisférico en mamíferos marinos.",
+            sum_es="Es de noche y Bombolín NO tiene sueño. Se escapa a jugar con las luciérnagas, conoce a Koki, un koala dormilón, y antes de que la luna se esconda tiene que juntar tres estrellas de sueño: baño tibio, dientes brillantes y cuento con abrazo.",
+            thumb=dict(em="🌙", t1_es="¡NO TENGO SUEÑO!", t1_en="NOT SLEEPY!", t2_es="¡A DORMIR!", t2_en="BEDTIME!", chars=["PIPO", "TOTO"]),
+            shorts=[(0, 1, "¡NO TENGO SUEÑO!", "I'M NOT SLEEPY!"), (5, 6, "¡UN KOALA DORMILÓN!", "A SLEEPY KOALA!")])
