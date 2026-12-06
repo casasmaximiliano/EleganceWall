@@ -106,13 +106,14 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
     if f"largo_{slug}" in assets:
         it.update(assets[f"largo_{slug}"])
     items.append(it)
-    if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 17:00 (una hora antes del largo)
-        items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="17:00", hora_mx="14:00", hora_co="15:00",
+    if f"short_{slug}" in assets:  # Short extra sacado del video largo, el mismo día a las 18:30: DESPUÉS del largo, para poder vincularlo como "Video relacionado"
+        items.append(dict(id=f"xs_{slug}", tipo="short", fecha=M["fecha"], hora="18:30", hora_mx="15:30", hora_co="16:30",
                           titulo=M.get("short_titulo") or (M["miniatura"]["top"] + ": " + M["miniatura"]["big"] + " " + M["miniatura"]["sub"].lower() + " 🎮"),
                           descripcion=M["descripcion_intro"] + "\n\nVideo completo en el canal.\n\nContenido educativo, no es asesoramiento financiero.\n\n#shorts #finanzas",
                           comentario="El video completo ya está en el canal 👆", archivo=f"{slug}_short.mp4", grupo="del video largo", nicho="",
                           provisorio=False, video=assets[f"short_{slug}"], formato="Del video largo", categoria=CATEGORIA,
-                          etiquetas=M["tags"], lista="La plata detrás de todo", relacionado=M["titulo"]))
+                          etiquetas=M["tags"], lista="La plata detrás de todo", relacionado=M["titulo"],
+                          aviso="Subilo DESPUÉS del largo de las 18:00 y en Video relacionado elegí ese largo."))
 # Fechas movidas por el plan del 29/11 (4 largos por semana): n → (fecha, hora AR)
 MOVIDOS = {15: ("2026-11-30", "18:00")}
 DESCARTADOS_LARGOS = {15}  # 29/11: Blockbuster (con personajes) no se publica; el lunes va GTA VI en el formato nuevo
@@ -120,7 +121,7 @@ for it in items:
     if it["tipo"] == "largo" and it.get("n") in MOVIDOS:
         f, h = MOVIDOS[it["n"]]; it.update(fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}")
 # Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
-HOY = "2026-12-05"
+HOY = "2026-12-06"
 items = [it for it in items if not (it["tipo"] == "largo" and it.get("n") in DESCARTADOS_LARGOS) and it["fecha"] >= HOY and not (it["tipo"] == "largo" and not it["id"].startswith("x_") and "3D" not in it["archivo"])]
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)

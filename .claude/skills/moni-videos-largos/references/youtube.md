@@ -2,7 +2,7 @@
 
 ## Calendario
 - Videos largos: **lunes, miércoles, viernes y domingo a las 18:00**, hora de Argentina (UTC−3). México −3 h, Colombia y Perú −2 h.
-- Shorts: 13:00, 19:30 y 21:30 (fines de semana el primero a las 14:00), más el Short del largo a las 17:00. Ver `estrategia.md`.
+- Shorts: 13:00, 19:30 y 21:30 (fines de semana el primero a las 14:00), más el Short del largo a las 18:30 (después del largo, para vincularlo como "Video relacionado"). Ver `estrategia.md`.
 - El plan de los 24 primeros videos largos (del 25/11/2026 al 14/02/2027) está en `estudio-moni/largos/largos.json` y en la planilla `videos_largos.csv`.
 
 ## Configuración al subir un video largo

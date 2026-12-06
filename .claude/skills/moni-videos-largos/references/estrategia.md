@@ -31,7 +31,7 @@ Cada tema necesita **al menos 2 de estas 3 pruebas**, anotadas en `plan_contenid
   - Primeros 2 s limpios: solo los personajes; el pizarrón baja cuando empieza la cuenta.
   - El número en pantalla tiene que coincidir con la voz (nada de pasar por +$19 antes de +$20).
   - Voces diferenciadas por personaje (tono y velocidad).
-- **Horarios (AR):** 13:00, 19:30 y 21:30 (más uno a las 17:00 si sale de un largo). Fines de semana, el primero a las 14:00. Entre las 02:00 y las 10:00 casi no hay actividad.
+- **Horarios (AR):** 13:00, 19:30 y 21:30 (más el Short del largo a las 18:30, siempre DESPUÉS del largo de las 18:00, para poder vincularlo como "Video relacionado"). Fines de semana, el primero a las 14:00. Entre las 02:00 y las 10:00 casi no hay actividad.
 
 ## 4. Videos largos
 - **4 por semana,** cada uno como versión extendida de un Short que ya funcionó, y de cada largo salen 2–3 Shorts de unos 20 s con el largo como "Video relacionado". El cafecito, el único vinculado así, recibió 40 % de sus vistas desde Shorts; GTA y MrBeast, 0.
