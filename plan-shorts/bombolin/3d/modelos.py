@@ -280,7 +280,12 @@ def lula(mouth_open, closed, mood):
         eye(x, -0.46, 1.12, 0.12, (60, 120, 210), closed, C, lashes=not closed)
     for x in (-0.42, 0.42):
         sphere((x, -0.4, 0.98), (0.09, 0.03, 0.06), mat("cheek", (255, 150, 170), 0.6), name="cheek")
-    mouth(0, -0.56, 0.92, 0.2, mouth_open)
+    if mood == "sad" and not mouth_open:
+        # triste: boca hacia abajo (antes sonreía aunque estuviera gris y lloviendo)
+        torus((0, -0.56, 0.86), 0.09, 0.015, mat("ink", (40, 35, 55), 0.6), rot=(math.radians(90), 0, 0), name="smile",
+              arc=(0, 0, 1))
+    else:
+        mouth(0, -0.56, 0.92, 0.2, mouth_open)
     if mood == "happy":
         for i, c in enumerate([(255, 90, 90), (255, 170, 60), (255, 230, 80), (110, 210, 110), (90, 160, 255), (170, 110, 230)]):
             torus((0, 0.05, 0.55), 0.62 - i * 0.055, 0.03, mat(f"rb{i}", c, 0.4, emis=0.3), rot=(math.radians(90), 0, 0),
@@ -376,15 +381,10 @@ def abu(mouth_open, closed):
         sphere((x, -0.66, 1.25), (0.07, 0.03, 0.05), mat("cheek", (255, 150, 170), 0.6), name="cheek")
     mouth(-0.6, -0.74, 1.2, 0.2, mouth_open)
     torus((-0.48, -0.25, 1.02), 0.27, 0.08, mat("scarf", (190, 160, 235), 0.8), rot=(math.radians(10), math.radians(-25), 0), name="scarf")
-    # el bastón va ADELANTE, junto a la pata delantera y agarrado con la patita (antes quedaba en la cola)
-    from mathutils import Vector
+    # el bastón va ADELANTE, entre las patas delanteras (antes quedaba en la cola); sin brazo extra
     CX, CY = 0.08, -0.72
     cyl((CX, CY, 0.75), 0.03, 1.5, mat("wood", (130, 85, 45), 0.7), name="cane")
-    leaf = sphere((CX, CY, 1.55), (0.16, 0.04, 0.24), mat("leaf", (90, 190, 90), 0.5), name="leaf")
-    a, b = Vector((-0.2, -0.42, 0.58)), Vector((CX - 0.02, CY + 0.02, 0.86))
-    d = b - a
-    cyl(tuple((a + b) / 2), 0.085, d.length, SK, rot=tuple(d.to_track_quat("Z", "Y").to_euler()), name="canearm")
-    sphere((CX - 0.01, CY - 0.01, 0.87), (0.12, 0.1, 0.1), SK, name="canepaw")
+    sphere((CX, CY, 1.55), (0.16, 0.04, 0.24), mat("leaf", (90, 190, 90), 0.5), name="leaf")
     camera_and_lights(sc, target=(0.2, 0, 0.85), dist=6.2, height=1.4, ortho=3.1)
     return sc
 
