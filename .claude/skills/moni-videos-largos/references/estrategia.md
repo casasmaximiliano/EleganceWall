@@ -120,3 +120,24 @@ Capturas de 7 canales chicos o medianos en español y prueba del autocompletado 
   5. **Final en bucle:** la última frase lleva a la primera.
   6. **Pregunta que divide opiniones** en el texto y en el comentario fijado ("¿Pagarías $600 por año por esto? Sí o no"), para generar comentarios.
   7. **Variar el formato:** no todos con la misma escena de dos personajes charlando, para que el feed no los reconozca como "lo mismo de siempre".
+- **Objetivo (6/12):** 80 % o más se queda a mirar y 80 % o más de porcentaje promedio de reproducción. La duración de los Shorts no cambia.
+- **Aplicado en `video/renderer.html` (v3, desde el 7/12):**
+  - **Gancho:** cifra enorme con sacudón desde el fotograma 0, Moni en shock en primer plano y sin parpadeo el primer segundo y medio.
+  - **Cámara:** un plano nuevo cada 1,7 s (el que habla, los dos, el que escucha) y un golpe de zoom sobre el que pierde cuando cae la cifra.
+  - **Personajes:** más grandes.
+  - **Variedad con semilla por Short:**
+    - fondo, con 2 nuevos: dormitorio y calle;
+    - escena espejada o no;
+    - tinte de hora del día;
+    - color del panel;
+    - Moni a la izquierda o a la derecha;
+    - patrón de planos.
+- **Para que YouTube sepa que el público es de finanzas:**
+  - Una cifra en dólares visible en el fotograma 0.
+  - Las palabras "plata / pagué / ahorro" en el título y en la primera frase.
+  - #finanzaspersonales #ahorro #plata en la descripción.
+  - Una pregunta que divide opiniones como comentario fijado.
+  - Cada largo vinculado como "Video relacionado".
+  - Playlists por tema.
+  - Constancia de nicho: nada de temas fuera de las finanzas.
+  - El que responde y comenta es el que le enseña a YouTube quién es tu público.

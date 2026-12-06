@@ -119,6 +119,12 @@ def slug(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     return re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-")[:50]
 
+# Comentario fijado desde el 7/12: una pregunta que divide opiniones (para generar comentarios)
+PREGUNTA = {127: "¿Vos agrandás el combo? Sí o no 👇", 128: "¿Seguirías comprando ahí sabiendo esto? Sí o no 👇",
+            129: "¿Cápsula o café de filtro? 👇", 130: "¿Comprás el envase grande o el chico? 👇",
+            131: "Los puntos de la tarjeta: ¿sirven o son puro chamuyo? 👇", 132: "¿Vale la pena tener impresora en casa? Sí o no 👇",
+            133: "¿Caíste alguna vez en un \"solo por hoy\"? Sí o no 👇", 134: "¿20 % de propina por un café: sí o no? 👇",
+            135: "¿Pagás la garantía extendida? Sí o no 👇"}
 rows = []
 for i, (d, slot, n, grupo) in enumerate(plan, 1):
     s = by_n[n]; date = START + dt.timedelta(days=d)
@@ -126,8 +132,8 @@ for i, (d, slot, n, grupo) in enumerate(plan, 1):
                      hora_co=shift(slot, -2), hora_mx=shift(slot, -3), hora_es=shift(slot, 4), n=n, grupo=grupo,
                      nicho=NICHO.get(n, ""), provisorio=d >= 6, formato=s["formato"], titulo=TITULO_NUEVO.get(n, s["titulo"]),
                      descripcion=f"{s['desc']}\n\n{('Fuente: ' + s['dato'] + chr(10) + chr(10)) if n in EXPLORACION or n in NUEVOS_3 else ''}"
-                                 f"Contenido educativo, no es asesoramiento financiero.\n\n{s['tags']} #shorts",
-                     comentario_fijado="¿A quién se lo mandarías? Etiquetalo 👇" if n in NUEVOS_3 else f"¿Qué tema querés que calculemos ahora? Te leo 👇" if date >= dt.date(2026, 12, 1) else f"¿Y a vos te pasó? Contame en los comentarios 👇",
+                                 f"Contenido educativo, no es asesoramiento financiero.\n\n#finanzaspersonales #ahorro #plata {s['tags']} #shorts",
+                     comentario_fijado=PREGUNTA.get(n, "¿Vos qué hubieras hecho? Contame 👇") if date >= dt.date(2026, 12, 7) else "¿A quién se lo mandarías? Etiquetalo 👇" if n in NUEVOS_3 else f"¿Qué tema querés que calculemos ahora? Te leo 👇" if date >= dt.date(2026, 12, 1) else f"¿Y a vos te pasó? Contame en los comentarios 👇",
                      archivo=f"{i:03d}_{date.strftime('%m-%d')}_{DIAS[date.weekday()]}_{slot.replace(':', 'h')}_{slug(s['titulo'])}.mp4"))
 
 json.dump(rows, open(os.path.join(HERE, "calendario.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
