@@ -100,3 +100,23 @@ Capturas de 7 canales chicos o medianos en español y prueba del autocompletado 
   - Miniaturas con fondo claro y cálido y antes/después.
   - Probar largos de 12–15 min con estructura de lista.
   - Sin copiar personajes, frases ni diseños de otros canales.
+
+## 9. El techo de las 1.000 vistas en los Shorts (diagnóstico del 6/12/2026)
+- **Qué pasa:** cada Short recibe una tanda de prueba de unas 1.000 vistas en las primeras 1–2 horas (98,5 % desde el feed) y después la curva queda plana. Studio lo confirma: "similar a lo habitual (entre 870 y 1.100)". YouTube no lo pasa a la siguiente tanda.
+- **Por qué no pasa la prueba:**
+  - Solo el 47–50 % se queda a mirar; la mitad desliza en el primer segundo.
+  - El porcentaje promedio de reproducción es de 42–72 %, cuando lo que se expande suele dar más del 80–100 %, con repeticiones. Es una referencia de creadores, no un dato oficial.
+  - 0 comentarios, 0 compartidos y casi 0 suscriptores: no hay señales extra.
+  - Las búsquedas que llegan ("videos graciosos", "arcilla fría", "grwm") muestran que YouTube todavía no sabe a quién mostrarlo.
+- **Qué falla en la imagen:**
+  - El primer fotograma es una escena quieta, con los personajes chicos en el tercio de abajo, colores pálidos y medio cuadro de piso vacío (en el 124, Moni sale con los ojos cerrados por el parpadeo).
+  - El número recién aparece a los 2,5 s y en una tarjeta chica. Visto en el feed, parece un dibujito infantil de charla y no dice de qué se trata en medio segundo.
+- **Qué falla en el ritmo:** la curva del colchón se mantiene hasta el segundo 4 y cae fuerte entre el 4 y el 10, justo durante la cuenta. Explicar la cuenta aburre.
+- **Reglas nuevas para Shorts:**
+  1. **Fotograma 0 = gancho visual:** primer plano grande del objeto o de la cara de Moni en shock, con la cifra que duele enorme ("$600 🥤") en el centro, y movimiento desde el primer fotograma (zoom o sacudón). Nunca los ojos cerrados ni una escena quieta.
+  2. **Nada de cuadro vacío:** los personajes grandes (que ocupen 60–70 % del alto) y los colores saturados.
+  3. **Corte o cambio de cámara cada 1,5–2 s;** nada queda quieto más de 2 s.
+  4. **Duración de 12–18 s.** Una cifra, un giro y el final. La cuenta se muestra, no se explica.
+  5. **Final en bucle:** la última frase lleva a la primera.
+  6. **Pregunta que divide opiniones** en el texto y en el comentario fijado ("¿Pagarías $600 por año por esto? Sí o no"), para generar comentarios.
+  7. **Variar el formato:** no todos con la misma escena de dos personajes charlando, para que el feed no los reconozca como "lo mismo de siempre".
