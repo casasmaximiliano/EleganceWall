@@ -1441,10 +1441,17 @@ class Painter:
                                                                                            top - rig_pad)
             self._inv.pop(c, None)
             if acc and (abs(acc["rot"]) > 0.5 or acc["sx"] != 1.0 or acc["flip"] or acc["colgado"]):
+                top0 = top
                 s2, xy, (top, hh_b, ww_b) = self.acc_transform(s2, xy, acc, acc["colgado"] * 0.45 * hh)
                 if acc["invertido"]:
                     self._inv[c] = True
                 self.box[c] = (px, top, ww if abs(acc["rot"]) < 45 else ww_b, hh_b)
+                if acc.get("vib") and abs(acc["rot"] - acc["vib"][1]) <= 0.5 and acc["sx"] == 1.0 \
+                        and not acc["flip"] and not acc["colgado"]:
+                    self.box[c] = (px, top0, ww, hh)  # temblar: la caja (y la cámara) no tiembla, solo el dibujo
+            if acc and acc.get("vib"):
+                b_ = self.box[c]
+                self.box[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
             if mc:
                 self._put(frame, s2, xy, zc, paste=True)
             else:

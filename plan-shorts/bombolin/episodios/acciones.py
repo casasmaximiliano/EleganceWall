@@ -196,8 +196,10 @@ def pose(estados, ctx):
                 m["ojos"] = m["ojos"] or k > 0.5
                 m["dx"] += 0.008 * hh * math.sin(2 * math.pi * 15 * t) * k
         elif q == "temblar":
-            m["dx"] += 0.016 * hh * math.sin(2 * math.pi * 17 * t) * k
-            m["rot"] += 1.8 * math.sin(2 * math.pi * 11 * t) * k
+            vdx, vrot = 0.016 * hh * math.sin(2 * math.pi * 17 * t) * k, 1.8 * math.sin(2 * math.pi * 11 * t) * k
+            m["dx"] += vdx
+            m["rot"] += vrot
+            m["vib"] = (m.get("vib", (0.0, 0.0))[0] + vdx, m.get("vib", (0.0, 0.0))[1] + vrot)  # la cámara no lo sigue
             m["sy"] *= 1 - 0.02 * k
         elif q == "caer":
             T = p * TIPOS["caer"][0]
