@@ -1,0 +1,94 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "playful cartoon chase",
+   "bouncy",
+   "xylophone",
+   "marimba",
+   "pizzicato strings",
+   "slide whistle accents",
+   "light claps",
+   "soft snare",
+   "funny hurry",
+   "energetic but gentle",
+   "daytime",
+   "instrumental only",
+   "no vocals",
+   "124 bpm",
+   "major key",
+   "loopable background music",
+   "preschool cartoon underscore"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "voice",
+   "singing",
+   "choir",
+   "humming",
+   "lyrics",
+   "spoken word",
+   "dark",
+   "sad",
+   "aggressive",
+   "distorted",
+   "heavy bass",
+   "loud drums",
+   "sleepy drone",
+   "reverb wash"
+  ],
+  "sections": [
+   {
+    "section_name": "Chase A",
+    "positive_local_styles": [
+     "fast xylophone",
+     "pizzicato runs",
+     "light claps"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Chase B",
+    "positive_local_styles": [
+     "marimba hook",
+     "bouncy bass",
+     "soft snare"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Chase A again",
+    "positive_local_styles": [
+     "xylophone",
+     "pizzicato",
+     "claps"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Bridge back",
+    "positive_local_styles": [
+     "same groove as start",
+     "no ending",
+     "no fade"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 6000,
+    "lines": []
+   }
+  ]
+ }
+}

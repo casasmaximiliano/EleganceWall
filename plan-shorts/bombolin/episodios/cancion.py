@@ -548,6 +548,84 @@ ESCENAS_ESTRELLA = {
     ],
 }
 
+# «¡A guardar, a guardar!» (día 12, «¡Toto no quiere ordenar!»): todo en el cuarto de día; cada renglón muestra lo
+# que se canta (el autito y el osito al baúl, la ropa al ropero, los libros a la repisa, el zapato debajo de la cama).
+def _gu(sp, who, w=0.34, at=(0.45, 0.55)):
+    return dict(sp=sp, em="•", mode="on", who=who, at=at, w=w)
+
+
+def _coro_guardar(grande=False):
+    chispa = [dict(mode="sparkle", who="PIPO")] if grande else []
+    return [
+        # «¡A guardar, a guardar, cada cosa en su lugar!»
+        ("room", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                           ZUMBI="alfombra"), _cam("general"), *chispa]),
+        # «El autito y el osito al baúl se van»
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO="baul", TOTO="juguetes"), dict(_cam("izq"), grupo=True),
+                               _gu("teddy", "PIPO", 0.4), _gu("car", "TOTO", 0.34)]),
+        # «Una cosa, otra cosa, ¡qué rápido va!»
+        ("room", "LULA:happy ZUMBI TOTO", [_MU, *_pos(LULA="centro", ZUMBI="izquierda", TOTO="derecha"),
+                                           dict(_cam("general"), grupo=True), _gu("dice", "LULA", 0.4),
+                                           _gu("guitar", "TOTO", 0.45)]),
+        # «¡Ordenar es un juego, y ya está!»
+        ("room", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="centro", TOTO="derecha", LULA="izquierda",
+                                                           ZUMBI="frente"), _cam("general"),
+                                                dict(mode="sparkle", who="PIPO")]),
+    ]
+
+
+ESCENAS_GUARDAR = {
+    "Chorus": _coro_guardar(),
+    "Verse 1": [
+        # «Los calcetines al ropero, ¡uno y dos!»
+        ("room", "TOTO PIPO", [_MU, *_pos(TOTO="ropero", PIPO="derecha"), dict(_cam("der"), grupo=True),
+                               _gu("sock", "TOTO", 0.3)]),
+        # «los libritos en la repisa, en fila, ¡qué bien!»
+        ("room", "PIPO LULA:happy", [_MU, *_pos(PIPO="repisa", LULA="puf"), dict(_cam("izq"), grupo=True),
+                                     _gu("book", "PIPO", 0.32)]),
+        # «Los bloques de colores, rojo, azul y amarillo,»
+        ("room", "LULA:happy ZUMBI", [_MU, *_pos(LULA="centro", ZUMBI="izquierda"), dict(_cam("general"), grupo=True),
+                                      _gu("dice", "LULA", 0.42), _gu("dice", "ZUMBI", 0.5)]),
+        # «cada uno en su cajita, ¡es muy sencillo!»
+        ("room", "LULA:happy ZUMBI PIPO", [_MU, *_pos(LULA="baul", ZUMBI="juguetes", PIPO="mesita"),
+                                           dict(_cam("izq"), grupo=True), _gu("dice", "ZUMBI", 0.5)]),
+    ],
+    "Verse 2": [
+        # «Toto encuentra un zapato debajo de la cama,»
+        ("room", "TOTO PIPO", [_MU, *_pos(TOTO="costado_cama", PIPO="centro"), dict(_cam("detalle"), grupo=True),
+                               _gu("sneakers", "TOTO", 0.36)]),
+        # «Lula sopla el polvito, ¡fuuu!, con muchas ganas,»
+        ("room", "LULA:happy TOTO", [_MU, *_pos(LULA="centro", TOTO="derecha"), dict(_cam("general"), grupo=True),
+                                     dict(sp="wind", em="•", mode="on", who="LULA", at=(0.75, 0.4), w=0.5)]),
+        # «Zumbi vuela con el cohete, ¡zzzí, zzzí!,»
+        ("room", "ZUMBI PIPO", [_MU, *_pos(ZUMBI="centro", PIPO="izquierda"), dict(_cam("general"), grupo=True),
+                                _gu("rocket", "ZUMBI", 0.55)]),
+        # «y Bombolín lo guarda todo, ¡así, así!»
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO="baul", TOTO="puf"), dict(_cam("izq"), grupo=True),
+                               _gu("rocket", "PIPO", 0.36), dict(mode="sparkle", who="PIPO")]),
+    ],
+    "Bridge": [
+        # «¡Me agacho! ¡Hop!»
+        ("room", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="centro", TOTO="derecha", LULA="izquierda",
+                                                           ZUMBI="frente"), _cam("general")]),
+        # «¡Lo levanto! ¡Arriba!»
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO="izquierda", TOTO="derecha"), dict(_cam("general"), grupo=True),
+                               _gu("teddy", "PIPO", 0.4, at=(0.4, 0.2)), _gu("car", "TOTO", 0.34, at=(0.4, 0.2))]),
+        # «¡Lo guardo! ¡Pum!»
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO="baul", TOTO="juguetes"), dict(_cam("izq"), grupo=True)]),
+        # «¡Y aplaudimos! ¡Plas, plas!»
+        ("room", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="centro", TOTO="derecha", LULA="izquierda",
+                                                               ZUMBI="frente", ABU="fondo"), _cam("general"),
+                                                    dict(mode="sparkle", who="PIPO")]),
+    ],
+    "Final Chorus": _coro_guardar(grande=True),
+    # «¡Cuarto ordenado! ¡A jugar!»
+    "Outro": [("room", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                                    ZUMBI="alfombra", ABU="centro"), _cam("general"),
+                                                         dict(sp="star", em="•", mode="rise", n=6),
+                                                         dict(mode="sparkle", who="PIPO")])],
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -564,6 +642,9 @@ SONGS = {
     # sin «apertura»: el archivo ya empieza con el estribillo (así también arranca con él dentro del programa)
     "sueno": dict(escenas=ESCENAS_SUENO, bpm=108, titulo="¡A DORMIR, A DORMIR!", nombre="¡A dormir, a dormir!",
                   rotar=False),
+    # día 12: el archivo arranca con el estribillo (el programa lo usa al principio, entero y en pedacitos)
+    "guardar": dict(escenas=ESCENAS_GUARDAR, bpm=112, titulo="¡A GUARDAR, A GUARDAR!", nombre="¡A guardar, a guardar!",
+                    rotar=False),
     # estribillo corto de la misión (9 s): ("SONG", "estrella") en el guion
     "estrella": dict(escenas=ESCENAS_ESTRELLA, bpm=108, titulo="¡UNA ESTRELLA DE SUEÑO!", nombre="¡Una estrella de sueño!",
                      rotar=False),

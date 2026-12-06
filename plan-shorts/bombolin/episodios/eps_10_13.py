@@ -139,3 +139,18 @@ for _e in EPS_C:
             sum_es="Es de noche y Bombolín NO tiene sueño. Se escapa a jugar con las luciérnagas, conoce a Koki, un koala dormilón, y antes de que la luna se esconda tiene que juntar tres estrellas de sueño: baño tibio, dientes brillantes y cuento con abrazo.",
             thumb=dict(em="🌙", t1_es="¡NO TENGO SUEÑO!", t1_en="NOT SLEEPY!", t2_es="¡A DORMIR!", t2_en="BEDTIME!", chars=["PIPO", "TOTO"]),
             shorts=[(0, 1, "¡NO TENGO SUEÑO!", "I'M NOT SLEEPY!"), (5, 6, "¡UN KOALA DORMILÓN!", "A SLEEPY KOALA!")])
+
+
+# Día 12 rehecho el 6/12: «¡Toto no quiere ordenar!», historia larga y original (eps_12_nuevo.py)
+from eps_12_nuevo import S12  # noqa: E402
+for _e in EPS_C:
+    if _e["n"] == 12:
+        _e.update(
+            s=S12, slug="toto-no-quiere-ordenar", tes="¡Toto no quiere ordenar!", ten="Toto Doesn't Want to Tidy Up!",
+            sticker="🧸", ces="¿Cómo se ordena un cuarto?",
+            les="cuando algo parece demasiado grande, se hace de a poquito: una cosa a la vez",
+            dato_es="Cuando algo parece demasiado grande, ayuda dividirlo en pasos chiquitos: una cosa a la vez.",
+            fuente="",
+            sum_es="El cuarto de Toto es un desastre y su cometa se perdió. Con Bombolín, Lula, Zumbi y Abu Tortu juntan tres estrellas de orden: los juguetes al baúl, la ropa al ropero y los libros a la repisa. ¿Aparecerá la cometa?",
+            thumb=dict(em="🧸", t1_es="¡QUÉ LÍO!", t1_en="WHAT A MESS!", t2_es="¡A GUARDAR!", t2_en="TIDY UP!", chars=["TOTO", "PIPO"]),
+            shorts=[])

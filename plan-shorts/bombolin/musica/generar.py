@@ -43,6 +43,20 @@ PIEZAS = {
          ("Chase B", ["glockenspiel hook", "bouncy bass", "soft snare"], 18000),
          ("Chase A again", ["pizzicato", "xylophone", "claps"], 18000),
          ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
+    "juego": dict(bpm=104, plan=plan(
+        ["playful daytime cartoon", "marimba", "ukulele", "pizzicato strings", "glockenspiel", "light hand claps",
+         "soft shaker", "bouncy and sunny", "curious and cheerful", "gentle background"], 104,
+        [("Theme A", ["marimba melody", "ukulele strum", "soft shaker"], 20000),
+         ("Theme B", ["glockenspiel answer", "pizzicato", "light claps"], 20000),
+         ("Theme A again", ["marimba and ukulele", "pizzicato", "soft shaker"], 20000),
+         ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
+    "juego_accion": dict(bpm=124, plan=plan(
+        ["playful cartoon chase", "bouncy", "xylophone", "marimba", "pizzicato strings", "slide whistle accents",
+         "light claps", "soft snare", "funny hurry", "energetic but gentle", "daytime"], 124,
+        [("Chase A", ["fast xylophone", "pizzicato runs", "light claps"], 18000),
+         ("Chase B", ["marimba hook", "bouncy bass", "soft snare"], 18000),
+         ("Chase A again", ["xylophone", "pizzicato", "claps"], 18000),
+         ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
 }
 
 

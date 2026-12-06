@@ -172,7 +172,7 @@ if __name__ == "__main__":
         n = int(d)  # (sin voces: alcanza con el guion y la puesta en escena)
         segs = []
         for i, sc in enumerate(P.story(n)):
-            if sc[0] != "SONG":
+            if sc[0] not in ("SONG", "SONGCLIP"):
                 segs.append(dict(P.scene_seg(sc, (n, i)), _clave=(n, i)))
         er = revisar(segs)
         print(f"== Día {d}: {len(er)} frases con acciones que no se ven")
