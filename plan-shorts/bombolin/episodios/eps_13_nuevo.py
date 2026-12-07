@@ -13,7 +13,7 @@ Retención (reglas del 5/12, 6/12 y 7/12):
   sombrero que vuela, la siesta con ronquidos, Toto casi pisa el capullo) y humor físico de Toto;
 - la canción entera cerca de la mitad; todo lo que se dice se ve (acciones y objetos 3D).
 """
-from planta13 import planta13, PLANTA_13
+from planta13 import planta13, PLANTA_13, lug13
 
 MU = dict(mode="mundo")
 PLANTA = PLANTA_13
@@ -379,3 +379,17 @@ STAGE13 = {
          A("ABU", "mirar_camara", 0), A("PIPO", "mirar_camara", 1), A("PIPO", "brazos_arriba", 1),
          A("ZUMBI", "brazos_arriba", 3), A("PIPO", "mirar_camara", 4)],
 }
+
+
+# ---- correcciones después de la hoja de control (7/12) ----
+# todos cerca de la cámara y de la planta (antes Zumbi y Lula quedaban chiquitas y lejos)
+for _v in STAGE13.values():
+    lug13(_v)
+# gancho: Zumbi entra volando desde la izquierda y choca con Toto, los dos cerca de la cámara
+for _it in STAGE13[0]:
+    if _it.get("mode") == "pos" and _it["who"] == "ZUMBI":
+        _it["at"] = (-2.6, -2.2)
+    if _it.get("mode") == "pos" and _it["who"] == "TOTO":
+        _it["at"] = (1.4, -1.6)
+    if _it.get("mode") == "walk" and _it["who"] == "ZUMBI":
+        _it["to"] = (0.4, -1.9)

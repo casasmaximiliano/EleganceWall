@@ -11,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 from objetos import cam, setup
-from objetos4 import fit, R, shine, deform, sparkle
+from objetos4 import fit, R, shine, deform, sparkle, since
 from modelos import mat, sphere, cone
 import modelos as M
 
@@ -40,7 +40,16 @@ def _mate(m):
     return m
 
 
-def _mound():
+def _mound(K=0.65):
+    """(ver _mound0) — montoncito más chico (K) para que la tierra no parezca un pozo enorme."""
+    objs = since(_mound0)
+    for o in objs:
+        o.location.x *= K
+        o.location.y *= K
+        o.scale = (o.scale[0] * K, o.scale[1] * K, o.scale[2] * (0.5 + 0.5 * K))
+
+
+def _mound0():
     """Montoncito de tierra recién removida (igual en todas las etapas): base plana, hoyito en el centro,
     terroncitos apoyados en el piso y matitas de pasto en el borde."""
     T = _mate(mat("soil13", TIERRA, 1.0))

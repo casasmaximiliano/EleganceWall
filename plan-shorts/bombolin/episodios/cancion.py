@@ -627,7 +627,7 @@ ESCENAS_GUARDAR = {
 }
 
 # ---- día 13: «¡Espera, espera!» (aprender a esperar; la planta crece por etapas en el mismo lugar) ----
-from planta13 import PLANTA_13, ALTO_13, planta13  # noqa: E402,F401
+from planta13 import PLANTA_13, ALTO_13, planta13, lug13  # noqa: E402,F401
 
 
 def _coro_esperar(etapa, grande=False):
@@ -701,6 +701,9 @@ ESCENAS_ESPERAR = {
                                                                       ZUMBI="centro", ABU="piedras"), _cam("general"),
                                                            planta13("flower_magic"), dict(mode="sparkle", who="ZUMBI")])],
 }
+for _sc in ESCENAS_ESPERAR.values():
+    for _e in _sc:
+        lug13(_e[2])
 
 
 SONGS = {
