@@ -154,3 +154,18 @@ for _e in EPS_C:
             sum_es="El cuarto de Toto es un desastre y su cometa se perdió. Con Bombolín, Lula, Zumbi y Abu Tortu juntan tres estrellas de orden: los juguetes al baúl, la ropa al ropero y los libros a la repisa. ¿Aparecerá la cometa?",
             thumb=dict(em="🧸", t1_es="¡QUÉ LÍO!", t1_en="WHAT A MESS!", t2_es="¡A GUARDAR!", t2_en="TIDY UP!", chars=["TOTO", "PIPO"]),
             shorts=[])
+
+
+# Día 13 rehecho el 7/12: «¡Zumbi no puede esperar!», historia larga y original (eps_13_nuevo.py)
+from eps_13_nuevo import S13  # noqa: E402
+for _e in EPS_C:
+    if _e["n"] == 13:
+        _e.update(
+            s=S13, slug="zumbi-no-puede-esperar", tes="¡Zumbi no puede esperar!", ten="Zumbi Can't Wait!",
+            sticker="🌻", ces="¿Cómo se espera algo que queremos mucho?",
+            les="las cosas lindas tardan: mientras esperamos, jugamos, contamos y respiramos",
+            dato_es="Esperar cuesta menos si mientras tanto hacemos algo divertido: contar, jugar o respirar despacito.",
+            fuente="",
+            sum_es="Abu Tortu le regala a Zumbi una semilla mágica que al atardecer se convierte en una flor gigante. Pero Zumbi no puede esperar: la desentierra, se cuela en el turno y quiere estirar el brote. ¿Se abrirá la flor? ¿Probará Zumbi el néctar más dulce del mundo?",
+            thumb=dict(em="🌻", t1_es="¡ZUUUM!", t1_en="ZOOM!", t2_es="¡ESPERA!", t2_en="WAIT!", chars=["ZUMBI", "PIPO"]),
+            shorts=[])

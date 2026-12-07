@@ -46,7 +46,7 @@ LABEL = {"B": ("💡", "¿Sabías qué?"), "F": ("🎸", "¡Hora de cantar!"), "
 PATTERN = [("B", 1), ("SONG", 1), ("E", 2), ("C", 2), ("OTRA", 1), ("E", 2), ("C", 2), ("B", 2), ("SONG", 1), ("E", 2),
            ("C", 2), ("B", 2), ("E", 2)]
 SONG_LIST = ["plic", "correr", "cepillo", "pinguino", "cumple"]
-ORIGINAL = {10, 11, 12}  # desde el 5/12: solo historia nueva (sin biblioteca ni «¡Otra aventura!»), por la regla de contenido reutilizado
+ORIGINAL = {10, 11, 12, 13}  # desde el 5/12: solo historia nueva (sin biblioteca ni «¡Otra aventura!»), por la regla de contenido reutilizado
 SONG_DAY = {4: ["correr", "plic"], 5: ["cepillo", "correr"], 6: ["pinguino", "plic"], 7: ["cumple", "cepillo"]}  # el día de cada historia abre con su canción
 # Renglones de la historia que se cantan con la canción de verdad: texto → (canción, primer renglón, último renglón)
 SUNG = {"¡Plic, plic, ploc, llueve despacito, plic, plic, ploc, ya sale el solcito!": ("plic", 0, 1),

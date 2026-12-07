@@ -626,6 +626,83 @@ ESCENAS_GUARDAR = {
                                                          dict(mode="sparkle", who="PIPO")])],
 }
 
+# ---- día 13: «¡Espera, espera!» (aprender a esperar; la planta crece por etapas en el mismo lugar) ----
+from planta13 import PLANTA_13, ALTO_13, planta13  # noqa: E402,F401
+
+
+def _coro_esperar(etapa, grande=False):
+    chispa = [dict(mode="sparkle", who="ZUMBI")] if grande else []
+    pl = planta13(etapa)
+    return [
+        # «¡Espera, espera, un poquito más!»
+        ("meadow", "ZUMBI PIPO TOTO LULA:happy", [_MU, *_pos(ZUMBI="centro", PIPO="frente", TOTO="derecha",
+                                                             LULA="izquierda"), _cam("general"), pl, *chispa]),
+        # «La semillita crece, ¡ya lo verás!»
+        ("meadow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI="centro", PIPO="hongos"), dict(_cam("izq"), grupo=True), pl]),
+        # «Cuento hasta diez y cuento otra vez,»
+        ("meadow", "TOTO LULA:happy", [_MU, *_pos(TOTO="centro", LULA="hongos"), dict(_cam("der"), grupo=True), pl]),
+        # «¡las cosas lindas tardan, ya lo ves!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                                ZUMBI="centro", ABU="piedras"), _cam("general"), pl,
+                                                     dict(mode="sparkle", who="PIPO")]),
+    ]
+
+
+ESCENAS_ESPERAR = {
+    "Chorus": _coro_esperar("soil"),
+    "Chorus#1": _coro_esperar("sprout"),
+    "Chorus#2": _coro_esperar("bud"),
+    "Verse 1": [
+        # «La plantamos en la tierra, chiquitita y dorada,»
+        ("meadow", "ABU ZUMBI", [_MU, *_pos(ABU="centro", ZUMBI="hongos"), dict(_cam("izq"), grupo=True),
+                                 _gu("seed", "ABU", 0.18), planta13("soil")]),
+        # «le damos agüita fresca, ¡chis, chas, mojada!»
+        ("meadow", "PIPO ZUMBI", [_MU, *_pos(PIPO="centro", ZUMBI="hongos"), dict(_cam("izq"), grupo=True),
+                                  _gu("watering_can", "PIPO", 0.42), planta13("soil")]),
+        # «Zumbi pregunta: "¿Ya creció?"»
+        ("meadow", "ZUMBI TOTO", [_MU, *_pos(ZUMBI="centro", TOTO="derecha"), dict(_cam("general"), grupo=True),
+                                  planta13("soil")]),
+        # «y la tierra le contesta: "¡Todavía no!"»
+        ("meadow", "ZUMBI PIPO TOTO", [_MU, *_pos(ZUMBI="centro", PIPO="hongos", TOTO="derecha"),
+                                       dict(_cam("general"), grupo=True), planta13("soil")]),
+    ],
+    "Verse 2": [
+        # «Mientras esperamos, jugamos sin parar,»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                             ZUMBI="centro"), _cam("general"), planta13("soil")]),
+        # «a las estatuas, ¡quietos!, y a cantar.»
+        ("meadow", "PIPO TOTO LULA:happy", [_MU, *_pos(PIPO="centro", TOTO="derecha", LULA="hongos"),
+                                            dict(_cam("der"), grupo=True), planta13("soil")]),
+        # «Toto se tropieza, ¡uy, uy, uy!,»
+        ("meadow", "TOTO PIPO", [_MU, *_pos(TOTO="centro", PIPO="derecha"), dict(_cam("der"), grupo=True),
+                                 planta13("soil")]),
+        # «y un brotecito verde dice: "¡Aquí estoy!"»
+        ("meadow", "ZUMBI PIPO TOTO", [_MU, *_pos(ZUMBI="centro", PIPO="hongos", TOTO="derecha"),
+                                       dict(_cam("izq"), grupo=True), planta13("sprout"),
+                                       dict(mode="sparkle", who="ZUMBI")]),
+    ],
+    "Bridge": [
+        # «¡Uno, dos, tres, cuatro, cinco!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                             ZUMBI="centro"), _cam("general"), planta13("sprout")]),
+        # «¡Seis, siete, ocho, nueve y diez!»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO="derecha"), dict(_cam("der"), grupo=True),
+                                 planta13("sprout")]),
+        # «¡Paciencia, Zumbi!»
+        ("meadow", "ZUMBI LULA:happy", [_MU, *_pos(ZUMBI="centro", LULA="hongos"), dict(_cam("izq"), grupo=True),
+                                        planta13("sprout")]),
+        # «¡Ya casi, ya casi está!»
+        ("meadow", "ZUMBI PIPO ABU", [_MU, *_pos(ZUMBI="centro", PIPO="frente", ABU="piedras"), _cam("general"),
+                                      planta13("bud")]),
+    ],
+    "Final Chorus": _coro_esperar("bud", grande=True),
+    # «¡Se abrió la flor! ¡Valió la pena esperar!»
+    "Outro": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                                      ZUMBI="centro", ABU="piedras"), _cam("general"),
+                                                           planta13("flower_magic"), dict(mode="sparkle", who="ZUMBI")])],
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -648,6 +725,9 @@ SONGS = {
     # estribillo corto de la misión (9 s): ("SONG", "estrella") en el guion
     "estrella": dict(escenas=ESCENAS_ESTRELLA, bpm=108, titulo="¡UNA ESTRELLA DE SUEÑO!", nombre="¡Una estrella de sueño!",
                      rotar=False),
+    # día 13: el archivo arranca con el estribillo; cada estribillo muestra la planta en otra etapa
+    "esperar": dict(escenas=ESCENAS_ESPERAR, bpm=100, titulo="¡ESPERA, ESPERA!", nombre="¡Espera, espera!",
+                    rotar=False),
 }
 
 
