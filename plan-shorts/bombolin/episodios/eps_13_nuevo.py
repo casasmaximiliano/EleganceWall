@@ -141,14 +141,16 @@ S13 = [
         L("TOTO", "¡Paciencia, Zumbi! ¡Las plantas no se estiran!"),
         L("LULA", "¡Si lo tiras, se rompe! ¡Me pongo grisecita!"),
         L("ZUMBI", "Tienen razón. Mejor lo cuido y espero."),
-        L("PIPO", "¡Bien, Zumbi! ¡Te doy un abrazo de ánimo!")]),
+        L("PIPO", "¡Bien, Zumbi! ¡Te doy un abrazo de ánimo!"),
+        L("ABU", "Las plantas crecen con agua, sol y tiempo. Ellas no se apuran.")]),
     # 10 · el sombrero de Toto se vuela con el viento de las alas de Zumbi
     ("meadow", ["👒", "🌬"], "PIPO TOTO ZUMBI", [
         L("TOTO", "¡Uf, qué calor! Me pongo mi sombrero."),
         L("ZUMBI", "¡Yo le hago viento al brote con mis alas! ¡Bzzz, bzzz!"),
         L("TOTO", "¡Uy, uy, uy! ¡Mi sombrero se voló!"),
         L("PIPO", "¡Corre, Toto! ¡Atrápalo!"),
-        L("TOTO", "¡Lo atrapé! Y le hago sombrita al brotecito.")]),
+        L("TOTO", "¡Lo atrapé! Y le hago sombrita al brotecito."),
+        L("ZUMBI", "¡Perdón, Toto! ¡Mis alas soplan muy fuerte!")]),
     # 11 · giro: la siesta para que el tiempo pase rápido (y los ronquidos de Toto)
     ("meadow", ["😴"], "PIPO TOTO LULA:happy ZUMBI", [
         L("ZUMBI", "¡Ya sé! Si me duermo, el tiempo pasa rapidísimo."),
@@ -175,7 +177,9 @@ S13 = [
         L("ZUMBI", "¡Zzzí! ¡Miren! ¡El brote creció muchísimo!"),
         L("TOTO", "¡Me estiro, me estiro… y es más alto que yo!"),
         L("ABU", "Es un capullo. Adentro está la flor, guardadita."),
-        L("PIPO", "¿Lo ves? ¡Arriba asoma una puntita naranja!")]),
+        L("PIPO", "¿Lo ves? ¡Arriba asoma una puntita naranja!"),
+        L("LULA", "Abu, ¿cuándo se abre?"),
+        L("ABU", "Cuando el sol se esconda detrás de las montañas.")]),
     ("SONGCLIP", "esperar", 73.9, 81.4),
     # 15 · la merienda y el secreto de Zumbi: el néctar
     ("meadow", ["🍎", "🍪"], "PIPO TOTO LULA:happy ZUMBI ABU", [
@@ -184,13 +188,17 @@ S13 = [
         L("PIPO", "Zumbi, ¿por qué quieres tanto que se abra la flor?"),
         L("ZUMBI", "Porque las flores mágicas tienen el néctar más dulce del mundo."),
         L("ZUMBI", "¡Y yo nunca lo probé! ¡Por eso no puedo esperar!"),
-        L("LULA", "¡Ay, Zumbi! Ya falta poquito.")]),
+        L("LULA", "¡Ay, Zumbi! Ya falta poquito."),
+        L("TOTO", "¿Quieres una galleta, Zumbi?"),
+        L("ZUMBI", "¡No, gracias! ¡Guardo lugar para el néctar!")]),
     # 16 · el atardecer: respirar para esperar
     ("meadow", ["🌅"], "PIPO TOTO LULA:calm ZUMBI ABU", [
         L("ABU", "Miren el cielo: se puso naranja. ¡Es el atardecer!"),
         L("ZUMBI", "¡Ya es la hora! ¡Ábrete, flor! ¡Ábrete!"),
         L("PIPO", "Esperemos juntos. Respira despacito conmigo."),
-        L("PIPO", "Inflamos la pancita… y soltamos el aire. ¡Fuuu!")]),
+        L("PIPO", "Inflamos la pancita… y soltamos el aire. ¡Fuuu!"),
+        L("ZUMBI", "Inflo la pancita… y suelto el aire. ¡Fuuu! Ya estoy más tranquila."),
+        L("LULA", "¡Yo también! ¡Me pongo celestita y tranquila!")]),
     # 17 · mini peligro: Toto corre y casi pisa el capullo; Zumbi lo protege
     ("meadow", ["🌷"], "PIPO TOTO LULA:sad ZUMBI", [
         L("TOTO", "¡Ya se abre! ¡Corro a verla! ¡Corro, corro!"),
@@ -205,7 +213,8 @@ S13 = [
         L("ZUMBI", "¡El capullo se mueve! ¡Se está abriendo!"),
         L("PIPO", "¡Mira! ¡La flor mágica! ¡Es gigante!"),
         L("TOTO", "¡Es la flor más grande del jardín!"),
-        L("LULA", "¡Me pongo rosita de la alegría!")]),
+        L("LULA", "¡Me pongo rosita de la alegría!"),
+        L("ZUMBI", "¡Es más alta que Toto, que Abu y que todos!")]),
     # 19 · el néctar: valió la pena esperar
     ("meadow", ["🍯"], "PIPO TOTO LULA:happy ZUMBI ABU", [
         L("ABU", "Zumbi, tú esperaste. Ahora, ¡a probar el néctar!"),
@@ -326,20 +335,22 @@ STAGE13 = {
          *_cast(("ZUMBI", "centro"), ("TOTO", "detras_hongos"), ("PIPO", "hongos"), ("LULA", "frente"), ("ABU", "piedras")),
          P("bud", frm=0),
          A("ZUMBI", "senalar", 0, hacia="bud"), SFX("brillito", 0), A("TOTO", "estirarse", 1),
-         A("ABU", "senalar", 2, hacia="bud"), A("PIPO", "mirar_camara", 3), A("PIPO", "senalar", 3, hacia="bud")],
+         A("ABU", "senalar", 2, hacia="bud"), A("PIPO", "mirar_camara", 3), A("PIPO", "senalar", 3, hacia="bud"),
+         A("ABU", "senalar", 5, hacia="cielo")],
     # 19 · la merienda
     19: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("TOTO", "derecha"), ("PIPO", "frente"), ("ZUMBI", "centro"), ("LULA", "izquierda")),
          P("bud"),
          G("cookie", (1.6, -0.6), 0.35, frm=0, mostrar=True), G("apple", (2.2, -0.9), 0.35, frm=0, hasta=0),
          ON("apple", "TOTO", 1, w=0.3),
-         A("ZUMBI", "senalar", 3, hacia="bud"), A("ZUMBI", "brazos_arriba", 4), A("LULA", "abrazar", 5, hacia="ZUMBI")],
+         A("ZUMBI", "senalar", 3, hacia="bud"), A("ZUMBI", "brazos_arriba", 4), A("LULA", "abrazar", 5, hacia="ZUMBI"),
+         ON("cookie", "TOTO", 6, 6, w=0.28)],
     # 20 · el atardecer (luz bajita) y la respiración
     20: [MU, CAM("general"), LUZ,
          *_cast(("ABU", "piedras"), ("ZUMBI", "centro"), ("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda")),
          P("bud"),
          A("ABU", "senalar", 0, hacia="cielo"), A("ZUMBI", "brazos_arriba", 1),
-         A("PIPO", "mirar_camara", 2), A("PIPO", "estirarse", 3)],
+         A("PIPO", "mirar_camara", 2), A("PIPO", "estirarse", 3), A("ZUMBI", "estirarse", 4)],
     # 21 · Toto corre y casi pisa el capullo; Zumbi se pone delante
     21: [MU, CAM("izq"), LUZ,
          *_cast(("TOTO", "derecha"), ("LULA", "frente"), ("ZUMBI", "hongos"), ("PIPO", "detras_hongos")),
