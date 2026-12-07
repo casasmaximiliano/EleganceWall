@@ -14,7 +14,7 @@ Si algo de otro archivo contradice este manual, manda el manual.
 | Formato | Cantidad | Horarios (Argentina) |
 |---|---|---|
 | Largo explicativo (Moni 2D, `explica/`) | 4 por semana | lunes, miércoles, viernes y domingo a las 18:00 |
-| Shorts sitcom (renderer v3, `video/`) | 4 por día | días con largo: 13:00, 18:30 (el Short del largo), 19:30 y 21:30 |
+| Shorts sitcom (renderer v3, `video/`) | 4 por día | días con largo: 13:00, 18:30 (apunta al largo), 19:30 y 21:30 |
 | | | días sin largo: 13:00, 16:00, 19:30 y 21:30 |
 | | | sábado y domingo: el primero va a las 14:00 en vez de las 13:00 |
 
