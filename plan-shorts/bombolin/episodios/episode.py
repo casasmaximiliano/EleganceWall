@@ -2506,8 +2506,8 @@ class Painter:
         if mcur is not None and mcur["trans"] == "circulo" and 0 <= mcur["since"] < 0.34 and mcur["since"] < st:
             tr_t = mcur["since"]  # cambio de vista dentro de la escena: el mismo círculo que entre escenas
         if STYLE2 and tr_t is not None and sg["kind"] != "end":
-            k = tr_t / 0.34
-            r = int((0.05 + 0.95 * (1 - (1 - k) ** 3)) * math.hypot(W, H) / 2)
+            k = min(1.0, max(0.0, tr_t / 0.34))  # (un cuadro puede caer apenas antes del comienzo de la escena)
+            r = max(1, int((0.05 + 0.95 * (1 - (1 - k) ** 3)) * math.hypot(W, H) / 2))
             mask = Image.new("L", (W, H), 255)
             ImageDraw.Draw(mask).ellipse([W // 2 - r, H // 2 - r, W // 2 + r, H // 2 + r], fill=0)
             fr.paste(Image.new("RGB", (W, H), (255, 200, 40)), (0, 0), mask)
