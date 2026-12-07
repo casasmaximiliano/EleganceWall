@@ -1,0 +1,18 @@
+fecha_dato,tipo,n_o_slug,titulo,publicado,horas_desde_pub,vistas,se_quedaron_pct,apv_pct,impresiones,ctr_pct,retencion_pct,fuente_principal,nota
+2026-12-07,short,127,Me agrandaron el combo,2026-12-07 13:00,2,985,26.5,,,,,,primer Short con renderer v3; dato temprano: revisar a 24 h
+2026-12-07,short,126,Mismo precio menos papas,2026-12-06 21:30,~12,971,39.3,63.3,,,,,
+2026-12-07,short,125,Era gratis por 7 días,2026-12-06 19:30,~14,852,32.8,61.6,,,,,
+2026-12-07,short,e05_envio_gratis,Gasté $20 más (Short del largo),2026-12-06 18:30,~15,117,13.3,57.7,,,,,Short del largo: casi sin distribución
+2026-12-07,short,120,Hamburguesa $14,2026-12-06 14:00,~19,1000,55.5,71.4,,,,,mejor del período
+2026-12-07,short,124,Gaseosa,2026-12-05 21:30,~36,1100,48.1,70.6,,,,,
+2026-12-07,short,123,Chocolate de la caja,2026-12-05 19:30,~38,1042,50.0,42.8,,,,,APV bajo: final flojo
+2026-12-07,short,,Hace un año,,,1043,50.2,54.2,,,,,
+2026-12-07,short,121,Messi en una hora,2026-12-04 21:30,,1100,39.7,53.4,,,,,
+2026-12-07,short,,Me aumentaron,,,932,42.2,78.0,,,,,mejor APV
+2026-12-07,largo,e05_envio_gratis,Envío gratis,2026-12-06 18:00,21,1,,,136,0,,notificaciones,sin distribución: revisar a 7 días (13/12)
+2026-12-07,largo,youtube_paga,YouTube paga,,,102,,,,4.7,28.9,Browse 76.5%,
+2026-12-07,largo,gta,GTA,,,77,,,,,,,
+2026-12-07,largo,que_pasa_si,¿Qué pasa si…,,,22,,,,,,,Probar y comparar en curso
+2026-12-07,largo,mrbeast,MrBeast,,,5,,,,,,,
+2026-12-07,largo,90_dias,90 días,,,4,,,,,,,
+2026-12-07,canal,,Canal (28 días),,,55500,,,,,,,33 suscriptores · 103 h de visualización · 99% espectadores nuevos
