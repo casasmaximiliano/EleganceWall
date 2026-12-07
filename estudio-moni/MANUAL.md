@@ -19,12 +19,17 @@ Si algo de otro archivo contradice este manual, manda el manual.
 | | | sábado y domingo: el primero va a las 14:00 en vez de las 13:00 |
 
 - Cada largo se sube con 2 miniaturas (A oscura y B cálida con antes y después) y 2 títulos (el B en formato lista), en Probar y comparar.
-- El Short del largo se sube **después** del largo, con "Video relacionado" apuntando a ese largo.
+- El Short de las 18:30 ya **no sale del largo**: los 5 cortes de largos tuvieron entre 37 y 116 vistas. Es un Short normal de un tema ganador, y en "Video relacionado" apunta al largo del día.
+- **Nunca se repite un tema ya publicado.** La segunda versión del Short de envío tuvo 116 vistas; la primera, 3.042.
+- **Temas que funcionan:** cuánto gana alguien famoso, cuánto cuesta de verdad algo cotidiano, trucos de precios y empresas por dentro. Siempre con un número concreto en el título.
+- **Temas que se dejan:** lecciones clásicas de finanzas (interés compuesto, empezar a los 25, pago mínimo, alquilar), que tuvieron entre 11 y 20 % de "se quedaron".
+- **Playlists fijas:** Cuánto gana · Precios que te engañan · Lo que cuesta de verdad · Empresas por dentro.
+- Títulos y horarios hasta el 3/1: `plan/plan_titulos.md` (se genera con `plan/plan_titulos.py`).
 - Formatos retirados: telenovela, simulador, 3D y GTA. Quedan solo para piezas especiales, fuera del calendario.
 
 ## El ciclo diario
 
-1. **A la mañana**, el usuario manda las estadísticas de Studio del día anterior: cada Short y cada largo publicado.
+1. **A la mañana**, el usuario manda la exportación de Studio (Estadísticas → Modo avanzado → Exportar → CSV, últimos 28 días), que trae todos los videos con "Se quedaron para mirar".
 2. Claude las carga en `metricas.csv`, una fila por video.
 3. Claude responde con un parte de 5 líneas:
    - qué mejoró;
@@ -32,7 +37,15 @@ Si algo de otro archivo contradice este manual, manda el manual.
    - qué tema repetir;
    - qué tema evitar;
    - el estado de la prueba de la semana.
-4. Claude produce el contenido del día siguiente con esa información y lo sube al calendario.
+4. Cuando el usuario pide "prepará lo de mañana", Claude:
+   - busca información actual sobre cada tema del plan y verifica cada número con Python y su fuente;
+   - escribe el guion aplicando lo aprendido en las métricas (primera línea, ritmo, cierre);
+   - lo revisa contra la retención: gancho con número en el primer segundo, sin relleno y un cierre que vuelve al inicio;
+   - renderiza y entrega en el calendario todo listo para cargar tal cual:
+     - video o Short, título (A y B en los largos), miniaturas A y B;
+     - descripción, etiquetas, playlist, video relacionado, horario;
+     - comentario fijado y configuración (audiencia, categoría, idioma, licencia).
+   - Si un dato no se puede verificar, cambia el título o el tema. Nunca se publica una cifra sin fuente.
 
 ## Datos a 7 días de los largos
 
@@ -45,6 +58,9 @@ Así cada largo tiene dos lecturas, a las 24 horas y a los 7 días, y se puede j
 | Largos siguientes | fecha de publicación | 7 días después |
 
 ## Una sola prueba por semana
+
+**Semana del 10 al 13/12: duración.** La mitad de los Shorts dura de 13 a 16 s (C) y la otra mitad de 21 a 24 s (L). En los datos al 7/12, los de 12 a 16 s tuvieron 81 % de promedio de reproducción y los de 21 a 30 s, 64 %. Gana el que tenga más "se quedaron" y vistas; el domingo 13/12 se decide y queda fijo.
+
 
 - Se cambia **una sola** variable y solo en la mitad de los Shorts. Por ejemplo, el tipo de gancho, el panel del inicio o el final.
 - La otra mitad queda igual, como control.
