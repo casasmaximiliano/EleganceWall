@@ -69,11 +69,20 @@ for v in largos:
         f, h, aviso = REEMPLAZOS[n]
         items.append(dict(items[-1], id=f"l{n}r", fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}", aviso=aviso))
         items[-2]["aviso"] = f"Esta versión se reemplaza el {f[8:]}/{f[5:7]} por la versión 3D (mirá ese día)."
+# Playlists fijas y video relacionado del plan (plan/plan_titulos.md), desde el 8/12
+ENV = "Envío gratis: cuánto te cuesta de verdad comprar online"; DEL = "Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app)"
+PLAN = {130: ("Precios que te engañan", ENV), 131: ("Precios que te engañan", ENV), 132: ("Empresas por dentro", ENV),
+        133: ("Precios que te engañan", ENV), 134: ("Precios que te engañan", DEL), 135: ("Precios que te engañan", DEL)}
+for it in items:
+    if it["tipo"] == "short" and it["id"][1:].isdigit() and int(it["id"][1:]) in PLAN:
+        it["lista"], it["relacionado"] = PLAN[int(it["id"][1:])]
 # Datos fijos de shorts puntuales (versión en 3D, etc.)
 EXTRA = {"s24": dict(archivo="Short_01-12_22h_El_gimnasio_al_que_no_voy_me_costo_480_3D.mp4",
                      aviso="Versión en 3D (prueba): subí este video en lugar del 2D. El resto de los datos es el mismo."),
          "s110": dict(aviso="Versión en 3D con el guion nuevo (prueba de formato)."),
          "s106": dict(aviso="Guion nuevo: la respuesta llega al final (prueba de estructura)."),
+         "s136": dict(lista="Lo que cuesta de verdad", relacionado="Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app)",
+                      aviso="Subilo DESPUÉS del largo de las 18:00 y en Video relacionado elegí ese largo. Prueba de la semana: versión L (21 a 24 s)."),
          "s113": dict(aviso="Responde al comentario de @JuanPablo-v5i en el Short de Messi: respondele con el link a este Short cuando se publique.")}
 for it in items:
     it.update(EXTRA.get(it["id"], {}))
@@ -99,7 +108,7 @@ for f in sorted(glob.glob(os.path.join(HERE, "explica", "out", "timeline", "*.js
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", thb, "-q:v", "3", os.path.join(OUT, "mini", f"x_{slug}_B.jpg")], check=True)
     hm = lambda d: f"{int(h[:2]) - d:02d}{h[2:]}"
     it = dict(id=f"x_{slug}", tipo="largo", fecha=M["fecha"], hora=h, hora_mx=hm(3), hora_co=hm(2), titulo=M["titulo"], alt=M.get("titulo_alt", ""),
-              descripcion=tl["descripcion"], etiquetas=M["tags"], lista="La plata detrás de todo", shorts_rel=[],
+              descripcion=tl["descripcion"], etiquetas=M["tags"], lista=M.get("playlist", "La plata detrás de todo"), shorts_rel=[],
               duracion=f"{int(tl['total'] // 60)}:{int(tl['total'] % 60):02d}", archivo=f"{slug}.mp4", subtitulos="",
               thumbs=([f"mini/x_{slug}.jpg"] if os.path.exists(th) else []) + ([f"mini/x_{slug}_B.jpg"] if os.path.exists(thb) else []), categoria=CATEGORIA, n=M["n"],
               comentario=M.get("comentario", "¿Qué opinás? Te leo 👇"), aviso=M.get("aviso", "Cargá las 2 miniaturas y los 2 títulos en Probar y comparar (Studio → Detalles)."))
@@ -121,7 +130,7 @@ for it in items:
     if it["tipo"] == "largo" and it.get("n") in MOVIDOS:
         f, h = MOVIDOS[it["n"]]; it.update(fecha=f, hora=h, hora_mx=f"{int(h[:2]) - 3:02d}{h[2:]}", hora_co=f"{int(h[:2]) - 2:02d}{h[2:]}")
 # Plan del 29/11: solo lo que falta publicar, y de los largos solo los que están en 3D (los 2D quedan guardados, no se publican).
-HOY = "2026-12-06"
+HOY = "2026-12-08"
 items = [it for it in items if not (it["tipo"] == "largo" and it.get("n") in DESCARTADOS_LARGOS) and it["fecha"] >= HOY and not (it["tipo"] == "largo" and not it["id"].startswith("x_") and "3D" not in it["archivo"])]
 items.sort(key=lambda x: (x["fecha"], x["hora"]))
 json.dump(items, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)

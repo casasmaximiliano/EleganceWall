@@ -1483,10 +1483,19 @@ explora('el día a día', 'Pagué $80 de garantía por una tele de $500 📺',
  'Ejemplo ilustrativo: 80 / 500 = 16 %. La garantía de fábrica y la cobertura varían según el país, el producto y el vendedor.',
  'Living con una tele grande, Ofertín, una etiqueta de precio con cara, Moni con un papel')
 
-assert len(S) == 135, len(S)
+explora('el día a día', 'Pagué más de $55 la hora para no caminar 10 minutos 🛵',
+ 'Pedir por app sale en promedio USD 9,30 más que ir a buscarlo (LendingTree, 2025). Si el local está a 5 minutos, eso es más de USD 55 por hora.',
+ '#delivery #gastoshormiga #ahorro #comida #moni',
+ 'Moni en la puerta con una bolsa de delivery, el local se ve en la esquina: “¡Cincuenta y cinco dólares la hora!”',
+ ['Moni: ¡Pagué cincuenta y cinco dólares la hora… para no caminar diez minutos!', 'Delivy: ¡Pero te la llevé hasta la puerta!', 'Moni: El delivery sale nueve con treinta más que ir a buscarlo.', 'Moni: Y el local está a diez minutos, ida y vuelta.', 'Moni: Nueve con treinta en diez minutos: cincuenta y cinco la hora.', 'Delivy: ¿Y vos cuánto ganás por hora?', 'Moni: Etiquetá al que pide a la vuelta de la esquina.'],
+ 'LendingTree, "The Price of Lazy" (octubre de 2025): el delivery costó en promedio 79,5 % (USD 9,30) más que retirar, 5 cadenas en las 10 áreas metropolitanas más grandes de EE.UU. Cálculo propio: 9,30 / (10/60) = USD 55,80 por hora; local a 5 minutos (ejemplo ilustrativo).',
+ 'Puerta de casa con el local de comida en la esquina, Delivy, una bolsa de comida rápida con cara, Moni con el celular')
+
+assert len(S) == 136, len(S)
 EXPLORACION = list(range(101, 113))
 NUEVOS_2 = list(range(113, 120))
-NUEVOS_3 = list(range(120, 136))  # tanda con las reglas de diciembre (ver references/estrategia.md)
+NUEVOS_3 = list(range(120, 136))
+NUEVOS_4 = [136]  # desde el 9/12: un Short por día producido el día anterior (MANUAL.md)  # tanda con las reglas de diciembre (ver references/estrategia.md)
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 

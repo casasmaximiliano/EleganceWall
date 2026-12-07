@@ -116,5 +116,6 @@ PANTALLA = {
  132: ['🖨️ $60|la impresora', '🎁 REGALADA|', '$35|cada 2 meses', '$210|por año', '💡 EL NEGOCIO|es el repuesto', '🔎 EL REPUESTO|antes de comprar', '🎁 ¡REGALADA!|'],
  133: ['⏳ 10 MINUTOS|', '🏃 ¡APURATE!|', '399|tiendas revisadas', '42|contadores falsos', '💸 EL APURO|vende', '⏸️ ESPERÁ|un día', '⏳ ¡10 MINUTOS!|'],
  134: ['🧾 20 %|por un café', '20 · 25 · 30 %|', '$0,80|por café', '$211|al año', '72 %|“en más lugares” (Pew)', '🙂 CUANDO QUIERAS|no por la pantalla', '¿20, 25 o 30?|'],
+ 136: ['🛵 $55|la hora', '🚪 A LA PUERTA|', '+$9,30|por pedido (LendingTree)', '10 MIN|ida y vuelta', '$55,80|por hora', '¿Y VOS?|cuánto ganás por hora', '🏷️ ETIQUETÁ|al de la esquina'],
  135: ['📺 $80|de garantía', '🤔 ¿Y SI|se rompe?', '16 %|del precio', '1 AÑO|ya cubierto', '😌 TRANQUILIDAD|', '🔎 FABRICANTE|y tarjeta', '¿LE AGREGAMOS|la garantía?'],
 }

@@ -13,7 +13,8 @@ import csv, datetime as dt, json, os, re, shutil, sys, unicodedata, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from shorts_data import DESCARTADOS, EXPLORACION, NUEVOS_2, NUEVOS_3
+from shorts_data import DESCARTADOS, EXPLORACION, NUEVOS_2, NUEVOS_3, NUEVOS_4
+NUEVOS_3 = NUEVOS_3 + NUEVOS_4  # desde el 9/12 se producen día a día (MANUAL.md)
 
 VID = os.path.join(HERE, "video", "out")
 START = dt.date(2026, 11, 25)
@@ -93,7 +94,7 @@ DIA = {3: {"13:00": 102, "19:00": 63, "22:00": 88},                     # 28/11 
        11: {"14:00": 120, "19:30": 125, "21:30": 126},                   # 6/12: hamburguesa $14 · prueba gratis · menos papas (+ largo del envío gratis a las 18)
        12: {"13:00": 127, "19:30": 128, "21:30": 129},                   # 7/12: combo · McDonald's por segundo · cápsulas
        13: {"13:00": 130, "19:30": 131, "21:30": 132},                   # 8/12: envase chico · puntos · impresora
-       14: {"13:00": 133, "19:30": 134, "21:30": 135}}                   # 9/12: "solo por hoy" · propina · garantía
+       14: {"13:00": 133, "18:30": 136, "19:30": 134, "21:30": 135}}  # 9/12: + Short de las 18:30 (no sale del largo: apunta al largo de delivery)                   # 9/12: "solo por hoy" · propina · garantía
 # Desde el 1/12 (48 % del público es de Argentina): 9, 13 y 21 h AR + el Short del video largo a las 17 y el largo a las 18.
 SLOTS_D = ["09:00", "13:00", "21:00"]
 usados = {n for v in DIA.values() for n in v.values()}
@@ -102,6 +103,7 @@ resto = []
 a = [n for n in a if n not in PAUSA and n not in usados]
 b = [n for n in b if n not in PAUSA and n not in usados]
 rest_e = [n for n, _ in E_FASE1[6:] if n not in usados] + [n for n in NUEVOS_2 if n not in usados]
+a, b, rest_e = [], [], []  # 7/12: sin relleno con Shorts viejos; desde el 10/12 solo entra lo producido el día anterior (MANUAL.md)
 while a or b or rest_e:
     for src in (a, b, rest_e):
         if src: resto.append(src.pop(0))
@@ -124,7 +126,8 @@ PREGUNTA = {127: "¿Vos agrandás el combo? Sí o no 👇", 128: "¿Seguirías c
             129: "¿Cápsula o café de filtro? 👇", 130: "¿Comprás el envase grande o el chico? 👇",
             131: "Los puntos de la tarjeta: ¿sirven o son puro chamuyo? 👇", 132: "¿Vale la pena tener impresora en casa? Sí o no 👇",
             133: "¿Caíste alguna vez en un \"solo por hoy\"? Sí o no 👇", 134: "¿20 % de propina por un café: sí o no? 👇",
-            135: "¿Pagás la garantía extendida? Sí o no 👇"}
+            135: "¿Pagás la garantía extendida? Sí o no 👇",
+            136: "¿Pedís delivery aunque el local esté a 5 minutos? Sí o no 👇"}
 rows = []
 for i, (d, slot, n, grupo) in enumerate(plan, 1):
     s = by_n[n]; date = START + dt.timedelta(days=d)

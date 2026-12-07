@@ -18,7 +18,7 @@ Generado por `plan/plan_titulos.py`. Solo títulos y horarios (hora de Argentina
 |---|---|---|---|---|---|
 | 13:00 | Short | “Solo por hoy”… todos los días ⏳ | ya hecho | Precios que te engañan | — |
 | 18:00 | **Largo** | **A:** Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app)<br>**B:** 7 cobros del delivery que pagás sin darte cuenta | 8–10 min | Lo que cuesta de verdad | — |
-| 18:30 | Short | Pedí una pizza de $10 y pagué $X 🍕 | L | Lo que cuesta de verdad | Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app) |
+| 18:30 | Short | Pagué más de $55 la hora para no caminar 10 minutos 🛵 | L | Lo que cuesta de verdad | Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app) |
 | 19:30 | Short | La pantalla me pidió 20 % de propina por un café 🧾 | ya hecho | Precios que te engañan | Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app) |
 | 21:30 | Short | Pagué $80 de garantía por una tele de $500 📺 | ya hecho | Precios que te engañan | Delivery: cuánto gastás por año en pedir por app (y cuánto se queda la app) |
 

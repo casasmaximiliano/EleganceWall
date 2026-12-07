@@ -30,7 +30,7 @@ LARGOS = [
 # Shorts: 4 por día. Cada uno (título, playlist). Orden = orden de los horarios del día.
 SH = {
  "2026-12-08": [("El envase chico me cobra 50 % más 🧴","T"),("Junté puntos un año y me alcanzó para $60 💳","T"),("La impresora salió $60. La tinta, $210 por año 🖨️","E")],
- "2026-12-09": [("“Solo por hoy”… todos los días ⏳","T"),("Pedí una pizza de $10 y pagué $X 🍕","C"),("La pantalla me pidió 20 % de propina por un café 🧾","T"),("Pagué $80 de garantía por una tele de $500 📺","T")],
+ "2026-12-09": [("“Solo por hoy”… todos los días ⏳","T"),("Pagué más de $55 la hora para no caminar 10 minutos 🛵","C"),("La pantalla me pidió 20 % de propina por un café 🧾","T"),("Pagué $80 de garantía por una tele de $500 📺","T")],
  "2026-12-10": [("Cuánto gana Bad Bunny por concierto 🎤","G"),("La “tarifa de servicio” que nadie lee 🧾","T"),("El café de todos los días me cuesta un viaje ☕","C"),("Cuánto se queda la app de cada pedido 📱","E")],
  "2026-12-11": [("Messi gana tu sueldo mientras mirás esto ⚽","G"),("La camiseta de $X: cuánto se queda el club 👕","E"),("Llenar el álbum del Mundial me costó $X 📒","C"),("Cuánto gana un árbitro del Mundial ⚽","G")],
  "2026-12-12": [("El agua del aeropuerto cuesta X veces más ✈️","T"),("El estacionamiento me costó más que la película 🚗","C"),("Cuánto gana un streamer por cada donación 🎮","G"),("La leche del kiosco vs. la del súper 🥛","T")],
@@ -81,7 +81,7 @@ while d <= dt.date(2027, 1, 3):
         if tipo == "largo":
             _, a, b, p = L[k]; out.append(f"| {h} | **Largo** | **A:** {a}<br>**B:** {b} | 8–10 min | {PL[p]} | — |"); last_long = a; continue
         t, p = it; n += 1
-        hecho = d <= dt.date(2026, 12, 9) and "pizza" not in t
+        hecho = d <= dt.date(2026, 12, 9) and "caminar" not in t
         dur = "ya hecho" if hecho else "C" if (n % 2 == 1) == (d.toordinal() % 2 == 0) else "L"
         prev = [x for x in LARGOS if x[0] < k or (x[0] == k and h > "18:00")]
         same = [x for x in prev if x[3] == p]

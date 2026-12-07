@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<!-- Variante A (oscura). La B es delivery_b.html (cálida, antes/después). -->
+<style>
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#10213A}
+svg{position:absolute;left:0;top:0}
+.t{position:absolute;white-space:nowrap;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;paint-order:stroke fill}
+#h1{left:46px;top:26px;font-size:96px;color:#fff;-webkit-text-stroke:9px #081426}
+#h2{left:36px;top:110px;font-size:200px;color:#FF5A4E;-webkit-text-stroke:11px #081426;text-shadow:0 4px 0 #a3261c,0 9px 0 #6e140c,0 18px 34px rgba(0,0,0,.6)}
+img{position:absolute;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+#moni{left:50px;top:360px;width:370px;transform:rotate(-5deg)}
+#bag{left:380px;top:400px;width:300px;transform:rotate(4deg)}
+#rec{position:absolute;left:760px;top:70px;width:420px;transform:rotate(5deg);background:#FFFDF6;border-radius:8px;padding:26px 30px 20px;box-shadow:0 22px 40px rgba(0,0,0,.55);font:800 40px "Bricolage Grotesque";color:#1d2433}
+#rec .r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:3px dashed #d4cdb8}
+#rec .r span:last-child{color:#E5384F}
+#rec .tot{display:flex;justify-content:space-between;font-size:62px;padding-top:14px}
+#rec .tot span:last-child{color:#E5384F;border:6px solid #E5384F;border-radius:50%;padding:0 14px;transform:rotate(-6deg)}
+#rec:after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:20px;background:linear-gradient(-45deg,transparent 12px,#FFFDF6 0) 0 0/24px 20px,linear-gradient(45deg,transparent 12px,#FFFDF6 0) 0 0/24px 20px}
+</style></head><body>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+  <defs><radialGradient id="bg" cx=".72" cy=".5" r=".85"><stop offset="0" stop-color="#3A2A55"/><stop offset=".6" stop-color="#14294A"/><stop offset="1" stop-color="#0A1528"/></radialGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF5A4E" stop-opacity=".35"/><stop offset="1" stop-color="#FF5A4E" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".05" stroke-width="2"><path id="rays"/></g>
+  <ellipse cx="970" cy="360" rx="380" ry="300" fill="url(#glow)"/>
+</svg>
+<div class="t" id="h1">DELIVERY</div>
+<div class="t" id="h2">+80 %</div>
+<div id="rec">
+  <div class="r"><span>🍕 Pizza</span><span>$12</span></div>
+  <div class="r"><span>Envío</span><span>$3</span></div>
+  <div class="r"><span>Servicio</span><span>$1,80</span></div>
+  <div class="r"><span>Propina</span><span>$2</span></div>
+  <div class="tot"><span>TOTAL</span><span>$18,80</span></div>
+</div>
+<img id="moni" src="../poses/moni_shock.png">
+<img id="bag" src="../poses/bag_sly.png">
+<script>let d='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2;d+=`M970,360 L${970+Math.cos(a)*1300},${360+Math.sin(a)*1300} `}document.getElementById('rays').setAttribute('d',d);</script>
+</body></html>
