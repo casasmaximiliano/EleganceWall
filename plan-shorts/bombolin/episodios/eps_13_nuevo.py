@@ -65,7 +65,7 @@ def SOMBRERO(frm, hasta=None):
     return ON("sunhat", "TOTO", frm, hasta, at=(0.0, 0.02), w=0.5, mano=False, detras=False)
 
 
-LUZ = dict(mode="luz", nivel="bajita", frm=0)
+LUZ = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")
 
 
 S13 = [
@@ -352,7 +352,7 @@ STAGE13 = {
          A("ABU", "senalar", 0, hacia="cielo"), A("ZUMBI", "brazos_arriba", 1),
          A("PIPO", "mirar_camara", 2), A("PIPO", "estirarse", 3), A("ZUMBI", "estirarse", 4)],
     # 21 · Toto corre y casi pisa el capullo; Zumbi se pone delante
-    21: [MU, CAM("izq"), LUZ,
+    21: [MU, CAM("izq"),
          *_cast(("TOTO", "derecha"), ("LULA", "frente"), ("ZUMBI", "hongos"), ("PIPO", "detras_hongos")),
          P("bud"),
          dict(mode="walk", who="TOTO", to="centro", frm=0, correr=True),
@@ -360,20 +360,20 @@ STAGE13 = {
          A("ZUMBI", "brazos_arriba", 2), A("TOTO", "caer", 3), SFX("plop", 3, at="mitad"),
          A("PIPO", "senalar", 5, hacia="ZUMBI")],
     # 22 · ¡se abre la flor!
-    22: [MU, CAM("general"), LUZ,
+    22: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("ZUMBI", "centro"), ("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda")),
          P("bud", hasta=1), P("flower_magic", frm=2),
          A("ZUMBI", "temblar", 1), SFX("brillito", 2), dict(mode="sparkle", who="ZUMBI", frm=2),
          A("PIPO", "mirar_camara", 2), A("PIPO", "senalar", 2, hacia="flower_magic"), A("TOTO", "brazos_arriba", 3),
          A("LULA", "brazos_arriba", 4)],
     # 23 · el néctar
-    23: [MU, CAM("izq"), LUZ,
+    23: [MU, CAM("izq"),
          *_cast(("ZUMBI", "centro"), ("ABU", "piedras"), ("TOTO", "derecha"), ("PIPO", "hongos"), ("LULA", "frente")),
          P("flower_magic"),
          ON("honey", "ZUMBI", 1, w=0.5), A("ZUMBI", "brazos_arriba", 2), A("TOTO", "senalar", 3, hacia="honey"),
          A("ZUMBI", "abrazar", 4, hacia="TOTO")],
     # 24 · cierre
-    24: [MU, CAM("general"), LUZ,
+    24: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("PIPO", "frente"), ("LULA", "izquierda"), ("ZUMBI", "centro"), ("TOTO", "derecha")),
          P("flower_magic"),
          A("ABU", "mirar_camara", 0), A("PIPO", "mirar_camara", 1), A("PIPO", "brazos_arriba", 1),
@@ -393,3 +393,11 @@ for _it in STAGE13[0]:
         _it["at"] = (1.4, -1.6)
     if _it.get("mode") == "walk" and _it["who"] == "ZUMBI":
         _it["to"] = (0.4, -1.9)
+# el casi-pisotón: plano general; Toto corre hasta el capullo y Zumbi se pone delante, todo cerca de la cámara
+STAGE13[21] = [MU, CAM("general"),
+               *_cast(("TOTO", (2.8, -1.6)), ("LULA", (-2.8, -2.4)), ("ZUMBI", (-3.0, -0.9)), ("PIPO", (0.9, -2.7))),
+               P("bud"),
+               dict(mode="walk", who="TOTO", to=(-0.3, -1.2), frm=0, correr=True),
+               A("LULA", "temblar", 1), dict(mode="walk", who="ZUMBI", to=(-1.1, -1.0), frm=2, correr=True),
+               A("ZUMBI", "brazos_arriba", 2), A("TOTO", "caer", 3), SFX("plop", 3, at="mitad"),
+               A("PIPO", "senalar", 5, hacia="ZUMBI")]

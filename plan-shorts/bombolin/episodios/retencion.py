@@ -505,35 +505,38 @@ class Luz:
         self.W, self.H = W, H
         fr = frases(segs, events)
         self.tramos = []  # (t_inicio, t_fin, fundido_de_entrada)
-        tema, t_on = None, None
+        tema, t_on, nv = None, None, "bajita"
+        self.niveles = []  # nivel de cada tramo («bajita» = noche; «atardecer» = luz naranja de la tarde)
         for si, sg in enumerate(segs):
             its = [it for it in items(sg) if it["mode"] == "luz"]
             on_seg = tema is not None and sg["kind"] == "scene" and not sg.get("clip") and sg.get("theme") == tema
             if on_seg:
-                self.tramos.append((sg["t0"], sg["t1"], False))
+                self.tramos.append((sg["t0"], sg["t1"], False)); self.niveles.append(nv)
             for it in its:
                 t = t_de(it, fr.get(si, []), "fin")
                 if t is None:
                     continue
                 if it.get("nivel", "bajita") == "normal":
                     if on_seg:
-                        a, _, f = self.tramos.pop()
-                        self.tramos.append((a, t, f))
+                        a, _, f = self.tramos.pop(); self.niveles.pop()
+                        self.tramos.append((a, t, f)); self.niveles.append(nv)
                     tema = None
                 else:
-                    tema = sg.get("theme")
-                    self.tramos.append((t, sg["t1"], True))
+                    tema = sg.get("theme"); nv = it.get("nivel", "bajita")
+                    self.tramos.append((t, sg["t1"], True)); self.niveles.append(nv)
         self.activo = bool(self.tramos)
         self._cache = {}
 
     def nivel(self, t):
-        for a, b, f in self.tramos:
+        for (a, b, f), nv in zip(self.tramos, self.niveles):
             if a <= t < b + 0.02:
+                self._nv = nv
                 return min(1.0, (t - a) / self.T_FUNDIDO) if f else 1.0
         return 0.0
 
     def mapa(self, a):
-        k = round(a, 2)
+        nv = getattr(self, "_nv", "bajita")
+        k = (round(a, 2), nv)
         if k not in self._cache:
             W, H = self.W, self.H
             w, h = 192, 108
@@ -542,6 +545,9 @@ class Luz:
             f = np.clip(d, 0, 1) ** 1.4  # 0 en el centro, 1 en los bordes
             centro = np.array([238, 212, 178], np.float32)   # cálido (la lucecita)
             borde = np.array([118, 112, 178], np.float32)    # azul-violeta de noche
+            if nv == "atardecer":  # tarde: todo más naranja y apenas más oscuro en los bordes
+                centro = np.array([255, 226, 190], np.float32)
+                borde = np.array([235, 160, 130], np.float32)
             m = centro * (1 - f[..., None]) + borde * f[..., None]
             m = 255 - (255 - m) * a
             mul = Image.fromarray(m.astype(np.uint8), "RGB").resize((W, H), Image.BILINEAR)
