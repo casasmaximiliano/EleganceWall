@@ -66,6 +66,10 @@ Así cada largo tiene dos lecturas, a las 24 horas y a los 7 días, y se puede j
 - La otra mitad queda igual, como control.
 - El domingo se comparan las dos mitades en "se quedaron" y en porcentaje medio visto. Lo que gana queda fijo.
 
+## Decisiones pendientes de datos
+
+- **Arranque del programa nuevo (desde el 7/12):** los 3 primeros Shorts tuvieron 27 a 32 % de "se quedaron", contra 46 % de la semana anterior. Decisión del 8/12: **no se toca** hasta tener más datos. Se juzga el domingo 13/12 con todos los Shorts de la semana, junto con la prueba de duración.
+
 ## Metas que medimos
 
 - **Shorts:** más de 50 % "se quedaron para mirar" y más de 70 % de porcentaje medio visto. La meta de largo plazo es 80 % en ambos.
