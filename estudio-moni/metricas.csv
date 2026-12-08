@@ -1,5 +1,4 @@
 fecha_dato,tipo,n_o_slug,titulo,publicado,horas_desde_pub,vistas,se_quedaron_pct,apv_pct,impresiones,ctr_pct,retencion_pct,fuente_principal,nota
-2026-12-07,short,127,Me agrandaron el combo,2026-12-07 13:00,2,985,26.5,,,,,,primer Short con renderer v3; dato temprano: revisar a 24 h
 2026-12-07,canal,,Canal (28 días),,,55500,,,,,,,33 suscriptores · 103 h de visualización · 99% espectadores nuevos
 2026-12-07,short,UOZNSFvgPkg,Cuánto gana Messi por día ⚽,2026-11-27,,2415,65.51,68.19,111,3.6,,,export Studio 13:18 · dur 23s · subs +0
 2026-12-07,short,aK0lgoFt31Y,La botella de agua más cara del mundo 💧,2026-11-27,,1510,63.64,96.56,170,1.18,,,export Studio 13:18 · dur 13s · subs +0
@@ -62,3 +61,6 @@ fecha_dato,tipo,n_o_slug,titulo,publicado,horas_desde_pub,vistas,se_quedaron_pct
 2026-12-07,largo,UuLV2Vty3lw,¿Qué pasa si ahorrás el cafecito toda tu vida?,2026-11-26,,22,,3.8,90,1.11,3.8,,export Studio 13:18 · dur 540s · subs +0
 2026-12-07,largo,cDNxa91cVsk,Cuánto paga YouTube por 1 millón de vistas en 2026 (Argentina vs. EE.UU.),2026-12-02,,102,,28.93,772,4.66,28.93,,export Studio 13:18 · dur 523s · subs +0
 2026-12-07,largo,xz7niIOfqx0,Cambiá tus finanzas en 90 días: el plan de Moni,2026-11-29,,3,,2.29,18,11.11,2.29,,export Studio 13:18 · dur 504s · subs +0
+2026-12-08,short,127,Me agrandaron el combo por $1… 156 veces,2026-12-07 13:00,23.6,937,26.8,75.8,,,,"Feed de Shorts ~98,5 %","dur 17,5 s · AVD 0:13 · 7 me gusta · renderer v3"
+2026-12-08,short,128,McDonald's factura $808 por segundo,2026-12-07 19:30,17,882,31.8,"~55 (0:14 de 25,5 s)",,,,"Feed de Shorts ~98,5 %","dur 25,5 s · AVD 0:14 · +1 suscriptor · renderer v3"
+2026-12-08,short,129,El café de cápsula me cuesta $400 más por año,2026-12-07 21:30,15,894,27.6,80.6,,,,"Feed de Shorts ~98,5 %","dur 20,9 s · AVD 0:16 · 8 me gusta · +1 suscriptor · renderer v3"
