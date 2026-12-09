@@ -1,0 +1,36 @@
+{
+ "nota_general": 8,
+ "me_quedaria_hasta": "04:15 - El video es largo para YouTube actual, pero el humor mantiene la atención. A los 4 minutos ya se hace pesado escuchar la misma estructura de problema-datos-chiste, pero los chistes del reloj y los datos duros salvan el interés hasta la mitad.",
+ "gancho_0_30": "Funciona el tono de charla de bar y la complicidad inmediata entre Peso y Moni. No funciona que arranca medio lento con los saludos y recién a los 0:21 arranca el conflicto con el título del video. Le falta más tensión al 'gasté todo mi aguinaldo'.",
+ "momentos_aburridos": [
+  "01:05 - 01:16 - Muy texto plano con datos en pantalla sin animación dinámica, se siente como clase de zoom.",
+  "03:47 - 03:57 - Gráfico de barras de café muy aburrido y denso de procesar.",
+  "06:23 - 06:32 - Datos de la tinta con mucho texto y números en pantalla que cansan."
+ ],
+ "chistes_que_funcionan": [
+  "01:35 - 'Es un formulario cortito... cuarenta páginas.'",
+  "02:18 - '¿Diecisiete dólares por visita? ¡Ni que te hicieran masajes!'",
+  "04:13 - '¡Con esa plata me compro una vaca y la planto!'",
+  "05:07 - '¡Diecinueve centavos? ¡Eso lo tengo en el bolsillo!'"
+ ],
+ "chistes_que_no": [
+  "00:13 - 'Peso, en 2027 ninguna de esas siete vale la pena...' - No se entiende bien el chiste del año 2027, queda forzado con el título."
+ ],
+ "voces": "Voces de doblaje profesional latinoamericano clásico. Suenan limpias, con buena modulación y separación de personajes. No hay errores graves de pronunciación, pero la voz de Peso a veces suena demasiado acartonada como 'narrador' en lugar de personaje frustrado.",
+ "problemas_visuales": [
+  "01:05 - Pantalla negra con texto amarillo plano, cero atractivo visual para un canal animado.",
+  "02:22 - Gráfico matemático de fórmula muy escolar en 02:22.",
+  "05:43 - Gráficos de barras de celulares poco inspirados."
+ ],
+ "ritmo": "Los cortes de escena son buenos, pero las placas de datos son demasiado estáticas y largas. Le pondría más dinamismo a las infografías, música de fondo más cómica cuando Peso sufre, y acelerar las explicaciones técnicas de los estudios.",
+ "claridad_de_datos": "Los datos son claros y están citados (Consumer Checkbook, DellaVigna, C+R Research, New York Times, etc.). El más confuso es el de la tinta (06:23) porque compara con Dom Pérignon de forma muy abstracta y marea con tantos multiplicadores.",
+ "titulo_y_miniatura": "El título en el video dice '7 cosas que ya no vale la pena comprar' (aunque en mi prompt dijera 2027, el video omite el año en la placa principal). Cumple perfectamente la promesa con una estructura clara de capítulo por capítulo.",
+ "cambios_obligatorios": [
+  "Reducir la duración total cortando explicaciones largas de estudios económicos.",
+  "Dinamizar o eliminar las placas de texto plano con fuentes APA/fuentes chicas que nadie lee en celular.",
+  "Hacer más interactivos los gráficos de barras para que los datos entren por los ojos de forma divertida.",
+  "Darle más protagonismo visual a Ofertín para que el villano tenga más peso cómico en cada sección."
+ ],
+ "publicaria": "con cambios",
+ "_modelo": "gemini-3.5-flash-lite"
+}
