@@ -89,3 +89,23 @@ Datos de la YouTube API del 9/12, con los últimos 50 videos de cada canal; de L
   - **Concepto Dinero:** "El precio tachado puede hacerte comprar…" tuvo **1.341**. En el mismo canal, "¿Por qué despegan jets privados sin pasajeros?" hizo **1,4 M** y "¿Por qué a los multimillonarios les gusta Mónaco?" **1,05 M**.
   - Coincide con lo nuestro: los largos de "costo real" sacaron entre 1 y 102 vistas.
   - *Hipótesis:* "cómo funciona el sistema, los ricos o el escándalo" despierta curiosidad, y "lo que te cobran de más" suena a sermón o a algo que ya se sabe. **Hay que probarlo con nuestros propios datos, no darlo por cierto.**
+
+### 9/12 · Análisis grande: 36.339 videos de 961 canales, comparados dentro de cada canal
+Método: el puntaje de cada video es sus vistas divididas por la mediana del mismo canal y del mismo formato (Short o largo). Videos con más de 14 días.
+"Ganador" = 3 veces o más la mediana del canal. Al comparar dentro del canal se saca de encima el tamaño del canal: lo que queda es el efecto del tema y del título.
+
+- **Corrige la alerta anterior:** en **largos**, los temas que más le ganan a su propio canal son justamente los nuestros.
+  - Base: en todos los largos, un 15,7 % son ganadores.
+  - **cuánto gana:** 28,3 % (240 videos).
+  - **costo real:** 27,1 % (321 videos).
+  - mentalidad: 21,7 %; historia de empresa: 20,7 %; trucos de precios: 20,4 %; ahorro: 19,8 %.
+  - Abajo: inversión 10,1 % y curiosidad general 11,5 %.
+  - **Lectura:** los ejemplos de Finanzas a lápiz y Concepto Dinero eran anécdotas. Con 321 videos, "costo real" rinde por encima de la media de su canal. **El nicho no es el problema.** Lo nuestro (1 a 102 vistas) viene más por el canal: cero historial, pocas impresiones, CTR. *Confianza media:* las categorías salen de una expresión regular sobre el título.
+- **Shorts:** el tema y el título casi no mueven la aguja. Ningún rasgo pasa de ×1,2, salvo "vs" con ×1,6 y apenas 2 % de los títulos. Las categorías van del 8 % (inversión) al 21 % (cuánto gana y curiosidad). *Inferencia:* en Shorts manda el video (gancho, retención), no el título. Coincide con lo nuestro: "se quedaron para mirar" tiene correlación 0,62 con las vistas.
+- **Títulos de largos que rinden más:**
+  - con "cuánto": ×1,8;
+  - con formato de lista ("5 cosas…", "top"): ×1,5;
+  - con número: ×1,15;
+  - con emoji: ×0,83, peor que la media;
+  - con pregunta: ×0,89.
+- **Duración de largos:** la mediana de los ganadores es 19:49 y la de los perdedores 15:55. Dentro de un mismo canal, el largo más largo rinde más. *Ojo:* puede ser que los canales dediquen más tiempo a los temas fuertes.
