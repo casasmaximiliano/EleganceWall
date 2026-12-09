@@ -1,0 +1,60 @@
+{
+ "transcripcion": "[00:00] Según Google estas son las 10 formas más comunes de desperdiciar tu dinero: número 10 el café. Mira, a mí me encanta el café, pero haz las cuentas de un café de $6 todos los días: son $2,190 al año, más de $2,000 en solamente el café. [00:15] Prepararlo en la casa y así puedes ahorrarte esos $2,000. Número 9, las marcas famosas. Hay personas que pagan hasta 4 veces el valor de un producto de calidad similar solamente porque tiene el logo de una marca reconocida. [00:27] Número 8, comer fuera de casa. No estoy hablando de esas cenas especiales o celebraciones, yo estoy hablando de las comidas diarias que realizas a través de restaurantes o en domicilio. Esto abre un gran hueco financiero en tu bolsillo. [00:41] Pedir comida por delivery, este es un gasto que te va a desangrar día a día. El pedir por UberEats, por DoorDash, es diariamente un presupuesto que al final si sumas los 30 días, va a ser un hueco grande en tu bolsillo. [00:56] 6, los cargos bancarios, son las cuotas de mantenimientos o intereses de, o cargos de sobregiro sobre tu tarjeta de crédito. La mayoría de personas a veces no se dan cuenta de estos cargos extra, pero realmente es una gran cantidad de dinero cuando la sumas al año. [01:13] Comprar carro. Hay personas que pasan toda su vida financiando un carro, financian uno, lo cambian al siguiente año, financian otro y lo vuelven a cambiar, pero nunca terminan de pagar su carro, todo para impresionar a las personas que están alrededor de ellos. [01:27] Y no olvides, el carro viene con mensualidades, seguros, mantenimiento, gasolina e impuestos. Y es un producto que se deprecia en el tiempo, no estás construyendo patrimonio, así que es mejor organizarse y pagar un carro completo, y si quieres estrenar carro cada dos años, mejor toma un Lyft. [01:45] Las loterías y juegos de azar. Esta es una industria multimillonaria que se está aprovechando de la esperanza de las personas, pero la promesa siempre es la misma: tu vida va a cambiar. Hay personas que nunca han ahorrado para invertir, pero sí compran lotería todas las semanas; si ahorraran ese mismo dinero, tendrían un gran ahorro dentro de su presupuesto. [02:05] Otra cosa que debes revisar muy bien, son las aplicaciones que no utilizas o diferentes plataformas para ver televisión, por ejemplo Netflix, Amazon, algunas aplicaciones que se utilizan para edición. [02:17] La plataforma más costosa es la que no utilizas y pagas mes a mes. Es revisar cada mes de tu tarjeta de crédito qué aplicaciones estás pagando y cuáles realmente no estás usando para cancelarlas, porque muchas veces ni nos damos cuenta. [02:31] Las garantías extendidas, eso es a veces venderte miedo. Comprar un electrodoméstico nuevo y decir que tienes que comprarle una garantía porque se puede dañar en los siguientes tres años, muchas veces no es útil, depende del tipo de producto debes comprar este tipo de garantías extendidas. [02:47] Número 1, los intereses de las tarjetas de crédito. Esto sí puede destruir tu patrimonio, porque realmente las tarjetas de crédito son las que generan intereses más altos. El problema no es tener tarjetas de crédito, el problema es no pagar el saldo total el mismo mes o en los siguientes tres meses. [03:03] Entonces, comprar algo que no puedes pagar y financiarlo a 24 meses es realmente lo peor que puedes hacer para tus finanzas; cuando te das cuenta estás atrapado en una deuda que es imposible de pagar. Así que presta atención a esto: el dinero rara vez desaparece por una sola mala decisión, normalmente el dinero desaparece por esas malas decisiones que tomas todos los días y en pequeñas porciones, ¿por qué? Porque no te das cuenta de ese gasto. [03:30] ¿Cuáles de estos 10 malos hábitos tienes tú? Sígueme.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador",
+ "gancho_texto": "Según Google estas son las 10 formas más comunes de desperdiciar tu dinero",
+ "gancho_visual": "Primer plano de mujer con gafas, texto en pantalla numerado del 1 al 10",
+ "texto_en_pantalla_inicio": "10 formas más comunes de desperdiciar tu dinero",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Mostrarte los 10 peores hábitos que drenan tus finanzas sin que te des cuenta",
+ "tema": "10 formas comunes de desperdiciar dinero",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Gancho y puesto 10 (Café)",
+  "[00:17] Puesto 9 (Marcas famosas)",
+  "[00:27] Puesto 8 (Comer fuera)",
+  "[00:41] Puesto 7 (Delivery)",
+  "[00:56] Puesto 6 (Tarifas bancarias)",
+  "[01:13] Puesto 5 (Coche)",
+  "[01:45] Puesto 4 (Juegos de apuestas)",
+  "[02:05] Puesto 3 (Suscripciones)",
+  "[02:31] Puesto 2 (Garantía extendida)",
+  "[02:47] Puesto 1 (Tarjeta de crédito)",
+  "[03:30] Cierre y CTA"
+ ],
+ "cortes_por_10s": 0,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse / pregunta final: ¿Cuáles de estos 10 malos hábitos tienes tú? Sígueme.",
+ "pide_suscribirse_o_comentar": "Sígueme",
+ "fuentes_mencionadas": "Google",
+ "musica_y_sonido": "Voz humana clara, sin música de fondo evidente",
+ "puntos_fuertes": [
+  "Estructura en cuenta regresiva del 10 al 1 que genera intriga por llegar al número 1 [00:03]",
+  "Uso de ejemplos cuantificables ($2,190 al año en café) [00:10]",
+  "Ritmo constante y dinámico manteniendo la atención [01:15]"
+ ],
+ "puntos_debiles": [
+  "Plano fijo sin cortes ni b-roll durante más de 3 minutos puede volverse monótono [01:00]",
+  "Falta de gráficos visuales dinámicos que refuercen los puntos de la lista [02:05]"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 20123,
+  "candidatesTokenCount": 1616,
+  "totalTokenCount": 21739,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 19466
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

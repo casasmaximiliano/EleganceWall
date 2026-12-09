@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] En 2012, una de las galletas más queridas de México estuvo a punto de desaparecer. \n[00:05] Una huelga, una crisis y un rescate después, sus galletas siguen en las tiendas. Esta es la historia de Mac'Ma. \n[00:12] Para entender cómo llegó hasta ahí, hay que volver a España. A finales de los años 30 estalló la guerra civil y varias familias tuvieron que huir. \n[00:22] Algunas se refugiaron en México y su destino cambió por completo. \n[00:26] Una de esas familias con una situación económica inestable, tomó una decisión: hacer galletas como sus padres les habían enseñado, en su propia casa, con utensilios rudimentarios, pero buscaron los mejores ingredientes y les dieron formas ingeniosas, casi artesanales: abanicos, barquillos y gofres. \n[00:46] Las primeras las vendieron entre familiares, vecinos y amigos. \n[00:49] Las galletas gustaron tanto que la cocina ya no alcanzaba. La demanda crecía más rápido que el horno. \n[00:55] Buscaron una pequeña fábrica con hornos y revolvedoras modernas. Ahora podían hacer galletas de muchas formas y sabores. \n[01:03] Sus ventas subieron y abrieron su primer local para vender al público. \n[01:08] En 1943 nació la empresa, pero querían más que vender galletas, querían ser una galleta fina y para eso necesitaban un nombre. \n[01:17] Lo formaron con las iniciales de tres apellidos: Marimón, Capela y Maeso, Macma. \n[01:23] Y eligieron un cisne como emblema por su elegancia. \n[01:25] Lo que empezó como un pequeño negocio familiar se volvía una industria. Compraron espacios más grandes y máquinas más modernas. \n[01:31] Abrieron tiendas propias donde cada cliente armaba su propio surtido, galleta por galleta. \n[01:38] Y desde 1961 sus galletas viajaron en una lata litografiada que se volvió símbolo de la marca. Cuando cumplió 60 años ya tenía 54 tiendas propias. \n[01:48] Pero casi 70 años después de aquella cocina, llegó la tormenta. \n[01:53] En 2012 una huelga y la caída de las ventas la llevaron a una crisis y sus acciones dejaron de cotizar. \n[02:00] Llegó un rescate, Grupo Xtra de la familia Saba se quedó con el 62%. \n[02:06] 12 años después, en diciembre de 2024, llegó el último giro: La Costeña, la empresa de los jalapeños, acordó comprar el 100% con activos valorados en 130 millones de pesos. \n[02:18] Pero las galletas que nacieron en una cocina siguen ahí: más de 70 variedades, más de 14,000 puntos de venta, y después de tantos años de esfuerzo, todavía se venden. \n[02:28] ¿Cuál es tu galleta Mac'Ma favorita y qué historia te cuento la próxima vez?",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y personajes recreados por IA (trabajadores, fundadores, familias)",
+ "gancho_texto": "En 2012, una de las galletas más queridas de México estuvo a punto de desaparecer.",
+ "gancho_visual": "Trabajador en fábrica antigua con luz cenital y texto gigante '2012'",
+ "texto_en_pantalla_inicio": "2012",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Conocer la historia completa de supervivencia y evolución de las galletas Mac'Ma",
+ "tema": "Historia de la marca de galletas Mac'Ma y su reciente adquisición",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Introducción a la crisis de Mac'Ma en 2012",
+  "[00:11] Origen en la España de la posguerra y llegada a México",
+  "[00:31] Inicio artesanal de la producción de galletas en casa",
+  "[00:55] Expansión a fábrica y nacimiento oficial de la marca en 1943",
+  "[01:31] Éxito, tiendas propias y la icónica lata litografiada",
+  "[01:48] Crisis de 2012, huelga y rescate de Grupo Xtra",
+  "[02:10] Venta final a La Costeña en 2024 y situación actual"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "curiosidad",
+ "cierre": "pregunta y remate interactivo: '¿Cuál es tu galleta Mac'Ma favorita y qué historia te cuento la próxima vez?'",
+ "pide_suscribirse_o_comentar": "¿Cuál es tu galleta Mac'Ma favorita y qué historia te cuento la próxima vez?",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música cinematográfica nostálgica, efectos de sonido de fábrica, voz en off masculina clara",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con fecha y marca muy conocida en México",
+  "[00:18] Contexto histórico dramático (Guerra Civil española)",
+  "[01:41] Conexión emocional con la clásica lata de metal de galletas"
+ ],
+ "puntos_debiles": [
+  "[01:50] Transición rápida entre la época dorada y la crisis de 2012",
+  "[02:10] Salto temporal de 2012 a 2024 algo condensado"
+ ],
+ "pais_o_acento": "latino_neutro",
+ "_uso": {
+  "promptTokenCount": 16769,
+  "candidatesTokenCount": 1475,
+  "totalTokenCount": 18244,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 16112
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

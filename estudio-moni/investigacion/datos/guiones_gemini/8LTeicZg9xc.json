@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] ¿Quieres tener libertad financiera? Toma tu sueldo, en este caso lo vamos a hacer con $3,500. Ahora, multiplícalo por 120. Este es el monto que necesitas tener invertido y así en un futuro puedes retirarte y recibir tu sueldo sin necesidad de trabajar. Ahora, toma este sueldo y multiplícalo por 0.2. Este es el valor que necesitas invertir cada mes para cumplir la primera meta. [00:20] Ahora, toma tu sueldo y multiplícalo por 6. Esa es tu primera meta de ahorro, para que puedas tener un fondo de emergencia o tranquilidad disponible en cualquier momento. Ahora, toma tu sueldo y multiplícalo por 0.3. Esto es lo que se necesita para poder gastar en salidas, en restaurantes, mes a mes. [00:36] Ahora, toma tu sueldo y divídelo entre dos. Este es el valor que te va a servir para cubrir tus gastos personales, electricidad, renta, internet, teléfono, todos esos gastos básicos. Estos valores son referentes ideales que cada caso es diferente y deben ajustarse. Aquí, lo que quiero que veas es que no necesitas más dinero, sino un plan financiero, simplemente saber ahorrar e invertir de la forma correcta. Y si quieres aprender a hacer esto, sígueme.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador",
+ "gancho_texto": "¿Quieres tener libertad financiera?",
+ "gancho_visual": "Primer plano de mujer con gafas y texto superior",
+ "texto_en_pantalla_inicio": "¿Quieres Tener Libertad Financiera?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Mostrar cómo calcular tus metas financieras y de ahorro según tu sueldo",
+ "tema": "Libertad financiera y plan de ahorro",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Pregunta inicial y cálculo del monto total para libertad financiera",
+  "[00:12] Cálculo del monto para inversión mensual",
+  "[00:19] Cálculo de la primera meta de fondo de emergencia",
+  "[00:28] Cálculo para gastos de ocio y restaurantes",
+  "[00:36] Cálculo para gastos básicos personales",
+  "[00:52] Conclusión sobre la importancia de un plan financiero",
+  "[01:00] Llamado a la acción para seguir"
+ ],
+ "cortes_por_10s": 0,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "aspiracion",
+ "cierre": "CTA suscribirse o seguir: y si quieres aprender a hacer esto, sígueme.",
+ "pide_suscribirse_o_comentar": "Y si quieres aprender a hacer esto, sígueme",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con fondo musical suave",
+ "puntos_fuertes": [
+  "[00:02] Presentación directa de números claros desde el segundo dos",
+  "[00:13] Uso de números en pantalla paso a paso (1, 2, 3...) que organizan la información",
+  "[00:52] Mensaje final inspirador que cambia el enfoque de ganar más a saber gestionar"
+ ],
+ "puntos_debiles": [
+  "[00:05] Ritmo algo monótono al leer una lista larga de operaciones matemáticas",
+  "[00:36] Explicación muy densa de cálculos consecutivos que puede fatigar al espectador"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 6301,
+  "candidatesTokenCount": 859,
+  "totalTokenCount": 7160,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5644
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

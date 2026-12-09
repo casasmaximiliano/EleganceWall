@@ -1,0 +1,64 @@
+{
+ "transcripcion": "[00:00] Hay un momento que casi ningún empresario revisa hasta que ya le costó dinero y es lo que pasa con su mercancía después que el barco llega al puerto. [00:08] Ahí es donde se pierde dinero sin darse cuenta, aranceles mal pagados, almacenes mal usados, [00:15] flujo de caja ahogado por no saber que había otra forma de hacerlo. [00:19] Mi invitado de hoy lleva años viendo eso desde adentro y hoy vamos a hablar de los errores más caros en logística, [00:26] de cómo se ahorra dinero de verdad y de una historia que empezó en un campo de golf y terminó siendo una oportunidad de negocio. [00:33] Esto es Finanzas y Abundancia, les presento a Jorge Rojas de BMCargo. [00:40] Jorge, muchísimas gracias por estar aquí. [00:44] Cuéntanos, [00:46] antes de entrar en materia, [00:47] ¿qué te ha enseñado ser papá [00:49] que no te ha enseñado ningún MBA [00:51] para manejar BMCargo [00:53] [00:54] Así arrancamos. [00:56] [03:00] [06:00] [09:00] [12:00] [15:00] [18:00] [21:00] [24:00] [27:00] [30:00] [33:00] [36:00] [39:00]",
+ "formato_visual": "entrevista_calle",
+ "personajes": "Sarah Despradel y Jorge Rojas",
+ "gancho_texto": "Hay un momento que casi ningún empresario revisa hasta que ya le costó dinero...",
+ "gancho_visual": "Mujer hablando frente a la cámara en una oficina moderna, con una copa de agua al lado",
+ "texto_en_pantalla_inicio": "Finanzas y Abundancia",
+ "tipo_gancho": "consecuencia_dolorosa",
+ "segundos_hasta_primer_dato": 10,
+ "promesa": "Descubre los errores logísticos más caros y cómo ahorrar dinero real en tu negocio de importación",
+ "tema": "Errores de logística y optimización de flujos en importaciones",
+ "categoria": "empresa_por_dentro",
+ "estructura": [
+  "[00:00] Introducción al problema de los costos ocultos en logística",
+  "[00:37] Presentación del invitado Jorge Rojas",
+  "[01:08] La perspectiva de responsabilidad en los negocios y la familia",
+  "[02:55] Origen y evolución de BMCargo",
+  "[04:33] Ventajas de la logística inteligente y zona franca",
+  "[07:49] El error más costoso: falta de sincronización en tiempos logísticos",
+  "[11:08] Digitalización y rapidez en el pago de impuestos aduanales",
+  "[15:09] El comportamiento del consumidor dominicano y el delivery",
+  "[19:25] Soluciones para contenedores y grandes importaciones",
+  "[24:25] Ahorro, calidad y experiencia en el servicio de transporte",
+  "[28:38] Gestión de crisis climáticas y resiliencia en entregas",
+  "[34:02] Tarifarios y simplificación de costos para el cliente",
+  "[39:13] Despedida y datos de contacto"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse y saludo final, frase literal: 'Un saludo y gracias.'",
+ "pide_suscribirse_o_comentar": "Suscríbete / Avanza un salto en tus finanzas! Enlace en la descripción y comentario fijado",
+ "fuentes_mencionadas": "No se citan fuentes externas, se basan en la experiencia de BMCargo",
+ "musica_y_sonido": "Música instrumental de fondo sutil, voz humana limpia",
+ "puntos_fuertes": [
+  "00:00 Gancho directo al dolor del empresario con ejemplos claros de pérdida",
+  "01:08 Pregunta inicial personal que humaniza al invitado y genera enganche",
+  "07:49 Revelación de errores logísticos concretos que cuestan dinero",
+  "19:25 Ejemplos prácticos de importación y manejo de contenedores"
+ ],
+ "puntos_debiles": [
+  "00:40 Inicio de la entrevista un poco informal y lento en la transición",
+  "11:08 Explicación técnica muy extensa sobre procesos aduanales que puede aburrir",
+  "23:00 Anécdotas personales largas que desvían el foco financiero"
+ ],
+ "pais_o_acento": "República Dominicana",
+ "_uso": {
+  "promptTokenCount": 219434,
+  "candidatesTokenCount": 1191,
+  "totalTokenCount": 220625,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 218777
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

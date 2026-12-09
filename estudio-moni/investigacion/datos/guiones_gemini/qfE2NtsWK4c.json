@@ -1,0 +1,63 @@
+{
+ "transcripcion": "[00:00] Bienvenidos a una hora de finanzas con simio. [00:01] Una hora para entender tu dinero, sin palabras raras, sin clases aburridas y sin tener que convertirnos en economistas, así que empecemos.",
+ "formato_visual": "animacion_2d",
+ "personajes": "gorila animado narrador (Simio)",
+ "gancho_texto": "Bienvenidos a una hora de finanzas con simio",
+ "gancho_visual": "gorila de dibujos animados parado en fondo blanco mirando a la cámara",
+ "texto_en_pantalla_inicio": "Bienvenidos a una hora de finanzas con simio",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Entender el dinero y las finanzas de forma sencilla usando simios y hojas como moneda.",
+ "tema": "Finanzas personales y conceptos macro y microeconómicos básicos",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Bienvenida y presentación del concepto",
+  "[00:18] El trueque y el problema de la doble coincidencia de deseos",
+  "[01:14] El surgimiento del dinero como medio de cambio y sus tres funciones",
+  "[03:51] Inflación y pérdida de poder adquisitivo",
+  "[04:53] Comprar vs alquilar (vivienda)",
+  "[07:31] Crédito hipotecario, intereses y moras",
+  "[10:36] Impuestos, evasión fiscal y elusión fiscal",
+  "[22:21] Financiamiento, préstamos e inversión",
+  "[41:03] Lavado de dinero y delitos financieros",
+  "[46:44] Tarjetas de crédito, sus trampas y el costo real",
+  "[54:06] Gastos hormiga y cómo arruinan las finanzas",
+  "[56:56] Conclusión, la verdadera riqueza y despedida"
+ ],
+ "cortes_por_10s": 12,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "humor",
+ "cierre": "Corte abrupto y CTA de suscripción. Frase final: 'Simio se despide'",
+ "pide_suscribirse_o_comentar": "Si Simio se suscribe, Simio ser inteligente, pero si Simio ve este video, Simio será aún más inteligente. Simio se despide.",
+ "fuentes_mencionadas": "Ninguna fuente explícita, formato didáctico alegórico",
+ "musica_y_sonido": "Música alegre de fondo, efectos de sonido de dibujos animados (monedas, golpes, risas)",
+ "puntos_fuertes": [
+  "[00:15] Uso de metáforas visuales sencillas (hojas en vez de dinero, simios en vez de personas)",
+  "[01:14] Explicación muy clara de por qué fallaba el trueque con ejemplos de animales",
+  "[04:53] Comparación directa y visual entre comprar y alquilar casa",
+  "[22:21] Explicación gráfica de las 4 reglas del financiamiento con humor"
+ ],
+ "puntos_debiles": [
+  "[00:30] Ritmo un poco repetitivo en los primeros ejemplos de intercambio",
+  "[10:36] Transición larga entre la sección de vivienda y la de impuestos",
+  "[41:03] Bloque de lavado de dinero extenso que puede saturar al espectador novato"
+ ],
+ "pais_o_acento": "latino_neutral",
+ "_uso": {
+  "promptTokenCount": 328262,
+  "candidatesTokenCount": 870,
+  "totalTokenCount": 329132,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 327605
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] ¿Sabías que cada vez que solicitas crédito, dejas una marca en tu historial? [00:04] Hace poco nos hicieron la siguiente pregunta en uno de nuestros vídeos: [00:08] ¿Qué significa las indagaciones o cómo las hacemos o cómo se hacen? [00:12] La verdad es que cada vez que tú solicitas un préstamo de carro, [00:16] una tarjeta de crédito, una hipoteca, una línea de crédito, [00:20] el banco te hace una indagación o un inquiry en tu reporte de crédito. [00:24] Estas marcas o estas indagaciones lo que le quieren decir a los bancos [00:27] es cuántas veces has solicitado crédito [00:30] o cuántas veces has solicitado dinero recientemente. [00:34] Por lo que si tú eres una de las personas que tiene muchas indagaciones recientes en un periodo corto de tiempo, [00:40] esto es una bandera roja, ya que le dices a los bancos que estás desesperado por dinero, [00:46] y además estas indagaciones también te bajan tu score. [00:48] Por ejemplo, si tú solicitas varias tarjetas en un mes, tu score puede verse afectado considerablemente. [00:54] Adicional, tantas indagaciones en tu reporte de crédito también puede ser motivo de rechazo. [01:00] Y por último, si tú eres una de las personas que quiere proteger su historial y optimizar su perfil crediticio [01:06] para poder acceder a capital al 0% de interés, [01:09] recuerda visitar el link de nuestro perfil, que con mucho gusto te podemos brindar una asesoría totalmente gratis. [01:14] Dale me gusta, compártelo y nos vemos. ¡Chao!",
+ "formato_visual": "cara_a_camara",
+ "personajes": "mujer hablando a cámara",
+ "gancho_texto": "¿Sabías que cada vez que solicitas crédito dejas una marca en tu historial?",
+ "gancho_visual": "mujer hablando en primer plano con subtítulos llamativos",
+ "texto_en_pantalla_inicio": "¿Sabías que cada vez que solicitas crédito dejas una marca en tu historial?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 15,
+ "promesa": "Explicar qué son las indagaciones de crédito y cómo afectan tu puntuación.",
+ "tema": "Indagaciones en el reporte de crédito",
+ "categoria": "deuda_tarjeta",
+ "estructura": [
+  "[00:00] Gancho sobre el crédito",
+  "[00:04] Pregunta del seguidor respondida",
+  "[00:12] Definición de indagaciones bancarias",
+  "[00:25] Consecuencias de muchas indagaciones",
+  "[00:48] Ejemplo práctico del impacto en el score",
+  "[01:00] CTA para asesoría y despedida"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA con saludos finales: Dale me gusta, compártelo y nos vemos. ¡Chao!",
+ "pide_suscribirse_o_comentar": "Dale me gusta, compártelo y nos vemos.",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con efectos de sonido en textos",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo con pregunta intrigante",
+  "[00:04] Uso de comentario real como prueba social",
+  "[00:40] Explicación clara de la 'bandera roja'"
+ ],
+ "puntos_debiles": [
+  "[00:24] Transición visual simple sin B-roll adicional",
+  "[00:54] Tono algo acelerado al final"
+ ],
+ "pais_o_acento": "latinoamericano neutro",
+ "_uso": {
+  "promptTokenCount": 7663,
+  "candidatesTokenCount": 960,
+  "totalTokenCount": 8623,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 7006
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

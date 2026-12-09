@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] Valu Cervantes prefiere al Enzo de antes. [00:01] En una entrevista que brindó en medio de la premiere de la serie documental llamada Muchachas, [00:06] Cervantes vio fotos de Enzo antes de convertirse en futbolista profesional y destacó su look de aquel entonces. [00:11] Me gusta el Enzo que siempre anda con camisetas y pantalones de fútbol. [00:13] Lo amo más así, destacó Valu.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador off, Valu Cervantes, Enzo Fernández",
+ "gancho_texto": "Valu Cervantes prefiere al Enzo de antes",
+ "gancho_visual": "Primer plano de Valu Cervantes hablando ante la cámara con un paisaje nevado de fondo",
+ "texto_en_pantalla_inicio": "VALU CERVANTES PREFIERE AL ENZO \"DE ANTES\"",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Conocer qué opina Valu Cervantes sobre el pasado y look de Enzo Fernández",
+ "tema": "Pareja de Enzo Fernández y declaraciones sobre su pasado",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Presentación de la declaración de Valu Cervantes sobre Enzo.",
+  "[00:03] Contexto de la entrevista en la premiere de 'Muchachas'.",
+  "[00:06] Muestra de fotos antiguas de Enzo Fernández.",
+  "[00:11] Declaración textual de Valu sobre su preferencia por el look futbolero de Enzo."
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate con declaración final de Valu Cervantes: 'Lo amo más así'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Entrevista de la serie documental Muchachas",
+ "musica_y_sonido": "Voz en off con música de fondo estilo redes sociales",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo y claro sobre un personaje famoso en el segundo 0.",
+  "[00:06] Inclusión de imágenes de archivo del pasado que generan curiosidad en el segundo 6.",
+  "[00:11] Declaración textual y directa al final en el segundo 11."
+ ],
+ "puntos_debiles": [
+  "[00:03] Transición rápida de imágenes de alfombra roja que puede desconcentrar en el segundo 3.",
+  "[00:08] Montaje rápido de videos que no profundiza en la historia en el segundo 8."
+ ],
+ "pais_o_acento": "argentino",
+ "_uso": {
+  "promptTokenCount": 2306,
+  "candidatesTokenCount": 681,
+  "totalTokenCount": 2987,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 1649
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

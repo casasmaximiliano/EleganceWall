@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] El 19 de septiembre de 1985 [00:03] un terremoto de 8.1 destruyó media ciudad de México. [00:06] Se cayeron miles de edificios y murieron miles de personas. [00:10] Todavía hoy nadie sabe cuántas. [00:12] Ese día, un hombre de 38 años [00:14] salió corriendo hacia una de las zonas más afectadas a buscar a su hermano, [00:18] que manejaba un taxi por esa zona. [00:19] Ese hombre no era rescatista, era contador [00:22] y trabajaba en una oficina del gobierno. [00:24] Lo que pasó cuando llegó allá le cambió la vida para siempre. [00:26] Desde ese día no ha parado de rescatar personas. [00:29] Hoy tiene 80 años y ha trabajado en más de 20 países sin cobrar un solo peso. [00:34] Y justo antes de cumplir los 80, [00:36] estuvo rescatando personas en el terremoto de Venezuela y de Colombia hace pocos meses. [00:40] Si alguna vez te has preguntado ¿para qué estás en este mundo? [00:43] o sientes que todavía no encuentras tu verdadero propósito, [00:46] esta historia es para ti. [00:48] Al final de este video vas a entender qué es la verdadera vocación. [00:51] Hoy vas a darte cuenta que los verdaderos héroes no tienen ni capa y tampoco vuelan. [00:55] Los verdaderos héroes tienen la forma de un hombre que a sus 38 años [00:58] se dio cuenta de que su propósito en la vida era rescatar personas en los terremotos. [01:03] Y hoy, 41 años después, sigue haciendo lo mismo, sigue salvando vidas. [01:08] Este hombre se llama Héctor Méndez, y el mundo lo conoce como el 'Topo Mayor'. [01:12] La mañana del terremoto, Héctor estaba en su casa de Ecatepec, en las afueras de la ciudad. [01:16] A las 07:19 am, la hora exacta en que tembló, [01:19] se estaba amarrando los tenis para salir a correr al cerro. [01:22] En Ecatepec el terremoto casi no se sintió. [01:24] Héctor se enteró por el noticiero de la mañana de que en el centro de la ciudad había pasado algo muy grave. [01:30] Lo primero que pensó fue en su hermano Carlos, al que todos le decían 'El Charlie'. [01:34] Héctor le había comprado un taxi para que se ganara la vida, [01:37] y el Charlie lo manejaba por Tlatelolco, donde se habían caído edificios enteros. [01:41] Para Héctor fue muy claro en ese momento que tenía que ir a buscar a su hermano. [01:45] Antes de salir le mostró a su esposa dónde estaban las joyas, el dinero y los papeles de la casa. [01:50] Le dijo que si a él le pasaba algo, ahí estaba todo. [01:53] Se despidió de ella sin saber si iba a volver. [01:55] Salió corriendo a buscar a su hermano a la Colonia Guerrero, que era su barrio. [01:59] Y todo el camino se fue pensando lo peor. [02:01] El Charlie vivía justo al frente de Tlatelolco, [02:03] y a esa hora podía estar en su casa o andar con el taxi por cualquiera de esas calles. [02:08] Héctor no sabía si lo iba a encontrar vivo. [02:10] COMENTA 'TOPO' PARA VER EL VIDEO COMPLETO /LUCHOBRANDING",
+ "formato_visual": "mixto",
+ "personajes": "Narrador (host), Héctor Méndez (El Topo Mayor)",
+ "gancho_texto": "El 19 de septiembre de 1985 un terremoto de 8.1 destruyó media ciudad de México.",
+ "gancho_visual": "Imágenes de archivo de la devastación del terremoto de 1985 en México con rescates y escombros.",
+ "texto_en_pantalla_inicio": "TIENE 80 AÑOS Y SALVA A PERSONAS EN LOS TERREMOTOS",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Descubrirás el verdadero significado del propósito de vida y la vocación a través de la inspiradora historia de Héctor Méndez.",
+ "tema": "La historia de vocación y valentía de Héctor Méndez ('El Topo Mayor') rescatando vidas desde el terremoto de México de 1985.",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Gancho impactante con imágenes del terremoto de México de 1985.",
+  "[00:12] Presentación del protagonista: un contador de 38 años que corrió a buscar a su hermano.",
+  "[00:29] Revelación de su labor humanitaria actual: 80 años, 20+ países y 0 cobros.",
+  "[00:40] Reflexión hacia la audiencia sobre el propósito y la vocación personal.",
+  "[01:08] Presentación formal del 'Topo Mayor' y el contexto del día del desastre.",
+  "[01:30] La preocupación por su hermano 'El Charlie' y la difícil despedida de su esposa.",
+  "[02:10] Llamado a la acción (CTA) para comentar 'TOPO' y ver la secuela completa."
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 148,
+ "emocion_dominante": "empatia",
+ "cierre": "Corte abrupto con pantalla final invitando a comentar 'TOPO' para ver el video completo.",
+ "pide_suscribirse_o_comentar": "COMENTA 'TOPO' PARA VER EL VIDEO COMPLETO",
+ "fuentes_mencionadas": "Noticiero de la mañana (1985)",
+ "musica_y_sonido": "Música dramática de fondo con piano y violines emotivos, acompañada de voz en off expresiva.",
+ "puntos_fuertes": [
+  "[00:00] Uso de archivo histórico real y emocionante que conecta inmediatamente con el espectador.",
+  "[00:29] El contraste poderoso entre su profesión (contador) y su labor voluntaria (rescatista internacional sin cobrar).",
+  "[01:45] El momento narrativo tensionante de la despedida con su esposa antes de ir a las ruinas."
+ ],
+ "puntos_debiles": [
+  "[00:40] El mensaje motivacional interrumpe el flujo del relato histórico/dramático.",
+  "[02:08] El video finaliza en suspenso sin revelar qué ocurrió con el hermano del protagonista."
+ ],
+ "pais_o_acento": "Colombia",
+ "_uso": {
+  "promptTokenCount": 12946,
+  "candidatesTokenCount": 1733,
+  "totalTokenCount": 16688,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 12289
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "thoughtsTokenCount": 2009,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

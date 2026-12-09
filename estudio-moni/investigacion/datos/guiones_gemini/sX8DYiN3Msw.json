@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] El Barça por fin consiguió ganar un partido contra un grande, [00:03] pero lo que hizo Simeone después del encuentro terminó robándose toda la atención. [00:06] El Atlético de Madrid salió con mucha intensidad [00:09] y desde los primeros minutos Julián Álvarez tuvo una ocasión clarísima para adelantar a su equipo, [00:13] pero no consiguió definir. [00:15] Sin embargo, poco después se convirtió en protagonista al asistir a Giuliano Simeone, [00:18] que abrió el marcador en el Metropolitano. [00:20] El Barcelona necesitaba reaccionar [00:21] y Fermín López apareció con un disparo espectacular para devolver la igualdad justo antes del descanso. [00:26] Pero la historia todavía no había terminado. [00:28] En la segunda parte, [00:29] Lamine Yamal encontró el espacio perfecto [00:31] y fabricó una asistencia extraordinaria para que Fermín volviera a marcar y completar su doblete. [00:36] El Atlético intentó reaccionar, [00:37] pero el Barça resistió y consiguió llevarse una victoria importantísima por 2 a 1. [00:41] Y mientras Fermín celebraba su noche soñada imitando a Cristiano Ronaldo, [00:44] Simeone terminó protagonizando unas imágenes frente a las cámaras [00:47] que rápidamente se convirtieron en uno de los momentos más comentados del partido.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador, jugadores de futbol (Barcelona y Atletico de Madrid), Diego Simeone",
+ "gancho_texto": "El Barça por fin consiguió ganar un partido contra un grande...",
+ "gancho_visual": "jugador del Barcelona celebrando con texto flotante en pantalla",
+ "texto_en_pantalla_inicio": "BARÇA",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 39,
+ "promesa": "Mostrar cómo el Barça le ganó al Atlético de Madrid y la reacción viral de Simeone",
+ "tema": "resumen de partido de futbol y polemica de Simeone",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] El Barça gana a un grande",
+  "[00:03] Reaccion de Simeone",
+  "[00:06] Intensidad del Atletico y ocasiones",
+  "[00:15] Gol de Giuliano Simeone",
+  "[00:21] Empate de Fermin Lopez",
+  "[00:28] Segundo tiempo y doblete de Fermin",
+  "[00:39] Victoria del Barcelona y celebracion",
+  "[00:44] Reaccion viral de Simeone"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 210,
+ "emocion_dominante": "sorpresa",
+ "cierre": "remate y corte abrupto con las imagenes finales de Simeone, sin CTA verbal",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "musica epica de fondo y voz en off masculina en castellano con tono dinamico",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte sobre un grande de Espana",
+  "[00:15] Cambio rapido al primer gol que atrapa la atencion",
+  "[00:30] Jugada clave de Lamine Yamal y doblete",
+  "[00:43] Enfrentamiento visual entre la celebracion y la reaccion de Simeone"
+ ],
+ "puntos_debiles": [
+  "[00:05] Transicion un poco acelerada al principio",
+  "[00:36] Ritmo de narracion muy denso sin pausas"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 6219,
+  "candidatesTokenCount": 952,
+  "totalTokenCount": 7171,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5562
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,59 @@
+{
+ "transcripcion": "[00:00] Hoy tengo invitado a uno de los in-house de Lennar, con una nueva comunidad. [00:01] Tienen que verla porque tienes las tres propiedades: precio excelente, locación inmejorable y calidad. [00:12] Tu próxima gran inversión comienza aquí. [00:20] Octavio, ¿cómo estás? [00:21] Muy bien, gracias a Dios, Elizabeth, muchas gracias. [00:23] Ay, bueno, muchas gracias por aceptar esta invitación a nuestro canal. [00:27] Y cuéntame un poco más de esta comunidad, cuéntame qué es lo nuevo porque yo no la conocía personalmente. [00:31] Claro que sí, primero que todo gracias por la oportunidad de venir a nuestra comunidad. [00:34] Manatee County es el condado con más crecimiento ahora mismo en esta zona del área de Tampa Bay. [00:40] Todo el mundo que conoce el área de Palmetto o Parrish se va a dar cuenta que es una zona que está en pleno crecimiento, [00:48] además de 20.000 permisos para construir casas en esta zona ahora mismo, [00:52] que eso es lo que te indica que es una área que va a a futuro a apreciarse mucho en valor para tus clientes. [01:03] [Resumen 01:00 - 08:32] Conversación sobre la comunidad Stonegate Preserve, precios desde $290,000, financiación y amenidades.",
+ "formato_visual": "mixto",
+ "personajes": "Elizabeth Alhadad, Octavio Arguello",
+ "gancho_texto": "Hoy tengo invitado a uno de los in-house de Lennar, con una nueva comunidad.",
+ "gancho_visual": "Plano medio de Elizabeth gesticulando con gráficos superpuestos",
+ "texto_en_pantalla_inicio": "Lennar",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Descubrir una nueva comunidad inmobiliaria con precios accesibles, excelente ubicación y calidad.",
+ "tema": "Inversión inmobiliaria en nueva comunidad de Lennar",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Presentación del invitado y el tema principal",
+  "[00:20] Saludo y presentación de Octavio Arguello",
+  "[00:34] Explicación del crecimiento de Manatee County",
+  "[02:02] Detalles de las viviendas en Stonegate Preserve",
+  "[02:52] Presentación de Curiosity Creek y precios desde $290,000",
+  "[05:22] Opciones de financiación y tasas con Lennar Mortgage",
+  "[06:09] Descuentos y promociones de cierre",
+  "[06:42] Experiencia personal de Octavio en el área",
+  "[08:06] Llamado a la acción y cierre"
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "aspiracion",
+ "cierre": "CTA suscribirse y despedida con frase literal: 'Nos vemos en un próximo capítulo de Hablemos de Inversiones Inmobiliarias'.",
+ "pide_suscribirse_o_comentar": "Suscríbete y déjame en los comentarios alguna opinión sobre esta área",
+ "fuentes_mencionadas": "Lennar, Lennar Mortgage",
+ "musica_y_sonido": "Música de fondo optimista y voz hablada en español",
+ "puntos_fuertes": [
+  "[00:06] Presentación clara de los 3 atractivos principales de la comunidad",
+  "[02:52] Inclusión de precio de entrada llamativo desde $290,000",
+  "[05:30] Datos concretos de tasas preferenciales de interés",
+  "[06:10] Mención de incentivos económicos como Flex Cash"
+ ],
+ "puntos_debiles": [
+  "[00:34] Introducción un poco extensa sobre la zona geográfica antes de llegar a los detalles del inmueble",
+  "[03:31] Uso de mapa con demasiada información visual que puede saturar al espectador"
+ ],
+ "pais_o_acento": "Latino general / Colombiano",
+ "_uso": {
+  "promptTokenCount": 48159,
+  "candidatesTokenCount": 1043,
+  "totalTokenCount": 49202,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 47502
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

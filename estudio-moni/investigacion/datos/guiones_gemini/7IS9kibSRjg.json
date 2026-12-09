@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] Para convencer a los inversores, [00:02] pone en riesgo todo su patrimonio. [00:04] Se endeuda para poder entrar en la ronda con 20 millones de dólares [00:08] y se quedó sin nada. [00:10] Pedía dinero prestado a sus amigos para poder pagar el alquiler. [00:14] No tenía casa. [00:15] Él mismo lo contó después. [00:17] Metió en Tesla su último dólar de PayPal y no le quedaba ni una propiedad que vender.",
+ "formato_visual": "mixto",
+ "personajes": "narrador y Elon Musk",
+ "gancho_texto": "Para convencer a los inversores, pone en riesgo todo su patrimonio.",
+ "gancho_visual": "Elon Musk hablando en una sala de exposición",
+ "texto_en_pantalla_inicio": "Para convencer a los inversores,",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Conocer la historia de sacrificio financiero de Elon Musk con Tesla",
+ "tema": "Historia financiera de Elon Musk y Tesla",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Presentación del riesgo patrimonial de Elon",
+  "[00:04] Endeudamiento y pérdida total de fondos",
+  "[00:09] Situación personal extrema (sin casa, pidiendo prestado)",
+  "[00:17] Apuesta final con el dinero de PayPal en Tesla"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 165,
+ "emocion_dominante": "sorpresa",
+ "cierre": "corte abrupto con la frase literal final: y no le quedaba ni una propiedad que vender.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Él mismo lo contó después",
+ "musica_y_sonido": "Música de fondo sutil y voz humana",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte sobre arriesgar todo el patrimonio",
+  "[00:06] Cifra impactante de 20 millones",
+  "[00:10] Imagen de billetes reforzando la escasez"
+ ],
+ "puntos_debiles": [
+  "[00:07] Transición brusca de la imagen de archivo a la cara a cámara",
+  "[00:15] Narrativa algo acelerada en la parte de pedir prestado"
+ ],
+ "pais_o_acento": "español de España",
+ "_uso": {
+  "promptTokenCount": 2673,
+  "candidatesTokenCount": 657,
+  "totalTokenCount": 3330,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 2016
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

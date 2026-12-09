@@ -1,0 +1,60 @@
+{
+ "transcripcion": "[00:00] Un mono encuentra una piedra. [00:01] Escribe su nombre. [00:02] Otro mono la agarra, mira el nombre, lo borra con una hoja húmeda, escribe el suyo bien grande. [00:07] El primero lo ve, le salta encima. [00:09] Chillan como aquella vez que su madre les descubrió el historial del ordenador. [00:12] Nadie sabe de quién es la piedra porque nadie vio nada y cada mono cuenta su versión. [00:16] El problema: no hay registro claro. [00:18] Solución: blockchain. [00:20] Imagina una tribu de mil monos. [00:21] Cuando un mono da un plátano a otro, todos lo apuntan. [00:24] Si uno intenta mentir, los demás lo corrigen. [00:26] Si uno se olvida, da igual, otros lo tienen. [00:29] Así, nadie manda, pero todos vigilan y todos se acuerdan. [00:32] Esa es la idea del blockchain. [00:34] Piensa en blockchain como una liana muy larga. [00:36] Cada hoja de la liana es un bloque. [00:38] En cada bloque se escribe información: quién dio plátano, a quién, cuándo y cuántos. [00:43] Una vez escrita, esa hoja no se borra, no se cambia, queda ahí para siempre. [00:47] Literalmente, tatuaje digital, como ese del tribal en la nalga que te hiciste en Magaluf para siempre. [00:53] Pero no se escribe fácil. Para poner un bloque nuevo en la liana hay que trabajar, resolver un acertijo, un puzle difícil. [00:59] Esto lo hacen muchos monos a la vez, corren una carrera. [01:01] El que resuelve primero gana, escribe el bloque y se lleva un premio: una Banana Coin. [01:05] El segundo se lleva una colleja. [01:07] Ese proceso se llama minar. [01:09] No hay picos, hay cerebros. No es excavar, es calcular, pensar mucho, gastar energía. [01:14] Es como hacer un escape room con 400 monos con resaca, todos gritando respuestas distintas mientras suena un remix de villancicos y dubstep en bucle. [01:22] Pero así se asegura que nadie escribe lo que quiere. Solo el mono más rápido y listo lo consigue. [01:26] En la vida real se hace con ordenadores, pero en este canal solo hablamos de monos. [01:30] Y luego todos copian ese bloque. Todos lo tienen. [01:33] Si alguien intenta cambiarlo, se nota, porque cada bloque tiene una huella. [01:36] Si se cambia, la huella cambia y todos se enteran. Entonces, se descarta. [01:40] Así, todos pueden confiar en lo que está escrito, aunque no confíen entre ellos. [01:44] Como compartir cuenta de Netflix sin cambiar la contraseña. Milagro. [01:48] Cada cierto tiempo la carrera se vuelve más difícil, porque sí, para que no se corra demasiado rápido, para que escribir cueste, para que Banana Coin siga valiendo. [01:57] Más difícil pero más seguro, y también más gasto: más luz, más procesadores, cerebros cocidos, plátanos fritos, monos quemados de tanto pensar. [02:05] Algunos dicen 'paso' y vuelven al trueque con cocos y gritos. Más barato, menos trauma digital. [02:11] Blockchain sirve para muchas cosas, no solo plátanos. Monedas, sí, pero también contratos, votos, propiedad de dibujos feos de monos con gafas. Algunos lo llaman NFT. [02:21] Algunos monos creen que significa 'no fapees tanto', pero significa otra cosa que no nos importa. [02:25] Todo puede ir en la liana si se convierte en info. Incluso ese meme que mandaste borracho a las 3 de la mañana, ahora inmortalizado para siempre en la blockchain y en tu vergüenza. [02:34] Ejemplo: mono A da un plátano a mono B, todos lo apuntan. Luego, mono B da ese plátano a mono C, todos lo apuntan. Y así se puede seguir: se sabe de dónde vino cada plátano. Historia clara, sin duda, sin jefes, sin 'te lo juro por mi banana'. [02:46] Pero hay lío. Blockchain no es mágica, solo registra. Si el primer plátano era robado, toda la cadena arrastra el robo. Si el dibujo de mono feo no vale nada, aunque esté en blockchain, sigue siendo feo y sin valor, como tu NFT de mono punk con gorro de fiesta. Buen intento, crack. [02:59] ¿Y por qué tanto lío? Porque blockchain promete una cosa: verdad sin autoridad. Todos ven lo mismo, todos acuerdan sin confiar, no hace falta líder. Por eso blockchain tan seguro. [03:07] Y luego está el humo: gente que dice 'blockchain para todo' (café blockchain, zapato blockchain, chancla NFT). Muchos proyectos, pocos útiles. Algunos monos solo quieren vender humo, otros sí construyen algo. Pero es selva densa, no todo brilla; algunos brillan porque están ardiendo. [03:22] Moraleja mono: blockchain no hace milagros, es como un machete digital. Si lo usas bien, cortas camino en la selva; si lo usas mal, te cortas un dedo o le cortas el wifi a toda la tribu. Todo depende de quién lo agarre primero: el mono sabio o el mono que aún cree que Dogecoin es plan de pensiones. [03:36] Suscribirse a este canal también deja huella en corazón de mono. Like y plátanos para todos.",
+ "formato_visual": "animacion_2d",
+ "personajes": "Voz en off narradora (acento español) y monos animados estilo gorilas/chimpancés ilustrados a mano de forma satírica.",
+ "gancho_texto": "Un mono encuentra una piedra. Escribe su nombre.",
+ "gancho_visual": "Un gorila dibujado en animación 2D se acerca a una gran roca gris y escribe sobre ella.",
+ "texto_en_pantalla_inicio": "Ninguno",
+ "tipo_gancho": "historia_personal",
+ "segundos_hasta_primer_dato": 19,
+ "promesa": "Explicar cómo funciona la tecnología blockchain y las criptomonedas de forma sencilla y divertida usando monos y plátanos.",
+ "tema": "Explicación divulgativa y con humor de qué es y cómo funciona la tecnología Blockchain.",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Planteamiento del problema con monos: falta de registro inmutable y peleas de propiedad.",
+  "[00:19] Introducción del concepto de Blockchain como solución comunitaria.",
+  "[00:34] Metáfora de la liana y las hojas (bloques y transacciones indelebles).",
+  "[00:53] Explicación del minado y prueba de trabajo mediante resolución de acertijos (Banana Coin).",
+  "[01:30] Verificación, consenso y funciones hash (la huella del bloque).",
+  "[01:48] Dificultad creciente de minado y consumo energético.",
+  "[02:11] Aplicaciones más allá del dinero: NFTs, contratos inteligentes, votos.",
+  "[02:46] Limitaciones y riesgos: 'basura entra, basura sale' y la especulación con humo.",
+  "[03:00] La promesa clave: 'verdad sin autoridad' (descentralización).",
+  "[03:22] Conclusión moral y llamada a la acción (CTA)."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "humor",
+ "cierre": "CTA suscribirse con remate humorístico: 'Suscribirse a este canal también deja huella en corazón de mono. Like y plátanos para todos.'",
+ "pide_suscribirse_o_comentar": "Suscribirse a este canal también deja huella en corazón de mono. Like y plátanos para todos.",
+ "fuentes_mencionadas": "No cita fuentes formales (contenido puramente pedagógico conceptual).",
+ "musica_y_sonido": "Voz narradora masculina grabada (o sintetizador de tono muy natural y desenfadado), efectos de sonido cómicos (golpes, chillidos, transiciones, música instrumental ligera de fondo y un breve remix bizarro en el 01:20).",
+ "puntos_fuertes": [
+  "[00:19] La analogía de los 1000 monos apuntando en vez de un banco central simplifica brillantemente la descentralización.",
+  "[00:48] Chiste contextual ('el tribal en la nalga que te hiciste en Magaluf') que conecta de inmediato con la audiencia joven/adulta.",
+  "[01:14] Comparación surrealista ('escape room con 400 monos con resaca') para ilustrar la prueba de trabajo (Proof of Work).",
+  "[02:51] Desmitificación realista del valor intrínseco de los NFTs sin perder el tono cómico."
+ ],
+ "puntos_debiles": [
+  "[01:48] Explicación del ajuste de dificultad y gasto de CPU que se alarga un poco en conceptos abstractos.",
+  "[03:10] Momento de enumeración rápida de 'humo' (café blockchain, chancla NFT) que repite una idea ya muy trillada en el ecosistema cripto."
+ ],
+ "pais_o_acento": "España (español peninsular / castellano)",
+ "_uso": {
+  "promptTokenCount": 20950,
+  "candidatesTokenCount": 2338,
+  "totalTokenCount": 23288,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 20293
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.8-flash"
+}

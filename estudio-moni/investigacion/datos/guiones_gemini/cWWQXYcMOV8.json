@@ -1,0 +1,57 @@
+{
+ "transcripcion": "00:00 A pesar de que en la actualidad estamos viendo uno de los problemas más grandes con las boleteras, debemos de saber que esto no es caso de poco tiempo, es algo que ya llevamos acarreando desde hace muchísimos años. Y es que comprar un boleto para un concierto debería ser una experiencia y no un reto como hemos visto en la actualidad.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "A pesar de que en la actualidad estamos viendo uno de los problemas más grandes con las boleteras, debemos de saber que esto no es caso de poco tiempo",
+ "gancho_visual": "Título en pantalla 'UN PESO DE SALSA' sobre fondo rojo con interfaz de YouTube y recortes de noticias",
+ "texto_en_pantalla_inicio": "UN PESO DE SALSA",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 13,
+ "promesa": "Explicar la historia y las malas prácticas de las boleteras como Ticketmaster y la reventa.",
+ "tema": "Problemas con boletos de conciertos, Ticketmaster y reventa",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "00:00 [00:00] Introducción al problema de las boleteras y su persistencia temporal.",
+  "00:50 [00:50] La tecnología en las boleteras y los nuevos problemas digitales.",
+  "01:39 [01:39] Abusos en precios y cargos ocultos al comprar boletos.",
+  "02:43 [02:43] El caso de los boletos para BTS y la reventa.",
+  "04:50 [04:50] Los revendedores físicos y digitales a lo largo de los años.",
+  "07:07 [07:07] Postura de candidatos políticos y la Profeco.",
+  "07:42 [07:42] El caso de Bad Bunny en el Estadio Azteca y las sanciones de Profeco.",
+  "09:26 [09:26] Conclusión sobre la impunidad de las boleteras."
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "indignacion",
+ "cierre": "remate y frase literal final con música de fondo: '...si las ganancias son mucho mayores.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Profeco, Diario Bastal, Xataka México, Dinero en Imagen, Ocesa",
+ "musica_y_sonido": "Música de fondo constante, efectos de sonido digitales y voz humana clara",
+ "puntos_fuertes": [
+  "00:00 Inicio con gancho claro sobre un problema actual y masivo",
+  "01:01 Transición fluida a la explicación de la tecnología vs boletos",
+  "02:43 Uso de casos reales virales como el de BTS para conectar con la audiencia"
+ ],
+ "puntos_debiles": [
+  "00:50 Bloque introductorio abstracto sobre tecnología antes de mostrar casos concretos",
+  "07:07 Inclusión de política (Máynez) que puede desviar la atención del tema principal de entretenimiento y finanzas"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 55632,
+  "candidatesTokenCount": 818,
+  "totalTokenCount": 56450,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 54975
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

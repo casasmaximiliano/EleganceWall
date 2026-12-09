@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] después de soportar cincuenta años de maltrato en su matrimonio, a los setenta años decidió divorciarse de repente. [00:06] todo comenzó una mañana cuando Jinya estaba preparando el desayuno, su esposo salió de la habitación y empezó a regañarla sin motivo. [00:12] el resentimiento acumulado durante décadas finalmente explotó. [00:15] si eres tan exigente, entonces no comas. [00:17] su reacción inesperada dejó a su esposo completamente desconcertado. [00:20] no tuvo más opción que empezar a recoger todo en silencio. [00:22] luego, como de costumbre, Jinya fue a las casas de sus tres hijas para ayudar con las tareas del hogar, [00:27] pero su hija mayor le pidió que se fuera rápido cuando terminara. [00:30] Jinya dejó caer el recipiente que tenía en las manos, ya no podía soportarlo más. [00:33] había salido con tanta prisa que ni siquiera se dio cuenta de que llevaba los zapatos equivocados. [00:37] poco después, su hija menor también le envió un mensaje quejándose de que no había llegado a limpiar la casa a tiempo. [00:42] es muy molesto, mejor ven la próxima semana. [00:45] en ese momento, Jinya recibió una llamada del hospital, [00:47] la condición de su madre había empeorado y podía fallecer en cualquier momento. [00:50] Jinya llamó a su mejor amiga y juntas llevaron a su madre al mar que tanto le gustaba. [00:54] durante el camino, la anciana apretó la mano de Jinya con más fuerza que nunca. [00:58] solo entonces, Jinya entendió que probablemente sería la última vez que estaría con su madre. [01:02] al llegar a la playa, Jinya empujó la silla de ruedas de su madre, [01:05] sentían la brisa del mar y observaban a los pájaros volando libres en el cielo. [01:09] ella sabía que esa era la escena favorita de su madre. [01:11] su amiga recogió una concha blanca y la colocó en la mano de la anciana, [01:14] la concha cayó, la amiga la recogió otra vez, pero volvió a caer. [01:18] al ver la mirada de su amiga, Jinya comprendió lo que había sucedido, [01:21] con voz temblorosa susurró por última vez mamá, [01:24] pero sabía que su madre ya no podía escucharla. [01:26] la anciana había vivido viuda durante cincuenta años y había sufrido múltiples enfermedades en sus últimos días, [01:31] finalmente pudo visitar el mar junto a la hija que tanto amaba.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y actores en escenas de archivo",
+ "gancho_texto": "después de soportar cincuenta años de maltrato",
+ "gancho_visual": "primer plano de una mujer mayor con anteojos en blanco y negro",
+ "texto_en_pantalla_inicio": "después de soportar",
+ "tipo_gancho": "historia_personal",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "contar la historia de una mujer que a los 70 años decide cambiar su vida tras décadas de maltrato",
+ "tema": "historia emotiva y de superación familiar",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Presentación del conflicto de 50 años de matrimonio y decisión de divorcio",
+  "[00:06] Conflicto en el desayuno y reacción inesperada de la protagonista",
+  "[00:22] Visitas a las hijas y rechazo familiar",
+  "[00:45] Llamada del hospital y viaje al mar con la madre",
+  "[01:02] Desenlace en la playa y despedida final"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "empatia",
+ "cierre": "remate y frase literal final: finalmente pudo visitar el mar junto a la hija que tanto amaba.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "música dramática de fondo y voz en off",
+ "puntos_fuertes": [
+  "[00:00] Gancho emocional inmediato con la frase sobre los 50 años de maltrato",
+  "[00:15] Giro inesperado en la respuesta al esposo",
+  "[00:50] Cambio dramático con la llamada del hospital"
+ ],
+ "puntos_debiles": [
+  "[00:22] Transición rápida entre las quejas de las hijas que puede confundir al espectador",
+  "[01:14] Secuencia repetitiva con la concha en la playa"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 9215,
+  "candidatesTokenCount": 1225,
+  "totalTokenCount": 10440,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 8558
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

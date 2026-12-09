@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] Se acercan tiempos oscuros para el peso mexicano.\n[00:01] Seguro escuchaste que el Banco de México bajó por sorpresa su tasa acá a 6.25%.\n[00:07] Pues eso de por sí fue controvertido porque la inflación no ha bajado tanto como esperábamos y porque le dio en la torre al peso.\n[00:15] En pocas palabras, hizo menos atractivo invertir en México, porque seguimos con riesgo elevado pero ahora nuestras inversiones pagan menos.\n[00:23] Pues de aquí a diciembre las cosas pueden ponerse peor.\n[00:25] Y es que en Estados Unidos se pusieron las pilas.\n[00:28] Están pensando en subir su propia tasa para controlar su inflación.\n[00:32] Ahorita está en máximo 4%, pero para el 9 de diciembre, que es su próxima junta, el mercado ve al menos 85% de probabilidad de que suban un 0.25% y hasta 15% de que la incrementen en 0.5%.\n[00:46] En español y de forma simple, ellos están mejorando el rendimiento de sus inversiones al 4-4.5%, mientras las nuestras empeoran al 6.25%.\n[00:56] Y sí, seguimos arriba, pero es la ventaja histórica más estrecha que hemos visto desde que se utilizan estas tasas.\n[00:03] Y tampoco es que Banxico deba cuidar el tipo de cambio, pero eso no quita que, si seguimos así, llegará el momento en que los inversionistas van a decir: \"Oye, no vale la pena correr mayor riesgo en México si solamente voy a ganar un 1 o 2% más\".\n[00:18] Entonces botarán sus pesos, los cambiarán por dólares y, bueno, ya te imaginas el resto.",
+ "formato_visual": "mixto",
+ "personajes": "narrador, imágenes de stock, gráficos de apoyo",
+ "gancho_texto": "Se acercan tiempos oscuros para el peso mexicano.",
+ "gancho_visual": "Primer plano del narrador con gafas y chamarra marrón, texto grande en pantalla.",
+ "texto_en_pantalla_inicio": "Lo que viene para el peso Da Miedo",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Explicar por qué la caída de tasas de Banxico y la subida en EE. UU. amenazan al peso mexicano.",
+ "tema": "La tasa de interés de Banxico, la Reserva Federal de EE. UU. y el tipo de cambio peso-dólar",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Gancho sobre el futuro del peso",
+  "[00:02] Noticia de la baja de tasas de Banxico a 6.25%",
+  "[00:15] Consecuencias: menor atractivo para invertir en México",
+  "[00:25] Comparación con Estados Unidos y posible subida de tasas de la Fed",
+  "[00:46] Análisis del rendimiento comparativo entre ambos países",
+  "[01:03] Riesgo de fuga de capitales y salida del peso"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "miedo",
+ "cierre": "remate y advertencia sobre el futuro del tipo de cambio, frase literal final: \"...ya te imaginas el resto.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Banco de México (Banxico), MarketWatch",
+ "musica_y_sonido": "Voz humana con narración rápida, efectos de sonido de gráficos y noticias",
+ "puntos_fuertes": [
+  "[00:01] Gancho directo y alarmante que capta la atención de inmediato.",
+  "[00:06] Uso dinámico de recortes de noticias y gráficos superpuestos para ilustrar datos complejos.",
+  "[00:46] Explicación sencilla de la comparación entre las tasas de EE. UU. y México."
+ ],
+ "puntos_debiles": [
+  "[00:07] Transiciones rápidas de imágenes de stock que pueden resultar un poco genéricas.",
+  "[00:25] Introducción de múltiples fechas y porcentajes seguidos que pueden saturar al espectador novato."
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 8202,
+  "candidatesTokenCount": 1075,
+  "totalTokenCount": 9277,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 7545
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

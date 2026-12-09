@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] Tino, ¿cuáles son las peores decisiones que puede tomar un joven?\n[00:03] Uf, ¿querés de a tres? Vale.\n[00:05] Uno, casarse antes de los 30 años, 100% seguro.\n[00:09] Lo peor que puedes hacer, por un tema de papeles y un tema de patrimonio, todo lo que hagas te van a sacar el 50%.\n[00:16] Dos, tener hijos, te diría hasta peor.\n[00:19] Si vos tenés hijos, uno, no lo hiciste con conciencia, tenés un dolor de cabeza prácticamente por toda la vida, porque si te llegas a separar de esa persona con la cual tuviste hijos, te van a romper los huevos hasta que te mueras, literalmente.\n[00:34] Y tres, tatuarte, lo peor que puedes hacer, estás literalmente poniendo tinta tóxica en tu cuerpo, el cual uno, no agrada a las personas, porque los tatuajes no quedan bien, y dos, vas a perder temas laborales, ambiente de negocios por estar tatuado. Créeme, te lo digo, no te tatúes, no te conviene.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "entrevistador y Tino",
+ "gancho_texto": "Tino, ¿cuáles son las peores decisiones que puede tomar un joven?",
+ "gancho_visual": "Primer plano de un joven en un sillón conversando con otro fuera de cámara",
+ "texto_en_pantalla_inicio": "Nunca hagas esto si eres joven",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Revelar las tres peores decisiones económicas y personales que puede tomar un joven",
+ "tema": "Errores de juventud (matrimonio, hijos y tatuajes) y sus consecuencias a largo plazo",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Presentación de la pregunta gancho",
+  "[00:05] Primer error: casarse antes de los 30 años",
+  "[00:16] Segundo error: tener hijos jóvenes",
+  "[00:34] Tercer error: hacerse tatuajes",
+  "[00:53] Conclusión y consejo final"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "sorpresa",
+ "cierre": "remate y frase literal final: \"Créeme, te lo digo, no te tatúes, no te conviene.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música de fondo ligera y efectos de sonido cómicos/dramáticos en momentos puntuales (calavera)",
+ "puntos_fuertes": [
+  "[00:00] Pregunta directa y controvertida sobre errores de juventud",
+  "[00:05] Lista numerada clara de tres puntos específicos",
+  "[00:17] Opiniones muy polarizantes sobre temas tabú (hijos y matrimonio)",
+  "[00:34] Tercer punto inesperado (tatuajes) que rompe expectativas"
+ ],
+ "puntos_debiles": [
+  "[00:09] Explicación del matrimonio centrada únicamente en lo financiero y patrimonial",
+  "[00:19] Tono excesivamente negativo respecto a la paternidad",
+  "[00:43] Argumento sobre tatuajes basado en prejuicios estéticos y laborales anticuados"
+ ],
+ "pais_o_acento": "Argentina",
+ "_uso": {
+  "promptTokenCount": 5677,
+  "candidatesTokenCount": 893,
+  "totalTokenCount": 6570,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5020
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

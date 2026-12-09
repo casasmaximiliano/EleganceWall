@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] Este niño probó las técnicas más raras para mejorar en el fútbol, [00:01] pero el resultado fue un completo desastre. [00:05] Primero copió la técnica de Penaldo para mejorar su regate y se colocó pesas en los tobillos para ganar velocidad. [00:10] Al principio los regates se sentían lentos, los pases pesados y cada cambio de dirección requería el doble de esfuerzo, [00:16] pero apenas se quitó las pesas sus pies parecían volar. [00:19] Después probó el truco secreto de Ronaldinho para mejorar el control de balón que consiste en jugar descalzo. [00:23] Dijo que al principio se sentía muy raro, pero que el balón parecía mucho más ligero. [00:27] Pero entonces llegó la prueba final, donde intentó la técnica de visualización viendo varias veces el vídeo de este jugador tirando faltas. [00:33] Pero cuando llegó su turno esto pasó.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y joven probando técnicas",
+ "gancho_texto": "Este niño probó las técnicas más raras",
+ "gancho_visual": "Joven sosteniendo espinilleras con expresión de reto",
+ "texto_en_pantalla_inicio": "ROYAL SPORTS",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Descubre si las técnicas extrañas de futbolistas famosos realmente funcionan.",
+ "tema": "Entrenamiento de fútbol y técnicas de estrellas",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Presentación del reto con técnicas extrañas",
+  "[00:05] Prueba 1: Técnica de Cristiano Ronaldo con pesas",
+  "[00:18] Prueba 2: Técnica de Ronaldinho jugando descalzo",
+  "[00:27] Prueba 3: Visualización de faltas",
+  "[00:33] Desenlace fallido del experimento"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "corte abrupto con el fallo final y sonido de impacto.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música de fondo enérgica, efectos de sonido en acciones",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual fuerte con promesa de experimento",
+  "[00:05] Referencias rápidas a jugadores famosos (Cristiano, Ronaldinho)",
+  "[00:33] Clímax inesperado con el fallo al final"
+ ],
+ "puntos_debiles": [
+  "[00:04] Transición muy rápida entre subtítulos que puede saturar",
+  "[00:27] Explicación muy breve de la visualización"
+ ],
+ "pais_o_acento": "España / Neutro",
+ "_uso": {
+  "promptTokenCount": 3844,
+  "candidatesTokenCount": 754,
+  "totalTokenCount": 4598,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 3187
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] La regla del 10%. [00:01] No importa cuánto ganes, [00:02] $1,000 [00:03] o $10,000 al mes, [00:05] siempre, [00:06] ahorra mínimo el 10%. [00:07] Es la base de toda fortuna. [00:09] Si hoy no puedes ahorrar el 10% de $1,000, [00:12] tampoco podrás ahorrar cuando ganes 5,000. [00:15] Es un hábito, no una cantidad. [00:17] Empieza con 10% y súbelo cuando puedas.",
+ "formato_visual": "animacion_2d",
+ "personajes": "personajes animados",
+ "gancho_texto": "La regla del 10%",
+ "gancho_visual": "Personaje animado con dinero y burbuja de texto flotante",
+ "texto_en_pantalla_inicio": "La regla del 10%",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "aprender por qué el hábito de ahorrar el 10% importa más que la cantidad",
+ "tema": "la regla del 10% en el ahorro personal",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Introducción de la regla del 10%",
+  "[00:02] Comparación de ingresos ($1,000 vs $10,000)",
+  "[00:06] El concepto clave del ahorro mínimo",
+  "[00:09] Consecuencia de no poder ahorrar hoy",
+  "[00:16] Conclusión: el hábito supera a la cantidad"
+ ],
+ "cortes_por_10s": 10,
+ "ritmo_palabras_por_minuto": 140,
+ "emocion_dominante": "aspiracion",
+ "cierre": "remate y frase literal final: Empieza con 10% y súbelo cuando puedas.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "voz sintética en español con efectos de monedas y dinero",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual dinámico con dinero volando",
+  "[00:09] Contraste visual claro entre ingresos pequeños y grandes",
+  "[00:16] Mensaje claro y directo sobre el hábito financiero"
+ ],
+ "puntos_debiles": [
+  "[00:05] Transición rápida entre cifras que puede saturar",
+  "[00:12] Exageración visual del llanto que resulta un poco repetitiva"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 2575,
+  "candidatesTokenCount": 711,
+  "totalTokenCount": 3286,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 1918
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] La inflación de estilo de vida. [00:01] Esto es: ganas más, gastas más. [00:04] Pero no sientes la diferencia porque no estás gastando en cosas nuevas como tal. [00:08] Ejemplos hay miles. [00:09] Digamos que mañana te suben el sueldo 500 pesos. [00:11] Suena bien, pero hay que reconocerlo, tampoco es suficiente para cambiarte la vida. [00:15] Entonces, según tú continúas tu vida de forma normal, pero empiezas a realizar cambios pequeños. [00:20] Vas al súper, compras el papel esponjadito en vez del normal. [00:24] O en el cine pagas los 10 pesos adicionales para megrandar tu combo. [00:27] Tal vez tienes streaming y subes de paquete al que ya no tiene comerciales. [00:30] Pagas por más megas para tu celular para no andar sufriendo. [00:34] El punto es, ve sumando un montón de estos pequeños ejemplos. [00:37] Entre 10, 50 pesos de cada cosa, al final del mes resulta que no te sobró nada de dinero a pesar de que te lo habían aumentado. [00:44] Pero tampoco compraste nada nuevo, hiciste lo mismo que hacías y esta es la trampa. [00:48] Pero no termina ahí. El gran problema es que ese nuevo estilo de vida se convierte en tu base y luego cuesta volver a algo menor.",
+ "formato_visual": "mixto",
+ "personajes": "Presentador masculino a cámara y actores varios en secuencias de apoyo (stock footage)",
+ "gancho_texto": "La inflación de estilo de vida. Esto es: ganas más, gastas más.",
+ "gancho_visual": "Presentador mirando a cámara con micrófono profesional y texto grande resaltado en pantalla",
+ "texto_en_pantalla_inicio": "LA INFLACIÓN DE ESTILO DE VIDA / Te suben el sueldo y sigues sin dinero",
+ "tipo_gancho": "consecuencia_dolorosa",
+ "segundos_hasta_primer_dato": 9,
+ "promesa": "Explicar la trampa de por qué no te rinde el dinero aunque recibas un aumento de sueldo.",
+ "tema": "Inflación de estilo de vida y pequeños microgastos imperceptibles",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Definición directa del concepto de inflación de estilo de vida.",
+  "[00:09] Planteamiento del escenario hipotético: aumento de sueldo de 500 pesos.",
+  "[00:20] Desglose de microgastos cotidianos (papel de baño premium, combo cine, streaming sin anuncios, megas).",
+  "[00:34] Sumatoria de gastos y explicación del porqué el dinero desaparece sin adquirir nada verdaderamente 'nuevo'.",
+  "[00:48] Cierre psicológico: la trampa de acostumbrar tu estilo de vida a un nuevo suelo de gasto."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 165,
+ "emocion_dominante": "empatia",
+ "cierre": "corte abrupto con la frase: 'El gran problema es que ese nuevo estilo de vida se convierte en tu base y luego cuesta volver a algo menor.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz en off/presentador nítida, música de fondo sutil e instrumental",
+ "puntos_fuertes": [
+  "[00:00] Gancho conciso y claro en el primer segundo que apela a un problema común.",
+  "[00:20] Uso de ejemplos de la vida real con los que cualquier persona puede identificarse inmediatamente.",
+  "[00:48] Reflexión final profunda sobre la resistencia a bajar el estándar de consumo una vez elevado."
+ ],
+ "puntos_debiles": [
+  "[00:09] La mención de '500 pesos' sin especificar divisa o contexto puede variar en impacto según la región.",
+  "[00:34] Los cambios rápidos a imágenes de stock pueden distraer ligeramente de la voz del presentador."
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 5751,
+  "candidatesTokenCount": 1071,
+  "totalTokenCount": 8095,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5094
+   }
+  ],
+  "thoughtsTokenCount": 1273,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

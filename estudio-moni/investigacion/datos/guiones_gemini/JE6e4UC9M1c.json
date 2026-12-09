@@ -1,0 +1,52 @@
+{
+ "transcripcion": "[00:00] El Manchester United ha prescindido de Michael Carrick, una noticia sumamente triste. [00:03] Y ahora el club ha mostrado interés en Mauricio Pochettino. [00:05] Lo sorprendente es que Pochettino está aún más interesado en esta posibilidad. [00:07] Incluso ha sugerido que él mismo pagaría su cláusula de rescisión de 7,5 millones de libras [00:13] y ha comenzado a identificar a los jugadores que desea incorporar al equipo.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "El Manchester United ha prescindido de Michael Carrick, una noticia sumamente triste.",
+ "gancho_visual": "Entrenador serio en el campo de fútbol con texto grande parpadeante en pantalla",
+ "texto_en_pantalla_inicio": "EL MANCHESTER UNITED HA PRESCINDIDO DE MICHAEL CARRICK",
+ "tipo_gancho": "noticia_economica",
+ "segundos_hasta_primer_dato": 12,
+ "promesa": "Entender la situación económica y de interés de Pochettino con el Manchester United",
+ "tema": "Fútbol y finanzas de entrenadores",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Despido de Michael Carrick",
+  "[00:03] Interés del club en Mauricio Pochettino",
+  "[00:07] Interés mutuo de Pochettino y disposición a pagar su cláusula",
+  "[00:16] Planificación de fichajes"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "sorpresa",
+ "cierre": "CTA suscribirse y llamado a la acción visual en los últimos segundos",
+ "pide_suscribirse_o_comentar": "SUSBSCRIBE",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz en off y efectos de sonido en textos",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con noticia deportiva de alto impacto",
+  "[00:07] Revelación de que el propio entrenador pagaría su cláusula",
+  "[00:16] Llamado a la acción visual dinámico"
+ ],
+ "puntos_debiles": [
+  "[00:03] Ritmo visual demasiado acelerado con emojis flotantes que distraen"
+ ],
+ "pais_o_acento": "español neutro",
+ "_uso": {
+  "promptTokenCount": 2394,
+  "candidatesTokenCount": 611,
+  "totalTokenCount": 3005,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 1737
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

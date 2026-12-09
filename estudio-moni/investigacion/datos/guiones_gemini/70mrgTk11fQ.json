@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] El primer Matchbox de la historia no fue un carro, fue una aplanadora. [00:04] Y la hizo un padre solo para que cupiera en una caja de fósforos. [00:08] Ese papá era Jack Odell, un ingeniero que aprendió el oficio por su cuenta. [00:11] En Londres era socio de Lesney, [00:14] una pequeña fundición que habían montado dos amigos dentro de un pub abandonado. [00:17] Ahí hacían piezas de metal y algunos juguetes grandes, [00:20] entre ellos una aplanadora verde y roja. [00:23] El problema empezó en el colegio de la hija de Odell. [00:26] Los niños solo tenían permiso de llevar un juguete si cabía dentro de una caja de fósforos. [00:30] Así que Jack agarró esa aplanadora grande, la achicó, [00:34] la fundió en latón y la pintó igualita a la original hasta que entró entera en la cajita. [00:39] Cuando los compañeros de su hija la vieron, todos querían una igual. [00:43] Para 1953 empezaron a fabricarla en serie y bautizaron la línea como Matchbox, [00:48] que literalmente significa caja de fósforos en inglés. [00:51] Y claro, esa aplanadora fue el modelo número uno. [00:54] Lo que pasó después fue una locura. [00:56] A principios de los 60, la fábrica ya sacaba más de 1 millón de carritos por semana. [01:01] El propio Odell presumía que ellos fabricaban más autos que todas las grandes automotrices del mundo juntas. [01:07] A finales de esa década ya iban por 5 millones a la semana, [01:11] y 8 de cada 10 se vendían fuera de Inglaterra. [01:14] ¿Y qué pasó con el papá? En 1960 se hizo millonario. [01:18] Se había propuesto lograrlo antes de cumplir los 40 y, según él, lo consiguió por apenas unos días de ventaja. [01:24] Pero en 1968 les llegó un rival durísimo desde Estados Unidos: Hot Wheels de Mattel. [01:29] Traían carros más llamativos, ruedas más rápidas y una campaña de 10 millones de dólares en televisión. [01:35] Lesney no aguantó el golpe, quedó contra las cuerdas y en 1982 se declaró en quiebra. [01:40] Aún así, Odell no se rindió. [01:42] Compró parte de las máquinas y fundó otra empresa de miniaturas a la que llamó Lledo, [01:47] que es simplemente su apellido escrito al revés. [01:50] ¿Y qué fue de Matchbox? Hoy le pertenece a Mattel. [01:53] Sí, la misma empresa dueña de Hot Wheels, el rival que casi la borra del mapa.",
+ "formato_visual": "mixto",
+ "personajes": "narrador (voz en off masculina)",
+ "gancho_texto": "El primer Matchbox de la historia no fue un carro, fue una aplanadora.",
+ "gancho_visual": "Plano detalle de un juguete miniatura de aplanadora antigua siendo introducido en una caja de fósforos.",
+ "texto_en_pantalla_inicio": "EL PRIMER",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Conocer la sorprendente historia real detrás del origen, éxito global y caída de Matchbox.",
+ "tema": "Historia del origen de los juguetes Matchbox y su competencia comercial con Hot Wheels",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Revelación del origen del primer Matchbox creado por un padre para su hija.",
+  "[00:23] La norma escolar que limitaba el tamaño del juguete al espacio de una caja de fósforos.",
+  "[00:43] Creación de la marca Matchbox en 1953 y el despegue de la producción masiva.",
+  "[00:56] Crecimiento multimillonario en la década de 1960 y el éxito financiero de Jack Odell.",
+  "[01:24] Aparición de Hot Wheels como competencia agresiva y la quiebra de la empresa en 1982.",
+  "[01:40] El nacimiento de Lledo y la irónica adquisición de Matchbox por parte de Mattel."
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "No menciona fuentes explícitas.",
+ "musica_y_sonido": "Música instrumental de estilo cinemático/documental de época, efectos de sonido foley sutiles y voz en off masculina.",
+ "puntos_fuertes": [
+  "[00:00] Gancho efectivo que rompe una idea preconcebida ('no fue un carro, fue una aplanadora').",
+  "[00:26] Explicación clara y emotiva de la restricción escolar que dio nombre a la marca.",
+  "[01:01] Comparación cuantitativa impactante (fabricaban más autos que todas las automotrices juntas).",
+  "[01:50] Giro narrativo e irónico al revelar que el mayor rival terminó comprando la marca."
+ ],
+ "puntos_debiles": [
+  "[01:11] Acumulación rápida de datos estadísticos de ventas que reduce ligeramente la tensión dramática.",
+  "[01:45] La introducción del subtema de la empresa 'Lledo' desvía levemente el foco del desenlace principal de Matchbox."
+ ],
+ "pais_o_acento": "neutro",
+ "_uso": {
+  "promptTokenCount": 11587,
+  "candidatesTokenCount": 1483,
+  "totalTokenCount": 14970,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 10930
+   }
+  ],
+  "thoughtsTokenCount": 1900,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

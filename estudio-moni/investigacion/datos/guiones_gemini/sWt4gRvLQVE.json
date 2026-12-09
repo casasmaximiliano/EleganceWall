@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] Yo nunca había sido una mujer tan hermosa y me había sentido tan fea. ¿Quieres que hablemos de estereotipos de belleza, cuestionarnos la belleza hegemónica y de mi camino en el mundo de la belleza para lograr ser una mujer segura de sí misma? Bienvenida a este video mientras además te voy a estar compartiendo mi rutina de maquillaje y mis mejores tips para sentirme hermosa desde adentro hacia afuera y no desde lo que la sociedad nos impone.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador",
+ "gancho_texto": "Yo nunca había sido una mujer tan hermosa y me había sentido tan fea.",
+ "gancho_visual": "La presentadora mirando a la cámara con primer plano ajustando un micrófono de solapa.",
+ "texto_en_pantalla_inicio": "Yo nunca había sido tan hermosa",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Compartir su rutina de maquillaje mientras da consejos para sentirse hermosa desde adentro hacia afuera y superar los estereotipos.",
+ "tema": "Autoestima, estereotipos de belleza y superación personal",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Introducción al tema de estereotipos y autoestima.",
+  "[00:27] Inicio de la rutina de maquillaje y contexto sobre las críticas en redes.",
+  "[01:52] Reflexión sobre su camino en la belleza y la crisis de los 20.",
+  "[04:56] Revelación principal: 'La belleza es energía'.",
+  "[09:12] El punto más bajo en Montreal y la dependencia de la validación externa.",
+  "[11:06] Aplicación de polvos, rubor y el cambio en la percepción personal.",
+  "[15:52] Conclusión del maquillaje y despedida."
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "empatia",
+ "cierre": "Pregunta y remate final, frase literal: 'Recuerda que te amo mucho, recuerda que eres hermosa y quiero que esta semana salgas a la calle con la energía de la sensación del bloque. Te amo bebecitos y nos vemos en dos semanas. ¡Chao!'",
+ "pide_suscribirse_o_comentar": "Dime si te gustó este video, si alguna vez has pasado por algo similar...",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana directa y cercana, sin música de fondo evidente.",
+ "puntos_fuertes": [
+  "[00:00] Contraste potente en la frase inicial sobre belleza y fealdad.",
+  "[00:44] Inserción visual de comentarios reales de haters y fans.",
+  "[09:19] Uso de fotos del pasado para ilustrar la transformación personal."
+ ],
+ "puntos_debiles": [
+  "[02:15] Demasiado tiempo dedicado a la introducción antes de avanzar con los tips.",
+  "[07:15] Las pausas largas mientras se aplica productos ralentizan el ritmo."
+ ],
+ "pais_o_acento": "colombiano",
+ "_uso": {
+  "promptTokenCount": 91377,
+  "candidatesTokenCount": 772,
+  "totalTokenCount": 92149,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 90720
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

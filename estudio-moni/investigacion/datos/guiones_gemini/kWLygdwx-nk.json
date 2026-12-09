@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] ¡Hola! Bienvenido o bienvenida a Digitt.\n[00:01] Si estás viendo este video es porque ya firmaste tu préstamo.\n[00:04] ¡Felicidades! Estás cada vez más cerca de terminar con tu deuda.\n[00:08] Ahora queremos que todo esté superclaro para que tengas la mejor experiencia, así que te voy a acompañar en tu proceso.\n[00:14] Digitt ya liquidó el saldo de tu tarjeta de crédito, ¡genial!\n[00:16] Pero seguro te estás preguntando: \"¿Y ahora qué hago con ella?\"\n[00:18] Esa decisión es completamente tuya.\n[00:20] Digitt no tiene el control sobre tu tarjeta y no podemos cancelarla por ti, pero sí podemos darte nuestra recomendación.\n[00:28] Si quieres un mejor control de tus finanzas y ya no depender de la tarjeta, cancelarla podría ser la mejor opción.\n[00:34] Romper el ciclo de deuda es un avance enorme.\n[00:37] Si prefieres conservar una tarjeta para emergencias, te recomendamos una sin anualidad.\n[00:41] Constantemente estamos haciendo recomendaciones en nuestras redes sociales.\n[00:44] ¿Qué pasa si tengo compras a meses en mi tarjeta?\n[00:47] Aquí hay un detalle importante.\n[00:49] Digitt ya realizó el pago a tu tarjeta, pero si tenías compras a meses sin intereses, como primera opción lo más recomendable es pedirle al emisor de tu tarjeta que desparcialice las compras.\n[00:59] Suele ser un proceso sencillo que puede hacerse desde la aplicación o llamando al emisor de tu tarjeta.\n[01:04] Esto te ayuda a eliminar el saldo a favor y también reduce el riesgo de que se use ese dinero sin control.\n[01:09] La segunda opción es dejar ese saldo a favor y no gastarlo, ¡mucho ojo con eso!\n[01:13] Y usarlo para ir cubriendo las mensualidades de tus compras conforme lleguen.\n[01:17] ¿Cuándo y cómo se cobra mi pago?\n[01:20] Tu pago se cobra automáticamente cada mes en la fecha que acordamos, directo desde tu cuenta bancaria que registraste en el proceso.\n[01:26] A esto le llamamos domiciliación, y la buena noticia es que no tienes que hacer absolutamente nada.\n[01:31] Digitt se va a encargar de hacer el cobro automáticamente.\n[01:34] Solo te pedimos mantener la cantidad disponible durante todo el día e incluso por la noche para lograr hacer el cargo.\n[01:40] Un día hábil antes de tu fecha de cobro te vamos a mandar una notificación para avisarte.\n[01:44] También tenemos la opción de que si quieres hacer el pago tú mismo, tendrás que hacerlo por lo menos un día antes de tu fecha programada de cobro.\n[01:51] De esta forma vas a evitar que el cobro se haga automáticamente.\n[01:53] ¿Qué pasa si no veo que me hayan cobrado?\n[01:56] Si por alguna razón el cobro no se pudo realizar, nosotros al día siguiente te mandaremos los datos para que puedas realizar la transferencia, ¡y no hay ningún cargo por eso!\n[02:03] ¿Cómo pagar antes y ahorrar en intereses?\n[02:05] Puedes abonar a capital cuando quieras sin ninguna penalización.\n[02:09] Quiere decir que si un día tienes dinero extra, puedes transferirlo directamente a tu deuda.\n[02:14] Lo que tienes que hacer es que cuando haces un abono a capital, lo que baja es el plazo de tu préstamo, no tu mensualidad.\n[02:20] Quiere decir que si tienes un préstamo a 18 meses con pagos mensuales de $5,000 pesos y haces un abono extra constantemente, podrías terminar en 14 meses, lo que se termina convirtiendo en menos intereses en total.\n[02:30] Como recordatorio, en tu panel de usuario vas a poder encontrar una clave específica para poder realizar estos pagos.",
+ "formato_visual": "mixto",
+ "personajes": "narrador (mujer joven con gafas y blusa verde)",
+ "gancho_texto": "¡Hola! Bienvenido o bienvenida a Digitt. Si estás viendo este video es porque ya firmaste tu préstamo.",
+ "gancho_visual": "Una mujer sonriente frente a una laptop con stickers, sosteniendo un micrófono pequeño en la mano en una oficina moderna.",
+ "texto_en_pantalla_inicio": "digit",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 14,
+ "promesa": "Te voy a acompañar en tu proceso para que sepas qué hacer con tu tarjeta y tus pagos tras firmar tu préstamo con Digitt.",
+ "tema": "Guía post-préstamo y manejo de tarjeta de crédito",
+ "categoria": "deuda_tarjeta",
+ "estructura": [
+  "[00:00] Bienvenida y felicitación por firmar el préstamo",
+  "[00:14] Qué pasa con la tarjeta de crédito después del pago",
+  "[00:44] Compras a meses sin intereses",
+  "[01:17] Cuándo y cómo se cobra el pago (domiciliación)",
+  "[01:53] Qué pasa si no se ha cobrado",
+  "[02:03] Cómo funcionan los abonos a capital para ahorrar intereses"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "calma",
+ "cierre": "remate y redirección a la web: www.digitt.com",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Ninguna",
+ "musica_y_sonido": "Música corporativa suave de fondo, efectos de sonido de confeti y notificaciones",
+ "puntos_fuertes": [
+  "00:04 - Animación de confeti celebra el logro del usuario reteniendo la atención inicial",
+  "00:49 - Capturas de pantalla claras de la app que ilustran los pasos",
+  "02:21 - Ejemplo visual esquemático de reducción de meses en el préstamo"
+ ],
+ "puntos_debiles": [
+  "01:17 - Transición algo plana a los títulos de preguntas frecuentes",
+  "01:53 - Explicación repetitiva en algunas secciones de cobro"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 15583,
+  "candidatesTokenCount": 1577,
+  "totalTokenCount": 17160,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 14926
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

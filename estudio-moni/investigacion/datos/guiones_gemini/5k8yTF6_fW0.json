@@ -1,0 +1,63 @@
+{
+ "transcripcion": "Hay gente que oye gana más que hace 3 años y aún así siente que vive peor, no porque el aumento no haya servido, claro que sirve cuando la renta aprieta menos, cuando una deuda baja más rápido o cuando llenar el carrito del supermercado deja de sentirse como una negociación.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador (personaje animado)",
+ "gancho_texto": "Hay gente que oye gana más que hace 3 años y aún así siente que vive peor",
+ "gancho_visual": "Hombre con cabeza redonda blanca en cocina mirando una bolsa de compras en una pantalla dividida con él mismo descansando aburrido en un sillón",
+ "texto_en_pantalla_inicio": "HOY GANA MÁS",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 10,
+ "promesa": "Mostrar por qué tener más dinero no siempre elimina el estrés y cómo pequeños hábitos de atención y orden pueden mejorar tu vida sin ganar más.",
+ "tema": "Hábitos financieros y gestión de atención y dinero",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Presentación del problema: ganar más pero sentirse peor",
+  "[00:17] El verdadero problema: la fragmentación del día",
+  "[00:39] Diferencia entre tener más dinero y sentir la vida con más aire",
+  "[01:01] Definición de lujo no obvio: control de la atención y del tiempo",
+  "[02:25] Hábitos para reducir fugas de atención y dinero",
+  "[02:45] Hábito 1: Devolver una superficie a cero cada día",
+  "[04:09] Hábito 2: Ritmo de sueño posible y previsible",
+  "[05:47] Hábito 3: Agrupar notificaciones y elegir prioridades",
+  "[07:35] Hábito 4: Hacer que al menos una comida o conversación ocurra de verdad sin teléfono",
+  "[09:04] Hábito 5: Revisar el dinero gastado 10 minutos a la semana",
+  "[10:42] Hábito 6: Obligar a los pagos automáticos y suscripciones a justificarse una vez al mes",
+  "[12:47] Hábito 7: Proteger un límite real después del trabajo",
+  "[17:44] Hábito 10: Sacar el día de mañana de tu cabeza antes de dormir",
+  "[21:13] Conclusión: el verdadero lujo es saber a dónde va tu tiempo y dinero"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "empatia",
+ "cierre": "pregunta y remate reflexivo sobre la extrañeza de la vida adulta",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "estudios sobre transacciones y atención (mencionados genéricamente)",
+ "musica_y_sonido": "música de fondo suave, voz humana cálida y pausada",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte que conecta con la frustración común de ganar más y no notarlo",
+  "[01:01] Redefinición original del concepto de 'lujo'",
+  "[02:45] Introducción de acciones ultra prácticas y sencillas como limpiar una superficie"
+ ],
+ "puntos_debiles": [
+  "[05:47] Transición un poco larga hacia la gestión de notificaciones",
+  "[12:47] Explicación repetitiva sobre el concepto de desconexión laboral"
+ ],
+ "pais_o_acento": "latino_neutro",
+ "_uso": {
+  "promptTokenCount": 119237,
+  "candidatesTokenCount": 920,
+  "totalTokenCount": 120157,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 118580
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

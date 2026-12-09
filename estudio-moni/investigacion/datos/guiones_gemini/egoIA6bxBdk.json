@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] amigos se acaba de empezar la verdadera batalla en la lucha por ganar el balón de oro palabras de lamine yamal mbappé harry kane rodri y otros jugadores cerca de quién deberá ganar el galardón este año entregado por france football y el diario el equip esto dijo lamine yamal atentos [00:22] a quién se daría yo es al mejor jugador del mundo... [00:30] yo creo sinceramente que... [00:55] bueno aplaudo la sinceridad de lamine yamal... [01:17] [TV estática] [01:22] pues amigos a través de el diario francés el equip... [03:00] [Resumen por bloques: el narrador analiza las declaraciones de Mbappé, Harry Kane y Rodri sobre sus méritos para ganar el Balón de Oro y los criterios de France Football]. [08:04] y bueno señores eso es todo... [08:42] [Fin del video con música espacial y pantalla final de suscripción]",
+ "formato_visual": "mixto",
+ "personajes": "narrador, lamine yamal, mbappé, harry kane, rodri, periodistas de chiringuito y carrusel",
+ "gancho_texto": "Amigos, se acaba de empezar la verdadera batalla en la lucha por ganar el balón de oro",
+ "gancho_visual": "El trofeo del Balón de Oro brillante sobre una mesa frente a un estadio de fútbol vacío",
+ "texto_en_pantalla_inicio": "THE BALLON D'OR TROPHY",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 8,
+ "promesa": "Descubrir quién merece realmente ganar el Balón de Oro según jugadores y expertos",
+ "tema": "Debate sobre quién debe ganar el Balón de Oro entre Lamine Yamal, Mbappé, Harry Kane y Rodri",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Introducción al debate del Balón de Oro",
+  "[00:22] Declaraciones de Lamine Yamal sobre los mejores del mundo",
+  "[01:22] Análisis de las palabras de Kylian Mbappé en L'Équipe",
+  "[02:33] Declaraciones de Harry Kane sobre sus méritos",
+  "[03:15] Opinión de Rodri sobre Lamine Yamal",
+  "[03:39] Debate de El Chiringuito sobre Vinicius y los requisitos del trofeo",
+  "[05:18] Análisis de Carrusel Deportivo sobre Lamine vs Mbappé",
+  "[07:00] Rueda de prensa de Lamine Yamal y conclusión del narrador"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse y recordatorio de votación de Messi, frase final: 'Amigos nos vemos y hasta la próxima, ciao ciao'",
+ "pide_suscribirse_o_comentar": "no olvides darle me gusta al video comentar y suscribirte",
+ "fuentes_mencionadas": "France Football, El Equipe, Marca, El Chiringuito TV, Carrusel Deportivo",
+ "musica_y_sonido": "Música electrónica de fondo, efectos de sonido de televisión y electricidad, voz en off del narrador",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual fuerte con el Balón de Oro iluminado en un estadio",
+  "[00:22] Inclusión de fragmentos de entrevistas reales de los jugadores",
+  "[03:15] Contraste de opiniones entre diferentes programas deportivos de España"
+ ],
+ "puntos_debiles": [
+  "[01:35] Fragmento en francés sin subtítulos claros en un video en español",
+  "[03:59] Transiciones largas con pantalla estática de televisión"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 50447,
+  "candidatesTokenCount": 958,
+  "totalTokenCount": 51405,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 49790
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

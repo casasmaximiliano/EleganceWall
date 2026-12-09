@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] ¿Qué son los Fondos Indexados?\n[00:02] Son fondos de inversión que buscan seguir el comportamiento de un índice del mercado.\n[00:07] Un índice es una especie de lista o grupo que reúne diferentes activos para medir cómo se comporta una parte del mercado.\n[00:15] Por ejemplo, un índice puede reunir las acciones de varias empresas grandes y mostrar si, en conjunto, esas empresas están subiendo o bajando de valor.\n[00:25] Un fondo indexado intenta imitar ese índice.\n[00:28] Por ejemplo, si un fondo sigue un índice formado por 100 empresas, el fondo invierte en esas empresas buscando obtener un resultado parecido al del índice.\n[00:37] Esto permite diversificar fácilmente porque tu dinero se distribuye entre diferentes activos en lugar de depender de una sola empresa.\n[00:45] Además, estos fondos suelen tener costos de administración relativamente bajos.\n[00:50] Sin embargo, si los activos que componen el índice pierden valor, el fondo también puede perder dinero.\n[00:55] Por eso es importante que primero te informes bien antes de invertir tu dinero.\n[01:00] Guarda el video y sígueme para más contenido.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador (voz en off) y personajes animados tipo pizarra",
+ "gancho_texto": "¿Qué son los Fondos Indexados?",
+ "gancho_visual": "Mano dibujando la pregunta de título sobre fondo blanco",
+ "texto_en_pantalla_inicio": "¿Qué son los Fondos Indexados?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 2,
+ "promesa": "Explicar qué son los fondos indexados y cómo funcionan de forma sencilla",
+ "tema": "Fondos indexados e inversión",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Presentación del tema con pregunta",
+  "[00:02] Definición general de fondo indexado",
+  "[00:07] Explicación de qué es un índice",
+  "[00:15] Ejemplo práctico con empresas",
+  "[00:25] Cómo imita el fondo al índice",
+  "[00:37] Ventajas (diversificación y bajos costos)",
+  "[00:50] Riesgos y recomendación de informarse",
+  "[01:00] Llamado a la acción (CTA)"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 140,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse y guardar, frase: Guarda el video y sígueme para más contenido.",
+ "pide_suscribirse_o_comentar": "Guarda el video y sígueme para más contenido.",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz en off humana clara con música de fondo sutil",
+ "puntos_fuertes": [
+  "[00:00] Pregunta clara al inicio que plantea el problema",
+  "[00:15] Uso de ejemplos visuales cotidianos para conceptos financieros",
+  "[00:37] Explicación rápida de las ventajas principales"
+ ],
+ "puntos_debiles": [
+  "[00:50] El ritmo al explicar los riesgos es un poco acelerado para principiantes",
+  "[01:00] Cierre algo genérico con llamada a la acción estándar"
+ ],
+ "pais_o_acento": "Latinoamérica neutro",
+ "_uso": {
+  "promptTokenCount": 6384,
+  "candidatesTokenCount": 870,
+  "totalTokenCount": 7254,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5727
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

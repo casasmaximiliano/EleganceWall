@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] El veterano goleador o el joven prodigio, [00:02] Cristiano lleva tres goles, [00:04] pero lo llaman acabado por sus movimientos en la cancha. [00:06] Lamine, quien es la cara del fútbol europeo actualmente, no ha marcado gol. [00:09] Tras una lesión, deberá enfrentar a su archirrival Nuno Méndez. [00:11] Ambos son vitales para sus elecciones. [00:13] ¿Quién nos dará una sorpresa el día de hoy?",
+ "formato_visual": "stock_y_voz",
+ "personajes": "Narrador y futbolistas",
+ "gancho_texto": "El veterano goleador o el joven prodigio,",
+ "gancho_visual": "Primer plano de Cristiano Ronaldo con texto sobrepuesto",
+ "texto_en_pantalla_inicio": "PORTUGAL VS ESPAÑA VETERANO JOVEN",
+ "tipo_gancho": "comparacion",
+ "segundos_hasta_primer_dato": 2,
+ "promesa": "Descubrir quién dará la sorpresa en el partido entre Portugal y España.",
+ "tema": "Fútbol internacional",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Presentación de los jugadores veterano vs joven",
+  "[00:02] Mención de Cristiano Ronaldo y sus estadísticas",
+  "[00:06] Mención de Lamine Yamal y su situación actual",
+  "[00:09] Enfrentamiento con Nuno Méndez tras lesión",
+  "[00:13] Pregunta final de cierre"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "pregunta y frase literal final: ¿Quién nos dará una sorpresa el día de hoy?",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música enérgica de fondo y voz en off masculina sintética",
+ "puntos_fuertes": [
+  "[00:00] Comparación directa desde el inicio",
+  "[00:03] Ritmo dinámico de imágenes rápidas",
+  "[00:09] Inclusión de datos sobre lesiones y duelos clave",
+  "[00:13] Pregunta abierta que genera expectativa"
+ ],
+ "puntos_debiles": [
+  "[00:04] Transición rápida entre imágenes que puede confundir",
+  "[00:11] Cambio abrupto de narrativa entre jugadores"
+ ],
+ "pais_o_acento": "Latinoamericano neutro",
+ "_uso": {
+  "promptTokenCount": 2109,
+  "candidatesTokenCount": 653,
+  "totalTokenCount": 2762,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 1452
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

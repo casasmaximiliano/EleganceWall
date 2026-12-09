@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] mucha gente hoy en día Michelle se rinde ante el primer no. [00:03] Más o menos, si nos tuvieras que decir aproximadamente porcentajes, ¿qué tanta de la gente que te decía que no, terminaba al final comprando y contento con esa compra? [00:11] Hm. [00:12] Hablando de números, eh, porcentaje, bueno, manejamos porcentajes de cierres nosotros, eh, normalmente un buen porcentaje de cierre para una empresa es un [00:21] 25%, un 30% ya es mucho, [00:25] pero cuando tú traes una [00:27] mentalidad de lo que se mueve, le vas a vender, [00:31] siempre y cuando, obvio, cuidando la empresa y cuidando el cliente. [00:35] Y traes, porque si tú estás vendido con tu producto, ese porcentaje lo llevas de 10, de cada 10 personas a 7 u 8 le vendes. [00:42] Y al final el que no vendió, el que no le compraste es porque [00:48] pues ahora sí que el problema sí fue de dinero, ¿sabes? [00:51] O sea, el problema sí fue y no vas a ofrecerle algo al cliente que al final no pueda pagar o que lo vas a meter en un problema, al final es tienes que saber hasta dónde, ¿sabes? [01:00] Buenísimo. [01:00] Pero, evidentemente tú dices, si tienes la mentalidad de todos, siete de 10, hay tres que no, en ese momento tú te rindes o qué qué opciones hay ante el cliente donde ya el producto quizás no es la no es la opción o no es la solución. [01:14] Um. [01:16] Al final es no es no no creo que sea un tema de rendir, más bien es, si ya hicimos una presentación, ya yo te diría, [01:24] Pablo, [01:24] independientemente del dinero, independientemente de la promoción que te estoy dando el día de hoy, ¿qué te parecieron los beneficios? [01:31] ¿Qué te pareció todo? [01:31] Buenísimo. [01:32] Sí. [01:33] Estoy seguro que si lo pudieras adquirir tú sí tú sí lo harías, ¿verdad que sí? [01:36] Sí. [01:37] Okay. [01:38] Vamos a hacer algo, si no lo puedes adquirir el día de hoy, te entiendo, [01:40] pero estoy seguro que tú tienes clientes, tienes amigos conocidos que sí lo pueden adquirir. [01:45] Entonces, ¿por qué no me recomiendas cinco personas donde tú les hables y les digas de este beneficio y yo les voy a dar una promoción a ellos? [01:52] Y si es si esas personas adquieren algo, a ti te voy a dar unas vacaciones. [01:55] Ándale. [01:56] Entonces, ¿qué pasa? [01:57] Pues prácticamente esos, no entre comillas, se volvieron ventas de alguien más, de un tercero. [02:03] O sea, siempre es sacarle un beneficio al tiempo y la presentación que ya distes.",
+ "formato_visual": "entrevista_calle",
+ "personajes": "dos entrevistadores/expertos",
+ "gancho_texto": "Mucha gente hoy en día se rinde ante el primer no",
+ "gancho_visual": "Primer plano de un entrevistador hablando frente al micrófono con subtítulos llamativos",
+ "texto_en_pantalla_inicio": "CONVIERTE RECHAZOS EN CLIENTES NUEVOS",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 17,
+ "promesa": "aprender a monetizar y aprovechar los rechazos en ventas mediante estrategias de referidos",
+ "tema": "técnicas de ventas y cierres",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Introducción al problema del rechazo en ventas",
+  "[00:12] Porcentajes reales de cierre y mentalidad",
+  "[01:00] Qué hacer cuando el cliente dice que no",
+  "[01:23] Estrategia de referidos y beneficios cruzados"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse con animación de clic en botón Seguir y frase final: 'o sea siempre es sacarle un beneficio al tiempo y la presentación que ya distes.'",
+ "pide_suscribirse_o_comentar": "Animación de botón Seguir al final",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con micrófono profesional, sin música de fondo destacable",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo a un dolor común en ventas",
+  "[00:18] Aporte de datos y porcentajes concretos de cierre",
+  "[01:35] Estrategia práctica y accionable de referidos para convertir noes en ventas"
+ ],
+ "puntos_debiles": [
+  "[00:12] Transición lenta al inicio de la respuesta del invitado",
+  "[01:14] Momento de duda con muletillas antes de dar la solución"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 12752,
+  "candidatesTokenCount": 1340,
+  "totalTokenCount": 14092,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 12095
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

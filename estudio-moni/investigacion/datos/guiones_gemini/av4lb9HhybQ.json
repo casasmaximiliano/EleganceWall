@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] ¿Cuánto te quedaría el pago mensual de una casa de $380,000? Vamos a hacer los números. [00:06] Supongamos que utilizas un préstamo FHA y colocas el 3.5% de down payment. [00:12] Esto sería $13,300 de inicial. [00:15] Así que el monto base de tu préstamo sería aproximadamente $366,700. [00:22] Ahora, supongamos que conseguimos una tasa especial con una constructora del 5.25% a 30 años. [00:30] Tu pago aproximado de principal e interés serían $2,025 al mes. [00:37] Ahora vamos a sumarle otros gastos, esta no es la cuota final. [00:41] Supongamos que los property taxes o impuestos de la propiedad son $3,800 al año. [00:47] Esto sería un pago mensual aproximado de $317 al mes. [00:52] Ahora, vamos a agregar el seguro de la propiedad, el homeowner's insurance. [00:56] Supongamos que es aproximadamente $1,080 al año. [01:00] Es mucho más económico porque es una casa nueva. [01:02] Esto sería aproximadamente $90 al mes. [01:05] También tenemos el mortgage insurance o seguro hipotecario, o también lo llaman PMI. [01:10] Este puede estar calculado alrededor de $165 al mes. [01:14] Y aquí tenemos una ventaja: el HOA de esta propiedad es solo $12. [01:21] Entonces, hacemos la suma: $2,025 del principal e interés, [01:26] más $317 de los property taxes, [01:29] más $90 del homeowner's insurance, [01:32] más $165 del PMI, [01:36] más $12 del HOA o asociación. [01:39] Estos nos da un pago mensual aproximado de $2,609 al mes. [01:45] Y esto, ¿qué te incluye? Principal, interés, property taxes, homeowner's insurance, mortgage insurance y HOA. [01:53] Pero recuerda, el pago real puede cambiar dependiendo de la tasa disponible en el momento que hagas la negociación, los impuestos de la propiedad, costo del seguro, PMI y si la comunidad tiene CDD. [02:05] Por eso, cuando veas una casa de $380,000, no mires únicamente el precio; pregunta ¿Cuánto me quedaría realmente el pago mensual? [02:14] Sígueme para más consejos sobre real estate.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador (voz en off)",
+ "gancho_texto": "¿Cuánto te quedaría el pago MENSUAL de una casa de: $380,000?",
+ "gancho_visual": "Plano general de una sala de estar moderna con cocina al fondo y texto llamativo superpuesto.",
+ "texto_en_pantalla_inicio": "¿Cuánto te quedaría el pago MENSUAL de una casa de: $380,000?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Revelar el desglose real y total del pago mensual de una casa de $380,000.",
+ "tema": "Cálculo real de hipoteca y gastos asociados para comprar casa en USA",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Planteamiento de la pregunta inicial con precio de la casa",
+  "[00:06] Cálculo del préstamo FHA y cuota inicial",
+  "[00:22] Tasa de interés especial y pago de principal e interés",
+  "[00:41] Suma de impuestos de propiedad (property taxes)",
+  "[00:52] Inclusión del seguro de propiedad (homeowner's insurance)",
+  "[01:05] Adición del seguro hipotecario (PMI)",
+  "[01:16] Gasto de HOA y suma total de todos los rubros",
+  "[01:53] Advertencia sobre variaciones reales del pago y CTA final"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse / seguir con frase literal: Sígueme para más consejos sobre real estate.",
+ "pide_suscribirse_o_comentar": "Sígueme para más consejos sobre real estate.",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música corporativa de fondo suave y voz humana en off en español con acento latino.",
+ "puntos_fuertes": [
+  "[00:03] Gancho claro con cifra y pregunta directa",
+  "[00:35] Revelación del pago base de principal e interés temprano",
+  "[01:23] Desglose paso a paso sumando cada gasto adicional",
+  "[01:53] Advertencia final muy útil para compradores primerizos"
+ ],
+ "puntos_debiles": [
+  "[00:41] Transición un poco larga listando cada impuesto por separado",
+  "[01:23] Enumerar cinco cifras distintas puede saturar al espectador"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 13138,
+  "candidatesTokenCount": 1323,
+  "totalTokenCount": 14461,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 12481
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

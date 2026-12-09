@@ -1,0 +1,63 @@
+{
+ "transcripcion": "[00:00] Crecimiento beneficio próximos 3 años\n[00:01] +37,18% Apple\n[00:05] +37,44% Meta\n[00:07] +44,91% Mastercard\n[00:10] +67,13% NETFLIX\n[00:13] +67,48%\n[00:17] +71,32% Google\n[00:21] +87,68%\n[00:24] +100,44% Uber\n[00:28] +103,77% TESLA\n[00:31] +117,11% ORACLE\n[00:34] +131,14%\n[00:37] +186,18% tsmc\n[00:40] +196,20% ASML\n[00:44] +327,06% NVIDIA\n[00:47] +338,40% BROADCOM",
+ "formato_visual": "mixto",
+ "personajes": "actor en oficina simulando recibir y repartir dinero",
+ "gancho_texto": "Crecimiento beneficio próximos 3 años",
+ "gancho_visual": "Mano entregando fajos de billetes a un hombre en traje sentado en un escritorio",
+ "texto_en_pantalla_inicio": "CRECIMIENTO BENEFICIO próximos 3 años",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Mostrar el porcentaje de crecimiento de beneficio estimado para los próximos 3 años de diferentes grandes empresas",
+ "tema": "Crecimiento de beneficios proyectados en empresas tecnológicas y financieras",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Introducción con gancho visual de dinero y título de crecimiento de beneficios",
+  "[00:01] Presentación secuencial de empresas con porcentajes crecientes de beneficio",
+  "[00:47] Cierre del video con Broadcom"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 40,
+ "emocion_dominante": "sorpresa",
+ "cierre": "remate y corte abrupto con Broadcom al 338,40%",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "ninguna",
+ "musica_y_sonido": "música instrumental de fondo estilo corporativo/dinámico",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual inmediato con dinero en efectivo",
+  "[00:01] Secuencia rápida de marcas reconocidas (Apple, Meta, Netflix)",
+  "[00:44] Clímax con Nvidia y Broadcom mostrando porcentajes muy altos"
+ ],
+ "puntos_debiles": [
+  "[00:13] Falta de mención de la fuente de las proyecciones",
+  "[00:20] Ausencia de contexto sobre si son datos reales o estimaciones analistas"
+ ],
+ "pais_o_acento": "español de España",
+ "_uso": {
+  "promptTokenCount": 5202,
+  "candidatesTokenCount": 803,
+  "totalTokenCount": 6005,
+  "cachedContentTokenCount": 1774,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4545
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 224
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 1550
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

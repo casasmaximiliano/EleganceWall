@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] Nunca te endeudes para comprar estas 7 cosas bajo ningún concepto, porque puedes acabar muy mal, y quédate hasta el final, porque las últimas son las que pueden arruinarte.\n[00:11] Número 1, un coche nuevo.\n[00:13] Un coche nuevo empieza a perder valor en cuanto sale del concesionario y sigue depreciándose durante los próximos años. Endeudarte por algo que pierde valor tan rápido no tiene ningún sentido. Cóprate un coche nuevo sólo si puedes pagarlo sin comprometer tus finanzas, y si no, busca uno seminuevo de dos o tres años en buen estado y puedes ahorrarte muchísimo dinero.\n[00:34] Número 2, aparatos electrónicos de alta gama.\n[00:36] La emoción de tener el último modelo de dron, de aspiradora o la televisión más cara que puedas comprar, desaparece bastante rápido. Endeudarte sólo por probar lo último hace que acabes pagando durante meses algo que en poco tiempo estará desfasado.\n[00:52] Número 3, vacaciones.\n[00:53] Una deuda no debería volver contigo de la playa. Irte de vacaciones con dinero prestado puede hacer que disfrutes unos días para después estar meses pagando la cuenta. Ahorra antes y viaja tranquilo, así cuando vuelvas a casa no tendrás una deuda esperándote.\n[00:01:08] Número 4, un regalo caro para impresionar a tu pareja.\n[00:11:11] Los regalos caros pueden impresionar en el momento, pero también pueden afectar a tus finanzas durante meses. Y es que hay algo que tienes que entender: si necesitas endeudarte para impresionar a alguien, quizás sea el momento de replantearte tus prioridades. Mucha gente ha acabado endeudada y sin pareja.\n[00:11:29] Número 5, ropa o artículos de lujo que no necesitas.\n[00:13:32] Endeudarte para comprar marcas caras, bolsos, relojes o ropa sólo para aparentar que tienes dinero es exactamente lo que te hace más pobre. Si no puedes pagarlo sin endeudarte, probablemente todavía no sea el momento de comprarlo.\n[00:14:47] Número 6, una gran fiesta.\n[00:14:48] Ojo, oye, que celebrar está muy bien, pero endeudarte por un solo día no. Me da igual si es una boda o cualquier otra cosa, hay muchísimas formas de organizar una celebración bonita sin dejar tu cuenta bancaria en números rojos durante años.\n[00:16:02] Y número 7, pagar una deuda con otra deuda.\n[00:2:06] Pedir dinero prestado para pagar lo que ya debes es como apagar un fuego con gasolina. Te da una sensación de alivio momentáneo, pero la mayoría de las veces acabas en una deuda todavía mayor. Renegocia, reestructura, busca alternativas, pero no tapes una deuda con otra aún más cara.",
+ "formato_visual": "mixto",
+ "personajes": "narrador",
+ "gancho_texto": "NUNCA TE ENDEUDES PARA COMPRAR ESTAS 7 COSAS",
+ "gancho_visual": "Primer plano del narrador con barba y camisa negra frente a estantería con libros y luces cálidas",
+ "texto_en_pantalla_inicio": "NUNCA TE ENDEUDES PARA COMPRAR ESTAS 7 COSAS",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 11,
+ "promesa": "Revelar las 7 cosas por las que nunca debes endeudarte para evitar la ruina financiera.",
+ "tema": "Errores financieros y deudas a evitar",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Gancho y promesa sobre 7 cosas por las que no endeudarse",
+  "[00:11] Número 1: Un coche nuevo",
+  "[00:34] Número 2: Electrónica de alta gama",
+  "[00:52] Número 3: Vacaciones",
+  "[01:08] Número 4: Regalo caro para impresionar",
+  "[01:29] Número 5: Ropa o artículos de lujo",
+  "[01:47] Número 6: Una gran fiesta",
+  "[02:02] Número 7: Pagar una deuda con otra deuda"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "miedo",
+ "cierre": "Remate con advertencia severa sobre apagar un fuego con gasolina y buscar alternativas: \"Pero no tapes una deuda con otra aún más cara.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música de fondo sutil de tensión financiera, efectos de sonido dinámicos en transiciones y voz humana clara",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo y provocador que activa el miedo a arruinarse",
+  "[00:07] Promesa de guardar lo peor para el final que incentiva la retención",
+  "[00:34] Ejemplos visuales rápidos de stock que ilustran cada punto",
+  "[02:02] Clímax en el punto 7 con la metáfora potente de apagar fuego con gasolina"
+ ],
+ "puntos_debiles": [
+  "[00:13] Imágenes de stock a veces poco conectadas con la frase exacta",
+  "[01:12] Transiciones visuales muy rápidas que pueden marear en el punto 4"
+ ],
+ "pais_o_acento": "España",
+ "_uso": {
+  "promptTokenCount": 13671,
+  "candidatesTokenCount": 1368,
+  "totalTokenCount": 15039,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 13014
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

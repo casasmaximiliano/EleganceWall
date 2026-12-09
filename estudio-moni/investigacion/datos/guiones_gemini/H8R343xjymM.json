@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] En México, [00:03] los mexicanos [00:05] tendemos a endeudarnos [00:07] 8 veces más de lo que ganamos [00:10] y de lo que podemos, [00:13] y [00:15] en su mayoría [00:16] es por razones [00:18] no necesarias. [00:20] Claro. [00:21] Entonces, [00:22] el consumo aspiracional [00:27] de, no, pues, o sea, ¿qué pasa, por ejemplo, y por qué ha tenido tanto éxito también el este esquema de by now, pay later? [00:36] Así se llama, [00:37] este, compra ahora, paga después. [00:39] Exacto. [00:40] Este, que es un, ¿qué le dirías?, un mecanismo, pues marketing, [00:46] ¿no? De marketing con finanzas, porque es un financiamiento, exacto, es como la idea es hacer que las personas compren más [00:55] diciendo te no te preocupes, ahorita ya está, yo te doy, te lo dejo en quincenas, esto y lo otro, luego lo pagas, y puedes hacer realidad el sueño que tú quieres, que no necesariamente [01:05] puedes tener. [01:07] [01:08]-[01:12] Cierre de Maldita Pobreza Podcast.",
+ "formato_visual": "entrevista_calle",
+ "personajes": "dos mujeres conversando en un podcast con micrófonos",
+ "gancho_texto": "En México, los mexicanos tendemos a endeudarnos 8 veces más de lo que ganamos",
+ "gancho_visual": "Mujer hablando con micrófono de estudio, con texto resaltado abajo",
+ "texto_en_pantalla_inicio": "EL CONSUMO ASPIRACIONAL TE ESTÁ ENDEUDANDO",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 7,
+ "promesa": "Explicar por qué el consumo aspiracional y los esquemas de pago a plazos destruyen tus finanzas",
+ "tema": "Consumo aspiracional y endeudamiento",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Dato alarmante sobre endeudamiento en México",
+  "[00:20] Introducción del concepto de consumo aspiracional y 'buy now, pay later'",
+  "[00:40] Análisis de cómo el marketing financiero fomenta compras innecesarias",
+  "[01:08] Tarjeta de cierre del podcast Maldita Pobreza"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "aspiracion",
+ "cierre": "Corte abrupto con música y logo del podcast Maldita Pobreza",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "No menciona fuentes específicas",
+ "musica_y_sonido": "Voz humana, música de fondo tipo podcast moderno",
+ "puntos_fuertes": [
+  "[00:07] Cifra fuerte de endeudamiento 8x desde el segundo inicial",
+  "[00:22] Conexión clara entre consumo aspiracional y métodos de pago modernos",
+  "[00:40] Explicación directa del engaño del marketing financiero"
+ ],
+ "puntos_debiles": [
+  "[00:25] Pausas excesivas y muletillas en la explicación del concepto",
+  "[00:50] Desarrollo algo repetitivo de la idea del 'buy now, pay later'"
+ ],
+ "pais_o_acento": "mexicano",
+ "_uso": {
+  "promptTokenCount": 7214,
+  "candidatesTokenCount": 922,
+  "totalTokenCount": 8136,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 6557
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

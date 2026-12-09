@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] ¿Por qué el Black Friday es una estafa? [00:02] Porque casi ninguna oferta es más barata que el resto del año. [00:06] En Inglaterra siguieron 200 ofertas, día por día, durante un año entero. [00:11] Nueve de cada 10 ya habían costado lo mismo o menos en los seis meses antes. [00:16] Mira esta aspiradora robot. [00:18] En verano costaba trescientos. [00:19] Después las subieron hasta quinientos, [00:21] y en Black Friday la vendieron a trescientos cincuenta, con el quinientos tachado. [00:26] Parece que te ahorras ciento cincuenta, [00:28] pero pagas cincuenta más que en verano. [00:31] Funciona porque tu cerebro no compara con el precio de verano, sino con el número tachado. [00:36] Se llama efecto ancla: el primer número que ves se te queda clavado. [00:41] En México, Profeco descubrió croquetas para perro que subieron un 27% justo antes del Buen Fin, para luego anunicarlas rebajadas. [00:49] Así que lo que te venden no es un descuento, [00:51] es un número tachado.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador, personajes animados (cerebro, etiquetas)",
+ "gancho_texto": "¿Por qué el Black Friday es una estafa?",
+ "gancho_visual": "Una etiqueta de Black Friday con 500 tachado y 350 en grande, y un sello de -30%",
+ "texto_en_pantalla_inicio": "¿Por qué el Black Friday es una estafa?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Explicar por qué el Black Friday no es un verdadero descuento y cómo funciona el engaño de los precios.",
+ "tema": "Estafas y falsos descuentos en el Black Friday",
+ "categoria": "truco_precios",
+ "estructura": [
+  "[00:00] Gancho: planteamiento de la pregunta sobre el Black Friday",
+  "[00:02] Planteamiento del problema con estudio de Inglaterra",
+  "[00:16] Ejemplo práctico de la aspiradora robot y el efecto ancla",
+  "[00:41] Ejemplo adicional de Profeco en México con croquetas",
+  "[00:49] Conclusión sobre el número tachado"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "indignacion",
+ "cierre": "remate y frase literal final: 'Así que lo que te venden no es un descuento, es un número tachado.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Inglaterra (estudio), Profeco (México)",
+ "musica_y_sonido": "Música de fondo rítmica y moderna, efectos de sonido de cambio de fecha y sellos",
+ "puntos_fuertes": [
+  "[00:00] Pregunta provocadora al inicio que genera curiosidad inmediata",
+  "[00:16] Caso de estudio de la aspiradora robot muy fácil de entender visualmente",
+  "[00:36] Explicación clara de un concepto psicológico (efecto ancla)"
+ ],
+ "puntos_debiles": [
+  "[00:06] Demasiados números pequeños en pantalla al mismo tiempo en la animación de los 200 días",
+  "[00:41] Transición rápida al caso de México que podría confundir geográficamente al espectador"
+ ],
+ "pais_o_acento": "España",
+ "_uso": {
+  "promptTokenCount": 5585,
+  "candidatesTokenCount": 933,
+  "totalTokenCount": 6518,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4928
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,62 @@
+{
+ "transcripcion": "[00:00] ¿Te acuerdas de la canción de Thalía en la sala, los gritos de Soraya desde la tele y el control remoto intocable durante la novela? En casa, hasta quien decía no verla terminaba preguntando qué había pasado en el capítulo anterior. Hoy revivimos 12 telenovelas de los 90 capaces de devolvernos aquellas tardes de infancia. Empecemos por una melodía inolvidable. Número 12. María Mercedes 1992. [00:26] - [02:49] Resumen de telenovelas retro de los 90 como María Mercedes, El premio mayor, Agujetas de color de rosa y Esmeralda, analizando su impacto cultural, tramas y personajes.",
+ "formato_visual": "mixto",
+ "personajes": "narrador, extractos de personajes de telenovelas",
+ "gancho_texto": "¿Te acuerdas de la canción de Thalía en la sala?",
+ "gancho_visual": "mujer con pelo voluminoso y ropa de época moviéndose",
+ "texto_en_pantalla_inicio": "LUNES A VIERNES 9:00 P.M. MARIA MERCEDES",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 26,
+ "promesa": "Recordar 12 telenovelas icónicas de los 90 y cómo marcaron nuestra infancia y finanzas/estilos de vida.",
+ "tema": "Telenovelas de los 90 y su impacto económico y social en la ficción",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Intro y gancho",
+  "[00:26] María Mercedes (1992)",
+  "[01:37] El Premio Mayor (1995)",
+  "[02:50] Agujetas de color de rosa (1994)",
+  "[04:00] Esmeralda (1997)",
+  "[05:15] Lazos de Amor (1995)",
+  "[06:23] Soñadoras (1998)",
+  "[07:30] Mirada de Mujer (1997)",
+  "[08:45] El Privilegio de Amar (1998)",
+  "[10:04] Corazón Salvaje (1993)",
+  "[11:13] Marimar (1994)",
+  "[12:25] María la del Barrio (1995)",
+  "[13:32] La Usurpadora (1998)"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "nostalgia",
+ "cierre": "CTA suscribirse y frase literal final: 'Cuéntanos cuál veían en tu casa y suscríbete para recordar más historias de nuestra infancia.'",
+ "pide_suscribirse_o_comentar": "Cuéntanos cuál veían en tu casa y suscríbete para recordar más historias de nuestra infancia.",
+ "fuentes_mencionadas": "Televisa, Univision, Telemundo",
+ "musica_y_sonido": "Música clásica de telenovelas, fragmentos de canciones originales y efectos de transición",
+ "puntos_fuertes": [
+  "[00:00] Gancho nostálgico efectivo con música y referencias compartidas",
+  "[01:37] Uso dinámico de imágenes de archivo de telenovelas famosas",
+  "[05:15] Análisis del truco de magia detrás de tramas de gemelas/trillizas"
+ ],
+ "puntos_debiles": [
+  "[03:00] Transiciones muy rápidas que pueden abrumar a quien no conozca todas las novelas",
+  "[08:00] Bloques largos de resumen sin pausa para asimilar la información"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 80736,
+  "candidatesTokenCount": 948,
+  "totalTokenCount": 81684,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 80079
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

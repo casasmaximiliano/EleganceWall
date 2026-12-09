@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] Mira, las tarjetas de crédito... ¡ay!, ahí viene su pinche clip pa' la funa, agárrense cabrones. [00:04] Chinga tu madre. [00:06] Las tarjetas de crédito son para solamente dos personas: el muy muy rico y el muy muy pobre. [00:12] Un cabrón que tiene pa' totalear lo que sea y que trae una Platinum Black, [00:16] o tú pinche wannabe con su pinche plata y su nuca que los andan correteando. [00:21] Ese es el universo de las tarjetas de crédito: el muy muy jodido y el muy muy top. No hay más. [00:27] ¿Y si tengo...? [00:28] Si no traes una Platinum American Express Black in the fucking world, estás mamando. [00:34] Eh, si tengo una Banorte y... [00:37] Pues eres un pinche piojo. Eres un piojoso digital. [00:42] Pa' empezar, la top no es la Platinum. [00:44] Es la Black. [00:45] No. [00:46] La Centurion. [00:47] La Centurion, exacto. [00:48] Bueno, esa. [00:49] Entonces, si tuvieras tarjetas de crédito top, lo sabrías. [00:53] Pues no, no las tengo. [00:54] Pues malamente. [00:58] ¿Me ves muy muy pobre? No, ¿verdad? ¿Me ves muy muy rico? Tampoco. [01:02] Entonces yo me mantengo alejado de esas mamadas.",
+ "formato_visual": "mixto",
+ "personajes": "Tres podcasters discutiendo frente a micrófonos en un estudio",
+ "gancho_texto": "Mira, las tarjetas de crédito, ay, ahí viene su pinche clip pa' la funa",
+ "gancho_visual": "Sujeto gesticulando enérgicamente con gafas frente a un micrófono de podcast",
+ "texto_en_pantalla_inicio": "",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Exponer una postura radical sobre quiénes realmente deberían usar tarjetas de crédito",
+ "tema": "Uso de tarjetas de crédito y estratificación financiera",
+ "categoria": "deuda_tarjeta",
+ "estructura": [
+  "[00:00] Meta-comentario avisando que su opinión va a ser polémica ('para la funa')",
+  "[00:06] Planteamiento de la tesis: las tarjetas de crédito solo son para el extremadamente rico o el extremadamente pobre",
+  "[00:16] Caricaturización del usuario de clase media ('wannabe')",
+  "[00:27] Interrupción cómica de los copresentadores poniendo ejemplos cotidianos",
+  "[00:42] Debate y corrección técnica sobre nombres de tarjetas de lujo (Centurion vs Platinum)",
+  "[00:58] Conclusión personal del ponente explicando por qué él no las usa"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "humor",
+ "cierre": "remate: 'Entonces yo me mantengo alejado de esas mamadas.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Ninguna",
+ "musica_y_sonido": "Audio directo de micrófonos de podcast, risas de los panelistas, sin música de fondo",
+ "puntos_fuertes": [
+  "Anticipación de controversia en [00:01] que prepara al espectador para una opinión fuerte",
+  "Tono hiperbólico y vocabulario coloquial directo en [00:06] que genera enganche emocional inmediato",
+  "La dinámica de contradicción y refutación entre los invitados en [00:42] que dinamiza la charla",
+  "Remate humorístico y autoconsciente en [00:58] cerrando con autenticidad"
+ ],
+ "puntos_debiles": [
+  "Pérdida de autoridad en [00:44] al confundir los nombres y categorías reales de las tarjetas de gama alta",
+  "El momento de silencio y risa en [00:55] baja momentáneamente el ritmo de la retención"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 6486,
+  "candidatesTokenCount": 1089,
+  "totalTokenCount": 9065,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5829
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "thoughtsTokenCount": 1490,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.8-flash"
+}

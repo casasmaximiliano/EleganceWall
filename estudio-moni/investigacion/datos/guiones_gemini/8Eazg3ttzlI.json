@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] Esto es todo el dinero del mundo. [00:01] pero los billetes y monedas son apenas una parte diminuta, unos nueve billones de dólares. [00:06] El resto son solo números en una pantalla, [00:10] más de ciento veinte billones. [00:12] ¿Y de dónde sale? [00:13] La mayor parte la crean los bancos cuando prestan. [00:15] Por eso la deuda del mundo es todavía más grande, más de trescientos sesenta y cinco billones. [00:20] El dinero no se imprime, se presta. [00:23] Guárdalo para tu próximo préstamo.",
+ "formato_visual": "animacion_3d",
+ "personajes": "narrador (voz en off) y un personaje animado en forma de nube dorada al final",
+ "gancho_texto": "Esto es todo el dinero del mundo",
+ "gancho_visual": "Una esfera 3D gigante compuesta de monedas y billetes sobre fondo azul oscuro con estrellas",
+ "texto_en_pantalla_inicio": "TODO EL DINERO DEL MUNDO",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 4,
+ "promesa": "Explicar cuánto dinero existe realmente en el mundo y cómo se crea a través de la deuda bancaria",
+ "tema": "La creación del dinero y la deuda global",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Presentación de la esfera que representa todo el dinero del mundo",
+  "[00:01] Desglose del efectivo (billetes y monedas) como una pequeña fracción",
+  "[00:07] Revelación de que la mayor parte del dinero son números digitales en pantallas",
+  "[00:12] Explicación de cómo los bancos crean el dinero mediante préstamos",
+  "[00:16] Comparación con la deuda global total que supera los 365 billones",
+  "[00:22] Conclusión sobre la naturaleza del dinero y la deuda con remate humorístico"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "sorpresa",
+ "cierre": "remate humorístico con un personaje nube dorada y frase literal: Guárdalo para tu próximo préstamo.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música de fondo estilo misterio/tecnología y efectos de sonido digitales y de monedas",
+ "puntos_fuertes": [
+  "[00:00] Visualización impactante de la esfera dorada y verde que atrapa al instante",
+  "[00:06] Contraste claro y visual entre el efectivo y el dinero digital",
+  "[00:17] Animación de anillos de deuda que rodean la esfera haciendo tangible un concepto abstracto",
+  "[00:23] Personaje animado final que aporta toque de humor memorable"
+ ],
+ "puntos_debiles": [
+  "[00:11] Transición rápida entre conceptos monetarios complejos sin pausa para asimilar",
+  "[00:17] Las cifras en pantalla se acumulan muy rápido pudiendo saturar al espectador"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 3206,
+  "candidatesTokenCount": 821,
+  "totalTokenCount": 4027,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 2549
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

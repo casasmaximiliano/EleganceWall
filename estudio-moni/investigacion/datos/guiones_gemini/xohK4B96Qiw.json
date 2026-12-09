@@ -1,0 +1,47 @@
+{
+ "transcripcion": "[00:00] [Caminando por la acera de concreto y luego por el sendero pavimentado del parque mientras se ve el agua y aves.]",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador (caminando)",
+ "gancho_texto": "",
+ "gancho_visual": "caminando por la acera",
+ "texto_en_pantalla_inicio": "",
+ "tipo_gancho": "otro",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Ninguna",
+ "tema": "caminata en el parque",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] caminata por la acera",
+  "[00:06] caminata por sendero de parque con vista al agua",
+  "[03:19] encuentro con aves en el camino"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 0,
+ "emocion_dominante": "calma",
+ "cierre": "corte abrupto al terminar de caminar",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "ninguna, solo sonido ambiente",
+ "puntos_fuertes": [],
+ "puntos_debiles": [
+  "[00:00] No hay narración ni propósito claro en el video."
+ ],
+ "pais_o_acento": "neutral",
+ "_uso": {
+  "promptTokenCount": 20419,
+  "candidatesTokenCount": 374,
+  "totalTokenCount": 20793,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 19762
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

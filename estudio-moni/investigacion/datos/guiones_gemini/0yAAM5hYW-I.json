@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] ¿Cuánto vale este logo?",
+ "formato_visual": "mixto",
+ "personajes": "narrador anonimo",
+ "gancho_texto": "¿Cuánto vale este logo?",
+ "gancho_visual": "Mano pintando un boceto con un rotulador morado",
+ "texto_en_pantalla_inicio": "¿Cuánto vale este logo?",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Explorar el valor y branding del logotipo de Grand Theft Auto",
+ "tema": "Valor y branding del logotipo de Grand Theft Auto",
+ "categoria": "empresa_por_dentro",
+ "estructura": [
+  "[00:00] Presentación de la pregunta inicial con un rotulador",
+  "[00:02] Aplicación de color y revelado de capas",
+  "[00:15] Trazado de los elementos en negro",
+  "[00:21] Revelado final del logotipo Grand Theft Auto",
+  "[00:26] Pantalla final con branding de Cerebro Financiero"
+ ],
+ "cortes_por_10s": 12,
+ "ritmo_palabras_por_minuto": 20,
+ "emocion_dominante": "curiosidad",
+ "cierre": "loop y mensaje de marca con 'Una marca vale más que su producto.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Efectos de sonido de rotuladores y despegue de papel, música instrumental de fondo",
+ "puntos_fuertes": [
+  "[00:00] Pregunta inicial intrigante",
+  "[00:03] Transición visual satisfactoria al retirar el papel",
+  "[00:21] Revelación final clara y sorprendente de la marca"
+ ],
+ "puntos_debiles": [
+  "[00:15] Transición un poco larga en la sección de negro"
+ ],
+ "pais_o_acento": "neutral",
+ "_uso": {
+  "promptTokenCount": 3214,
+  "candidatesTokenCount": 503,
+  "totalTokenCount": 3717,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 2557
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

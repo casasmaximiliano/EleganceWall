@@ -1,0 +1,51 @@
+{
+ "transcripcion": "[00:00] (Sonido de juego de futbolín y gritos de animación)",
+ "formato_visual": "animacion_3d",
+ "personajes": "Cristiano Ronaldo y Lionel Messi",
+ "gancho_texto": "(Sonido de gol y grito)",
+ "gancho_visual": "Cristiano Ronaldo y Lionel Messi jugando al futbolín en un plano medio",
+ "texto_en_pantalla_inicio": "",
+ "tipo_gancho": "otro",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Ver a dos leyendas del fútbol compitiendo en una partida de futbolín",
+ "tema": "Fútbol y entretenimiento",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Partida de futbolín entre Cristiano Ronaldo y Lionel Messi",
+  "[00:05] Celebración de un gol por parte de Cristiano Ronaldo",
+  "[00:08] Primer plano de Cristiano Ronaldo celebrando emocionado"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 0,
+ "emocion_dominante": "sorpresa",
+ "cierre": "Corte abrupto tras la celebración de Cristiano Ronaldo",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Efectos de sonido de futbolín, golpes de pelota y gritos de celebración",
+ "puntos_fuertes": [
+  "[00:00] Aparición conjunta de dos grandes íconos del fútbol mundial",
+  "[00:05] Giro dinámico de cámara en el momento del gol",
+  "[00:08] Expresión facial muy detallada y expresiva de Cristiano Ronaldo"
+ ],
+ "puntos_debiles": [
+  "[00:09] El video termina muy rápido sin contexto ni desarrollo"
+ ],
+ "pais_o_acento": "neutral",
+ "_uso": {
+  "promptTokenCount": 1572,
+  "candidatesTokenCount": 474,
+  "totalTokenCount": 2046,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 915
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

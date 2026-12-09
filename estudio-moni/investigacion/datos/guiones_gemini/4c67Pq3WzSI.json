@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] Se vendieron 10.000 entradas para ver a la selección Argentina. [00:04] Diez mil, y la pregunta que se hacen todos es qué habría pasado si el partido se jugaba en el Monumental. [00:10] Vamos a los números, porque son durísimos. [00:13] Según informó el periodista Fede Cristofanelli, se vendieron solamente 10.000 entradas para Argentina - Uruguay. [00:19] En la cancha hubo poco más de 20.000 personas, así que el resto fueron entradas de protocolo. [00:25] Y hubo que inhabilitar cuatro sectores: la primera y la segunda bandeja de la tribuna sur, la tercera de la norte y la tercera de la platea lateral. [00:35] Tribunas enteras cerradas en un partido de la selección. [00:39] Mirá los precios: general 95.000 pesos, platea alta 140.000, platea baja 220.000, preferencial 290.000. [00:51] En un país con la situación económica que atraviesa Argentina. [00:55] Pero acá está el punto que casi nadie está discutiendo. [00:58] La Bombonera es una cancha con accesos complicados, en un barrio donde una familia con chicos la piensa dos veces antes de ir. [01:06] El Monumental tiene otra logística, otra capacidad y un entorno donde las familias van mucho más tranquilas. [01:13] Y justamente la AFA está sacando partidos del Monumental por su conflicto con River, con el Estadio Único de La Plata en obras para ser la nueva casa de la selección. [01:24] La pregunta queda picando: ¿fue solo el precio, fue la era post Messi o también fue la cancha elegida?",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "SE VENDIERON 10.000 ENTRADAS",
+ "gancho_visual": "Texto amarillo gigante en pantalla sobre fondo de futbolistas borrosos",
+ "texto_en_pantalla_inicio": "SE VENDIERON 10.000 ENTRADAS",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Explicar por qué solo se vendieron 10.000 entradas para la selección y el impacto de los precios y la elección del estadio",
+ "tema": "Precios de entradas de la selección argentina y elección de estadio",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Gancho con cifra de entradas vendidas",
+  "[00:04] Planteo de la duda sobre el estadio Monumental",
+  "[00:10] Datos de ventas y entradas de protocolo",
+  "[00:25] Inhabilitación de tribunas",
+  "[00:39] Desglose de precios por categoría",
+  "[00:51] Contexto económico y comparación de estadios (Bombonera vs Monumental)",
+  "[01:13] Conflicto AFA-River y cierre con pregunta final"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "sorpresa",
+ "cierre": "pregunta y frase literal final: ¿Fue solo el precio, fue la era post Messi o también fue la cancha elegida?",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "periodista Fede Cristofanelli",
+ "musica_y_sonido": "música de tensión, efectos de sonido de transición, voz en off masculina",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo con cifra llamativa",
+  "[00:10] Revelación del dato de que la mitad fueron protocolo [00:19]",
+  "[00:39] Desglose visual y rápido de los altísimos precios",
+  "[01:06] Comparación lógica y de seguridad entre estadios"
+ ],
+ "puntos_debiles": [
+  "[00:51] Transición rápida entre precios y situación macroeconómica",
+  "[01:13] Explicación algo compleja del conflicto AFA-River en poco tiempo"
+ ],
+ "pais_o_acento": "argentino",
+ "_uso": {
+  "promptTokenCount": 8857,
+  "candidatesTokenCount": 1086,
+  "totalTokenCount": 9943,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 8200
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

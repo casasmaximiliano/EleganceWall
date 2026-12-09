@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] Hace unos meses el Real Madrid estaba muerto, dos años sin títulos, un vestuario roto y un equipo partido en dos.\n[00:06] Hoy lleva ocho victorias seguidas, 24 goles, ganó en el Camp Nou y es el equipo menos goleado de la liga.\n[00:12] Y sabes qué es lo más loco? Mourinho no necesitó fichar a una estrella, lo hizo moviendo a unos cuantos jugadores de posición, y uno de ellos no quería jugar ahí.\n[00:20] Quédate hasta el final porque ese detalle lo cambia todo.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "Hace unos meses el Real Madrid estaba muerto, dos años sin títulos...",
+ "gancho_visual": "Imágenes de jugadores del Real Madrid celebrando mezcladas con texto en pantalla y efecto de cinta de video antigua",
+ "texto_en_pantalla_inicio": "hace unos meses",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Explicar cómo Mourinho revivió al Real Madrid cambiando de posición a los jugadores.",
+ "tema": "La resurrección táctica del Real Madrid bajo la dirección de Mourinho",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Situación crítica inicial del Real Madrid",
+  "[00:12] El giro táctico de Mourinho sin grandes fichajes",
+  "[00:24] Análisis de las estadísticas de Mbappé y la crisis previa",
+  "[00:50] La frase de Di Stéfano y el inicio del cambio",
+  "[01:17] El Real Madrid como segundo en la liga y su evolución",
+  "[02:35] El partido clave contra el Barcelona",
+  "[03:34] El rol de Arda Güler y la nueva estructura",
+  "[04:20] El papel clave de Valverde",
+  "[05:06] Conclusión sobre el nuevo modelo del equipo y pregunta final"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "sorpresa",
+ "cierre": "pregunta y frase literal final: '¿Te leo en los comentarios?'",
+ "pide_suscribirse_o_comentar": "Te leo en los comentarios.",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música épica de fondo y efectos de sonido de transición",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con una afirmación polémica sobre el Real Madrid",
+  "[00:12] Promesa clara de revelar el detalle que lo cambia todo",
+  "[00:24] Uso constante de datos y estadísticas para respaldar el relato"
+ ],
+ "puntos_debiles": [
+  "[00:35] Transición rápida entre muchos datos estadísticos seguidos",
+  "[01:12] Exceso de información visual en algunos momentos"
+ ],
+ "pais_o_acento": "español neutro",
+ "_uso": {
+  "promptTokenCount": 32413,
+  "candidatesTokenCount": 760,
+  "totalTokenCount": 33173,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 31756
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] En el colegio escribió que su sueño era ser millonario.\n[00:03] 10 años después todo su negocio cabía en un cajón.\n[00:06] Y cuando llegó su primera oportunidad de triunfar, tuvo que elegir: vender más o conservar su nombre.\n[00:12] Historia de Ralph Lauren.\n[00:14] Ralph Lauren nació en 1939 en el Bronx, en Nueva York.\n[00:18] El menor de cuatro hermanos, sus padres eran inmigrantes, su padre pintaba casas y desde muy joven a él le importaba cómo vestía.\n[00:26] A los 12 años, con lo que ganaba en un trabajo después del colegio, se compraba trajes elegantes y vendía a sus compañeros corbatas hechas por él mismo.\n[00:35] En 1957 terminó el colegio y en el anuario dejó escrita una sola palabra: millonario.\n[00:41] ¿Cómo pensaba lograrlo? Pronto estaré allí, nadie podrá detenerme.\n[00:47] No estudió moda, tomó clases nocturnas de negocios.\n[00:51] Cinco años después en 1962 entró al ejército durante 2 años y al salir empezó desde abajo: asistente de ventas en Brooks Brothers.\n[1:00] Pero vender la ropa de otros no era su sueño.\n[1:02] Dejó la tienda y pasó a vender corbatas.\n[1:05] Primero para Rivets y luego para Beau Brummel.\n[1:09] Y mientras vendía las corbatas de otros empezó a diseñar las suyas.\n[1:13] En esos años las corbatas eran estrechas y oscuras.\n[1:16] Él las quería anchas, de telas ricas y hechas a mano.\n[1:20] Cuentan que cuando lo propuso un jefe le respondió que el mundo no estaba listo.\n[1:24] ¿Se rindió? No.\n[1:26] Con unos 28 años convenció al presidente de Beau Brummel de que le dejara crear su propia línea.\n[1:32] La llamó Polo, por un deporte que nunca había jugado, pero el nombre sonaba a lo que él quería vender: elegancia.\n[1:40] ¿Su oficina? Un solo cajón en un showroom del Empire State Building.\n[1:44] Y las entregas a las tiendas las hacía él mismo.\n[1:48] Era 1967 y un cajón no es una empresa.\n[1:51] Pero entonces llegó la gran prueba: Bloomingdale's, una de las tiendas más importantes del país, quería sus corbatas.\n[1:59] Era su gran oportunidad.\n[2:01] Pero había una condición: quitar su nombre de la etiqueta, poner la marca de la tienda y hacer las corbatas un poco más estrechas.\n[2:07] Así funcionaba el negocio. ¿Aceptaría? Dijo que no.\n[2:11] Y se fue sin la venta que más necesitaba.\n[2:14] ¿Había cometido un error?\n[2:16] Otras tiendas como Neiman Marcus y Paul Stuart sí las compraron.\n[2:20] Y meses después Bloomingdale's volvió, esta vez con su nombre en la etiqueta.\n[2:26] En su primer año vendió unos $500,000 en corbatas.\n[2:30] En 1970 ganó el premio Coty por su ropa de hombre.\n[2:34] Un año después abrió una tienda en Rodeo Drive, la primera tienda independiente de un diseñador estadounidense.\n[2:42] Y en 1972 lanzó la prenda que lo haría famoso: una camisa de malla de algodón con un pequeño jugador de polo bordado en el pecho, en 24 colores.\n[2:51] El éxito fue tanto que las tiendas no lograban mantenerla en las estanterías y su nombre se hizo famoso.\n[2:56] ¿Qué historia te cuento la próxima vez?",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y personajes recreados por IA",
+ "gancho_texto": "En el colegio escribió que su sueño era ser millonario.",
+ "gancho_visual": "Imagen de un estudiante de época escribiendo en un anuario escolar.",
+ "texto_en_pantalla_inicio": "COLEGIO",
+ "tipo_gancho": "historia_personal",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Conocer la historia de cómo Ralph Lauren construyó su imperio desde un cajón.",
+ "tema": "La historia de éxito de Ralph Lauren",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Origen y sueño de ser millonario",
+  "[00:14] Infancia en el Bronx y primeros trabajos vendiendo corbatas",
+  "[00:35] Graduación y ambición",
+  "[00:47] Ejército y entrada en la industria textil",
+  "[01:05] Creación de su propio diseño de corbatas y negativa a Bloomingdale's",
+  "[02:22] Éxito masivo con Bloomingdale's y expansión",
+  "[02:41] Lanzamiento del icónico polo y consagración mundial"
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "aspiracion",
+ "cierre": "pregunta y remate, frase literal final: ¿Qué historia te cuento la próxima vez?",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Música inspiradora y cinematográfica, voz humana clara",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con el anuario escolar",
+  "[01:20] Conflicto clave con el jefe de la tienda",
+  "[02:01] Giro dramático al rechazar la oferta de Bloomingdale's",
+  "[02:42] Revelación del icónico polo"
+ ],
+ "puntos_debiles": [
+  "[00:47] Transición un poco rápida entre el ejército y su primer trabajo en ventas",
+  "[02:15] Ritmo muy acelerado en la resolución del conflicto principal"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 16946,
+  "candidatesTokenCount": 1545,
+  "totalTokenCount": 18491,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 16289
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

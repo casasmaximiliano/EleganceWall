@@ -1,0 +1,70 @@
+{
+ "transcripcion": "Hubo una Argentina donde los hombres salían a trabajar antes de que amaneciera, con las manos curtidas, los bolsillos casi vacíos y una sola preocupación: que nunca faltara un plato de comida en la mesa de sus hijos. Volvemos al puchero de espinazo y falda, al caracú untado en pan, que era el premio más disputado de la mesa, o al Rebiro. Y quédate, porque descubriremos una comida tan humilde que terminó dándole nombre a una huelga histórica en la Patagonia. Comencemos.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "Hubo una Argentina donde los hombres salían a trabajar antes de que amaneciera",
+ "gancho_visual": "Hombres tirando ceniza de una hormigonera en una obra de construcción.",
+ "texto_en_pantalla_inicio": "Argentina Vintage",
+ "tipo_gancho": "historia_personal",
+ "segundos_hasta_primer_dato": 15,
+ "promesa": "Descubrir la historia y origen de las comidas más humildes de la Argentina de antaño.",
+ "tema": "Historia de comidas humildes argentinas de antaño",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Introducción general",
+  "[00:37] Puchero de espinazo y falda",
+  "[02:24] Caracú untado en pan con sal",
+  "[03:40] Sopa de ajo con pan duro y huevo",
+  "[05:10] Busecca (mondongo con porotos)",
+  "[06:46] Hígado encebollado y milanesa de hígado",
+  "[08:13] Guiso de arroz con menudos de pollo",
+  "[09:38] Tortilla de acelga con los cabos",
+  "[11:01] Polenta con pajaritos",
+  "[12:26] La lata del frigorífico (picadillo y corned beef)",
+  "[14:01] Ternerita guisada de la fonda obrera",
+  "[15:41] El triperío que regalaba el matadero",
+  "[18:45] Galleta de campo con grasa",
+  "[20:19] Tortilla y papas al rescoldo",
+  "[21:51] Charqui y chatasca",
+  "[23:27] Chanfaina",
+  "[24:56] Mbaipy del peón correntino",
+  "[26:26] Reviro del mensú",
+  "[28:07] Escabeche de vizcacha",
+  "[29:41] Ñaco y mote"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "nostalgia",
+ "cierre": "CTA suscribirse y frase literal final: 'Y si querés seguir viajando a esa Argentina de antes, hacé clic en el video que te aparece en pantalla, porque ahí te espera otra historia que seguro también viviste.'",
+ "pide_suscribirse_o_comentar": "Suscribite al canal y activá la campanita para no perderte ninguna.",
+ "fuentes_mencionadas": "censos nacionales, cronistas gastronómicos, Jorge Luis Borges, diarios de época",
+ "musica_y_sonido": "música instrumental nostálgica y efectos de sonido de época",
+ "puntos_fuertes": [
+  "[00:00] Gancho emocional potente sobre la clase trabajadora de antaño.",
+  "[02:24] Revelación curiosa sobre el caracú como premio mayor en las familias.",
+  "[12:26] Conexión histórica y nostálgica con las latas de frigorífico clásicas.",
+  "[21:51] Explicación del origen cultural e histórico del charqui."
+ ],
+ "puntos_debiles": [
+  "[05:10] Transición muy rápida entre recetas sin profundizar demasiado en ninguna.",
+  "[15:41] Descripción de vísceras puede generar rechazo en algunos espectadores."
+ ],
+ "pais_o_acento": "argentino",
+ "_uso": {
+  "promptTokenCount": 173019,
+  "candidatesTokenCount": 1024,
+  "totalTokenCount": 174043,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 172362
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

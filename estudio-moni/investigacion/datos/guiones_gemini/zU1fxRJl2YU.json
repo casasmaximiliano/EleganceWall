@@ -1,0 +1,52 @@
+{
+ "transcripcion": "[00:00] Estos son los accesorios más inútiles del fútbol. [00:02] El primero es el vendaje neuromuscular. [00:04] Estas son las famosas tiras azules que los jugadores se pegan por todas las piernas, incluso cuando no están lesionados, porque supuestamente relajan el músculo. [00:11] Sin embargo, los estudios todavía no se ponen de acuerdo sobre su eficacia. [00:15] Otro artículo que es completamente inútil son las tiras nasales. [00:17] Se hicieron virales porque prometían ayudarte a respirar mejor y cansarte menos, pero los científicos han demostrado que no aportan ninguna mejora significativa. [00:25] Pero el accesorio más inútil de todos son las bragas o cuellos térmicos. [00:27] Hace unos años, muchas estrellas de la Premier League solían saltar al campo con el cuello cubierto, pero la FIFA los tuvo que prohibir porque si un jugador te jalaba del cuello, podías asfixiarte.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y clips de futbolistas",
+ "gancho_texto": "Estos son los accesorios más inútiles del fútbol.",
+ "gancho_visual": "Portero festejando en cancha con ropa llamativa y texto en pantalla",
+ "texto_en_pantalla_inicio": "ESTOS SON LOS ACCESORIOS MÁS INÚTILES",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 2,
+ "promesa": "Mostrar cuáles son los accesorios más inútiles del fútbol y por qué no sirven.",
+ "tema": "Accesorios inútiles en el fútbol",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Presentación de la lista de accesorios inútiles",
+  "[00:02] Primer accesorio: Vendaje neuromuscular",
+  "[00:15] Segundo accesorio: Tiras nasales",
+  "[00:25] Tercer accesorio: Bragas o cuellos térmicos"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate explicando el peligro de los cuellos térmicos y frase final: podías asfixiarte.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "científicos y la FIFA",
+ "musica_y_sonido": "música de fondo enérgica, voz en off masculina",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo y provocador",
+  "[00:02] Uso constante de ejemplos visuales rápidos",
+  "[00:25] Conclusión impactante sobre la prohibición de la FIFA"
+ ],
+ "puntos_debiles": [
+  "[00:11] Explicación muy breve sobre los estudios científicos sin mostrar datos duros"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 3931,
+  "candidatesTokenCount": 749,
+  "totalTokenCount": 4680,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 3274
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

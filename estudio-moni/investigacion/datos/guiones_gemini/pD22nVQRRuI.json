@@ -1,0 +1,91 @@
+{
+ "transcripcion": "[00:00] Alguna vez soñaste con vivir en la Edad Media? [00:05] Noches de armadura brillante, [00:07] castillos majestuosos, [00:08] tal vez una época más sencilla? [00:10] Bueno, [00:10] olvídate de esas ideas románticas ahora mismo, [00:15] porque estamos a punto de quitarte la alfombra de bienvenida medieval de golpe. [00:19] Hemos desenterrado 33 realidades cotidianas de esa era tan extrañas, [00:26] tan increíblemente antihigiénicas y tan profundamente raras, [00:32] que vas a besar tu baño y tu router Wi-Fi con una gratitud renovada. [00:35] Prepárate para un viaje histórico al verdaderamente absurdo. [00:43] Primero en nuestra lista de “no podrías inventártelo”, [00:46] tenemos una historia que es la cereza del pastel de la locura medieval.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador y personajes medievales ilustrados",
+ "gancho_texto": "Alguna vez soñaste con vivir en la Edad Media?",
+ "gancho_visual": "Castillo medieval de noche con caballeros y luna creciente",
+ "texto_en_pantalla_inicio": "Edad Media",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 19,
+ "promesa": "Revelar 33 realidades extrañas, antihigiénicas y raras de la Edad Media para valorar el presente.",
+ "tema": "Realidades cotidianas e insólitas de la Edad Media",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Introducción a la Edad Media idealizada vs. realidad",
+  "[00:19] Presentación de las 33 realidades extrañas",
+  "[00:34] Historia 1: El pastel de la locura medieval",
+  "[01:12] El derrumbe del piso noble y el pozo negro",
+  "[02:27] Remedios populares bizarros y sapos",
+  "[03:42] Entretenimiento medieval: ejecuciones públicas",
+  "[04:58] Juicios a animales (cerdos, cucarachas)",
+  "[06:13] La orina como herramienta multiuso",
+  "[07:53] El guardarropa y las letrinas medievales",
+  "[09:33] Hábitos de higiene y baños infrecuentes",
+  "[11:14] El uso de pomanders y perfumes en mercados",
+  "[11:39] Cuidado dental medieval",
+  "[12:04] Patronos santos para dolores dentales",
+  "[12:53] Banquetes medievales y el trench",
+  "[14:09] El agua y los ríos como alcantarillas",
+  "[15:24] Especias caras y estatus",
+  "[15:49] Disfrazar el sabor de la carne pasada",
+  "[16:40] El ayuno y el estatus del castor",
+  "[17:55] Cirujanos barberos y la sangría",
+  "[20:25] Curas milagrosas y polvo de momia",
+  "[21:15] Modales en la mesa y groserías aceptadas",
+  "[22:30] El limpiador nocturno y sus tareas",
+  "[23:46] Juicios y ordalías sin pruebas modernas",
+  "[25:01] Zapatos de punta larga y su impacto",
+  "[26:16] Sombreros Hennin y arquitectura medieval",
+  "[27:31] Matrimonios por conveniencia y estrategia",
+  "[28:46] Dormir en familia y compartir camas",
+  "[30:02] Viviendas campesinas, humo y chimeneas",
+  "[30:52] Falta de privacidad en pueblos medievales",
+  "[32:07] La teoría de los cuatro humores en medicina",
+  "[33:22] Fútbol medieval: caos y violencia",
+  "[34:37] El bufón de la corte y su licencia para burlarse",
+  "[36:18] Bestiarios medievales y monstruos reales",
+  "[37:08] Santos patronos específicos para todo",
+  "[38:18] Leyes suntuarias y clases sociales",
+  "[39:38] Leyes sobre canciones y armas",
+  "[40:03] Arquería y pasatiempos regulados",
+  "[40:52] Festivales y entretenimiento rústico",
+  "[41:18] Juegos de azar, dados y chismes",
+  "[42:09] Conclusión: por qué agradecer la vida moderna"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 135,
+ "emocion_dominante": "sorpresa",
+ "cierre": "pregunta y reflexión sobre la norma medieval en el baño actual, frase literal final: '¡Síiam!'",
+ "pide_suscribirse_o_comentar": "suscríbete para más verdades increíbles",
+ "fuentes_mencionadas": "reportes históricos y bestiarios medievales",
+ "musica_y_sonido": "música de época sutil y efectos de sonido medievales",
+ "puntos_fuertes": [
+  "[00:19] Promesa clara de 33 datos impactantes",
+  "[01:12] Transición dramática con animación de caída",
+  "[06:13] Revelación sorprendente sobre el uso de la orina",
+  "[15:49] Datos curiosos sobre la comida y el almacenamiento"
+ ],
+ "puntos_debiles": [
+  "[05:30] La sección de juicios a animales se alarga un poco",
+  "[18:00] Descripción repetitiva de prácticas médicas de barberos",
+  "[28:46] Explicación extensa sobre arreglos de camas y convivencia"
+ ],
+ "pais_o_acento": "español neutro / latino",
+ "_uso": {
+  "promptTokenCount": 235343,
+  "candidatesTokenCount": 1510,
+  "totalTokenCount": 236853,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 234686
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

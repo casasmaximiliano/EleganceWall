@@ -1,0 +1,53 @@
+{
+ "transcripcion": "[00:00] El pequeño país de Vietnam ganó la guerra contra Estados Unidos. [00:01] Ahora bien, Estados Unidos tenía más tropas, más potencia de fuego y más tecnología de la que Vietnam jamás podría igualar. [00:10] ¿Cómo lo lograron? [00:11] Pues bien, utilizaron su densa selva como cobertura, moviéndose a través de sistemas de túneles que se extendían kilómetros bajo tierra, colocaron trampas explosivas a lo largo de los caminos y emboscaron patrullas antes de desaparecer de nuevo en la selva. [00:23] Cuando los estadounidenses bombardeaban desde el aire, el Viet Cong se adentraba más en el bosque, como ven, las tácticas estadounidenses estaban diseñadas para una guerra abierta, no para un enemigo escondido en la selva. [00:34] Vietnam del Norte ganó luchando con inteligencia, no con superioridad numérica.",
+ "formato_visual": "animacion_3d",
+ "personajes": "narrador",
+ "gancho_texto": "El pequeño país de Vietnam ganó la guerra contra Estados Unidos.",
+ "gancho_visual": "Soldado vietnamita en la selva con fusil.",
+ "texto_en_pantalla_inicio": "PEQUEÑO",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Explicar cómo un ejército inferior numéricamente derrotó a una superpotencia militar.",
+ "tema": "Estrategia militar histórica y asimetría de poder",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Presentación de la premisa de la guerra de Vietnam",
+  "[00:02] Comparación de recursos entre Estados Unidos y Vietnam",
+  "[00:10] Explicación de tácticas de guerrilla y uso del terreno",
+  "[00:24] Análisis de la respuesta estadounidense y superioridad táctica",
+  "[00:34] Conclusión sobre la victoria basada en inteligencia"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate final, frase literal: Vietnam del Norte ganó luchando con inteligencia, no con superioridad numérica.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz sintética clara y música épica de fondo",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con paradoja histórica",
+  "[00:10] Ritmo visual rápido con animaciones 3D de apoyo",
+  "[00:24] Explicación clara de la asimetría táctica"
+ ],
+ "puntos_debiles": [
+  "[00:34] Cierre algo abrupto sin llamada a la acción clara"
+ ],
+ "pais_o_acento": "latino_neutro",
+ "_uso": {
+  "promptTokenCount": 4129,
+  "candidatesTokenCount": 727,
+  "totalTokenCount": 4856,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 3472
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

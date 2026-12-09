@@ -1,0 +1,52 @@
+{
+ "transcripcion": "[00:00] Tino, como que la mejor venganza es que te vean siendo feliz, mientras ellos tapan el vacío con personas que no le dan la mitad de lo que vos le dabas. [00:09] Quizás es una realidad, acaba de tirar un pacto. [00:11] La mejor venganza que podés hacerlo a una persona que te hizo algún daño en tu vida, es siendo más feliz, siendo más próspero, siendo más abundante, [00:18] y que ellos traten de completar ese vacío que ahora tienen por no tenerte, [00:22] con personas que no le dan ni la mitad de lo que vos les dabas. [00:26] Uno dice, \"No, pero yo le voy a hacer este daño y me hizo daño\". [00:30] Quédate tranquilo, no inviertas tiempo ahí, enfócate en vos mismo, hacé más dinero, crecé más, sé más abundante, [00:37] y te prometo que esa persona que te hizo daño, el daño más grande que puede llegar a tener, [00:41] es que a vos no te afecte eso y a vos te vez mejor todavía.",
+ "formato_visual": "entrevista_calle",
+ "personajes": "entrevistador y entrevistado (hombre en silla)",
+ "gancho_texto": "Esta es la mejor venganza que podés hacer 💀",
+ "gancho_visual": "Hombre hablando a cámara con subtítulos grandes en pantalla",
+ "texto_en_pantalla_inicio": "Esta es la mejor venganza que podés hacer 💀",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Descubrir cuál es la mejor venganza contra alguien que te hizo daño",
+ "tema": "Venganza personal y crecimiento propio frente al daño",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Introducción a la idea de la venganza a través de la felicidad propia.",
+  "[00:11] Desarrollo del concepto de prosperar y dejar atrás el rencor.",
+  "[00:27] Consejo final de enfoque personal y superación."
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "aspiracion",
+ "cierre": "remate y frase literal final: \"y a vos te vez mejor todavía.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con efecto de sonido de calavera/impacto",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual con emoji de calavera que genera intriga inmediata",
+  "[00:11] Cambio de postura y énfasis gestual al explicar la idea principal",
+  "[00:30] Consejo directo y accionable sobre dónde poner la energía"
+ ],
+ "puntos_debiles": [
+  "[00:00] Audio inicial ligeramente montado con otra voz superpuesta",
+  "[00:25] Transición de audio con efecto estridente que puede resultar molesta"
+ ],
+ "pais_o_acento": "argentino",
+ "_uso": {
+  "promptTokenCount": 4654,
+  "candidatesTokenCount": 791,
+  "totalTokenCount": 5445,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 3997
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

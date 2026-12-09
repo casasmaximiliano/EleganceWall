@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] Mauro Icardi está libre y quiere jugar en River.\n[00:02] Es la versión que acaba de sacudir el mercado.\n[00:05] La dio Yaca en Picado TV.\n[00:07] El delantero rosarino tendría el deseo de vestir la camiseta del Millonario y la situación contractual lo hace posible.\n[00:14] Está sin equipo desde que se le venció el contrato con el Galatasaray el 30 de junio.\n[00:19] Puede negociar con cualquier club sin pagarle un peso a nadie.\n[00:23] Goleador del Inter, del PSG y del propio Galatasaray, uno de los nueves argentinos más reconocidos de los últimos 15 años.\n[00:32] Pero hay que ser claro: no hay ninguna operación confirmada.\n[00:36] Es un deseo, no un acuerdo.\n[00:38] Y hay algo más: cada vez que apareció este rumor, los dos lados lo negaron.\n[00:43] El presidente de River dijo que Icardi no era un nombre del que hubieran hablado, y su representante aseguró que jugar en Argentina no le interesa.\n[00:51] Y el contexto alrededor suyo es complicado.\n[00:54] Volvió al centro de la escena por el conflicto judicial con su expareja, Wanda Nara, que lo denunció por presuntas lesiones contra una de las hijas que tienen en común.\n[01:05] La justicia dispuso una medida cautelar que restringe el contacto durante 45 días.\n[01:11] Icardi negó las acusaciones a través de sus abogados.\n[01:14] Sostuvieron que nunca agreidió a su hija y que el informe médico no constató lesiones visibles.\n[01:20] La investigación sigue abierta, todo es presunto.\n[01:24] Mientras tanto, River define entrenador, depende del clausura para entrar a la Libertadores, y aparece este nombre.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "Mauro Icardi está libre y quiere jugar en River.",
+ "gancho_visual": "Imagen en blanco y negro de Mauro Icardi con el texto de su nombre en pantalla.",
+ "texto_en_pantalla_inicio": "Mauro Icardi",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 14,
+ "promesa": "Explicar la situación contractual de Mauro Icardi y si hay posibilidades reales de que juegue en River Plate.",
+ "tema": "Situación contractual de Mauro Icardi y rumores de fichaje por River Plate",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Rumor de fichaje de Icardi a River",
+  "[00:14] Situación contractual como agente libre",
+  "[00:32] Desmentidos oficiales de ambas partes",
+  "[00:54] Contexto judicial y legal",
+  "[01:24] Situación actual de River Plate"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "curiosidad",
+ "cierre": "Termina con un corte abrupto y frase literal final: 'y aparece este nombre.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Picado TV, Yaca",
+ "musica_y_sonido": "Música de fondo enérgica, voz en off masculina",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con un nombre de peso en el fútbol argentino",
+  "[00:14] Dato económico clave sobre la libertad de pase a coste cero",
+  "[00:54] Giro hacia el conflicto judicial que añade tensión a la narrativa"
+ ],
+ "puntos_debiles": [
+  "[00:32] Demora excesiva en aclarar que es solo un rumor",
+  "[00:54] Inclusión de un tema personal judicial que puede desviar el foco del contenido deportivo"
+ ],
+ "pais_o_acento": "Argentina",
+ "_uso": {
+  "promptTokenCount": 8953,
+  "candidatesTokenCount": 1012,
+  "totalTokenCount": 9965,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 8296
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

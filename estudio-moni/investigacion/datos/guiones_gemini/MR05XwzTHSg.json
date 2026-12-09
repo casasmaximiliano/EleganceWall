@@ -1,0 +1,60 @@
+{
+ "transcripcion": "[00:00] El 4x1000 es uno de esos impuestos que Colombia nunca logró quitar, o más bien, nunca quiso quitar realmente. [00:07] Inicialmente se propuso como una medida temporal y que solo duraría un año, pero casi tres décadas después nos los siguen cobrando, a pesar de que muchos gobiernos han prometido desmontarlo. [00:19] Y se habla el tema una y otra vez, especialmente en discursos políticos cada vez que se acercan elecciones, pero la cosa sigue igual. [00:27] Todos los días se acumulan millones y millones con este impuesto y muchas personas están pagando más de lo que deberían. [00:36] El problema es que hay gente que realmente no lo entiende bien, así que en este video vamos a ver exactamente cómo entenderlo, cómo funciona, cuándo te lo cobran, cuándo no te lo deberían cobrar y hasta cómo recuperar una parte de lo que ya pagaste en 4x1000.",
+ "formato_visual": "mixto",
+ "personajes": "narrador (presentador con barba y calvo), personajes animados 3D, material de stock (dinero, gráficos, personas trabajando)",
+ "gancho_texto": "El 4x1000 es uno de esos impuestos que Colombia nunca logró quitar, o más bien, nunca quiso quitar realmente.",
+ "gancho_visual": "Primer plano del presentador con un gráfico gigante flotando detrás que dice '4x1000' y billetes apilados con un elefante decorativo.",
+ "texto_en_pantalla_inicio": "4x1000",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 7,
+ "promesa": "Entender cómo funciona el 4x1000, cuándo te lo cobran y cómo recuperar parte de lo que ya pagaste.",
+ "tema": "El impuesto del 4x1000 en Colombia (GMF)",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Presentación del problema del 4x1000 y su permanencia",
+  "[00:59] ¿Qué es el 4x1000 y por qué continúa?",
+  "[03:51] Significado exacto, cálculo y ejemplos del 4x1000",
+  "[04:22] Cuándo se cobra el 4x1000 (movimientos de salida)",
+  "[05:25] Excepciones y cuentas exentas hasta 350 UVT",
+  "[07:10] Depósitos de bajo monto (Nequi, Daviplata) y sus topes",
+  "[07:35] Otras transacciones exentas y el truco de fechas",
+  "[08:14] Cómo deducir el 50% del 4x1000 en la declaración de renta",
+  "[08:53] Debate político eterno y por qué la gente se queja sin actuar",
+  "[10:52] Recomendación del curso intensivo y plantillas de inversión",
+  "[11:48] Llamado a la acción para unirse a la comunidad de Telegram"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "indignacion",
+ "cierre": "CTA suscribirse, pregunta y remate: 'Míralo y pues nos vemos adentro. Te agradezco mucho por haber visto este video, nos vemos en la próxima. Te mando un fuerte abrazo.'",
+ "pide_suscribirse_o_comentar": "Te voy a dejar un enlace en la descripción y en los comentarios para que le eches un vistazo sin ningún compromiso...",
+ "fuentes_mencionadas": "Ninguna fuente externa específica mencionada, se basa en la normativa fiscal colombiana (DIAN, UVT).",
+ "musica_y_sonido": "Música de fondo corporativa/dinámica alegre, efectos de sonido de dinero y transiciones digitales, voz humana nítida.",
+ "puntos_fuertes": [
+  "[03:51] Explicación muy clara y sencilla del cálculo matemático del 4x1000",
+  "[05:25] Datos concretos sobre las cuentas exentas (UVT y cifras en pesos)",
+  "[08:14] Revelación de un beneficio fiscal poco conocido (deducir el 50% en renta)"
+ ],
+ "puntos_debiles": [
+  "[01:11] Introducción histórica un poco extensa antes de entrar en materia práctica",
+  "[06:26] Sección sobre cuentas de alta rentabilidad algo repetitiva en los ejemplos"
+ ],
+ "pais_o_acento": "Colombiano",
+ "_uso": {
+  "promptTokenCount": 68275,
+  "candidatesTokenCount": 1119,
+  "totalTokenCount": 69394,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 67618
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

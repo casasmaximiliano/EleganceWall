@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] Aquí está la intervención de Jesús Owono que, lamentablemente, precedió a la trágica muerte de Jesús de Miguel. [00:06] Anoche, durante el partido entre el FC Andorra y el Tenerife, ocurrió una escena dramática. [00:10] Cuando el Tenerife inició un contraataque, el portero del Andorra, Owono, salió de su área para intentar recuperar el balón y detener la jugada. [00:16] En su intervención, su rodilla golpeó violentamente el pecho de Jesús de Miguel. [00:20] El delantero cayó inmediatamente al suelo y perdió el conocimiento ante la mirada de sus compañeros y rivales. [00:25] Los servicios médicos acudieron rápidamente para atenderlo y trasladarlo de urgencia al hospital. [00:30] Durante el trayecto en ambulancia, sufrió una parada cardiorrespiratoria, pero los médicos consiguieron reanimarlo. [00:35] Posteriormente, fue ingresado en cuidados intensivos en estado crítico. [00:38] A pesar de los esfuerzos médicos, su estado neurológico siguió empeorando. [00:41] Finalmente, este martes por la mañana, el Tenerife anunció oficialmente su fallecimiento. [00:46] Una tragedia que ha conmocionado al mundo del fútbol y que también supone un duro golpe para Jesús Owono, el portero implicado en esta acción accidental.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "Aquí está la intervención de Jesús Owono que, lamentablemente...",
+ "gancho_visual": "Primer plano de jugada de fútbol con círculo rojo destacando al jugador",
+ "texto_en_pantalla_inicio": "ESTÁ",
+ "tipo_gancho": "consecuencia_dolorosa",
+ "segundos_hasta_primer_dato": 1,
+ "promesa": "Explicar cómo una jugada en un partido de fútbol derivó en la trágica muerte de un jugador.",
+ "tema": "Trágico accidente en partido de fútbol",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Presentación de la jugada y el incidente",
+  "[00:06] Contexto del partido FC Andorra vs Tenerife",
+  "[00:16] Detalle del impacto de la rodilla en el pecho",
+  "[00:25] Asistencia médica en campo y traslado",
+  "[00:30] Parada cardiorrespiratoria en la ambulancia",
+  "[00:35] Ingreso en UCI y empeoramiento neurológico",
+  "[00:41] Anuncio oficial del fallecimiento y repercusión"
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "sorpresa",
+ "cierre": "Corte abrupto tras mostrar la reacción de los compañeros y rivales en el campo.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "FC Andorra, Tenerife, Sky Sports",
+ "musica_y_sonido": "Música dramática de fondo, voz en off masculina",
+ "puntos_fuertes": [
+  "[00:00] Impacto visual inicial con anotaciones gráficas",
+  "[00:16] Zoom y gráficos en 3D simulando el impacto",
+  "[00:30] Secuencia rápida de la ambulancia y atención médica"
+ ],
+ "puntos_debiles": [
+  "[00:22] Transición con fotos en blanco y negro algo genérica",
+  "[00:35] Inclusión de presentadora de televisión que rompe un poco el ritmo del video"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 6295,
+  "candidatesTokenCount": 905,
+  "totalTokenCount": 7200,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5638
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

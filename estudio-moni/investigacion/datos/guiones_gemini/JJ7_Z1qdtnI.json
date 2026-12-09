@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] ¿Estás en tus 40s y sientes que ya es muy tarde para empezar a planear tu retiro? [00:03] La verdad es que no lo es. [00:05] A tus 40s todavía tienes 20, 25 años más para empezar a planear tu retiro. [00:10] Y esto, aunque parezca poco, la verdad es mucho tiempo para el interés compuesto. [00:13] Obviamente nuestra palanca principal a los 40 años es el porcentaje. [00:17] Tal vez a los 20 años alcanzaba con que todos los meses ahorrara el 10% de tu sueldo. [00:22] A los 40 ya no, en algunos casos necesitamos 20 o incluso 25%. [00:26] Duele hoy, pero lo vas a agradecer mañana. [00:28] La palanca dos es obviamente retirarte a los 65 en vez de los 60 años. [00:32] Eso nos va a dar 5 años más de ahorro, 5 años menos de gastos y 5 años más de interés compuesto. [00:37] Y otra de las super buenas palancas que puedes tener es la deducción. [00:41] Cuando estás en tus 40s normalmente ya estás ganando mucho más que lo que ganabas cuando estabas en tus 20s. [00:46] Esto significa que también estás pagando más impuestos. [00:48] Y esto significa que puedes recuperar todavía más impuestos a través de planes personales de retiro, cuentas personales especiales para el ahorro y demás instrumentos que puedes ocupar para empezar a planear tu retiro desde ya. [00:59] Obviamente que sean instrumentos que no se coman tus rendimientos con comisiones, como los de las aseguradoras. [01:03] Así que si estás en tus cuarentas todavía no es tarde, [01:07] pero va a ser tarde si sigues esperando.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador",
+ "gancho_texto": "¿Estás en tus 40s y sientes que ya es muy tarde para empezar a planear tu retiro?",
+ "gancho_visual": "Primer plano del narrador hablando a la cámara con texto en pantalla",
+ "texto_en_pantalla_inicio": "RETIRO EN TUS 40s TIENES 3 PALANCAS",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Mostrar 3 palancas financieras para planear el retiro correctamente a los 40 años.",
+ "tema": "Planificación del retiro a los 40 años",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Pregunta inicial sobre el retiro a los 40s y respuesta negando que sea tarde.",
+  "[00:05] Explicación del tiempo disponible y el poder del interés compuesto.",
+  "[00:13] Presentación de la palanca 1: El porcentaje de ahorro.",
+  "[00:28] Presentación de la palanca 2: Retirarse a los 65 años.",
+  "[00:38] Presentación de la palanca 3: Deducción de impuestos y PPRs.",
+  "[00:59] Advertencia sobre comisiones en instrumentos financieros.",
+  "[01:04] Conclusión y llamado a la acción temporal."
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "aspiracion",
+ "cierre": "remiro y frase literal final: pero va a ser tarde si sigues esperando.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "ninguna",
+ "musica_y_sonido": "voz humana con efectos de sonido de interfaz",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo abordando una duda común sobre la edad.",
+  "[00:13] Estructura visual numerada de las tres palancas financieras.",
+  "[00:41] Conexión lógica entre mayores ingresos y mayores deducciones fiscales."
+ ],
+ "puntos_debiles": [
+  "[00:59] Transición rápida entre deducciones y comisiones que puede saturar al espectador.",
+  "[01:04] Falta de un llamado a la acción claro de suscripción."
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 6859,
+  "candidatesTokenCount": 1090,
+  "totalTokenCount": 7949,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 6202
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

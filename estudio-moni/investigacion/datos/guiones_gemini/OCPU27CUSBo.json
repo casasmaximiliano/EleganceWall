@@ -1,0 +1,61 @@
+{
+ "transcripcion": "[00:00] ¿Es realmente Estados Unidos el mejor país para tener constituida tu empresa?\n[00:04] ¿Qué beneficios tiene tener una empresa en Estados Unidos?\n[00:06] ¿Vale la pena hacerlo?\n[00:08] ¿Qué impuestos se pueden ahorrar teniendo una empresa en Estados Unidos con respecto a tenerla acá en Argentina?\n[00:15] Bueno, muchas personas no saben que siendo argentinos pueden tener una empresa en Estados Unidos y obtener los beneficios de estar en el sistema de Estados Unidos.\n[00:24] ¿Cómo podemos hacer esto? Bueno, teniendo una LLC, que es una empresa constituida en Estados Unidos.\n[00:30] Y si vos sos argentino, podés tener tu empresa en Estados Unidos siendo no residente, o sea, no necesariamente tenés que vivir en Estados Unidos, de hecho es mejor, y ahora lo vamos a ver bien en detalle.\n[00:40] Pero hablemos un poco de qué es una LLC. Sus siglas son Limited Liability Company, sería como el equivalente acá de una SRL, o sea, una empresa acá en Argentina, pero realmente es mucho más sencilla de constituir y es mucho más económica de mantenerla.\n[00:55] Este tipo de empresas es de los más utilizados en Estados Unidos, y especialmente para pequeños negocios, emprendedores y personas que vendan por internet...\n\n[01:00] - Requisitos de creación: No requiere visa ni ciudadanía estadounidense, solo pasaporte vigente.\n[01:30] - Tiempos y beneficios bancarios: Creación en 7 días, apertura de cuenta bancaria asegurada hasta $250.000 USD y transferencias de bajo costo.\n[02:00] - Casos de uso ideales: Freelancers, consultores, agencias y creadores que facturan al exterior.\n[02:30] - Régimen tributario en EE. UU. para no residentes: Exención fiscal si no hay residencia ni empleados en EE. UU.\n[03:00] - Protección patrimonial: Separación del patrimonio personal y empresarial mediante la cuenta corporativa.\n[03:30] - Acceso a Stripe: Permite procesar tarjetas internacionales sin comisiones excesivas ni bloqueos locales.\n[04:00] - Obligaciones anuales: Declaraciones juradas informativas e importancia de evitar multas.\n[04:30] - Recomendación de gestión: Presentación del servicio Luhod para estructuración legal y contable.\n[05:00] - Llamado a agendar llamada con Luhod mediante código QR o enlace en comentarios.\n[05:30] - Comparativa fiscal detallada: LLC no residente frente a SRL en Argentina (costos, IVA, Ingresos Brutos, autónomos).\n[06:00] - Carga operativa: Complejidad contable de las SRL argentinas vs. simplicidad de la LLC.\n[06:30] - Dificultad de apertura de cuentas bancarias en el exterior para SRLs vs. LLCs.\n[07:00] - Privacidad y reporte automático de información: Sistema CRS 2.0.\n[07:30] - Excepción estadounidense: Ley FATCA vs. CRS 2.0 y el intercambio limitado de información.\n[08:00] - Privacidad en estados como Wyoming (anonimato de socios).\n[08:30] - Resumen de viabilidad: Cuándo NO conviene crear una LLC (negocios 100% locales en Argentina o cobros ocasionales).\n[09:00] - Cierre y recomendación final: Asesoría con Luhod, interacción y despedida.",
+ "formato_visual": "mixto",
+ "personajes": "narrador (presentador en cámara con micrófono de podcast)",
+ "gancho_texto": "¿Es realmente Estados Unidos el mejor país para tener constituida tu empresa?",
+ "gancho_visual": "Animación de mapa de América con la bandera de Estados Unidos superpuesta sobre el territorio norteamericano",
+ "texto_en_pantalla_inicio": "¿Es realmente",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 15,
+ "promesa": "Explicar ventajas, costos, beneficios impositivos y procedimiento para abrir una LLC en EE. UU. desde Argentina.",
+ "tema": "Creación y tributación de empresas LLC en Estados Unidos para no residentes",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Preguntas de enganche e introducción",
+  "[00:41] Placa: ¿Qué es una LLC? Explicación del concepto y requisitos",
+  "[01:24] Placa: ¿Cuánto tarda en crearse la LLC? Tiempos y beneficios bancarios",
+  "[01:59] Placa: ¿Por qué alguien querría tener una LLC? Perfil de usuarios y casos de uso",
+  "[02:35] Placa: ¿Las LLC pagan impuestos en EE.UU.? Régimen para no residentes",
+  "[03:49] Pasarela de pagos: Beneficio de Stripe para cobrar internacionalmente",
+  "[04:14] Placa: ¿Qué costos tiene una LLC? Mantenimiento y patrocinio de Luhod",
+  "[05:30] Placa: ¿Qué impuestos paga una LLC? Comparativa detallada entre LLC y SRL argentina",
+  "[06:53] Placa: La privacidad en las LLC. Análisis de CRS 2.0 vs. Ley FATCA",
+  "[08:13] Placa: ¿Para quién tiene sentido una LLC? Resumen final de conveniencia",
+  "[09:05] Llamado a la acción final y despedida"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate",
+ "pide_suscribirse_o_comentar": "Dejá tu comentario si querés que veamos un tema más en particular o bueno lo que sea.",
+ "fuentes_mencionadas": "Ley FATCA, CRS 2.0 (Common Reporting Standard), IRS / Registro estatal de Wyoming",
+ "musica_y_sonido": "Voz del presentador capturada con micrófono dinámico profesional, música electrónica/lo-fi suave de fondo y efectos pop/whoosh en transiciones.",
+ "puntos_fuertes": [
+  "00:00 - Secuencia rápida de preguntas clave que conecta de inmediato con los dolores e dudas financieras del espectador.",
+  "00:41 - Uso de placas tipográficas limpias que estructuran el video en capítulos claros e intuitivos.",
+  "04:51 - Integración fluida de la marca patrocinadora (Luhod) como solución práctica a las complicaciones burocráticas expuestas."
+ ],
+ "puntos_debiles": [
+  "05:30 - Tramo con alta densidad de términos tributarios (SRL, autónomos, IIBB, IVA) que puede resultar pesado para principiantes.",
+  "08:13 - Reiteración de argumentos sobre a quién conviene la LLC que ya se explicaron previamente en el minuto 02:00."
+ ],
+ "pais_o_acento": "Argentina",
+ "_uso": {
+  "promptTokenCount": 51803,
+  "candidatesTokenCount": 1707,
+  "totalTokenCount": 57092,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 51146
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "thoughtsTokenCount": 3582,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] Si te crecen dientes en el paladar, [00:01] podrías padecer una afección [00:02] poco común llamada hiperdontia. [00:04] Esta ocurre cuando el tejido encargado de formar los dientes se vuelve hiperactivo [00:07] y produce más piezas de lo normal. [00:10] En algunas personas estos dientes adicionales aparecen en lugares inesperados, [00:13] incluso en el paladar. [00:15] Su crecimiento puede causar dolor, [00:17] dificultar el habla, [00:18] alterar la mordida [00:19] o impedir que los demás dientes erupcionen correctamente. [00:23] Y, aunque parezca imposible, [00:24] algunos permanecen ocultos bajo las encías [00:27] hasta que una radiografía revela su presencia. [00:29] Para eliminarlos, un cirujano oral debe incidir el tejido y extraerlos cuidadosamente. [00:34] Pero los dientes no son lo único extraño que puede aparecer en el interior de la boca. [00:38] Si notas pequeñas bolitas blancas en el fondo de la garganta, [00:41] es probable que se trate de cálculos amigdalinos. [00:44] Se forman cuando restos de comida quedan atrapados en las cavidades de las amígdalas. [00:48] Con el tiempo, [00:50] esta mezcla se endurece, [00:51] empieza a desprender un olor muy desagradable [00:53] y puede provocar un mal aliento insoportable. [00:56] A veces se expulsan al toser o estornudar, [00:58] pero algunos crecen tanto que requieren ser extraídos manualmente por un médico.",
+ "formato_visual": "animacion_3d",
+ "personajes": "narrador omnisciente y animaciones 3D de anatomía bucal",
+ "gancho_texto": "Si te crecen dientes en el paladar...",
+ "gancho_visual": "Primer plano hiperrealista de una boca abierta mostrando dientes extras en el paladar",
+ "texto_en_pantalla_inicio": "crecen dientes en el paladar",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Explicar condiciones extrañas que pueden crecer en tu boca y cómo se tratan",
+ "tema": "anatomía y anomalías bucales",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Introducción a la hiperdontia",
+  "[00:11] Síntomas y problemas de los dientes extras",
+  "[00:22] Diagnóstico y extracción quirúrgica",
+  "[00:34] Transición a los cálculos amigdalinos",
+  "[00:44] Formación y consecuencias del mal aliento",
+  "[00:56] Métodos de eliminación"
+ ],
+ "cortes_por_10s": 6,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "sorpresa",
+ "cierre": "corte abrupto con la extracción manual por un médico",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "ninguna",
+ "musica_y_sonido": "música de fondo misteriosa y efectos de sonido foley de cirugías o boca",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual y auditivo impactante sobre dientes en el paladar",
+  "[00:15] Explicación de las consecuencias físicas de la condición",
+  "[00:34] Giro de guion inesperado hacia los cálculos amigdalinos"
+ ],
+ "puntos_debiles": [
+  "[00:23] Transición rápida entre la radiografía y los brackets sin mucha explicación",
+  "[00:54] Efecto visual exagerado con moscas que puede restar seriedad médica"
+ ],
+ "pais_o_acento": "latino_neutro",
+ "_uso": {
+  "promptTokenCount": 6391,
+  "candidatesTokenCount": 1005,
+  "totalTokenCount": 7396,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5734
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

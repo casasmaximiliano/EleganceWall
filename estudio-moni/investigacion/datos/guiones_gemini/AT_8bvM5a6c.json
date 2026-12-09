@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] EL MOMENTO MAS... [00:01] LOS DOS TREPAMOS... [00:02] POR EL TOBOGAN... [00:03] Y POR LOS... [00:04] ESCAPAMOS DE AQUELLA... [00:05] HORDA DE ZOMBIS... [00:06] PERO EL TOBOGAN LLEVABA MUCHO... [00:07] TIEMPO... [00:07] ABANDONADO... [00:08] ALGUNAS PARTES ESTABAN... [00:09] PODRIDAS Y CUBIERTAS... [00:10] DE MUSGO... [00:10] ASI QUE... [00:11] TUVIMOS QUE... [00:12] AVANZAR CON SUMO CUIDADO... [00:13] PARA NO CAER... [00:14] TRAS UN ESFUERZO... [00:15] ENORME... [00:15] POR FIN... [00:16] LLEGAMOS A LO MAS ALTO... [00:17] AHI ENCONTRAMOS... [00:18] UNA GRAN... [00:19] CANTIDAD DE SUMINISTROS Y... [00:20] UNA ATENTA... [00:21] AMETRALLADORA AUTOMATICA... [00:22] PERO JUSTO CUANDO... [00:23] ME ACERQUE A INSPECCIONARLA... [00:24] UN ZOMBI SALIO... [00:25] DE IMPROVISO DE SU ESCONDITE... [00:26] MI COMPAÑERO PERDIO... [00:27] EL EQUILIBRIO Y SE RESBALO... [00:28] CAYENDO POR EL... [00:29] TOBOGAN JUNTO CON EL ZOMBI... [00:30] CON EL MUERTO VIVIENTE ACERCANDOSE A... [00:31] TODA VELOCIDAD... [00:32] LEVANTE EL PIE PARA FRENARLO... [00:33] ENTONCES OTRO ZOMBI... [00:34] SE ABALANZO SOBRE MI... [00:35] ME AFERRE DESESPERADAMENTE... [00:36] A LA AMETRALLADORA... [00:37] PARA NO PRECIPITARME AL VACIO... [00:38] PERO APLIQUE DEMASIADA FUERZA... [00:39] Y EL CAÑON DEL ARMA SE DESPRENDIO Y CAYO... [00:40] POCO DESPUES VOLVIMOS... [00:41] A REUNIRNOS... [00:42] PERO LA SITUACION ERA MUCHO PEOR... [00:43] MILES Y MILES... [00:44] DE ZOMBIS SE LANZARON CONTRA NOSOTROS... [00:45] CON LA INTENCION DE ACABAR CON NUESTRA VIDA... [00:46] RECOGI EL CAÑON DEL SUELO... [00:47] ME ABALANCE SOBRE LOS ZOMBIS Y... [00:48] DERRIBE A UNO DE ELLOS... [00:49] DESPUES CORRIMOS DE... [00:50] VUELTA A LO ALTO DEL TOBOGAN... [00:51] Y ABRIMOS LAS CAJAS QUE QUEDABAN... [00:52] PARA NUESTRA SORPRESA... [00:53] DENTRO HABIA VALIOSOS EQUIPOS MEDICOS... [00:54] UN BIEN INDISPENSABLE... [00:55] EN ESTE MUNDO APOCALIPTICO... [00:56] A TODA PRISA... [00:57] METIMOS TODO EN LAS CAJAS... [00:58] PARA PODER LLEVARNOSLO",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "El momento más peligroso",
+ "gancho_visual": "Dos personas trepando por un tobogán en un parque acuático abandonado en blanco y negro",
+ "texto_en_pantalla_inicio": "EL MOMENTO MÁS",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Te mostraré cómo sobrevivimos a una horda de zombis en un parque acuático",
+ "tema": "Supervivencia y obtención de suministros médicos",
+ "categoria": "otro",
+ "estructura": [
+  "[00:00] Huida por el tobogán",
+  "[00:06] Ascenso a la zona alta",
+  "[00:22] Ataque sorpresa y caída del compañero",
+  "[00:35] Lucha contra los zombis",
+  "[00:52] Hallazgo de suministros médicos"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "miedo",
+ "cierre": "CTA suscribirse y frase final: PARA PODER LLEVARNOSLO",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con efectos de sonido de zombis y tensión",
+ "puntos_fuertes": [
+  "00:00 Inicio dramático en blanco y negro con acción intensa",
+  "00:23 Giro inesperado con la aparición del zombi y la caída",
+  "00:52 Descubrimiento del botín de suministros médicos"
+ ],
+ "puntos_debiles": [
+  "00:10 Ritmo algo pausado en la descripción del estado del tobogán",
+  "00:44 Escenas muy rápidas de zombis que pueden marear"
+ ],
+ "pais_o_acento": "español neutro",
+ "_uso": {
+  "promptTokenCount": 7019,
+  "candidatesTokenCount": 1490,
+  "totalTokenCount": 8509,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 6362
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

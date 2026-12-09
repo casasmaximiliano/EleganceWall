@@ -1,0 +1,54 @@
+{
+ "transcripcion": "[00:00] Y sabes qué es lo que más duele? [00:01] Que cuando los maridos están arriba, [00:03] porque a ti no te hablaron nunca del colegio del niño, [00:06] porque tú nunca tuviste que ir por un por un saco de tu tintorería, [00:09] porque tú nunca te preocupaste si había en el refrigerador comida, [00:13] para que tú llegues donde estás, [00:15] tuve que apoyarte yo. [00:16] Sí, es un trabajo compartido, [00:17] pero cuando ellos llegan arriba, [00:19] ay, no, es que mi esposa no hace nada. [00:21] Si a ti te hubieran llamado del colegio: [00:22] «El niño se rompió el hocico, la trompa y está sangrando», [00:27] ¿tú hubieras podido ir? [00:28] No, pero yo sí. [00:30] Si el niño hubiera tenido un examen, [00:31] ¿tú lo hubieras podido llevar a las clases extracurriculares? [00:35] Es decir, [00:36] para que tú subas, [00:37] las amas de casa somos como un grupo muy grande, vulnerable, [00:43] que van empujando, [00:43] pero es tan oscuro que no te ves, [00:45] porque como tú no traes, [00:47] cuando los maridos llegan, [00:48] traen el billete, [00:49] se ve, es tangible. [00:51] Pero tú, yo ya planché, ya lavé, hice las camas, sacudí, trapeé, no se ve. [00:56] Pero si yo te lo cobrara, [00:57] no te alcanzaría con lo que traes.",
+ "formato_visual": "entrevista_calle",
+ "personajes": "dos mujeres conversando en un podcast",
+ "gancho_texto": "Y sabes qué es lo que más duele?",
+ "gancho_visual": "Primer plano de una mujer hablando con un micrófono de estudio y subtítulos grandes",
+ "texto_en_pantalla_inicio": "CÓMO AMA DE CASA, SI TE COBRARA TODO LO QUE HAGO, NO TE ALCANZARÍA",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 56,
+ "promesa": "Demostrar el valor económico real y oculto del trabajo doméstico no remunerado",
+ "tema": "Valoración económica del trabajo doméstico de las amas de casa",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Planteamiento del dolor y contraste de roles en la pareja",
+  "[00:16] Exposición de la carga mental y logística invisible",
+  "[00:36] Metáfora del grupo vulnerable y el dinero tangible vs. intangible",
+  "[00:56] Conclusión contundente sobre el costo de cobrar el trabajo doméstico"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "indignacion",
+ "cierre": "remate y frase literal final: \"no te alcanzaría con lo que traes.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana con micrófono profesional en estudio y subtítulos dinámicos",
+ "puntos_fuertes": [
+  "[00:00] Pregunta inicial intrigante sobre lo que más duele",
+  "[00:22] Ejemplo visceral y cotidiano del accidente del hijo",
+  "[00:51] Contraste claro entre lo tangible (dinero) y lo intangible (labores del hogar)",
+  "[00:56] Remate fuerte con la frase principal del video"
+ ],
+ "puntos_debiles": [
+  "[00:17] Breve interrupción que resta un poco de ritmo a la oradora principal",
+  "[00:39] Analogía un poco abstracta sobre el grupo vulnerable"
+ ],
+ "pais_o_acento": "mexicano",
+ "_uso": {
+  "promptTokenCount": 6112,
+  "candidatesTokenCount": 1057,
+  "totalTokenCount": 7169,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5455
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

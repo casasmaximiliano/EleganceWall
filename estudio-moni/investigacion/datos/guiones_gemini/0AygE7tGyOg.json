@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] ¿Notaste que Kayda se molestaba con Zach mientras Trinity parecía querer devorar a Bryce? [00:05] Esa es la diferencia entre una pareja de contrato y una pareja de verdad. [00:10] En el reencuentro de Love Island, Trinity se recostó contra el pecho de Bryce y Kayda solo la imitó. [00:15] Incluso cuando el brazo de Zach se durmió, ella aún no se sentaba derecha. [00:20] De vez en cuando, entrelazaba sus dedos con los de Zach, pero su vida juntos ya había mostrado grietas. [00:25] Incluso en la cama, actuaban como compañeros que comen de noche, manteniendo distancia. [00:30] Y para Zach, los nuggets de pollo parecían más atractivos que Kayda. [00:35] En otro video, Zach casi deja caer a Kayda al suelo. [00:38] Pero con Trinity y Bryce, puedes ver cómo se ve una pareja ideal. [00:42] Cuando Sol dijo que Bryce no amaba a Trinity, ambos casi saltan para pelear. [00:46] Esa fue la primera vez que vi a Bryce tan enojado. [00:49] Además, siempre estaban pegados el uno al otro. [00:51] Sus manos parecían tener superpegamento. [00:54] Siempre hacían los mismos",
+ "formato_visual": "mixto",
+ "personajes": "Narrador y parejas de reality",
+ "gancho_texto": "¿Notaste que Kayda se molestaba con Zach mientras Trinity parecía querer devorar a Bryce?",
+ "gancho_visual": "Primer plano de los rostros de las parejas del reality con marcas en pantalla",
+ "texto_en_pantalla_inicio": "Pareja por contrato",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 10,
+ "promesa": "Mostrar la diferencia entre una relación falsa y una verdadera en un reality.",
+ "tema": "Relaciones de parejas en realities",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Introducción con la pregunta gancho sobre las dos parejas",
+  "[00:03] Comparación de actitudes en el reencuentro",
+  "[00:10] Análisis del comportamiento corporal de Kayda y Zach",
+  "[00:23] Muestra de videos cotidianos con distancia entre Kayda y Zach",
+  "[00:38] Contraste con la complicidad de Trinity y Bryce",
+  "[00:51] Demostración de cercanía constante"
+ ],
+ "cortes_por_10s": 7,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "curiosidad",
+ "cierre": "corte abrupto y frase literal final: Siempre hacían los mismos",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Love Island",
+ "musica_y_sonido": "Música rítmica de fondo y voz en off humana",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual inmediato con etiquetas en pantalla",
+  "[00:10] Ritmo acelerado de cortes que mantiene la atención",
+  "[00:38] Giro argumental contrastando con la pareja ideal"
+ ],
+ "puntos_debiles": [
+  "[00:23] Transiciones rápidas que pueden abrumar al espectador",
+  "[00:54] El video se corta abruptamente sin conclusión clara"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 5669,
+  "candidatesTokenCount": 880,
+  "totalTokenCount": 6549,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5012
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

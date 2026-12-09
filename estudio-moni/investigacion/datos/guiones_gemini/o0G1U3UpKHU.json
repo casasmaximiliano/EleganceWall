@@ -1,0 +1,79 @@
+{
+ "transcripcion": "Cada invento que cambió el mundo prometía hacer lo mejor [00:00]. Alguien descubre algo, alguien lo celebra, alguien lo produce en masa y durante un tiempo todo parece un avance [00:08]. Pero hay una pregunta que casi nunca se hace a tiempo: ¿qué pasa cuando la solución se convierte en el problema? [00:13] ¿Qué pasa cuando el remedio resulta peor que la enfermedad? [00:20] Lo que estás a punto de escuchar no son historias de maldad, son historias de personas brillantes, de científicos respetados, de ideas que en su momento parecían geniales [00:28] Ideas que fueron aplaudidas, premiadas y producidas a escala global [00:37] Ideas que nadie cuestionó hasta que ya era demasiado tarde [00:43] Porque el verdadero peligro nunca fue la ignorancia, el verdadero peligro fue la confianza ciega en el progreso [00:48] Estas son 33 historias de inventos que nacieron para resolver un problema y terminaron creando una catástrofe [00:55] Algunos los usas todos los días sin saber lo que costaron [01:03] Otros dejaron cicatrices que el planeta todavía no puede borrar [01:08] Y en casi todos los casos, alguien advirtió del peligro [01:13] alguien levantó la mano [01:16] pero nadie quiso escuchar porque el invento ya era demasiado rentable para detenerse [01:18]",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador, cientificos, inventores, publico historico",
+ "gancho_texto": "Cada invento que cambió el mundo prometía hacer lo mejor.",
+ "gancho_visual": "Laboratorio de alquimia antiguo con frascos brillantes y personas asombradas.",
+ "texto_en_pantalla_inicio": "INVENTOS QUE DESTRUyeron EL MUNDO",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 0,
+ "promesa": "Descubrir los inventos más famosos que destruyeron el mundo a pesar de haber sido creados para ayudar.",
+ "tema": "Inventos y tecnología con consecuencias catastróficas",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Introducción al progreso y sus peligros",
+  "[01:24] Historia de la pólvora y el veneno de la vida eterna",
+  "[02:46] DDT y el fin de los insectos",
+  "[05:31] Talidomida",
+  "[06:36] Gasolina con plomo",
+  "[10:20] Redes sociales y algoritmos",
+  "[11:42] Máquina de vapor y dióxido de carbono",
+  "[13:05] Agente naranja",
+  "[14:07] Dinamita",
+  "[15:29] Penicilina y resistencia antibiótica",
+  "[16:33] La imprenta",
+  "[17:54] Armas químicas en la Primera Guerra Mundial",
+  "[19:00] Radioactividad y Marie Curie",
+  "[21:20] Automóviles e infraestructura urbana",
+  "[22:22] Gasolina con plomo y sus efectos",
+  "[24:14] Tabaco y cigarrillos industriales",
+  "[25:27] CFCs y capa de ozono",
+  "[27:31] Algoritmos de recomendación",
+  "[28:19] Contaminación del agua por arsénico",
+  "[29:27] Neonicotinoides y pesticidas",
+  "[31:15] Minas terrestres",
+  "[33:43] Pólvora sin humo",
+  "[34:45] Antibióticos en ganadería",
+  "[35:46] Drones militares",
+  "[36:55] Petróleo y su impacto global",
+  "[38:11] Microondas",
+  "[39:33] Dinamita y Alfred Nobel",
+  "[41:20] Conclusión sobre el progreso y el costo de la innovación"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 140,
+ "emocion_dominante": "curiosidad",
+ "cierre": "frase literal final y corte abrupto: 'La verdad incómoda es que el progreso no viene con garantía. Cada solución carga el potencial de un nuevo problema. Y lo más aterrador no es que estos inventos hayan fallado, lo más aterrador es que en casi todos los casos, alguien advirtió del peligro a tiempo, y el mundo eligió no escuchar porque el invento ya era demasiado rentable para detenerse.'",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "OMS, Agencia Internacional para la Investigación del Cáncer",
+ "musica_y_sonido": "música ambiental misteriosa y efectos de sonido históricos",
+ "puntos_fuertes": [
+  "Gancho fuerte que cuestiona el progreso [00:00]",
+  "Narrativa visual atractiva con animación estilo acuarela antigua [00:12]",
+  "Tono reflexivo y pausado que genera intriga [00:47]",
+  "Estructura clara de múltiples casos históricos [01:23]"
+ ],
+ "puntos_debiles": [
+  "Duración muy larga para un solo video [00:00]",
+  "Transiciones lentas entre bloques temáticos [05:30]",
+  "Tono monótono en algunas partes de la narración [15:00]"
+ ],
+ "pais_o_acento": "latino_neutro",
+ "_uso": {
+  "promptTokenCount": 231630,
+  "candidatesTokenCount": 1372,
+  "totalTokenCount": 233002,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 230973
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,66 @@
+{
+ "transcripcion": "[00:00] La regla de presupuesto 50-30-20 que has escuchado por todos lados no sirve para nada en México. Te lo explico con números y te dejo qué es lo que tienes que hacer aquí en México.\n[00:09] La regla 50-30-20 dice que el 50% de tus ingresos se tiene que ir en tus necesidades básicas: en renta, luz, agua, comida, todas tus necesidades básicas.\n[00:20] El 30% en tus gustos: esa salida a comer, la salida al cine, demás, cosas que no sean completamente indispensables, sino que sean un gusto para ti.\n[00:28] Y que el 20% restante se tiene que ir en ahorro e inversiones.\n[00:32] ¿Cuál es el problema? Que en México el salario mínimo es de menos de $10,000 pesos y el salario promedio está entre 14,000 y 15,000 pesos.\n[00:39] O sea, si ganas el salario mínimo no te vas a mantener con menos de $5,000 pesos para renta, luz, agua, comida, y vas a tener el 30% para tus gustitos y 20% para tu ahorro.\n[00:49] Y con el sueldo promedio tampoco es mucho más fácil, con $7,000 pesos en algunos lugares te va a hacer muy difícil conseguir meter todos tus gastos básicos en esos $7,000 pesos que sería el 50%.\n[01:00] La triste realidad para muchos en México es que la regla aquí en México tiene que ser un 80-10-10: 80% en tus gastos básicos, 10% en algunos gustos y otro 10% para ahorro.\n[01:12] Pero en algunos casos donde tal vez tienes familia, estás ganando el salario mínimo, pues se tiene que ir a 90-0-10 o incluso 95-0-5.\n[01:20] Lo importante, sea cual sea la situación en la que estés, es que empieces a ahorrar e invertir.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador",
+ "gancho_texto": "LA REGLA 50-30-20 ¿TE ALCANZA CON TU SUELDO?",
+ "gancho_visual": "Presentador hablando a la cámara con gráficos de texto superpuestos en pantalla central",
+ "texto_en_pantalla_inicio": "LA REGLA 50-30-20 ¿TE ALCANZA CON TU SUELDO?",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 12,
+ "promesa": "Explicar por qué la regla 50-30-20 no sirve en México y cuál debes usar en su lugar",
+ "tema": "Presupuesto y realidad salarial en México",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Presentación del problema con la regla 50-30-20 en México",
+  "[00:09] Explicación de la regla clásica 50-30-20",
+  "[00:32] Análisis de la realidad de salarios mínimos y promedio en México",
+  "[01:00] Propuesta de la regla adaptada a la realidad mexicana (80-10-10 o 90-0-10)",
+  "[01:20] Conclusión y llamado a la acción financiera"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate y frase literal final: Lo importante, sea cual sea la situación en la que estés, es que empieces a ahorrar e invertir.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana clara con efectos de sonido para los gráficos emergentes",
+ "puntos_fuertes": [
+  "00:04 Afirmación inicial muy contundente que reta el conocimiento común",
+  "00:12 Uso de gráficos claros en pantalla con porcentajes y montos",
+  "00:35 Contraste directo entre la teoría y los salarios reales en México",
+  "01:05 Presentación de una solución alternativa realista (80-10-10)"
+ ],
+ "puntos_debiles": [
+  "00:35 Menciona cifras de salarios que pueden variar según la fuente oficial actual en México",
+  "01:10 Las alternativas numéricas rápidas pueden saturar si no se detallan con calma"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 8391,
+  "candidatesTokenCount": 1155,
+  "totalTokenCount": 9546,
+  "cachedContentTokenCount": 5324,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 7734
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 416
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 4908
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

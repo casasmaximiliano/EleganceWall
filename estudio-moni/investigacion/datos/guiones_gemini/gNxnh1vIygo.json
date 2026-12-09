@@ -1,0 +1,68 @@
+{
+ "transcripcion": "Em [00:00] setembro de 2017, dois aviões russos pousaram em Fortaleza.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "Em setembro de 2017, dois aviões russos pousaram em Fortaleza.",
+ "gancho_visual": "Texto en pantalla con subtítulos y fondo negro",
+ "texto_en_pantalla_inicio": "Dois aviões russos pousam em Fortaleza",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Conocer la historia detrás de quince empresas cearenses que desaparecieron y sus marcas reales.",
+ "tema": "Empresas desaparecidas de Ceará",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Introducción sobre aviones rusos en Fortaleza buscando una chatarra",
+  "[00:26] El avión secuestrado en 1977 y su historia",
+  "[00:41] Presentación del listado de 15 empresas cearenses que sumieron",
+  "[01:21] Empresa 15: Guaraná Wilson",
+  "[02:09] Empresa 14: Coelce",
+  "[03:11] Empresa 13: Teleceará",
+  "[04:44] Empresa 12: Café Guimarães",
+  "[05:44] Empresa 11: Mercantil São José",
+  "[06:53] Empresa 10: Brasil Oiticica",
+  "[07:57] Empresa 9: Thomaz Pompeu",
+  "[08:49] Empresa 8: Lojas Paraíso",
+  "[10:22] Empresa 7: Banfort",
+  "[11:49] Empresa 6: Cervejaria Astra",
+  "[13:07] Empresa 5: Expresso de Luxo",
+  "[14:36] Empresa 4: TV Ceará",
+  "[16:09] Empresa 3: Romcy",
+  "[18:00] Empresa 2: BEC (Banco do Estado do Ceará)",
+  "[19:47] Empresa 1: TAF Linhas Aéreas"
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "curiosidad",
+ "cierre": "Pregunta al espectador sobre qué empresa conoció, frase final: 'Agora me conta aqui embaixo...'",
+ "pide_suscribirse_o_comentar": "Agora me conta aqui embaixo, qual dessas empresas a sua família conheceu?",
+ "fuentes_mencionadas": "G1 CE, Folha de S.Paulo, O Povo, Diário do Nordeste, Valor Econômico",
+ "musica_y_sonido": "Música instrumental de intriga de fondo, voz humana clara",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte con aviones rusos y una chatarra histórica",
+  "[01:21] Conteo regresivo dinámico de 15 a 1 empresas",
+  "[04:44] Datos detallados y fechas exactas de quiebras y ventas",
+  "[21:00] Conexión final sorpresiva entre el avión del inicio y las empresas"
+ ],
+ "puntos_debiles": [
+  "[01:01] Introducción al listado un poco larga antes de la primera empresa",
+  "[14:00] Bloques informativos extensos en algunas empresas medianas"
+ ],
+ "pais_o_acento": "Brasil (acento nordestino/cearense)",
+ "_uso": {
+  "promptTokenCount": 128417,
+  "candidatesTokenCount": 911,
+  "totalTokenCount": 129328,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 127760
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

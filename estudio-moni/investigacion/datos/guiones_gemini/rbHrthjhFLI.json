@@ -1,0 +1,61 @@
+{
+ "transcripcion": "[00:00] todo lo que pasó en la gala del Balón de Oro la previa los 30 nominados y ganadores quédate hasta el final del video porque esto fue lo que no viste de la gala del Balón de Oro 2026 [00:09] En Londres se dio la apertura del premio más prestigioso del mundo a nivel individual. [00:10] [Resumen por bloques: 00:10-00:40 Presentación de nominados y contexto del Balón de Oro. 00:40-01:10 Premios y lista de finalistas. 01:10-01:40 Premios jóvenes y entrenadores femeninos. 01:40-02:10 Premios entrenadores masculinos y clubes. 02:10-02:40 Delanteros destacados y entrega del Balón de Oro femenino. 02:40-03:10 Ronaldo entrega el Balón de Oro masculino a Harry Kane. 03:10-04:04 Discurso de agradecimiento de Harry Kane y cierre de la gala.]",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador y futbolistas en la gala",
+ "gancho_texto": "todo lo que pasó en la gala del Balón de Oro",
+ "gancho_visual": "presentador en escenario con estatuilla del Balón de Oro",
+ "texto_en_pantalla_inicio": "todo lo que pasó del Balón de ORO",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "ver todo lo que pasó y no se vio en la gala del Balón de Oro 2026",
+ "tema": "Balón de Oro 2026",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Presentación de la gala y gancho",
+  "[00:09] Contexto del Balón de Oro en Londres",
+  "[00:16] Lista de nominados y Messi",
+  "[00:30] Criterio de selección y polémica",
+  "[01:11] Inicio de la ceremonia y premios jóvenes",
+  "[01:33] Premios de entrenadores",
+  "[01:52] Premios de porteros",
+  "[02:07] Premios de clubes",
+  "[02:22] Delanteros del año",
+  "[02:37] Balón de Oro femenino a Alexia Putellas",
+  "[02:46] Balón de Oro masculino a Harry Kane",
+  "[03:07] Discurso de Harry Kane y cierre"
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "sorpresa",
+ "cierre": "CTA suscribirse y despedida: es todo por el video de hoy y hasta la próxima",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "France Football, FIFA",
+ "musica_y_sonido": "música de fondo y efectos de sonido en la gala",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo prometiendo contenido exclusivo",
+  "[00:16] Mención de Messi y los 30 nominados",
+  "[02:46] Momento clave de la entrega del Balón de Oro masculino"
+ ],
+ "puntos_debiles": [
+  "[00:09] Introducción algo lenta antes del primer dato",
+  "[01:10] Transiciones rápidas en listados de texto"
+ ],
+ "pais_o_acento": "latino",
+ "_uso": {
+  "promptTokenCount": 22876,
+  "candidatesTokenCount": 904,
+  "totalTokenCount": 23780,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 22219
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

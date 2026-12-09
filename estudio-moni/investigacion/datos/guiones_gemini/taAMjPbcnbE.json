@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] El gremio de la pequeña empresa de la CCL advirtió que el novecientual el Niño Costero podría generar fuertes pérdidas para las MYPEs.\n[00:08] Las lluvias intensas podrían aumentar entre 5% y 15% los costos operativos y hasta 20% menos 30% los costos de transporte si se bloquean carreteras.\n[00:18] Además, los negocios de las zonas más afectadas podrían sufrir una caída de 10% a 30% en sus ventas.\n[00:24] El riesgo aumenta porque la probabilidad de un El Niño costero extraordinario subió a 41%, mientras que cada uno fuerte llegó a 43%.\n[00:33] El fenómeno podría extenderse hasta inicios del otoño de 2027, con lluvias superiores a lo normal en la costa norte y centro desde noviembre.\n[00:41] El gremio destaca que el mayor peligro no es sólo el daño a mercadería o infraestructura, sino los días que una empresa permanece paralizada.\n[00:46] Mientras dejen de ingresar ventas continúan los gastos fijos, deudas y obligaciones.\n[00:54] Como antecedente durante el Niño Costero 2017, unas 14,000 empresas manufactureras formales fueron afectadas, y el 95.6% eran microempresas.\n[01:04] Ante este escenario, la CCL recomienda proteger activos, revisar instalaciones, contar con proveedores y rutas alternativas, respaldar información y disponer de capital de trabajo y seguros.\n[01:16] También pide al Estado acelerar las obras de prevención, drenaje y mantenimiento de vías.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador",
+ "gancho_texto": "El gremio de la pequeña empresa de la CCL advirtió que el novecientual el Niño Costero podría generar fuertes pérdidas para las MYPEs.",
+ "gancho_visual": "Edificio corporativo con logotipo CCL y palmeras en primer plano",
+ "texto_en_pantalla_inicio": "",
+ "tipo_gancho": "consecuencia_dolorosa",
+ "segundos_hasta_primer_dato": 8,
+ "promesa": "Explicar el impacto y las recomendaciones económicas frente al fenómeno El Niño Costero.",
+ "tema": "Impacto económico de El Niño Costero en las MYPEs",
+ "categoria": "noticia_economica",
+ "estructura": [
+  "[00:00] Advertencia de la CCL sobre pérdidas por El Niño Costero en MYPEs",
+  "[00:08] Incremento en costos operativos, de transporte y caída de ventas",
+  "[00:24] Probabilidades del fenómeno y duración estimada hasta 2027",
+  "[00:41] El verdadero peligro: paralización y costos fijos continuos",
+  "[00:54] Antecedentes del 2017 en microempresas manufactureras",
+  "[01:04] Recomendaciones de la CCL y pedidos al Estado"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "miedo",
+ "cierre": "remate y frase literal final: También pide al Estado acelerar las obras de prevención, drenaje y mantenimiento de vías.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "CCL",
+ "musica_y_sonido": "Voz humana en off sin música de fondo evidente",
+ "puntos_fuertes": [
+  "[00:08] Uso de porcentajes claros sobre el aumento de costos",
+  "[00:24] Datos probabilísticos específicos (41% y 43%)",
+  "[00:54] Referencia histórica del 2017 con número de empresas afectadas"
+ ],
+ "puntos_debiles": [
+  "[00:00] Ritmo monótono de lectura al inicio",
+  "[00:41] Exceso de imágenes de stock similares de calles inundadas"
+ ],
+ "pais_o_acento": "peruano",
+ "_uso": {
+  "promptTokenCount": 8119,
+  "candidatesTokenCount": 984,
+  "totalTokenCount": 9103,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 7462
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

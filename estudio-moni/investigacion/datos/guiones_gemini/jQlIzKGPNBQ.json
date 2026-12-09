@@ -1,0 +1,56 @@
+{
+ "transcripcion": "[00:00] El problema no es que no quieras ahorrar, sino que estás intentando hacerlo de una forma que tu cerebro simplemente no puede sostener. [00:08] (música) [01:10] Hola, mi nombre es Marcela, soy apasionada de las finanzas personales y psicóloga especializada en psicoterapia cognitivo-conductual. [01:30] Punto número uno: Saber que deberías ahorrar no significa que tengas una razón lo suficientemente importante para hacerlo. [02:57] Asignarle un objetivo o una meta al ahorro. [05:30] Punto número dos: Ahorrar lo que sobra casi siempre termina en no ahorrar. [08:02] Cambiar esa fórmula y hacer que cuando nos ingresa dinero lo primero que hay que hacer es asignar un monto para el ahorro. [10:30] Punto número tres: Estás intentando ahorrar demasiado. [13:14] Ahorrar también requiere hacerle espacio a tus gastos reales. [17:01] Punto número cuatro: La idealización, porque el objetivo de ahorrar no es convertirte necesariamente en una persona que ama ahorrar, sino que simplemente lo hagas y lo hagas de ser posible de manera automática.",
+ "formato_visual": "mixto",
+ "personajes": "narrador (persona, manos manejando sobres y dinero)",
+ "gancho_texto": "El problema no es que no quieras ahorrar, sino que estás intentando hacerlo de una forma que tu cerebro simplemente no puede sostener.",
+ "gancho_visual": "manos de una mujer sobre una mesa con una calculadora rosa, una vela encendida, flores y carpetas de anillas, sosteniendo un sobre transparente holográfico.",
+ "texto_en_pantalla_inicio": "El problema no es que no quieras ahorrar...",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Explicar 5 puntos de por qué no logras ahorrar de manera consistente a lo largo del mes desde la psicología económica.",
+ "tema": "psicología del ahorro y finanzas personales",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Gancho sobre el problema de ahorrar",
+  "[00:48] Presentación de la creadora (Marcela, psicóloga y experta en finanzas)",
+  "[01:30] Punto 1: Saber que debes ahorrar no es suficiente sin un motivo claro",
+  "[05:30] Punto 2: El error de ahorrar solo lo que sobra",
+  "[10:30] Punto 3: Intentar ahorrar metas demasiado grandes",
+  "[13:14] Punto 4: Necesidad de incluir gastos reales e imprevistos",
+  "[17:01] Punto 5: Idealización del ahorro y la importancia de la automatización"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 150,
+ "emocion_dominante": "calma",
+ "cierre": "CTA suscribirse y saludo final: 'Nos vemos muy pronto en el siguiente video. ¡Bye!'",
+ "pide_suscribirse_o_comentar": "Déjame saber en los comentarios algún tip que tú tengas para ahorrar... si a ti también te gustaría ser miembro del canal, simplemente tienes que darle clic al botón de unirse",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "música instrumental de fondo suave y relajante, voz humana en español",
+ "puntos_fuertes": [
+  "[00:00] Gancho fuerte que desafía la creencia común sobre el ahorro",
+  "[01:10] Presentación con autoridad como psicóloga cognitivo-conductual",
+  "[01:30] Estructuración clara por puntos psicológicos"
+ ],
+ "puntos_debiles": [
+  "[01:10] Introducción algo extensa antes de entrar en materia",
+  "[05:30] Transiciones largas entre puntos con conteo de dinero en vivo"
+ ],
+ "pais_o_acento": "México",
+ "_uso": {
+  "promptTokenCount": 119143,
+  "candidatesTokenCount": 961,
+  "totalTokenCount": 120104,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 118486
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

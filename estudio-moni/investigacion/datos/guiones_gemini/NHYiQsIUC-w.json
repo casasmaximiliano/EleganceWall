@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] ¿Sabías que algunas empresas valen miles de millones de dólares sin haber salido todavía a bolsa? [00:05] Como por ejemplo, OpenAI, la empresa detrás de ChatGPT. [00:08] Bueno, durante años tener exposición económica a este tipo de empresas ha estado reservado principalmente a grandes fondos e inversionistas con mucho capital. [00:16] Pero ahora, Ondo Finance está llevando este mercado a blockchain con su nuevo producto Ondo Private Markets. [00:22] Y mira esto. Su primer mercado está vinculado precisamente a OpenAI. [00:25] Aquí puedes encontrarlo como OPAIPon. [00:27] Pero ojo, esto no significa que estés comprando acciones de OpenAI ni que te conviertas en accionista. [00:32] Se trata de una nota tokenizada que permite a inversionistas elegibles tener exposición económica al valor de esta empresa privada. [00:39] ¿Y qué tiene esto de interesante? [00:41] Pues que estas notas se pueden negociar las 24 horas del día en el mercado spot de Ondo Perps. [00:46] Y también puedes mantenerlas en tu propia billetera de autocustodia. [00:50] Personalmente, me me parece interesante ver cómo la blockchain está abriendo nuevas formas de acceder a mercados que históricamente han estado fuera del alcance de muchas personas. [00:59] Eso sí, recuerda que estos productos tienen riesgo y esto no es asesoría financiera. [01:03] Si quieres conocer Ondo Perps, puedes acceder desde el enlace de mi perfil y revisar las condiciones de elegibilidad.",
+ "formato_visual": "mixto",
+ "personajes": "Anthony Álvarez (creador/narrador a cámara)",
+ "gancho_texto": "¿Sabías que algunas empresas valen miles de millones de dólares sin haber salido todavía a bolsa?",
+ "gancho_visual": "Presentador hablando a cámara en la mitad inferior con subtítulos animados y plantilla gráfica animada en la parte superior.",
+ "texto_en_pantalla_inicio": "¿Sabías que algunas empresas",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Conocer cómo tener exposición económica al valor de empresas privadas como OpenAI a través de blockchain.",
+ "tema": "Notas tokenizadas de empresas privadas en Ondo Finance",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Gancho: Pregunta sobre empresas privadas de alto valor que no cotizan en bolsa.",
+  "[00:05] Ejemplo clave: OpenAI / ChatGPT.",
+  "[00:08] Problema histórico: acceso reservado solo a grandes fondos.",
+  "[00:16] Solución: Ondo Finance y su producto Ondo Private Markets.",
+  "[00:22] Muestra en vivo en celular del par OPAIPon.",
+  "[00:27] Aclaración de concepto: Nota tokenizada vs. comprar acciones reales.",
+  "[00:39] Beneficios principales: Mercado 24/7 y autocustodia.",
+  "[00:50] Conclusión, advertencia de riesgo y llamado a la acción al enlace del perfil."
+ ],
+ "cortes_por_10s": 4,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA suscribirse",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "Ondo Finance, OpenAI",
+ "musica_y_sonido": "Música electrónica suave de fondo, efectos de sonido de movimiento de pantalla y transición, voz humana clara.",
+ "puntos_fuertes": [
+  "[00:05] Uso del nombre OpenAI y ChatGPT como gancho de autoridad e interés general.",
+  "[00:22] Mostrar la pantalla del móvil navegado en tiempo real genera mucha credibilidad visual.",
+  "[00:27] Explicar claramente qué NO es (aclarar que no son acciones reales) genera confianza técnica en la audiencia."
+ ],
+ "puntos_debiles": [
+  "[00:32] El término 'nota tokenizada' puede resultar complejo o poco claro para usuarios principiantes.",
+  "[00:50] La inclusión del texto legal de advertencia en bloque extenso distrae visualmente del mensaje principal."
+ ],
+ "pais_o_acento": "Latino / Venezolano",
+ "_uso": {
+  "promptTokenCount": 6929,
+  "candidatesTokenCount": 1058,
+  "totalTokenCount": 9466,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 6272
+   }
+  ],
+  "thoughtsTokenCount": 1479,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

@@ -1,0 +1,55 @@
+{
+ "transcripcion": "[00:00] A continuación...",
+ "formato_visual": "mixto",
+ "personajes": "Narrador (streamer)",
+ "gancho_texto": "A continuación...",
+ "gancho_visual": "Fragmento de falta en futbol en blanco y negro",
+ "texto_en_pantalla_inicio": "A CONTINUACION...",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 10,
+ "promesa": "Ver las faltas más aterradoras contra leyendas del fútbol.",
+ "tema": "Faltas violentas a leyendas del fútbol",
+ "categoria": "curiosidad_dinero",
+ "estructura": [
+  "[00:00] Introducción y gancho",
+  "[00:48] Presentación del video a reaccionar",
+  "[01:28] Conteo regresivo de faltas (Mbappé, Ronaldo, Messi, Neymar, etc.)",
+  "[04:42] Llamado a suscribirse",
+  "[22:56] Puesto 1 de la lista",
+  "[24:06] Cierre y despedida"
+ ],
+ "cortes_por_10s": 15,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "sorpresa",
+ "cierre": "CTA suscribirse y frase literal final: 'Y el niño...'",
+ "pide_suscribirse_o_comentar": "no cuelguen por favor mucha gente no mira los videos y se olvida de suscribirse al canal que es totalmente gratuito",
+ "fuentes_mencionadas": "Videos de TikTok e Instagram (Lautarodelcampo, etc.)",
+ "musica_y_sonido": "Música de fondo, efectos de sonido y voz humana",
+ "puntos_fuertes": [
+  "[00:00] Gancho visual impactante con falta en cámara lenta",
+  "[00:10] Presentación enérgica del streamer",
+  "[01:28] Uso de cuenta regresiva numerada en pantalla"
+ ],
+ "puntos_debiles": [
+  "[04:42] Interrupción larga para pedir suscripción",
+  "[17:25] Reacciones repetitivas ante jugadas similares"
+ ],
+ "pais_o_acento": "Argentina",
+ "_uso": {
+  "promptTokenCount": 135428,
+  "candidatesTokenCount": 568,
+  "totalTokenCount": 135996,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 134771
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

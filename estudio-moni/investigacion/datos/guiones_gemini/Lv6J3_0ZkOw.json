@@ -1,0 +1,61 @@
+{
+ "transcripcion": "[00:00] Bueno, hace dos meses que invertí en los nuevos fondos de Mercado Pago, [00:04] así que vamos a analizar en estos últimos dos meses [00:07] si gané, si perdí dinero, si valió la pena. [00:09] Bueno, hace unos meses hice una inversión acá en Mercado Pago [00:12] para mostrarles a ustedes. Si les gustó tanto el video, tuvo tantas visitas [00:16] y tantos buenos comentarios que vamos a hacer una segunda parte [00:18] de cómo siguió esa inversión. [00:21] Para ponerlos en contexto, Mercado Pago tiene hoy en día [00:24] 3 formas de invertir. [00:26] La primera es tenerlo en la billetera virtual y que te genere el rendimiento normal de cualquier billetera virtual. [00:31] Y después tiene dos fondos comunes de inversión, uno de un riesgo un poquito más alto que el de la billetera virtual [00:37] y otro con mucho más riesgo. [00:39] El primero invierte en bonos argentinos, que es renta fija, y se puede estimar el rendimiento que va a tener. [00:44] Y el segundo, que es el más riesgoso, invierte en acciones, que es renta variable, [00:48] y no se puede estimar el crecimiento e incluso puede estar en pérdida, con lo cual es más riesgoso. [00:54] Así que teniendo en cuenta esto, el 30 de junio invertí 10.000 pesos en cada uno de estos fondos, [01:00] con lo cual vamos a ver cuál rindió más y si le ganaron a la inflación. [01:03] Al momento de grabar este video el último dato de inflación que tenemos es el de 2,1%, que fue el de julio 2026. [01:10] O sea, falta para que salga el dato de agosto, pero bueno, podemos guiarnos por este número 2,1% [01:15] porque vean que más o menos un promedio de 2, 2,3% puede llegar a ser algo representativo para comparar. [01:22] Así que vamos a ver y analizar cómo fue rindiendo el fondo de Mercado Pago, que es el de billetera virtual, el más tranqui digamos... [01:33] (Resumen 01:30 - 02:34): Muestra el rendimiento del dinero en la billetera virtual (19,1% anual ~ 1,6% mensual), concluyendo que perdió contra la inflación proyectada. Ofrece un código QR con descuento de Mercado Pago.\n[02:34 - 03:30]: Revisa el Fondo 1 (Renta Fija / Bonos y Plazos Fijos). Explica que tuvo una ganancia del 4,10% acumulada (1,84% en el último mes) y detalla que los rescates tardan 24 hs hábiles.\n[03:30 - 05:33]: Anuncia la dinámica de agregar $10.000 pesos más por mes a cada fondo. Muestra el proceso de inversión en vivo en la app.\n[05:33 - 07:42]: Analiza el Fondo 2 (Acciones / Empresas Argentinas, Renta Variable). Muestra que este fondo registró pérdidas acumuladas (-3%) y explica cómo funciona la volatilidad y la diversificación.\n[07:42 - 10:04]: Realiza la compra de $10.000 adicionales en el fondo de renta variable, muestra el saldo total de la cartera y concluye con recomendaciones de diversificación a largo plazo y CTA para los espectadores.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "Creador / Presentador de finanzas (Agustín Hansen)",
+ "gancho_texto": "Bueno, hace dos meses que invertí en los nuevos fondos de Mercado Pago",
+ "gancho_visual": "Superposición visual de monedas apiladas y gráficos bursátiles dinámicos, seguidos por el logo de Mercado Pago y el rostro del creador en pantalla.",
+ "texto_en_pantalla_inicio": "dos meses que invertí",
+ "tipo_gancho": "historia_personal",
+ "segundos_hasta_primer_dato": 9,
+ "promesa": "Evaluar los rendimientos reales de las 3 opciones de inversión de Mercado Pago tras 2 meses para ver cuál ganó o perdió contra la inflación.",
+ "tema": "Rendimiento y comparación de los fondos de inversión de Mercado Pago en Argentina.",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Gancho e introducción: Balance a 2 meses de la inversión en Mercado Pago.",
+  "[00:24] Explicación de las 3 opciones de inversión (billetera, renta fija y acciones).",
+  "[01:03] Comparación contra el índice de inflación (IPC / INDEC).",
+  "[01:23] Análisis de la Opción 1: Billetera virtual tradicional (TNA y rendimiento real).",
+  "[02:34] Análisis de la Opción 2: Fondo de Renta Fija (Bonos y Plazos Fijos).",
+  "[04:42] Ejecución de nueva inversión de $10.000 en Renta Fija en tiempo real.",
+  "[05:33] Análisis de la Opción 3: Fondo de Renta Variable (Acciones de Empresas Argentinas).",
+  "[07:15] Demostración de pérdidas reales (-3%) y explicación del promediado de precios (DCA).",
+  "[09:03] Ejecución de nueva inversión de $10.000 en Renta Variable.",
+  "[09:30] Balance global de la cartera y cierre con llamado a la acción."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 155,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA pidiendo comentarios para continuar el seguimiento mensual de la cartera y despedida.",
+ "pide_suscribirse_o_comentar": "DEJÁ TU COMENTARIO si te copa este estilo de video y si hay varios comentarios de ese estilo y les gusta voy a hacer un video todos los meses analizando y sumando 10.000 pesos en cada inversión",
+ "fuentes_mencionadas": "Aplicación Mercado Pago e Índice de Precios al Consumidor (INDEC)",
+ "musica_y_sonido": "Voz humana con acento argentino, música de fondo de estilo informativo/lo-fi suave y efectos de sonido sutiles de interfaz.",
+ "puntos_fuertes": [
+  "[00:04] Plantea una pregunta muy clara: '¿Gané o perdí dinero?' lo que sostiene la retención.",
+  "[01:03] Utiliza gráficos oficiales de la inflación para dar sustento técnico al análisis.",
+  "[04:53] Graba la pantalla del teléfono en tiempo real mostrando transacciones de dinero real.",
+  "[07:19] Muestra transparencia al admitir una pérdida real en el fondo de renta variable."
+ ],
+ "puntos_debiles": [
+  "[01:47] La parte de la calculadora en pantalla puede resultar monótona si el usuario no busca cálculos paso a paso.",
+  "[06:18] La lectura detallada del porcentaje de composición por sectores puede bajar el ritmo del video."
+ ],
+ "pais_o_acento": "Argentina",
+ "_uso": {
+  "promptTokenCount": 55637,
+  "candidatesTokenCount": 1787,
+  "totalTokenCount": 58098,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 54980
+   }
+  ],
+  "thoughtsTokenCount": 674,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

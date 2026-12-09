@@ -1,0 +1,51 @@
+{
+ "transcripcion": "[00:00] Hábitos que parecen de pobre... pero construyen riqueza. 1. Manejar un carro pagado, aunque tenga varios años. 2. Decir: 'Eso no está en nuestro presupuesto'. 3. Usar el mismo celular hasta que realmente deje de servir. 4. Invertir antes de comprar cosas por impulso. 5. Vivir por debajo de tus posibilidades. 6. Hacer pagos extra a tu casa en lugar de cambiar de carro.",
+ "formato_visual": "stock_y_voz",
+ "personajes": "narrador (voz en off) y fondo de video genérico",
+ "gancho_texto": "Hábitos que parecen de pobre... pero construyen riqueza.",
+ "gancho_visual": "Texto en pantalla sobre video en bucle con luces de neón y gente pasando",
+ "texto_en_pantalla_inicio": "HÁBITOS QUE PARECEN DE POBRE... PERO CONSTRUYEN RIQUEZA.",
+ "tipo_gancho": "afirmacion_polemica",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Mostrar hábitos financieros ocultos que parecen austeros pero generan riqueza real",
+ "tema": "Hábitos financieros y construcción de riqueza",
+ "categoria": "mentalidad_habitos",
+ "estructura": [
+  "[00:00] Título y presentación del tema con afirmación polémica",
+  "[00:03] Listado de 6 hábitos financieros con texto en pantalla"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 110,
+ "emocion_dominante": "aspiracion",
+ "cierre": "Corte abrupto tras la lectura del sexto hábito",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "ninguna",
+ "musica_y_sonido": "música instrumental de fondo en bucle y voz sintética o grabada",
+ "puntos_fuertes": [
+  "[00:00] Contraste fuerte en el gancho que genera curiosidad inmediata",
+  "[00:03] Listado enumerado claro y fácil de leer",
+  "[00:06] Consejos prácticos de aplicación directa"
+ ],
+ "puntos_debiles": [
+  "[00:00] Visual muy genérico y repetitivo de fondo",
+  "[00:06] Ritmo de lectura plano sin inflexiones de voz destacadas"
+ ],
+ "pais_o_acento": "latino neutro",
+ "_uso": {
+  "promptTokenCount": 1393,
+  "candidatesTokenCount": 601,
+  "totalTokenCount": 1994,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 736
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

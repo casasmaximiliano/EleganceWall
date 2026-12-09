@@ -109,3 +109,74 @@ Método: el puntaje de cada video es sus vistas divididas por la mediana del mis
   - con emoji: ×0,83, peor que la media;
   - con pregunta: ×0,89.
 - **Duración de largos:** la mediana de los ganadores es 19:49 y la de los perdedores 15:55. Dentro de un mismo canal, el largo más largo rinde más. *Ojo:* puede ser que los canales dediquen más tiempo a los temas fuertes.
+
+### 9/12 · Miniaturas: 461 de largos etiquetadas a ciegas por Gemini y cruzadas después con el puntaje
+Gemini no sabía qué video había ganado. Hay 176 ganadoras, 168 de puntaje medio y 117 perdedoras.
+
+| rasgo | ganadoras | medias | perdedoras |
+|---|---|---|---|
+| tiene número o monto | **41 %** | 33 % | 30 % |
+| flecha o círculo rojo | 22 % | 26 % | **32 %** |
+| antes y después, o "vs" | 7 % | 11 % | **15 %** |
+| ilustración, no foto | **27 %** | 17 % | 17 % |
+| cara humana | 81 % | 88 % | 87 % |
+| deja algo sin resolver | 91 % | 85 % | 84 % |
+| contraste alto | 88 % | 86 % | 82 % |
+
+- La mediana es de 4 palabras en los tres grupos.
+- **Lectura:** suma poner un número o un monto grande y que sea ilustración. La flecha o el círculo rojo y el "vs" partido en dos aparecen más en las perdedoras.
+  - Nuestra miniatura B ("MISMA PIZZA $10 vs $18,80") cae en el patrón "vs". La A ("DELIVERY +80 %", con el recibo) cae en el patrón "número". Probar y comparar lo va a decir. *Confianza baja-media:* son 461 miniaturas.
+
+### 9/12 · Guiones: 85 videos (44 ganadores y 37 perdedores del mismo canal) más 5 de Los Ecomonos, mirados por Gemini
+- **Gancho:**
+  - en ganadores: afirmación polémica 34 %, pregunta 14 %;
+  - en perdedores: afirmación polémica 22 %, **pregunta 24 %**.
+  - Arrancar con una pregunta rinde peor que arrancar con una afirmación fuerte. *Muestra chica.*
+- **Ritmo:** no hay diferencia.
+  - Shorts: unas 160 palabras por minuto y 4 cortes cada 10 s, en ganadores y en perdedores.
+  - Largos: 155 palabras por minuto y 3 cortes cada 10 s.
+  - El ritmo es lo mínimo exigible y no explica por qué un video gana.
+- **Noticias económicas:** 7 de 37 perdedores y casi ningún ganador. La actualidad pura tiene riesgo; la actualidad contada como historia, no.
+- **Pedir suscripción o comentario:** pasa igual en los dos grupos (39 % y 49 %). No hace diferencia.
+
+**Los Ecomonos por dentro**, sobre 5 videos analizados:
+- **Es comedia con elenco fijo y un mundo propio.**
+  - Personajes con nombre: Mongo, Monolo, Moncho, Don Banano, doña Banana.
+  - Un vocabulario inventado: "hojas verdes" es plata, "troncomóvil" es auto, "Platanorra" es Andorra.
+  - Narrador con voz de mono, chistes visuales, efectos cómicos.
+- **Empieza con una escena y no con un dato.** El primer dato llega entre los 13 y los 38 segundos.
+  - Ejemplo: "Monolo y Moncho entran a la tienda de troncomóviles". Muestra los dos finales: diez años después, uno está arruinado y el otro tiene casa en el árbol.
+- **Se ordena en capítulos con números.** "Capítulo 1: Dos firmas distintas", "Las 3 señales del crash". Al final dice "cuándo sí conviene", y eso le da imparcialidad.
+- **Ritmo:** entre 130 y 185 palabras por minuto y 3 a 5 cortes cada 10 s, igual que el resto. La diferencia no está en la velocidad.
+- **Su peor video es el más parecido a lo nuestro:** "La trampa de los coches a 199€ al mes" hizo 71 k, abajo de su canal.
+  - Ese video arranca con un dato a los 4 segundos ("OFERTA 1 TONELADA 100") y es el que Gemini marca con "muchos cálculos seguidos que saturan".
+  - El mejor, "Comprar coche vs leasing", con 1,4 M, arranca con una historia de dos personajes.
+- **Para Moni:** ya tenemos un mundo animado y un elenco (Moni, Centavito su primo, Peso su pareja, Tarjetín, Infla). **No lo usamos como comedia ni como historia.** Hoy los largos son una voz que recita datos sobre gráficos.
+
+## Conclusiones al 9/12: qué haría con todo esto
+Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su canal; 461 miniaturas; 90 guiones mirados por Gemini; el historial completo de Los Ecomonos.
+
+1. **El objetivo cambió de forma.** El 31/1 con las reglas viejas no se alcanza con el ritmo actual: hacen falta unas 20 veces más horas. A partir del 1/2 son 8.000 horas o 20 M de vistas de Shorts.
+   - **Las horas salen de los largos.** Toda la estrategia tiene que girar en torno a que los largos consigan impresiones y retengan.
+2. **El nicho sirve.** Dentro de su propio canal, "cuánto gana" (28 % de ganadores) y "costo real" (27 %) son los temas de largo que más rinden. La base es 16 %.
+3. **Lo que falla es la forma, no el tema.** Los canales animados que crecieron en español (Ecomonos con 476 k, Economía Ilustrada con 62 k, Cápsula Mental con 73 k) tienen en común:
+   - **Pocos largos y muy cuidados:** 1 a 2 por semana.
+   - **Una serie reconocible en el título:** "…explicado con plátanos".
+   - **Personajes con nombre que viven una historia,** con humor y un vocabulario propio del mundo.
+   - **Arrancan con una escena y no con un dato,** y avanzan por capítulos con números.
+   - Los que publican sobre todo Shorts quedan entre 5 y 10 k suscriptores.
+4. **Para Moni** (propuesta, a decidir el 3/1 cuando se termina el manual congelado):
+   - **Largos:** 2 por semana en vez de 4, con más tiempo de guion y animación cada uno.
+   - **Serie fija en el título.** Por ejemplo, "…, explicado con monedas" o "Moni hace la cuenta".
+   - **Historias con el elenco que ya existe.** Ejemplo: Centavito y Peso compran lo mismo de dos maneras y 10 años después se ve el resultado; Tarjetín como villano de la letra chica.
+   - **Escena en los primeros 10 segundos.** El dato fuerte entre los 15 y los 40, ordenado en capítulos con números, y al final "cuándo sí conviene".
+   - Duración de **10 a 15 min**: los ganadores son más largos que los perdedores del mismo canal.
+   - **Títulos** con "cuánto" o con lista y número. Sin emojis ni preguntas genéricas.
+   - **Miniaturas** con monto o número grande y estilo ilustración. Sin flecha roja y con poco "vs" partido.
+   - **Piloto aparte:** horizontales de 2 a 3 min en 3D, al estilo de Madrazzo 3D ("cómo funciona…", "la explicación más simple"). Suman horas y tienen mucho más alcance por video que nuestros largos de hoy.
+   - **Shorts:** se mantienen como fuente de suscriptores. El tema y el título casi no importan; manda la retención: gancho, 13 a 16 s, se quedan a mirar.
+5. **Qué falta confirmar:**
+   - la regla oficial del 31/1: si alcanza con postularse o hay que estar aprobado (ver Studio);
+   - una ronda 2 de búsqueda con el cupo de mañana: canales "explicado con…" en Latinoamérica y la competencia argentina;
+   - reintentar los 34 guiones que fallaron por el límite de Gemini;
+   - los datos propios de la prueba de duración y de la apertura v3 (13/12).

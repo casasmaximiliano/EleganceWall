@@ -1,0 +1,61 @@
+{
+ "transcripcion": "[00:00] ¿Cómo se le gana al banco con la hipoteca? [00:02] Mira tu primera cuota: [00:04] casi toda se la queda el banco. [00:06] Pides 100.000 a 30 años, al 9 % y pagas 804 al mes. [00:12] De esa primera cuota, 750 son intereses. [00:16] Solo 54 bajan tu deuda. [00:18] Porque el interés se cobra sobre lo que todavía debes, y al principio lo debes todo. [00:23] Por eso, después de diez años pagando, todavía debes 89.000. [00:28] Al final habrás pagado casi 290.000: casi tres veces la casa. [00:33] El truco es atacar la deuda cuando es más grande. [00:36] Cada billete extra que pagas a capital deja de cobrar intereses todos los años que faltan. [00:41] 1.000 extra en el primer mes te ahorran casi 13.000. [00:44] En el año veinte, apenas 1.400. [00:47] Y pagando solo 100 más cada mes, terminas diez años antes. [00:51] Eso sí, pide que te bajen el plazo, no la cuota, y revisa si cobran comisión. [00:55] Porque el banco no te gana con la tasa: te gana con el tiempo.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador, personajes animados",
+ "gancho_texto": "¿Cómo se le gana al banco con la hipoteca?",
+ "gancho_visual": "Animación de un banco y una casa con billetes cayendo",
+ "texto_en_pantalla_inicio": "¿Cómo se le",
+ "tipo_gancho": "pregunta",
+ "segundos_hasta_primer_dato": 6,
+ "promesa": "Explicar cómo funciona el interés hipotecario y cómo recortar años y miles al banco adelantando pagos",
+ "tema": "Hipoteca, intereses y amortización anticipada",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Gancho con pregunta y visual de hipoteca",
+  "[00:02] Exposición del problema de la primera cuota",
+  "[00:06] Ejemplo numérico (100k, 30 años, 9%)",
+  "[00:12] Desglose visual de intereses vs capital",
+  "[00:23] Impacto a los 10 años",
+  "[00:28] Costo total acumulado (casi x3)",
+  "[00:33] Revelación de la solución: atacar la deuda al principio",
+  "[00:41] Comparativa del ahorro según el momento",
+  "[00:47] Estrategia de pagar un poco más al mes",
+  "[00:51] Consejos prácticos de contratación (plazo vs cuota)",
+  "[00:56] Conclusión de cierre sobre el tiempo y el banco"
+ ],
+ "cortes_por_10s": 5,
+ "ritmo_palabras_por_minuto": 185,
+ "emocion_dominante": "sorpresa",
+ "cierre": "remate y frase literal final: Porque el banco no te gana con la tasa: te gana con el tiempo.",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "música de fondo y voz humana en español con acento de España",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo con una pregunta universal y dolorosa",
+  "[00:12] Representación visual clara de los bloques de intereses frente a capital",
+  "[00:33] Revelación del truco clave de amortizar al principio con ejemplos monetarios impactantes",
+  "[00:51] Consejo accionable final sobre elegir bajar plazo y no cuota"
+ ],
+ "puntos_debiles": [
+  "[00:06] Datos numéricos muy densos seguidos sin pausa",
+  "[00:28] Podría confundir el coste total con el precio de la vivienda si no se presta atención"
+ ],
+ "pais_o_acento": "España",
+ "_uso": {
+  "promptTokenCount": 6129,
+  "candidatesTokenCount": 1076,
+  "totalTokenCount": 7205,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 5472
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

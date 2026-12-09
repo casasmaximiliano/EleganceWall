@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] Mongo entra en tienda de doña Banana, ve cartel con oferta, una tonelada de plátanos por 100 hojas verdes. Esos son muchos plátanos. Mongo no se lo piensa. Doña Banana le ofrece envío a domicilio por 15 hojas verdes. Mongo no piensa regalar su dinero. Tonelada entra perfectamente en troncomóvil de Mongo. Después de media hora consigue atar plátanos en troncomóvil, pero antes de que Mongo pueda entrar, techo se hunde. Troncomóvil queda aplastado. Ahora necesita comprar otro nuevo, ¿pero cuál? En concesionario encuentra de todo, nuevos, usados, baratos, caros, financiados. Mongo piensa que lo inteligente es comprar más barato. Pero acaba de destrozar troncomóvil por intentar ahorrar 15 hojas verdes. Hoy mono descubrirá qué se esconde detrás de precio de troncomóvil. Trampas que pueden costarle miles de hojas verdes y si realmente conviene comprar nuevo o de segunda mano. Capítulo 1. Pagar por estrenar. Mono vendedor enseña troncomóvil nuevo por 30000 hojas verdes. Pantalla enorme, asientos impecables y olor a troncomóvil que jamás ha transportado tonelada de plátanos. Al lado encuentra mismo modelo, 4 años más viejo, por 21000 hojas verdes. Mono lo insiste en que estrenar siempre sale mejor. Nadie sabe qué ha hecho anterior dueño con troncomóvil. Mongo prueba ambos, para ir al trabajo hacen exactamente lo mismo, pero uno cuesta 9000 hojas verdes más y hay motivo. Troncomóvil nuevo empieza a perder valor desde que sale de concesionario. Primer propietario paga por estrenarlo, siguiente comprador ya no paga ese privilegio. Eso se llama depreciación, pérdida de valor que sufre troncomóvil con años, kilómetros y desgaste. Troncomóvil con cuatro o cinco años puede costar incluso mitad de lo que valía nuevo, dependiendo de modelo, uso y demanda. Mongo empieza a entender negocio, si compra usado, otro mono ya ha soportado buena parte de depreciación. Pero hay detalle importante, más de cuatro de cada 10 troncomóviles vendidos de segunda mano tienen más de 15 años. Troncomóvil puede ser barato porque ha perdido valor o porque está a punto de pedir jubilación. Mongo decide buscar uno usado, pero de pocos años, así podría ahorrarse miles de hojas verdes. Hasta que mono vendedor enseña dos ofertas, troncomóvil nuevo, 199 hojas verdes al mes, troncomóvil usado, 410 hojas verdes al mes. Mongo mira ambos precios, vuelve a mirar las cuotas, no entiende nada, cómo puede pagar menos cada mes por troncomóvil que cuesta 9000 hojas verdes más, dónde está trampa.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador, Mongo, doña Banana, mono vendedor, moncho, mono cliente",
+ "gancho_texto": "Mongo entra en tienda de doña Banana, ve cartel con oferta, una tonelada de plátanos por 100 hojas verdes.",
+ "gancho_visual": "Mongo en una tienda de plátanos mirando un cartel gigante de oferta",
+ "texto_en_pantalla_inicio": "OFERTA 1 TONELADA 100",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 4,
+ "promesa": "Descubrirás la verdad oculta sobre comprar coches nuevos o usados y cómo ahorrar dinero.",
+ "tema": "Depreciación, financiación y costes ocultos al comprar un coche nuevo o usado",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Mongo compra una tonelada de plátanos y destruye su troncomóvil.",
+  "[00:30] Mongo visita el concesionario y compara un coche nuevo y uno usado.",
+  "[00:53] Capítulo 1: Pagar por estrenar y el concepto de depreciación.",
+  "[02:34] Capítulo 2: Mono encerrado, financiación y trampas de cuotas mensuales.",
+  "[03:42] Análisis de OCU sobre 13 portales de troncomóviles usados en España.",
+  "[05:01] Capítulo 3: Ganga con sorpresa, costes ocultos de segunda mano, garantía y TAE.",
+  "[08:20] Capítulo 4: Realidad de troncomóvil, coste total de propiedad (TCO).",
+  "[10:24] Ejemplo con Stellantis y conclusión final."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 180,
+ "emocion_dominante": "humor",
+ "cierre": "CTA suscribirse y remate humorístico sobre Stellantis. Frase literal final: \"Ir a ver vídeos sobre cómo Stellantis pasó de ser gigante del automóvil a sufrir crisis millonaria.\"",
+ "pide_suscribirse_o_comentar": "Suscribirme",
+ "fuentes_mencionadas": "OCU",
+ "musica_y_sonido": "Música animada estilo didáctico, efectos de sonido de coches, golpes y calculadoras",
+ "puntos_fuertes": [
+  "[00:04] Presentación clara de la oferta inicial con plátanos y hojas verdes.",
+  "[00:53] Explicación visual y sencilla de la depreciación.",
+  "[02:37] Demostración matemática del error de mirar solo la cuota mensual.",
+  "[09:36] Introducción del concepto clave Coste Total de Propiedad (TCO)."
+ ],
+ "puntos_debiles": [
+  "[03:42] Transición algo rápida a los datos de la OCU.",
+  "[08:20] Acumulación de muchos cálculos seguidos que pueden saturar al espectador."
+ ],
+ "pais_o_acento": "España",
+ "_uso": {
+  "promptTokenCount": 59732,
+  "candidatesTokenCount": 1366,
+  "totalTokenCount": 61098,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 59075
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

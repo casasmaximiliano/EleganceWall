@@ -1,0 +1,57 @@
+{
+ "transcripcion": "[00:00] amiga ponte cómoda porque vamos a estar hablando de dinero y abundancia. [00:03] En este video te voy a contar cómo transformé completamente mi vida financiera en tan solo 6 meses y sobre todo cómo logré sanar mi relación con el dinero. [00:13] Un poquito de mi historia: hace 6 meses yo envié mi arriendo que en ese entonces eran $600 mensuales, eso no es mucho para los arriendos de la ciudad en la que yo vivo, y yo me quedé sin un peso en la cuenta. [00:23] Yo estaba llena de deudas, no tenía para pagar el último semestre de mi universidad, entonces estaba superestresada porque no sabía cómo me iba a graduar. [00:30] Yo lloraba semanalmente por problemas financieros y vivía con una ansiedad financiera en el pecho que no me dejaba respirar. [00:37] Sin embargo, yo me comprometí conmigo misma y en tan solo 6 meses logré pagar todas mis deudas, duplicar mis ingresos y empezar a vivir la vida libre y tranquila financieramente que yo tanto deseaba. [00:51] Si tú estás en el momento de tu vida en el que sientes que estás hecha para más financieramente, pero no logras llegar ahí, este video te va a caer como anillo al dedo. [00:59] Si no me conoces, muchísimo gusto, yo soy Lola, me encuentras en mis otras redes sociales como Soylola_lolitas, lolitas con dos eses al final. [01:05] Me apasiona, vivo y respiro de hablar de crecimiento y expansión femenina, y ayudar a las mujeres a sanar la relación con ellas mismas y a encontrar su versión más expansiva y más poderosa. [01:17] Uno de los temas que a mí más me encantan son las finanzas personales, que hoy estamos inaugurando. [01:23] [Resumen del bloque 01:23-01:59]: Explica que los problemas con el dinero no son individuales sino sistemáticos y patriarcales, y que las mujeres necesitan que el dinero circule en sus manos para retomar el poder. [02:05] [Resumen del bloque 02:05-06:00]: Desarrolla el primer paso para sanar la relación con el dinero: deconstruir creencias limitantes, entender el valor interno vs. externo y la ley de atracción basada en lo que uno es. [06:00] [Resumen del bloque 06:00-11:00]: Presenta el segundo punto: educarse financieramente a través de registrar todos los gastos y crear un plan financiero con la regla 50/30/20. [11:00] [Resumen del bloque 11:00-21:32]: Explica la ley de la exposición, cómo rodearse de abundancia y expone su testimonio personal de cómo duplicó sus ingresos al mudarse a un edificio lujoso.",
+ "formato_visual": "cara_a_camara",
+ "personajes": "narrador (Lola)",
+ "gancho_texto": "Amiga ponte cómoda porque vamos a estar hablando de dinero y abundancia",
+ "gancho_visual": "Mujer joven hablando frente a la cámara junto a una ventana con micrófono de solapa en forma de corazón",
+ "texto_en_pantalla_inicio": "Abundancia financiera en 6 meses",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 13,
+ "promesa": "Cómo transformar tu vida financiera y sanar tu relación con el dinero en 6 meses",
+ "tema": "finanzas personales y manifestación de abundancia",
+ "categoria": "ahorro_consejos",
+ "estructura": [
+  "[00:00] Introducción y promesa del video",
+  "[00:13] Historia personal de crisis financiera",
+  "[01:23] Por qué el dinero para mujeres es un problema sistémico",
+  "[02:16] Paso 1: Deconstruir creencias limitantes sobre el dinero",
+  "[05:59] Paso 2: Educarse financieramente y registrar gastos",
+  "[08:12] Creación de un plan financiero (Regla 50/30/20)",
+  "[13:09] La ley de la exposición y testimonio personal"
+ ],
+ "cortes_por_10s": 1,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "aspiracion",
+ "cierre": "CTA suscribirse y comentarios, frase final: 'Las amo un monton, besitos'",
+ "pide_suscribirse_o_comentar": "vayan a seguirme a TikTok allá les doy muchísimos tips y díganme por favor en los comentarios de qué les gustaría que hablásemos en el próximo video",
+ "fuentes_mencionadas": "",
+ "musica_y_sonido": "Voz humana clara con micrófono de solapa y luz natural",
+ "puntos_fuertes": [
+  "00:03 Promesa clara de transformación en tiempo récord (6 meses)",
+  "00:13 Historia de vulnerabilidad y deuda con la que la audiencia se identifica",
+  "02:16 Enfoque holístico que une mentalidad, emociones y finanzas",
+  "07:22 Demostración visual práctica de una plantilla de gastos"
+ ],
+ "puntos_debiles": [
+  "01:23 Introducción conceptual un poco larga antes de llegar al primer paso",
+  "06:00 Transiciones largas entre conceptos de mentalidad y herramientas prácticas"
+ ],
+ "pais_o_acento": "colombiano",
+ "_uso": {
+  "promptTokenCount": 118406,
+  "candidatesTokenCount": 1322,
+  "totalTokenCount": 119728,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 117749
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

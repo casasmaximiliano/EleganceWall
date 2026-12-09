@@ -1,0 +1,60 @@
+{
+ "transcripcion": "[00:00] Te voy a enseñar cómo hacer trading en Binance con poco dinero en menos de 2 minutos. [00:04] Primero abre la app, toca Futuros en la parte inferior. [00:07] Donde dice disponible, toca el símbolo de más. [00:09] Luego transferir y pasa saldo desde Spot hasta USD-M, preferiblemente USDT. [00:15] En este ejemplo voy a usar 10 dólares. [00:18] Si ves la letra M, tócala y cámbiala a modo activo único. Te debería quedar una S. [00:22] Después toca donde dice Cruzado y cámbialo a Aislado. Esto es importante para limitar mejor el riesgo de la operación. [00:28] En el medio puedes ajustar el apalancamiento. Hay monedas que permiten 50, 100x o más, pero mientras más apalancamiento uses, más rápido puedes perder tu capital. [00:38] Para este ejemplo usaré 21x. [00:40] Ahora entra donde dice Perp y escoge la moneda con la que quieres operar. Yo usaré Ethereum. [00:45] Antes de entrar a una operación, revisa el gráfico donde están las velas. Si pones 15 minutos o 1 hora, puedes ver el movimiento más reciente del precio. En este caso vemos una tendencia alcista, así que voy a abrir un long. [00:57] Asegúrate de que la orden esté en Market. Luego cambia el monto a USDT tamaño de la orden. [01:03] Aunque transferí solo 10 dólares, con 21x puedo abrir una posición de 200 gracias al apalancamiento. [01:09] Antes de ejecutar, enchula TP/SL. En Take Profit colocas el precio al que crees que puede llegar la moneda. En mi caso pondré 1800. Si el precio llega hasta ahí, ganaría 11 dólares. Y en Stop Loss coloca el precio donde quieres limitar tus pérdidas. En mi caso pondré 1650. Si el precio cae hasta ahí, perdería 5 dólares. [01:28] Ahora sí, toco abrir Long. Si Binance te muestra una pantalla de consejos, puedes revisarla o darle omitir. Luego vuelves a tocar abrir Long para abrir la operación. Y listo. [01:37] Abajo puedes ver tu operación en tiempo real. Si la quieres cerrar manualmente, toca Cerrar, Confirmar y listo. [01:43] Obviamente esto es solo un ejemplo rápido. Para hacer trading bien necesitas aprender gestión de riesgo, análisis técnico y controlar tus emociones. [01:51] Si quieres seguir aprendiendo conmigo, escanea el código QR o entra al enlace que está en mi perfil y únete a mi grupo de WhatsApp. Ahí voy a compartir más estrategias.",
+ "formato_visual": "mixto",
+ "personajes": "Narrador (Anthony Alvarez)",
+ "gancho_texto": "Te voy a enseñar cómo hacer trading en Binance con poco dinero en menos de 2 minutos.",
+ "gancho_visual": "Hombre sonriente con gorra de Binance sentado en una silla gamer con texto en verde y blanco en pantalla.",
+ "texto_en_pantalla_inicio": "TE VOY A ENSEÑAR CÓMO HACER TRADING EN BINANCE CON POCO DINERO",
+ "tipo_gancho": "promesa",
+ "segundos_hasta_primer_dato": 4,
+ "promesa": "Enseñar a hacer trading en Binance con poco dinero en menos de 2 minutos.",
+ "tema": "Tutorial paso a paso para operar futuros en Binance con $10",
+ "categoria": "inversion",
+ "estructura": [
+  "[00:00] Gancho y promesa del tutorial rápido.",
+  "[00:04] Paso 1: Ingresar a la sección de Futuros en la app.",
+  "[00:07] Paso 2: Transferir fondos de Spot a Futuros USD-M.",
+  "[00:18] Paso 3: Configurar Modo Activo Único y Margen Aislado.",
+  "[00:29] Paso 4: Ajuste de apalancamiento y advertencia sobre el riesgo.",
+  "[00:40] Paso 5: Seleccionar par (ETH/USDT) y análisis rápido de tendencia en gráfico.",
+  "[00:57] Paso 6: Configurar orden Market, tamaño de posición, Take Profit y Stop Loss.",
+  "[01:28] Paso 7: Confirmar la orden y cómo monitorear o cerrar la operación.",
+  "[01:44] Exención de responsabilidad e importancia de la educación en trading.",
+  "[01:51] CTA: Escanear QR o ir al link del perfil para ingresar al grupo de WhatsApp."
+ ],
+ "cortes_por_10s": 6,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "aspiracion",
+ "cierre": "CTA directo mostrando código QR y navegación en perfil de YouTube/redes: 'Ahi voy a compartir más estrategias.'",
+ "pide_suscribirse_o_comentar": "Si quieres seguir aprendiendo conmigo, escanea el código QR o entra al enlace que está en mi perfil y únete a mi grupo de WhatsApp.",
+ "fuentes_mencionadas": "Binance App",
+ "musica_y_sonido": "Música electrónica/hip-hop de fondo rítmica, efectos de sonido (whoosh, clicks de interfaz), voz en off clara del creador.",
+ "puntos_fuertes": [
+  "[00:00] Gancho directo enfocado en una necesidad altamente demandada (ganar/operar con poco dinero y rápido).",
+  "[00:04] Interfaz del teléfono muy bien editada con resaltados amarillos que hacen que el tutorial sea fácil de seguir.",
+  "[01:09] Ejemplo práctico con cifras claras de ganancia ($11) y pérdida ($5) al explicar Take Profit y Stop Loss."
+ ],
+ "puntos_debiles": [
+  "[00:28] La explicación del apalancamiento es demasiado veloz para principiantes sin experiencia previa.",
+  "[01:45] El cambio repentino del tutorial a tomas fuera del teléfono puede hacer que algunos usuarios pierdan interés antes del CTA."
+ ],
+ "pais_o_acento": "Venezuela",
+ "_uso": {
+  "promptTokenCount": 11569,
+  "candidatesTokenCount": 1505,
+  "totalTokenCount": 14691,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 10912
+   }
+  ],
+  "thoughtsTokenCount": 1617,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

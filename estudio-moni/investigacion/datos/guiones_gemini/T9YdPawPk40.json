@@ -1,0 +1,59 @@
+{
+ "transcripcion": "[00:00] Monolo y Moncho entran en tienda de troncomóviles. Querían mismo modelo, mismo color, mismo precio. Salen conduciendo troncomóvil idéntico, pero cada uno firma papel distinto. [00:10] 10 años después, la situación de Monolo y Moncho no se parece en nada. [00:15] Mongo también quiere troncomóvil. Mira el precio: 30.000 hojas verdes. Mongo no tiene 30.000 hojas verdes. [00:21] Entonces el mono vendedor sonríe y ofrece un pago pequeñito cada mes. Suena a trato perfecto para mono sin ahorros. [00:27] Hoy el mono explica por qué una de estas dos decisiones puede llevar a un mono a la ruina y qué debería hacer el mono que quiere tener troncomóvil propio. [00:35] Capítulo 1: Dos firmas distintas. [00:38] Monolo firma leasing de troncomóvil: 3 años de contrato, 2.000 hojas verdes de entrada, después 299 hojas verdes al mes. [00:46] El mono vendedor jura que es un chollo: troncomóvil nuevo, garantía completa, cuota bajita. Al acabar 3 años, Monolo devuelve las llaves y se va tan tranquilo. [00:55] Moncho firma una cosa distinta: pide un préstamo a Don Banano, 5 años al 6%. [01:00] 3.000 hojas verdes de entrada, después 522 hojas verdes al mes, 223 más que Monolo cada mes. [01:07] El día 1, Monolo va con el bolsillo más lleno. Paga menos, conduce igual y se siente el más listo de la jungla. Pero hay un detalle que Monolo todavía no ve. [01:16] [Resumen 01:16-01:45] Explicación del concepto de alquiler frente a compra de activos a través del leasing. [01:45-02:15] Análisis del coste de desgaste y la rápida depreciación del troncomóvil recién salido del concesionario. [02:15-02:45] Mongo calcula en la pizarra los números exactos tras el primer ciclo de 3 años para ambos monos. [02:45-03:34] Opciones de Monolo al finalizar el contrato (devolver, comprar valor residual o refinanciar otro leasing). [03:34-04:05] Capítulo 3: El año seis. Comparativa de gastos acumulados cuando Moncho termina de pagar el préstamo. [04:05-04:50] La trampa de la cuota eterna del leasing acumulada en el tiempo frente a la propiedad total. [04:50-05:30] Capítulo 4: La letra pequeña. Penalizaciones por exceso de kilometraje anual. [05:30-05:55] Promoción de la newsletter EcoNews como herramienta de educación financiera. [05:55-06:57] Inspección de desgastes al devolver el vehículo: facturas sorpresa por arañazos, manchas y comisiones de devolución. [06:57-07:59] Capítulo 5: El precio de comprar. Mantenimiento, reparaciones mecánicas tras vencer la garantía y curva de depreciación. [07:59-09:00] Capítulo 6: Cuándo el leasing sí gana. Ventajas fiscales para empresas y vehículos de alto lujo. [09:00-10:08] Cálculo a 10 años vista, el impacto en la riqueza personal y recomendación final.",
+ "formato_visual": "animacion_2d",
+ "personajes": "Narrador en voz off, Monolo, Moncho, Mongo, Mono Vendedor, Don Banano, Mono Mecánico",
+ "gancho_texto": "Monolo y Moncho entran en tienda de troncomóviles.",
+ "gancho_visual": "Dos gorilas animados entran en un puesto de venta de coches de bambú en la selva.",
+ "texto_en_pantalla_inicio": "TRONCOMÓVILES",
+ "tipo_gancho": "comparacion",
+ "segundos_hasta_primer_dato": 38,
+ "promesa": "Explicar cuantitativamente si conviene comprar o arrendar (leasing) un coche comparando el impacto financiero a 10 años.",
+ "tema": "Leasing financiero de vehículos vs. Compra mediante préstamo",
+ "categoria": "costo_real_cotidiano",
+ "estructura": [
+  "[00:00] Introducción y planteamiento del dilema de compra vs leasing.",
+  "[00:35] Capítulo 1: Dos firmas distintas (Condiciones financieras del leasing y del préstamo).",
+  "[01:38] Capítulo 2: Tres años (Depreciación y concepto de 'estar bajo agua').",
+  "[03:34] Capítulo 3: Año seis (Comparación de costes al liquidar el préstamo).",
+  "[04:50] Capítulo 4: Letra pequeña que los monos no leen (Kilometraje, desgaste y comisiones de devolución).",
+  "[06:57] Capítulo 5: El precio de comprar (Mantenimiento fuera de garantía y depreciación desacelerada).",
+  "[08:00] Capítulo 6: Cuándo el leasing sí gana (Beneficios fiscales para empresas, coches superdeportivos e inversión de la diferencia).",
+  "[09:38] Conclusión final a 10 años y recomendación del canal."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 145,
+ "emocion_dominante": "curiosidad",
+ "cierre": "CTA para suscribirse a la newsletter y recomendación de un vídeo sobre mecánicos de coches. Frase literal: '...hasta mecánicos dicen que comprar troncomóvil es muy mala idea.'",
+ "pide_suscribirse_o_comentar": "Mono espectador puede suscribirse a EcoNews en el enlace de descripción, comentario fijado o escaneando QR.",
+ "fuentes_mencionadas": "EcoNews",
+ "musica_y_sonido": "Voz narrativa humorística en español de España, música de fondo alegre/dinámica, efectos de motor, firmas de papel, ruidos de caja registradora y tiza en pizarra.",
+ "puntos_fuertes": [
+  "[00:10] Contraste visual impactante entre la ruina de Monolo y la casa en el árbol con coche pagado de Moncho 10 años después.",
+  "[02:18] Presentación limpia y directa de datos matemáticos en pizarra para facilitar la comprensión.",
+  "[04:50] Desglose riguroso de cláusulas ocultas que habitualmente se pasan por alto en los contratos de leasing.",
+  "[08:00] Análisis imparcial mostrando en qué escenarios específicos (fiscalidad/lujo) el leasing es la opción ganadora."
+ ],
+ "puntos_debiles": [
+  "[05:30] Interrupción publicitaria para promocionar la newsletter que rompe la fluidez de la explicación de la letra pequeña.",
+  "[08:55] Proyección de datos acumulados a 10 años multiplicando por 5 vehículos que puede saturar con demasiadas cifras de golpe."
+ ],
+ "pais_o_acento": "España",
+ "_uso": {
+  "promptTokenCount": 55991,
+  "candidatesTokenCount": 1747,
+  "totalTokenCount": 59232,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 55334
+   }
+  ],
+  "thoughtsTokenCount": 1494,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.6-flash"
+}

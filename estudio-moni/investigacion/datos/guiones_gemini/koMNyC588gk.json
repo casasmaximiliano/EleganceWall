@@ -1,0 +1,58 @@
+{
+ "transcripcion": "[00:00] Un surfista le saca las tiras a su chancla, [00:02] le da la vuelta a la suela y se las vuelve a poner. [00:05] Sin saberlo, acaba de salvar una marca que terminaría en el MoMA de Nueva York. [00:09] La chancla es Havaianas. [00:11] La lanzó São Paulo Alpargatas en 1962, [00:15] copiando una sandalia japonesa, la zōri, [00:17] que tenía la suela de paja de arroz y las tiras de tela. [00:20] Cambiaron la paja por goma, pero le dejaron un recuerdo: [00:22] esos granitos de la plantilla imitan granos de arroz. [00:25] Era barata y resistente: plantilla blanca, tiras azules. [00:29] En menos de un año, la fábrica ya hacía más de 13.000 pares al día [00:33] y vendedores en furgonetas Combi la llevaban por todo Brasil. [00:36] En los 80, con la inflación disparada, [00:38] el gobierno le controló el precio, como al arroz y a los frijoles. [00:41] ¡Una chancla! [00:43] Ese éxito tenía un costo: en Brasil se decía: [00:45] \"Quien usa Havaianas es pobre\". [00:48] Durante 32 años, la marca vendió un solo modelo para las clases más humildes. [00:52] Y entre 1988 y 1993, las ventas cayeron. [00:56] Se había vuelto una mercancía más, sin ningún prestigio. [01:00] La respuesta no salió de la fábrica, salió de la playa. [01:03] Los surfistas brasileños habían empezado a hacer lo mismo que el del principio: [01:07] la suela era blanca por arriba y de color por abajo. [01:09] Al voltearla, el lado de color quedaba arriba, igual que las tiras, [01:13] y el blanco iba contra el piso. [01:15] Vista desde arriba, la chancla era de un solo color. [01:18] La empresa lo vio y en 1994 lanzó las Havaianas Top, [01:21] de un solo color: misma forma, otra imagen. [01:25] Después vinieron la pasarela de Jean Paul Gaultier en París, [01:28] los regalos para los nominados al Óscar [01:30] y seis pares de la joyería H.Stern con oro y diamantes. [01:34] Y en 2017, el MoMA la puso entre las 111 prendas y accesorios que más marcaron el mundo, [01:40] con el modelo original de 1962. [01:43] La idea que sacó a Havaianas de la chancla de pobre la tuvieron los que usaban la chancla de pobre.",
+ "formato_visual": "mixto",
+ "personajes": "narrador en off, surfistas, obreros de fábrica, comerciantes brasileños y modelos de pasarela",
+ "gancho_texto": "Un surfista le saca las tiras a su chancla, le da la vuelta a la suela",
+ "gancho_visual": "Un surfista en la orilla de la playa desmontando la tira azul de su chancla Havaianas blanca sobre la arena al atardecer.",
+ "texto_en_pantalla_inicio": "UN SURFISTA",
+ "tipo_gancho": "curiosidad_incompleta",
+ "segundos_hasta_primer_dato": 5,
+ "promesa": "Descubrir cómo el ingenio callejero de un surfista salvó a Havaianas de la quiebra y la llevó al MoMA de Nueva York.",
+ "tema": "La reinvención de marketing y diseño de la marca Havaianas gracias a la creatividad de sus usuarios.",
+ "categoria": "historia_empresa",
+ "estructura": [
+  "[00:00] Apertura con la acción del surfista modificando su chancla y la conexión con el MoMA.",
+  "[00:09] Historia de origen de Havaianas en 1962 inspirada en la sandalia japonesa zōri.",
+  "[00:25] Escala masiva de distribución y el estigma social de ser un producto para clases humildes.",
+  "[00:36] Control de precios por inflación en los años 80 y declive comercial hacia principios de los 90.",
+  "[01:00] Explicación del hack popular de invertir la suela y el lanzamiento de Havaianas Top en 1994.",
+  "[01:24] Expansión a la alta costura, premios Óscar y consagración cultural en el MoMA.",
+  "[01:43] Remate reflexivo sobre el verdadero origen de la innovación que salvó la marca."
+ ],
+ "cortes_por_10s": 3,
+ "ritmo_palabras_por_minuto": 140,
+ "emocion_dominante": "curiosidad",
+ "cierre": "remate: \"La idea que sacó a Havaianas de la chancla de pobre la tuvieron los que usaban la chancla de pobre.\"",
+ "pide_suscribirse_o_comentar": "",
+ "fuentes_mencionadas": "São Paulo Alpargatas, MoMA de Nueva York, Jean Paul Gaultier, joyería H.Stern",
+ "musica_y_sonido": "Voz en off cinematográfica, efectos de foley (desmonte de goma, olas del mar, ruidos de maquinaria industrial) y música ambiental evolutiva.",
+ "puntos_fuertes": [
+  "[00:00] Apertura con acción física inusual y contrastada de inmediato con una institución de prestigio como el MoMA.",
+  "[00:20] El dato visual e histórico sobre la textura de granos de arroz como homenaje a la sandalia japonesa tradicional.",
+  "[01:00] La resolución del misterio inicial conectando la manipulación de la chancla con la creación de las Havaianas Top.",
+  "[01:43] Cierre con frase de remate antagónica de alto impacto retentivo y emocional."
+ ],
+ "puntos_debiles": [
+  "[00:48] Tramo de datos históricos sobre la caída de ventas de 1988 a 1993 que reduce temporalmente el dinamismo visual.",
+  "[01:28] Sucesión rápida de hitos de lujo (Óscar, diamantes) que enumera sin detenerse en la narrativa central."
+ ],
+ "pais_o_acento": "latinoamericano neutro",
+ "_uso": {
+  "promptTokenCount": 10486,
+  "candidatesTokenCount": 1609,
+  "totalTokenCount": 13854,
+  "promptTokensDetails": [
+   {
+    "modality": "VIDEO",
+    "tokenCount": 9829
+   },
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   }
+  ],
+  "thoughtsTokenCount": 1759,
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.8-flash"
+}
