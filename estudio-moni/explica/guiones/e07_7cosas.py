@@ -151,7 +151,7 @@ d("tag", "sly", "¡Impresora a precio de costo! Se la llevo a su casa.", prop=["
 d("peso", "happy", "¡Barata! ¿Y la tinta?")
 d("tag", "happy", "[evil laugh] Ah, la tinta... la tinta es otra historia.", sacudon=True)
 p("moni", "Una asociación de consumidores del Reino Unido comparó el precio de la tinta original por mililitro. Le ganaba por más de siete veces al champán más caro del mundo.",
-  tipo="numero", valor=7.4, dec=1, pre="×", label="más cara por mililitro que el champán Dom Pérignon", fuente="Which? (Reino Unido), 2021")
+  tipo="versus", a=["🍾 Champán de lujo", "1×"], b2=["🖨️ Tinta original", "7×"], fuente="Which? (Reino Unido), 2021 · precio por mililitro")
 esc("tienda", [("peso", "shock"), ("tag", "sly")])
 d("peso", "shock", "[panicked] ¿Más que el champán? ¿Y yo qué imprimo, el título de un rey?")
 p("moni", "Y encontraron que la tinta original podía costar hasta casi cuatro veces lo que cuesta la compatible. Si imprimís seguido, conviene una impresora con tanque de tinta. Si imprimís dos veces por año, conviene la fotocopiadora de la esquina.",

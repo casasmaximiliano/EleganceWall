@@ -104,6 +104,22 @@ html,body{margin:0;overflow:hidden;background:#000}
 #stk.s2{font-size:84px}
 #corner{position:absolute;right:40px;bottom:-30px;width:300px;pointer-events:none;transform-origin:50% 100%}
 .vert #corner{display:none}
+
+#board{position:absolute;left:40px;right:40px;top:30px;bottom:30px;border-radius:26px;border:22px solid #A06A3A;box-shadow:inset 0 0 120px rgba(0,0,0,.45),0 14px 0 rgba(0,0,0,.3);
+  background:radial-gradient(60% 60% at 30% 30%,rgba(255,255,255,.06),transparent 70%),radial-gradient(50% 50% at 75% 70%,rgba(255,255,255,.04),transparent 70%),#1E4A3A}
+.pzm #grid,.pzm #glow{display:none!important}
+.pzm #stage{background:#E9C9A3}
+.pzc{position:absolute;bottom:-30px;width:380px;transform-origin:50% 100%;pointer-events:none;z-index:2}
+.pzc img{width:100%;display:block;filter:drop-shadow(0 12px 0 rgba(0,0,0,.25))}
+#pzL{left:10px}#pzR{right:10px}
+#pzE{position:absolute;right:50px;bottom:370px;font-size:110px;font-family:'Noto Color Emoji',sans-serif;background:#FFF4E2;border-radius:50%;width:150px;height:150px;line-height:150px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);line-height:1;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.pzm .bars{width:1250px}.pzm .bar .bl{width:420px}.pzm .src{left:0;right:0;text-align:center;top:150px;bottom:auto;color:#CFE3D6;font-size:24px}.pzm .note{color:#CFE3D6}
+.pzm .calc{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);border-style:dashed}
+.pzm .vc{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)}
+.pzm .vc.f{border-color:var(--gold)}
+.pzm .lab,.pzm .qs{color:#F4F1EA}
+.pzm #chap{left:90px;top:70px}.pzm #wm{right:100px;top:74px}
+.pzm #subs{bottom:110px;z-index:4}
 /* miniatura */
 #thumb{position:absolute;inset:0;display:none;z-index:1;isolation:isolate}
 .thumb #thumb{display:block}
@@ -210,6 +226,35 @@ function escFrame(s, t) {
   root.style.opacity = 1; root.style.transform = 'none';
   const sc = W / 1920; root.querySelector('.esc').style.transform = sc !== 1 ? `scale(${sc})` : '';
 }
+
+let pzStart = -1, pzPrev = null;
+const REAC = {tag: ['sly', 'happy', 'sly', 'happy'], phone: ['sly', 'happy', 'sly', 'happy'], bottle: ['worried', 'sly', 'worried', 'shock'],
+  peso: ['shock', 'worried', 'think', 'shock'], centavito: ['shock', 'worried', 'think', 'shock'], moni: ['think', 'happy', 'sly', 'think']};
+function pizarra(s, t, on) {
+  let L = $('#pzL'), R = $('#pzR'), bd = $('#board'), em = $('#pzE');
+  if (!on) { [L, R, bd, em].forEach(e => e && (e.style.display = 'none')); pzStart = -1; return }
+  if (!bd) { bd = document.createElement('div'); bd.id = 'board'; $('#cam').insertBefore(bd, $('#vis'));
+    L = document.createElement('div'); L.id = 'pzL'; L.className = 'pzc'; R = document.createElement('div'); R.id = 'pzR'; R.className = 'pzc';
+    em = document.createElement('div'); em.id = 'pzE';
+    [R, L, em].forEach(e => $('#stage').insertBefore(e, $('#subs'))) }
+  if (pzStart < 0) pzStart = s.start;
+  [L, R, bd].forEach(e => e.style.display = '');
+  const lt = t - s.start, ci = Math.floor(lt / 2.8), con = s.vis.con || ['peso', 'shock'], talk = lt < s.audio;
+  const lk = s.quien === 'moni' ? 'moni' : s.quien, lp = s.quien === 'moni' ? [s.vis.pose || 'think', 'happy', 'sly', 'think'][ci % 4] : REAC[lk][ci % 4];
+  const rk = s.quien === 'moni' ? con[0] : 'moni', rp = s.quien === 'moni' ? (REAC[rk] || REAC.peso)[(ci + (con[1] === 'sly' ? 0 : 0)) % 4] : 'think';
+  const setImg = (e, k, p) => { const src = `poses/${k}_${p}.png`; let im = e.querySelector('img'); if (!im) { im = document.createElement('img'); e.appendChild(im) } if (im.getAttribute('src') !== src) im.setAttribute('src', src) };
+  setImg(L, lk, lp); setImg(R, rk, rp);
+  const ent = back((t - pzStart - .1) / .5), entR = back((t - pzStart - .3) / .5);
+  const bob = talk ? Math.abs(Math.sin(lt * 11)) * .045 : 0;
+  L.style.transform = `translateY(${(1 - ent) * 500}px) scaleY(${1 + bob}) rotate(${talk ? Math.sin(lt * 6) * 2.5 : 0}deg)`;
+  const hop = lt % 2.8 < .35 && ci > 0 ? Math.sin((lt % 2.8) / .35 * Math.PI) * 40 : 0;  // salto de reacción en cada corte
+  R.style.transform = `translateY(${(1 - entR) * 500 - hop}px) rotate(${Math.sin(t * 1.6) * 2}deg)`;
+  // reacción con emoji en el que escucha, en los números grandes
+  const v = s.vis, big = v.tipo === 'numero' || v.tipo === 'calc' || v.tipo === 'versus' || v.tipo === 'barras';
+  if (big) { const ke = (lt - 1.2) / .35, EMO = {tag: '😏', phone: '😏', bottle: '😬', moni: '🤓'}[rk] || '😱';
+    em.style.display = ke > 0 && lt < s.audio ? '' : 'none'; em.textContent = EMO; em.style.transform = `scale(${back(ke)}) rotate(${Math.sin(t * 5) * 8}deg)` }
+  else em.style.display = 'none';
+}
 function subsAt(s, lt) { if (!s.subs) return ''; let c = s.subs[0]; for (const x of s.subs) if (x.t <= lt) c = x; return lt > s.audio + .2 ? '' : esc(c.txt).replace(/(\$?\d[\d.,]*\s?(%|M\b|millones)?)/g, '<b>$1</b>') }
 function drawArrow(el, k) {
   const svg = $('#arrow'); svg.setAttribute('width', W); svg.setAttribute('height', H);
@@ -247,12 +292,10 @@ window.frame = function (t) {
   }
   if ($('#stk')) $('#stk').style.display = 'none';
   $('#grid').style.display = ''; $('#glow').style.display = ''; if (escKey) { escKey = null; cur = null }
-  if (s.quien === 'moni' || s.quien === 'peso' || s.quien === 'centavito') {  // pizarra: el que habla mira desde la esquina
-    let c = crn; if (!c) { c = document.createElement('img'); c.id = 'corner'; $('#stage').insertBefore(c, $('#subs')) }
-    const PZ = s.quien === 'moni' ? [s.vis.pose || 'think', 'happy', 'sly', 'think'] : ['shock', 'worried', 'shock', 'happy'], cz = Math.floor((t - s.start) / 2.8) % 4;
-    const src = `poses/${s.quien}_${PZ[cz]}.png`; if (c.getAttribute('src') !== src) c.setAttribute('src', src);
-    const k = back((t - s.start) / .4), talk = t - s.start < s.audio; c.style.display = ''; c.style.transform = `translateY(${(1 - k) * 300}px) scaleY(${1 + (talk ? Math.abs(Math.sin((t - s.start) * 11)) * .04 : 0)}) rotate(-6deg)`;
-  } else if (crn) crn.style.display = 'none';
+  const pz = !!s.quien && !VERT;  // serie de historias: la pizarra de Moni, con ella y alguien que reacciona
+  document.body.classList.toggle('pzm', pz);
+  if (crn) crn.style.display = 'none';
+  pizarra(s, t, pz);
   if (cur !== s) {  // pantalla nueva solo si cambia el contenido visual
     const same = cur && cur.vis && JSON.stringify(cur.vis) === JSON.stringify(s.vis);
     if (!same) { $('#vis').innerHTML = html(s.vis); built = s }
@@ -270,7 +313,7 @@ window.frame = function (t) {
   $('#cam').style.transformOrigin = `${fx}px ${fy}px`; $('#cam').style.transform = `translate(${CUT[1]}px,${CUT[2]}px) scale(${z})`;
   // animaciones por tipo
   root.querySelectorAll('[data-late]').forEach(e => { const k = ease((bl - .7) / .4); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)` });
-  const n = root.querySelector('[data-n]'); if (n) { const k = built.start < 1 ? 1 : ease(bl / .8); n.textContent = (v.pre || '') + fmt(v.valor * k, v.dec || 0) + (v.suf || '') }
+  const n = root.querySelector('[data-n]'); if (n) { const k = built.start < 1 ? 1 : ease(bl / .8); n.textContent = (v.pre || '') + fmt(v.valor * k, v.dec || 0) + (v.suf || ''); const pk = bl > .8 && bl < 1.25 ? Math.sin((bl - .8) / .45 * Math.PI) : 0; n.style.transform = `scale(${1 + pk * .14}) rotate(${pk * -2}deg)` }
   root.querySelectorAll('[data-step]').forEach(e => { const i = +e.dataset.step, k = ease((bl - .25 - i * Math.min(.9, dur / (v.filas.length + 2))) / .35); e.style.opacity = k; e.style.transform = `translateX(${(1 - k) * 60}px)` });
   root.querySelectorAll('.bf').forEach((e, i) => { const k = ease((bl - .3 - i * .25) / .9); e.style.width = (+e.dataset.w * 72 * k) + '%';
     const bv = e.parentNode.querySelector('.bv'); bv.style.left = (+e.dataset.w * 72 * k) + '%'; const val = +bv.dataset.v; bv.textContent = (bv.dataset.p || '') + fmt(val * k, Number.isInteger(val) ? 0 : 2) + (bv.dataset.s || ''); bv.style.opacity = k });
