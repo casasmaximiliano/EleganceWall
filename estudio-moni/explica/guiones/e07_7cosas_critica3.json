@@ -1,0 +1,31 @@
+{
+ "nota_general": 6,
+ "me_quedaria_hasta": "02:20, porque la explicación del estudio de gimnasio se hace densa y repetitiva con tantos números",
+ "gancho_0_30": "Funciona el conflicto rápido del aguinaldo gastado en nada; no funciona la transición tan lenta hacia las 7 cosas",
+ "momentos_aburridos": [
+  "02:00 - 02:25 - Demasiados decimales y promedios seguidos",
+  "04:35 - 05:05 - Explicación del agua en galones y céntimos muy densa"
+ ],
+ "chistes_que_funcionan": [
+  "02:32 - 'Una a anotarme y otra a buscar la campera'",
+  "05:08 - 'Shh. No le cuentes a nadie.' (la botellita)"
+ ],
+ "chistes_que_no": [
+  "04:12 - 'Con esa plata me compro una vaca y la planta' - medio tonto y no suma valor"
+ ],
+ "voces": "Buena naturalidad general, acento latino neutro con tonada rioplatense sutil. Algunas pausas raras en la edición de audio pero nada grave.",
+ "problemas_visuales": [
+  "01:35 - El texto '40 páginas' choca un poco con la estética del teléfono"
+ ],
+ "ritmo": "Los cortes en los capítulos de la pizarra son buenos, pero las placas de datos tienen demasiados números en pantalla al mismo tiempo.",
+ "claridad_de_datos": "Los datos están bien citados (EE.UU., estudios reales), pero a veces la conversión de galones a litros marea un poco al espectador común.",
+ "titulo_y_miniatura": "Sí cumple la promesa, recorre las 7 categorías de compras innecesarias con buen humor.",
+ "cambios_obligatorios": [
+  "Reducir a la mitad el tiempo dedicado a la explicación de las estadísticas del gimnasio",
+  "Simplificar los números del agua embotellada para que se entiendan de golpe",
+  "Hacer más ágiles las placas de la pizarra con menos texto simultáneo",
+  "Eliminar un par de chistes repetitivos sobre el valor del dinero"
+ ],
+ "publicaria": "con cambios",
+ "_modelo": "gemini-3.5-flash-lite"
+}

@@ -72,7 +72,7 @@ p("moni", "Así que cada visita les salía diecisiete dólares. Y el mismo gimna
 esc("calle", [("centavito", "shock"), ("peso", "shock")])
 d("centavito", "shock", "¿Diecisiete dólares por visita? ¡Ni que te hicieran masajes!", sfx="boing")
 p("moni", "Siete dólares de más por visita, cuatro visitas por mes, doce meses: trescientos setenta y cinco dólares por año. Pagados por ir menos de lo que uno cree.",
-  tipo="calc", filas=[["$17,27 − $10 = $7,27 por visita"], ["× 4,3 visitas × 12 meses"]], res="$375 por año", nota="cálculo propio con los datos del estudio")
+  tipo="numero", valor=375, pre="$", label="por año, de más, por pagar cuota y casi no ir", fuente="cálculo propio con los datos de DellaVigna y Malmendier")
 esc("calle", [("centavito", "worried"), ("peso", "shock")])
 d("centavito", "worried", "[sighs] Yo fui dos veces. Una a anotarme y otra a buscar la campera.", sticker="2 VECES", sfx="boing")
 
@@ -118,11 +118,11 @@ esc("calle", [("peso", "happy"), ("bottle", "sly")])
 d("bottle", "sly", "[mischievously] Agua mineral, de manantial, de montaña, de... bueno, de algún lado.", prop=["🏔️", 1600, 260])
 d("peso", "happy", "Me llevo una por día. ¡La salud no tiene precio!")
 p("moni", "La salud no tiene precio. El agua, sí. Según la asociación de empresas de agua de Estados Unidos, el agua de la red cuesta menos de medio centavo el galón. En botellitas individuales, cerca de siete dólares y medio.",
-  tipo="versus", a=["Agua de la canilla", "$0,004"], b2=["En botellitas", "$7,50"], fuente="AWWA, citada por Business Insider (2013) · por galón")
+  tipo="versus", a=["🚰 De la canilla", "medio centavo"], b2=["💧 En botellitas", "$7,50"], fuente="AWWA, citada por Business Insider (2013) · precio por galón (3,8 litros)")
 esc("calle", [("peso", "shock"), ("bottle", "worried")])
 d("peso", "shock", "¿Siete dólares y medio el galón? ¡Es más cara que la nafta!", sticker="¿MÁS QUE LA NAFTA?")
 p("moni", "Una botellita de medio litro por día son trescientos sesenta y dos dólares por año. La misma agua de la canilla: diecinueve centavos. Con un filtro, si no te gusta el gusto, igual ganás por goleada.",
-  tipo="calc", filas=[["0,5 litros × 365 días"], ["en botellita: $1,98 el litro"]], res="$362 por año", nota="de la canilla: $0,19 por año")
+  tipo="versus", a=["🚰 De la canilla", "$0,19 al año"], b2=["💧 En botellita", "$362 al año"], fuente="cálculo propio: medio litro por día durante un año")
 esc("calle", [("peso", "shock"), ("bottle", "worried")])
 d("peso", "shock", "¿Diecinueve centavos? ¡Eso lo tengo en el bolsillo!", sfx="pop")
 d("bottle", "worried", "[gulps] Shh. No le cuentes a nadie.", sticker="SHH")
