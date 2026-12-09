@@ -709,7 +709,7 @@ for _sc in ESCENAS_ESPERAR.values():
 
 # ---- día 14: «¡Te toca a ti!» (compartir y esperar el turno), con la pelota roja de lunares ----
 def _pel(who):
-    return _gu("ball", who, 0.42)
+    return _gu("ball", who, 0.6)
 
 
 def _bola(x, y):
@@ -747,7 +747,7 @@ ESCENAS_TURNO = {
                                  _pel("PIPO"), dict(mode="accion", who="PIPO", que="abrazar", frm=0, hacia="ball")]),
         # «Pero jugar solito no es divertido,»
         ("meadow", "PIPO", [_MU, *_pos(PIPO="frente"), _cam("general"), _bola(1.4, -2.2),
-                            dict(mode="accion", who="PIPO", que="cabeza_abajo", frm=0)]),
+                            dict(mode="accion", who="PIPO", que="agacharse", frm=0)]),
         # «¡con amigos todo es más lindo!»
         ("meadow", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
                                                              ZUMBI="centro"), _cam("general"), _pel("PIPO")]),
@@ -760,10 +760,10 @@ ESCENAS_TURNO = {
         ("meadow", "LULA:happy PIPO", [_MU, *_pos(LULA="centro", PIPO="hongos"), dict(_cam("izq"), grupo=True),
                                        _pel("LULA"), dict(mode="sparkle", who="LULA")]),
         # «Zumbi la empuja con su naricita,»
-        ("meadow", "ZUMBI TOTO", [_MU, *_pos(ZUMBI="centro", TOTO="derecha"), dict(_cam("general"), grupo=True),
-                                  _bola(0.3, -1.9), dict(mode="accion", who="ZUMBI", que="agacharse", frm=0)]),
+        ("meadow", "ZUMBI", [_MU, *_pos(ZUMBI="frente"), _cam("general"), _bola(1.4, -2.4),
+                             dict(mode="accion", who="ZUMBI", que="agacharse", frm=0)]),
         # «¡y Abu Tortu la pasa despacito!»
-        ("meadow", "ABU PIPO", [_MU, *_pos(ABU="piedras", PIPO="frente"), _cam("general"), _bola(2.0, -1.2)]),
+        ("meadow", "ABU", [_MU, *_pos(ABU="centro"), _cam("general"), _bola(1.0, -2.0)]),
     ],
     "Bridge": [
         # «Si tú quieres jugar, pregunta: "¿Me prestas?"»
@@ -773,10 +773,10 @@ ESCENAS_TURNO = {
         ("meadow", "LULA:happy ZUMBI", [_MU, *_pos(LULA="centro", ZUMBI="hongos"), dict(_cam("izq"), grupo=True),
                                         _pel("LULA")]),
         # «Zumbi la empuja con su naricita,»
-        ("meadow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI="centro", PIPO="derecha"), dict(_cam("der"), grupo=True),
-                                  _bola(0.6, -1.6)]),
+        ("meadow", "ZUMBI", [_MU, *_pos(ZUMBI="frente"), _cam("general"), _bola(1.4, -2.4),
+                             dict(mode="accion", who="ZUMBI", que="agacharse", frm=0)]),
         # «¡y Abu Tortu la pasa despacito!»
-        ("meadow", "ABU TOTO", [_MU, *_pos(ABU="piedras", TOTO="derecha"), _cam("general"), _bola(2.0, -1.2)]),
+        ("meadow", "ABU", [_MU, *_pos(ABU="centro"), _cam("general"), _bola(1.0, -2.0)]),
     ],
     "Final Chorus": _coro_turno(grande=True),
     # «¡Te toca a ti!»

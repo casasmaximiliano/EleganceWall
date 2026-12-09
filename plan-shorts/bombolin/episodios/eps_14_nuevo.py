@@ -56,7 +56,7 @@ def ON(sp, who, frm, hasta=None, at=(0.45, 0.55), w=0.32, **kw):
 
 def PEL(who, frm=0, hasta=None, **kw):
     """la pelota en las manos de alguien"""
-    return ON("ball", who, frm, hasta, w=0.42, **kw)
+    return ON("ball", who, frm, hasta, w=0.6, **kw)
 
 
 def PISO(at, frm=0, hasta=None, **kw):
@@ -91,7 +91,9 @@ S14 = [
         L("PIPO", "¡Pero es mía, mía, mía! ¡La abrazo fuerte!"),
         L("ZUMBI", "¡Zzzí! ¿Me la prestas un ratito?"),
         L("PIPO", "¡No! ¡Es mía!"),
-        L("ZUMBI", "Uy… bueno…")]),
+        L("ZUMBI", "Uy… bueno…"),
+        L("LULA", "Bombolín, compartir también es divertido."),
+        L("PIPO", "¡No! ¡Mi pelota se queda conmigo!")]),
     # 3 · la explicación corta: cómo ayuda el niño
     ("meadow", ["🔢"], "PIPO TOTO LULA:happy ZUMBI", [
         L("LULA", "¡Necesitamos tu ayuda para jugar por turnos!"),
@@ -120,7 +122,9 @@ S14 = [
         L("TOTO", "¡Toma, Lula! ¡Ja, ja, ja!"),
         L("LULA", "¡Atrapé el globo! ¡Me pongo rosita!"),
         L("PIPO", "Ellos se ríen mucho… y yo estoy solito."),
-        L("PIPO", "Mi pelota es muy linda… pero no me divierto.")]),
+        L("PIPO", "Mi pelota es muy linda… pero no me divierto."),
+        L("TOTO", "¡Ven a jugar con nosotros, Bombolín!"),
+        L("PIPO", "No… yo me quedo con mi pelota.")]),
     # 7 · Abu habla con Bombolín: cómo se sintió Toto
     ("meadow", ["💭"], "PIPO ABU", [
         L("ABU", "Bombolín, ¿por qué tienes esa carita?"),
@@ -160,7 +164,8 @@ S14 = [
         L("PIPO", "¡Corramos! ¡Rápido, rápido!"),
         L("TOTO", "¡Me tiro de panza! ¡Pum! ¡La atrapé!"),
         L("ZUMBI", "¡Uf! ¡Gracias, Toto! ¡Eres un gran arquero!"),
-        L("TOTO", "¡Y quedé todo lleno de pasto! ¡Ja, ja!")]),
+        L("TOTO", "¡Y quedé todo lleno de pasto! ¡Ja, ja!"),
+        L("PIPO", "¡Bien, Toto! ¡Los amigos se ayudan!")]),
     # 12 · el turno de Abu: la pasa despacito… muy despacito
     ("meadow", ["🐢", "⚽"], "PIPO TOTO ZUMBI ABU", [
         L("ABU", "¿Y yo? ¿Me toca a mí también?"),
@@ -181,7 +186,8 @@ S14 = [
         L("TOTO", "¡De Toto a Lula!"),
         L("LULA", "¡De Lula a Zumbi!"),
         L("ZUMBI", "¡Y de Zumbi a Bombolín! ¡La pelota vuelve!"),
-        L("PIPO", "¡Abu tenía razón! ¡La pelota siempre vuelve!")]),
+        L("PIPO", "¡Abu tenía razón! ¡La pelota siempre vuelve!"),
+        L("TOTO", "¡Otra vuelta! ¡Más rápido! ¡Ja, ja!")]),
     # 15 · giro: Toto patea tan fuerte que la pelota sube hasta las nubes; Lula vuela a buscarla
     ("meadow", ["⚽", "☁"], "PIPO TOTO LULA:happy ZUMBI", [
         L("TOTO", "¡Mi súper patada! ¡Puuum!"),
@@ -205,7 +211,8 @@ S14 = [
         L("TOTO", "¡A mí también se me cae siempre! ¡Mira!"),
         L("TOTO", "¡Uy, uy, uy! ¡Pum! ¡Me cayó en la cabeza!"),
         L("G:Koala", "¡Ja, ja, ja! ¡Otra vez, otra vez!"),
-        L("PIPO", "¡Ahora sí! ¡Koki la atrapó!")]),
+        L("PIPO", "¡Ahora sí! ¡Koki la atrapó!"),
+        L("TOTO", "¡Bien, Koki! ¡Eres un campeón!")]),
     # 18 · la merienda: hay cinco galletas y son seis amigos
     ("meadow", ["🍪"], "PIPO TOTO LULA:happy ZUMBI ABU G:Koala", [
         L("ABU", "¡A merendar! Traje galletas para todos."),
@@ -222,7 +229,8 @@ S14 = [
         L("G:Koala", "¡La pateo! ¡Pum! ¡Mi primer gol!"),
         L("ZUMBI", "¡Zzzí! ¡Golazo de Koki!"),
         L("LULA", "¡Me pongo de todos los colores de alegría!"),
-        L("PIPO", "¡Jugar con amigos es lo más lindo del mundo!")]),
+        L("PIPO", "¡Jugar con amigos es lo más lindo del mundo!"),
+        L("ABU", "¡Qué lindo es verlos jugar a todos juntos!")]),
     # 20 · cierre: al niño
     ("meadow", ["⚽"], "PIPO TOTO LULA:happy ZUMBI ABU G:Koala", [
         L("ABU", "¿Y tú? ¿Qué juguete te gusta compartir?"),
@@ -249,14 +257,15 @@ STAGE14 = {
     1: [MU, CAM("general"),
         *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda")),
         PEL("PIPO", 0),
-        A("PIPO", "mirar_camara", 0), A("PIPO", "cabeza_abajo", 1), A("LULA", "mirar_camara", 2),
+        A("PIPO", "mirar_camara", 0), A("PIPO", "agacharse", 1), A("LULA", "mirar_camara", 2),
         A("LULA", "brazos_arriba", 2)],
     # 3 · el regalo de Abu
     3: [MU, CAM("general"),
         *_cast(("ABU", "piedras"), ("PIPO", "centro"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "hongos")),
         PEL("PIPO", 0, mostrar=True),
         A("ABU", "senalar", 0, hacia="PIPO"), A("PIPO", "abrazar", 2, hacia="ball"),
-        A("ZUMBI", "senalar", 3, hacia="ball"), A("PIPO", "girar", 4), A("ZUMBI", "cabeza_abajo", 5)],
+        A("ZUMBI", "senalar", 3, hacia="ball"), A("PIPO", "girar", 4), A("ZUMBI", "agacharse", 5),
+        A("LULA", "senalar", 6, hacia="PIPO"), A("PIPO", "abrazar", 7, hacia="ball")],
     # 4 · la explicación
     4: [MU, CAM("general"),
         *_cast(("LULA", "frente"), ("PIPO", "centro"), ("TOTO", "derecha"), ("ZUMBI", "izquierda")),
@@ -267,7 +276,7 @@ STAGE14 = {
     5: [MU, CAM("izq"),
         *_cast(("TOTO", "centro"), ("PIPO", "hongos"), ("LULA", "frente")),
         PEL("PIPO", 0),
-        A("TOTO", "senalar", 0, hacia="ball"), A("PIPO", "girar", 1), A("TOTO", "cabeza_abajo", 2),
+        A("TOTO", "senalar", 0, hacia="ball"), A("PIPO", "girar", 1), A("TOTO", "agacharse", 2),
         dict(mode="rain", n=18, frm=3, hasta=3), A("PIPO", "brazos_arriba", 4)],
     # 6 · juega solo; la pelota se va rodando y Toto la trae
     6: [MU, CAM("general"),
@@ -276,20 +285,21 @@ STAGE14 = {
         PISO((-3.2, -0.2), 1, 2), A("PIPO", "senalar", 1, hacia=(-3.2, -0.2)),
         dict(mode="walk", who="TOTO", to=(-2.6, -0.6), frm=2, correr=True),
         dict(mode="walk", who="TOTO", to="frente", frm=3), PEL("TOTO", 3, 3), PEL("PIPO", 4),
-        A("TOTO", "cabeza_abajo", 5)],
+        A("TOTO", "agacharse", 5)],
     # 7 · aburrido solo; los amigos con los globos
     7: [MU, CAM("general"),
         *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "piedras")),
-        PISO((1.1, -2.2), 0, 0), A("PIPO", "cabeza_abajo", 0), SFX("plop", 0, at="mitad"),
+        PISO((1.1, -2.2), 0, 0), A("PIPO", "agacharse", 0), SFX("plop", 0, at="mitad"),
         PEL("PIPO", 1),
         ON("balloon", "ZUMBI", 1, 1, w=0.45), ON("balloon", "TOTO", 2, 2, w=0.45), ON("balloon", "LULA", 3, 3, w=0.45),
         A("ZUMBI", "brazos_arriba", 1), A("TOTO", "saltar_alto", 2), A("LULA", "brazos_arriba", 3),
-        A("PIPO", "cabeza_abajo", 4), A("PIPO", "cabeza_abajo", 5)],
+        A("PIPO", "agacharse", 4), A("PIPO", "agacharse", 5), A("TOTO", "senalar", 6, hacia="PIPO"),
+        A("PIPO", "girar", 7)],
     # 8 · Abu y Bombolín
     8: [MU, CAM("izq"),
         *_cast(("PIPO", "centro"), ("ABU", "hongos")),
         PEL("PIPO", 0),
-        A("PIPO", "cabeza_abajo", 1), A("PIPO", "cabeza_abajo", 3), A("ABU", "abrazar", 4, hacia="PIPO"),
+        A("PIPO", "agacharse", 1), A("PIPO", "agacharse", 3), A("ABU", "abrazar", 4, hacia="PIPO"),
         A("PIPO", "brazos_arriba", 6)],
     # 9 · Bombolín presta la pelota
     9: [MU, CAM("general"),
@@ -302,7 +312,7 @@ STAGE14 = {
     11: [MU, CAM("izq"),
          *_cast(("TOTO", "centro"), ("PIPO", "hongos"), ("LULA", "frente"), ("ZUMBI", "detras_hongos")),
          PEL("TOTO", 0, 4), A("TOTO", "abrazar", 0, hacia="ball"),
-         A("PIPO", "senalar", 1, hacia="ball"), A("PIPO", "cabeza_abajo", 2),
+         A("PIPO", "senalar", 1, hacia="ball"), A("PIPO", "agacharse", 2),
          A("LULA", "mirar_camara", 3), A("TOTO", "temblar", 4), PEL("LULA", 4, 5), A("PIPO", "abrazar", 5, hacia="TOTO")],
     # 12 · Lula colorada y Zumbi con la naricita
     12: [MU, CAM("general"),
@@ -316,7 +326,7 @@ STAGE14 = {
          A("LULA", "senalar", 1, hacia="laguna"),
          dict(mode="walk", who="PIPO", to=(-1.6, -1.2), frm=2, correr=True),
          dict(mode="walk", who="TOTO", to=(-2.4, 0.0), frm=2, correr=True), A("TOTO", "caer", 3), SFX("plop", 3),
-         PEL("TOTO", 3), A("ZUMBI", "brazos_arriba", 4), A("TOTO", "saltar_alto", 5)],
+         PEL("TOTO", 3), A("ZUMBI", "brazos_arriba", 4), A("TOTO", "saltar_alto", 5), A("PIPO", "abrazar", 6, hacia="TOTO")],
     # 14 · el turno de Abu, despacito
     14: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("PIPO", "frente"), ("TOTO", "derecha"), ("ZUMBI", "centro")),
@@ -332,12 +342,13 @@ STAGE14 = {
     17: [MU, CAM("general"),
          *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "centro")),
          PEL("PIPO", 0, 1), A("PIPO", "mirar_camara", 0), A("PIPO", "senalar", 1, hacia="TOTO"),
-         PEL("TOTO", 2, 2), PEL("LULA", 3, 3), PEL("ZUMBI", 4, 4), PEL("PIPO", 5), A("PIPO", "brazos_arriba", 5)],
+         PEL("TOTO", 2, 2), PEL("LULA", 3, 3), PEL("ZUMBI", 4, 4), PEL("PIPO", 5, 5), A("PIPO", "brazos_arriba", 5),
+         PEL("TOTO", 6), A("TOTO", "saltar_alto", 6)],
     # 18 · la súper patada: la pelota sube a las nubes y Lula la trae
     18: [MU, CAM("general"),
          *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("ZUMBI", "izquierda"), ("LULA", "derecha")),
          PISO((0.0, -1.9), 0, 0), A("TOTO", "saltar_alto", 0), SFX("whoosh", 0, at="mitad"),
-         AIRE(0.7, 0.1, 1, 3, size=0.07), A("PIPO", "senalar", 1, hacia="cielo"), A("ZUMBI", "senalar", 2, hacia="cielo"),
+         AIRE(0.62, 0.2, 1, 3, size=0.11), A("PIPO", "senalar", 1, hacia="cielo"), A("ZUMBI", "senalar", 2, hacia="cielo"),
          dict(mode="walk", who="LULA", to=(1.8, -0.6), frm=3, correr=True), A("LULA", "brazos_arriba", 3),
          PEL("LULA", 4, 4), SFX("brillito", 4), A("PIPO", "brazos_arriba", 5), PEL("PIPO", 5)],
     # 19 · llega Koki
@@ -346,7 +357,7 @@ STAGE14 = {
                 ("LULA", "izquierda")),
          PEL("PIPO", 0),
          A("ZUMBI", "senalar", 0, hacia="G:Koala"), dict(mode="walk", who="G:Koala", to="hongos", frm=1),
-         A("G:Koala", "cabeza_abajo", 1), A("TOTO", "brazos_arriba", 2), A("G:Koala", "esconderse", 3),
+         A("G:Koala", "agacharse", 1), A("TOTO", "brazos_arriba", 2), A("G:Koala", "esconderse", 3),
          A("PIPO", "senalar", 4, hacia="G:Koala"), PEL("G:Koala", 5), A("G:Koala", "saltar_alto", 5)],
     # 20 · Koki aprende a atrapar
     20: [MU, CAM("general"),
@@ -354,7 +365,7 @@ STAGE14 = {
          PEL("PIPO", 0, 0), A("PIPO", "brazos_arriba", 0),
          PISO((1.2, -2.6), 1, 1), A("G:Koala", "caer", 1), SFX("plop", 1),
          PEL("TOTO", 2, 2), AIRE(0.72, 0.25, 3, 3, size=0.08), A("TOTO", "caer", 3), SFX("boing", 3, at="mitad"),
-         A("G:Koala", "saltar_alto", 4), PEL("G:Koala", 5), A("PIPO", "brazos_arriba", 5)],
+         A("G:Koala", "saltar_alto", 4), PEL("G:Koala", 5), A("PIPO", "brazos_arriba", 5), A("TOTO", "brazos_arriba", 6)],
     # 21 · las galletas
     21: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("TOTO", "derecha"), ("PIPO", "centro"), ("ZUMBI", "izquierda"), ("LULA", "hongos"),
@@ -370,7 +381,8 @@ STAGE14 = {
          PEL("PIPO", 0, 0), A("PIPO", "brazos_arriba", 0),
          PEL("TOTO", 1, 1), A("TOTO", "senalar", 1, hacia="G:Koala"),
          PISO((-2.6, -0.6), 2), A("G:Koala", "saltar_alto", 2), SFX("whoosh", 2),
-         A("ZUMBI", "brazos_arriba", 3), dict(mode="sparkle", who="LULA", frm=4), A("PIPO", "abrazar", 5, hacia="TOTO")],
+         A("ZUMBI", "brazos_arriba", 3), dict(mode="sparkle", who="LULA", frm=4), A("PIPO", "abrazar", 5, hacia="TOTO"),
+         A("ABU", "brazos_arriba", 6)],
     # 23 · cierre
     23: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "centro"),
