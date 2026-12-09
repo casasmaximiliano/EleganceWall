@@ -36,7 +36,8 @@ SR = 44100
 
 # día → piezas de musica/ (base para el diálogo, acción para persecuciones, sustos y apuros)
 MUSICA = {11: dict(base="cuna", accion="cuna_accion"), 12: dict(base="juego", accion="juego_accion"),
-          13: dict(base="juego", accion="juego_accion")}
+          13: dict(base="juego", accion="juego_accion"),
+          14: dict(base="juego", accion="juego_accion")}
 MODOS = ("sfx", "mision", "musica", "luz")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
 
 DB_LIBRE = -16.0   # música sin voz encima, respecto del nivel de la voz

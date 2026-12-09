@@ -706,6 +706,88 @@ for _sc in ESCENAS_ESPERAR.values():
         lug13(_e[2])
 
 
+
+# ---- día 14: «¡Te toca a ti!» (compartir y esperar el turno), con la pelota roja de lunares ----
+def _pel(who):
+    return _gu("ball", who, 0.42)
+
+
+def _bola(x, y):
+    return dict(sp="ball", em="•", mode="ground", at=(x, y), alto=0.42)
+
+
+def _coro_turno(grande=False):
+    chispa = [dict(mode="sparkle", who="PIPO")] if grande else []
+    return [
+        # «¡Uno, dos, tres, te toca a ti!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                             ZUMBI="centro"), _cam("general"), _pel("PIPO"), *chispa]),
+        # «La pelota rueda y vuelve a mí,»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO="derecha"), dict(_cam("der"), grupo=True),
+                                 _bola(1.0, -1.3)]),
+        # «compartir es divertido, ¡sí, sí, sí!»
+        ("meadow", "LULA:happy ZUMBI", [_MU, *_pos(LULA="centro", ZUMBI="hongos"), dict(_cam("izq"), grupo=True),
+                                        _pel("LULA")]),
+        # «¡Uno, dos, tres, te toca a ti!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                                ZUMBI="centro", ABU="piedras"), _cam("general"),
+                                                     _pel("TOTO"), dict(mode="sparkle", who="TOTO")]),
+    ]
+
+
+ESCENAS_TURNO = {
+    "Chorus": _coro_turno(),
+    "Chorus#1": _coro_turno(),
+    "Chorus#2": _coro_turno(),
+    "Verse 1": [
+        # «Bombolín tenía una pelota roja,»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO="centro"), dict(_cam("izq"), grupo=True), _pel("PIPO")]),
+        # «la abrazaba fuerte: "¡Es mía, nadie la toca!"»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO="derecha"), dict(_cam("general"), grupo=True),
+                                 _pel("PIPO"), dict(mode="accion", who="PIPO", que="abrazar", frm=0, hacia="ball")]),
+        # «Pero jugar solito no es divertido,»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO="frente"), _cam("general"), _bola(1.4, -2.2),
+                            dict(mode="accion", who="PIPO", que="cabeza_abajo", frm=0)]),
+        # «¡con amigos todo es más lindo!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                             ZUMBI="centro"), _cam("general"), _pel("PIPO")]),
+    ],
+    "Verse 2": [
+        # «Toto la patea, ¡pum, qué patada!»
+        ("meadow", "TOTO PIPO", [_MU, *_pos(TOTO="centro", PIPO="derecha"), dict(_cam("der"), grupo=True),
+                                 _bola(-0.9, -1.9), dict(mode="accion", who="TOTO", que="saltar_alto", frm=0)]),
+        # «Lula la atrapa, toda colorada,»
+        ("meadow", "LULA:happy PIPO", [_MU, *_pos(LULA="centro", PIPO="hongos"), dict(_cam("izq"), grupo=True),
+                                       _pel("LULA"), dict(mode="sparkle", who="LULA")]),
+        # «Zumbi la empuja con su naricita,»
+        ("meadow", "ZUMBI TOTO", [_MU, *_pos(ZUMBI="centro", TOTO="derecha"), dict(_cam("general"), grupo=True),
+                                  _bola(0.3, -1.9), dict(mode="accion", who="ZUMBI", que="agacharse", frm=0)]),
+        # «¡y Abu Tortu la pasa despacito!»
+        ("meadow", "ABU PIPO", [_MU, *_pos(ABU="piedras", PIPO="frente"), _cam("general"), _bola(2.0, -1.2)]),
+    ],
+    "Bridge": [
+        # «Si tú quieres jugar, pregunta: "¿Me prestas?"»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="frente", TOTO="centro"), _cam("general"), _pel("PIPO"),
+                                 dict(mode="accion", who="PIPO", que="mirar_camara", frm=0)]),
+        # (se repite la estrofa) «Lula la atrapa, toda colorada,»
+        ("meadow", "LULA:happy ZUMBI", [_MU, *_pos(LULA="centro", ZUMBI="hongos"), dict(_cam("izq"), grupo=True),
+                                        _pel("LULA")]),
+        # «Zumbi la empuja con su naricita,»
+        ("meadow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI="centro", PIPO="derecha"), dict(_cam("der"), grupo=True),
+                                  _bola(0.6, -1.6)]),
+        # «¡y Abu Tortu la pasa despacito!»
+        ("meadow", "ABU TOTO", [_MU, *_pos(ABU="piedras", TOTO="derecha"), _cam("general"), _bola(2.0, -1.2)]),
+    ],
+    "Final Chorus": _coro_turno(grande=True),
+    # «¡Te toca a ti!»
+    "Outro": [("meadow", "PIPO TOTO LULA:happy ZUMBI ABU", [_MU, *_pos(PIPO="frente", TOTO="derecha", LULA="izquierda",
+                                                                      ZUMBI="centro", ABU="piedras"), _cam("general"),
+                                                           _pel("PIPO"), dict(mode="sparkle", who="PIPO")])],
+}
+for _sc in ESCENAS_TURNO.values():
+    for _e in _sc:
+        lug13(_e[2])
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -731,6 +813,8 @@ SONGS = {
     # día 13: el archivo arranca con el estribillo; cada estribillo muestra la planta en otra etapa
     "esperar": dict(escenas=ESCENAS_ESPERAR, bpm=100, titulo="¡ESPERA, ESPERA!", nombre="¡Espera, espera!",
                     rotar=False),
+    # día 14: arranca con el estribillo; la pelota pasa de mano en mano
+    "turno": dict(escenas=ESCENAS_TURNO, bpm=112, titulo="¡TE TOCA A TI!", nombre="¡Te toca a ti!", rotar=False),
 }
 
 

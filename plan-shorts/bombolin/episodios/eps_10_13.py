@@ -169,3 +169,18 @@ for _e in EPS_C:
             sum_es="Abu Tortu le regala a Zumbi una semilla mágica que al atardecer se convierte en una flor gigante. Pero Zumbi no puede esperar: la desentierra, se cuela en el turno y quiere estirar el brote. ¿Se abrirá la flor? ¿Probará Zumbi el néctar más dulce del mundo?",
             thumb=dict(em="🌻", t1_es="¡ZUUUM!", t1_en="ZOOM!", t2_es="¡ESPERA!", t2_en="WAIT!", chars=["ZUMBI", "PIPO"]),
             shorts=[])
+
+
+# Día 14 (9/12): «¡La pelota es MÍA!», historia larga y original (eps_14_nuevo.py)
+from eps_14_nuevo import S14  # noqa: E402
+EPS_C.append(dict(
+    n=14, slug="la-pelota-es-mia", tes="¡La pelota es MÍA!", ten="The Ball Is MINE!",
+    sticker="⚽", ces="¿Cómo se comparte un juguete?", cen="How do we share a toy?",
+    les="compartir no es regalar: prestas un ratito, esperas tu turno y la pelota vuelve", len="sharing is taking turns",
+    dato_es="Compartir y esperar el turno se aprende jugando: al principio cuesta, y con práctica se vuelve más fácil.",
+    dato_en="Sharing and taking turns are learned through play: hard at first, easier with practice.",
+    fuente="",
+    sum_es="Abu Tortu le regala a Bombolín una pelota roja nueva, pero él no quiere prestársela a nadie: «¡Es MÍA!». Jugar solito resulta aburrido… ¿Aprenderá Bombolín a compartir y a jugar por turnos con sus amigos?",
+    sum_en="Bombolín gets a new red ball but won't share it… Will he learn to take turns?",
+    thumb=dict(em="⚽", t1_es="¡ES MÍA!", t1_en="IT'S MINE!", t2_es="¡TE TOCA!", t2_en="YOUR TURN!", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S14))

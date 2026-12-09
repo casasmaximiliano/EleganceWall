@@ -1,0 +1,165 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "bouncy happy sharing song",
+   "playful call and response",
+   "bright piano",
+   "xylophone",
+   "hand claps",
+   "light bouncy bass",
+   "soft tambourine",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting uno dos tres",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "112 bpm",
+   "major key"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "lullaby",
+   "sleepy",
+   "ukulele",
+   "marimba",
+   "acoustic guitar",
+   "glockenspiel"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Uno, dos, tres, te toca a ti!",
+     "La pelota rueda y vuelve a mí,",
+     "compartir es divertido, ¡sí, sí, sí!",
+     "¡Uno, dos, tres, te toca a ti!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "gentle",
+     "storytelling",
+     "playful"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Bombolín tenía una pelota roja,",
+     "la abrazaba fuerte: «¡Es mía, nadie la toca!»",
+     "Pero jugar solito no es divertido,",
+     "¡con amigos todo es más lindo!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Uno, dos, tres, te toca a ti!",
+     "La pelota rueda y vuelve a mí,",
+     "compartir es divertido, ¡sí, sí, sí!",
+     "¡Uno, dos, tres, te toca a ti!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "storytelling",
+     "playful",
+     "bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Toto la patea, ¡pum, qué patada!",
+     "Lula la atrapa, toda colorada,",
+     "Zumbi la empuja con su naricita,",
+     "¡y Abu Tortu la pasa despacito!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "softer",
+     "sweet",
+     "building up"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "Si tú quieres jugar, pregunta: «¿Me prestas?»",
+     "Lula la atrapa, toda colorada,",
+     "Zumbi la empuja con su naricita,",
+     "¡y Abu Tortu la pasa despacito!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Uno, dos, tres, te toca a ti!",
+     "La pelota rueda y vuelve a mí,",
+     "compartir es divertido, ¡sí, sí, sí!",
+     "¡Uno, dos, tres, te toca a ti!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big",
+     "joyful",
+     "everyone singing",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Uno, dos, tres, te toca a ti!",
+     "La pelota rueda y vuelve a mí,",
+     "compartir es divertido, ¡sí, sí, sí!",
+     "¡Uno, dos, tres, te toca a ti!"
+    ]
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [
+     "short ending",
+     "cheerful shout"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5000,
+    "lines": [
+     "¡Te toca a ti!"
+    ]
+   }
+  ]
+ },
+ "model_id": "music_v1"
+}
