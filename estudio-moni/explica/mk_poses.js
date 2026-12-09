@@ -1,8 +1,7 @@
 // Genera PNG transparentes de los personajes 2D (del renderizador de Shorts) para usarlos en los videos largos.
 // Uso: node mk_poses.js   → explica/poses/<tipo>_<expresión>.png
 const {chromium} = require('playwright'); const path = require('path');
-const POSES = [['moni', 'happy'], ['moni', 'shock'], ['moni', 'think'], ['moni', 'wave'], ['moni', 'angry'], ['moni', 'worried'],
-  ['cart', 'sly'], ['cart', 'worried'], ['bag', 'sly'], ['bag', 'worried'], ['phone', 'sly'], ['card', 'sly'], ['tag', 'sly'], ['tag', 'worried']];
+const POSES = [['moni', 'happy'], ['moni', 'shock'], ['moni', 'think'], ['moni', 'wave'], ['moni', 'angry'], ['moni', 'worried'], ['moni', 'sly'], ['peso', 'happy'], ['peso', 'shock'], ['peso', 'think'], ['peso', 'wave'], ['peso', 'angry'], ['peso', 'worried'], ['peso', 'sly'], ['centavito', 'happy'], ['centavito', 'shock'], ['centavito', 'think'], ['centavito', 'wave'], ['centavito', 'angry'], ['centavito', 'worried'], ['centavito', 'sly'], ['tag', 'sly'], ['tag', 'worried'], ['tag', 'happy'], ['tag', 'shock'], ['card', 'sly'], ['card', 'worried'], ['card', 'happy'], ['card', 'shock'], ['cart', 'sly'], ['cart', 'worried'], ['cart', 'happy'], ['cart', 'shock'], ['bag', 'sly'], ['bag', 'worried'], ['bag', 'happy'], ['bag', 'shock'], ['phone', 'sly'], ['phone', 'worried'], ['phone', 'happy'], ['phone', 'shock'], ['cuotin', 'sly'], ['cuotin', 'worried'], ['cuotin', 'happy'], ['cuotin', 'shock'], ['fomito', 'sly'], ['fomito', 'worried'], ['fomito', 'happy'], ['fomito', 'shock'], ['car', 'sly'], ['car', 'worried'], ['car', 'happy'], ['car', 'shock'], ['cup', 'sly'], ['cup', 'worried'], ['cup', 'happy'], ['cup', 'shock'], ['bottle', 'sly'], ['bottle', 'worried'], ['bottle', 'happy'], ['bottle', 'shock']];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 600, height: 700}});
   await p.goto('file://' + path.join(__dirname, '..', 'video', 'renderer.html'));

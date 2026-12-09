@@ -85,6 +85,25 @@ html,body{margin:0;overflow:hidden;background:#000}
 .vert .bars{width:980px}.vert .bar .bl{width:330px;font-size:34px}.vert .bar .bv{font-size:48px}.vert .calc{min-width:0;padding:40px 50px}.vert .calc .row{font-size:58px}.vert .calc .res{font-size:80px}
 .vert .vs{flex-direction:column;gap:30px}.vert .vc{width:760px;height:220px}.vert .vc .b{font-size:96px;margin-top:10px}.vert .list{min-width:0;max-width:960px}.vert .li{font-size:52px}.vert .tl{width:980px}
 .vert #cta{position:absolute;left:60px;right:60px;bottom:110px;text-align:center;font:800 46px/1.15 "Figtree";color:var(--navy);background:var(--gold);border-radius:22px;padding:22px}
+
+/* escenas de historia (Villa Moneda) */
+.esc{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.esc .bg{position:absolute;inset:0}
+.esc .floor2{position:absolute;left:0;right:0;bottom:0;height:250px}
+.esc .act{position:absolute;bottom:120px;transform-origin:50% 100%}
+.esc .act img{width:100%;display:block}
+.esc .shadow{position:absolute;left:12%;right:12%;bottom:-14px;height:34px;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(6px)}
+.esc .prop2{position:absolute;font-size:220px;line-height:1;filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.esc .vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.esc .flashfw{position:absolute;inset:0;box-shadow:inset 0 0 0 26px rgba(255,255,255,.85);pointer-events:none}
+.esc .rot{position:absolute;left:70px;top:150px;font:900 46px/1 "Figtree";color:#14081f;background:#FFE14D;padding:12px 22px;border-radius:12px;transform:rotate(-3deg)}
+.esc .shelf{position:absolute;left:0;right:0;height:22px;background:#8A5A33;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.esc .row{position:absolute;left:30px;right:30px;font-size:92px;line-height:1;letter-spacing:22px;white-space:nowrap;overflow:hidden}
+.esc .sign{position:absolute;left:50%;transform:translateX(-50%);top:40px;font:900 64px/1 "Bricolage Grotesque";color:#fff;background:#C8402E;padding:18px 44px;border-radius:18px;box-shadow:0 10px 0 rgba(0,0,0,.25);white-space:nowrap}
+#stk{position:absolute;left:50%;top:175px;font:900 120px/1 "Bricolage Grotesque";color:#FFE14D;-webkit-text-stroke:16px #14081f;paint-order:stroke fill;white-space:nowrap;text-shadow:0 10px 0 #14081f;z-index:3}
+#stk.s2{font-size:84px}
+#corner{position:absolute;right:40px;bottom:-30px;width:300px;pointer-events:none;transform-origin:50% 100%}
+.vert #corner{display:none}
 /* miniatura */
 #thumb{position:absolute;inset:0;display:none;z-index:1;isolation:isolate}
 .thumb #thumb{display:block}
@@ -123,7 +142,7 @@ function html(v) {
   if (k === 'barras') { const mx = Math.max(...v.items.map(i => i[1]));
     return `<div class="v"><div class="bars"><div class="unit">${esc(v.unidad)}</div>${v.items.map((it, i) => `<div class="bar ${i === v.foco ? 'f' : ''}" ${i === v.foco ? 'data-focus' : ''}><div class="bl">${esc(it[0])}</div><div class="bt"><div class="bf" data-w="${it[1] / mx}"></div><div class="bv" data-v="${it[1]}" data-p="${esc(v.pre || '')}" data-s="${esc(v.suf || '')}"></div></div></div>`).join('')}</div></div>${src}` }
   if (k === 'versus') return `<div class="v"><div class="vs"><div class="vc"><div class="t">${esc(v.a[0])}</div><div class="${v.a[1].length > 10 ? 's' : 'b'}">${esc(v.a[1])}</div></div><div class="vsx">VS</div><div class="vc f" data-focus data-late><div class="t">${esc(v.b2[0])}</div><div class="${v.b2[1].length > 10 ? 's' : 'b'}">${esc(v.b2[1])}</div></div></div></div>${src}`;
-  if (k === 'lista') return `<div class="v"><div class="list"><h2>${esc(v.titulo)}</h2>${v.items.map((it, i) => `<div class="li" data-li="${i}" style="${it ? '' : 'visibility:hidden'}"><i>${i + 1}</i>${esc(it)}</div>`).join('')}</div></div>`;
+  if (k === 'lista') return `<div class="v"><div class="list"><h2>${esc(v.titulo)}</h2>${v.items.map((it, i) => `<div class="li" data-li="${i}" style="${it ? '' : 'visibility:hidden'}${v.items.length > 5 ? ';font-size:50px;margin:14px 0' : ''}"><i>${i + 1}</i>${esc(it)}</div>`).join('')}</div></div>`;
   if (k === 'moni') {  // escena ilustrada con Moni (y a veces la tentación) para cortar la plantilla de placas
     const other = v.otro ? (v.otro.length <= 3 ? `<div class="prop" data-o>${v.otro}</div>` : `<img class="o" data-o src="poses/${v.otro}.png">`) : '';
     return `<div class="v"><div class="mscene"><div class="floor"></div><img class="m" data-m src="poses/moni_${v.pose || 'happy'}.png">${other}<div class="bub" data-late>${esc(v.texto)}${v.sub ? `<small>${esc(v.sub)}</small>` : ''}</div></div></div>${src}`;
@@ -133,7 +152,65 @@ function html(v) {
     return `<div class="v"><div class="tl"><div class="ln"></div>${v.puntos.map((p, i) => { const x = (i + .5) / n * 100; return `<div class="pl" style="left:${x}%">${esc(p[0])}</div><div class="pt ${i === v.foco ? 'f' : ''}" style="left:${x}%" ${i === v.foco ? 'data-focus' : ''}></div><div class="ps" style="left:${x}%">${esc(p[1])}</div>` }).join('')}</div></div>` }
   return '';
 }
-function subsAt(s, lt) { if (!s.subs) return ''; let c = s.subs[0]; for (const x of s.subs) if (x.t <= lt) c = x; return lt > s.audio + .2 ? '' : esc(c.txt).replace(/(\$?[\d.,]+\s?(%|M|millones)?)/g, '<b>$1</b>') }
+
+const FONDOS = {
+  super: () => `<div class="bg" style="background:linear-gradient(#FCE9C8,#F6D7A4)"></div>
+    <div class="sign">SÚPER DE DON COBRE</div>
+    ${[250, 470, 690].map((y, i) => `<div class="row" style="top:${y - 100}px">${['🥫🧃🍝🧴🥫🍪🧃🍝🧴🥫🍪🧃🍝', '☕️🍫🥤🧀☕️🍫🥤🧀☕️🍫🥤🧀☕️', '🧻🧼🧽🧻🧼🧽🧻🧼🧽🧻🧼🧽🧻'][i]}</div><div class="shelf" style="top:${y}px"></div>`).join('')}
+    <div class="floor2" style="background:repeating-linear-gradient(90deg,#E9E2D6 0 120px,#D9D0C2 120px 240px);border-top:8px solid #C9BBA6"></div>`,
+  tienda: () => `<div class="bg" style="background:linear-gradient(#DDE8F5,#BFD1E8)"></div>
+    <div class="sign" style="background:#E5426A">MEGA OFERTAS</div>
+    ${[300, 560].map((y, i) => `<div class="row" style="top:${y - 105}px;letter-spacing:60px">${['📺🖨️💻📺🖨️💻📺🖨️💻📺', '📱🎧⌚📱🎧⌚📱🎧⌚📱🎧'][i]}</div><div class="shelf" style="top:${y}px;background:#5D7590"></div>`).join('')}
+    <div class="floor2" style="background:linear-gradient(#EEF2F7,#D5DEE9);border-top:8px solid #9FB3C8"></div>`,
+  casa: () => `<div class="bg" style="background:linear-gradient(#F3D9C9,#E8C3AE)"></div>
+    <div style="position:absolute;left:160px;top:120px;width:420px;height:330px;background:linear-gradient(#9FD3F5,#D8F0FF);border:18px solid #FFF7EE;border-radius:10px;box-shadow:0 10px 0 rgba(0,0,0,.12)"></div>
+    <div style="position:absolute;left:360px;top:120px;width:18px;height:330px;background:#FFF7EE"></div>
+    <div style="position:absolute;right:220px;top:150px;width:260px;height:190px;background:#7FCB8E;border:14px solid #8A5A33;border-radius:6px"></div>
+    <div style="position:absolute;left:1180px;top:210px;font-size:120px">🪴</div>
+    <div class="floor2" style="background:repeating-linear-gradient(90deg,#B98556 0 180px,#A97749 180px 360px);border-top:10px solid #8A5A33"></div>`,
+  calle: () => `<div class="bg" style="background:linear-gradient(#8FD0FF,#D9F1FF)"></div>
+    ${[[60, 380, '#F2B48A'], [420, 300, '#A8C9E8'], [760, 420, '#F7D58A'], [1180, 330, '#C9A4E8'], [1520, 400, '#9FD8B0']].map(([x, h, c]) => `<div style="position:absolute;left:${x}px;bottom:250px;width:330px;height:${h + 200}px;background:${c};border-radius:16px 16px 0 0;box-shadow:inset 0 -20px 0 rgba(0,0,0,.08)">${'<div style="display:inline-block;width:70px;height:90px;margin:40px 0 0 52px;background:#FFF7DD;border-radius:8px"></div>'.repeat(3)}</div>`).join('')}
+    <div class="sign" style="background:#1C6B3A;top:30px">VILLA MONEDA</div>
+    <div class="floor2" style="background:#B8BEC6;border-top:16px solid #DADDE2"></div>`,
+  noche: () => `<div class="bg" style="background:radial-gradient(80% 80% at 50% 40%,#2B2350,#0E0B1E)"></div>
+    <div class="floor2" style="background:#1A1530;border-top:8px solid #2E2750"></div>`,
+};
+const TAM = {moni: 430, peso: 440, centavito: 360};
+function escHTML(v) {
+  const n = v.actores.length, xs = n === 1 ? [960] : n === 2 ? [620, 1300] : [430, 960, 1490];
+  return `<div class="esc">${(FONDOS[v.fondo] || FONDOS.calle)()}
+    ${v.prop ? `<div class="prop2" data-prop style="left:${v.prop[1] || 1500}px;bottom:${v.prop[2] || 140}px">${v.prop[0]}</div>` : ''}
+    ${v.actores.map(([k, p], i) => { const w = TAM[k] || 400; return `<div class="act" data-a="${i}" style="left:${xs[i] - w / 2}px;width:${w}px;${i > 0 || n === 1 ? '' : ''}"><div class="shadow"></div><img src="poses/${k}_${p}.png"></div>` }).join('')}
+    ${v.rotulo ? `<div class="rot">${esc(v.rotulo)}</div>` : ''}
+    <div class="vign"></div>${v.flash ? '<div class="flashfw"></div>' : ''}</div>`;
+}
+let escKey = null, escStart = 0;
+function escFrame(s, t) {
+  const v = s.vis, key = v.fondo + '|' + v.actores.map(a => a[0]).join(',') + '|' + (v.escena || 0), lt = t - s.start;
+  if (key !== escKey) { $('#vis').innerHTML = escHTML(v); escKey = key; escStart = s.start; built = s }
+  const root = $('#vis'), sl = t - escStart;
+  // poses: cambian según la línea
+  root.querySelectorAll('.act').forEach((e, i) => { const im = e.querySelector('img'), src = `poses/${v.actores[i][0]}_${v.actores[i][1]}.png`; if (!im.getAttribute('src').endsWith(src)) im.setAttribute('src', src);
+    const talk = i === v.habla && lt < s.audio, ent = back((sl - i * .15) / .5);
+    const bob = talk ? Math.abs(Math.sin(lt * 11)) * .045 : Math.sin(t * 2.2 + i) * .012;
+    const react = i !== v.habla && lt < .35 && v.actores[i][1] !== 'happy' ? Math.sin(lt / .35 * Math.PI) * .06 : 0;
+    e.style.transform = `translateY(${(1 - ent) * 700}px) scaleY(${1 + bob + react}) scaleX(${1 - bob * .4}) rotate(${talk ? Math.sin(lt * 6) * 2.5 : Math.sin(t * 1.5 + i) * 1}deg)`;
+    e.style.filter = v.habla >= 0 && i !== v.habla && v.actores.length > 1 ? 'brightness(.93)' : 'none' });
+  const pr = root.querySelector('[data-prop]'); if (pr) { const k = back((lt - .2) / .5); pr.style.transform = `scale(${k}) rotate(${Math.sin(t * 3) * 4}deg)` }
+  let stk = $('#stk'); if (!stk) { stk = document.createElement('div'); stk.id = 'stk'; $('#stage').insertBefore(stk, $('#subs')) }
+  if (v.sticker) { stk.style.display = 'block'; stk.textContent = v.sticker; stk.className = v.sticker.length > 12 ? 's2' : ''; const k = back((lt - .25) / .35); stk.style.transform = `translateX(-50%) rotate(-3deg) scale(${k})` } else stk.style.display = 'none';
+  // cámara: plano general o primer plano del que habla (corte seco en cada línea)
+  let z = 1 + sl * .004, fx = 960, fy = 600;
+  let tx = 0, ty = 0;
+  if ((v.plano === 'cerca' || v.plano === 'medio') && v.habla >= 0) { const a = root.querySelectorAll('.act')[v.habla]; if (a) { fx = parseFloat(a.style.left) + parseFloat(a.style.width) / 2; fy = 1080 - 120 - parseFloat(a.style.width) * .6 } }
+  if (v.plano === 'cerca') z = 1.55 + lt * .02; else if (v.plano === 'medio') z = 1.25 + lt * .01;
+  if (z > 1.01) { tx = clamp((960 - fx) * .8, -(fx + (1920 - fx) * z - 1920), fx * z - fx); ty = clamp((560 - fy) * .8, -(fy + (1080 - fy) * z - 1080), fy * z - fy) }
+  if (v.sacudon && lt < .5) { tx += Math.sin(lt * 70) * 18 * (1 - lt / .5) }
+  $('#cam').style.transformOrigin = `${fx}px ${fy}px`; $('#cam').style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  root.style.opacity = 1; root.style.transform = 'none';
+  const sc = W / 1920; root.querySelector('.esc').style.transform = sc !== 1 ? `scale(${sc})` : '';
+}
+function subsAt(s, lt) { if (!s.subs) return ''; let c = s.subs[0]; for (const x of s.subs) if (x.t <= lt) c = x; return lt > s.audio + .2 ? '' : esc(c.txt).replace(/(\$?\d[\d.,]*\s?(%|M\b|millones)?)/g, '<b>$1</b>') }
 function drawArrow(el, k) {
   const svg = $('#arrow'); svg.setAttribute('width', W); svg.setAttribute('height', H);
   if (!el || k <= 0) { svg.innerHTML = ''; return }
@@ -147,6 +224,7 @@ window.frame = function (t) {
   $('#grid').style.transform = `translate(${-(t * 6) % 80}px,${-(t * 3) % 80}px)`;
   $('#glow').style.left = (W * .55 + Math.sin(t * .2) * 200 - 450) + 'px'; $('#glow').style.top = (H * .3 + Math.cos(t * .17) * 120 - 450) + 'px';
   let card = $('#card'), out = $('#outro');
+  if (s.type !== 'beat') { if ($('#stk')) $('#stk').style.display = 'none'; if ($('#corner')) $('#corner').style.display = 'none'; escKey = null }
   if (s.type === 'card') {
     if (!card) { card = document.createElement('div'); card.id = 'card'; $('#stage').insertBefore(card, $('#arrow')) }
     if (cur !== s) { card.innerHTML = `<div class="n">CAPÍTULO ${String(s.num).padStart(2, '0')}</div><div class="tt">${esc(s.title)}</div><div class="u" style="width:${Math.min(1100, s.title.length * 60)}px"></div><img class="mc" src="poses/moni_${['wave', 'think', 'happy', 'shock'][s.num % 4]}.png">`; cur = s }
@@ -162,6 +240,19 @@ window.frame = function (t) {
   }
   if (out) out.style.display = 'none';
   $('#chap').style.opacity = s.cap ? 1 : 0; $('#chap').textContent = s.cap;
+  const crn = $('#corner');
+  if (s.vis && s.vis.tipo === 'escena') {
+    if (crn) crn.style.display = 'none'; $('#grid').style.display = 'none'; $('#glow').style.display = 'none'; $('#chap').style.opacity = 0;
+    cur = s; escFrame(s, t); $('#arrow').innerHTML = ''; $('#subs').innerHTML = subsAt(s, t - s.start); return;
+  }
+  if ($('#stk')) $('#stk').style.display = 'none';
+  $('#grid').style.display = ''; $('#glow').style.display = ''; if (escKey) { escKey = null; cur = null }
+  if (s.quien === 'moni' || s.quien === 'peso' || s.quien === 'centavito') {  // pizarra: el que habla mira desde la esquina
+    let c = crn; if (!c) { c = document.createElement('img'); c.id = 'corner'; $('#stage').insertBefore(c, $('#subs')) }
+    const PZ = s.quien === 'moni' ? [s.vis.pose || 'think', 'happy', 'sly', 'think'] : ['shock', 'worried', 'shock', 'happy'], cz = Math.floor((t - s.start) / 2.8) % 4;
+    const src = `poses/${s.quien}_${PZ[cz]}.png`; if (c.getAttribute('src') !== src) c.setAttribute('src', src);
+    const k = back((t - s.start) / .4), talk = t - s.start < s.audio; c.style.display = ''; c.style.transform = `translateY(${(1 - k) * 300}px) scaleY(${1 + (talk ? Math.abs(Math.sin((t - s.start) * 11)) * .04 : 0)}) rotate(-6deg)`;
+  } else if (crn) crn.style.display = 'none';
   if (cur !== s) {  // pantalla nueva solo si cambia el contenido visual
     const same = cur && cur.vis && JSON.stringify(cur.vis) === JSON.stringify(s.vis);
     if (!same) { $('#vis').innerHTML = html(s.vis); built = s }
@@ -173,8 +264,10 @@ window.frame = function (t) {
   // cámara: empuje lento y zoom hacia el foco a mitad de la frase
   const focus = root.querySelector('[data-focus]'), kz = v.foco !== undefined || v.tipo === 'calc' ? easeIO((bl - dur * .45) / .9) : 0;
   let fx = W / 2, fy = H / 2; if (focus && kz > 0) { const r = focus.getBoundingClientRect(); fx = r.left + r.width / 2; fy = r.top + r.height / 2 }
-  const z = 1 + bl * .006 + kz * .1;
-  $('#cam').style.transformOrigin = `${fx}px ${fy}px`; $('#cam').style.transform = `scale(${z})`;
+  // pizarra larga: corte seco de encuadre cada ~3 s (ritmo de 3 a 5 cortes cada 10 s)
+  const ci = Math.floor(bl / 2.8), CUT = [[1, 0, 0], [1.1, -40, 20], [1.05, 50, -10], [1.13, 20, 30]][ci % 4];
+  const z = (1 + bl * .006 + kz * .1) * CUT[0];
+  $('#cam').style.transformOrigin = `${fx}px ${fy}px`; $('#cam').style.transform = `translate(${CUT[1]}px,${CUT[2]}px) scale(${z})`;
   // animaciones por tipo
   root.querySelectorAll('[data-late]').forEach(e => { const k = ease((bl - .7) / .4); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)` });
   const n = root.querySelector('[data-n]'); if (n) { const k = built.start < 1 ? 1 : ease(bl / .8); n.textContent = (v.pre || '') + fmt(v.valor * k, v.dec || 0) + (v.suf || '') }
