@@ -180,3 +180,38 @@ Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su ca
    - una ronda 2 de búsqueda con el cupo de mañana: canales "explicado con…" en Latinoamérica y la competencia argentina;
    - reintentar los 34 guiones que fallaron por el límite de Gemini;
    - los datos propios de la prueba de duración y de la apertura v3 (13/12).
+
+### 9/12 (tarde) · Corrección y hallazgos nuevos
+- **Corrección sobre Madrazzo 3D:** sus videos de 2 minutos son **verticales**. Son Shorts largos, no horizontales, y **no suman horas de visualización**. Retiro lo de "horizontales de 2 min suman horas" para ese caso.
+- **Nuestros Shorts están clavados en unas 1.000 vistas.** De 46 Shorts, casi todos quedaron entre 750 y 1.250, y el máximo fue 2.416 (Messi por día).
+  - *Lectura:* YouTube le muestra cada Short a un primer grupo de prueba, de unas 1.000 personas. Ninguno pasó esa prueba para que lo empujara más. El límite es "se quedaron para mirar" (27–46 %).
+- **Videos largos que explotaron en canales chicos con nuestros temas** (de 36 k analizados, con vistas mayores a 3 veces los suscriptores y más de 50 k):
+  - **Sesgos Financieros** (33,6 k subs, 22 largos, mediana 45 k). "7 cosas que YA NO vale la pena comprar en 2026" con **1,35 M**; "7 cosas que NUNCA debes comprar nuevas" con 1,01 M; "7 cosas 'caras' en las que sí vale la pena gastar" con 767 k; "7 cosas BARATAS que hacen tu vida más 'lujosa'" con 560 k.
+    - **Es nuestro nicho, en formato lista de 7, de 13 minutos.**
+    - Miniatura: **un solo muñeco dibujado con expresión fuerte** (enojado, sonriendo, guiñando), una mesa con los objetos del tema y 2–3 palabras grandes en amarillo ("YA NO VALEN", "VALEN CADA CENTAVO", "SEGUNDA MANO").
+    - Sus fracasos eran fuera del nicho: iglesias (2,4 k) y género (1,8 k).
+  - **Moatseek** (75 k subs, mediana **238 k**, 13 min). "Por qué ya NADIE compra Doritos" con 1,74 M; "Por qué no ser dueño de nada es TAN caro" (suscripciones) con 1,02 M; "Cómo BYD está DESTRUYENDO a las automotrices" con 849 k; "El plan de Bimbo para destruir a…" con 762 k.
+    - Formato: "**Por qué…**" y "**El plan de [marca] para…**", sobre empresas y consumo, con el producto o el logo enorme en la miniatura.
+  - **OPCIÓN FRUGAL** (43 k subs). "¡NO TIRES TU DINERO! QLED vs OLED: la verdad que ningún vendedor te contará" con **2,1 M**; "La estafa de los Smart TV" con 693 k. Es un consejo de compra puntual con advertencia.
+  - **Marca Cruda** (7,6 k subs). "Pepsi: se rompió 2 veces, fue rechazada 3 veces… y así nació la mayor rival de Coca-Cola" con **1,1 M**; "La historia de KFC" con 278 k; "McDonald's" con 255 k. Historia de una marca contada como drama, de 17 a 22 minutos.
+  - **StreamFlix** (10,7 k subs). "¿Cuánto dinero tiene en realidad MrBeast?" con **1,8 M**, de 13 minutos.
+- **Lectura:** el consumo cotidiano **sí explota** en largos cuando:
+  1. va en **lista con número** ("7 cosas que…"), en la vereda de "qué comprar y qué no", y no "cuánto te cobran de más";
+  2. se cuenta como **"por qué ya nadie compra X" o "el plan de X"**, con la empresa como protagonista;
+  3. es **la historia de una marca famosa** contada como drama.
+- **Miniaturas de los canales animados que funcionan** (las miré una por una: Ecomonos, Economía Ilustrada, Sesgos Financieros, Cápsula Mental):
+  - **un personaje grande con emoción exagerada**: gotas de sudor, ojos abiertos, enojo;
+  - **2 o 3 palabras dramáticas** en un cartel: "LA ESTAFA", "LA GRAN MENTIRA", "NO COMPRES", "YA NO VALEN";
+  - fondo simple y el objeto del tema.
+  - **Nuestras miniaturas** son infografías con muchos números y "$???", con Moni chiquita y sin emoción. Están en la vereda contraria.
+- **Personajes de los que ganan:** son "un tipo común" que **sufre** la economía (el gorila Mongo, el triángulo de Economía Ilustrada, el muñeco de Sesgos). El espectador se ve en él.
+  - Moni es la **plata** misma, sonriente y prolija: una mascota, no alguien que sufre.
+  - Ecomonos es comedia del mundo, con un vocabulario propio.
+- **Los canales nuevos despegan en sus primeros videos, así que "somos nuevos" no explica lo nuestro:**
+  - **Sesgos Financieros** (creado el 2/8/2026):
+    - video 3 con 13 k, video 4 con 56 k, video 5 con 109 k, video 8 con 310 k, video 14 con 1,35 M;
+    - un largo cada 5 días, de 13 minutos;
+    - **sus dos primeros videos (1,7 k y 2,4 k) eran temas de opinión** (mujeres contra hombres, iglesias). Despegó cuando pasó a listas de consumo.
+  - **Marca Cruda** (creado el 7/5/2026): el video 2, sobre Levi's, hizo 236 k. Publica 2 por semana, de 15 a 24 minutos.
+  - **Moatseek:** su primer video, "Cómo Nike creó a su peor amenaza", hizo 617 k. Sus Shorts de 1 minuto sacaron entre 2 y 4 k.
+  - **Conclusión:** los primeros largos de un canal nuevo **se prueban igual**. Que los nuestros sacaran entre 1 y 102 vistas, con 0,7–1,1 % de CTR, es un problema de **presentación** (miniatura y título) y de **tema elegido**, no de la edad del canal. **Corrijo** lo que puse antes sobre "es por el canal".
