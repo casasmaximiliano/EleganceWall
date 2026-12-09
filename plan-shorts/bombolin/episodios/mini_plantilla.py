@@ -53,7 +53,8 @@ def main():
         T.place_prop(im, obj, W * 0.27, H - alto / 2 - 10, alto, tilt=0)
     else:
         T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=-4)
-    T.place_char(im, who, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
+    spec = tuple(who.split(":")) if ":" in who else who  # «LULA:angry» = Lula enojada
+    T.place_char(im, spec, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
     if words:
         T.words(im, words, W * 0.27, H * 0.17, 140, maxw=W * 0.48)
     logo = Image.open(os.path.join(os.path.dirname(__file__), "..", "branding", "logo_1080.png")).convert("RGBA")
