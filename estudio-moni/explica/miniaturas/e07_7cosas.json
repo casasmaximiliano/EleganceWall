@@ -1,0 +1,8 @@
+{
+ "A": {
+  "html": "<div class=\"obj\" style=\"left:470px;top:380px;font-size:240px;transform:rotate(-10deg)\">🛒</div><img class=\"who\" src=\"../poses/peso_shock.png\" style=\"left:640px;top:40px;width:700px\"><div class=\"obj\" style=\"left:1090px;top:40px;font-size:130px;transform:rotate(12deg)\">☕️</div><div class=\"ban\">NO LO <b>COMPRES</b></div><div class=\"big\" style=\"top:200px;font-size:190px\">7 COSAS</div><div class=\"sub\" style=\"top:430px\">en 2027</div>"
+ },
+ "B": {
+  "html": "<img class=\"who\" src=\"../poses/peso_shock.png\" style=\"left:640px;top:40px;width:700px\"><div class=\"obj\" style=\"left:1080px;top:470px;font-size:170px;transform:rotate(10deg)\">💸</div><div class=\"ban\">POR <b>AÑO</b></div><div class=\"big\" style=\"top:200px;font-size:200px\">$2.333</div><div class=\"sub\" style=\"top:440px\">sin darte cuenta</div>"
+ }
+}
