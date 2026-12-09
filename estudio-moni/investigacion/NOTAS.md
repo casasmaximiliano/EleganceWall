@@ -231,3 +231,20 @@ Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su ca
   - **Lección:** la fórmula del título no alcanza. El tema tiene que tener algo prohibido, escondido o famoso (lavado, Ponzi, casinos, marcas). Un tema "de clase" como tarjetas o inflación, aunque esté bien explicado, no arranca.
 - **"La explicación MÁS SIMPLE":** Lógica Neuronal (4 k subs) hizo **1,1 M** con "Así funciona la inteligencia artificial · la explicación más simple".
 - **Patrón general (ronda 1 y 2):** cada canal vive de 1 a 3 golpes enormes y el resto anda bajo. **Hace falta volumen de intentos con calidad.** Con 2 largos por semana hay 8 intentos por mes. El que pega trae suscriptores que miran los siguientes.
+
+### 9/12 · Gemini sobre NUESTROS largos, con la misma vara que a los demás
+| video | vistas | gancho | 1.er dato | cortes cada 10 s | emoción |
+|---|---|---|---|---|---|
+| Cuánto paga YouTube | 106 | comparación ("$400 o $12.000") | 3 s | 2 | curiosidad |
+| GTA 6 | 73 | cifra ("$3.790 M en un día") | 0 s | 2 | sorpresa |
+| MrBeast | 5 | cifra en contradicción | 3 s | 2 | sorpresa |
+| Plan 90 días | 4 | Moni con humor | 41 s | 3 | humor |
+| Envío gratis | 2 | (Gemini no pudo verlo: video demasiado nuevo o privado) | | | |
+
+- **Diferencias con los ganadores:**
+  1. **Cortes:** nosotros, 2 cada 10 s. Los animados que ganan, de 3 a 5.
+  2. **Arrancamos con un número;** los que ganan, con una escena o un personaje.
+  3. **Puntos débiles que Gemini repite:** "exceso de datos numéricos seguidos", "transición rápida", "densa". Es la misma crítica que le hace al peor video de Ecomonos.
+  4. **Música "corporativa o financiera"** contra música y efectos de comedia.
+  5. **No hay personajes que vivan algo.** Moni presenta, pero no le pasa nada.
+- **El mismo tema, con otro paquete:** "¿Cuánto dinero tiene en realidad MrBeast?" de StreamFlix (canal de 10 k) hizo **1,8 M**. El nuestro, de MrBeast, hizo **5**. El tema no era el problema.
