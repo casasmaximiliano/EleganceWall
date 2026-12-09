@@ -5,6 +5,7 @@ lista_ids.txt: un video_id por línea (opcional: id|grupo).
 import json, os, sys, time, urllib.request, urllib.error, concurrent.futures as cf
 a = sys.argv[1:]; lista, out = a[0], a[1]
 modelo = a[a.index("--modelo") + 1] if "--modelo" in a else "gemini-flash-latest"
+MODELOS = [modelo, "gemini-3.5-flash", "gemini-3.5-flash-lite"]
 hilos = int(a[a.index("--hilos") + 1]) if "--hilos" in a else 6
 os.makedirs(out, exist_ok=True)
 PROMPT = """Analizá este video de YouTube como guionista y estratega de un canal de finanzas personales. Respondé SOLO JSON válido, en español, con estas claves:
@@ -37,9 +38,10 @@ def run(vid):
     if os.path.exists(f): return vid, "ya"
     body = {"contents": [{"parts": [{"file_data": {"file_uri": f"https://www.youtube.com/watch?v={vid}"}}, {"text": PROMPT}]}],
             "generationConfig": {"mediaResolution": "MEDIA_RESOLUTION_LOW", "responseMimeType": "application/json"}}
-    for k in range(5):
+    for k in range(8):
+        m = MODELOS[k % len(MODELOS)]
         try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
                                          data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
             d = json.load(urllib.request.urlopen(req, timeout=600))
             txt = d["candidates"][0]["content"]["parts"][-1]["text"]
@@ -49,7 +51,7 @@ def run(vid):
             json.dump(res, open(f, "w"), ensure_ascii=False, indent=1); return vid, "ok"
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
-            if e.code == 429: time.sleep(30 * (k + 1)); continue
+            if e.code in (429, 503): time.sleep(15 * (k + 1)); continue
             if e.code in (400, 403, 404):
                 json.dump({"_error": msg}, open(f, "w")); return vid, f"error {e.code}"
             time.sleep(10 * (k + 1))
@@ -58,5 +60,5 @@ def run(vid):
     return vid, "falló"
 ids = [l.split("|")[0].strip() for l in open(lista) if l.strip() and not l.startswith("#")]
 with cf.ThreadPoolExecutor(hilos) as ex:
-    for i, (v, st) in enumerate(ex.map(run, ids), 1):
+    for i, (v, st) in enumerate((f.result() for f in cf.as_completed([ex.submit(run, x) for x in ids])), 1):
         print(f"{i}/{len(ids)} {v} {st}", flush=True)
