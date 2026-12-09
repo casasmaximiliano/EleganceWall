@@ -215,3 +215,19 @@ Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su ca
   - **Marca Cruda** (creado el 7/5/2026): el video 2, sobre Levi's, hizo 236 k. Publica 2 por semana, de 15 a 24 minutos.
   - **Moatseek:** su primer video, "Cómo Nike creó a su peor amenaza", hizo 617 k. Sus Shorts de 1 minuto sacaron entre 2 y 4 k.
   - **Conclusión:** los primeros largos de un canal nuevo **se prueban igual**. Que los nuestros sacaran entre 1 y 102 vistas, con 0,7–1,1 % de CTR, es un problema de **presentación** (miniatura y título) y de **tema elegido**, no de la edad del canal. **Corrijo** lo que puse antes sobre "es por el canal".
+
+### 9/12 · Ronda 2: 35 búsquedas, 1.093 canales y 26.638 videos más
+(El límite diario de búsquedas cortó en 35 de 60. El resto de la ronda queda para mañana.)
+
+- **Copiar y adaptar funciona:** **MonkeyExplains** (en inglés, 269 k subs, "Simple & Unserious explainers") es el original del que salió **Los Ecomonos** en español. La idea de "monos que explican la economía" llevada a otro idioma armó un canal de 476 k en 21 meses.
+- **"La verdad sobre [marca o producto del súper]" es nuestro nicho y explota.** JPaniagua Docs, canal creado en 6/2026:
+  - "La VERDAD sobre GREAT VALUE: ¿Walmart nos está engañando?" con **1,08 M**;
+  - "La VERDAD sobre KIRKLAND" con 333 k;
+  - "La crisis de DORITOS: ¿por qué ya nadie quiere comprarlos?" con 271 k;
+  - "La verdad sobre EL BUEN FIN: ¿estafa o descuentos reales?" con 244 k;
+  - "Cómo se fabrican los Ferrero Rocher" con 227 k.
+- **"Cómo funciona REALMENTE X (paso a paso)":** Dinero Desarmado, canal creado el 3/11/2026, metió su primer video, sobre el lavado de dinero, en **2,69 M**.
+  - Del mismo canal, "Cómo funcionan REALMENTE las TARJETAS DE CRÉDITO" sacó **436** y "las estafas por WhatsApp", 430.
+  - **Lección:** la fórmula del título no alcanza. El tema tiene que tener algo prohibido, escondido o famoso (lavado, Ponzi, casinos, marcas). Un tema "de clase" como tarjetas o inflación, aunque esté bien explicado, no arranca.
+- **"La explicación MÁS SIMPLE":** Lógica Neuronal (4 k subs) hizo **1,1 M** con "Así funciona la inteligencia artificial · la explicación más simple".
+- **Patrón general (ronda 1 y 2):** cada canal vive de 1 a 3 golpes enormes y el resto anda bajo. **Hace falta volumen de intentos con calidad.** Con 2 largos por semana hay 8 intentos por mes. El que pega trae suscriptores que miran los siguientes.
