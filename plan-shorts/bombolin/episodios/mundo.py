@@ -103,7 +103,7 @@ def separar(out, W):
         top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
         return fb, (o["px"] - hw, top, o["px"] + hw, top + hh)
     vis = [k for k in out if out[k]["vis"]]
-    for _ in range(4):
+    for _ in range(6):
         moved = False
         for i, a in enumerate(vis):
             for b in vis[i + 1:]:
@@ -134,6 +134,46 @@ def separar(out, W):
                     moved = True
         if not moved:
             break
+    separar_cuerpos(out, W)
+
+
+def separar_cuerpos(out, W):
+    """Los que están en el piso no se pisan los cuerpos más de un 20 % del más angosto (si no, uno parece metido
+    dentro del otro: Koki en la panza de Bombolín, Bombolín tapando entero a Toto). Se acomoda la fila entera: de
+    izquierda a derecha, cada uno queda a la distancia justa de los anteriores con los que comparte altura, y
+    después todo el grupo se corre para quedar centrado donde estaba (nadie queda trabado entre dos)."""
+    ks = [k for k in out if out[k]["vis"] and out[k]["vuelo"] <= 0]
+    if len(ks) < 2:
+        return
+    info = {}
+    for k in ks:
+        o = out[k]
+        hh = o["alto"] * o["ppu"]
+        hw = 0.45 * ASPECT.get(k[2:] if k.startswith("G:") else k, 0.9) * hh
+        info[k] = (hw, o["by"] - hh, o["by"])
+    orden = sorted(ks, key=lambda k: out[k]["px"])
+    p0 = {k: out[k]["px"] for k in ks}
+    p = {}
+    for i, k in enumerate(orden):
+        hw, t, b = info[k]
+        x = p0[k]
+        for j in orden[:i]:
+            hwj, tj, bj = info[j]
+            vh = min(b, bj) - max(t, tj)
+            if vh <= 0.3 * min(b - t, bj - tj):
+                continue
+            d = hw + hwj - 0.2 * 2 * min(hw, hwj)
+            x = max(x, p[j] + d)
+        p[k] = x
+    corr = sum(p[k] - p0[k] for k in ks) / len(ks)
+    lo = min(p[k] - info[k][0] for k in ks) - corr
+    hi = max(p[k] + info[k][0] for k in ks) - corr
+    if lo < 0.04 * W:  # sin salirse del cuadro
+        corr -= 0.04 * W - lo
+    elif hi > 0.96 * W:
+        corr += hi - 0.96 * W
+    for k in ks:
+        out[k]["px"] = p[k] - corr
 
 
 def postes(out, D, W):

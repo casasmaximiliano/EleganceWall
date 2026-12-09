@@ -23,6 +23,8 @@ EFECTOS = {  # nombre: (descripción para la API, duración en s)
     "pasos": ("Soft light cartoon footsteps tiptoe, small character walking, playful, kids animation", 1.6),
     "suspenso": ("Short soft cartoon drum roll suspense, timpani and snare, playful kids show, ends with a light hit", 1.6),
     "clic": ("Single soft light switch click, small lamp switch turned off, close, clean, no music", 0.5),
+    "trueno": ("Soft gentle cartoon thunder rumble, not scary, a small grumpy cloud thundering, kids animation, short", 1.8),
+    "barro": ("Cartoon mud splat splash, squishy wet funny splat, kids animation, clean, no music", 0.9),
     "tada": ("Cheerful cartoon ta-da fanfare, short brass and glockenspiel, kids show reveal, happy", 1.4),
 }
 

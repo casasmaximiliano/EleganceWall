@@ -788,6 +788,80 @@ for _sc in ESCENAS_TURNO.values():
     for _e in _sc:
         lug13(_e[2])
 
+# ---- día 15: «¡Como la tortuga!» (calmar el enojo): cada renglón es un gesto para imitar ----
+def _ac(who, que, **kw):
+    return dict(mode="accion", who=who, que=que, frm=0, **kw)
+
+
+_CUADRO = dict(sp="easel_rainbow", em="•", mode="ground", at=(2.0, 0.4), alto=1.45)
+_CUADRO_SUCIO = dict(sp="easel_mud", em="•", mode="ground", at=(2.0, 0.4), alto=1.45)
+_RAYO = dict(sp="lightning", em="•", mode="on", who="LULA", at=(0.42, -0.05), w=0.28, mano=False, detras=False)
+_TODOS = "PIPO TOTO LULA:happy ZUMBI ABU"
+_TPOS = dict(PIPO="frente", TOTO="derecha", LULA="izquierda", ZUMBI="centro", ABU="piedras")
+
+
+def _coro_tortuga(grande=False):
+    chispa = [dict(mode="sparkle", who="LULA")] if grande else []
+    return [
+        # «¡Me escondo, me escondo, como la tortuga!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), *[_ac(w, "agacharse") for w in
+                                                                     ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+        # «¡Uno, dos, tres, respiro despacito!»
+        ("meadow", "PIPO LULA:calm", [_MU, *_pos(PIPO="centro", LULA="izquierda"), dict(_cam("izq"), grupo=True),
+                                      _ac("PIPO", "mirar_camara")]),
+        # «¡Fuuu! El enojo se va,»
+        ("meadow", "LULA:calm ABU", [_MU, *_pos(LULA="centro", ABU="hongos"), dict(_cam("izq"), grupo=True),
+                                     _ac("LULA", "estirarse"), _ac("ABU", "estirarse")]),
+        # «¡y salgo, salgo, salgo a jugar otra vez!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), *chispa,
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+    ]
+
+
+ESCENAS_TORTUGA = {
+    "Chorus": _coro_tortuga(),
+    "Chorus#1": _coro_tortuga(),
+    "Chorus#2": _coro_tortuga(),
+    "Verse 1": [
+        # «Lula pintó un arcoíris de colores,»
+        ("meadow", "LULA:happy", [_MU, *_pos(LULA="derecha"), dict(_cam("der"), grupo=True), dict(_CUADRO, mostrar=True),
+                                  _gu("paints", "LULA"), dict(mode="sparkle", who="LULA")]),
+        # «¡pero Toto pasó corriendo y pum, barro!»
+        ("meadow", "TOTO LULA:happy", [_MU, *_pos(TOTO="hongos", LULA="derecha"), _cam("general"),
+                                       dict(_CUADRO_SUCIO, mostrar=True),
+                                       dict(mode="walk", who="TOTO", to=(1.2, -0.5), frm=0, correr=True)]),
+        # «Lula se puso roja, ¡truenos y relámpagos!»
+        ("meadow", "LULA:angry", [_MU, *_pos(LULA="centro"), dict(_cam("izq"), grupo=True), _RAYO,
+                                  _ac("LULA", "temblar")]),
+        # «¿Qué hacemos con el enojo? ¡Escucha a Abu!»
+        ("meadow", "ABU PIPO", [_MU, *_pos(ABU="centro", PIPO="frente"), _cam("general"), _ac("ABU", "mirar_camara")]),
+    ],
+    "Verse 2": [
+        # «Aprieto las manos fuerte, fuerte, fuerte,»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO="centro"), dict(_cam("izq"), grupo=True), _ac("PIPO", "temblar")]),
+        # «y las suelto despacito, ¡ah, qué bien!»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO="centro"), dict(_cam("izq"), grupo=True), _ac("PIPO", "estirarse")]),
+        # «Digo con palabras: "¡Estoy enojada!",»
+        ("meadow", "LULA:angry TOTO", [_MU, *_pos(LULA="centro", TOTO="derecha"), _cam("general"),
+                                       _ac("LULA", "mirar_camara")]),
+        # «y un abrazo grande lo arregla todo.»
+        ("meadow", "LULA:happy TOTO", [_MU, *_pos(LULA="centro", TOTO="derecha"), _cam("general"),
+                                       _ac("TOTO", "abrazar", hacia="LULA"), dict(mode="sparkle", who="LULA")]),
+    ],
+    "Bridge": [
+        # «¿Cómo está Lula? ¡Enojada!»
+        ("meadow", "LULA:angry PIPO", [_MU, *_pos(LULA="centro", PIPO="frente"), dict(_cam("izq"), grupo=True), _RAYO,
+                                       _ac("LULA", "temblar")]),
+        # «¿Y ahora cómo está? ¡Contenta!»
+        ("meadow", "LULA:happy PIPO", [_MU, *_pos(LULA="centro", PIPO="frente"), dict(_cam("izq"), grupo=True),
+                                       dict(mode="sparkle", who="LULA"), _ac("LULA", "saltar_alto")]),
+    ],
+    "Final Chorus": _coro_tortuga(grande=True),
+}
+for _sc in ESCENAS_TORTUGA.values():
+    for _e in _sc:
+        lug13(_e[2])
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -815,6 +889,8 @@ SONGS = {
                     rotar=False),
     # día 14: arranca con el estribillo; la pelota pasa de mano en mano
     "turno": dict(escenas=ESCENAS_TURNO, bpm=112, titulo="¡TE TOCA A TI!", nombre="¡Te toca a ti!", rotar=False),
+    "tortuga": dict(escenas=ESCENAS_TORTUGA, bpm=110, titulo="¡COMO LA TORTUGA!", nombre="¡Como la tortuga!",
+                    rotar=False),
 }
 
 

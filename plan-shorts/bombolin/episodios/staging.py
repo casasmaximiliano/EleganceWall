@@ -375,3 +375,9 @@ from eps_14_nuevo import STAGE14 as _S14  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 14]:
     del STAGE[_k]
 STAGE.update({(14, i): v for i, v in _S14.items()})
+
+# Día 15 (10/12): «¡Lula está MUY enojada!» (eps_15_nuevo.py)
+from eps_15_nuevo import STAGE15 as _S15  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 15]:
+    del STAGE[_k]
+STAGE.update({(15, i): v for i, v in _S15.items()})

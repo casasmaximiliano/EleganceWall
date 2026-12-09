@@ -47,6 +47,10 @@ def srgb2lin(v):
     return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
 
 
+def srgb(c):
+    return tuple(srgb2lin(x) for x in c)
+
+
 def mat(name, color, rough=0.45, emis=0.0, alpha=1.0, sss=0.0, metal=0.0):
     key = (name, color, rough, emis, alpha)
     if key in _mats:
@@ -343,19 +347,42 @@ def zumbi(mouth_open, closed, wing):
 def abu(mouth_open, closed):
     sc = reset()
     SK = mat("abuskin", (120, 205, 85), 0.6)
-    # caparazón tipo colcha: voronoi con colores
+    # caparazón de placas: cada placa de un verde sólido (sin degradé: el degradé suave se leía como vidrio)
+    # y una línea oscura entre placas, como el caparazón de una tortuga de verdad
     sh = bpy.data.materials.new("shell")
     sh.use_nodes = True
     nt = sh.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Roughness"].default_value = 0.55
+    b.inputs["Roughness"].default_value = 0.7
     vor = nt.nodes.new("ShaderNodeTexVoronoi")
-    vor.inputs["Scale"].default_value = 5.0
+    vor.inputs["Scale"].default_value = 4.0
+    vor.inputs["Randomness"].default_value = 0.6
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.04, 0.35, 0.12, 1)
-    ramp.color_ramp.elements[1].color = (0.35, 0.7, 0.12, 1)
+    ramp.color_ramp.interpolation = "CONSTANT"
+    els = ramp.color_ramp.elements
+    els[0].color = srgb((72, 162, 72)) + (1,)
+    els[1].position = 0.5
+    els[1].color = srgb((112, 192, 82)) + (1,)
+    e3 = els.new(0.78)
+    e3.color = srgb((90, 178, 76)) + (1,)
     nt.links.new(vor.outputs["Color"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    edge = nt.nodes.new("ShaderNodeTexVoronoi")
+    edge.feature = "DISTANCE_TO_EDGE"
+    edge.inputs["Scale"].default_value = 4.0
+    edge.inputs["Randomness"].default_value = 0.6
+    seam = nt.nodes.new("ShaderNodeValToRGB")
+    seam.color_ramp.interpolation = "LINEAR"
+    seam.color_ramp.elements[0].position = 0.02
+    seam.color_ramp.elements[0].color = (1, 1, 1, 1)
+    seam.color_ramp.elements[1].position = 0.045
+    seam.color_ramp.elements[1].color = (0, 0, 0, 1)
+    nt.links.new(edge.outputs["Distance"], seam.inputs["Fac"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["B"].default_value = srgb((28, 84, 40)) + (1,)
+    nt.links.new(seam.outputs["Color"], mix.inputs["Factor"])
+    nt.links.new(ramp.outputs["Color"], mix.inputs["A"])
+    nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
     shell = sphere((0.25, 0.25, 0.7), (0.85, 0.78, 0.62), sh, name="shell")
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")

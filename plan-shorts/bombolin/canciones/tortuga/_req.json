@@ -1,0 +1,151 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "bouncy happy action song",
+   "kids imitate the moves",
+   "bright piano",
+   "xylophone",
+   "hand claps",
+   "light bouncy bass",
+   "soft tambourine",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "110 bpm",
+   "major key"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "lullaby",
+   "sleepy",
+   "ukulele",
+   "marimba",
+   "acoustic guitar",
+   "glockenspiel"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Me escondo, me escondo, como la tortuga!",
+     "¡Uno, dos, tres, respiro despacito!",
+     "¡Grrr, grrr, el enojo se va!",
+     "¡Y salgo, salgo, a jugar otra vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "storytelling",
+     "playful",
+     "bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Lula pintó un arcoíris de colores,",
+     "¡pero Toto pasó corriendo y pum, barro!",
+     "Lula se puso roja, ¡truenos y relámpagos!",
+     "¿Qué hacemos con el enojo? ¡Escucha a Abu!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Me escondo, me escondo, como la tortuga!",
+     "¡Uno, dos, tres, respiro despacito!",
+     "¡Grrr, grrr, el enojo se va!",
+     "¡Y salgo, salgo, a jugar otra vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "bouncy",
+     "clear diction"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Aprieto las manos fuerte, fuerte, fuerte,",
+     "y las suelto despacito, ¡ah, qué bien!",
+     "Digo con palabras: «¡Estoy enojada!»,",
+     "y un abrazo grande lo arregla todo."
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids backing vocals answer",
+     "building up"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": [
+     "¿Cómo está Lula? ¡Enojada!",
+     "¿Y ahora cómo está? ¡Contenta!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Me escondo, me escondo, como la tortuga!",
+     "¡Uno, dos, tres, respiro despacito!",
+     "¡Grrr, grrr, el enojo se va!",
+     "¡Y salgo, salgo, a jugar otra vez!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big",
+     "joyful",
+     "everyone singing",
+     "ends cleanly with a final hit"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Me escondo, me escondo, como la tortuga!",
+     "¡Uno, dos, tres, respiro despacito!",
+     "¡Grrr, grrr, el enojo se va!",
+     "¡Y salgo, salgo, a jugar otra vez!"
+    ]
+   }
+  ]
+ },
+ "model_id": "music_v1"
+}

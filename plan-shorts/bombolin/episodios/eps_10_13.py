@@ -184,3 +184,19 @@ EPS_C.append(dict(
     sum_en="Bombolín gets a new red ball but won't share it… Will he learn to take turns?",
     thumb=dict(em="⚽", t1_es="¡ES MÍA!", t1_en="IT'S MINE!", t2_es="¡TE TOCA!", t2_en="YOUR TURN!", chars=["PIPO", "TOTO"]),
     shorts=[], s=S14))
+
+
+# Día 15 (10/12): «¡Lula está MUY enojada!», historia larga y original (eps_15_nuevo.py)
+from eps_15_nuevo import S15  # noqa: E402
+EPS_C.append(dict(
+    n=15, slug="lula-esta-muy-enojada", tes="¡Lula está MUY enojada!", ten="Lula Is SO Angry!",
+    sticker="🖼", ces="¿Cómo se calma el enojo?", cen="How do we calm down when we're angry?",
+    les="enojarse está bien, y el enojo se calma como la tortuga: me escondo, cuento hasta tres, respiro y lo digo con palabras",
+    len="it's ok to be angry: hide like a turtle, count to three, breathe and say it with words",
+    dato_es="La «técnica de la tortuga» ayuda a los chicos a frenar antes de explotar: esconderse, respirar y después hablar.",
+    dato_en="The «turtle technique» helps kids stop before exploding: hide, breathe, then talk.",
+    fuente="",
+    sum_es="Lula pintó un arcoíris precioso, pero Toto pasó corriendo y ¡pum, barro! Lula se pone roja y hace truenos. Abu Tortu les enseña a todos a hacer como la tortuga… ¿Lula logrará calmar su enojo?",
+    sum_en="Toto splashes mud on Lula's rainbow painting and she gets SO angry… Can she calm down like a turtle?",
+    thumb=dict(em="🖼", t1_es="¡GRRR!", t1_en="GRRR!", t2_es="¡ENOJADA!", t2_en="ANGRY!", chars=["LULA", "TOTO"]),
+    shorts=[], s=S15))

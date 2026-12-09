@@ -137,6 +137,10 @@ _em_master, _em = {}, {}
 MISSING_3D = set()  # emojis que se dibujaron sin modelo 3D (la auditoría los lista)
 
 
+# dónde llevan las cosas los que no tienen manos (fracción de ancho y alto de su caja): al costado, abajo, por delante
+SIN_MANOS = {"TOTO": (0.42, 0.72), "LULA": (0.40, 0.80), "ZUMBI": (0.38, 0.85)}
+
+
 def visible_props(lst):
     """Saca de la lista los emojis que son ideas y no objetos (EMOJI3D = ("none", "")): no se dibujan."""
     from props3d import EMOJI3D
@@ -1813,7 +1817,8 @@ class Painter:
         if theme in ("meadow", "board", "track"):
             for k in range(3):
                 x = (0.15 + 0.35 * k) * W + 0.12 * W * math.sin(tt * 0.45 + k * 2.1)
-                y = (0.35 + 0.08 * k) * H + 0.06 * H * math.sin(tt * 0.9 + k)
+                # arriba, en la franja del cielo y los árboles: a la altura de las cabezas parecían paradas encima
+                y = (0.14 + 0.05 * k) * H + 0.035 * H * math.sin(tt * 0.9 + k)
                 e = emoji("🦋", int(0.10 * H))
                 fl = 0.35 + 0.65 * abs(math.sin(tt * 9 + k))
                 e = e.resize((max(4, int(e.width * fl)), e.height))
@@ -1984,6 +1989,12 @@ class Painter:
                 else:  # sin modelo 3D todavía: el emoji de respaldo, del ancho pedido
                     e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
                 dx, dy = it["at"]
+                if who in SIN_MANOS and tuple(it["at"]) == (0.45, 0.55) and it.get("mano") is None:
+                    # Toto, Lula y Zumbi no tienen manos: lo que «tienen» va pegado a su costado, más abajo y POR
+                    # DELANTE (antes quedaba detrás, como pegado a la espalda); y no más grande que medio cuerpo
+                    dx, dy = SIN_MANOS[who]
+                    if e.width > 0.5 * ww:
+                        e = e.resize((int(0.5 * ww), max(1, int(e.height * 0.5 * ww / e.width))), Image.LANCZOS)
                 rot = it.get("rot", 0)
                 if FACING.get(who) and who == "ABU" and not it.get("fijo"):
                     # lo que lleva Abu va ADELANTE, del lado de la cabeza (antes quedaba en la cola): de fábrica
@@ -2021,7 +2032,10 @@ class Painter:
                 ov = max(0.0, min(x1e, bx1) - max(x0e, bx0)) * max(0.0, min(y + e.height, top + hh) - max(y, top + 0.1 * hh))
                 detras = it.get("detras")
                 if detras is None:
-                    detras = e.height > 0.45 * hh and ov > 0.2 * e.width * e.height
+                    # solo lo LARGO (un palo, un mástil) va detrás del cuerpo; lo redondo o compacto (una pelota, un
+                    # osito) va delante: detrás parecía pegado a la espalda
+                    largo = e.height > 1.8 * e.width
+                    detras = largo and e.height > 0.45 * hh and ov > 0.2 * e.width * e.height
                 if os.environ.get("MOTOR_DBG"):
                     print("on", who, it.get("sp"), "h", e.height, "hh", hh, "ov", round(ov / max(1, e.width * e.height), 2), detras)
                 if fase == "antes" and not detras or fase == "despues" and detras:
@@ -2188,20 +2202,56 @@ class Painter:
         cw = (bx1 - bx0 - 60) / cols
         rh = (by1 - by0 - 60) / rows
         page0 = (self.ep["n"] - 1) // 16 * 16 + 1
+        nuevo = None
         for n in range(page0, page0 + 16):
             if n not in EPISODES:
                 continue
-            r, c = divmod(n - page0, cols)
+            # se llena primero la página izquierda (2 columnas x 4 filas) y después la derecha
+            k = n - page0
+            pg, kk = divmod(k, 8)
+            r, c = divmod(kk, 2)
+            c += 2 * pg
             cx = bx0 + 30 + cw * (c + 0.5)
             cy = by0 + 30 + rh * (r + 0.5)
-            d.rounded_rectangle([cx - cw * 0.38, cy - rh * 0.38, cx + cw * 0.38, cy + rh * 0.38], 14,
+            d.rounded_rectangle([cx - cw * 0.40, cy - rh * 0.40, cx + cw * 0.40, cy + rh * 0.40], 14,
                                 outline=(220, 200, 170), width=4)
-            if n < self.ep["n"] or (n == self.ep["n"] and st > 1.0):
-                pop = 1.0
-                if n == self.ep["n"]:
-                    pop = min(1.25, 0.5 + (st - 1.0) * 2) if st < 1.6 else 1.0
-                e = emoji(EPISODES[n]["sticker"], int(min(cw, rh) * 0.6 * pop))
+            if n < self.ep["n"]:
+                e = emoji(EPISODES[n]["sticker"], int(min(cw, rh) * 0.68))
                 frame.paste(e, (int(cx - e.width / 2), int(cy - e.height / 2)), e)
+            elif n == self.ep["n"]:
+                nuevo = (cx, cy)
+        if nuevo is not None and st > 0.6:
+            # la figurita del día: aparece grande en el centro con brillo y vuela a su lugar
+            cx, cy = nuevo
+            ox, oy = (0.5 * W, 0.45 * H)
+            small = min(cw, rh) * 0.68
+            big = 0.42 * H if land else 0.30 * H
+            a1, a2, a3 = 0.6, 1.0, 3.2  # aparece, queda en el centro, termina de volar
+            if st < a2:
+                u = (st - a1) / (a2 - a1)
+                sz = big * (0.3 + 0.8 * u - 0.1 * u * u)
+                px, py = ox, oy
+            elif st < a3 - 0.8:
+                sz, px, py = big * (1 + 0.03 * math.sin((st - a2) * 6)), ox, oy
+            else:
+                u = min(1.0, (st - (a3 - 0.8)) / 0.8)
+                u = u * u * (3 - 2 * u)
+                sz = big + (small - big) * u
+                px, py = ox + (cx - ox) * u, oy + (cy - oy) * u - 0.12 * H * math.sin(math.pi * u)
+            if st < a3:  # brillo detrás
+                rr = sz * 0.75
+                g = Image.new("RGBA", (int(rr * 2) + 4, int(rr * 2) + 4), (0, 0, 0, 0))
+                gd = ImageDraw.Draw(g)
+                for i in range(12, 0, -1):
+                    q = rr * i / 12
+                    gd.ellipse([rr - q, rr - q, rr + q, rr + q], fill=(255, 236, 140, int(150 * (1 - i / 12) ** 0.7)))
+                for i in range(10):  # rayos que giran
+                    ang = st * 1.2 + i * math.pi / 5
+                    gd.polygon([(rr, rr), (rr + rr * math.cos(ang - 0.08), rr + rr * math.sin(ang - 0.08)),
+                                (rr + rr * math.cos(ang + 0.08), rr + rr * math.sin(ang + 0.08))], fill=(255, 245, 190, 70))
+                frame.paste(g, (int(px - rr), int(py - rr)), g)
+            e = emoji(EPISODES[self.ep["n"]]["sticker"], int(sz))
+            frame.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
         if any(ev["text"].startswith(TXT[self.lang]["learned"][:10]) and ev["t"] <= self.now < ev["t"] + len(ev["a"]) / SR
                for ev in self.events):
             self.text(d, W // 2 if not land else int(0.62 * W), int(0.90 * H) if land else int(0.07 * H),
