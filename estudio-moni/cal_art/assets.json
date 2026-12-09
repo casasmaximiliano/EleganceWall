@@ -63,21 +63,6 @@
  "short_117": "/_blob/b4568605688e3b652aa4008f3e1f28a6",
  "short_118": "/_blob/245a594aecc0752cd295d26703642f78",
  "short_119": "/_blob/83fd90995fdc5a63eeddf713b680b0f8",
- "largo_e01_gta6": {
-  "archivo": "GTA_VI_3790_millones_en_un_dia.mp4",
-  "bytes": 123981237,
-  "partes": [
-   "/_blob/9a06b2523ab499ca5ee8ef38d93bbcb7",
-   "/_blob/6f6a80885423b114c13ad9b62b970646",
-   "/_blob/67125ca5a031e5808834a0c8343514bb",
-   "/_blob/5d64560fae9e6e082011ba18b7c09843",
-   "/_blob/a7c3ffde63b30008966f36726f238234",
-   "/_blob/0a123f5eb0ef9745092df9c8a06c44b3",
-   "/_blob/11a44192d53a92f3a124d0af558512cc",
-   "/_blob/d9d24953a1a0eb2530054b339b72cb75",
-   "/_blob/f2c134aa7036e7e7796e428e3f05c606"
-  ]
- },
  "short_e01_gta6": "/_blob/9b3a4abf4ff172dd3ab31afa21257128",
  "short_e02_imprimir": "/_blob/2ddad819c48aef4e445bdd512a62ec90",
  "short_e03_mrbeast": "/_blob/25a42bb81f324f42e1a21132a92fa60b",
@@ -159,5 +144,21 @@
    "/_blob/0b183924ce0ad4ead421d0baab3696e8"
   ]
  },
- "short_136": "/_blob/ab0a8019a43203dc4c6bc4e42a17e58e"
+ "short_136": "/_blob/ab0a8019a43203dc4c6bc4e42a17e58e",
+ "largo_e07_7cosas": {
+  "archivo": "7_cosas_que_ya_no_vale_la_pena_comprar_en_2027.mp4",
+  "bytes": 142814209,
+  "partes": [
+   "/_blob/161de73a2ff0b56b417f209e97293b91",
+   "/_blob/dfddb581afcf71b50be2edb77092935d",
+   "/_blob/d0edd6ec074c17a9d65810acad755579",
+   "/_blob/0fc4f8592a5d029bfd1950a3ddca1e4f",
+   "/_blob/e27a76094be0fcee02740df3339a05ba",
+   "/_blob/870fe96d43d20de112a558302b9c09f0",
+   "/_blob/1e292c85b246cc3d53cfb4c989ed8906",
+   "/_blob/466d84f343e8542c3bf69416548e930f",
+   "/_blob/9dc8c67104babd6e3660b47bfe3c6d87",
+   "/_blob/c05f800bdf700579fd812966380869ec"
+  ]
+ }
 }

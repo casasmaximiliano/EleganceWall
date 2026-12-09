@@ -1,0 +1,28 @@
+{
+ "nota_general": 8,
+ "me_quedaria_hasta": "08:14, porque la animación es fluida, los personajes son carismáticos y el contenido financiero es práctico y directo al grano.",
+ "gancho_0_30": "Funciona el tono de complicidad y el humor rápido de Peso gastando todo el aguinaldo en el primer día. No hay relleno.",
+ "momentos_aburridos": [
+  "01:05 - 01:23 - Demasiados porcentajes seguidos de garantía extendida sin tanta gracia visual.",
+  "03:06 - 03:30 - Explicación de suscripciones zombis un poco repetitiva en las cifras."
+ ],
+ "chistes_que_funcionan": [
+  "01:43 - 01:47 - '40 páginas de formulario para devolver la garantía'",
+  "04:21 - 04:24 - 'Con esa plata me compro una vaca y la planto'"
+ ],
+ "chistes_que_no": [
+  "07:00 - 07:03 - 'Entonces imprimo con champán' se siente algo forzado comparado con otros remates."
+ ],
+ "voces": "Buena naturalidad, acento latino neutro en general, excelente sincronía de los doblajes con las expresiones faciales.",
+ "problemas_visuales": [],
+ "ritmo": "Excelente uso de transiciones rápidas y gráficos limpios para datos duros.",
+ "claridad_de_datos": "Muy claros, con fuentes al pie y cálculos lógicos fáciles de seguir.",
+ "titulo_y_miniatura": "Sí cumple perfectamente la promesa con los siete ejemplos del estudio.",
+ "cambios_obligatorios": [
+  "Acortar un poco el bloque de garantía extendida para mantener la agilidad.",
+  "Destacar más visualmente las fuentes de los estudios para dar mayor autoridad.",
+  "Añadir subtítulos automáticos dinámicos en palabras clave para retener más atención en mobile."
+ ],
+ "publicaria": "sí",
+ "_modelo": "gemini-3.5-flash-lite"
+}
