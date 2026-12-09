@@ -1,4 +1,4 @@
-# Manual de Moni Finanzas (v2, desde el 9/12/2026)
+# Manual de Moni Finanzas (v2, vigente desde el 10/12/2026)
 
 Este manual manda sobre todo lo demás. Sale de la investigación del 9/12: unos 88 mil videos de unos 3.400 canales, 461 miniaturas y unos 100 guiones. Las notas están en `investigacion/NOTAS.md`. El plan completo está en el doc https://claude.ai/artifact/6mpBpDJg39PQVKGgFceJ3F.
 Lo anterior (manual v1, estrategia de diciembre, plan de contenido) está en `archivo/2026-12-plan-viejo/` y ya no vale.
@@ -9,6 +9,7 @@ Lo anterior (manual v1, estrategia de diciembre, plan de contenido) está en `ar
 - **Las horas salen de los largos.** Los Shorts traen suscriptores.
 
 ## Cuenta
+- Un solo canal: @moni.finanzas. No se abren canales nuevos antes del 31/1.
 - Se mantiene @moni.finanzas. No se borra ni se oculta nada.
 - Si después de 6 largos con el formato nuevo la mediana del CTR sigue por debajo de 2 % y ninguno pasa las 1.000 vistas en 7 días, se evalúa abrir un canal nuevo con el mismo formato.
 
@@ -33,8 +34,9 @@ Lo anterior (manual v1, estrategia de diciembre, plan de contenido) está en `ar
 - Hay **un villano por episodio**: Tarjetín, Ofertín, Cuotín, Infla, Fomito, los Zombis.
 - **Mundo:** Villa Moneda. La plata son "billetitos" y el súper es el de Don Cobre. Los chistes salen de ese vocabulario.
 
-## Largo de serie (2 por semana: miércoles y domingo a las 18:00)
-- Historia en 2D con humor, de 10 a 14 minutos, entre 1.600 y 1.900 palabras.
+## Largo de serie (3 por semana hasta el 31/1: miércoles, viernes y domingo a las 18:00; desde febrero se decide si se pasa a 2)
+- Un largo no sale si no pasó la revisión de Gemini ("espectador crítico") y la aprobación del usuario.
+- Historia en 2D con humor, de 8 a 12 minutos, entre 1.300 y 1.800 palabras.
 - **Estructura:**
   - **0:00–0:20:** una escena de Peso. Se adelanta el final ("10 años después…").
   - **0:20–0:45:** la promesa y el número del título.
@@ -65,6 +67,10 @@ Lo anterior (manual v1, estrategia de diciembre, plan de contenido) está en `ar
 - **Shorts:** se leen al día siguiente; la meta es que se quede a mirar el 50 % o más.
 - Todo se registra en `metricas.csv`.
 - **Lectura grande:** después de 6 largos y después de 16.
+
+## Agentes y cupo
+- Las tareas pesadas van a otras IA mediante scripts que devuelven resúmenes cortos: ver videos y miniaturas, investigar, primeros borradores y revisiones. Se usan Gemini y, si se habilita, OpenAI.
+- La versión final del guion, la verificación de los números y el render los hace Claude.
 
 ## Ciclo de trabajo
 - Todos los días: datos del día anterior, el informe de 5 líneas y la producción del día siguiente con la entrega completa en el calendario del iPhone (https://claude.ai/artifact/SPLppXuGb86ztkgUvsncoA).
