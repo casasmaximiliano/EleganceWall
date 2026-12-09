@@ -1495,7 +1495,7 @@ assert len(S) == 136, len(S)
 EXPLORACION = list(range(101, 113))
 NUEVOS_2 = list(range(113, 120))
 NUEVOS_3 = list(range(120, 136))
-NUEVOS_4 = [136]  # desde el 9/12: un Short por día producido el día anterior (MANUAL.md)  # tanda con las reglas de diciembre (ver references/estrategia.md)
+NUEVOS_4 = [136]  # desde el 9/12: un Short por día producido el día anterior (MANUAL.md)  # tanda con las reglas de diciembre (archivo/2026-12-plan-viejo/estrategia_v1.md)
 # Grupo C: conceptos abstractos de inversión que no retuvieron en Shorts → no se publican.
 DESCARTADOS = {28, 30, 31, 32, 33, 34, 35, 38, 40, 41, 42, 44, 45, 46, 48, 49, 71, 72, 73, 74, 75, 77, 80, 82, 84, 86, 90, 93, 95, 98, 99}
 

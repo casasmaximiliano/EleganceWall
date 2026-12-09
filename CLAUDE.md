@@ -3,10 +3,10 @@
 Este repo contiene la producción del canal animado de finanzas **Moni Finanzas** (@moni.finanzas), en `estudio-moni/`.
 El resto del repo (`src/`, `public/`) es una app de Create React App sin relación con el canal.
 
-- **Manual del canal (manda sobre todo lo demás, congelado hasta el 3/1/2027)**: `estudio-moni/MANUAL.md`. Métricas diarias: `estudio-moni/metricas.csv`.
-- **Estrategia vigente** (nicho, formatos, miniaturas, títulos, análisis de competencia): `.claude/skills/moni-videos-largos/references/estrategia.md`. Leerla antes de producir cualquier cosa.
-- Videos largos: explicativo con Moni 2D (`estudio-moni/explica/`), 4 por semana (lunes, miércoles, viernes y domingo a las 18:00), con 2 miniaturas y 2 títulos en Probar y comparar. Shorts: 4 por día (horarios en el manual). El 3D (`mundo3d/`) queda solo para piezas especiales.
-- Plan de temas con prueba de demanda: `estudio-moni/plan_contenido.md`. Calendario para el iPhone: artefacto https://claude.ai/artifact/SPLppXuGb86ztkgUvsncoA (`calendario_artifact.py`).
+- **Manual del canal (v2, manda sobre todo lo demás)**: `estudio-moni/MANUAL.md`. Leerlo antes de producir cualquier cosa. Métricas diarias: `estudio-moni/metricas.csv`. Investigación: `estudio-moni/investigacion/NOTAS.md`.
+- Lo viejo (manual v1, estrategia de diciembre) está en `estudio-moni/archivo/` y ya no vale.
+- Videos largos: serie de historias en 2D con el elenco (`estudio-moni/explica/`), 2 por semana (miércoles y domingo a las 18:00), con 2 miniaturas y 2 títulos en Probar y comparar. Shorts: 3 por día, más el de las 18:30 los días de largo. El 3D (`mundo3d/`) queda solo para piezas especiales.
+- Temas de los Shorts: `estudio-moni/plan/plan_titulos.md`. Calendario para el iPhone: artefacto https://claude.ai/artifact/SPLppXuGb86ztkgUvsncoA (`calendario_artifact.py`).
 - Shorts verticales: `estudio-moni/video/` (`build_audio.py` + `render.js`), con los datos de `estudio-moni/shorts_data.py` y `shorts_pantalla.py`.
 - Calendario de Shorts: `estudio-moni/calendario.py`. 
 - Kit de marca: `estudio-moni/marca/`.

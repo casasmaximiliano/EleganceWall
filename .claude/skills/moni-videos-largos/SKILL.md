@@ -17,7 +17,7 @@ Según la tarea, leé también:
 - `references/pipeline.md`: preparación del entorno y problemas conocidos.
 
 ## Video largo: formato explicativo con Moni en 2D
-1. **Tema y prueba de demanda:** sale de `estudio-moni/plan_contenido.md`. Escribí la promesa antes del guion.
+1. **Tema y prueba de demanda:** sale de `estudio-moni/MANUAL.md` (los cuatro ángulos). Escribí la promesa antes del guion.
 2. **Guion:** `estudio-moni/explica/guiones/eNN_slug.py`, con `META` (título, `titulo_alt` en formato lista, tags, `short`, `short_titulo`, comentario) y beats `b(texto, tipo=…)`.
    - Cada 60–90 s va una escena `tipo="moni"`.
    - Tiene que tener 1.230 palabras o más (unos 8 min).
