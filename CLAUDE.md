@@ -5,7 +5,7 @@ El resto del repo (`src/`, `public/`) es una app de Create React App sin relaci�
 
 - **Manual del canal (v2, manda sobre todo lo demás)**: `estudio-moni/MANUAL.md`. Leerlo antes de producir cualquier cosa. Métricas diarias: `estudio-moni/metricas.csv`. Investigación: `estudio-moni/investigacion/NOTAS.md`.
 - Lo viejo (manual v1, estrategia de diciembre) está en `estudio-moni/archivo/` y ya no vale.
-- Videos largos: serie de historias en 2D con el elenco (`estudio-moni/explica/`), 2 por semana (miércoles y domingo a las 18:00), con 2 miniaturas y 2 títulos en Probar y comparar. Shorts: 3 por día, más el de las 18:30 los días de largo. El 3D (`mundo3d/`) queda solo para piezas especiales.
+- Videos largos: serie de historias en 2D con el elenco (`estudio-moni/explica/`), 3 por semana hasta el 31/1 (miércoles, viernes y domingo a las 18:00), con 2 miniaturas y 2 títulos en Probar y comparar. Shorts: 3 por día, más el de las 18:30 los días de largo. El 3D (`mundo3d/`) queda solo para piezas especiales.
 - Temas de los Shorts: `estudio-moni/plan/plan_titulos.md`. Calendario para el iPhone: artefacto https://claude.ai/artifact/SPLppXuGb86ztkgUvsncoA (`calendario_artifact.py`).
 - Shorts verticales: `estudio-moni/video/` (`build_audio.py` + `render.js`), con los datos de `estudio-moni/shorts_data.py` y `shorts_pantalla.py`.
 - Calendario de Shorts: `estudio-moni/calendario.py`. 

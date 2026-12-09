@@ -1,0 +1,7 @@
+{
+ "_nota": "Voces de ElevenLabs elegidas por el usuario el 9/12/2026. La clave la inyecta el proxy (encabezado xi-api-key).",
+ "moni": {"voz": "Julieta - Argentine Warm & Friendly", "voice_id": "YLtqUTaEXb7a9MAYuJu4"},
+ "peso": {"voz": "Tomas - Argentina & Uruguaya", "voice_id": "QK4xDwo9ESPHA4JNUpX3"},
+ "centavito": {"voz": "Tomás - Friendly, High pitched Argentine", "voice_id": "gpNJzVUAYfxYn4LZQs0k"},
+ "villano": {"voz": "Juanma - Deep Cinematic, Argentina", "voice_id": "N6aRe3hk1YqaHDtQpTAH"}
+}
