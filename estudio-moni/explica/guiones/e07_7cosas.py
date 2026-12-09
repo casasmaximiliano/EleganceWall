@@ -51,8 +51,6 @@ d("tag", "sly", "Excelente elección. ¿Y no le agregamos la garantía extendida
 d("peso", "worried", "¿Todo? ¡Bueno, sí! ¡Ponele la garantía!", sfx="kaching")
 p("moni", "La garantía extendida es uno de los negocios más rentables de una tienda. Una organización de consumidores de Estados Unidos calculó que las tiendas se quedan con entre el cincuenta y el setenta por ciento de lo que cobran.",
   tipo="numero", valor=70, pre="hasta ", suf=" %", label="de la garantía extendida es ganancia de la tienda", fuente="Consumers' Checkbook (EE.UU.)")
-p("moni", "O sea: de cada diez dólares que pagás por la garantía, hasta siete nunca vuelven a vos en forma de arreglo. Son ganancia.",
-  tipo="calc", filas=[["Pagás por la garantía:   $10"], ["Ganancia de la tienda:   hasta $7"]], res="Arreglos:   $3", nota="por cada 10 dólares")
 esc("tienda", [("peso", "worried"), ("tag", "sly")])
 d("peso", "worried", "Pero si se me rompe el televisor...")
 d("tag", "happy", "[laughs] Casi nunca se rompe en esos años. Por eso se la vendemos.", sticker="¡CASI NUNCA!")
@@ -89,7 +87,7 @@ p("moni", "Una encuesta a mil personas en Estados Unidos hizo exactamente esto. 
   tipo="versus", a=["Lo que creían pagar", "$86"], b2=["Lo que pagaban", "$219"], fuente="C+R Research, 2022 (EE.UU.)")
 esc("casa", [("peso", "shock"), ("moni", "sly")])
 d("peso", "shock", "[gulps] ¿Más del doble de lo que creían?", sacudon=True)
-p("moni", "Ciento treinta y tres dólares por mes que no sabían que gastaban. Mil quinientos noventa y seis por año. Y cuatro de cada diez se habían olvidado de una suscripción que seguían pagando.",
+p("moni", "Casi mil seiscientos dólares por año que no tenían en la cuenta. Y cuatro de cada diez se habían olvidado de una suscripción que seguían pagando.",
   tipo="numero", valor=1596, pre="$", label="por año en suscripciones que no tenías en la cuenta", fuente="C+R Research, 2022 · cálculo propio")
 p("moni", "Un truco: una vez por año, revisá el resumen de la tarjeta línea por línea, y dá de baja todo lo que no usaste en el último mes.", tipo="icono", emoji="🔍", texto="Una vez por año", sub="revisá el resumen línea por línea", pose="happy")
 esc("casa", [("peso", "worried"), ("moni", "happy")])
@@ -159,8 +157,8 @@ d("peso", "shock", "[panicked] ¿Más que el champán? ¿Y yo qué imprimo, el t
 p("moni", "Y encontraron que la tinta original podía costar hasta casi cuatro veces lo que cuesta la compatible. Si imprimís seguido, conviene una impresora con tanque de tinta. Si imprimís dos veces por año, conviene la fotocopiadora de la esquina.",
   tipo="versus", a=["Tinta compatible", "1×"], b2=["Tinta original", "hasta 3,9×"], fuente="Which? (Reino Unido), 2021")
 esc("tienda", [("peso", "shock"), ("tag", "sly")])
-d("peso", "shock", "¿Más cara que el champán? Entonces imprimo con champán.", sticker="🍾")
-d("tag", "sly", "[sarcastic] No funciona así, caballero. Lo intentaron.")
+d("peso", "happy", "[excited] ¡Entonces para el aniversario con Moni brindamos con tinta! Es más fino.", sticker="🍾")
+d("tag", "sly", "[sarcastic] Y más caro, caballero. Mucho más caro.")
 
 # ── Cuándo sí conviene ───────────────────────────────────────────────────
 cap("Cuándo sí conviene")
