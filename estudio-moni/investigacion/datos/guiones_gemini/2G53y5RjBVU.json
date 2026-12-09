@@ -1,0 +1,59 @@
+{
+ "transcripcion": "[00:00] Gasta hasta 4 millones de dólares en un solo video.\n[00:03] Su empresa perdió más de 110 millones en un año.\n[00:07] Y aun así vale 5.200 millones.\n[00:10] Es MrBeast, el youtuber más grande del mundo y su negocio no funciona como pensás.\n[00:16] Quedate hasta el final, porque te muestro qué parte de su empresa gana plata de verdad, y una idea que podés copiar aunque no tengas ni un seguidor.\n[00:25] En este video vamos por partes: cuánto gana, cuánto gasto, qué negocio le deja plata de verdad porque vale tanto y qué podés aplicar en tu vida.",
+ "formato_visual": "animacion_2d",
+ "personajes": "narrador",
+ "gancho_texto": "Gasta hasta 4 millones de dólares en un solo video. Su empresa perdió más de 110 millones en un año. Y aun así vale 5.200 millones.",
+ "gancho_visual": "Pantalla oscura con cuadrícula, título superior 'EL NEGOCIO RARO', logo '@moni.finanzas', y en gran tamaño central '$5.200 M lo que valuaron los inversores la empresa de MrBeast'. Subtítulo inferior con fuente.",
+ "texto_en_pantalla_inicio": "$5.200 M",
+ "tipo_gancho": "cifra_impactante",
+ "segundos_hasta_primer_dato": 3,
+ "promesa": "Te muestro qué parte del negocio de MrBeast gana plata de verdad y qué podés copiar.",
+ "tema": "El modelo de negocio de MrBeast y Feastables",
+ "categoria": "empresa_por_dentro",
+ "estructura": [
+  "[00:00] Gancho y presentación del tema",
+  "[00:05] Índice de contenidos del video",
+  "[00:34] El tamaño: sus 526 millones de suscriptores e ingresos estimados de 300M",
+  "[01:15] Cómo empezó: 2012, videos contando hasta 100 mil en 2017",
+  "[02:00] Por qué el negocio de los videos pierde plata y gasta 3-4M cada uno",
+  "[03:28] La chocolatera Feastables: 250M en ventas y ganancia de 20M",
+  "[04:36] Por qué vale tanto: valuación vs efectivo",
+  "[05:40] Qué podés copiar: vidriera y negocio, múltiples ingresos, constancia",
+  "[07:08] Resumen general y CTA"
+ ],
+ "cortes_por_10s": 2,
+ "ritmo_palabras_por_minuto": 160,
+ "emocion_dominante": "sorpresa",
+ "cierre": "CTA suscribirse, pregunta y remate. 'Contame en los comentarios: si tuvieras quinientos millones de seguidores, ¿qué venderías? Y si te sirvió, suscribite: acá contamos la plata detrás de todo.'",
+ "pide_suscribirse_o_comentar": "Contame en los comentarios: si tuvieras quinientos millones de seguidores, ¿qué venderías? Y si te sirvió, suscribite: acá contamos la plata detrás de todo.",
+ "fuentes_mencionadas": "ronda de inversión de 2025, vidiQ, Forbes Top Creators 2026, biografías publicadas - Wikipedia, Bloomberg",
+ "musica_y_sonido": "Música de fondo rítmica y moderna de tipo corporativo/financiero, voz en off masculina en español rioplatense.",
+ "puntos_fuertes": [
+  "[00:00] Gancho potente con contradicción de cifras (gasta mucho, pierde plata, vale billones)",
+  "[00:25] Estructura clara en 5 puntos enumerados",
+  "[03:38] Revelación contrastante entre videos (pérdida) y chocolates (ganancia)",
+  "[05:40] Aplicación práctica para pequeños emprendedores con ejemplos cotidianos (peluquería, nutricionista)"
+ ],
+ "puntos_debiles": [
+  "[01:08] Cálculo diario de ingresos ($822k/día) sin aclarar que son ingresos brutos, puede confundir",
+  "[02:28] Contraste contable rápido entre ingresos e inversión que requiere mucha atención del espectador"
+ ],
+ "pais_o_acento": "Argentina / Río de la Plata",
+ "_uso": {
+  "promptTokenCount": 45057,
+  "candidatesTokenCount": 1085,
+  "totalTokenCount": 46142,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 657
+   },
+   {
+    "modality": "VIDEO",
+    "tokenCount": 44400
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "_modelo": "gemini-3.5-flash-lite"
+}

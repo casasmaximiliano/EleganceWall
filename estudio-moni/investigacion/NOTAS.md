@@ -248,3 +248,6 @@ Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su ca
   4. **Música "corporativa o financiera"** contra música y efectos de comedia.
   5. **No hay personajes que vivan algo.** Moni presenta, pero no le pasa nada.
 - **El mismo tema, con otro paquete:** "¿Cuánto dinero tiene en realidad MrBeast?" de StreamFlix (canal de 10 k) hizo **1,8 M**. El nuestro, de MrBeast, hizo **5**. El tema no era el problema.
+
+### 9/12 · Plan completo
+Propuesta escrita en el doc "Plan Moni Finanzas 2027": https://claude.ai/artifact/6mpBpDJg39PQVKGgFceJ3F
