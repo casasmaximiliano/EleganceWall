@@ -66,58 +66,12 @@
  "short_e01_gta6": "/_blob/9b3a4abf4ff172dd3ab31afa21257128",
  "short_e02_imprimir": "/_blob/2ddad819c48aef4e445bdd512a62ec90",
  "short_e03_mrbeast": "/_blob/25a42bb81f324f42e1a21132a92fa60b",
- "largo_e03_mrbeast": {
-  "archivo": "MrBeast_pierde_plata_y_vale_5200_millones.mp4",
-  "bytes": 122673276,
-  "partes": [
-   "/_blob/08def10f31b8c099c27c299740a60a5c",
-   "/_blob/5dec5a10f7fd4ec521581659cb1c807c",
-   "/_blob/ca51dbca33cc9ffeaa2b845a502393a6",
-   "/_blob/2bad40afff0aa33a335910f5f940ef30",
-   "/_blob/be43ad01c6ad67236230a4c42190d475",
-   "/_blob/58a596018b79b5b8c8eaddd37ead8fd8",
-   "/_blob/b6ab3634674e4e64b14cd1ca5885d137",
-   "/_blob/0b6e4c43c9e593876ea6ac5b466c8f3b",
-   "/_blob/16643674e202aee3669a04a536226933"
-  ]
- },
- "largo_e04_youtube_paga": {
-  "archivo": "Cuanto_paga_YouTube_por_1_millon_de_vistas.mp4",
-  "bytes": 136343502,
-  "partes": [
-   "/_blob/0898bd9ba3f4c328022efb330ad029cc",
-   "/_blob/7bc45cc58f1cc713c4ad84c0734296a0",
-   "/_blob/99d2275baf6aa0f0a5dd81ce0e82b230",
-   "/_blob/99584858dd01f7610621d01428361085",
-   "/_blob/1d7ea2f4e9081a617b1ec44c2604e14f",
-   "/_blob/18af3c44705859550eff6dd2ff67cf2c",
-   "/_blob/17e6e18087f02c6948e913b2c369287b",
-   "/_blob/f83f1feb9dd3bb0af99e8315ba39370a",
-   "/_blob/6da759fe95224d98d8a95a5f037425ef",
-   "/_blob/451c79d4fa52aabae1850db0d28d80a7"
-  ]
- },
  "short_e04_youtube_paga": "/_blob/cbe13d5b90b0f513a59a108e28a4822b",
  "short_120": "/_blob/8961404a8bb901dc70c47486eb21ee84",
  "short_121": "/_blob/84ac6bba108d0d0ed8d0c14ef47008cd",
  "short_122": "/_blob/089034d75b7603e9b1507bc124344720",
  "short_123": "/_blob/13d7339e3e7dd199a0defae0e12678be",
  "short_124": "/_blob/fc655180c54299b51fed77d2b958093e",
- "largo_e05_envio_gratis": {
-  "archivo": "Envio_gratis_cuanto_te_cuesta_de_verdad.mp4",
-  "bytes": 131541536,
-  "partes": [
-   "/_blob/f9da0db19a4e2f49ee868c3fea9096d7",
-   "/_blob/dff84efc071c54ee90d6e06ec3ef3fb1",
-   "/_blob/a5e1f66b20677b0e8122d1ac814e7261",
-   "/_blob/200a1592fe0471e6c633fd0cf983d329",
-   "/_blob/963161eb79e013fcf9a274ff6cefc15f",
-   "/_blob/3ad991bf22d3fde7d0738591fa30893b",
-   "/_blob/2f569314fb1809317aafe38a00ff9e43",
-   "/_blob/00ba8c8102b9af53fc30bc522febb372",
-   "/_blob/3b96bf32ee7a59946a51dfb8305fb77e"
-  ]
- },
  "short_e05_envio_gratis": "/_blob/79a78157abc2886be68076e6eef26851",
  "short_125": "/_blob/8b734241e864e88c3a396aafb021c271",
  "short_126": "/_blob/b82afcea11db7fd64429083d725b5da3",
@@ -130,20 +84,6 @@
  "short_133": "/_blob/d561ebc83292e6560ea7bf8359c5b9e5",
  "short_134": "/_blob/187fed46da70cb4e2fb011c497fe3015",
  "short_135": "/_blob/a8394f842484c6134b9ef538d56f3d43",
- "largo_e06_delivery": {
-  "archivo": "Delivery_cuanto_gastas_por_año.mp4",
-  "bytes": 119829397,
-  "partes": [
-   "/_blob/7bc5b1a002ad12f1c2b7bea209f16bdb",
-   "/_blob/bd5a71adacd35b207584fe31223b7998",
-   "/_blob/a50ac52e20a7e34fb47e8e3015c2373f",
-   "/_blob/e9c0f19f376e4fd2bf63b52d6ff6161e",
-   "/_blob/324658b113180653798137df0917bb33",
-   "/_blob/302d577bf738d31e741394bc1f9f8dbf",
-   "/_blob/4169681a7544ea9d3de82c7b3a97f462",
-   "/_blob/0b183924ce0ad4ead421d0baab3696e8"
-  ]
- },
  "short_136": "/_blob/ab0a8019a43203dc4c6bc4e42a17e58e",
  "largo_e07_7cosas": {
   "archivo": "7_cosas_que_ya_no_vale_la_pena_comprar_en_2027.mp4",
@@ -158,6 +98,22 @@
    "/_blob/09836339ace34bc39cf26aad40eb3889",
    "/_blob/fb1e3cb17b527ccd39a5c1897c50e263",
    "/_blob/113c4dd8b7bba131cdf835f72561ba48"
+  ]
+ },
+ "largo_e08_segundas": {
+  "archivo": "Segundas_marcas_que_nadie_compra.mp4",
+  "bytes": 136671328,
+  "partes": [
+   "/_blob/bdae28d3a0aa0d705eeb3f5d8a9c6b08",
+   "/_blob/6ad9e7d29f353739d24f0581c3eed43d",
+   "/_blob/5c8af05c20b285365106ea7246b5e1d5",
+   "/_blob/8733854c394af0b1002a138e3298bf99",
+   "/_blob/aab0c489f8a2e067f8b31414fce9cdba",
+   "/_blob/537d47f145fd58190916d065b1139358",
+   "/_blob/0523bb36ae48e789f3038953b2bd5c8e",
+   "/_blob/5d367e778e6360d0d8f5ef60648b822e",
+   "/_blob/734c16fb929e1552ae8189a865125591",
+   "/_blob/07434c4ac2736b96d22e76ec490d4b42"
   ]
  }
 }
