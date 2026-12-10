@@ -38,7 +38,7 @@ d("tag", "sly", "[mischievously] Bienvenido a las Mega Ofertas, caballero. ¡Tod
 d("peso", "happy", "[excited] ¡Vengo con el aguinaldo entero!", prop=["💵", 1500, 200], sfx="kaching")
 d("tag", "happy", "[evil laugh] Qué hermosa frase.")
 
-p("moni", "Este es Ofertín. Y hoy vamos a ver las siete cosas que te vende, cuánto te cuesta cada una por año, y cuándo sí conviene comprarlas. Porque algunas, a veces, sí.",
+p("moni", "Este es Ofertín. Y hoy vamos a ver las siete cosas que te vende, cuánto te cuesta cada una por año, y cuándo sí conviene comprarlas. Porque algunas, a veces, sí.", fin=1,
   tipo="lista", titulo="7 cosas que ya no vale la pena comprar", items=["Garantía extendida", "Gimnasio que no usás", "Suscripciones zombis", "Café en cápsulas", "Agua en botellita", "Celular nuevo cada año", "Tinta original"], pose="sly")
 esc("tienda", [("peso", "happy"), ("tag", "sly")])
 d("tag", "sly", "[whispers] Y al final, la cuenta total de todo lo que se llevó. Spoiler: duele.", sticker="SPOILER: DUELE")
@@ -49,12 +49,11 @@ esc("tienda", [("peso", "happy"), ("tag", "sly")])
 d("peso", "happy", "Me llevo este televisor.", prop=["📺", 1520, 190])
 d("tag", "sly", "Excelente elección. ¿Y no le agregamos la garantía extendida? Por si se rompe. Las cosas se rompen, ¿eh? [whispers] Todo se rompe.")
 d("peso", "worried", "¿Todo? ¡Bueno, sí! ¡Ponele la garantía!", sfx="kaching")
-p("moni", "La garantía extendida es uno de los negocios más rentables de una tienda. Una organización de consumidores de Estados Unidos calculó que las tiendas se quedan con entre el cincuenta y el setenta por ciento de lo que cobran.",
+p("moni", "La garantía extendida es uno de los negocios más rentables de una tienda. Una organización de consumidores de Estados Unidos calculó que las tiendas se quedan con entre el cincuenta y el setenta por ciento de lo que cobran.", ini=1,
   tipo="numero", valor=70, pre="hasta ", suf=" %", label="de la garantía extendida es ganancia de la tienda", fuente="Consumers' Checkbook (EE.UU.)")
 esc("tienda", [("peso", "worried"), ("tag", "sly")])
 d("peso", "worried", "Pero si se me rompe el televisor...")
 d("tag", "happy", "[laughs] Casi nunca se rompe en esos años. Por eso se la vendemos.", sticker="¡CASI NUNCA!")
-p("moni", "Y la mayoría de los aparatos ya traen la garantía del fabricante, y muchas tarjetas la alargan gratis. Antes de pagarla, fijate si ya la tenés. Siguiente.", tipo="icono", emoji="🛡️", texto="Fijate si ya la tenés", sub="garantía del fabricante + la de tu tarjeta")
 esc("casa", [("peso", "worried"), ("tag", "sly")])
 d("peso", "worried", "Hola, ¿Ofertín? Quiero devolver la garantía.", prop=["📞", 1500, 300])
 d("tag", "happy", "[laughs] Claro, caballero. Es un formulario cortito. Cuarenta páginas.", sticker="40 PÁGINAS")
@@ -83,13 +82,12 @@ d("moni", "think", "Peso, rápido, sin pensar: ¿cuánto pagás por mes en suscr
 d("peso", "happy", "Eh... ¿ochenta y pico? ¿Noventa?")
 d("moni", "sly", "Bien. Ahora contá una por una.")
 d("peso", "shock", "La de películas, la de series, la de música, la nube, el juego... ¿la app de meditación? [panicked] ¡Yo nunca medité!", sacudon=True, sfx="alerta")
-p("moni", "Una encuesta a mil personas en Estados Unidos hizo exactamente esto. Cuando adivinaban rápido, decían ochenta y seis dólares por mes. Cuando las contaban, eran doscientos diecinueve.",
+p("moni", "Una encuesta a mil personas en Estados Unidos hizo exactamente esto. Cuando adivinaban rápido, decían ochenta y seis dólares por mes. Cuando las contaban, eran doscientos diecinueve.", ini=1,
   tipo="versus", a=["Lo que creían pagar", "$86"], b2=["Lo que pagaban", "$219"], fuente="C+R Research, 2022 (EE.UU.)")
 esc("casa", [("peso", "shock"), ("moni", "sly")])
 d("peso", "shock", "[gulps] ¿Más del doble de lo que creían?", sacudon=True)
 p("moni", "Casi mil seiscientos dólares por año que no tenían en la cuenta. Y cuatro de cada diez se habían olvidado de una suscripción que seguían pagando.",
   tipo="numero", valor=1596, pre="$", label="por año en suscripciones que no tenías en la cuenta", fuente="C+R Research, 2022 · cálculo propio")
-p("moni", "Un truco: una vez por año, revisá el resumen de la tarjeta línea por línea, y dá de baja todo lo que no usaste en el último mes.", tipo="icono", emoji="🔍", texto="Una vez por año", sub="revisá el resumen línea por línea", pose="happy")
 esc("casa", [("peso", "worried"), ("moni", "happy")])
 d("peso", "worried", "¿Y la de meditación la puedo dar de baja?")
 d("moni", "happy", "Sí. Y respirá hondo: es gratis.", sticker="GRATIS")

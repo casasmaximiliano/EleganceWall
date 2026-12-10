@@ -34,11 +34,11 @@ def react(quien, pose):
     for a in _E["actores"]:
         if a[0] == quien: a[1] = pose
 
-def p(quien, voz, sfx=None, **vis):
+def p(quien, voz, sfx=None, ini=0, fin=0, **vis):
     """Pizarra de Moni. con=(personaje, pose) elige quién reacciona al lado (por defecto, el otro de la escena actual)."""
     if "con" not in vis:
         otros = [a for a in _E["actores"] if a[0] != "moni"]
         vis["con"] = list(otros[-1]) if otros else ["peso", "shock"]
     else:
         vis["con"] = list(vis["con"])
-    B.append(dict(voz=voz, quien=quien, vis=vis, sfx=sfx))
+    B.append(dict(voz=voz, quien=quien, vis=vis, sfx=sfx, ini=ini, fin=fin))

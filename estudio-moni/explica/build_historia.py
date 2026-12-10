@@ -16,6 +16,29 @@ MUSICA = "playful cartoon comedy background music loop, pizzicato strings, basso
 SFX = {"kaching": lambda: A.kaching(.2), "boing": lambda: A.boing(.2), "pop": lambda: A.pop(.25), "desinfla": lambda: A.deflate(.18),
        "alerta": lambda: A.alert(.14), "golpe": lambda: A.thump(110, .35, .4), "ding": lambda: A.ding(.12), "whoosh": lambda: A.whoosh(.3, .1)}
 
+def pausas(a, minimo=.16):
+    """Silencios dentro de la frase: lista de (inicio, fin) en segundos."""
+    hop = int(.01 * SR); e = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, mode="same"))[::hop]
+    thr = max(.01, np.percentile(e, 60) * .08); q = e < thr; out = []; i = 0
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if (j - i) * .01 >= minimo and i > 0 and j < len(q): out.append((i * .01, j * .01))
+            i = j
+        else: i += 1
+    return out
+
+def recortar(clip, txt, ini, fin):
+    ors = re.split(r"(?<=[.!?])\s+", txt); tot = sum(len(o) for o in ors); dur = len(clip) / SR; ps = pausas(clip, .08)
+    a, b = 0.0, dur
+    if ini:
+        esp = dur * sum(len(o) for o in ors[:ini]) / tot; c = min(ps, key=lambda p: abs((p[0] + p[1]) / 2 - esp)); a = c[1] - .04
+    if fin:
+        esp = dur * sum(len(o) for o in ors[:len(ors) - fin]) / tot; c = min(ps, key=lambda p: abs((p[0] + p[1]) / 2 - esp)); b = c[0] + .12
+    seg = clip[int(a * SR):int(b * SR)].copy(); f = int(.02 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    return seg, " ".join(ors[ini:len(ors) - fin if fin else None])
+
 def load(slug):
     import historia; historia.B.clear()
     p = os.path.join(HERE, "guiones", slug + ".py")
@@ -35,8 +58,11 @@ def build(slug):
             if len(chapters) == 1: continue  # arranque en frío
             scenes.append({"type": "card", "start": round(t, 3), "dur": CARD, "title": it["cap"], "num": len(chapters) - 1}); t += CARD
             continue
-        clip = EL.tts(it["voz"], it["quien"]); ad = len(clip) / SR
+        clip = EL.tts(it["voz"], it["quien"])
         txt = TAG.sub("", it["voz"]).strip()
+        if it.get("ini") or it.get("fin"):  # recorte de oraciones enteras sobre el audio ya grabado (no gasta créditos)
+            clip, txt = recortar(clip, txt, it.get("ini", 0), it.get("fin", 0))
+        ad = len(clip) / SR
         kind = "escena" if it["vis"].get("tipo") == "escena" else "pizarra"
         gap = GAP[kind]
         if kind == "pizarra" and scenes and scenes[-1]["type"] == "beat" and scenes[-1]["vis"].get("tipo") == "escena":
