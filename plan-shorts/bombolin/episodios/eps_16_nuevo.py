@@ -59,7 +59,7 @@ HONGO = (3.3, -1.9)
 HONGO_ALTO = 2.0
 ARBOL = (-3.7, 0.3)
 ARBOL_ALTO = 3.6
-FIG = 0.075  # alto de la figurita que vuela (fracción de la pantalla)
+FIG = 0.10  # alto de la figurita que vuela (fracción de la pantalla)
 
 
 def VUELA(pts, frm=0, frases=1, sp="figurita", size=FIG, **kw):
@@ -100,7 +100,7 @@ def ARBOL_G(frm=0, **kw):
 
 
 def ALBUM(who="PIPO", frm=0, hasta=None):
-    return ON("book", who, frm, hasta, at=(0.42, 0.62), w=0.36)
+    return ON("book", who, frm, hasta, at=(0.42, 0.62), w=0.5)
 
 
 S16 = [
@@ -256,9 +256,9 @@ STAGE16 = {
     # 0 · gancho en primer plano: la figurita sale de la mano de Bombolín y se va volando
     0: [MU, CAM("izq"),
         *_cast(("PIPO", "frente")),
-        ALBUM("PIPO", 0), ON("figurita", "PIPO", 0, 0, at=(0.62, 0.5), w=0.2),
-        VUELA([dict(who="PIPO", dx=0.06, dy=0.06), (0.72, 0.30), (0.95, 0.22), (1.2, 0.12)], 0, 1, demora=1.1),
-        SFX("whoosh", 0), A("PIPO", "senalar", 1, hacia="cielo"), A("PIPO", "saltar_alto", 1),
+        ALBUM("PIPO", 0),
+        VUELA([dict(who="PIPO", dx=0.05, dy=0.09), (0.72, 0.30), (0.95, 0.22), (1.2, 0.12)], 0, 1, demora=1.1),
+        SFX("whoosh", 0), A("PIPO", "mirar_camara", 0, hasta=1), A("PIPO", "senalar", 1, hacia="cielo"), A("PIPO", "saltar_alto", 1),
         A("PIPO", "mirar_camara", 2)],
     # 1 · Bombolín le habla al niño
     1: [MU, CAM("izq"),
@@ -268,7 +268,7 @@ STAGE16 = {
         A("ZUMBI", "mirar_camara", 3)],
     # 3 · ROJO: la figurita arriba del hongo
     3: [MU, CAM("der"),
-        *_cast(("PIPO", "centro"), ("TOTO", (1.0, -0.4)), ("LULA", "izquierda"), ("ZUMBI", (0.4, -2.7))),
+        *_cast(("PIPO", "centro"), ("TOTO", (1.0, -0.4)), ("LULA", "izquierda"), ("ZUMBI", (-2.2, 0.9))),
         HONGO_G(0, mostrar=True), EN_HONGO(0), dict(mode="sparkle", who="LULA", frm=0),
         A("LULA", "senalar", 0, hacia="mushroom"), A("PIPO", "senalar", 1, hacia="mushroom"),
         A("TOTO", "brazos_arriba", 2), A("ZUMBI", "girar", 3),
@@ -300,7 +300,7 @@ STAGE16 = {
         VUELA([dict(who="ZUMBI"), (0.8, 0.3), (1.15, 0.15)], 5, 1)],
     # 7 · AZUL: el globo pasa volando con la figurita pegada y se va
     7: [MU, CAM("general"),
-        *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "centro")),
+        *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "hongos")),
         VUELA([(1.1, 0.45), (0.62, 0.36), (0.55, 0.34)], 0, 1, sp="balloon_blue", size=0.16),
         VUELA([(1.1, 0.52), (0.62, 0.43), (0.55, 0.41)], 0, 1),
         VUELA([(0.55, 0.34), (0.35, 0.18), (0.1, -0.15)], 5, 2, sp="balloon_blue", size=0.16, demora=0.3),
@@ -337,7 +337,7 @@ STAGE16 = {
          A("PIPO", "senalar", 4, hacia="tree"), A("ABU", "brazos_arriba", 5)],
     # 13 · Toto sacude el árbol y le cae una manzana
     13: [MU, CAM("izq"),
-         *_cast(("TOTO", (-2.6, -0.4)), ("PIPO", "centro"), ("LULA", "izquierda"), ("ZUMBI", (0.6, -2.6))),
+         *_cast(("TOTO", (-2.6, -0.4)), ("PIPO", "centro"), ("LULA", "izquierda"), ("ZUMBI", (1.6, -1.0))),
          ARBOL_G(0, mostrar=True), *EN_ARBOL(0),
          A("TOTO", "temblar", 0), SFX("boing", 1),
          VUELA([SOBRE(*ARBOL, ARBOL_ALTO * 0.7), dict(who="TOTO", dy=-0.06)], 1, 1, sp="apple", size=0.06,
@@ -354,7 +354,7 @@ STAGE16 = {
     # 15 · invitación a cantar
     15: [MU, CAM("general"),
          *_cast(("ABU", "piedras"), ("PIPO", "frente"), ("LULA", "izquierda"), ("TOTO", "derecha"),
-                ("ZUMBI", "centro")),
+                ("ZUMBI", "hongos")),
          ARBOL_G(0), *EN_ARBOL(0),
          A("ABU", "brazos_arriba", 0), A("PIPO", "saltar_alto", 1), A("LULA", "mirar_camara", 2)],
     # 17 · el vientito de Lula: la figurita baja y le cae a Toto en la cabeza
@@ -364,13 +364,13 @@ STAGE16 = {
          ARBOL_G(0, mostrar=True), EN_ARBOL(0)[0], *EN_ARBOL(0, 1, globo=False),
          dict(mode="walk", who="LULA", to=(-3.0, 0.9), frm=1), A("LULA", "estirarse", 1),
          VUELA([SOBRE(*ARBOL, ARBOL_ALTO * 0.92, dx=0.03), (0.45, 0.35), dict(who="PIPO", dy=-0.1),
-                dict(who="TOTO", dy=-0.07)], 2, 3, quieta=True),
+                dict(who="TOTO", dy=-0.13)], 2, 3, quieta=True),
          A("ZUMBI", "senalar", 2, hacia="tree"), A("PIPO", "brazos_arriba", 3), A("PIPO", "caer", 4),
          A("TOTO", "mirar_camara", 5), SFX("plop", 5)],
     # 18 · NARANJA: la figurita en la cabeza de Toto; Bombolín la agarra
     18: [MU, CAM("general"),
          *_cast(("TOTO", "frente"), ("PIPO", "centro"), ("LULA", "izquierda"), ("ZUMBI", "derecha")),
-         ON("figurita", "TOTO", 0, 3, at=(0.5, 0.02), w=0.34, mano=False, detras=False),
+         VUELA([dict(who="TOTO", dy=-0.13)] * 2, 0, quieta=True, hasta=3),
          ON("figurita", "PIPO", 4, at=(0.6, 0.45), w=0.22),
          A("LULA", "senalar", 0, hacia="TOTO"), A("ZUMBI", "mirar_camara", 1), A("TOTO", "temblar", 2),
          dict(mode="walk", who="PIPO", to=(-0.1, -2.3), frm=3), A("PIPO", "brazos_arriba", 4), SFX("tada", 4),
@@ -384,7 +384,7 @@ STAGE16 = {
          A("TOTO", "caer", 3), A("PIPO", "mirar_camara", 4)],
     # 21 · el álbum completo, con confeti
     21: [MU, CAM("izq"),
-         *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "izquierda"), ("ZUMBI", "centro"),
+         *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("LULA", "hongos"), ("ZUMBI", "izquierda"),
                 ("ABU", "piedras")),
          ALBUM("PIPO", 0), ON("figurita", "PIPO", 0, 0, at=(0.6, 0.45), w=0.22), SFX("clic", 0, at="fin"),
          SFX("tada", 1), dict(mode="sparkle", who="PIPO", frm=1), A("PIPO", "brazos_arriba", 1),
