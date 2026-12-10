@@ -53,11 +53,11 @@ Lo anterior (manual v1, estrategia de diciembre, plan de contenido) está en `ar
   - En Probar y comparar, la A lleva emoción y palabras, y la B emoción y número.
 - **Títulos:** con "cuánto", lista con número o "la verdad sobre". Sin emojis ni preguntas genéricas. Se prueba el remate fijo ", explicado con monedas".
 
-## Shorts (3 por día, más el de las 18:30 los días de largo)
-- **Horarios:** 13:00, 19:30 y 21:30; los fines de semana, el primero a las 14:00. Los días de largo se suma el de las 18:30, que lleva al largo como "Video relacionado".
-- 13 a 16 s, en la sala cálida, Moni contra la tentación. Se arranca por la consecuencia, en primera persona.
-- Los temas de los Shorts hasta el 3/1 salen de `plan/plan_titulos.md`, sin repetir temas publicados.
-- **Meta:** que más del 50 % de la gente se quede a mirar. En Shorts manda la retención; el título casi no cambia nada.
+## Shorts (en pausa desde el 10/12, decisión del usuario)
+- **No se producen Shorts nuevos** ni se gastan créditos de ElevenLabs en ellos: los datos dicen que no mueven lo que necesitamos (horas de largos).
+- **Solo cortes de los propios largos:** un fragmento vertical del episodio (la mejor escena o el gancho), con las voces ya grabadas, que acompaña al largo y lo lleva como "Video relacionado". Sin voces nuevas.
+- Lo viejo (3 por día con `plan/plan_titulos.md`) queda guardado por si se retoma; se decide con los datos de la ronda 3 de investigación.
+- **Meta de cada corte:** que más del 50 % se quede a mirar y que lleve gente al largo.
 
 ## Medición
 - **Largos:** se leen a las 24 h y a los 7 días.
