@@ -143,6 +143,8 @@ def timeline(segs, vdir, cache):
     base = 0.0
     for si, sg in enumerate(segs):
         sg["t0"] = tt if si else 0.0
+        if si == 0:
+            sg["sin_entrada"] = True  # el primer cuadro = la miniatura: los personajes ya están en su lugar
         if sg.get("clip"):  # pedacito de canción: tiempos fijos de la canción, el audio va entero en «bed»
             c = sg["clip"]
             if c.get("first"):

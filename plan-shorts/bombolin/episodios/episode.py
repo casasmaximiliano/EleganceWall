@@ -676,6 +676,8 @@ def build_timeline(ep, lang, vdir, cache, scene_range=None, short=False):
     tt = 0.05
     for si, sg in enumerate(segs):
         sg["t0"] = tt if si else 0.0
+        if si == 0:
+            sg["sin_entrada"] = True  # el primer cuadro = la miniatura: los personajes ya están en su lugar
         if sg["kind"] in ("title",):
             tt += 0.6
         for sp, text in sg["lines"]:
