@@ -13,8 +13,8 @@ from mathutils import Vector
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 ONLY = sys.argv[2:]
-# emoción de la cara (desde el 10/12): None = la de siempre (contenta); "sorpresa" = cejas altas y boca en O;
-# "triste" = cejas caídas hacia afuera y boca hacia abajo. Las cejas van sobre cada ojo (eye) y la boca cambia (mouth).
+# emoción de la cara (desde el 10/12): None = la de siempre (contenta); "sorpresa" = boca en O; "triste" = boca hacia
+# abajo. SIN CEJAS (el usuario: los personajes no tienen cejas y no se les agregan); solo cambia la boca (mouth).
 EMO = None
 FACE_CX = 0.0  # x del centro de la cara (Abu la tiene corrida): las cejas tristes suben hacia adentro
 os.makedirs(OUT, exist_ok=True)
@@ -158,8 +158,6 @@ def camera_and_lights(sc, target=(0, 0, 1.0), dist=6.0, height=1.6, lens=60, ort
 def eye(x, y, z, r, iris, closed, skin, lashes=False, look=(0, -1, 0)):
     """Ojo de dibujo animado: blanco + iris + pupila + brillos. Cerrado: párpado de piel + línea."""
     parts = []
-    if EMO:
-        parts += cejas(x, y, z, r)
     if closed:
         parts.append(sphere((x, y + r * 0.05, z), (r * 1.04, r * 1.04, r * 1.04), skin, name="lid"))
         parts.append(torus((x, y - r * 0.98, z - r * 0.1), r * 0.62, r * 0.09, mat("ink", (40, 35, 55), 0.6),
@@ -177,21 +175,6 @@ def eye(x, y, z, r, iris, closed, skin, lashes=False, look=(0, -1, 0)):
                     rot=(0, math.radians(-k * 25), 0), name="lash")
             parts.append(c)
     return parts
-
-
-def cejas(x, y, z, r):
-    """Una ceja de tinta sobre el ojo según EMO."""
-    ink = mat("brow", (55, 40, 45), 0.6)
-    if EMO == "sorpresa":  # arco alto y redondo
-        t = torus((x, y - r * 0.55, z + r * 1.45), r * 0.62, r * 0.13, ink, rot=(math.radians(90), 0, 0), name="brow",
-                  arc=(0, 0, 1))
-        return [t]
-    if EMO == "triste":  # recta, inclinada: el extremo de adentro más alto
-        hacia_adentro = 1 if x < FACE_CX else -1
-        c = cyl((x + hacia_adentro * r * 0.1, y - r * 0.6, z + r * 1.3), r * 0.11, r * 1.15, ink,
-                rot=(0, math.radians(90 - hacia_adentro * 24), 0), name="brow")
-        return [c]
-    return []
 
 
 def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
