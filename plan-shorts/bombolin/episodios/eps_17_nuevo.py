@@ -281,7 +281,7 @@ S17 = [
         L("ZUMBI", "¡Es la pelota! ¡Roja con lunares!"),
         L("PIPO", "¡Y tiene algo morado pegado! ¡El pedacito!")]),
     # 27 · Toto saca la pelota… y se cae de cola
-    ("room", ["⚽"], "TOTO PIPO ZUMBI LULA:happy", [
+    ("room", ["⚽"], "TOTO PIPO ZUMBI", [
         L("TOTO", "¡Yo la saco! ¡Tiro, tiro, tiro!"),
         L("TOTO", "¡Pum! ¡Me caí de cola! ¡Ja, ja!"),
         L("TOTO", "¡Pero la tengo! ¡El último pedacito!"),
@@ -458,13 +458,13 @@ STAGE17 = {
          A("PIPO", "senalar", 5, hacia="cama")],
     # 26 · debajo de la cama, con linterna
     26: [MU, CAM("der"),
-         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("LULA", (1.8, -1.6)), ("ZUMBI", (2.0, 2.4))),
+         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("LULA", (3.0, -2.3)), ("ZUMBI", (2.0, 2.4))),
          G("ball", CAMA_PELOTA, 0.7, mostrar=True), G("shard", (CAMA_PELOTA[0] - 0.5, CAMA_PELOTA[1] - 0.3), 0.4),
          A("TOTO", "agacharse", 0), A("TOTO", "temblar", 1), ON("flashlight", "PIPO", 2, w=0.3), SFX("clic", 2),
          A("LULA", "senalar", 3, hacia="ball"), A("ZUMBI", "mirar_camara", 4), A("PIPO", "senalar", 5, hacia="ball")],
     # 27 · Toto la saca y se cae de cola
     27: [MU, CAM("der"),
-         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("ZUMBI", (2.0, 2.4)), ("LULA", (1.8, -1.6))),
+         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("ZUMBI", (2.0, 2.4))),  # sin Lula: le tapaba la cara a Toto o quedaba cortada
          G("ball", CAMA_PELOTA, 0.7, 0, 0), G("shard", (CAMA_PELOTA[0] - 0.5, CAMA_PELOTA[1] - 0.3), 0.4, 0, 0),
          A("TOTO", "temblar", 0), A("TOTO", "caer", 1), SFX("plop", 1), PELOTA_TOTO(1),
          ON("shard", "TOTO", 2, at=(0.62, 0.4), w=0.18), A("TOTO", "brazos_arriba", 2), SFX("tada", 2),

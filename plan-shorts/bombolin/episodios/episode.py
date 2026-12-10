@@ -790,6 +790,7 @@ class Painter:
         self.last_pos = {}
         self.hide = {}
         self.box = {}
+        self.cbox = {}  # caja para la cámara: sin el giro de las acciones (caer, girar), así la cámara no salta
         self.variant = {}
         self.race, self.race_cur, self.race_v, self.race_off, self.race_li = {}, None, 0.0, 0.0, (-1, 9.0)
         off = 0.0
@@ -1448,6 +1449,7 @@ class Painter:
             if not mc and STYLE2 and not (tt - sg.get("t0", 0) < 0.55 and not sg.get("closing")):
                 px = self._dentro_o_fuera(c, px, top, ww, hh)  # ninguna cara cortada por el borde del cuadro
             self.box[c] = (px, top, ww, hh)
+            self.cbox[c] = self.box[c]
             if mc:
                 self.zd[c], self.foot[c] = zc, by_
             if manos_l:  # manos en la pantalla (con el espejado), por lado de la pantalla
@@ -1474,6 +1476,8 @@ class Painter:
             if acc and acc.get("vib"):
                 b_ = self.box[c]
                 self.box[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
+                b_ = self.cbox[c]
+                self.cbox[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
             if mc:
                 self._put(frame, s2, xy, zc, paste=True)
             else:
@@ -2476,14 +2480,14 @@ class Painter:
             return p["cx"] + 0.006 * W * math.sin(tt * 0.35 + si), p["cy"], p["z"] * drift
 
         def fbox(w):
-            px, top, ww, hh = self.box[w]
+            px, top, ww, hh = self.cbox.get(w) or self.box[w]
             key = w[2:] if w.startswith("G:") else w
             (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
             cx = px + xo * hh * (-1 if FACING.get(key, 0) and self._flip.get(w) else 1)
             return cx - hw * hh, top + f0 * hh, cx + hw * hh, top + f1 * hh
         sb = fbox(sp)
         lb = fbox(p["lis"]) if p["lis"] in self.box else None
-        px, top, ww, hh = self.box[sp]
+        px, top, ww, hh = self.cbox.get(sp) or self.box[sp]
         bot = self.foot.get(sp, top + hh)  # pies (los que vuelan: el cuerpo termina antes)
         z = p["z"] * drift
         cx, cy = esc.encuadre(p["kind"], p["z"], sb, lb, (top, max(top + hh, min(bot, top + hh * 1.05))))
@@ -2579,6 +2583,7 @@ class Painter:
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             self.heads = {}
             self.box = {}
+            self.cbox = {}
             self.zd, self.foot = {}, {}
             stage = sg.get("stage") or []
             if STYLE2 and not stage and not sg.get("race") and not sg.get("clip") and sg.get("theme") != "board" \
