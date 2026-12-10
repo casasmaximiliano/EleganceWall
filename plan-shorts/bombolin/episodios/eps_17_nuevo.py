@@ -69,8 +69,8 @@ def SOBRE(x, y, alto, **kw):
 # dónde están las cosas en el cuarto
 JARRON = (-1.7, -0.7)
 JARRON_ALTO = 2.3          # el jarrón entero con los girasoles (más alto que Bombolín)
-PED_ALFOMBRA = [(0.9, 0.9), (-0.3, 1.6)]
-BAUL_OSITO = (-4.4, 3.4)
+PED_ALFOMBRA = [(1.0, 0.0), (-0.1, 0.5)]
+BAUL_OSITO = (-3.2, 1.2)
 CAMA_PELOTA = (4.6, 2.5)
 
 
@@ -82,7 +82,7 @@ def JARRON_G(sp="vase_full", frm=0, hasta=None, **kw):
 
 
 def ALFOMBRA(frm=0, hasta=None, cuantos=2, **kw):
-    return [G("shard", p, 0.28, frm, hasta, **kw) for p in PED_ALFOMBRA[:cuantos]]
+    return [G("shard", p, 0.5, frm, hasta, **kw) for p in PED_ALFOMBRA[:cuantos]]
 
 
 def PELOTA_TOTO(frm=0, hasta=None):
@@ -91,12 +91,18 @@ def PELOTA_TOTO(frm=0, hasta=None):
 
 def ESPALDA(frm=0, hasta=None):
     """el pedacito pegado con miel en la espalda de Toto (se asoma por el costado)"""
-    return ON("shard", "TOTO", frm, hasta, at=(0.9, 0.42), w=0.22, mano=False, detras=False)
+    d = VUELA([dict(who="TOTO", dx=0.075, dy=0.075)] * 2, frm, sp="shard", size=0.06, quieta=True)
+    if hasta is not None:
+        d["hasta"] = hasta
+    return d
 
 
 def GIRASOLES(frm=0, hasta=None):
     """el disfraz de jarrón: los girasoles arriba de la cabeza de Toto"""
-    return ON("sunflowers", "TOTO", frm, hasta, at=(0.5, -0.12), w=0.6, mano=False, detras=False)
+    d = VUELA([dict(who="TOTO", dy=-0.15)] * 2, frm, sp="sunflowers", size=0.15, quieta=True)
+    if hasta is not None:
+        d["hasta"] = hasta
+    return d
 
 
 S17 = [
@@ -313,18 +319,18 @@ STAGE17 = {
     0: [MU, CAM("izq"),
         *_cast(("TOTO", (-0.6, -1.6))),
         JARRON_G("vase_full", 0, 0), JARRON_G("vase_broken", 1),
-        VUELA([(1.15, 0.62), (0.85, 0.78), (0.62, 0.6), SOBRE(*JARRON, JARRON_ALTO * 0.45)], 0, 1, demora=0.9),
+        VUELA([(1.15, 0.62), (0.85, 0.78), (0.62, 0.6), SOBRE(*JARRON, JARRON_ALTO * 0.45)], 0, 1, demora=0.9, hasta=0),
         SFX("boing", 0), SFX("crash", 1), A("TOTO", "mirar_camara", 0, hasta=1), A("TOTO", "temblar", 1),
         A("TOTO", "brazos_arriba", 2), A("TOTO", "mirar_camara", 3)],
     # 1 · Bombolín le habla al niño
     1: [MU, CAM("general"),
-        *_cast(("PIPO", "frente"), ("TOTO", (-0.4, -0.9)), ("ZUMBI", "derecha")),
+        *_cast(("PIPO", "frente"), ("TOTO", (-0.4, -0.9)), ("ZUMBI", (2.0, -0.6))),
         JARRON_G("vase_broken", 0),
         A("PIPO", "mirar_camara", 0), A("PIPO", "senalar", 1, hacia="TOTO"), A("TOTO", "esconderse", 2),
         A("PIPO", "mirar_camara", 3), A("ZUMBI", "mirar_camara", 4), A("PIPO", "brazos_arriba", 5)],
     # 3 · Toto esconde los pedacitos
     3: [MU, CAM("general"),
-        *_cast(("TOTO", (-0.6, -1.2)), ("PIPO", "derecha")),
+        *_cast(("TOTO", (-0.6, -1.2)), ("PIPO", (1.8, -0.8))),
         JARRON_G("vase_broken", 0, 0), *ALFOMBRA(1),
         A("TOTO", "agacharse", 0), dict(mode="walk", who="TOTO", to=(0.3, 0.6), frm=1, correr=True),
         ON("shard", "TOTO", 2, 2, w=0.22), dict(mode="walk", who="TOTO", to=(-3.6, 3.0), frm=2, correr=True),
@@ -332,72 +338,72 @@ STAGE17 = {
         A("PIPO", "senalar", 4, hacia="TOTO"), A("TOTO", "mirar_camara", 5)],
     # 4 · Lula y los «caramelos de uva»
     4: [MU, CAM("general"),
-        *_cast(("LULA", "izquierda"), ("TOTO", (1.6, 0.2)), ("PIPO", "frente"), ("ZUMBI", "derecha")),
+        *_cast(("LULA", (-2.8, -0.4)), ("TOTO", (1.6, 0.2)), ("PIPO", "frente"), ("ZUMBI", (2.0, -0.6))),
         *ALFOMBRA(0, mostrar=True),
         A("LULA", "brazos_arriba", 0), A("LULA", "senalar", 1, hacia=PED_ALFOMBRA[0]), A("TOTO", "saltar_alto", 2),
         A("ZUMBI", "mirar_camara", 3), A("LULA", "agacharse", 4), A("TOTO", "temblar", 5), A("PIPO", "saltar_alto", 6)],
     # 5 · Abu se acerca (fuera de cuadro): Zumbi va a espiar a la ventana
     5: [MU, CAM("general"),
-        *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("LULA", "izquierda"), ("ZUMBI", "derecha")),
+        *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("LULA", (-2.8, -0.4)), ("ZUMBI", (2.0, -0.6))),
         *ALFOMBRA(0),
         A("TOTO", "temblar", 1), A("ZUMBI", "mirar_camara", 2), A("LULA", "mirar_camara", 3),
         dict(mode="walk", who="ZUMBI", to="ventana", frm=4), A("ZUMBI", "senalar", 5, hacia="ventana")],
     # 6 · la miel: el pedacito se le pega en la espalda
     6: [MU, CAM("izq"),
-        *_cast(("TOTO", (-0.4, -1.4)), ("PIPO", (1.4, -0.6)), ("LULA", "izquierda")),
+        *_cast(("TOTO", (-0.4, -1.4)), ("PIPO", (1.4, -0.6)), ("LULA", (-2.8, -0.4))),
         *ALFOMBRA(0), ON("honey", "TOTO", 0, 2, w=0.3),
         A("TOTO", "brazos_arriba", 0), A("PIPO", "senalar", 1, hacia="TOTO"), A("TOTO", "agacharse", 2),
         SFX("pegote", 2, at="fin"), ESPALDA(3), A("TOTO", "girar", 3), A("LULA", "saltar_alto", 4),
         A("TOTO", "temblar", 5), SFX("pegote", 5)],
     # 7 · «¡yo seré el jarrón!»
     7: [MU, CAM("general"),
-        *_cast(("ZUMBI", "derecha"), ("PIPO", "frente"), ("TOTO", (-1.7, -0.7)), ("LULA", "izquierda")),
+        *_cast(("ZUMBI", (2.0, -0.6)), ("PIPO", "frente"), ("TOTO", (-1.7, -0.7)), ("LULA", (-2.8, -0.4))),
         *ALFOMBRA(0), ESPALDA(0),
         A("ZUMBI", "senalar", 0, hacia="puerta"), A("PIPO", "abrazar", 1, hacia="TOTO"), A("TOTO", "temblar", 2),
         A("TOTO", "brazos_arriba", 3), A("LULA", "girar", 4), GIRASOLES(5), SFX("tada", 5), A("TOTO", "mirar_camara", 5)],
     # 8 · el jarrón naranja
     8: [MU, CAM("izq"),
-        *_cast(("TOTO", (-1.7, -0.7)), ("PIPO", (0.6, -1.4)), ("ZUMBI", (1.8, -0.2)), ("LULA", "izquierda")),
+        *_cast(("TOTO", (-1.7, -0.7)), ("PIPO", (0.6, -1.4)), ("ZUMBI", (1.8, -0.2)), ("LULA", (-2.8, -0.4))),
         GIRASOLES(0), ESPALDA(0),
         A("PIPO", "senalar", 0, hacia="TOTO"), A("ZUMBI", "mirar_camara", 1), A("LULA", "senalar", 2, hacia="TOTO"),
         A("TOTO", "mirar_camara", 3), A("PIPO", "saltar_alto", 4), A("ZUMBI", "senalar", 5, hacia="puerta")],
     # 10 · llega Abu; el jarrón estornuda
     10: [MU, CAM("general"),
-         *_cast(("ABU", "puerta"), ("TOTO", (-1.7, -0.7)), ("PIPO", "frente"), ("LULA", "derecha"),
-                ("ZUMBI", (2.2, 1.6))),
+         *_cast(("ABU", "puerta"), ("TOTO", (-1.7, -0.7)), ("PIPO", "frente"), ("LULA", (2.2, -0.4)),
+                ("ZUMBI", (1.6, 0.0))),
          GIRASOLES(0), ESPALDA(0),
          dict(mode="walk", who="ABU", to=(-4.2, -0.4), frm=0), A("ABU", "senalar", 1, hacia="TOTO"),
          A("TOTO", "temblar", 2), SFX("boing", 2, at="fin"), A("ABU", "saltar_alto", 3), A("TOTO", "brazos_arriba", 4),
          A("LULA", "mirar_camara", 5)],
     # 11 · «¡se lo llevó el viento!»; Abu sale triste
     11: [MU, CAM("general"),
-         *_cast(("ABU", (-4.2, -0.4)), ("TOTO", (-1.7, -0.7)), ("PIPO", "frente"), ("LULA", "derecha")),
+         *_cast(("ABU", (-4.2, -0.4)), ("TOTO", (-1.7, -0.7)), ("PIPO", "frente"), ("LULA", (2.2, -0.4))),
          GIRASOLES(0, 1), ON("sunflowers", "TOTO", 2, at=(0.45, 0.55), w=0.5), ESPALDA(0),
          A("ABU", "senalar", 0, hacia="TOTO"), A("TOTO", "brazos_arriba", 1), SFX("whoosh", 1),
          A("ABU", "girar", 2), A("PIPO", "mirar_camara", 3), A("ABU", "agacharse", 4),
          dict(mode="walk", who="ABU", to="puerta", frm=5)],
     # 12 · la piedrita en la panza
     12: [MU, CAM("izq"),
-         *_cast(("TOTO", (-0.5, -1.5)), ("LULA", "izquierda"), ("PIPO", (1.4, -0.8)), ("ZUMBI", "derecha")),
+         *_cast(("TOTO", (-0.5, -1.5)), ("LULA", (-2.8, -0.4)), ("PIPO", (1.4, -0.8)), ("ZUMBI", (2.0, -0.6))),
          ESPALDA(0), ON("sunflowers", "TOTO", 0, at=(0.45, 0.55), w=0.5),
          A("TOTO", "agacharse", 0), A("TOTO", "agacharse", 1), A("LULA", "agacharse", 2),
          A("PIPO", "abrazar", 3, hacia="TOTO"), A("ZUMBI", "saltar_alto", 4), A("TOTO", "temblar", 5)],
     # 13 · invitación a cantar
     13: [MU, CAM("general"),
-         *_cast(("PIPO", "frente"), ("LULA", "izquierda"), ("TOTO", "centro"), ("ZUMBI", "derecha")),
+         *_cast(("PIPO", "frente"), ("LULA", (-2.8, -0.4)), ("TOTO", "centro"), ("ZUMBI", (2.0, -0.6))),
          ESPALDA(0),
          A("PIPO", "mirar_camara", 0), A("LULA", "brazos_arriba", 1), A("TOTO", "saltar_alto", 2)],
     # 15 · Toto junta valor; Abu vuelve
     15: [MU, CAM("general"),
-         *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("LULA", "izquierda"), ("ZUMBI", "derecha"),
+         *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("LULA", (-2.8, -0.4)), ("ZUMBI", (2.0, -0.6)),
                 ("ABU", "puerta")),
          ESPALDA(0),
          A("TOTO", "brazos_arriba", 0), A("PIPO", "abrazar", 1, hacia="TOTO"),
-         dict(mode="walk", who="ABU", to=(-3.4, -0.6), frm=2), A("ABU", "agacharse", 2),
-         dict(mode="walk", who="TOTO", to=(-1.6, -1.0), frm=3), A("TOTO", "estirarse", 4)],
+         dict(mode="walk", who="ABU", to=(-2.4, -1.0), frm=2), A("ABU", "agacharse", 2),
+         dict(mode="walk", who="TOTO", to=(-0.4, -1.5), frm=3), A("TOTO", "estirarse", 4)],
     # 16 · la verdad y el abrazo
     16: [MU, CAM("izq"),
-         *_cast(("TOTO", (-1.4, -1.2)), ("ABU", (-3.4, -0.6)), ("PIPO", (1.2, -1.0)), ("LULA", "derecha"),
+         *_cast(("TOTO", (-1.4, -1.2)), ("ABU", (-3.4, -0.6)), ("PIPO", (1.2, -1.0)), ("LULA", (2.2, -0.4)),
                 ("ZUMBI", (0.6, 1.4))),
          ESPALDA(0),
          A("TOTO", "mirar_camara", 0), A("TOTO", "agacharse", 1), A("TOTO", "temblar", 2),
@@ -405,81 +411,83 @@ STAGE17 = {
          dict(mode="sparkle", who="LULA", frm=6), A("LULA", "girar", 6)],
     # 18 · el giro: faltan pedacitos
     18: [MU, CAM("general"),
-         *_cast(("ABU", "izquierda"), ("TOTO", "centro"), ("PIPO", "frente"), ("LULA", "derecha"),
-                ("ZUMBI", (2.2, 1.6))),
+         *_cast(("ABU", (-2.9, -1.3)), ("TOTO", (-0.2, -0.4)), ("PIPO", (0.6, -1.9)), ("LULA", (2.2, -0.4)),
+                ("ZUMBI", (1.6, 0.0))),
          JARRON_G("vase_broken", 0, 1), *ALFOMBRA(0, mostrar=True), ESPALDA(0), ON("glue", "ABU", 2, w=0.3),
          A("ABU", "mirar_camara", 0), A("PIPO", "brazos_arriba", 1), A("ABU", "senalar", 2, hacia="vase_broken"),
          A("TOTO", "senalar", 3, hacia=PED_ALFOMBRA[0]), A("PIPO", "mirar_camara", 4), A("LULA", "mirar_camara", 5)],
     # 20 · el pedacito en la espalda: Toto trompo
     20: [MU, CAM("izq"),
-         *_cast(("ZUMBI", (1.6, -0.6)), ("TOTO", (-0.4, -1.4)), ("PIPO", (1.0, -2.0)), ("LULA", "izquierda")),
+         *_cast(("ZUMBI", (1.6, -0.6)), ("TOTO", (-0.4, -1.4)), ("PIPO", (1.0, -2.0)), ("LULA", (-2.8, -0.4))),
          ESPALDA(0, 5), ON("shard", "PIPO", 6, w=0.2), dict(mode="sparkle", who="TOTO", frm=0),
          A("ZUMBI", "mirar_camara", 0), A("ZUMBI", "senalar", 1, hacia="TOTO"), A("TOTO", "girar", 2),
          A("TOTO", "girar", 3), A("LULA", "saltar_alto", 4), SFX("pegote", 5), A("PIPO", "brazos_arriba", 6)],
     # 21 · el baúl y el osito
     21: [MU, CAM("izq"),
-         *_cast(("TOTO", "centro"), ("ZUMBI", (-2.6, 1.6)), ("PIPO", "frente"), ("LULA", "derecha")),
-         G("teddy", BAUL_OSITO, 0.75, mostrar=True), G("shard", (BAUL_OSITO[0] + 0.7, BAUL_OSITO[1] - 0.4), 0.28, 0, 3),
-         A("TOTO", "senalar", 0, hacia="baul"), dict(mode="walk", who="ZUMBI", to=(-3.6, 2.6), frm=1),
+         *_cast(("TOTO", (0.4, -0.6)), ("ZUMBI", (-0.8, -0.8)), ("PIPO", (1.2, -1.6)), ("LULA", (2.2, -0.4))),
+         G("teddy", BAUL_OSITO, 0.95, mostrar=True), G("shard", (BAUL_OSITO[0] + 0.7, BAUL_OSITO[1] - 0.4), 0.45, 0, 3),
+         A("TOTO", "senalar", 0, hacia="baul"), dict(mode="walk", who="ZUMBI", to=(-2.2, 0.6), frm=1),
          A("ZUMBI", "temblar", 2), A("ZUMBI", "senalar", 3, hacia="teddy"),
          ON("shard", "ZUMBI", 4, w=0.3, mano=False), A("LULA", "brazos_arriba", 4), A("PIPO", "brazos_arriba", 5)],
     # 22 · el pegamento: Zumbi queda pegada; Lula llueve
     22: [MU, CAM("general"),
-         *_cast(("ABU", "izquierda"), ("TOTO", (-0.6, -1.2)), ("ZUMBI", (0.6, -0.4)), ("LULA", "derecha"),
-                ("PIPO", "frente")),
+         *_cast(("ABU", (-2.9, -1.3)), ("TOTO", (-0.6, -1.2)), ("ZUMBI", (0.9, -1.7)), ("LULA", (2.2, -0.4)),
+                ("PIPO", (1.9, -0.4))),
          ON("glue", "ABU", 0, 0, w=0.3), ON("glue", "TOTO", 1, 2, w=0.3),
          A("ABU", "senalar", 0, hacia="TOTO"), A("TOTO", "temblar", 1), SFX("pegote", 1, at="fin"),
          A("ZUMBI", "caer", 2), A("ZUMBI", "temblar", 3), A("TOTO", "abrazar", 4, hacia="ZUMBI"),
-         dict(mode="walk", who="LULA", to=(1.2, -0.2), frm=5), SFX("barro", 5, at="fin"),
+         dict(mode="walk", who="LULA", to=(1.3, -1.2), frm=5), SFX("barro", 5, at="fin"),
+         *[VUELA([dict(who="LULA", dx=dx, dy=0.08), dict(who="ZUMBI", dx=dx * 0.6, dy=-0.06)], 5, 1, sp="drop",
+                 size=0.035, demora=0.4 + k * 0.25, hasta=5) for k, dx in enumerate((-0.04, 0.0, 0.04, -0.02))],
          A("ZUMBI", "saltar_alto", 6), A("ZUMBI", "girar", 6)],
     # 23 · la mitad pegada
     23: [MU, CAM("izq"),
-         *_cast(("ABU", (-3.4, -0.4)), ("PIPO", (-0.2, -1.6)), ("TOTO", (0.9, -0.8)), ("LULA", "izquierda"),
-                ("ZUMBI", "derecha")),
+         *_cast(("ABU", (-3.1, -1.2)), ("PIPO", (0.4, -1.8)), ("TOTO", (1.5, -1.0)), ("LULA", (-2.8, -0.4)),
+                ("ZUMBI", (2.0, -0.6))),
          JARRON_G("vase_half", 1), ON("glue", "ABU", 0, w=0.3),
          A("ABU", "agacharse", 0), A("PIPO", "agacharse", 1), SFX("clic", 1, at="fin"), A("TOTO", "senalar", 2,
                                                                                          hacia="vase_half"),
          dict(mode="sparkle", who="ABU", frm=3), A("LULA", "brazos_arriba", 4), A("ABU", "mirar_camara", 5)],
     # 25 · casi entero… con un agujero
     25: [MU, CAM("izq"),
-         *_cast(("PIPO", (-0.2, -1.6)), ("TOTO", (0.9, -0.8)), ("ABU", (-3.4, -0.4)), ("LULA", "izquierda"),
-                ("ZUMBI", "derecha")),
+         *_cast(("PIPO", (0.4, -1.8)), ("TOTO", (1.5, -1.0)), ("ABU", (-3.1, -1.2)), ("LULA", (-2.8, -0.4)),
+                ("ZUMBI", (2.0, -0.6))),
          JARRON_G("vase_half", 0, 0), JARRON_G("vase_hole", 1),
          A("PIPO", "agacharse", 0), SFX("clic", 0, at="fin"), A("TOTO", "senalar", 1, hacia="vase_hole"),
          A("ABU", "agacharse", 2), A("LULA", "mirar_camara", 3), A("TOTO", "temblar", 4),
          A("PIPO", "senalar", 5, hacia="cama")],
     # 26 · debajo de la cama, con linterna
     26: [MU, CAM("der"),
-         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("LULA", "derecha"), ("ZUMBI", (2.0, 2.4))),
-         G("ball", CAMA_PELOTA, 0.45, mostrar=True), G("shard", (CAMA_PELOTA[0] - 0.35, CAMA_PELOTA[1] - 0.2), 0.22),
+         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("LULA", (2.2, -0.4)), ("ZUMBI", (2.0, 2.4))),
+         G("ball", CAMA_PELOTA, 0.7, mostrar=True), G("shard", (CAMA_PELOTA[0] - 0.5, CAMA_PELOTA[1] - 0.3), 0.4),
          A("TOTO", "agacharse", 0), A("TOTO", "temblar", 1), ON("flashlight", "PIPO", 2, w=0.3), SFX("clic", 2),
          A("LULA", "senalar", 3, hacia="ball"), A("ZUMBI", "mirar_camara", 4), A("PIPO", "senalar", 5, hacia="ball")],
     # 27 · Toto la saca y se cae de cola
     27: [MU, CAM("der"),
-         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("ZUMBI", (2.0, 2.4)), ("LULA", "derecha")),
-         G("ball", CAMA_PELOTA, 0.45, 0, 0), G("shard", (CAMA_PELOTA[0] - 0.35, CAMA_PELOTA[1] - 0.2), 0.22, 0, 0),
+         *_cast(("TOTO", (4.2, 1.6)), ("PIPO", (3.0, 0.6)), ("ZUMBI", (2.0, 2.4)), ("LULA", (2.2, -0.4))),
+         G("ball", CAMA_PELOTA, 0.7, 0, 0), G("shard", (CAMA_PELOTA[0] - 0.5, CAMA_PELOTA[1] - 0.3), 0.4, 0, 0),
          A("TOTO", "temblar", 0), A("TOTO", "caer", 1), SFX("plop", 1), PELOTA_TOTO(1),
          ON("shard", "TOTO", 2, at=(0.62, 0.4), w=0.18), A("TOTO", "brazos_arriba", 2), SFX("tada", 2),
          A("PIPO", "mirar_camara", 3), A("ZUMBI", "saltar_alto", 4)],
     # 28 · el último pedacito: ¡arreglado!
     28: [MU, CAM("izq"),
-         *_cast(("ABU", (-3.4, -0.4)), ("TOTO", (-0.4, -1.4)), ("PIPO", (1.0, -1.0)), ("LULA", "izquierda"),
-                ("ZUMBI", "derecha")),
+         *_cast(("ABU", (-3.1, -1.2)), ("TOTO", (-0.4, -1.4)), ("PIPO", (1.0, -1.0)), ("LULA", (-2.8, -0.4)),
+                ("ZUMBI", (2.0, -0.6))),
          JARRON_G("vase_hole", 0, 1), JARRON_G("vase_fixed", 2), ON("shard", "TOTO", 0, 1, w=0.18),
          A("ABU", "senalar", 0, hacia="TOTO"), A("TOTO", "agacharse", 1), SFX("clic", 1, at="fin"),
          SFX("tada", 2), dict(mode="sparkle", who="ABU", frm=2), A("ABU", "brazos_arriba", 2),
          A("LULA", "girar", 3), A("ABU", "abrazar", 4, hacia="TOTO"), A("TOTO", "saltar_alto", 5)],
     # 30 · lo que aprendió Toto
     30: [MU, CAM("general"),
-         *_cast(("TOTO", "frente"), ("PIPO", (1.8, -0.8)), ("LULA", "izquierda"), ("ZUMBI", "derecha"),
-                ("ABU", (-3.4, -0.4))),
+         *_cast(("TOTO", "frente"), ("PIPO", (1.8, -0.8)), ("LULA", (-2.8, -0.4)), ("ZUMBI", (2.0, -0.6)),
+                ("ABU", (-3.1, -1.2))),
          JARRON_G("vase_fixed", 0),
          A("PIPO", "senalar", 0, hacia="TOTO"), A("TOTO", "mirar_camara", 1), A("LULA", "abrazar", 2, hacia="TOTO"),
          A("ZUMBI", "saltar_alto", 3), A("ABU", "mirar_camara", 4), A("TOTO", "mirar_camara", 5)],
     # 31 · el álbum nuevo
     31: [MU, CAM("izq"),
-         *_cast(("PIPO", (-0.2, -1.6)), ("ABU", (-3.4, -0.4)), ("TOTO", (1.2, -0.8)), ("LULA", "izquierda"),
-                ("ZUMBI", "derecha")),
+         *_cast(("PIPO", (0.4, -1.8)), ("ABU", (-3.1, -1.2)), ("TOTO", (1.5, -0.9)), ("LULA", (-2.8, -0.4)),
+                ("ZUMBI", (2.0, -0.6))),
          JARRON_G("vase_fixed", 0), ON("book", "PIPO", 0, at=(0.42, 0.62), w=0.5),
          A("ABU", "brazos_arriba", 0), A("PIPO", "mirar_camara", 1), SFX("tada", 2),
          dict(mode="sparkle", who="PIPO", frm=2), A("ZUMBI", "girar", 3), A("TOTO", "saltar_alto", 4),
