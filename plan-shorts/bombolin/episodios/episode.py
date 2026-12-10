@@ -1206,6 +1206,8 @@ class Painter:
             is_sp = speaking == c or (speaking == "ALL" and c != "ABU")
             mouth = self.boca(c, fi, is_sp)
             bl = 1 if any((fi - d) in self.blink[c] for d in range(max(3, FPS // 8))) else 0
+            if fi < FPS:  # el primer segundo es la miniatura: ojos abiertos
+                bl = 0
             bh = BASE_H[c] * H if land else {"PIPO": 540, "TOTO": 490, "LULA": 340, "ZUMBI": 280, "ABU": 400}[c]
             sc_ = sc
             if mc:  # alto en el mundo × píxeles por unidad a esa distancia
@@ -2005,9 +2007,12 @@ class Painter:
         e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
         if u < -e.width or u > W + e.width:
             return
-        shd = soft_shadow(int(e.width * 0.42), 0.45)
-        self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z))
-        self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z))
+        # el piso que está delante de su base (la alfombra) no lo tapa: margen = lo que mide su base en el mundo
+        # (antes la alfombra le cortaba la base en línea recta y parecía hundido)
+        eps = MW.EPS_OCL + 0.6 * e.width / max(1e-6, V.ppu(z, W, H))
+        shd = soft_shadow(int(e.width * 0.50), 0.6)
+        self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+        self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z), eps=eps)
 
     PEGADOS = ("on", "front")  # (lo que vuela alrededor va al final: tiene que conocer todas las caras)
 
@@ -2153,6 +2158,77 @@ class Painter:
                 e = prop_img(it["sp"], h=max(16, int(it.get("size", 0.12) * H)))
                 e = e.rotate(mov * 22 * math.sin(tt * 3.9), Image.BICUBIC, expand=True)
                 layer.alpha_composite(e, (int(x - e.width / 2), max(0, int(y - e.height / 2))))
+            elif m == "rompe":  # algo que se rompe: nube de polvo que tapa el cambio + pedacitos que salen volando
+                if fase == "antes":
+                    continue
+                evs = [e for e in self.events if e["seg"] == getattr(self, "_si", -1)]
+                k0 = min(it.get("frm", 0), len(evs) - 1)
+                if k0 < 0:
+                    continue
+                at = it.get("at", 0.0)
+                t0 = evs[k0]["t"] + (len(evs[k0]["a"]) / SR if at == "fin" else float(at if at != "inicio" else 0.0))
+                s = tt - t0
+                dur = it.get("dur", 1.0)
+                if s < 0 or s > dur:
+                    continue
+                ox_, oy_, alto_ = it["obj"]
+                cx, cy = self._pt_vuela(dict(obj=(ox_, oy_, alto_ * 0.45), dy=0.0))
+                fx0, fy0 = self._pt_vuela(dict(obj=(ox_, oy_, 0.0), dy=0.0))
+                fx1, fy1 = self._pt_vuela(dict(obj=(ox_, oy_, alto_), dy=0.0))
+                ext = float(max(0.04, abs(float(fy0) - float(fy1)))) * H  # alto del objeto en píxeles
+                cx, cy = float(cx) * W, float(cy) * H
+                fy0 = float(fy0)
+                rnd = np.random.RandomState(it.get("seed", 7))
+                d = ImageDraw.Draw(layer, "RGBA")
+                # líneas de impacto (los primeros 0,15 s)
+                if s < 0.15:
+                    a_ = int(230 * (1 - s / 0.15))
+                    for j in range(10):
+                        ang = j * 2 * math.pi / 10 + 0.3
+                        r0, r1 = ext * (0.30 + 0.25 * s / 0.15), ext * (0.55 + 0.30 * s / 0.15)
+                        d.line([cx + r0 * math.cos(ang), cy + r0 * math.sin(ang),
+                                cx + r1 * math.cos(ang), cy + r1 * math.sin(ang)],
+                               fill=(255, 250, 220, a_), width=max(3, int(0.006 * H)))
+                # nube de polvo: crece rápido, tapa el objeto entero hasta ~0,45 s y se desvanece
+                from PIL import ImageFilter
+                g_ = min(1.0, s / 0.10)
+                fade = 1.0 if s < 0.45 else max(0.0, 1 - (s - 0.45) / (dur - 0.45))
+                ax, ay = 0.42 * ext, 0.62 * ext  # semiejes: el objeto entero (con lo que tenga arriba), no más
+                x0, y0 = int(cx - 1.5 * ax), int(cy - 1.5 * ay)
+                mw, mh = int(3 * ax), int(3 * ay)
+                if mw > 4 and mh > 4:
+                    mk = Image.new("L", (mw, mh), 0)
+                    dm = ImageDraw.Draw(mk)
+                    cxl, cyl = cx - x0, cy - y0
+                    k_ = (0.85 + 0.15 * g_) * (1 + 0.12 * s)
+                    pf = [(0.0, 0.0, 0.62)] + [(math.cos(j * 2 * math.pi / 9 + 0.4) * 0.62,
+                                                 math.sin(j * 2 * math.pi / 9 + 0.4) * 0.70, 0.40 + 0.06 * (j % 3))
+                                                for j in range(9)]
+                    for (qx, qy, qr) in pf:
+                        px_, py_ = cxl + qx * ax * k_, cyl + qy * ay * k_ - 0.08 * ay * s
+                        rr = qr * ax * k_ * (1 + 0.08 * math.sin(tt * 9 + qx * 5))
+                        dm.ellipse([px_ - rr, py_ - rr, px_ + rr, py_ + rr], fill=255)
+                    mk = mk.filter(ImageFilter.GaussianBlur(max(1.5, ext * 0.012)))
+                    sh = Image.new("L", mk.size, 0)  # sombra suave abajo: le da volumen a la nube
+                    sh.paste(mk, (0, int(0.10 * ay)))
+                    base_ = Image.new("RGBA", mk.size, (214, 200, 176, 0))
+                    base_.putalpha(sh.point(lambda v_: int(v_ * 0.9 * fade)))
+                    top_ = Image.new("RGBA", mk.size, (252, 247, 234, 0))
+                    top_.putalpha(mk.point(lambda v_: int(v_ * fade)))
+                    base_.alpha_composite(top_)
+                    layer.alpha_composite(base_, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0)))
+                # pedacitos (encima de la nube): tiro parabólico hacia afuera, girando
+                n = it.get("n", 7)
+                for j in range(n):
+                    ang = math.pi * (1.05 + 0.9 * j / max(1, n - 1)) + rnd.uniform(-0.2, 0.2)  # hacia arriba y a los lados
+                    v0 = ext * rnd.uniform(2.4, 3.4)
+                    x = cx + v0 * math.cos(ang) * s
+                    y = cy + v0 * math.sin(ang) * s + 0.5 * (ext * 11.0) * s * s
+                    if y > fy0 * H + 0.02 * H or s > 0.6:  # tocó el piso (o ya se fue)
+                        continue
+                    e = prop_img(it.get("sp", "shard"), h=max(12, int(ext * rnd.uniform(0.09, 0.14))))
+                    e = e.rotate(rnd.uniform(-1, 1) * 720 * s, Image.BICUBIC, expand=True)
+                    layer.alpha_composite(e, (int(x - e.width / 2), max(0, int(y - e.height / 2))))
             elif m == "orbit":
                 if fase == "antes":
                     continue

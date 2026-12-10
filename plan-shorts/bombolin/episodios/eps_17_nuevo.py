@@ -110,7 +110,7 @@ S17 = [
     # 0 · GANCHO (= la miniatura): Toto, la pelota que rebota… ¡CRASH!
     ("room", ["⚽", "🏺"], "TOTO", [
         L("TOTO", "¡Uy, uy, uy! ¡La pelota rebota sola!"),
-        L("TOTO", "¡Cuidado, jarrón! ¡CRASH!"),
+        L("TOTO", "¡Cuidado, jarrón!"),  # el ¡CRASH! lo hace el ruido, con la nube y los pedacitos
         L("TOTO", "¡Se rompió el jarrón de Abu! ¡Ay, no, no, no!"),
         L("TOTO", "¿Qué hago? ¡Abu lo quiere muchísimo!")]),
     # 1 · Bombolín le habla al niño: la explicación corta
@@ -318,10 +318,16 @@ STAGE17 = {
     # 0 · gancho en primer plano: Toto al lado del jarrón; la pelota rebota y lo rompe
     0: [MU, CAM("izq"),
         *_cast(("TOTO", (-0.6, -1.6))),
-        JARRON_G("vase_full", 0, 0), JARRON_G("vase_broken", 1),
-        VUELA([(1.15, 0.62), (0.85, 0.78), (0.62, 0.6), SOBRE(*JARRON, JARRON_ALTO * 0.45)], 0, 1, demora=0.9, hasta=0),
-        SFX("boing", 0), SFX("crash", 1), A("TOTO", "mirar_camara", 0, hasta=1), A("TOTO", "temblar", 1),
-        A("TOTO", "brazos_arriba", 2), A("TOTO", "mirar_camara", 3)],
+        # la pelota rebota y llega al jarrón al final de «¡Cuidado, jarrón!»; ahí, ¡CRASH!: la nube de polvo tapa
+        # el cambio de jarrón entero a roto, los pedacitos salen volando y Toto tiembla con cara de sorpresa
+        JARRON_G("vase_full", 0, 1), JARRON_G("vase_broken", 2),
+        VUELA([(1.15, 0.62), (0.85, 0.78), (0.62, 0.6), SOBRE(*JARRON, JARRON_ALTO * 0.45),
+               SOBRE(*JARRON, JARRON_ALTO * 0.45), SOBRE(*JARRON, JARRON_ALTO * 0.45)], 0, 2, demora=0.9, hasta=1,
+              quieta=True),
+        dict(mode="rompe", obj=(JARRON[0], JARRON[1], JARRON_ALTO), frm=1, at="fin", dur=1.1, sp="shard", n=7),
+        SFX("boing", 0), SFX("crash", 1, at="fin"), A("TOTO", "mirar_camara", 0, hasta=1),
+        A("TOTO", "brazos_arriba", 1), A("TOTO", "temblar", 2), A("TOTO", "mirar_camara", 3),
+        dict(mode="cara", who="TOTO", emo="sorpresa", frm=1, hasta=2), dict(mode="cara", who="TOTO", emo="triste", frm=3)],
     # 1 · Bombolín le habla al niño
     1: [MU, CAM("general"),
         *_cast(("PIPO", "frente"), ("TOTO", (-0.4, -0.9)), ("ZUMBI", (2.0, -0.6))),
