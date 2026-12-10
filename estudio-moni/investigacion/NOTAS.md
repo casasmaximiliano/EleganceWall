@@ -251,3 +251,54 @@ Base de datos: 52.365 videos de 2.309 canales; 36.339 comparados dentro de su ca
 
 ### 9/12 · Plan completo
 Propuesta escrita en el doc "Plan Moni Finanzas 2027": https://claude.ai/artifact/6mpBpDJg39PQVKGgFceJ3F
+
+### 10/12 · Ronda 3: 76 búsquedas, 935 canales nuevos; total 4.504 canales y 158.952 videos
+Datos crudos en el scratchpad (`inv3/`); los videos analizados por Gemini van con su id en `inv3/gemini/`.
+
+**Shorts contra largos (lo que pidió el usuario):**
+- Canales creados desde marzo de 2026 con 15 videos o más (465):
+
+  | tipo de canal | n | subs (mediana) | con al menos 1 largo de más de 100 k | con 10 k subs o más |
+  |---|---|---|---|---|
+  | mayoría largos (menos de 30 % Shorts) | 120 | 7.195 | 69 % | 41 % |
+  | mixtos | 29 | 2.460 | 41 % | 28 % |
+  | mayoría Shorts (70 % o más) | 316 | 1.820 | 3 % | 27 % |
+
+  - *Ojo:* los canales salieron de búsquedas de temas de largo, así que hay sesgo. Aun así, la diferencia es grande.
+- **Los canales grandes separan los Shorts.** Los Ecomonos (476 k) no sube Shorts en el canal principal: los pone en "Ecomonos Shorts", que tiene 1.750 subs.
+  - Moatseek (75 k), Cápsula Mental (73 k) y Economía Ilustrada (62 k) suben de 2 a 6 Shorts por cada 30 largos o más.
+- **Los canales de Shorts animados de finanzas** (Craftonomista, Sir Cerdo, Michi ciencia, FinanzaClara) tienen entre 5 k y 10 k subs, con medianas de 1,7 k a 33 k vistas, y sus largos no arrancan: Sir Cerdo, 380; Craftonomista, 1.005.
+- Gemini sobre 12 Shorts de referencia: los que más vistas tienen son de **humor o de una noticia del momento con analogía** ("La caída de UENO explicada con plátanos", con 78 k; "Gastos hormiga explicados en Minecraft", con 195 k). Los de mediana son consejos genéricos.
+- **Conclusión:** el pausado es correcto. Los cortes de los largos se suben solo como apoyo: una escena graciosa y entera, no "el dato", con el largo como Video relacionado. Que no se espere que traigan horas.
+
+**Fórmulas que explotaron en canales chicos (ronda 3; vistas contra suscriptores):**
+1. **"El [producto] que TODOS compran (y el que deberías comprar)"**. Caro Por Dentro, creado el 29/9/2026, con 4,1 k subs:
+   - heladera, **1,58 M**;
+   - lavarropas, 151 k;
+   - "7 cosas para casa que YA NO vale la pena comprar en 2026", 256 k (es el mismo tema que el e07);
+   - "7 cosas que DEBES comprar para casa antes de ahorrar", 140 k.
+   - Sus fracasos: "Alquilar o comprar", 433, y "8 compras que te dejan justo a fin de mes", 478. Fallan los temas abstractos o "de clase".
+2. **"X baratos que NADIE compra (pero son iguales a los caros)"**. Ejemplos:
+   - llantas de Walmart, 451 k en un canal de 1,5 k;
+   - cremas de farmacia, 372 k y 649 k, en canales de 1,4 k y 4,6 k;
+   - camionetas, 155 k (1,2 k subs);
+   - whiskies de súper, 305 k (4,2 k subs).
+   - Gancho típico: **"una llanta de $86 y una de $220 pueden salir de la misma fábrica"**, en el segundo 1.
+   - Es el formato exacto de "segundas marcas".
+3. **"Cómo funciona REALMENTE [algo prohibido]"**: lavado de dinero, 2,69 M y 891 k; esquema Ponzi; casinos. En los dos casos el primer dato llega a los 17–39 s, después de una escena imaginada ("Imaginá que alguien te deja un bolso con un millón de dólares").
+4. **"La caída de [empresa conocida] / ¿Qué pasó con X?"**:
+   - Movistar, 1,22 M (Salva tu bolsillo, 21 k subs);
+   - VEVO, 966 k, y "Por qué todo el mundo odia a Nestlé", 635 k (Hiper Curioso, 11,6 k);
+   - "Por qué ya nadie quiere la Cybertruck", 116 k en un canal de 1,7 k.
+5. **"China le está comiendo el negocio a [marca]"**. Titanes Tecnológicos, creado el 23/9/2026: JBL, **5,4 M**; freidora de aire, 1,1 M. Su lectura: "lo que pagás por la marca".
+6. **"¿Cuánto gana el dueño de un McDonald's?"**, 219 k (1,8 k subs), y **"¿Cuánto dinero tiene en realidad MrBeast?"**, 1,8 M.
+7. **"Productos populares que son una estafa en secreto"** (en inglés, animado 2D), 800 k con 2,9 k subs. Arranca con el agua embotellada en el segundo 4.
+
+**Lo que Gemini repite de los ganadores** (18 analizados):
+- **El gancho es una comparación de precio o una escena imaginada**, nunca una definición. En las listas el primer dato llega en 1–4 s; en "cómo funciona", a los 17 s, después de la escena.
+- **De 3 a 4 cortes cada 10 s** (igual que la meta del manual).
+- **Siempre un nombre propio**: una marca, una cadena o un famoso. Nunca "los bancos" en general.
+- **Sus puntos débiles son los nuestros**: "bloque explicativo/técnico que frena la lista" (UTQG en llantas, química en cremas, bujes en camionetas). Es lo mismo que nos marcó en el 1:10 y el 3:00 del e07.
+- **Los perdedores del mismo canal** tenían gancho igual de bueno, pero temas sin marca ni objeto ("errores bancarios", "sesgos cognitivos", "presión de las llantas").
+
+**Patrón general (las 3 rondas):** cada canal nuevo vive de 1 a 3 golpes. El tema con **objeto o marca concreta + decisión de compra** ("cuál comprar", "nadie compra", "ya no vale") es el que más golpes da en canales chicos. Lo abstracto ("ahorro", "inflación", "tarjetas") no arranca ni bien hecho.
