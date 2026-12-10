@@ -33,9 +33,10 @@ OUT = sys.argv[1]
 CHARS = [a for a in sys.argv[2:] if not a.startswith("-")] or ["PIPO", "TOTO", "LULA", "ZUMBI", "ABU"]
 W = H = 900
 IRIS = {"iris", "pupil", "glint", "glint2"}
+EMOS = ["sorpresa", "triste"]  # caras con emoción de PIPO, TOTO, ZUMBI y ABU (modelos.EMO)
 HEAD = {
-    "PIPO": {"head", "snout", "eyew", "lid", "lidline", "cheek", "mouth", "tongue", "tooth", "smile", "hat", "dot"},
-    "ABU": {"head", "eyew", "lid", "lidline", "glass", "bridge", "cheek", "mouth", "tongue", "tooth", "smile"},
+    "PIPO": {"head", "snout", "eyew", "lid", "lidline", "cheek", "mouth", "tongue", "tooth", "smile", "hat", "dot", "brow"},
+    "ABU": {"head", "eyew", "lid", "lidline", "glass", "bridge", "cheek", "mouth", "tongue", "tooth", "smile", "brow"},
 }
 BUILD = {
     "PIPO": lambda m, c, v=None: M.bombolin(m, c),
@@ -161,7 +162,8 @@ def passes(who):
     ref = os.path.join(d, "_ref")
     os.makedirs(ref, exist_ok=True)
     head = HEAD.get(who, set())
-    variants = list(M.LULA_COL) if who == "LULA" else [None]
+    # Lula: un cuerpo por ánimo (color); los demás: la cara de siempre y las emociones (10/12: sorpresa y triste)
+    variants = list(M.LULA_COL) if who == "LULA" else [None] + EMOS
     rig = {"canvas": [W, H]}
     for v in variants:
         for m in (0, 1):
@@ -169,11 +171,12 @@ def passes(who):
                 tag = (f"{v}_" if v else "") + f"m{m}_c{c}"
                 todo = [os.path.join(ref, f"full_{tag}.png")]
                 bodyp = os.path.join(d, f"body_{tag}.png") if not head else None
-                headp = os.path.join(d, f"head_m{m}_c{c}.png") if head else None
+                headp = os.path.join(d, f"head_{tag}.png") if head else None
                 todo += [p for p in (bodyp, headp) if p]
                 first = v == variants[0] and m == 0 and c == 0
                 if not first and all(os.path.exists(p) for p in todo):
                     continue
+                M.EMO = v if who != "LULA" else None
                 sc = build(who, m, c, v)
                 iris = lambda o: base(o) in IRIS  # noqa: E731
                 moving = lambda o: is_arm(o) or base(o) == "wing"  # noqa: E731

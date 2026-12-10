@@ -138,6 +138,22 @@ MISSING_3D = set()  # emojis que se dibujaron sin modelo 3D (la auditoría los l
 
 
 # dónde llevan las cosas los que no tienen manos (fracción de ancho y alto de su caja): al costado, abajo, por delante
+# emociones de la cara según lo que se dice (10/12; ver Composer.emo)
+EMO_TRISTE = ("triste", "lo siento", "qué pena", "me rindo", "nada me sale", "me pesa", "lloro", "llorar",
+              "no lo encontré", "me siento raro", "extraño", "solito", "buaa")
+EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "¡qué miedo", "¡cuidado", "¡ay!", "¡oh!",
+                "¡guau", "¡mira", "¡miren", "¡sorpresa", "¡achís", "¿eh?")
+
+
+def emo_texto(txt):
+    t = (txt or "").lower()
+    if any(k in t for k in EMO_TRISTE):
+        return "triste"
+    if any(k in t for k in EMO_SORPRESA):
+        return "sorpresa"
+    return None
+
+
 SIN_MANOS = {"TOTO": (0.42, 0.72), "LULA": (0.40, 0.80), "ZUMBI": (0.38, 0.85)}
 
 
@@ -1350,7 +1366,7 @@ class Painter:
                     # avanza (sin patinar), rebote y sombra de cada cuadro, brazos y cola que se balancean y mirada
                     # hacia adelante; a la izquierda se espeja
                     s2, o_anc, o_sombra, kk, sube, ww = self._dibujo_orient(
-                        O, mouth, bl, sg.get("mood", "calm"), ciclo, dist, (pl[c]["alto"] if mc else bh * sc_), hh,
+                        O, mouth, bl, self._mood_de(c, sg), ciclo, dist, (pl[c]["alto"] if mc else bh * sc_), hh,
                         der, tt, i)
                     self._flip[c] = der  # la cabeza de Abu (corrida en x) queda del lado hacia el que mira
                     if sube is not None:  # las piernas dan el paso: el rebote es el del ciclo y se inclina hacia adelante
@@ -1371,7 +1387,7 @@ class Painter:
                                 ra = ra + (ang_ - ra) * w_
                             else:
                                 rb = rb + (ang_ - rb) * w_
-                    comp = rg.compose(mouth, bl, sg.get("mood", "calm"), head=head, arm_l=-ra, arm_r=rb,
+                    comp = rg.compose(mouth, bl, self._mood_de(c, sg), head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
@@ -1483,6 +1499,51 @@ class Painter:
         if si not in self._evs_cache:
             self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR) for e in self.events if e["seg"] == si]
         return self._evs_cache[si]
+
+    def _frases_de(self, si):
+        """(t, dur, quién habla, texto) de cada frase de la escena si."""
+        if not hasattr(self, "_fr_cache"):
+            self._fr_cache = {}
+        if si not in self._fr_cache:
+            self._fr_cache[si] = [(e["t"], len(e["a"]) / SR, e.get("sp"), e.get("text") or "")
+                                  for e in self.events if e["seg"] == si]
+        return self._fr_cache[si]
+
+    def emo(self, c):
+        """Emoción de la cara de c en este cuadro (10/12): «sorpresa», «triste» o None (la de siempre).
+        1) lo que pide la puesta en escena: dict(mode="cara", who, emo, frm, hasta);
+        2) lo que hace: agacharse (en este canal = tristeza) → triste; temblar o caer → sorpresa;
+        3) lo que dice, mientras lo dice («¡Ay, no!», «¡Uy!», «¿Qué…?» → sorpresa; «triste», «lo siento» → triste)."""
+        tt, si = self.now, getattr(self, "_si", None)
+        if si is None:
+            return None
+        evs = self._evs_de(si)
+        for it in getattr(self, "_caras", []):
+            if it.get("who") == c:
+                w = AC.ventana(it, evs)
+                if w and w[0] <= tt <= w[1]:
+                    return it.get("emo")
+        for e in self.acc_estados(c, tt):
+            if e["k"] > 0.35:
+                if e["que"] == "agacharse":
+                    return "triste"
+                if e["que"] in ("temblar", "caer"):
+                    return "sorpresa"
+        fr = self._frases_de(si)
+        cur = [f for f in fr if f[0] <= tt]
+        if cur:
+            t0, dur, sp, txt = cur[-1]
+            if sp == c and tt <= t0 + dur + 0.25:
+                return emo_texto(txt)
+        return None
+
+    def _mood_de(self, c, sg):
+        """El «mood» que se le pasa al rig: Lula usa el color de la escena (o «sad» si está triste); los demás, la
+        cara con emoción (o la de siempre)."""
+        e = self.emo(c) if STYLE2 else None
+        if c == "LULA":
+            return "sad" if e == "triste" else sg.get("mood", "calm")
+        return e
 
     def acc_estados(self, who, tt):
         """Acciones activas de who en este cuadro (ver acciones.py)."""
@@ -2536,8 +2597,9 @@ class Painter:
             li = sum(1 for e in self.events if e["seg"] == si and e["t"] <= tt) - 1
             # acciones (acciones.py): van aparte, cada personaje las aplica a su pose
             self._acc = [it for it in stage if it.get("mode") == "accion"] if STYLE2 else []
+            self._caras = [it for it in stage if it.get("mode") == "cara"]
             self._si, self._acc_cam = si, None
-            stage = [it for it in stage if it.get("mode") != "accion"]
+            stage = [it for it in stage if it.get("mode") not in ("accion", "cara")]
             items = [it for it in stage if li >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
             self.variant = {it["who"]: f'{it["who"]}-{it["name"]}' for it in items if it["mode"] == "variant"}
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")

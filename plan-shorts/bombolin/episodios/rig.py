@@ -183,6 +183,8 @@ class Rig:
                     lay = self.img(body_f)
             elif name == "head":
                 hf = f"head_m{m}_c{c}.png"
+                if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
+                    hf = f"head_{mood}_m{m}_c{c}.png"  # cara con emoción (sorpresa, triste)
                 hp = cfg["head_pivot"]
                 hd = round(head)
 
@@ -312,6 +314,8 @@ class Orient(Rig):
                 if not has_head:
                     continue
                 hf = f"head_m{m}_c{c}.png"
+                if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
+                    hf = f"head_{mood}_m{m}_c{c}.png"  # cara con emoción (sorpresa, triste)
                 hp = cfg.get("head_pivot", [450, 450])
                 hd = round(head)
 

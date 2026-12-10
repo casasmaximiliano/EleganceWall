@@ -13,11 +13,17 @@ from mathutils import Vector
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 ONLY = sys.argv[2:]
+# emoción de la cara (desde el 10/12): None = la de siempre (contenta); "sorpresa" = cejas altas y boca en O;
+# "triste" = cejas caídas hacia afuera y boca hacia abajo. Las cejas van sobre cada ojo (eye) y la boca cambia (mouth).
+EMO = None
+FACE_CX = 0.0  # x del centro de la cara (Abu la tiene corrida): las cejas tristes suben hacia adentro
 os.makedirs(OUT, exist_ok=True)
 
 
 # ------------------------------------------------------------------ utilidades
 def reset():
+    global FACE_CX
+    FACE_CX = 0.0
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_EEVEE"
@@ -152,6 +158,8 @@ def camera_and_lights(sc, target=(0, 0, 1.0), dist=6.0, height=1.6, lens=60, ort
 def eye(x, y, z, r, iris, closed, skin, lashes=False, look=(0, -1, 0)):
     """Ojo de dibujo animado: blanco + iris + pupila + brillos. Cerrado: párpado de piel + línea."""
     parts = []
+    if EMO:
+        parts += cejas(x, y, z, r)
     if closed:
         parts.append(sphere((x, y + r * 0.05, z), (r * 1.04, r * 1.04, r * 1.04), skin, name="lid"))
         parts.append(torus((x, y - r * 0.98, z - r * 0.1), r * 0.62, r * 0.09, mat("ink", (40, 35, 55), 0.6),
@@ -171,7 +179,35 @@ def eye(x, y, z, r, iris, closed, skin, lashes=False, look=(0, -1, 0)):
     return parts
 
 
+def cejas(x, y, z, r):
+    """Una ceja de tinta sobre el ojo según EMO."""
+    ink = mat("brow", (55, 40, 45), 0.6)
+    if EMO == "sorpresa":  # arco alto y redondo
+        t = torus((x, y - r * 0.55, z + r * 1.55), r * 0.62, r * 0.1, ink, rot=(math.radians(90), 0, 0), name="brow",
+                  arc=(0, 0, 1))
+        return [t]
+    if EMO == "triste":  # recta, inclinada: el extremo de adentro más alto
+        hacia_adentro = 1 if x < FACE_CX else -1
+        c = cyl((x + hacia_adentro * r * 0.1, y - r * 0.6, z + r * 1.3), r * 0.11, r * 1.15, ink,
+                rot=(0, math.radians(90 + hacia_adentro * 22), 0), name="brow")
+        return [c]
+    return []
+
+
 def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
+    if EMO == "sorpresa":  # boca en O (chica cerrada, grande al hablar)
+        k = 1.0 if open_ else 0.62
+        m1 = sphere((x, y, z - w * 0.15), (w * 0.3 * k, w * 0.2, w * 0.4 * k), mat("mouth", (95, 20, 40), 0.7),
+                    name="mouth")
+        sphere((x, y - w * 0.12, z - w * (0.15 + 0.26 * k)), (w * 0.2 * k, w * 0.1, w * 0.1 * k),
+               mat("tongue", (240, 100, 125), 0.5), name="tongue")
+        return m1
+    if EMO == "triste":
+        if open_:  # boca abierta chiquita, con la comisura hacia abajo
+            return sphere((x, y, z - w * 0.25), (w * 0.42, w * 0.2, w * 0.22), mat("mouth", (95, 20, 40), 0.7),
+                          name="mouth")
+        return torus((x, y, z - w * 0.32), w * 0.36, w * 0.075, mat("ink", lip, 0.6), rot=(math.radians(90), 0, 0),
+                     name="smile", arc=(0, 0, 1))
     if open_:
         m1 = sphere((x, y, z - w * 0.2), (w * 0.62, w * 0.2, w * 0.38), mat("mouth", (95, 20, 40), 0.7), name="mouth")
         sphere((x, y - w * 0.12, z - w * 0.4), (w * 0.34, w * 0.12, w * 0.14), mat("tongue", (240, 100, 125), 0.5), name="tongue")
@@ -393,6 +429,8 @@ def abu(mouth_open, closed):
         cyl((x, y, 0.25), 0.15, 0.45, SK, name="leg")
     cyl((-0.45, -0.25, 0.95), 0.2, 0.6, SK, rot=(math.radians(10), math.radians(-25), 0), name="neck")
     sphere((-0.6, -0.35, 1.35), (0.42, 0.4, 0.38), SK, name="head")
+    global FACE_CX
+    FACE_CX = -0.6
     for x in (-0.76, -0.44):
         eye(x, -0.68, 1.42, 0.1, (90, 60, 40), closed, SK)
         torus((x, -0.76, 1.42), 0.13, 0.018, mat("gold", (225, 175, 45), 0.25, metal=0.8), rot=(math.radians(90), 0, 0), name="glass")
