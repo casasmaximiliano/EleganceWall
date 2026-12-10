@@ -1,0 +1,34 @@
+{
+ "nota_general": 7,
+ "me_quedaria_hasta": "02:20, porque la explicación de los gimnasios se alarga mucho con tantos datos y gráficos en pizarrón.",
+ "gancho_0_30": "Funciona el chiste rápido del aguinaldo y la naranja explicando el gancho, pero el inicio con el reloj quejándose es un poco lento.",
+ "momentos_aburridos": [
+  "01:05 - 01:16 - Demasiados números seguidos en la pizarra sobre garantía extendida.",
+  "03:00 - 03:22 - Explicación de suscripciones zombis con muchos datos acumulados.",
+  "04:37 - 04:50 - Datos de agua en botellita con porcentajes y costos poco claros."
+ ],
+ "chistes_que_funcionan": [
+  "01:35 - Cuarenta páginas para devolver la garantía.",
+  "02:32 - Una vez a anotarme y otra a buscar la campera.",
+  "04:12 - Con esa plata me compro una vaca y la planto."
+ ],
+ "chistes_que_no": [
+  "05:07 - Diecinueve centavos, eso lo tengo en el bolsillo (es un chiste repetido y flojo)."
+ ],
+ "voces": "Voces correctas, animadas, doblaje neutro latinoamericano con buena sincronía labial, sin errores evidentes de pronunciación.",
+ "problemas_visuales": [
+  "01:05 - Texto en pizarra demasiado pequeño y con mucho bloque de lectura.",
+  "03:22 - Icono de lupa muy básico, la pizarra satura de texto."
+ ],
+ "ritmo": "Ritmo aceptable, pero reduciría las transiciones con pizarras de datos que frenan la comedia y la animación.",
+ "claridad_de_datos": "Algunos datos del agua y las suscripciones son complejos porque mezclan encuestas de EE.UU. con proyecciones anuales sin adaptar al espectador latino.",
+ "titulo_y_miniatura": "Sí cumple la promesa, aborda 7 cosas que no vale la pena comprar, aunque el año 2027 se menciona rápido al inicio y después no se recalca.",
+ "cambios_obligatorios": [
+  "Acortar las explicaciones en pizarra un 40% en todos los capítulos.",
+  "Reducir de 7 a 5 ítems para no agotar la retención del espectador.",
+  "Hacer más dinámicas las comparaciones de precios con gráficos de barras más visuales y menos texto.",
+  "Eliminar chistes repetidos sobre la plata en el bolsillo."
+ ],
+ "publicaria": "con cambios",
+ "_modelo": "gemini-3.5-flash-lite"
+}

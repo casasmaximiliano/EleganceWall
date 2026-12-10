@@ -1,0 +1,31 @@
+{
+ "nota_general": 7,
+ "me_quedaria_hasta": "02:21 - Hasta acá los datos económicos y la charla entre Peso y Ofertín mantienen el interés, pero a partir de los dos minutos se empieza a hacer repetitivo el formato pizarra + gag.",
+ "gancho_0_30": "Funciona presentar el problema rápido ('Cobré el aguinaldo y no me queda nada'). No funciona que tarde demasiado en arrancar el tema principal (recién en 00:33 arranca la lista de 7 cosas).",
+ "momentos_aburridos": [
+  "01:05 - 01:22 - Demasiado texto en pizarra sobre garantía extendida.",
+  "02:58 - 03:22 - Mucho desglose de suscripciones zombis que ya se entendió con el gag anterior."
+ ],
+ "chistes_que_funcionan": [
+  "00:54 - Ofertín diciendo 'Las cosas se rompen, ¿eh? Todo se rompe.'",
+  "02:32 - Peso diciendo que fue al gimnasio dos veces: una a anotarse y otra a buscar la campera."
+ ],
+ "chistes_que_no": [
+  "01:35 - El de las 40 páginas de la garantía es un poco largo y corta el ritmo."
+ ],
+ "voces": "Las voces están bien logradas, tienen personalidad diferenciada entre el narrador serio (Moni), el ingenuo (Peso) y el vendedor (Ofertín). Tienen buen tono de podcast/video educativo animado.",
+ "problemas_visuales": [
+  "01:23 - El ícono de la garantía parece más un escudo medieval genérico que algo relacionado a electrodomésticos."
+ ],
+ "ritmo": "Los cortes entre los capítulos con títulos de pizarra funcionan bien, pero los segmentos informativos con gráficos de barras son largos. Agregaría más interrupciones breves de Peso para aligerar.",
+ "claridad_de_datos": "Los datos están bien citados con fuentes (The New York Times, C+R Research, etc.), pero en algunos casos (como el agua en botellita) mezclar galones y dólares estadounidenses sin adaptar puede confundir en Latinoamérica.",
+ "titulo_y_miniatura": "Sí cumple la promesa, recorre 7 cosas que no vale la pena comprar, aunque el título menciona 2027 como chiste inicial y después el video habla en general.",
+ "cambios_obligatorios": [
+  "Acortar los bloques de pizarra con estadísticas: resumir los números en una sola placa clara en vez de leer todo el texto.",
+  "Darle más protagonismo al contraste entre lo que Peso pensaba gastar y lo que realmente gastó.",
+  "Agilizar los pasajes entre capítulos eliminando los saludos largos en Villa Moneda.",
+  "Mejorar los subtítulos automáticos en pantalla para que resalten más las cifras clave."
+ ],
+ "publicaria": "con cambios",
+ "_modelo": "gemini-3.5-flash-lite"
+}
