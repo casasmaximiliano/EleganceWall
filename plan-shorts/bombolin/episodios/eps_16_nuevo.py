@@ -399,6 +399,39 @@ STAGE16 = {
          A("ABU", "mirar_camara", 3), A("ZUMBI", "saltar_alto", 4), A("PIPO", "brazos_arriba", 5)],
 }
 
+# --- dos escenas más (el primer render duró 9:32 y el mínimo es 10 min): se insertan sin estirar las demás ---
+_A = ("meadow", ["🎈", "🍃"], "TOTO PIPO LULA:happy ZUMBI", [
+    L("TOTO", "¡Yo atrapo el globo! ¡Corro, corro, corro!"),
+    L("TOTO", "¡Uy! ¡No miro! ¡Pum! ¡Me caigo en el arbusto!"),
+    L("ZUMBI", "¡Zzzí! ¡Toto está lleno de hojas!"),
+    L("TOTO", "¡Uy, uy, uy! ¡Tengo hojas en la nariz!"),
+    L("LULA", "¡Ja, ja, ja! ¡Pareces un arbolito naranja!"),
+    L("PIPO", "¡Pero el globo ya está muy lejos!")])
+_A_ST = [MU, CAM("general"),
+         *_cast(("TOTO", "centro"), ("PIPO", "frente"), ("LULA", "derecha"), ("ZUMBI", "piedras")),
+         dict(mode="walk", who="TOTO", to=(-3.2, -0.6), frm=0, correr=True), A("TOTO", "caer", 1), SFX("plop", 1),
+         ON("leaves", "TOTO", 1, at=(0.5, 0.2), w=0.5, mano=False, detras=False),
+         A("ZUMBI", "senalar", 2, hacia="TOTO"), A("TOTO", "temblar", 3), A("LULA", "saltar_alto", 4),
+         A("PIPO", "senalar", 5, hacia="cielo")]
+_B = ("meadow", ["🌳", "🎈"], "PIPO TOTO LULA:happy ABU", [
+    L("PIPO", "¡Ya sé! ¡Me estiro como una jirafa!"),
+    L("PIPO", "¡Me estiro… me estiro… me estiro!"),
+    L("PIPO", "¡Ay! ¡Me caigo de cola! ¡Pum!"),
+    L("LULA", "¡Ayúdalo! Grita: ¡Otra vez, Bombolín!"),
+    L("TOTO", "¡Otra vez, Bombolín!"),
+    L("PIPO", "¡Gracias! Respiro… y lo intento otra vez."),
+    L("ABU", "¡Así se hace! Solito no llegas… ¡pero juntos sí!")])
+_B_ST = [MU, CAM("general"),
+         *_cast(("PIPO", (-2.5, -0.8)), ("TOTO", "frente"), ("LULA", "piedras"), ("ABU", "derecha")),
+         ARBOL_G(0, mostrar=True), *EN_ARBOL(0),
+         A("PIPO", "estirarse", 0), A("PIPO", "estirarse", 1), A("PIPO", "caer", 2),
+         SFX("plop", 2), A("LULA", "mirar_camara", 3), A("TOTO", "brazos_arriba", 4), A("PIPO", "estirarse", 5),
+         A("ABU", "abrazar", 6, hacia="PIPO")]
+S16.insert(8, _A)    # después del globo que se va
+S16.insert(16, _B)   # después de que Zumbi tira del hilito (la 14 original)
+STAGE16 = {k + (k >= 8) + (k >= 15): v for k, v in STAGE16.items()}
+STAGE16[8], STAGE16[16] = _A_ST, _B_ST
+
 # los lugares cercanos del jardín (planta13.LUG13) en todas las escenas (todo pasa en el jardín)
 for _k, _v in STAGE16.items():
     if isinstance(S16[_k], tuple) and S16[_k][0] == "meadow":
