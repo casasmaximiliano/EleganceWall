@@ -25,6 +25,8 @@ EFECTOS = {  # nombre: (descripción para la API, duración en s)
     "clic": ("Single soft light switch click, small lamp switch turned off, close, clean, no music", 0.5),
     "trueno": ("Soft gentle cartoon thunder rumble, not scary, a small grumpy cloud thundering, kids animation, short", 1.8),
     "barro": ("Cartoon mud splat splash, squishy wet funny splat, kids animation, clean, no music", 0.9),
+    "crash": ("Cartoon ceramic vase falling and breaking into a few pieces, funny clinky crash, kids animation, not scary, no music", 1.2),
+    "pegote": ("Cartoon sticky gooey squelch, funny stretchy glue sound, kids animation, clean, no music", 0.8),
     "tada": ("Cheerful cartoon ta-da fanfare, short brass and glockenspiel, kids show reveal, happy", 1.4),
 }
 

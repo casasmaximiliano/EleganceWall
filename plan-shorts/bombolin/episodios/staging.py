@@ -387,3 +387,9 @@ from eps_16_nuevo import STAGE16 as _S16  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 16]:
     del STAGE[_k]
 STAGE.update({(16, i): v for i, v in _S16.items()})
+
+# Día 17 (12/12): «¡Toto rompió el jarrón!» (eps_17_nuevo.py), el primer episodio largo en dos actos
+from eps_17_nuevo import STAGE17 as _S17  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 17]:
+    del STAGE[_k]
+STAGE.update({(17, i): v for i, v in _S17.items()})

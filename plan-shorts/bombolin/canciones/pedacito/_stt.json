@@ -1,0 +1,2564 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "\"Pedacito a pedacito lo vamos a arreglar. Pegamento y una mano, clic, clic, clac. Digo 'lo siento' y doy un abrazo así. Pedacito a pedacito, juntos, sí, sí, sí. Busco, busco, ¿dónde está? Uno debajo de la alfombra, mira acá. Otro en la espalda de Toto, qué pegote. Y otro con el osito en el baúl del rincón. Pedacito a pedacito lo vamos a arreglar. Pegamento y una mano, clic, clic, clac. Digo 'lo siento' y doy un abrazo así. Pedacito a pedacito, juntos, sí, sí, sí. Rayitas doradas brillan, brillan, sí. Un jarrón con rayitas es más lindo así. Cuando algo se rompe no hay que llorar. Se dice la verdad y se vuelve a pegar. ¿Cuántos pedacitos? Cinco. Uno, dos, tres, cuatro, cinco. Pedacito a pedacito lo vamos a arreglar. Pegamento y una mano, clic, clic, clac. Digo 'lo siento' y doy un abrazo así. Pedacito a pedacito, juntos, sí, sí, sí. Pedacito a pedacito lo vamos a arreglar. Pegamento y una mano, clic, clic, clac. Digo 'lo siento' y doy un abrazo así. Pedacito a pedacito, juntos, sí, sí, sí\".",
+ "words": [
+  {
+   "text": "\"Pedacito",
+   "start": 0.12,
+   "end": 0.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.98,
+   "end": 1.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 1.02,
+   "end": 1.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.06,
+   "end": 1.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito",
+   "start": 1.2,
+   "end": 2.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.16,
+   "end": 2.3,
+   "type": "spacing",
+   "logprob": -0.09
+  },
+  {
+   "text": "lo",
+   "start": 2.3,
+   "end": 2.76,
+   "type": "word",
+   "logprob": -0.09
+  },
+  {
+   "text": " ",
+   "start": 2.76,
+   "end": 2.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vamos",
+   "start": 2.84,
+   "end": 3.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.34,
+   "end": 3.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 3.38,
+   "end": 3.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.46,
+   "end": 3.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "arreglar.",
+   "start": 3.5,
+   "end": 4.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.08,
+   "end": 4.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pegamento",
+   "start": 4.44,
+   "end": 5.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.38,
+   "end": 5.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 5.48,
+   "end": 5.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.52,
+   "end": 5.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 5.64,
+   "end": 5.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.86,
+   "end": 6.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mano,",
+   "start": 6.0,
+   "end": 6.36,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 6.36,
+   "end": 6.52,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "clic,",
+   "start": 6.52,
+   "end": 6.8,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 6.8,
+   "end": 7.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 7.04,
+   "end": 7.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.34,
+   "end": 7.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clac.",
+   "start": 7.56,
+   "end": 7.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.92,
+   "end": 8.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Digo",
+   "start": 8.66,
+   "end": 8.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.88,
+   "end": 8.9,
+   "type": "spacing",
+   "logprob": -0.62
+  },
+  {
+   "text": "'lo",
+   "start": 8.9,
+   "end": 9.04,
+   "type": "word",
+   "logprob": -0.21
+  },
+  {
+   "text": " ",
+   "start": 9.04,
+   "end": 9.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "siento'",
+   "start": 9.2,
+   "end": 9.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.52,
+   "end": 9.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 9.6,
+   "end": 9.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.66,
+   "end": 9.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 9.72,
+   "end": 9.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.9,
+   "end": 9.96,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 9.96,
+   "end": 10.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.04,
+   "end": 10.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "abrazo",
+   "start": 10.16,
+   "end": 10.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.62,
+   "end": 10.7,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así.",
+   "start": 10.7,
+   "end": 11.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 11.02,
+   "end": 11.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 11.38,
+   "end": 12.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.22,
+   "end": 12.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 12.26,
+   "end": 12.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.3,
+   "end": 12.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito,",
+   "start": 12.44,
+   "end": 13.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.34,
+   "end": 13.5,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "juntos,",
+   "start": 13.5,
+   "end": 13.92,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 13.92,
+   "end": 14.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 14.06,
+   "end": 14.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.18,
+   "end": 14.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 14.32,
+   "end": 14.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.44,
+   "end": 14.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 14.58,
+   "end": 14.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.78,
+   "end": 15.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Busco,",
+   "start": 15.64,
+   "end": 16.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.02,
+   "end": 16.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "busco,",
+   "start": 16.18,
+   "end": 16.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.58,
+   "end": 16.7,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿dónde",
+   "start": 16.7,
+   "end": 17.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.08,
+   "end": 17.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "está?",
+   "start": 17.14,
+   "end": 17.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.7,
+   "end": 18.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Uno",
+   "start": 18.2,
+   "end": 18.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.58,
+   "end": 18.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "debajo",
+   "start": 18.64,
+   "end": 19.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.36,
+   "end": 19.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "de",
+   "start": 19.42,
+   "end": 19.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.62,
+   "end": 19.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 19.68,
+   "end": 19.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.74,
+   "end": 19.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "alfombra,",
+   "start": 19.78,
+   "end": 20.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 20.34,
+   "end": 20.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mira",
+   "start": 20.5,
+   "end": 20.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 20.84,
+   "end": 20.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "acá.",
+   "start": 20.9,
+   "end": 21.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.24,
+   "end": 21.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Otro",
+   "start": 21.6,
+   "end": 21.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.74,
+   "end": 21.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "en",
+   "start": 21.76,
+   "end": 21.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.8,
+   "end": 21.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 21.84,
+   "end": 21.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.88,
+   "end": 21.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "espalda",
+   "start": 21.94,
+   "end": 22.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.56,
+   "end": 22.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "de",
+   "start": 22.64,
+   "end": 22.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.8,
+   "end": 22.94,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "Toto,",
+   "start": 22.94,
+   "end": 23.36,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 23.36,
+   "end": 23.68,
+   "type": "spacing",
+   "logprob": -0.04
+  },
+  {
+   "text": "qué",
+   "start": 23.68,
+   "end": 23.8,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 23.8,
+   "end": 23.96,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pegote.",
+   "start": 23.96,
+   "end": 24.6,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 24.6,
+   "end": 24.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Y",
+   "start": 24.76,
+   "end": 24.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 24.82,
+   "end": 24.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "otro",
+   "start": 24.92,
+   "end": 25.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.26,
+   "end": 25.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 25.6,
+   "end": 25.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.86,
+   "end": 25.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "el",
+   "start": 25.98,
+   "end": 26.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 26.12,
+   "end": 26.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "osito",
+   "start": 26.24,
+   "end": 26.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 26.92,
+   "end": 27.54,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "en",
+   "start": 27.54,
+   "end": 27.98,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 27.98,
+   "end": 28.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "el",
+   "start": 28.06,
+   "end": 28.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.2,
+   "end": 28.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "baúl",
+   "start": 28.26,
+   "end": 29.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.0,
+   "end": 29.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "del",
+   "start": 29.06,
+   "end": 29.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.26,
+   "end": 29.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rincón.",
+   "start": 29.36,
+   "end": 30.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.02,
+   "end": 30.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 30.16,
+   "end": 30.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.98,
+   "end": 31.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 31.04,
+   "end": 31.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 31.1,
+   "end": 31.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito",
+   "start": 31.24,
+   "end": 32.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.2,
+   "end": 32.299,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "lo",
+   "start": 32.299,
+   "end": 32.74,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 32.74,
+   "end": 32.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vamos",
+   "start": 32.84,
+   "end": 33.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 33.34,
+   "end": 33.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 33.38,
+   "end": 33.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 33.48,
+   "end": 33.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "arreglar.",
+   "start": 33.56,
+   "end": 34.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.12,
+   "end": 34.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pegamento",
+   "start": 34.46,
+   "end": 35.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.42,
+   "end": 35.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 35.5,
+   "end": 35.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.56,
+   "end": 35.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 35.66,
+   "end": 35.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.96,
+   "end": 36.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mano,",
+   "start": 36.06,
+   "end": 36.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.42,
+   "end": 36.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 36.58,
+   "end": 36.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.84,
+   "end": 37.12,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 37.12,
+   "end": 37.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 37.4,
+   "end": 37.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clac.",
+   "start": 37.62,
+   "end": 38.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.04,
+   "end": 38.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Digo",
+   "start": 38.72,
+   "end": 38.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.92,
+   "end": 38.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "'lo",
+   "start": 38.94,
+   "end": 39.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.12,
+   "end": 39.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "siento'",
+   "start": 39.24,
+   "end": 39.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.56,
+   "end": 39.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 39.64,
+   "end": 39.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.7,
+   "end": 39.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 39.76,
+   "end": 39.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.94,
+   "end": 39.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 39.98,
+   "end": 40.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.06,
+   "end": 40.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "abrazo",
+   "start": 40.22,
+   "end": 40.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.64,
+   "end": 40.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así.",
+   "start": 40.72,
+   "end": 41.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 41.08,
+   "end": 41.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 41.4,
+   "end": 42.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 42.26,
+   "end": 42.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 42.3,
+   "end": 42.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 42.32,
+   "end": 42.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito,",
+   "start": 42.46,
+   "end": 43.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 43.36,
+   "end": 43.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "juntos,",
+   "start": 43.54,
+   "end": 43.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 43.96,
+   "end": 44.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 44.06,
+   "end": 44.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 44.2,
+   "end": 44.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 44.32,
+   "end": 44.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 44.46,
+   "end": 44.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 44.6,
+   "end": 44.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 44.84,
+   "end": 44.84,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Rayitas",
+   "start": 46.24,
+   "end": 47.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.0,
+   "end": 47.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doradas",
+   "start": 47.04,
+   "end": 47.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.78,
+   "end": 47.84,
+   "type": "spacing",
+   "logprob": -0.13
+  },
+  {
+   "text": "brillan,",
+   "start": 47.84,
+   "end": 48.26,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 48.26,
+   "end": 48.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brillan,",
+   "start": 48.36,
+   "end": 48.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 48.76,
+   "end": 48.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 48.88,
+   "end": 49.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.08,
+   "end": 49.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un",
+   "start": 49.48,
+   "end": 49.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.6,
+   "end": 49.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "jarrón",
+   "start": 49.68,
+   "end": 50.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.16,
+   "end": 50.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 50.24,
+   "end": 50.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.42,
+   "end": 50.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rayitas",
+   "start": 50.52,
+   "end": 51.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.26,
+   "end": 51.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 51.36,
+   "end": 51.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.5,
+   "end": 51.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más",
+   "start": 51.58,
+   "end": 51.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.74,
+   "end": 51.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lindo",
+   "start": 51.78,
+   "end": 51.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.96,
+   "end": 52.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así.",
+   "start": 52.0,
+   "end": 52.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.36,
+   "end": 52.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Cuando",
+   "start": 52.64,
+   "end": 53.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.12,
+   "end": 53.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "algo",
+   "start": 53.26,
+   "end": 53.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.62,
+   "end": 53.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 53.72,
+   "end": 53.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.9,
+   "end": 54.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rompe",
+   "start": 54.0,
+   "end": 54.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.42,
+   "end": 54.5,
+   "type": "spacing",
+   "logprob": -0.1
+  },
+  {
+   "text": "no",
+   "start": 54.5,
+   "end": 54.54,
+   "type": "word",
+   "logprob": -0.1
+  },
+  {
+   "text": " ",
+   "start": 54.54,
+   "end": 54.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hay",
+   "start": 54.58,
+   "end": 54.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.7,
+   "end": 54.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "que",
+   "start": 54.74,
+   "end": 54.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.96,
+   "end": 55.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "llorar.",
+   "start": 55.0,
+   "end": 55.6,
+   "type": "word",
+   "logprob": -0.07
+  },
+  {
+   "text": " ",
+   "start": 55.6,
+   "end": 56.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Se",
+   "start": 56.14,
+   "end": 56.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 56.32,
+   "end": 56.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dice",
+   "start": 56.42,
+   "end": 56.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 56.82,
+   "end": 56.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 56.94,
+   "end": 57.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 57.12,
+   "end": 57.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "verdad",
+   "start": 57.2,
+   "end": 57.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 57.96,
+   "end": 58.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 58.04,
+   "end": 58.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.14,
+   "end": 58.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 58.26,
+   "end": 58.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.46,
+   "end": 58.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vuelve",
+   "start": 58.54,
+   "end": 59.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.1,
+   "end": 59.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 59.16,
+   "end": 59.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.2,
+   "end": 59.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pegar.",
+   "start": 59.34,
+   "end": 60.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 60.76,
+   "end": 61.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Cuántos",
+   "start": 61.68,
+   "end": 62.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.22,
+   "end": 62.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacitos?",
+   "start": 62.32,
+   "end": 63.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.86,
+   "end": 63.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Cinco.",
+   "start": 63.9,
+   "end": 64.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 64.72,
+   "end": 64.72,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Uno,",
+   "start": 66.52,
+   "end": 66.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 66.74,
+   "end": 66.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 66.82,
+   "end": 67.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 67.0,
+   "end": 67.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tres,",
+   "start": 67.1,
+   "end": 67.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 67.5,
+   "end": 67.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "cuatro,",
+   "start": 67.6,
+   "end": 68.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 68.02,
+   "end": 68.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "cinco.",
+   "start": 68.18,
+   "end": 68.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 68.94,
+   "end": 68.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 71.92,
+   "end": 72.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.76,
+   "end": 72.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 72.8,
+   "end": 72.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.86,
+   "end": 73.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito",
+   "start": 73.0,
+   "end": 74.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.24,
+   "end": 74.34,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "lo",
+   "start": 74.34,
+   "end": 74.52,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 74.52,
+   "end": 74.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vamos",
+   "start": 74.6,
+   "end": 75.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 75.12,
+   "end": 75.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 75.16,
+   "end": 75.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 75.34,
+   "end": 75.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "arreglar.",
+   "start": 75.36,
+   "end": 76.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 76.0,
+   "end": 76.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pegamento",
+   "start": 76.24,
+   "end": 77.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.0,
+   "end": 77.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 77.04,
+   "end": 77.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.06,
+   "end": 77.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 77.06,
+   "end": 77.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.2,
+   "end": 77.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mano,",
+   "start": 77.26,
+   "end": 77.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.44,
+   "end": 77.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 77.52,
+   "end": 77.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.7,
+   "end": 77.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 77.78,
+   "end": 77.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.96,
+   "end": 78.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clac.",
+   "start": 78.04,
+   "end": 78.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.28,
+   "end": 78.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Digo",
+   "start": 78.36,
+   "end": 78.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.66,
+   "end": 78.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "'lo",
+   "start": 78.68,
+   "end": 78.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.82,
+   "end": 78.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "siento'",
+   "start": 78.88,
+   "end": 79.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.2,
+   "end": 79.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 79.3,
+   "end": 79.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.36,
+   "end": 79.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 79.44,
+   "end": 79.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.66,
+   "end": 79.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 79.72,
+   "end": 79.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.8,
+   "end": 79.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "abrazo",
+   "start": 79.88,
+   "end": 80.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 80.26,
+   "end": 80.34,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "así.",
+   "start": 80.34,
+   "end": 80.68,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 80.68,
+   "end": 80.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 80.68,
+   "end": 81.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 81.32,
+   "end": 81.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 81.38,
+   "end": 81.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 81.42,
+   "end": 81.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito,",
+   "start": 81.58,
+   "end": 82.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 82.76,
+   "end": 82.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "juntos,",
+   "start": 82.92,
+   "end": 83.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.4,
+   "end": 83.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 83.72,
+   "end": 83.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.9,
+   "end": 84.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 84.24,
+   "end": 84.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.58,
+   "end": 84.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 84.76,
+   "end": 84.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.94,
+   "end": 84.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 86.92,
+   "end": 87.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 87.76,
+   "end": 87.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 87.8,
+   "end": 87.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 87.86,
+   "end": 88.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito",
+   "start": 88.0,
+   "end": 89.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 89.24,
+   "end": 89.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lo",
+   "start": 89.34,
+   "end": 89.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 89.52,
+   "end": 89.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vamos",
+   "start": 89.6,
+   "end": 90.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 90.12,
+   "end": 90.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 90.16,
+   "end": 90.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 90.34,
+   "end": 90.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "arreglar.",
+   "start": 90.36,
+   "end": 90.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 90.96,
+   "end": 91.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pegamento",
+   "start": 91.24,
+   "end": 92.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 92.0,
+   "end": 92.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 92.04,
+   "end": 92.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 92.06,
+   "end": 92.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 92.06,
+   "end": 92.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 92.2,
+   "end": 92.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mano,",
+   "start": 92.26,
+   "end": 92.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 92.44,
+   "end": 92.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 92.52,
+   "end": 92.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 92.7,
+   "end": 92.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clic,",
+   "start": 92.78,
+   "end": 93.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 93.0,
+   "end": 93.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "clac.",
+   "start": 93.04,
+   "end": 93.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 93.3,
+   "end": 93.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Digo",
+   "start": 93.36,
+   "end": 93.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 93.62,
+   "end": 93.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "'lo",
+   "start": 93.68,
+   "end": 93.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 93.82,
+   "end": 93.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "siento'",
+   "start": 93.88,
+   "end": 94.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.2,
+   "end": 94.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 94.28,
+   "end": 94.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.36,
+   "end": 94.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 94.44,
+   "end": 94.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.66,
+   "end": 94.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 94.72,
+   "end": 94.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.8,
+   "end": 94.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "abrazo",
+   "start": 94.88,
+   "end": 95.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 95.26,
+   "end": 95.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así.",
+   "start": 95.34,
+   "end": 95.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 95.58,
+   "end": 95.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pedacito",
+   "start": 95.68,
+   "end": 96.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 96.32,
+   "end": 96.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 96.38,
+   "end": 96.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 96.42,
+   "end": 96.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pedacito,",
+   "start": 96.58,
+   "end": 97.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 97.76,
+   "end": 97.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "juntos,",
+   "start": 97.92,
+   "end": 98.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 98.44,
+   "end": 98.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 98.72,
+   "end": 98.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 98.88,
+   "end": 99.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 99.24,
+   "end": 99.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 99.56,
+   "end": 99.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí\".",
+   "start": 99.76,
+   "end": 99.88,
+   "type": "word",
+   "logprob": -0.06
+  }
+ ],
+ "transcription_id": "6uqoBwS5KVDp3EHaoFVJ",
+ "audio_duration_secs": 100.022875
+}

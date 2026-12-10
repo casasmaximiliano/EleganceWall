@@ -1,0 +1,150 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "preschool cartoon theme",
+   "bouncy happy action song",
+   "kids imitate the moves",
+   "bright piano",
+   "xylophone",
+   "hand claps",
+   "light bouncy bass",
+   "soft tambourine",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "major key",
+   "108 bpm"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "lullaby",
+   "sleepy",
+   "ukulele",
+   "marimba",
+   "acoustic guitar",
+   "glockenspiel"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Digo la verdad, la verdad, la verdad!",
+     "¡Fue sin querer y lo voy a contar!",
+     "¡La piedrita de la panza se va, se va, se va!",
+     "¡Digo la verdad, la verdad, la verdad!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "storytelling",
+     "playful",
+     "bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Uy, uy, uy, la pelota rebotó,",
+     "¡Crash! hizo el jarrón, ¡y se rompió!",
+     "Escondo los pedacitos, ¡shhh, que nadie vea!",
+     "Pero la panza me pesa, ¡ay, qué pena!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Digo la verdad, la verdad, la verdad!",
+     "¡Fue sin querer y lo voy a contar!",
+     "¡La piedrita de la panza se va, se va, se va!",
+     "¡Digo la verdad, la verdad, la verdad!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "bouncy",
+     "clear diction"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "Me tiembla la colita, me tiembla la nariz,",
+     "una mentirita no me hace feliz.",
+     "Respiro despacito, junto mi valor,",
+     "¡lo digo fuerte y claro, como un campeón!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids backing vocals answer",
+     "building up"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": [
+     "¿Fuiste tú? ¡Fui yo!",
+     "¿Lo dices? ¡Lo digo!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Digo la verdad, la verdad, la verdad!",
+     "¡Fue sin querer y lo voy a contar!",
+     "¡La piedrita de la panza se va, se va, se va!",
+     "¡Digo la verdad, la verdad, la verdad!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "everyone sings",
+     "hand claps",
+     "ends with a cheer"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 15000,
+    "lines": [
+     "¡Digo la verdad, la verdad, la verdad!",
+     "¡Fue sin querer y lo voy a contar!",
+     "¡La piedrita de la panza se va, se va, se va!",
+     "¡Digo la verdad, la verdad, la verdad!"
+    ]
+   }
+  ]
+ }
+}

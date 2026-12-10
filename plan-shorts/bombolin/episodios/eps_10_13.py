@@ -216,3 +216,19 @@ EPS_C.append(dict(
     sum_en="The wind blows away Bombolin's last sticker! Can he try again and finish the album?",
     thumb=dict(em="🎴", t1_es="¡SE VOLÓ!", t1_en="IT FLEW!", t2_es="¡OTRA VEZ!", t2_en="AGAIN!", chars=["PIPO", "TOTO"]),
     shorts=[], s=S16))
+
+
+# Día 17 (12/12): «¡Toto rompió el jarrón!», el primer episodio largo (dos actos); abre el segundo álbum
+from eps_17_nuevo import S17  # noqa: E402
+EPS_C.append(dict(
+    n=17, slug="toto-rompio-el-jarron", tes="¡Toto rompió el jarrón!", ten="Toto Broke the Vase!",
+    sticker="🏺", ces="¿Podrán arreglarlo?", cen="Can they fix it?",
+    les="si rompo algo sin querer, digo la verdad, pido perdón y lo arreglamos juntos",
+    len="if I break something by accident, I tell the truth, say sorry and we fix it together",
+    dato_es="Decir la verdad cuesta un poquito, pero después el cuerpo se siente más liviano.",
+    dato_en="Telling the truth is a little hard, but afterwards your body feels lighter.",
+    fuente="",
+    sum_es="¡La pelota de Toto rompe el jarrón favorito de Abu Tortu! Toto esconde los pedacitos y dice que fue el viento… y hasta se disfraza de jarrón. ¿Dirá la verdad? ¿Podrán encontrar los cinco pedacitos y arreglarlo juntos?",
+    sum_en="Toto's ball breaks Grandma Tortu's favorite vase! Will he tell the truth and fix it with his friends?",
+    thumb=dict(em="🏺", t1_es="¡CRASH!", t1_en="CRASH!", t2_es="¡UY, UY, UY!", t2_en="OOPS!", chars=["TOTO", "ABU"]),
+    shorts=[], s=S17))

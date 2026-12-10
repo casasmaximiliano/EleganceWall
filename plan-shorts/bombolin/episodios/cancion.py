@@ -956,6 +956,159 @@ for _sc in ESCENAS_OTRAVEZ.values():
     for _e in _sc:
         lug13(_e[2])
 
+# ---- día 17: «¡Digo la verdad!» y «¡Pedacito a pedacito!» (el jarrón de Abu, en el cuarto) ----
+_JAR17 = (-1.7, -0.7)
+_TODOS_R = "PIPO TOTO LULA:happy ZUMBI ABU"
+_TPOS_R = dict(PIPO="frente", TOTO=(-0.4, -1.0), LULA="izquierda", ZUMBI="derecha", ABU=(-3.4, -0.4))
+
+
+def _jar17(sp="vase_full"):
+    alto = 0.75 if sp == "vase_half" else (0.8 if sp == "vase_broken" else 2.3)
+    return dict(sp=sp, em="•", mode="ground", at=_JAR17, alto=alto, mostrar=True)
+
+
+def _j17(sp):
+    """los estribillos se repiten en distintos momentos de la historia: ahí no va el jarrón"""
+    return [] if sp is None else [_jar17(sp)]
+
+
+def _girasoles_toto():
+    return dict(sp="sunflowers", em="•", mode="on", who="TOTO", at=(0.5, -0.12), w=0.6, mano=False, detras=False)
+
+
+def _coro_verdad(grande=False, jarron=None):
+    chispa = [dict(mode="sparkle", who="TOTO")] if grande else []
+    return [
+        # «¡Digo la verdad, la verdad, la verdad!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), *_j17(jarron),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+        # «¡Fue sin querer y lo voy a contar!»
+        ("room", "TOTO PIPO", [_MU, *_pos(TOTO=(-0.4, -1.4), PIPO=(1.2, -1.0)), dict(_cam("izq"), grupo=True),
+                               *_j17(jarron), _ac("TOTO", "mirar_camara"), _ac("PIPO", "brazos_arriba")]),
+        # «¡La piedrita de la panza se va, se va, se va!»
+        ("room", "TOTO LULA:happy", [_MU, *_pos(TOTO="frente", LULA="izquierda"), dict(_cam("general"), grupo=True),
+                                     _ac("TOTO", "girar"), _ac("LULA", "girar")]),
+        # «¡Digo la verdad, la verdad, la verdad!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), *_j17(jarron), *chispa,
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_VERDAD = {
+    "Chorus": _coro_verdad(),
+    "Chorus#1": _coro_verdad(),
+    "Chorus#2": _coro_verdad(),
+    "Verse 1": [
+        # «Uy, uy, uy, la pelota rebotó,»
+        ("room", "TOTO", [_MU, *_pos(TOTO=(-0.6, -1.6)), dict(_cam("izq"), grupo=True), _jar17("vase_full"),
+                          dict(sp="ball", em="•", mode="vuela", frm=0, frases=1, size=0.07,
+                               pts=[(1.1, 0.6), (0.85, 0.78), (0.65, 0.55), (0.8, 0.75)]),
+                          _ac("TOTO", "temblar")]),
+        # «¡Crash! hizo el jarrón, ¡y se rompió!»
+        ("room", "TOTO", [_MU, *_pos(TOTO=(-0.6, -1.6)), dict(_cam("izq"), grupo=True), _jar17("vase_broken"),
+                          _ac("TOTO", "brazos_arriba")]),
+        # «Escondo los pedacitos, ¡shhh, que nadie vea!»
+        ("room", "TOTO", [_MU, *_pos(TOTO=(0.3, 0.6)), _cam("general"),
+                          dict(sp="shard", em="•", mode="on", who="TOTO", at=(0.45, 0.55), w=0.22),
+                          _ac("TOTO", "esconderse")]),
+        # «Pero la panza me pesa, ¡ay, qué pena!»
+        ("room", "TOTO LULA:sad", [_MU, *_pos(TOTO=(-0.4, -1.4), LULA="izquierda"), dict(_cam("izq"), grupo=True),
+                                   _ac("TOTO", "agacharse"), _ac("LULA", "agacharse")]),
+    ],
+    "Verse 2": [
+        # «Me tiembla la colita, me tiembla la nariz,»
+        ("room", "TOTO PIPO", [_MU, *_pos(TOTO=(-1.7, -0.7), PIPO=(0.6, -1.4)), dict(_cam("izq"), grupo=True),
+                               _girasoles_toto(), _ac("TOTO", "temblar")]),
+        # «una mentirita no me hace feliz.»
+        ("room", "TOTO LULA:sad", [_MU, *_pos(TOTO=(-0.4, -1.4), LULA="izquierda"), dict(_cam("izq"), grupo=True),
+                                   _ac("TOTO", "agacharse")]),
+        # «Respiro despacito, junto mi valor,»
+        ("room", "TOTO PIPO", [_MU, *_pos(TOTO="frente", PIPO="derecha"), dict(_cam("general"), grupo=True),
+                               _ac("TOTO", "estirarse"), _ac("PIPO", "estirarse")]),
+        # «¡lo digo fuerte y claro, como un campeón!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), _ac("TOTO", "brazos_arriba"),
+                            _ac("PIPO", "saltar_alto"), _ac("ZUMBI", "girar")]),
+    ],
+    "Bridge": [
+        # «¿Fuiste tú? ¡Fui yo!»
+        ("room", "ABU TOTO", [_MU, *_pos(ABU=(-3.4, -0.4), TOTO=(-1.4, -1.2)), dict(_cam("izq"), grupo=True),
+                              _ac("ABU", "senalar", hacia="TOTO"), _ac("TOTO", "brazos_arriba")]),
+        # «¿Lo dices? ¡Lo digo!»
+        ("room", "ABU TOTO", [_MU, *_pos(ABU=(-3.4, -0.4), TOTO=(-1.4, -1.2)), dict(_cam("izq"), grupo=True),
+                              _ac("TOTO", "mirar_camara"), _ac("ABU", "abrazar", hacia="TOTO")]),
+    ],
+    "Final Chorus": _coro_verdad(True),
+}
+
+
+def _coro_pedacito(etapa=None, grande=False):
+    chispa = [dict(mode="sparkle", who="ABU")] if grande else []
+    return [
+        # «¡Pedacito a pedacito, lo vamos a arreglar!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), *_j17(etapa),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+        # «¡Pegamento y una mano: clic, clic, clac!»
+        ("room", "ABU TOTO", [_MU, *_pos(ABU=(-3.4, -0.4), TOTO=(-0.4, -1.4)), dict(_cam("izq"), grupo=True),
+                              *_j17(etapa), dict(sp="glue", em="•", mode="on", who="ABU", at=(0.45, 0.55), w=0.3),
+                              _ac("ABU", "agacharse"), _ac("TOTO", "brazos_arriba")]),
+        # «¡Digo «lo siento» y doy un abrazo así!»
+        ("room", "TOTO ZUMBI LULA:happy", [_MU, *_pos(TOTO="frente", ZUMBI="derecha", LULA="izquierda"),
+                                           dict(_cam("general"), grupo=True), _ac("TOTO", "abrazar", hacia="ZUMBI"),
+                                           _ac("LULA", "abrazar", hacia="TOTO")]),
+        # «¡Pedacito a pedacito, juntos, sí, sí, sí!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), *_j17(etapa), *chispa,
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_PEDACITO = {
+    "Chorus": _coro_pedacito(),
+    "Chorus#1": _coro_pedacito(),
+    "Chorus#2": _coro_pedacito(),
+    "Verse 1": [
+        # «Busco, busco, ¿dónde está?»
+        ("room", "PIPO ZUMBI", [_MU, *_pos(PIPO="frente", ZUMBI="derecha"), _cam("general"),
+                                _ac("PIPO", "girar"), _ac("ZUMBI", "girar")]),
+        # «¡Uno debajo de la alfombra, mira acá!»
+        ("room", "PIPO TOTO", [_MU, *_pos(PIPO=(0.2, 0.2), TOTO="derecha"), _cam("general"),
+                               dict(sp="shard", em="•", mode="ground", at=(0.9, 0.9), alto=0.28, mostrar=True),
+                               _ac("PIPO", "senalar", hacia=(0.9, 0.9))]),
+        # «Otro en la espalda de Toto, ¡qué pegote!»
+        ("room", "TOTO LULA:happy", [_MU, *_pos(TOTO=(-0.4, -1.4), LULA="izquierda"), dict(_cam("izq"), grupo=True),
+                                     dict(sp="shard", em="•", mode="on", who="TOTO", at=(0.9, 0.42), w=0.22,
+                                          mano=False, detras=False),
+                                     _ac("TOTO", "girar"), _ac("LULA", "saltar_alto")]),
+        # «¡Y otro con el osito, en el baúl del rincón!»
+        ("room", "ZUMBI PIPO", [_MU, *_pos(ZUMBI=(-2.6, 1.6), PIPO="frente"), dict(_cam("izq"), grupo=True),
+                                dict(sp="teddy", em="•", mode="ground", at=(-4.4, 3.4), alto=0.75, mostrar=True),
+                                _ac("ZUMBI", "senalar", hacia="teddy")]),
+    ],
+    "Verse 2": [
+        # «Rayitas doradas brillan, brillan, ¡sí!»
+        ("room", "ABU PIPO", [_MU, *_pos(ABU=(-3.4, -0.4), PIPO=(-0.2, -1.6)), dict(_cam("izq"), grupo=True),
+                              _jar17("vase_half"), dict(mode="sparkle", who="ABU"), _ac("ABU", "brazos_arriba")]),
+        # «Un jarrón con rayitas es más lindo así.»
+        ("room", "LULA:happy TOTO", [_MU, *_pos(LULA="izquierda", TOTO=(0.9, -0.8)), dict(_cam("izq"), grupo=True),
+                                     _jar17("vase_half"), _ac("LULA", "girar"), _ac("TOTO", "senalar",
+                                                                                    hacia="vase_half")]),
+        # «Cuando algo se rompe, no hay que llorar:»
+        ("room", "ABU TOTO", [_MU, *_pos(ABU=(-3.4, -0.4), TOTO=(-1.4, -1.2)), dict(_cam("izq"), grupo=True),
+                              _ac("ABU", "abrazar", hacia="TOTO")]),
+        # «¡se dice la verdad y se vuelve a pegar!»
+        ("room", _TODOS_R, [_MU, *_pos(**_TPOS_R), _cam("general"), _jar17("vase_half"),
+                            _ac("TOTO", "brazos_arriba"), _ac("PIPO", "saltar_alto")]),
+    ],
+    "Bridge": [
+        # «¿Cuántos pedacitos? ¡Cinco!»
+        ("room", "PIPO TOTO ZUMBI", [_MU, *_pos(PIPO="frente", TOTO=(-0.4, -1.0), ZUMBI="derecha"), _cam("general"),
+                                     _ac("PIPO", "mirar_camara"), _ac("ZUMBI", "brazos_arriba")]),
+        # «¡Uno, dos, tres, cuatro, cinco!»
+        ("room", "PIPO TOTO ZUMBI", [_MU, *_pos(PIPO="frente", TOTO=(-0.4, -1.0), ZUMBI="derecha"), _cam("general"),
+                                     *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ZUMBI")]]),
+    ],
+    "Final Chorus": _coro_pedacito(grande=True),
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -988,6 +1141,10 @@ SONGS = {
     # día 16: arranca con el estribillo; la figurita cae en algo de cada color
     "otravez": dict(escenas=ESCENAS_OTRAVEZ, bpm=110, titulo="¡OTRA VEZ, OTRA VEZ!", nombre="¡Otra vez, otra vez!",
                     rotar=False),
+    # día 17 (dos actos): «verdad» en el acto 1 y «pedacito» en el acto 2; las dos arrancan con el estribillo
+    "verdad": dict(escenas=ESCENAS_VERDAD, bpm=108, titulo="¡DIGO LA VERDAD!", nombre="¡Digo la verdad!", rotar=False),
+    "pedacito": dict(escenas=ESCENAS_PEDACITO, bpm=112, titulo="¡PEDACITO A PEDACITO!", nombre="¡Pedacito a pedacito!",
+                     rotar=False),
 }
 
 
