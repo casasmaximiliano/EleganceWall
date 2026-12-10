@@ -1783,9 +1783,10 @@ class Painter:
             out[w] = (o["px"] - hw, top, o["px"] + hw, top + hh)
         return out
 
-    def cara(self, w):
-        """Caja de la cara de w en este cuadro (píxeles de la capa de personajes)."""
-        px, top, ww, hh = self.box[w]
+    def cara(self, w, cam=False):
+        """Caja de la cara de w en este cuadro (píxeles de la capa de personajes). cam=True: la caja sin el giro de las
+        acciones (al caerse, la cámara no corre detrás de la caja que gira)."""
+        px, top, ww, hh = self.box[w] if (not cam or w in self._inv) else (self.cbox.get(w) or self.box[w])
         key = w[2:] if w.startswith("G:") else w
         (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
         if w in self._inv:  # cabeza abajo: la cara está en la parte de abajo de la caja
@@ -1820,7 +1821,7 @@ class Painter:
     def _cam_ok(self, cx_, cy_, z_, speaking, caras=None):
         """¿Con este recorte ninguna cara queda cortada por el borde (y la del que habla, adentro)?"""
         W, H = self.W, self.H
-        caras = caras if caras is not None else {w: self.cara(w) for w in self.box}
+        caras = caras if caras is not None else {w: self.cara(w, cam=True) for w in self.box}
         if z_ <= 1.001:
             win = (0, 0, W, H)
         else:
@@ -1843,7 +1844,7 @@ class Painter:
         que ninguna cara quede cortada por el borde: cada una adentro con margen o del todo afuera, y la del que
         habla siempre adentro."""
         W, H = self.W, self.H
-        caras = {w: self.cara(w) for w in self.box}
+        caras = {w: self.cara(w, cam=True) for w in self.box}
         if not caras:
             return cx, cy, z
         sp_c = (caras[speaking][0] + caras[speaking][2]) / 2 if speaking in caras else None
@@ -2458,6 +2459,9 @@ class Painter:
             prev = st["off"]
             tgt = prev if self._cam_ok(*(bs + prev), speaking) else raw - bs
             off = prev + (tgt - prev) * a
+            # tope de velocidad dentro del plano: la corrección nunca da un tirón (máx. 0,25 % del ancho por cuadro)
+            lim = np.array([0.0025 * self.W, 0.0025 * self.H, 0.003])
+            off = prev + np.clip(off - prev, -lim, lim)
         self._cam_st = dict(key=key, fi=self._fi, off=off, base=bs)
         cx, cy, z = bs + off
         return float(cx), float(cy), float(max(1.0, z))
