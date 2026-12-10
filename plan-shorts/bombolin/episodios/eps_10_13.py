@@ -200,3 +200,19 @@ EPS_C.append(dict(
     sum_en="Toto splashes mud on Lula's rainbow painting and she gets SO angry… Can she calm down like a turtle?",
     thumb=dict(em="🖼", t1_es="¡GRRR!", t1_en="GRRR!", t2_es="¡ENOJADA!", t2_en="ANGRY!", chars=["LULA", "TOTO"]),
     shorts=[], s=S15))
+
+
+# Día 16 (11/12): «¡La figurita se voló!», historia larga y original (eps_16_nuevo.py); cierra el primer álbum
+from eps_16_nuevo import S16  # noqa: E402
+EPS_C.append(dict(
+    n=16, slug="la-figurita-se-volo", tes="¡La figurita se voló!", ten="The Sticker Flew Away!",
+    sticker="🎴", ces="¿Quién completa el álbum?", cen="Who will finish the album?",
+    les="cuando algo sale mal, respiro, pido ayuda y lo intento otra vez",
+    len="when something goes wrong, breathe, ask for help and try again",
+    dato_es="Probar otra vez después de equivocarse es como el cerebro aprende: cada intento lo hace más fuerte.",
+    dato_en="Trying again after a mistake is how the brain learns: every try makes it stronger.",
+    fuente="",
+    sum_es="¡El viento se lleva la última figurita del álbum de Bombolín! Cae en un hongo rojo, en Zumbi, en un globo azul y en un árbol verde… Bombolín quiere rendirse, pero con Abu Tortu aprende a respirar, pedir ayuda e intentarlo otra vez.",
+    sum_en="The wind blows away Bombolin's last sticker! Can he try again and finish the album?",
+    thumb=dict(em="🎴", t1_es="¡SE VOLÓ!", t1_en="IT FLEW!", t2_es="¡OTRA VEZ!", t2_en="AGAIN!", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S16))

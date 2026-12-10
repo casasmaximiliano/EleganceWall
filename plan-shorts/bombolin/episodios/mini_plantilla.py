@@ -52,7 +52,10 @@ def main():
     if alto:  # objeto grande del escenario (el árbol más alto que el personaje)
         T.place_prop(im, obj, W * 0.27, H - alto / 2 - 10, alto, tilt=0)
     else:
-        T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=-4)
+        if os.environ.get("MINI_VIENTO"):  # ráfaga de viento detrás del objeto (algo que se vuela)
+            T.place_prop(im, "wind", W * 0.12, H * 0.50, 330, tilt=0)
+        tilt = float(os.environ.get("MINI_OBJ_TILT", "-4"))
+        T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=tilt)
     spec = tuple(who.split(":")) if ":" in who else who  # «LULA:angry» = Lula enojada
     T.place_char(im, spec, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
     if words:

@@ -862,6 +862,100 @@ for _sc in ESCENAS_TORTUGA.values():
     for _e in _sc:
         lug13(_e[2])
 
+# ---- día 16: «¡Otra vez, otra vez!» (la figurita que se voló): rojo, amarillo, azul y verde; volver a intentar ----
+_HONGO16 = dict(sp="mushroom", em="•", mode="ground", at=(3.3, -1.9), alto=2.0)
+_ARBOL16 = dict(sp="tree", em="•", mode="ground", at=(-3.7, 0.3), alto=3.6)
+_FIG_PIPO = dict(sp="figurita", em="•", mode="on", who="PIPO", at=(0.6, 0.45), w=0.22)
+
+
+def _fig_sobre(x, y, alto, sp="figurita", size=0.075):
+    p = dict(obj=(x, y, alto))
+    return dict(sp=sp, em="•", mode="vuela", pts=[p, p], frm=0, frases=1, size=size, quieta=True)
+
+
+def _coro_otravez(grande=False):
+    chispa = [dict(mode="sparkle", who="PIPO")] if grande else []
+    return [
+        # «¡Otra vez, otra vez, lo intento otra vez!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), *[_ac(w, "saltar_alto") for w in
+                                                                     ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+        # «¡Si me caigo, me levanto: uno, dos y tres!»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO="derecha"), dict(_cam("izq"), grupo=True),
+                                 _ac("TOTO", "caer"), _ac("PIPO", "brazos_arriba")]),
+        # «Respiro, pido ayuda, ¡y lo vuelvo a hacer!»
+        ("meadow", "PIPO ABU", [_MU, *_pos(PIPO="frente", ABU="centro"), dict(_cam("izq"), grupo=True),
+                                _ac("PIPO", "estirarse"), _ac("ABU", "abrazar", hacia="PIPO")]),
+        # «¡Otra vez, otra vez, lo intento otra vez!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), *chispa,
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_OTRAVEZ = {
+    "Chorus": _coro_otravez(),
+    "Chorus#1": _coro_otravez(),
+    "Chorus#2": _coro_otravez(),
+    "Verse 1": [
+        # «Se voló mi figurita, ¡fiuuu, qué viento!»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO="frente"), dict(_cam("izq"), grupo=True),
+                            dict(sp="figurita", em="•", mode="vuela", frm=0, frases=1, size=0.075, demora=0.4,
+                                 pts=[dict(who="PIPO", dx=0.06, dy=0.06), (0.75, 0.3), (1.2, 0.12)]),
+                            _ac("PIPO", "senalar", hacia="cielo")]),
+        # «Cayó en algo rojo: ¡un hongo rojo!»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO=(1.0, -0.4)), dict(_cam("der"), grupo=True),
+                                 dict(_HONGO16, mostrar=True), _fig_sobre(3.3, -1.9, 2.0),
+                                 _ac("PIPO", "senalar", hacia="mushroom")]),
+        # «Salto, salto, salto… ¡ay, no llegué!»
+        ("meadow", "PIPO", [_MU, *_pos(PIPO=(2.0, -2.4)), dict(_cam("der"), grupo=True), dict(_HONGO16, mostrar=True),
+                            _fig_sobre(3.3, -1.9, 2.0), _ac("PIPO", "saltar_alto")]),
+        # «Amarillo, una flor… ¡allá se fue!»
+        ("meadow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI="centro", PIPO="frente"), dict(_cam("izq"), grupo=True),
+                                  dict(sp="flower_magic", em="•", mode="ground", at=(-2.4, -0.4), alto=2.2,
+                                       mostrar=True),
+                                  _ac("ZUMBI", "girar"), _ac("PIPO", "senalar", hacia="flower_magic")]),
+    ],
+    "Verse 2": [
+        # «Azul como el globito, sube, sube, ¡fiuuu!»
+        ("meadow", "PIPO LULA:happy", [_MU, *_pos(PIPO="frente", LULA="izquierda"), _cam("general"),
+                                       dict(sp="balloon_blue", em="•", mode="vuela", frm=0, frases=1, size=0.16,
+                                            pts=[(0.7, 0.55), (0.55, 0.3), (0.4, -0.15)]),
+                                       _ac("PIPO", "saltar_alto"), _ac("LULA", "senalar", hacia="cielo")]),
+        # «Verde como el árbol, ¡allá arriba está!»
+        ("meadow", "PIPO ZUMBI", [_MU, *_pos(PIPO="centro", ZUMBI="izquierda"), dict(_cam("izq"), grupo=True),
+                                  dict(_ARBOL16, mostrar=True), _fig_sobre(-3.7, 0.3, 3.3),
+                                  _ac("ZUMBI", "senalar", hacia="tree"), _ac("PIPO", "senalar", hacia="tree")]),
+        # «Toto, Lula, Zumbi, ¡vengan a ayudar!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), _ac("PIPO", "brazos_arriba"),
+                            _ac("TOTO", "saltar_alto"), _ac("LULA", "saltar_alto"), _ac("ZUMBI", "girar")]),
+        # «¡Juntos, juntos, la vamos a alcanzar!»
+        ("meadow", "PIPO TOTO LULA:happy", [_MU, *_pos(PIPO="centro", TOTO="frente", LULA="hongos"),
+                                            dict(_cam("izq"), grupo=True), dict(_ARBOL16, mostrar=True),
+                                            _fig_sobre(-3.7, 0.3, 3.3), _ac("LULA", "estirarse"),
+                                            _ac("TOTO", "abrazar", hacia="PIPO")]),
+    ],
+    "Bridge": [
+        # «¿Nos rendimos? ¡No!»
+        ("meadow", "PIPO TOTO ZUMBI", [_MU, *_pos(PIPO="centro", TOTO="derecha", ZUMBI="izquierda"), _cam("general"),
+                                       _ac("PIPO", "mirar_camara"), _ac("TOTO", "temblar")]),
+        # «¿Lo intentamos? ¡Sí!»
+        ("meadow", "PIPO TOTO ZUMBI", [_MU, *_pos(PIPO="centro", TOTO="derecha", ZUMBI="izquierda"), _cam("general"),
+                                       _ac("PIPO", "saltar_alto"), _ac("TOTO", "saltar_alto"),
+                                       _ac("ZUMBI", "saltar_alto")]),
+    ],
+    "Final Chorus": [
+        # «¡Otra vez, otra vez, lo intento, pido ayuda y lo vuelvo a hacer!»
+        ("meadow", "PIPO TOTO", [_MU, *_pos(PIPO="centro", TOTO="frente"), dict(_cam("izq"), grupo=True),
+                                 _FIG_PIPO, dict(mode="sparkle", who="PIPO"), _ac("PIPO", "brazos_arriba")]),
+        # «¡Otra vez, otra vez, lo intento otra vez!»
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), _FIG_PIPO, dict(mode="sparkle", who="PIPO"),
+                            dict(sp="confetti", em="•", mode="sky", x=0.5, y=0.2, size=0.3),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+    ],
+}
+for _sc in ESCENAS_OTRAVEZ.values():
+    for _e in _sc:
+        lug13(_e[2])
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -890,6 +984,9 @@ SONGS = {
     # día 14: arranca con el estribillo; la pelota pasa de mano en mano
     "turno": dict(escenas=ESCENAS_TURNO, bpm=112, titulo="¡TE TOCA A TI!", nombre="¡Te toca a ti!", rotar=False),
     "tortuga": dict(escenas=ESCENAS_TORTUGA, bpm=110, titulo="¡COMO LA TORTUGA!", nombre="¡Como la tortuga!",
+                    rotar=False),
+    # día 16: arranca con el estribillo; la figurita cae en algo de cada color
+    "otravez": dict(escenas=ESCENAS_OTRAVEZ, bpm=110, titulo="¡OTRA VEZ, OTRA VEZ!", nombre="¡Otra vez, otra vez!",
                     rotar=False),
 }
 

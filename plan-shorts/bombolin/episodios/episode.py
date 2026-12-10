@@ -1951,6 +1951,23 @@ class Painter:
             self.stage_front(frame, its, tt, fase=fase)
             self._hechos.update(id(it) for it in its if fase != "antes")
 
+    def _pt_vuela(self, p):
+        """Punto del camino de «vuela» en fracciones de la pantalla: (x, y); dict(who=...) = la cabeza de un
+        personaje; dict(obj=(x, y, alto)) = arriba de un objeto del piso del mundo 3D (sigue a la vista activa)."""
+        W, H = self.W, self.H
+        if not isinstance(p, dict):
+            return p
+        if "who" in p:
+            hx, hy = self.heads.get(p["who"], (W / 2, H / 2))
+            return (hx / W + p.get("dx", 0.0), hy / H + p.get("dy", 0.0))
+        if self.mcur is not None:
+            V, ox = self.mcur["V"], self.mcur["ox"]
+            fx, fy, alto = p["obj"]
+            u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy)), W, H, ox)
+            if z > 0.6:
+                return (u / W + p.get("dx", 0.0), (v - alto * V.ppu(z, W, H) * 0.92) / H + p.get("dy", -0.03))
+        return p.get("si_no", (0.5, 0.4))
+
     def stage_front(self, layer, items, tt, fase=None):
         """Lo que va delante o encima de los personajes: cama, bañera, cosas pegadas, moscas, burbujas.
         fase: None = todo; «antes» = solo los objetos «on» que van detrás del cuerpo; «despues» = los demás."""
@@ -2044,6 +2061,30 @@ class Painter:
                     self._put(layer, e, (int(px + dx * ww - e.width / 2), max(0, int(y))), zw)
                 else:
                     layer.alpha_composite(e, (int(px + dx * ww - e.width / 2), max(0, int(y))))
+            elif m == "vuela":  # objeto que cruza la pantalla por un camino (la figurita que se lleva el viento)
+                if fase == "antes":
+                    continue
+                evs = [e for e in self.events if e["seg"] == getattr(self, "_si", -1)]
+                a0 = it.get("frm", 0)
+                b0 = a0 + it.get("frases", 1) - 1
+                if a0 >= len(evs):
+                    continue
+                t0 = evs[a0]["t"] + it.get("demora", 0.0)
+                t1 = evs[b0 + 1]["t"] if b0 + 1 < len(evs) else evs[-1]["t"] + len(evs[-1]["a"]) / SR
+                u = min(1.0, max(0.0, (tt - t0) / max(0.4, t1 - t0)))
+                pts = [self._pt_vuela(p_) for p_ in it["pts"]]
+                q = u * (len(pts) - 1)
+                k = min(int(q), len(pts) - 2)
+                f = q - k
+                f = f * f * (3 - 2 * f)
+                x = (pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f) * W
+                y = (pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f) * H
+                mov = 1.0 if u < 1.0 else (0.0 if it.get("quieta") else 0.25)  # al llegar: temblor suave (o quieta)
+                x += mov * 0.012 * W * math.sin(tt * 6.3)
+                y += mov * 0.018 * H * math.sin(tt * 4.7)
+                e = prop_img(it["sp"], h=max(16, int(it.get("size", 0.12) * H)))
+                e = e.rotate(mov * 22 * math.sin(tt * 3.9), Image.BICUBIC, expand=True)
+                layer.alpha_composite(e, (int(x - e.width / 2), max(0, int(y - e.height / 2))))
             elif m == "orbit":
                 if fase == "antes":
                     continue
@@ -2194,7 +2235,8 @@ class Painter:
         d = ImageDraw.Draw(frame, "RGBA")
         land = W > H
         bx0, by0, bx1, by1 = (0.37 * W, 0.08 * H, 0.97 * W, 0.80 * H) if land else (0.05 * W, 0.12 * H, 0.95 * W, 0.50 * H)
-        d.rounded_rectangle([bx0, by0, bx1, by1], 30, fill=(150, 90, 60))
+        tapa = (150, 90, 60) if (self.ep["n"] - 1) // 16 == 0 else (60, 110, 200)  # álbum 2: tapa azul
+        d.rounded_rectangle([bx0, by0, bx1, by1], 30, fill=tapa)
         mid = (bx0 + bx1) / 2
         d.rounded_rectangle([bx0 + 20, by0 + 20, mid - 6, by1 - 20], 18, fill=(255, 250, 235))
         d.rounded_rectangle([mid + 6, by0 + 20, bx1 - 20, by1 - 20], 18, fill=(255, 250, 235))
@@ -2252,6 +2294,18 @@ class Painter:
                 frame.paste(g, (int(px - rr), int(py - rr)), g)
             e = emoji(EPISODES[self.ep["n"]]["sticker"], int(sz))
             frame.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
+        if self.ep["n"] % 16 == 0 and st > 3.2:  # ¡álbum completo! confeti y cartel
+            rng = np.random.default_rng(16)
+            cols = [(255, 95, 95), (255, 200, 60), (90, 200, 120), (90, 160, 255), (190, 120, 240)]
+            for i in range(90):
+                x0, sp_, ph = rng.uniform(0, W), rng.uniform(0.15, 0.35), rng.uniform(0, 1)
+                yy = ((st - 3.2) * sp_ + ph) % 1.0 * H * 1.1 - 0.05 * H
+                xx = x0 + 0.02 * W * math.sin(st * 2 + i)
+                r_ = 0.006 * H
+                d.rectangle([xx - r_, yy - r_ * 0.6, xx + r_, yy + r_ * 0.6], fill=cols[i % 5] + (235,))
+            pul = 1 + 0.04 * math.sin(st * 5)
+            self.text(d, int((bx0 + bx1) / 2), int(by0 + (by1 - by0) * 0.5), "¡ÁLBUM COMPLETO!",
+                      int((0.085 if land else 0.05) * H * pul), (255, 214, 60), sw=9)
         if any(ev["text"].startswith(TXT[self.lang]["learned"][:10]) and ev["t"] <= self.now < ev["t"] + len(ev["a"]) / SR
                for ev in self.events):
             self.text(d, W // 2 if not land else int(0.62 * W), int(0.90 * H) if land else int(0.07 * H),

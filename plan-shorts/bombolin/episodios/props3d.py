@@ -11,7 +11,7 @@ EMOJI3D = {
     "🪰": ("prop", "fly"), "🫧": ("prop", "bubble"), "🧴": ("prop", "lotion"), "🪮": ("prop", "comb"),
     "🟤": ("prop", "mudball"), "🪁": ("prop", "kite"), "☂️": ("prop", "umbrella"), "☂": ("prop", "umbrella"),
     "🌧️": ("prop", "raincloud"), "🌧": ("prop", "raincloud"), "🔦": ("prop", "flashlight"), "🧸": ("prop", "teddy"),
-    "📖": ("prop", "book"), "📚": ("prop", "book"), "🌈": ("prop", "rainbow"),
+    "📖": ("prop", "book"), "🎴": ("prop", "figurita"), "📚": ("prop", "book"), "🌈": ("prop", "rainbow"),
     # carrera y otros (objetos3.py)
     "🏁": ("prop", "flag"), "🥇": ("prop", "medal"), "🏅": ("prop", "medal"), "🏆": ("prop", "trophy"),
     "👟": ("prop", "sneakers"), "🍌": ("prop", "banana"), "🌸": ("prop", "flower_big"), "🌼": ("prop", "flower_big"),
