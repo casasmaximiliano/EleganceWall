@@ -183,20 +183,20 @@ def cejas(x, y, z, r):
     """Una ceja de tinta sobre el ojo según EMO."""
     ink = mat("brow", (55, 40, 45), 0.6)
     if EMO == "sorpresa":  # arco alto y redondo
-        t = torus((x, y - r * 0.55, z + r * 1.55), r * 0.62, r * 0.1, ink, rot=(math.radians(90), 0, 0), name="brow",
+        t = torus((x, y - r * 0.55, z + r * 1.45), r * 0.62, r * 0.13, ink, rot=(math.radians(90), 0, 0), name="brow",
                   arc=(0, 0, 1))
         return [t]
     if EMO == "triste":  # recta, inclinada: el extremo de adentro más alto
         hacia_adentro = 1 if x < FACE_CX else -1
         c = cyl((x + hacia_adentro * r * 0.1, y - r * 0.6, z + r * 1.3), r * 0.11, r * 1.15, ink,
-                rot=(0, math.radians(90 + hacia_adentro * 22), 0), name="brow")
+                rot=(0, math.radians(90 - hacia_adentro * 24), 0), name="brow")
         return [c]
     return []
 
 
 def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
     if EMO == "sorpresa":  # boca en O (chica cerrada, grande al hablar)
-        k = 1.0 if open_ else 0.62
+        k = 1.2 if open_ else 0.7
         m1 = sphere((x, y, z - w * 0.15), (w * 0.3 * k, w * 0.2, w * 0.4 * k), mat("mouth", (95, 20, 40), 0.7),
                     name="mouth")
         sphere((x, y - w * 0.12, z - w * (0.15 + 0.26 * k)), (w * 0.2 * k, w * 0.1, w * 0.1 * k),
