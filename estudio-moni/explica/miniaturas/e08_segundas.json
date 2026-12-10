@@ -1,0 +1,8 @@
+{
+ "A": {
+  "html": "<div class=\"obj\" style=\"left:430px;top:400px;font-size:200px;transform:rotate(-10deg)\">🔋</div><img class=\"who\" src=\"../poses/peso_shock.png\" style=\"left:620px;top:40px;width:700px\"><div class=\"obj\" style=\"left:1080px;top:440px;font-size:180px;transform:rotate(12deg)\">💊</div><div class=\"ban\">LA <b>MISMA</b></div><div class=\"big\" style=\"top:200px;font-size:180px\">FÁBRICA</div><div class=\"sub\" style=\"top:420px\">otra etiqueta</div>"
+ },
+ "B": {
+  "html": "<img class=\"who\" src=\"../poses/peso_shock.png\" style=\"left:640px;top:40px;width:700px\"><div class=\"obj\" style=\"left:1080px;top:470px;font-size:170px;transform:rotate(10deg)\">🛒</div><div class=\"ban\">POR <b>AÑO</b></div><div class=\"big\" style=\"top:200px;font-size:200px\">$1.167</div><div class=\"sub\" style=\"top:440px\">por el logo</div>"
+ }
+}
