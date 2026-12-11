@@ -57,6 +57,21 @@ PIEZAS = {
          ("Chase B", ["marimba hook", "bouncy bass", "soft snare"], 18000),
          ("Chase A again", ["xylophone", "pizzicato", "claps"], 18000),
          ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
+    # Navidad (día 19 en adelante): cascabeles de trineo, celesta y pizzicato (alegre, de dibujo, sin villancico conocido)
+    "navidad": dict(bpm=108, plan=plan(
+        ["cozy christmas cartoon", "sleigh bells", "celesta", "glockenspiel", "pizzicato strings", "soft brushed snare",
+         "warm and twinkly", "playful winter wonderland", "gentle background", "original melody"], 108,
+        [("Theme A", ["celesta melody", "sleigh bells", "pizzicato bass"], 20000),
+         ("Theme B", ["glockenspiel answer", "pizzicato strings", "soft brushed snare"], 20000),
+         ("Theme A again", ["celesta and bells", "pizzicato", "sleigh bells"], 20000),
+         ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
+    "navidad_accion": dict(bpm=126, plan=plan(
+        ["playful christmas cartoon chase", "fast sleigh bells", "xylophone", "pizzicato strings", "glockenspiel",
+         "light claps", "bouncy and funny", "snowy adventure", "energetic but gentle", "original melody"], 126,
+        [("Chase A", ["fast pizzicato", "xylophone runs", "sleigh bells"], 18000),
+         ("Chase B", ["glockenspiel hook", "bouncy bass", "light claps"], 18000),
+         ("Chase A again", ["pizzicato", "xylophone", "sleigh bells"], 18000),
+         ("Bridge back", ["same groove as start", "no ending", "no fade"], 6000)])),
 }
 
 

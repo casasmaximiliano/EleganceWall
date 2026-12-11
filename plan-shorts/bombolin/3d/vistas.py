@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room cuarto_noche bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
+Temas: room cuarto_noche cuarto_navidad pueblo_navidad bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -974,6 +974,103 @@ TEMAS["snow"] = dict(
 )
 for _k in ("arriba_loma", "mitad_loma", "abajo_loma", "detras_monton"):
     TEMAS["snow"]["lugares_z"][_k] = round(loma_z(*TEMAS["snow"]["lugares"][_k]), 3)
+# ---- Navidad (11/12): el cuarto de Bombolín decorado y el pueblo navideño ----
+ARBOL_CUARTO = (0.3, 6.95, 0.92)  # x, y, escala del árbol del cuarto (radio de abajo 2,0 × escala)
+
+
+def cuarto_navidad_build():
+    """El cuarto de Bombolín de día, decorado para Navidad: árbol con lucecitas, bolas y estrella en el centro del
+    fondo (entre el dibujito y la ventana), regalos debajo, guirnaldas de lucecitas en la pared y nieve que se ve
+    por la ventana (sin las nubes)."""
+    S.room(False)
+    room_extra()
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
+                o.material_slots[0].material.name.startswith(("wcloud", "glass")):
+            bpy.data.objects.remove(o, do_unlink=True)
+    WX = 3.2  # ventana: cielo de invierno con copos
+    cube((WX, 8.6, 4.3), (1.65, 0.12, 1.28), mat("glassw", (150, 190, 240), 0.2, emis=0.3))
+    rnd = __import__("random").Random(7)
+    for _ in range(26):
+        S.disc((WX + rnd.uniform(-1.5, 1.5), 8.52, 4.3 + rnd.uniform(-1.15, 1.15)), rnd.uniform(0.03, 0.07),
+               mat("wflake", (255, 255, 255), 0.6, emis=0.8), 0.01)
+    cube((WX, 8.45, 3.08), (1.62, 0.1, 0.1), mat("wsnow", (250, 252, 255), 0.6), 0.04)  # nieve en el marco
+    x, y, sc = ARBOL_CUARTO
+    S.xmas_tree(x, y, sc)
+    for (px, py, w, d, h, col, rib, rz) in [(x - 1.5, y - 1.6, 0.6, 0.55, 0.5, (235, 60, 80), (255, 215, 70), 0.3),
+                                            (x - 0.55, y - 1.95, 0.45, 0.45, 0.36, (70, 150, 240), (255, 255, 255), -0.2),
+                                            (x + 0.65, y - 1.85, 0.65, 0.6, 0.55, (255, 200, 60), (235, 60, 80), 0.1),
+                                            (x + 1.6, y - 1.35, 0.42, 0.42, 0.4, (140, 210, 120), (235, 60, 80), 0.6),
+                                            (x + 0.05, y - 2.5, 0.36, 0.36, 0.3, (200, 120, 240), (255, 255, 255), -0.4)]:
+        S.present(px, py, w, d, h, col, rib, rz)
+    LC = [(255, 80, 80), (255, 215, 70), (90, 180, 255), (120, 230, 120), (255, 130, 220)]
+    pts = [(-10.6, 8.6, 6.9), (-6.2, 8.6, 6.9), (-1.8, 8.6, 6.9), (1.1, 8.6, 6.9), (5.6, 8.6, 6.9), (10.6, 8.6, 6.9)]
+    for a, b in zip(pts, pts[1:]):
+        S.light_string(a, b, 0.55, 12, LC)
+    for zz in (6.3, 3.0):  # guirnaldas también en las paredes de los costados
+        S.light_string((-10.8, -2.0, zz), (-10.8, 7.5, zz), 0.5, 14, LC)
+    S.point((x, y - 2.5, 2.2), 180, (255, 210, 150), 1.2, shadow=False)
+
+
+def pueblo_extra():
+    """El pueblo navideño para el mundo 3D: saca el muñeco ya armado (lo arma la historia) y los copos fijos (el
+    motor los anima), baja el relieve del piso (los pies van a z = 0) y agrega piso grande, pinos y montones a los
+    costados para las vistas izq y der."""
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or not o.material_slots or not o.material_slots[0].material:
+            continue
+        n, (x, y, z) = o.material_slots[0].material.name, o.location
+        if math.hypot(x - 6.0, y - 6.6) < 1.5 and z < 3.6 and not n.startswith(("lamp", "polegold")):
+            bpy.data.objects.remove(o, do_unlink=True)
+        elif n.startswith("flake"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    for o in bpy.data.objects:
+        for md in getattr(o, "modifiers", []):
+            if md.type == "DISPLACE" and md.strength > 0.3:
+                md.strength = 0.12
+    W = mat("snowg", (232, 238, 255), 0.65)
+    cyl((0, 0, -0.4), 160, 0.5, W, v=96)
+    for (x, y, sc, gc) in [(-17, 3, 1.3, (40, 135, 100)), (-21, 11, 1.5, (45, 140, 95)), (-16, -5, 1.1, (50, 145, 100)),
+                           (17, 1, 1.2, (40, 135, 100)), (21, 9, 1.5, (45, 140, 95)), (16, -6, 1.1, (50, 145, 100)),
+                           (-26, -2, 1.4, (40, 130, 105)), (26, -1, 1.4, (45, 140, 100))]:
+        S.snowy_pine(x, y, sc, gc, (235, 240, 255))
+    S.snow_piles([(-13.5, -2, 1.2), (13.5, -1.5, 1.1)], mat("snowpile", (240, 244, 255), 0.6))
+
+
+TEMAS["cuarto_navidad"] = dict(
+    TEMAS["room"], build=cuarto_navidad_build, sun="room",
+    obstaculos=TEMAS["room"]["obstaculos"] + [dict(c=[ARBOL_CUARTO[0], ARBOL_CUARTO[1]], r=1.95, nombre="árbol de Navidad"),
+                                             dict(rect=[-1.6, 4.2, 2.3, 5.8], nombre="regalos", alto=0.55)],
+    lugares=dict(TEMAS["room"]["lugares"], arbol=(0.3, 3.5), regalos=(0.3, 3.5), junto_arbol_izq=(-2.0, 4.6),
+                 junto_arbol_der=(3.0, 5.0), fondo=(0.3, 3.5), ventana=(3.6, 7.6)),
+)
+TEMAS["pueblo_navidad"] = dict(
+    build=lambda: (S.xmas(False), pueblo_extra()), sun="xmas", near=0.1, far=120.0, armar_una_vez=True,
+    vistas={
+        "general": GENERAL,
+        # el árbol gigante con los regalos
+        "izq": dict(loc=(3.5, -8.0, 2.4), target=(-6.5, 6.0, 2.2), lens=32),
+        # el farolito, las casitas de la derecha y el camino
+        "der": dict(loc=(-4.0, -8.5, 2.4), target=(8.0, 6.5, 1.6), lens=32),
+        # el árbol de cerca (para el gancho y los primeros planos junto al árbol)
+        "detalle": dict(loc=(-1.4, -1.2, 2.0), target=(-5.6, 6.0, 2.0), lens=28),
+        # la calle del pueblo hacia las casitas
+        "aldea": dict(loc=(0.5, -2.5, 2.0), target=(0.0, 14.0, 2.6), lens=30),
+    },
+    caminable=R((-12, -6), (12, -6), (12, 8.4), (-12, 8.4)),
+    obstaculos=[dict(c=[-5.6, 6.0], r=2.15, nombre="árbol de Navidad"),
+                dict(rect=[-7.9, 3.6, -3.3, 5.5], nombre="regalos", alto=0.45),
+                dict(rect=[6.0, 3.3, 7.5, 4.7], nombre="regalos", alto=0.35),
+                dict(c=[8.4, 6.8], r=0.35, nombre="farol"),
+                dict(c=[-3.0, 3.2], r=0.3, nombre="bastón"), dict(c=[3.2, 3.6], r=0.3, nombre="bastón"),
+                dict(c=[-2.6, 7.6], r=0.3, nombre="bastón"), dict(c=[2.6, 8.0], r=0.3, nombre="bastón"),
+                dict(c=[-8.8, 2.0], r=1.3, nombre="montón", alto=0.6), dict(c=[8.8, 1.8], r=1.2, nombre="montón", alto=0.55),
+                dict(c=[-10.5, 6.5], r=1.4, nombre="montón", alto=0.7), dict(c=[10.8, 6.5], r=1.3, nombre="montón", alto=0.6)]
+               + [dict(c=[px, py], r=0.3, nombre="poste") for (px, py) in [(-11.5, 8.5), (-6.5, 9.2), (0.0, 9.6), (6.5, 9.2), (11.5, 8.5)]],
+    lugares={"centro": (0, 1.5), "frente": (0, -2.6), "izquierda": (-3.6, 0.6), "derecha": (3.8, 0.6),
+             "arbol": (-3.4, 2.4), "regalos": (-4.6, 2.6), "muneco": (5.6, 5.8), "farol": (7.4, 5.4),
+             "camino": (0.0, 6.0), "fondo": (0.0, 7.6), "junto_baston": (-1.8, 3.4), "plaza": (1.2, 3.8)},
+)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).

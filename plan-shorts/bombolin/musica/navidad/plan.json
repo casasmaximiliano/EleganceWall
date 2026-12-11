@@ -1,0 +1,93 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "cozy christmas cartoon",
+   "sleigh bells",
+   "celesta",
+   "glockenspiel",
+   "pizzicato strings",
+   "soft brushed snare",
+   "warm and twinkly",
+   "playful winter wonderland",
+   "gentle background",
+   "original melody",
+   "instrumental only",
+   "no vocals",
+   "108 bpm",
+   "major key",
+   "loopable background music",
+   "preschool cartoon underscore"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "voice",
+   "singing",
+   "choir",
+   "humming",
+   "lyrics",
+   "spoken word",
+   "dark",
+   "sad",
+   "aggressive",
+   "distorted",
+   "heavy bass",
+   "loud drums",
+   "sleepy drone",
+   "reverb wash"
+  ],
+  "sections": [
+   {
+    "section_name": "Theme A",
+    "positive_local_styles": [
+     "celesta melody",
+     "sleigh bells",
+     "pizzicato bass"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Theme B",
+    "positive_local_styles": [
+     "glockenspiel answer",
+     "pizzicato strings",
+     "soft brushed snare"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Theme A again",
+    "positive_local_styles": [
+     "celesta and bells",
+     "pizzicato",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 20000,
+    "lines": []
+   },
+   {
+    "section_name": "Bridge back",
+    "positive_local_styles": [
+     "same groove as start",
+     "no ending",
+     "no fade"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 6000,
+    "lines": []
+   }
+  ]
+ }
+}

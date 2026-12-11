@@ -232,3 +232,19 @@ EPS_C.append(dict(
     sum_en="Toto's ball breaks Grandma Tortu's favorite vase! Will he tell the truth and fix it with his friends?",
     thumb=dict(em="🏺", t1_es="¡CRASH!", t1_en="CRASH!", t2_es="¡UY, UY, UY!", t2_en="OOPS!", chars=["TOTO", "ABU"]),
     shorts=[], s=S17))
+
+
+# Día 19 (lunes 14/12): «¡El muñeco de nieve se movió!» (navideño, en la nieve y el pueblo de la Navidad)
+from eps_19_nuevo import S19  # noqa: E402
+EPS_C.append(dict(
+    n=19, slug="el-muneco-de-nieve-se-movio", tes="¡El muñeco de nieve se movió!", ten="The Snowman Moved!",
+    sticker="⛄", ces="¿Está vivo?", cen="Is it alive?",
+    les="cuando doy algo con cariño, el corazón se pone calentito",
+    len="when I give something with love, my heart feels warm",
+    dato_es="Para armar un muñeco de nieve se usa nieve húmeda: se pega mejor y la bola crece al rodar.",
+    dato_en="Wet snow is best for snowmen: it sticks together and the ball grows as it rolls.",
+    fuente="",
+    sum_es="¡Bombolín y sus amigos arman un muñeco de nieve bola por bola! Pero la cabeza rueda sola hasta el lago, el muñeco cambia de lugar y mueve el bracito… Toto le regala su bufanda favorita. ¿El muñeco está vivo?",
+    sum_en="Bombolin and friends build a snowman, but strange things happen… Is it alive?",
+    thumb=dict(em="⛄", t1_es="¡SE MOVIÓ!", t1_en="IT MOVED!", t2_es="¿ESTÁ VIVO?", t2_en="ALIVE?", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S19))

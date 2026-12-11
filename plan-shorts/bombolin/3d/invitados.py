@@ -1614,6 +1614,39 @@ def reno(o):
     return sc
 
 
+
+def copito(o):
+    """Copito, el muñeco de nieve que cobra vida (día 19): IGUAL al muñeco armado (snow_b6 de objetos19.py: tres
+    bolas, bufanda roja a rayas, gorro azul con pompón amarillo, botones y nariz de zanahoria) pero con ojos
+    grandes de dibujo animado, boca que habla y bracitos saludando."""
+    sc = setup()
+    from objetos19 import _bufanda, _gorro, _nariz, _base, COAL
+    Sn = mat("snowman6", (245, 250, 255), 0.55)
+    Co = mat("coal6", COAL, 0.6)
+    sphere((0, 0, 0.57), (0.6, 0.6, 0.58), Sn, seg=64)
+    sphere((0, 0, 1.4), (0.45, 0.45, 0.42), Sn, seg=64)
+    _base()
+    hc, hr = (0, 0, 2.05), (0.33, 0.33, 0.32)
+    sphere(hc, hr, Sn, seg=64, name="head")
+    eyes(hc, hr, 0.12, 2.13, 0.085, (60, 120, 220), Sn)
+    put_mouth(hc, hr, 1.9 if o else 1.93, 0.2 if o else 0.12, o, tooth=False)
+    cheeks(hc, hr, 0.22, 1.99)
+    _nariz(2.04, surf_y(hc, hr, 0, 2.04) + 0.02, 0.34)
+    for z, yy in [(1.5, -0.44), (1.3, -0.45), (1.1, -0.41)]:
+        sphere((0, yy, z), (0.055, 0.03, 0.055), Co, name="button")
+    _bufanda()
+    _gorro()
+    # bracitos de rama saludando (el derecho bien arriba)
+    Bw = mat("branch6", (120, 80, 50), 0.8)
+    for s_, up in ((-1, 0.1), (1, 0.45)):
+        p0 = (s_ * 0.4, -0.02, 1.45)
+        p1 = (s_ * 0.8, -0.05, 1.65 + up)
+        tube(p0, p1, 0.035, 0.03, Bw, name="arm")
+        tube(p1, (s_ * 0.95, -0.05, 1.85 + up), 0.022, 0.016, Bw, name="finger")
+        tube(p1, (s_ * 1.0, -0.05, 1.68 + up), 0.022, 0.016, Bw, name="finger")
+    frame(sc)
+    return sc
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1624,7 +1657,7 @@ ANIMALS = {
     "Tricerátops": triceratops, "Flamenco": flamenco, "Hormiga": hormiga, "Perezoso": perezoso, "Tortuga": tortuga,
     "Abeja": abeja, "Mariposa": mariposa,
     "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
-    "Reno": reno, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
+    "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
 }
 
 

@@ -1,0 +1,93 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "playful christmas cartoon chase",
+   "fast sleigh bells",
+   "xylophone",
+   "pizzicato strings",
+   "glockenspiel",
+   "light claps",
+   "bouncy and funny",
+   "snowy adventure",
+   "energetic but gentle",
+   "original melody",
+   "instrumental only",
+   "no vocals",
+   "126 bpm",
+   "major key",
+   "loopable background music",
+   "preschool cartoon underscore"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "voice",
+   "singing",
+   "choir",
+   "humming",
+   "lyrics",
+   "spoken word",
+   "dark",
+   "sad",
+   "aggressive",
+   "distorted",
+   "heavy bass",
+   "loud drums",
+   "sleepy drone",
+   "reverb wash"
+  ],
+  "sections": [
+   {
+    "section_name": "Chase A",
+    "positive_local_styles": [
+     "fast pizzicato",
+     "xylophone runs",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Chase B",
+    "positive_local_styles": [
+     "glockenspiel hook",
+     "bouncy bass",
+     "light claps"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Chase A again",
+    "positive_local_styles": [
+     "pizzicato",
+     "xylophone",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 18000,
+    "lines": []
+   },
+   {
+    "section_name": "Bridge back",
+    "positive_local_styles": [
+     "same groove as start",
+     "no ending",
+     "no fade"
+    ],
+    "negative_local_styles": [
+     "vocals"
+    ],
+    "duration_ms": 6000,
+    "lines": []
+   }
+  ]
+ }
+}

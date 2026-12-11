@@ -1,0 +1,150 @@
+{
+ "mecanica": "acumulativa: cada estrofa suma una parte del muñeco con su gesto (empujar, arriba, ¡pop!, ¡pom, pom!, abrazo); el estribillo tiembla de frío (¡brrr!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "Latin merengue for kids",
+   "sleigh bells",
+   "accordion",
+   "güira",
+   "hand claps",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the onomatopoeias",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "124 bpm",
+   "major key",
+   "festive"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "lullaby",
+   "sleepy",
+   "slow ballad",
+   "instrumental intro"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Bola, bola, bolita,",
+     "ruedo la nieve blanquita!",
+     "¡Brrr, qué frío, qué frío!",
+     "¡Muñeco de nieve, amigo mío!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "Empujo la bola grande,",
+     "¡empuja tú también, dale!",
+     "Encima va la mediana,",
+     "¡arriba, arriba, con ganas!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Bola, bola, bolita,",
+     "ruedo la nieve blanquita!",
+     "¡Brrr, qué frío, qué frío!",
+     "¡Muñeco de nieve, amigo mío!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "La cabeza, redondita,",
+     "¡con dos ojos de piedrita!",
+     "Nariz de zanahoria: ¡pop!",
+     "¡Tres botones: pom, pom, pom!"
+    ]
+   },
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Bola, bola, bolita,",
+     "ruedo la nieve blanquita!",
+     "¡Brrr, qué frío, qué frío!",
+     "¡Muñeco de nieve, amigo mío!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "tender",
+     "warm"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "Tiene frío, pobrecito,",
+     "¡te doy mi bufanda, amiguito!",
+     "Dar es lindo, ¿sabes qué?",
+     "¡Da calorcito, ya lo ves!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids shout the answers"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10000,
+    "lines": [
+     "¿Qué le falta? ¡El sombrero!",
+     "¿Y qué más? ¡Un abrazo sincero!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big final chorus",
+     "everyone sings",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 14500,
+    "lines": [
+     "¡Bola, bola, bolita,",
+     "ruedo la nieve blanquita!",
+     "¡Brrr, qué frío, qué frío!",
+     "¡Muñeco de nieve, amigo mío!"
+    ]
+   }
+  ]
+ }
+}
