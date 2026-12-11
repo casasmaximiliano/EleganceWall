@@ -248,11 +248,37 @@ def use_eleven():
     return os.environ.get("BOMBOLIN_VOZ") == "elevenlabs" and LANG == "es" and os.path.exists(ELEVEN_VOICES_FILE)
 
 
+# Emoción en la voz (11/12): eleven_v3 entiende marcas entre corchetes. Se elige una por frase según lo que dice
+# (la primera regla que coincide). Solo con BOMBOLIN_EMOCION=1, para no volver a pedir las voces de días viejos.
+_EMO_V3 = [
+    (r"\b(ja|je|ji)(,? ?(ja|je|ji)){1,}\b|jaj|jij", "[giggles]"),
+    (r"\bs+h{2,}\b|secreto|bajito|despacito|en voz baja", "[whispers]"),
+    (r"\b(buaa+|snif|lo siento|triste|perd[ií]|no puedo|no me sale|extraño)\b", "[sad]"),
+    (r"\b(miedo|asusta|tengo frío|tiemblo)\b", "[nervous]"),
+    (r"no es justo|enojad|\bgr{2,}\b|¡es m[ií]a!|¡es m[ií]o!", "[frustrated]"),
+    (r"¡(ay|oh|uy),? no|¡(uy|oh|guau|wow|mira|miren)!|¿qu[ée]\?!?|¡crash", "[surprised]"),
+    (r"¡(s[ií]|bravo|hurra|yupi|lo logr\w+|lo hicimos|qué bien|genial|bien)!", "[excited]"),
+]
+_EMO_V3 = [(re.compile(rx, re.I), tag) for rx, tag in _EMO_V3]
+
+
+def emo_v3(text):
+    """La frase con su marca de emoción adelante (o igual, si no hay ninguna)."""
+    if os.environ.get("BOMBOLIN_EMOCION") != "1" or text.lstrip().startswith("["):
+        return text
+    for rx, tag in _EMO_V3:
+        if rx.search(text):
+            return f"{tag} {text}"
+    return text
+
+
 def tts_eleven(key, text, cache, echo=False):
     import json as _json
     cfg = _json.load(open(ELEVEN_VOICES_FILE))
     vid = cfg["voices"].get(key) or cfg["voices"]["GM"]
     model = cfg.get("model", "eleven_multilingual_v2")
+    if model == "eleven_v3":
+        text = emo_v3(text)
     h = hashlib.md5(f"ELEVEN|{vid}|{model}|{text}|{echo}|e1".encode()).hexdigest()
     out = os.path.join(cache, h + ".wav")
     if not os.path.exists(out):
