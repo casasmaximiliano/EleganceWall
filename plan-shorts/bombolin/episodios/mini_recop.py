@@ -1,6 +1,6 @@
 """Miniatura de la recopilación semanal (6/12): la plantilla del canal (fondo 3D, sin texto, sello «N MIN»)
 con varios protagonistas de la semana juntos, para que se lea «muchas aventuras».
-Uso: python3 mini_recop.py SALIDA.jpg FONDO.png MINUTOS"""
+Uso: python3 mini_recop.py SALIDA.jpg FONDO.png MINUTOS [SEMANA]  (SEMANA 2 = días 12 a 17)"""
 import os
 import sys
 
@@ -29,10 +29,18 @@ def main():
     f = f.crop(((f.width - W) // 2, (f.height - H) // 2, (f.width - W) // 2 + W, (f.height - H) // 2 + H))
     im = ImageEnhance.Color(f.filter(ImageFilter.GaussianBlur(3))).enhance(1.3).convert("RGBA")
     T._glow(im, W * 0.55, H * 0.5, H * 0.45, alpha=90)
-    T.place_prop(im, "🦌", W * 0.17, H * 0.58, 520, tilt=-4)      # Ramito
-    T.place_char(im, "TOTO", W * 0.84, H * 0.62, T.FACE_H["TOTO"] * H * 0.62, tilt=8)
-    T.place_char(im, "PIPO", W * 0.50, H * 0.45, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
-    T.place_prop(im, "🐧", W * 0.33, H * 0.80, 300, tilt=6)       # pingüino
+    if len(sys.argv) > 4 and sys.argv[4] == "2":  # semana 2: ordenar, esperar, compartir, enojo, figurita, jarrón
+        T.place_prop(im, "flower_magic", W * 0.10, H * 0.55, 430, tilt=-3)
+        T.place_char(im, ("LULA", "angry"), W * 0.24, H * 0.30, T.FACE_H["LULA"] * H * 0.55, tilt=-6)
+        T.place_char(im, "TOTO", W * 0.80, H * 0.60, T.FACE_H["TOTO"] * H * 0.62, tilt=8)
+        T.place_prop(im, "vase_fixed", W * 0.69, H * 0.80, 300, tilt=-4)
+        T.place_char(im, "PIPO", W * 0.50, H * 0.45, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
+        T.place_prop(im, "ball", W * 0.32, H * 0.82, 250, tilt=6)
+    else:
+        T.place_prop(im, "🦌", W * 0.17, H * 0.58, 520, tilt=-4)      # Ramito
+        T.place_char(im, "TOTO", W * 0.84, H * 0.62, T.FACE_H["TOTO"] * H * 0.62, tilt=8)
+        T.place_char(im, "PIPO", W * 0.50, H * 0.45, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
+        T.place_prop(im, "🐧", W * 0.33, H * 0.80, 300, tilt=6)       # pingüino
     logo = Image.open(os.path.join(os.path.dirname(__file__), "..", "branding", "logo_1080.png")).convert("RGBA")
     logo.thumbnail((170, 170))
     im.alpha_composite(logo, (W - logo.width - 20, H - logo.height - 16))
