@@ -830,6 +830,7 @@ class Painter:
             evs = [dict(t=e["t"], dur=len(e["a"]) / SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
             cfg = dict(s["mundo"], accion=[it for it in (s.get("stage") or []) if it.get("mode") == "accion"])
             esc = MW.Escena(s["theme"], cfg, items, evs, s["t0"], W, H, label=str(s.get("key", si)))
+            esc.desde_inicio = bool(s.get("plano_desde_inicio"))  # el plano de la 1.ª frase rige desde el cuadro 0
             if esc.ok:
                 self.mundo[si] = esc
 
@@ -1505,7 +1506,8 @@ class Painter:
         if not hasattr(self, "_evs_cache"):
             self._evs_cache = {}
         if si not in self._evs_cache:
-            self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR) for e in self.events if e["seg"] == si]
+            self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR, words=e.get("words")) for e in self.events
+                                   if e["seg"] == si]
         return self._evs_cache[si]
 
     def _frases_de(self, si):

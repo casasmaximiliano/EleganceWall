@@ -27,6 +27,12 @@ abrazar). Tipos:
 - "caer":         tropieza, cae de costado, se aplasta al tocar el piso (con estrellitas), rebota y se levanta.
 - "saltar_alto":  salto grande: se agacha, se estira en el aire y se aplasta al caer.
 - "mirar_camara": mira al espectador (pupilas al frente, cabeza derecha) y la cámara va a primer plano suyo.
+- "saltitos":     saltitos cortos al compás (¡pum, pum, pum!, ¡tip, tap!), con aplastamiento al caer.
+- "aplaudir":     brazos que van y vienen al compás con un rebote chiquito (¡plas, plas!).
+- "balancearse":  se mece de un lado al otro al compás (despacito, canción de cuna).
+
+palabra=n (opcional): la acción empieza en la palabra n de la frase frm (0 = la primera), con los tiempos de cada
+palabra (las canciones los tienen por la alineación); sin tiempos, empieza con la frase.
 
 Este módulo solo calcula la pose (desplazamientos, escalas, giro, ojos, boca, brazos); episode.py la aplica.
 """
@@ -48,6 +54,10 @@ TIPOS = {
     "caer": (1.7, 0.0, 0.0),
     "saltar_alto": (1.0, 0.0, 0.0),
     "mirar_camara": (None, 0.2, 0.25),
+    # para las canciones (11/12): se sostienen mientras dura la frase, al compás (it["bpm"], por defecto 112)
+    "saltitos": (None, 0.1, 0.2),
+    "aplaudir": (None, 0.1, 0.2),
+    "balancearse": (None, 0.3, 0.4),
 }
 # brazos de Bombolín (grados; 0 = colgando, 90 = de costado, 120 = arriba; más de 140 se meten detrás del cuerpo)
 ARRIBA = 120.0
@@ -67,6 +77,9 @@ def ventana(it, evs):
     b = it.get("hasta", it.get("frm", 0))
     b = min(max(a, b if isinstance(b, int) else a), len(evs) - 1)
     ta = evs[a]["t"] - 0.05 + it.get("delay", 0.0)
+    ws = evs[a].get("words")
+    if it.get("palabra") is not None and ws:
+        ta = ws[min(int(it["palabra"]), len(ws) - 1)][0] - 0.12 + it.get("delay", 0.0)
     tb = evs[b]["t"] + evs[b]["dur"]
     return ta, tb
 
@@ -253,6 +266,22 @@ def pose(estados, ctx):
                 m["sy"] *= 1 - 0.20 * s
                 m["sx"] *= 1 + 0.14 * s
             m["quieto"] = 1.0
+        elif q in ("saltitos", "aplaudir", "balancearse"):
+            beat = 60.0 / float(it.get("bpm") or 112)
+            ph = (t / beat) % 1.0
+            if q == "saltitos":
+                m["dy"] += math.sin(math.pi * ph) * 0.13 * hh * k
+                sq = max(0.0, 1 - ph / 0.18) if ph < 0.18 else 0.0
+                m["sy"] *= 1 - 0.10 * sq * k
+                m["sx"] *= 1 + 0.07 * sq * k
+                brazos(55.0, 55.0, 0.6 * k)
+            elif q == "aplaudir":
+                a_ = 50.0 + 40.0 * abs(math.cos(math.pi * t / beat))
+                brazos(a_, a_, k)
+                m["dy"] += math.sin(math.pi * ph) * 0.03 * hh * k
+            else:
+                m["rot"] += 7.0 * math.sin(math.pi * t / beat) * k
+                m["dx"] += 0.02 * hh * math.sin(math.pi * t / beat) * k
         elif q == "mirar_camara":
             mirar(0.0, 0.0, 1.0 * k)
             m["head"] *= 1 - k

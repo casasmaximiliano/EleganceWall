@@ -1395,6 +1395,8 @@ class Escena:
         for p in self.plan:
             if p["t"] - 0.05 <= tt:
                 cur = p
+        if cur is None and self.plan and getattr(self, "desde_inicio", False):
+            cur = self.plan[0]
         return cur
 
     def vista_at(self, tt):

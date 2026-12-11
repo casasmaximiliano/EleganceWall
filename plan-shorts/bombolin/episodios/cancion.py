@@ -17,6 +17,8 @@ Pruebas: --res 960x540 --cuadros 0.5,4,10 SALIDA_CARPETA guarda PNG sueltos e im
 import argparse
 import json
 import math
+import re
+import unicodedata
 import os
 import subprocess
 import sys
@@ -1177,6 +1179,74 @@ def line_times(plan, align):
 
 MUNDO_MODES = ("mundo", "pos", "walk", "cam", "race3d")
 
+# ---- gestos de la letra (11/12): cada verso con una palabra clave hace su gesto justo en esa palabra, para que el
+# niño lo imite. (expresión sobre la palabra sin tildes, gesto). Va el primero que aparezca en el verso.
+_G = [
+    (r"(salt[oaeé]\w*|brinc\w*|hop|boing)", "saltar_alto"),
+    (r"(pum|pateo|zapate\w*|tip|tap|marcha\w*|pisot\w*)", "saltitos"),
+    (r"(plas|aplau\w*|palmas|palmita\w*)", "aplaudir"),
+    (r"(arriba|levant\w*|hurra|bravo|yupi|festej\w*|wi+)", "brazos_arriba"),
+    (r"(escond\w*|casita|agach\w*|abajo)", "agacharse"),
+    (r"(respir\w*|fu{2,}|estir\w*|inflo|globito)", "estirarse"),
+    (r"(bostez\w*)", "bostezar"),
+    (r"(gir[oaeé]\w*|vuelt\w*)", "girar"),
+    (r"(br{2,}|tiembl\w*|temblando|tirit\w*|gr{2,}|rug\w*)", "temblar"),
+    (r"(abraz\w*)", "abrazar"),
+    (r"(mir[aeo]n?|alla|ahi)", "senalar"),
+    (r"(despacit\w*|suavecit\w*|arrorro\w*|mece\w*)", "balancearse"),
+]
+_G = [(re.compile(r"^" + rx + r"$"), q) for rx, q in _G]
+_TU = re.compile(r"^(tu|ti|contigo|conmigo|vos)$")
+
+
+def _sin_tildes(w):
+    w = unicodedata.normalize("NFD", w.lower())
+    return re.sub(r"[^a-zñ]", "", "".join(c for c in w if unicodedata.category(c) != "Mn"))
+
+
+def gestos_auto(sg, grupo, bpm, primero=False):
+    """Agrega a la escena sg los gestos de los versos del grupo (ver _G). No pisa las acciones que la puesta en
+    escena ya pide para ese personaje en ese verso. primero=True: el primer verso del video va en primer plano del
+    protagonista mirando a cámara (los primeros segundos deciden si el chico se queda)."""
+    cast = [c for c in sg.get("chars", [])] + [f"G:{g}" if not str(g).startswith("G:") else g
+                                                for g in sg.get("guests", [])]
+    cast = [c if isinstance(c, str) else c[0] for c in cast]
+    if not cast:
+        return
+    lider = "PIPO" if "PIPO" in cast else cast[0]
+    ya = {(it.get("who"), it.get("frm", 0)) for it in sg["stage"] if it.get("mode") == "accion"}
+    cam = {it.get("frm", 0) for it in sg["stage"] if it.get("mode") == "accion" and it.get("que") == "mirar_camara"}
+    for j, r in enumerate(grupo):
+        toks = [_sin_tildes(w) for w in r["text"].split()]
+        hecho = None
+        for i, w in enumerate(toks):
+            for rx, q in _G:
+                if rx.match(w):
+                    hecho = (i, q)
+                    break
+            if hecho:
+                break
+        tu = next((i for i, w in enumerate(toks) if _TU.match(w)), None)
+        if (primero and j == 0) or tu is not None:
+            if j not in cam:  # se combina con el gesto que ya tenga (mirar_camara + agacharse)
+                sg["stage"].append(dict(mode="accion", who=lider, que="mirar_camara", frm=j, auto=True,
+                                        palabra=0 if (primero and j == 0) else tu))
+        if not hecho:
+            continue
+        i, q = hecho
+        for c in cast:
+            if (c, j) in ya:
+                continue
+            it = dict(mode="accion", who=c, que=q, frm=j, palabra=i, bpm=bpm, auto=True)
+            if q == "abrazar":
+                otros = [o for o in cast if o != c]
+                if not otros:
+                    continue
+                it["hacia"] = otros[0]
+            if q == "senalar":
+                it["hacia"] = "cielo"
+            sg["stage"].append(it)
+
 
 def _escena(th, cast, stage, bpm):
     """Escena del video musical. Con dict(mode="mundo", tema=...) y las vistas de ese tema renderizadas, va en el
@@ -1208,7 +1278,7 @@ def _escena(th, cast, stage, bpm):
     return sg
 
 
-def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None):
+def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None, gestos=True):
     """letra: {n.º de renglón: [(texto, [(inicio, fin) de cada palabra]), ...]} reemplaza el karaoke de ese renglón
     por lo que de verdad se oye (lista vacía: ese renglón no se muestra). escenas["Chorus#1"]: escenas propias de la
     segunda vez que aparece esa sección (si no, se repiten las de "Chorus")."""
@@ -1255,6 +1325,10 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None)
             t0 = sec_start if j == 0 else g[0]["st"] - 0.25
             t1 = (groups[j + 1][0]["st"] - 0.25) if j + 1 < len(groups) else sec_end
             sg = _escena(th, cast, stage, bpm)
+            if gestos and g:
+                gestos_auto(sg, g, bpm, primero=not segs)
+            if not segs:
+                sg["plano_desde_inicio"] = True
             sg.update(lines=[("ALL", r["text"]) for r in g] or [("ALL", "♪")], t0=t0, t1=t1, sec=si_)
             segs.append(sg)
             for r in g:
