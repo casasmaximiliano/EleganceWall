@@ -302,3 +302,67 @@ Datos crudos en el scratchpad (`inv3/`); los videos analizados por Gemini van co
 - **Los perdedores del mismo canal** tenían gancho igual de bueno, pero temas sin marca ni objeto ("errores bancarios", "sesgos cognitivos", "presión de las llantas").
 
 **Patrón general (las 3 rondas):** cada canal nuevo vive de 1 a 3 golpes. El tema con **objeto o marca concreta + decisión de compra** ("cuál comprar", "nadie compra", "ya no vale") es el que más golpes da en canales chicos. Lo abstracto ("ahorro", "inflación", "tarjetas") no arranca ni bien hecho.
+
+### 11/12 · Ronda 4: ¿canal nuevo de "ganar dinero con IA"? 54 búsquedas, 1.050 canales y 48.357 videos más
+Pedido del usuario: analizar si conviene un canal nuevo que enseñe a ganar dinero con IA (Claude, canales, webs, imágenes, videos, copywriting, cursos), y el canal de Adrián Sáenz y parecidos.
+
+**El mercado:**
+- En los datos hay 212 canales de IA en español y 258 en inglés (con 40 % o más de títulos de IA).
+- Canales de IA en español con 8 videos o más:
+  - suscriptores: mediana de 31 k;
+  - mediana de vistas por largo: 4,1 k;
+  - por Short: 1,3 k.
+  - En inglés las medianas son de 105 k suscriptores y 22 k vistas por largo.
+- **Canales nuevos** (creados desde 6/2025) de largos en español:
+  - **IA** (n=18, muestra chica): 44 % llegó a 10 k subs; **28 % a 50 k**; 61 % tiene un video de más de 100 k.
+  - **Otros temas** (finanzas, consumo, empresas, curiosidades; n=254): 48 % llegó a 10 k; 15 % a 50 k; 70 % tiene un video de más de 100 k.
+  - La IA da techos más altos, pero no es más fácil arrancar.
+- **Se está saturando rápido.** Videos en español con "Claude" en el título, por mes:
+
+  | mes | videos | mediana de vistas |
+  |---|---|---|
+  | 4/2026 | 37 | 9,2 k |
+  | 8/2026 | 90 | 5,7 k |
+  | 10/2026 | 193 | 3,7 k |
+  | 11/2026 | 403 | 2,7 k |
+
+  - *Ojo:* las búsquedas traen más lo reciente, así que los números de cada mes no son exactos. La tendencia igual es clara: 10 veces más videos y la mitad de vistas cada uno.
+- **Temas dentro de IA** (largos en español; vistas contra la mediana del propio canal):
+  - Gemini, 1,71×;
+  - automatización y agentes, 1,23×;
+  - videos con IA, 1,19×;
+  - curso o tutorial, 1,17×;
+  - Claude, 1,16×;
+  - "ganar dinero", 1,05×;
+  - imágenes, 0,92×;
+  - TikTok y redes, 0,88×.
+  - **"Ganar dinero con IA" rinde igual que el resto del canal: el título solo ya no empuja.**
+
+**Adrián Sáenz** (4,15 M subs, canal de 2013, España):
+- 50 largos, mediana de **268 k**, sin Shorts (los Shorts van a un segundo canal de podcast con 77 k subs).
+- Mezcla tres formatos:
+  - entrevistas largas de 80 a 120 min (la de un médico del sueño tiene 3,7 M);
+  - "ganar dinero con Claude": "Dame 34 minutos y te doy 1.000 horas de conocimiento sobre Claude", 1,5 M; "6 formas de ganar dinero con Claude siendo estudiante", 650 k; "He creado un canal de YouTube solo con Claude", 519 k;
+  - "la gente se está haciendo millonaria con X".
+- **Sus últimos videos de Claude bajan:** "Cómo ganar $179 al día con fábricas de Claude", 89 k, y "3 negocios para reemplazar tu sueldo con Claude", 214 k. Contra 1,5 M en septiembre.
+- Gemini: cara a cámara, 0,2 a 3 cortes cada 10 s; vive de su credibilidad ("portafolio de 7 cifras") y de 14 años de audiencia. **No se puede copiar sin cara ni historia propia.**
+
+**Parecidos que crecieron desde cero:**
+- Ramiro Cubria (Argentina, 43 k): "11 negocios MUY rentables con Claude que podés hacer de noche", 289 k. Cara a cámara y muestra sus ventas ("$1.105.000 en 90 días").
+- Claridad Artificial (6/2025, 60 k): "La versión de Claude que nadie te explica", 345 k. Voz y pantalla.
+- Patricia Palazón (6/2026, 14 k): DeepSeek, 301 k. Cara y pantalla.
+- Sebastian Lillo (5,7 k): "Así creo Shorts virales de esqueletos con IA", 339 k.
+- Date Un Top (69 k): "Nueva IA mejor que Nano Banana", **7,3 M**. Herramienta nueva el día que sale.
+- David Hurtado Torán (9/2026): "Te explico los agentes de IA en 20 minutos", 523 k.
+- **Sr. Valdés** (8/2026, 4,5 k subs): "La IA va a ACABAR con casi todas las carreras universitarias… menos estas 10", **662 k**, con mediana de 45 k. **Es animación 2D con un narrador animado y personajes.** Es el único ganador animado y no es un tutorial: habla de IA, trabajo y plata.
+
+**Lo que repiten los ganadores (Gemini, 15 videos):**
+- cara o voz real y grabación de pantalla;
+- prueba de resultados (ventas, ingresos, "lo probé");
+- **herramienta nueva el día que sale**.
+- Los perdedores son tutoriales de una herramienta chica ("time lapse de plantas con IA", 1 k; "esta IA te ahorra horas de escritura", 6 k) o comparativas de modelos que se vencen en semanas.
+
+**Conclusión:**
+1. Un canal sin cara que enseñe "cómo ganar plata con IA" compite con 400 videos por mes, se vence cada mes (cambian las herramientas) y necesita **prueba de resultados**. Sin eso, YouTube y el público lo leen como "gurú".
+2. Lo que sí encaja con lo que sabemos hacer (animación con historia) es el ángulo de **Sr. Valdés**: IA, trabajo y plata contados como historia ("qué trabajos sobreviven", "cuánto cuesta la IA", "cómo gana plata OpenAI", "la estafa de los cursos de IA"). Puede ir **dentro de Moni** como temporada o en un canal hermano.
+3. Si el usuario quiere el canal de "ganar plata con IA", el formato que tiene evidencia es **el suyo, con su cara y sus números**: "armé un canal animado entero con Claude: cuánto costó y cuánto ganó", con grabación de pantalla real. Es la historia que ya estamos viviendo y la única que nadie puede copiar.
