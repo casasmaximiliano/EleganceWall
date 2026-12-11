@@ -1,0 +1,12 @@
+{"mecanica": "imitar animales (león enojado → tortuga tranquila), cada estribillo un poquito más rápido",
+ "composition_plan": {"positive_global_styles": ["children's song", "latin cumbia for kids", "call and response", "bright accordion", "marimba", "hand claps", "110 bpm"],
+ "negative_global_styles": ["instrumental intro", "slow ballad"],
+ "sections": [
+  {"section_name": "Chorus", "duration_ms": 14000, "lines": ["¡Tortuguita, tortuguita,", "me escondo en mi casita!", "Respiro: ¡fuuu, fuuu, fuuu!", "¡Ya estoy bien! ¿Y tú?"]},
+  {"section_name": "Verse 1", "duration_ms": 14000, "lines": ["Si me enojo como un león,", "¡grrr!, me ruge el corazón.", "Pateo el piso: ¡pum, pum, pum!", "¡Soy un volcán que hace buuum!"]},
+  {"section_name": "Chorus", "duration_ms": 14000, "lines": ["¡Tortuguita, tortuguita,", "me escondo en mi casita!", "Respiro: ¡fuuu, fuuu, fuuu!", "¡Ya estoy bien! ¿Y tú?"]},
+  {"section_name": "Verse 2", "duration_ms": 14000, "lines": ["Aprieto fuerte mis manos,", "las abro y las soltamos.", "Digo: «¡Estoy enojado!»", "y me dan un abrazo apretado."]},
+  {"section_name": "Chorus", "duration_ms": 14000, "lines": ["¡Tortuguita, tortuguita,", "me escondo en mi casita!", "Respiro: ¡fuuu, fuuu, fuuu!", "¡Ya estoy bien! ¿Y tú?"]},
+  {"section_name": "Bridge", "duration_ms": 10000, "lines": ["¿Cómo hace el león? ¡Grrr!", "¿Y la tortuga? ¡Shhh!"]},
+  {"section_name": "Final Chorus", "duration_ms": 14000, "lines": ["¡Tortuguita, tortuguita,", "me escondo en mi casita!", "Respiro: ¡fuuu, fuuu, fuuu!", "¡Ya estoy bien! ¿Y tú?"]}
+ ]}}
