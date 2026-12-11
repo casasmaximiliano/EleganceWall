@@ -1,0 +1,35 @@
+{
+ "nota_general": 8,
+ "me_quedaria_hasta": "07:22 (lo miré completo porque las animaciones y la química entre los personajes mantienen el interés)",
+ "gancho_0_30": "El gancho arranca muy bien con el conflicto inmediato ('Moni, hoy hice la compra del mes. ¡Todo de marca!') y la réplica de Moni sobre pagar por el logo. La presentación del personaje Marquín en el súper (00:12) engancha rápido con humor.",
+ "momentos_aburridos": [
+  "02:33 - El gráfico de la pizarra sobre sal, azúcar y harina ralentiza un poco la dinámica respecto a los sketches",
+  "05:07 - El desglose con barras amarillas y azules en la pantalla verde se vuelve un poco denso estadísticamente"
+ ],
+ "chistes_que_funcionan": [
+  "00:10 - '¿Me cobraron el dibujito?'",
+  "00:34 - '¡Tiene moñito! ¡Dame tres!'",
+  "01:23 - 'El de marca es el mismo, pero con mejor peinado'",
+  "04:24 - 'Tranqui. El paquete brillante quedaba lindo en la basura'",
+  "05:51 - '¡Centavito sabe dividir!'"
+ ],
+ "chistes_que_no": [
+  "03:52 - Marquín diciendo 'No tengo y si tuviera no se los presto' suena un poco descolgado y rompe la fluidez del chiste anterior",
+  "05:40 - 'Ese chiste me duele' de Marquín se siente un poco repetitivo como remate de personaje"
+ ],
+ "voces": "Excelente calidad de audio y actuación. Llama la atención la mezcla de acentos: Moni habla en español de España mientras que Marquín y Centavito tienen un claro acento rioplatense/argentino, y Peso habla con acento peninsular. Aunque le da personalidad a cada personaje, la transición entre acentos puede chocar levemente a oídos de la audiencia latinoamericana.",
+ "problemas_visuales": [
+  "03:12 - En la pizarra, la cifra cambia abruptamente de 'más del 43%' a 'más del 70%' en un corte rápido que puede confundir",
+  "05:19 - La animación del número '$109' a '$1.167' ocurre muy rápido antes de que la voz explique la cifra"
+ ],
+ "ritmo": "El ritmo general es excelente, muy dinámico gracias al intercalado constante entre la pizarra educativa y los sketches en el supermercado o el living. La música de fondo estilo ragtime/comedy le da un ritmo fluido sin tapar las voces.",
+ "claridad_de_datos": "Los datos son muy claros y bien citados con fuentes (Journal of Economics, Consumer Reports, PLMA). El ejemplo de ahorro de $1.167 por año gastando $100 semanales (05:20) se entiende perfecto y le da un impacto real al tema.",
+ "titulo_y_miniatura": "El contenido se enfoca en 7 capítulos sobre segundas marcas vs. marcas de líder. Si el título fuera '7 cosas que ya no vale la pena comprar en 2027', cumpliría parcialmente la promesa, pero encaja mejor con un título centrado en el mito de las segundas marcas y las marcas blancas del supermercado.",
+ "cambios_obligatorios": [
+  "Ajustar el ritmo de transición visual en 03:12 cuando la cifra cambia de 43% a 70% para que no parezca un error de edición.",
+  "Pausar un segundo más la animación del texto de ahorro en 05:19 para coordinar exactamente la aparición de $1.167 con la locución de Moni.",
+  "Uniformar o justificar en la narrativa la disparidad de acentos regionales si la audiencia principal es de Latinoamérica."
+ ],
+ "publicaria": "sí",
+ "_modelo": "gemini-3.6-flash"
+}

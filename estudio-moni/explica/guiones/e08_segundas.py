@@ -102,9 +102,6 @@ d("peso", "sly", "Marquín... ¿vos tenés un hermano gemelo más barato?")
 d("bag", "worried", "[gulps] Yo no hablo de mi familia.", sticker="SIN COMENTARIOS")
 p("moni", "Un truco: dá vuelta el paquete y buscá la letra chiquita que dice quién lo elaboró. A veces vas a encontrar un nombre muy conocido.",
   tipo="icono", emoji="🔍", texto="Leé el \"elaborado por\"", sub="en la letra chica del paquete", pose="happy")
-esc("super", [("peso", "think"), ("bag", "worried")])
-d("peso", "think", "[whispers] Elaborado por... a ver... no se lee. Marquín, ¿me prestás los anteojos?")
-d("bag", "worried", "[nervously] No tengo. Y si tuviera, no se los presto.", sticker="NO SE LOS PRESTO")
 
 # ── 5. La prueba a ciegas ────────────────────────────────────────────────
 cap("5. La prueba a ciegas")
@@ -143,7 +140,6 @@ p("moni", "Los economistas del principio calcularon cuánto ahorraría la gente 
   tipo="numero", valor=1167, pre="$", label="por año, gastando $100 por semana", fuente="Bronnenberg y otros (22 % de ahorro estimado) · ejemplo ilustrativo")
 esc("super", [("peso", "shock"), ("bag", "worried")])
 d("peso", "shock", "[excited] ¡Mil cien dólares! ¡Eso es un televisor! ¡Sin garantía extendida!", sacudon=True, sticker="¡SIN GARANTÍA!")
-d("bag", "worried", "[sighs] Ese chiste me duele.")
 esc("casa", [("centavito", "think"), ("peso", "happy")])
 d("centavito", "think", "Esperá que hago mi cuenta. Yo gasto la mitad que vos en el súper... me ahorro la mitad. ¡Quinientos y pico por año!")
 d("peso", "happy", "[excited] ¡Centavito sabe dividir!", sticker="¡SABE DIVIDIR!")
