@@ -1114,10 +1114,10 @@ ESCENAS_PEDACITO = {
 
 
 # ---- día 19: «¡Bola, bola, bolita!» (canciones/muneco): el muñeco se arma en el mismo lugar mientras se canta ----
-_SM19 = (2.4, 1.2)  # dónde se arma el muñeco en el mundo de nieve (cerca de la cámara, a la derecha)
+_SM19 = (2.2, 0.4)  # dónde se arma el muñeco en el mundo de nieve (cerca de la cámara, a la derecha)
 _ALTO19 = {1: 0.8, 2: 1.26, 3: 1.64, 4: 1.64, 5: 1.64, 6: 1.9}
 _TODOS_N = "PIPO TOTO LULA:happy ZUMBI ABU"
-_TPOS_N = dict(PIPO="frente", TOTO=(-1.0, -1.0), LULA=(-2.8, -0.2), ZUMBI=(0.6, -1.4), ABU=(-3.4, -1.6))
+_TPOS_N = dict(PIPO=(-1.2, -1.5), TOTO=(-0.3, -0.5), LULA=(3.8, 0.5), ZUMBI=(4.4, -0.2), ABU=(3.6, -0.8))  # a los costados del muñeco
 
 
 def _mun19(k):
@@ -1152,12 +1152,12 @@ ESCENAS_MUNECO = {
     "Chorus#2": _coro_muneco(4),
     "Verse 1": [
         # «Empujo la bola grande,»
-        ("snow", "PIPO TOTO", [_MU, *_pos(PIPO=(1.2, 0.2), TOTO=(0.0, -0.6)), dict(_cam("der"), grupo=True), _mun19(1),
+        ("snow", "PIPO TOTO", [_MU, *_pos(PIPO=(0.7, 0.4), TOTO=(3.6, -0.8)), dict(_cam("der"), grupo=True), _mun19(1),
                                _ac("PIPO", "agacharse"), _ac("TOTO", "agacharse")]),
         # «¡empuja tú también, dale!»
         ("snow", "PIPO", [_MU, *_pos(PIPO="frente"), _mun19(1), _ac("PIPO", "mirar_camara")]),
         # «Encima va la mediana,»
-        ("snow", "TOTO ABU", [_MU, *_pos(TOTO=(1.0, 0.0), ABU=(-0.6, -0.8)), dict(_cam("der"), grupo=True), _mun19(2),
+        ("snow", "TOTO ABU", [_MU, *_pos(TOTO=(0.7, 0.4), ABU=(3.6, -0.8)), dict(_cam("der"), grupo=True), _mun19(2),
                               _ac("TOTO", "brazos_arriba")]),
         # «¡arriba, arriba, con ganas!»
         ("snow", _TODOS_N, [_MU, *_pos(**_TPOS_N), _cam("general"), _mun19(2),
@@ -1165,27 +1165,27 @@ ESCENAS_MUNECO = {
     ],
     "Verse 2": [
         # «La cabeza, redondita,»
-        ("snow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI=(1.0, -0.6), PIPO=(0.0, -1.6)), dict(_cam("der"), grupo=True),
+        ("snow", "ZUMBI PIPO", [_MU, *_pos(ZUMBI=(0.7, 0.4), PIPO=(3.6, -0.8)), dict(_cam("der"), grupo=True),
                                 _mun19(3), _ac("ZUMBI", "senalar", hacia="snow_b3")]),
         # «¡con dos ojos de piedrita!»
-        ("snow", "ABU LULA:happy", [_MU, *_pos(ABU=(0.6, -0.8), LULA=(-1.2, -0.6)), dict(_cam("der"), grupo=True),
+        ("snow", "ABU LULA:happy", [_MU, *_pos(ABU=(0.7, 0.4), LULA=(3.6, -0.8)), dict(_cam("der"), grupo=True),
                                     _mun19(3), dict(sp="coal19", em="•", mode="on", who="ABU", at=(0.45, 0.6), w=0.3)]),
         # «Nariz de zanahoria: ¡pop!»
-        ("snow", "TOTO PIPO", [_MU, *_pos(TOTO=(1.0, -0.4), PIPO=(-0.4, -1.6)), dict(_cam("der"), grupo=True),
+        ("snow", "TOTO PIPO", [_MU, *_pos(TOTO=(0.7, 0.4), PIPO=(3.6, -0.8)), dict(_cam("der"), grupo=True),
                                _mun19(4), _ac("TOTO", "saltar_alto")]),
         # «¡Tres botones: pom, pom, pom!»
         ("snow", _TODOS_N, [_MU, *_pos(**_TPOS_N), _cam("general"), _mun19(4)]),
     ],
     "Verse 3": [
         # «Tiene frío, pobrecito,»
-        ("snow", "LULA:sad TOTO", [_MU, *_pos(LULA=(0.6, -0.4), TOTO=(-0.8, -1.2)), dict(_cam("der"), grupo=True),
+        ("snow", "LULA:sad TOTO", [_MU, *_pos(LULA=(0.7, 0.4), TOTO=(3.6, -0.8)), dict(_cam("der"), grupo=True),
                                    _mun19(4), _ac("LULA", "temblar")]),
         # «¡te doy mi bufanda, amiguito!»
         ("snow", "TOTO", [_MU, *_pos(TOTO="frente"), _mun19(4),
                           dict(sp="scarf19", em="•", mode="on", who="TOTO", at=(0.45, 0.6), w=0.34),
                           _ac("TOTO", "mirar_camara")]),
         # «Dar es lindo, ¿sabes qué?»
-        ("snow", "TOTO PIPO", [_MU, *_pos(TOTO=(1.0, -0.4), PIPO=(-0.4, -1.4)), dict(_cam("der"), grupo=True),
+        ("snow", "TOTO PIPO", [_MU, *_pos(TOTO=(0.7, 0.4), PIPO=(3.6, -0.8)), dict(_cam("der"), grupo=True),
                                _mun19(5), _ac("PIPO", "abrazar", hacia="TOTO")]),
         # «¡Da calorcito, ya lo ves!»
         ("snow", _TODOS_N, [_MU, *_pos(**_TPOS_N), _cam("general"), _mun19(5),
@@ -1193,7 +1193,7 @@ ESCENAS_MUNECO = {
     ],
     "Bridge": [
         # «¿Qué le falta? ¡El sombrero!»
-        ("snow", "ABU PIPO", [_MU, *_pos(ABU=(0.8, -0.6), PIPO=(-0.6, -1.6)), dict(_cam("der"), grupo=True), _mun19(5),
+        ("snow", "ABU PIPO", [_MU, *_pos(ABU=(0.7, 0.4), PIPO=(3.6, -0.8)), dict(_cam("der"), grupo=True), _mun19(5),
                               dict(sp="woolhat19", em="•", mode="on", who="ABU", at=(0.45, 0.6), w=0.3),
                               _ac("PIPO", "mirar_camara")]),
         # «¿Y qué más? ¡Un abrazo sincero!»

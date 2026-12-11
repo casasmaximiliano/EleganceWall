@@ -17,7 +17,9 @@ SN = dict(mode="theme", name="snow")
 PN = dict(mode="theme", name="pueblo_navidad")
 LUZ = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")
 
-SM = (2.4, 1.2)  # dónde se arma el muñeco (cerca de la cámara, a la derecha; el mismo lugar que en cancion.py)
+SM = (2.2, 0.4)  # dónde se arma el muñeco: centro de la vista «der» (el mismo lugar que en cancion.py)
+SM2 = (2.7, 0.9)  # adonde «se movió» la primera vez
+SM3 = (3.0, 1.2)  # adonde «se movió» la segunda vez (y donde cobra vida)
 ALTO = {1: 0.8, 2: 1.26, 3: 1.64, 4: 1.64, 5: 1.64, 6: 1.9}
 BOLA = 0.46  # alto de la bola suelta (la cabeza)
 
@@ -130,7 +132,7 @@ S19 = [
         L("PIPO", "¡Bracitos pegados y pasitos cortitos!"),
         L("ZUMBI", "¡Zzzí! ¡Toto parece un pingüino naranja!"),
         L("TOTO", "¡Uy! ¡Me enredé las patas! ¡Pum!"),
-        L("G:Pingüino", "¡Ja, ja, ja! ¿Los ayudo a llevar la cabeza?")]),
+        L("G:Pingüino", "¡Ja, ja, ja! ¡Eres un pingüino muy gracioso!")]),
     # 9 · de vuelta: la cabeza arriba
     ("snow", ["❄"], "ABU PIPO TOTO LULA:happy G:Pingüino", [
         L("PIPO", "¡Claro! ¡Cuantos más amigos, mejor!"),
@@ -140,11 +142,11 @@ S19 = [
         L("G:Pingüino", "Pero… no tiene cara."),
         L("TOTO", "¡Un muñeco sin cara! ¡No puede ver nada!")]),
     # 10 · la cara: Abu trae piedritas; la zanahoria, los botones y los brazos
-    ("snow", ["🥕"], "ABU ZUMBI G:Pingüino PIPO TOTO", [
+    ("snow", ["🥕"], "ABU ZUMBI PIPO TOTO", [
         L("ABU", "¡Yo traje cositas en mi bolsita! ¡Miren!"),
         L("ABU", "Dos piedritas negras para los ojos."),
         L("ZUMBI", "¡Y una zanahoria para la nariz! ¡Pop!"),
-        L("G:Pingüino", "¡Y tres botones! ¡Uno, dos, tres!"),
+        L("TOTO", "¡Y tres botones! ¡Uno, dos, tres!"),
         L("PIPO", "¡Y dos ramitas para los bracitos!"),
         L("TOTO", "¡Ahora sí! ¡Ya nos puede ver!")]),
     ("SONGCLIP", "muneco", 36.5, 48.6),
@@ -237,16 +239,16 @@ S19 = [
         L("PIPO", "¡Un, dos, tres, a descubrir otra vez!")]),
 ]
 
-# lugares del mundo de nieve que se usan (ver TEMAS["snow"] en 3d/vistas.py)
-FR = (0.2, -1.8)       # frente, cerca de la cámara
-IZ = (-1.6, -1.0)      # izquierda cerca
-CE = (0.2, 0.0)        # centro
-JM = (1.4, -0.4)       # junto al muñeco (adelante y a la izquierda de SM)
+# lugares del mundo de nieve alrededor del muñeco: a los COSTADOS en la vista «der» (nadie entre la cámara y él)
+L1, L2, L3 = (0.7, 0.4), (-0.3, -0.5), (-1.2, -1.5)   # izquierda: junto al muñeco, medio, adelante
+R1, R2, R3 = (3.8, 0.5), (3.6, -0.8), (4.4, -0.2)     # derecha
+LL = (-2.2, -2.4)                                     # bien a la izquierda, adelante
+FR, IZ, CE, JM = L3, L2, R2, L1
 
 STAGE19 = {
     # 0 · gancho en primer plano: la bola baja de la loma y tira a Toto
     0: [MU, SN, CAM("detalle"),
-        *_cast(("TOTO", "abajo_loma"), ("PIPO", (3.4, 1.0))),
+        *_cast(("TOTO", "abajo_loma"), ("PIPO", (4.2, 4.3))),
         VUELA([(0.78, 0.38), (0.62, 0.58), dict(who="TOTO", dy=0.25)], 0, 2, demora=0.6),
         A("TOTO", "mirar_camara", 0), dict(mode="cara", who="TOTO", que="sorpresa", frm=0, hasta=1),
         A("PIPO", "senalar", 1, hacia="TOTO"), A("TOTO", "caer", 2), SFX("plop", 2),
@@ -258,15 +260,14 @@ STAGE19 = {
         A("TOTO", "brazos_arriba", 3), A("LULA", "saltar_alto", 4)],
     # 3 · la bola grande (aparece en SM al final)
     3: [MU, SN, CAM("der"),
-        *_cast(("TOTO", (0.6, -0.6)), ("PIPO", FR), ("LULA", IZ), ("ZUMBI", (3.6, -0.2)), ("ABU", (-2.6, -1.8))),
+        *_cast(("TOTO", R2), ("PIPO", FR), ("LULA", IZ), ("ZUMBI", R1), ("ABU", LL)),
         dict(mode="walk", who="TOTO", to=JM, frm=1),
-        VUELA([dict(who="TOTO", dx=0.06, dy=0.3), dict(who="TOTO", dx=0.1, dy=0.25)], 1, 1, size=0.1, quieta=True,
-              hasta=2),
+        G("snowball19", (1.6, -0.1), 0.45, 1, 1), G("snowball19", (1.6, -0.1), 0.7, 2, 2),  # la bola crece al rodar
         MUN(1, 3), A("TOTO", "agacharse", 1), A("LULA", "brazos_arriba", 2), A("ZUMBI", "senalar", 3, hacia="snow_b1"),
         A("ABU", "brazos_arriba", 4), SFX("plop", 3)],
     # 4 · la mediana
     4: [MU, SN, CAM("der"),
-        *_cast(("ZUMBI", (3.6, -0.2)), ("PIPO", FR), ("TOTO", JM), ("ABU", IZ)),
+        *_cast(("ZUMBI", R1), ("PIPO", FR), ("TOTO", JM), ("ABU", IZ)),
         MUN(1, 0, 4), MUN(2, 5),
         A("ZUMBI", "senalar", 0, hacia="snow_b1"), A("PIPO", "mirar_camara", 1), A("TOTO", "agacharse", 2),
         A("TOTO", "temblar", 3), A("ABU", "abrazar", 4, hacia="TOTO"), A("PIPO", "brazos_arriba", 5),
@@ -282,96 +283,96 @@ STAGE19 = {
     # 6 · la persecución en el lago
     6: [MU, SN, CAM("lago"),
         *_cast(("TOTO", "orilla_lago"), ("LULA", (4.2, 8.6)), ("ZUMBI", (3.0, 9.4)), ("PIPO", (4.6, 8.0))),
-        G("snowball19", (6.8, 11.6), BOLA, 0, mostrar=True),
+        G("snowball19", (5.4, 10.6), BOLA, 0, mostrar=True),
         dict(mode="walk", who="TOTO", to="hielo", frm=0, correr=True), A("TOTO", "temblar", 0),
         A("TOTO", "girar", 1), A("TOTO", "caer", 1), SFX("plop", 1), A("LULA", "saltar_alto", 2),
         A("ZUMBI", "senalar", 3, hacia="snowball19"), A("PIPO", "senalar", 4, hacia="snowball19")],
     # 7 · el pingüino y su «huevo»
     7: [MU, SN, CAM("lago"),
         *_cast(("G:Pingüino", (6.0, 11.2)), ("PIPO", (4.6, 9.4)), ("LULA", (3.4, 9.0)), ("TOTO", (5.2, 10.2))),
-        G("snowball19", (6.8, 11.6), BOLA, 0, mostrar=True),
+        G("snowball19", (5.4, 10.6), BOLA, 0, mostrar=True),
         A("G:Pingüino", "abrazar", 0, hacia="snowball19"), A("PIPO", "senalar", 1, hacia="snowball19"),
         A("LULA", "senalar", 3, hacia="snowball19"), A("G:Pingüino", "temblar", 4), A("TOTO", "temblar", 5),
         A("TOTO", "mirar_camara", 5)],
     # 8 · caminar como pingüino
     8: [MU, SN, CAM("lago"),
         *_cast(("G:Pingüino", (6.0, 11.2)), ("TOTO", (4.6, 10.0)), ("PIPO", (3.6, 9.2)), ("ZUMBI", (2.8, 9.8))),
-        G("snowball19", (6.8, 11.6), BOLA, 0),
+        G("snowball19", (5.4, 10.6), BOLA, 0),
         A("G:Pingüino", "balancearse", 0), dict(mode="walk", who="TOTO", to=(5.4, 10.6), frm=1),
         A("TOTO", "balancearse", 1), A("TOTO", "mirar_camara", 1), A("PIPO", "balancearse", 2),
         A("ZUMBI", "senalar", 3, hacia="TOTO"), A("TOTO", "caer", 4), SFX("plop", 4),
         A("G:Pingüino", "saltar_alto", 5)],
     # 9 · la cabeza arriba: etapa 3
     9: [MU, SN, CAM("der"),
-        *_cast(("PIPO", FR), ("ABU", (3.6, -0.2)), ("TOTO", JM), ("LULA", IZ), ("G:Pingüino", (0.0, -0.6))),
-        MUN(2, 0, 2), MUN(3, 3), G("snowball19", (1.0, -1.2), BOLA, 0, 2),
+        *_cast(("PIPO", FR), ("ABU", R1), ("TOTO", JM), ("LULA", IZ), ("G:Pingüino", R3)),
+        MUN(2, 0, 2), MUN(3, 3), G("snowball19", (-0.2, -1.4), BOLA, 0, 2),
         A("PIPO", "brazos_arriba", 0), A("ABU", "senalar", 1, hacia="snowball19"), A("TOTO", "agacharse", 2),
         SFX("boing", 3), A("LULA", "saltar_alto", 3), A("G:Pingüino", "senalar", 4, hacia="snow_b3"),
         A("TOTO", "temblar", 5)],
     # 10 · la cara: etapa 4
     10: [MU, SN, CAM("der"),
-         *_cast(("ABU", JM), ("ZUMBI", (3.6, -0.2)), ("G:Pingüino", (0.0, -0.6)), ("PIPO", FR), ("TOTO", IZ)),
+         *_cast(("ABU", JM), ("ZUMBI", R1), ("PIPO", FR), ("TOTO", R2)),
          MUN(3, 0, 4), MUN(4, 5),
          ON("coal19", "ABU", 0, 1, at=(0.45, 0.6), w=0.3),
          ON("carrot", "ZUMBI", 2, 2, at=(0.5, 0.6), w=0.3, mano=False, detras=False),
          A("ABU", "mirar_camara", 0), A("ABU", "senalar", 1, hacia="snow_b3"), SFX("plop", 2, at="fin"),
-         A("G:Pingüino", "saltar_alto", 3), A("PIPO", "senalar", 4, hacia="snow_b3"), SFX("tada", 5),
+         A("TOTO", "saltar_alto", 3), A("PIPO", "senalar", 4, hacia="snow_b3"), SFX("tada", 5),
          dict(mode="sparkle", who="ABU", frm=5), A("TOTO", "brazos_arriba", 5)],
     # 12 · el muñeco cambió de lugar (de JM… a un poquito más allá)
     12: [MU, SN, CAM("der"),
-         *_cast(("LULA", IZ), ("PIPO", FR), ("ZUMBI", (3.6, -0.2)), ("TOTO", (0.6, -0.6)), ("ABU", (-2.6, -1.8))),
-         MUN(4, 0, 2), MUN(4, 3, at=(2.9, 1.7)), SFX("boing", 3),
+         *_cast(("LULA", IZ), ("PIPO", FR), ("ZUMBI", R1), ("TOTO", R2), ("ABU", JM)),
+         MUN(4, 0, 2), MUN(4, 3, at=SM2), SFX("boing", 3),
          A("LULA", "brazos_arriba", 0), A("PIPO", "senalar", 1, hacia="snow_b4"), A("ZUMBI", "temblar", 2),
          A("TOTO", "saltar_alto", 3), dict(mode="cara", who="TOTO", que="sorpresa", frm=3),
          A("ABU", "mirar_camara", 4), A("TOTO", "temblar", 5)],
     # 13 · el frío y la bufanda de Toto
     13: [MU, SN, CAM("der"),
-         *_cast(("LULA", (1.8, 0.0)), ("PIPO", FR), ("ZUMBI", (3.8, 0.2)), ("TOTO", (0.4, -0.8))),
-         MUN(4, at=(2.9, 1.7)), ON("scarf19", "TOTO", 0, **BUF_TOTO),
+         *_cast(("LULA", L1), ("PIPO", FR), ("ZUMBI", R1), ("TOTO", R2)),
+         MUN(4, at=SM2), ON("scarf19", "TOTO", 0, **BUF_TOTO),
          A("LULA", "temblar", 0), A("PIPO", "temblar", 1), A("ZUMBI", "senalar", 2, hacia="TOTO"),
          A("TOTO", "abrazar", 3, hacia="PIPO"), A("TOTO", "agacharse", 4)],
     # 14 · Toto duda; el niño lo anima; da la bufanda (etapa 5)
     14: [MU, SN, CAM("der"),
-         *_cast(("ABU", IZ), ("TOTO", (1.6, 0.4)), ("PIPO", FR), ("ZUMBI", (3.8, 0.2))),
-         MUN(4, 0, 5, at=(2.9, 1.7)), MUN(5, 5, at=(2.9, 1.7)), ON("scarf19", "TOTO", 0, 4, **BUF_TOTO),
+         *_cast(("ABU", IZ), ("TOTO", L1), ("PIPO", FR), ("ZUMBI", R1)),
+         MUN(4, 0, 5, at=SM2), MUN(5, 5, at=SM2), ON("scarf19", "TOTO", 0, 4, **BUF_TOTO),
          A("ABU", "senalar", 0, hacia="TOTO"), A("TOTO", "agacharse", 1), A("ABU", "abrazar", 2, hacia="TOTO"),
          A("PIPO", "mirar_camara", 3), A("ZUMBI", "brazos_arriba", 4), A("TOTO", "brazos_arriba", 5),
          SFX("tada", 5), dict(mode="sparkle", who="TOTO", frm=5)],
     # 15 · calorcito; el abrazo de pingüino
     15: [MU, SN, CAM("der"),
-         *_cast(("LULA", (1.8, 0.0)), ("TOTO", (0.4, -0.8)), ("ABU", IZ), ("G:Pingüino", (3.6, 0.6))),
-         MUN(5, at=(2.9, 1.7)),
+         *_cast(("LULA", L1), ("TOTO", R2), ("ABU", IZ), ("G:Pingüino", R1)),
+         MUN(5, at=SM2),
          A("LULA", "saltar_alto", 0), A("TOTO", "abrazar", 1, hacia="LULA"), A("ABU", "brazos_arriba", 2),
          A("G:Pingüino", "saltar_alto", 3), A("G:Pingüino", "abrazar", 4, hacia="snow_b5")],
     # 16 · el gorro: Lula lo sube volando (etapa 6)
     16: [MU, SN, CAM("der"),
-         *_cast(("ABU", (1.6, 0.2)), ("TOTO", (0.4, -0.8)), ("LULA", IZ), ("PIPO", FR)),
-         MUN(5, 0, 4, at=(2.9, 1.7)), MUN(6, 5, at=(2.9, 1.7)),
+         *_cast(("ABU", L1), ("TOTO", R2), ("LULA", IZ), ("PIPO", FR)),
+         MUN(5, 0, 4, at=SM2), MUN(6, 5, at=SM2),
          ON("woolhat19", "ABU", 0, 2, at=(0.45, 0.6), w=0.3),
          VUELA([dict(who="ABU", dy=0.1), dict(who="LULA", dy=0.05)], 3, 1, sp="woolhat19", size=0.08, quieta=True,
                hasta=3),
-         dict(mode="walk", who="LULA", to=(2.4, 0.8), frm=4),
-         VUELA([dict(who="LULA", dy=0.05), SOBRE(2.9, 1.7, 1.75)], 4, 1, sp="woolhat19", size=0.08, quieta=True,
+         dict(mode="walk", who="LULA", to=(1.6, 1.2), frm=4),
+         VUELA([dict(who="LULA", dy=0.05), SOBRE(*SM2, 1.75)], 4, 1, sp="woolhat19", size=0.08, quieta=True,
                hasta=4),
          A("ABU", "brazos_arriba", 1), A("TOTO", "saltar_alto", 2), A("LULA", "brazos_arriba", 3),
          SFX("tada", 5), dict(mode="sparkle", who="LULA", frm=5), A("PIPO", "mirar_camara", 5)],
     # 18 · atardecer: el bracito se movió
     18: [MU, SN, LUZ, CAM("der"),
-         *_cast(("ZUMBI", (3.8, 0.2)), ("ABU", IZ), ("PIPO", FR), ("TOTO", (0.4, -0.8)), ("LULA", (1.6, 0.0))),
-         MUN(6, 0, 2, at=(2.9, 1.7)), MUN(6, 3, at=(3.2, 1.9)), SFX("boing", 3),
+         *_cast(("ZUMBI", R1), ("ABU", IZ), ("PIPO", FR), ("TOTO", R2), ("LULA", R3)),
+         MUN(6, 0, 2, at=SM2), MUN(6, 3, at=SM3), SFX("boing", 3),
          A("ZUMBI", "senalar", 0, hacia="cielo"), A("ABU", "brazos_arriba", 1), A("PIPO", "brazos_arriba", 2),
          A("TOTO", "saltar_alto", 3), dict(mode="cara", who="TOTO", que="sorpresa", frm=3),
          A("LULA", "temblar", 4), A("PIPO", "mirar_camara", 5)],
     # 19 · ¡está vivo! El muñeco (b6) se convierte en Copito con brillitos
     19: [MU, SN, LUZ, CAM("der"),
-         *_cast(("G:Copito", (3.2, 1.9)), ("PIPO", FR), ("TOTO", (0.6, -0.6)), ("ZUMBI", (1.4, 0.4))),
+         *_cast(("G:Copito", SM3), ("PIPO", FR), ("TOTO", R2), ("ZUMBI", R1)),
          dict(mode="sparkle", who="G:Copito", frm=1), SFX("brillito", 1),
          A("PIPO", "senalar", 0, hacia="G:Copito"), A("G:Copito", "saltar_alto", 1), A("TOTO", "temblar", 2),
          dict(mode="cara", who="TOTO", que="sorpresa", frm=2), A("G:Copito", "brazos_arriba", 3),
          A("G:Copito", "mirar_camara", 4), A("ZUMBI", "girar", 5)],
     # 20 · gracias por la bufanda
     20: [MU, SN, LUZ, CAM("der"),
-         *_cast(("G:Copito", (3.2, 1.9)), ("TOTO", (1.0, -0.4)), ("LULA", IZ), ("ABU", FR)),
+         *_cast(("G:Copito", SM3), ("TOTO", L1), ("LULA", IZ), ("ABU", FR)),
          A("G:Copito", "abrazar", 0, hacia="TOTO"), A("TOTO", "brazos_arriba", 1), A("LULA", "girar", 2),
          A("G:Copito", "mirar_camara", 3), A("ABU", "brazos_arriba", 4)],
     # 21 · guerra de bolas de nieve
@@ -385,7 +386,7 @@ STAGE19 = {
          ON("snowball19", "ZUMBI", 4, 4, at=(0.5, 0.7), w=0.2, mano=False, detras=False),
          A("TOTO", "temblar", 5)],
     # 22 · el pueblo de la Navidad
-    22: [MU, PN, CAM("aldea"),
+    22: [MU, PN, CAM("general"),
          *_cast(("G:Copito", "plaza"), ("ZUMBI", "derecha"), ("LULA", "izquierda"), ("PIPO", "frente"),
                 ("G:Pingüino", "junto_baston")),
          A("G:Copito", "brazos_arriba", 0), A("G:Copito", "senalar", 1, hacia="arbol"),
@@ -393,8 +394,62 @@ STAGE19 = {
          A("G:Pingüino", "senalar", 5, hacia="regalos")],
     # 24 · cierre junto al árbol gigante
     24: [MU, PN, CAM("izq"),
-         *_cast(("PIPO", "frente"), ("TOTO", "derecha"), ("ABU", "izquierda"), ("G:Copito", "plaza"),
-                ("LULA", "centro")),
+         *_cast(("PIPO", "centro"), ("TOTO", "plaza"), ("ABU", "izquierda"), ("G:Copito", "junto_baston"),
+                ("LULA", "camino")),
          A("PIPO", "mirar_camara", 0), A("TOTO", "brazos_arriba", 1), A("ABU", "abrazar", 2, hacia="TOTO"),
          A("G:Copito", "mirar_camara", 3), A("LULA", "saltar_alto", 4), A("PIPO", "brazos_arriba", 5)],
 }
+
+
+# --- tres escenas más (el primer armado duró 9:58 y el mínimo es 10 min): se insertan sin estirar las demás ---
+_TOB = ("snow", ["🐧"], "G:Pingüino TOTO LULA:happy PIPO", [
+    L("G:Pingüino", "¡Antes de irnos! ¿Se tiran por mi tobogán de hielo?"),
+    L("TOTO", "¡Yo primero! ¡Wiii! ¡Qué rápido!"),
+    L("TOTO", "¡Uy, uy, uy! ¡No puedo frenar!"),
+    L("TOTO", "¡Pum! ¡Me metí de cabeza en la nieve!"),
+    L("LULA", "¡Ja, ja, ja! ¡Solo se ven sus patitas!"),
+    L("PIPO", "¡Toto, pareces un muñeco de nieve naranja!"),
+    L("G:Pingüino", "¡Ja, ja, ja! ¿Los ayudo a llevar la cabeza?")])
+_TOB_ST = [MU, SN, CAM("lago"),
+           *_cast(("G:Pingüino", (6.0, 11.2)), ("TOTO", "tobogan"), ("LULA", (3.4, 9.0)), ("PIPO", (4.6, 9.4))),
+           G("snowball19", (5.4, 10.6), BOLA, 0),
+           A("G:Pingüino", "senalar", 0, hacia="tobogan"), dict(mode="walk", who="TOTO", to=(5.6, 10.0), frm=1,
+                                                                correr=True),
+           A("TOTO", "brazos_arriba", 1), SFX("whoosh", 1), A("TOTO", "temblar", 2), A("TOTO", "cabeza_abajo", 3, hasta=4),
+           SFX("plop", 3), A("LULA", "saltar_alto", 4), A("PIPO", "senalar", 5, hacia="TOTO"),
+           A("G:Pingüino", "abrazar", 6, hacia="snowball19")]
+_ESC = ("snow", ["❄"], "PIPO TOTO ZUMBI LULA:happy", [
+    L("PIPO", "¡Shhh! ¡Nos escondemos y espiamos al muñeco!"),
+    L("TOTO", "¡Escóndete con nosotros! ¡Agáchate así!"),
+    L("ZUMBI", "Shhh… muy bajito… muy bajito…"),
+    L("LULA", "Me pongo gris para que no me vea."),
+    L("TOTO", "¡Uy! ¿Escucharon? ¡Hizo crunch, crunch!"),
+    L("PIPO", "¡Miren bien! ¡Algo va a pasar!")])
+_ESC_ST = [MU, SN, LUZ, CAM("der"),
+           *_cast(("PIPO", L3), ("TOTO", L2), ("ZUMBI", R2), ("LULA", R3)),
+           MUN(6, 0, at=SM3), SFX("suspenso", 0),
+           A("PIPO", "esconderse", 0, hasta=5), A("TOTO", "esconderse", 1, hasta=5), A("TOTO", "mirar_camara", 1),
+           A("ZUMBI", "agacharse", 2, hasta=5), A("LULA", "agacharse", 3, hasta=5),
+           A("TOTO", "temblar", 4), dict(mode="cara", who="TOTO", que="sorpresa", frm=4),
+           A("PIPO", "senalar", 5, hacia="snow_b6")]
+_REG = ("xmas", ["🎁", "🎄"], "G:Copito TOTO ZUMBI ABU", [
+    L("G:Copito", "¡Toto! ¡Este regalo de debajo del árbol es para ti!"),
+    L("TOTO", "¿Para mí? ¡Uy, uy, uy! ¡Lo abro!"),
+    L("TOTO", "¡Una estrella brillante! ¡Para mi arbolito!"),
+    L("ZUMBI", "¡Zzzí! ¡Brilla de muchos colores!"),
+    L("ABU", "Tú diste con cariño… y hoy también te dieron con cariño."),
+    L("TOTO", "¡Gracias, Copito! ¡Tengo el corazón calentito otra vez!")])
+_REG_ST = [MU, PN, CAM("izq"),
+           *_cast(("G:Copito", "junto_baston"), ("TOTO", "centro"), ("ZUMBI", "plaza"), ("ABU", "izquierda")),
+           ON("gift", "G:Copito", 0, 0, at=(0.5, 0.65), w=0.3), ON("gift", "TOTO", 1, 1, at=(0.5, 0.65), w=0.3,
+                                                                   mano=False, detras=False),
+           ON("star", "TOTO", 2, at=(0.5, 0.6), w=0.26, mano=False, detras=False),
+           A("G:Copito", "senalar", 0, hacia="TOTO"), A("TOTO", "saltar_alto", 1), SFX("tada", 2),
+           dict(mode="sparkle", who="TOTO", frm=2), A("TOTO", "brazos_arriba", 2), A("ZUMBI", "girar", 3),
+           A("ABU", "abrazar", 4, hacia="TOTO"), A("TOTO", "abrazar", 5, hacia="G:Copito")]
+
+S19.insert(9, _TOB)    # después de caminar como pingüino (la 8)
+S19.insert(20, _ESC)   # después del bracito que se movió (la 18 original, ahora 19): antes de que cobre vida
+S19.insert(25, _REG)   # después del pueblo de la Navidad (la 22 original, ahora 24): antes del estribillo final
+STAGE19 = {k + (k >= 9) + (k >= 19) + (k >= 23): v for k, v in STAGE19.items()}
+STAGE19[9], STAGE19[20], STAGE19[25] = _TOB_ST, _ESC_ST, _REG_ST
