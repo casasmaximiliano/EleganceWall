@@ -102,18 +102,17 @@
  },
  "largo_e08_segundas": {
   "archivo": "Segundas_marcas_que_nadie_compra.mp4",
-  "bytes": 136671328,
+  "bytes": 132844801,
   "partes": [
-   "/_blob/bdae28d3a0aa0d705eeb3f5d8a9c6b08",
-   "/_blob/6ad9e7d29f353739d24f0581c3eed43d",
-   "/_blob/5c8af05c20b285365106ea7246b5e1d5",
-   "/_blob/8733854c394af0b1002a138e3298bf99",
-   "/_blob/aab0c489f8a2e067f8b31414fce9cdba",
-   "/_blob/537d47f145fd58190916d065b1139358",
-   "/_blob/0523bb36ae48e789f3038953b2bd5c8e",
-   "/_blob/5d367e778e6360d0d8f5ef60648b822e",
-   "/_blob/734c16fb929e1552ae8189a865125591",
-   "/_blob/07434c4ac2736b96d22e76ec490d4b42"
+   "/_blob/a203b70ddbaac6fcc231a32d2b87e795",
+   "/_blob/a021c30868256ec7ffef831c93978d2e",
+   "/_blob/8aa25c49340aa3e87fa242f6eb2034c8",
+   "/_blob/97c4c5da26b01bb5c133a42baf02b599",
+   "/_blob/58f191a461efb0f4934ea0bf79874c4e",
+   "/_blob/7e489b6cbea99e97d2d03cd0fe2e2bcf",
+   "/_blob/9b64aabd714b34e09405c649cb847a18",
+   "/_blob/d1ce1baad307ddff1416b6cccb7b85ae",
+   "/_blob/343c93423d4751e754ad58ffe557173d"
   ]
  }
 }
