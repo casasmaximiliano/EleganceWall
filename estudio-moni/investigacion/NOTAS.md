@@ -366,3 +366,32 @@ Pedido del usuario: analizar si conviene un canal nuevo que enseñe a ganar dine
 1. Un canal sin cara que enseñe "cómo ganar plata con IA" compite con 400 videos por mes, se vence cada mes (cambian las herramientas) y necesita **prueba de resultados**. Sin eso, YouTube y el público lo leen como "gurú".
 2. Lo que sí encaja con lo que sabemos hacer (animación con historia) es el ángulo de **Sr. Valdés**: IA, trabajo y plata contados como historia ("qué trabajos sobreviven", "cuánto cuesta la IA", "cómo gana plata OpenAI", "la estafa de los cursos de IA"). Puede ir **dentro de Moni** como temporada o en un canal hermano.
 3. Si el usuario quiere el canal de "ganar plata con IA", el formato que tiene evidencia es **el suyo, con su cara y sus números**: "armé un canal animado entero con Claude: cuánto costó y cuánto ganó", con grabación de pantalla real. Es la historia que ya estamos viviendo y la única que nadie puede copiar.
+
+## 12/12 · Ronda 5: búsqueda amplia de nichos
+
+Consultas: `scripts/consultas_5.txt` (127 búsquedas en nichos generales, desde 01/12/2025). Canales nuevos respecto de la ronda 4: 2.396. Enriquecidos: 2.460 canales, 107.539 videos.
+
+Mediana de suscriptores y porcentaje de canales con 10k+, 50k+ y con algún video >100k (solo canales nuevos, con 8+ videos, y al menos 40 % de sus videos en el nicho por título):
+
+| Nicho | n | Subs (mediana) | 10k+ | 50k+ | Video >100k |
+|---|---|---|---|---|---|
+| Cine/series | 9 | 124.000 | 89 % | 78 % | 78 % |
+| Estafas/crimen | 6 | 206.030 | 50 % | 50 % | 67 % |
+| Autos | 41 | 36.000 | 73 % | 46 % | 59 % |
+| Comida/bebidas | 10 | 5.915 | 30 % | 20 % | 50 % |
+| Videojuegos | 53 | 8.720 | 47 % | 38 % | 47 % |
+| Precios/consumo | 34 | 4.410 | 38 % | 15 % | 41 % |
+| Deportes | 11 | 1.230 | 36 % | 18 % | 36 % |
+| Viajes/hoteles | 22 | 5.985 | 41 % | 14 % | 27 % |
+| Mascotas | 13 | 1.260 | 15 % | 15 % | 23 % |
+| Economía/países | 40 | 1.133 | 30 % | 8 % | 22 % |
+| Marcas/empresas | 44 | 352 | 16 % | 9 % | 18 % |
+| Cosmética/moda | 26 | 2.290 | 23 % | 8 % | 15 % |
+| IA/tecnología | 45 | 2.940 | 33 % | 16 % | 13 % |
+| Dinero/millonarios | 102 | 110 | 16 % | 12 % | 12 % |
+
+Lectura: la clasificación por palabras clave es aproximada (n chico en algunos nichos). Los nichos con más canales que superan 100k en un video son cine/series, estafas/crimen, autos y comida/bebidas. "Dinero/millonarios" tiene muchos canales pero casi ninguno despega: la competencia es alta y el techo es bajo.
+
+Videos largos de canales nuevos que superaron 5× sus suscriptores y 100k vistas en menos de un año: 671. Los ejemplos más fuertes: "Destino Real Vadube" (951 k subs; 15,9 M, 9,7 M y 7,1 M), "Carlos Brandt | El Mer" (320 k; 13,0 M sobre productos de ROSS), "Detrás del Enigma" (600 k; 7,0 M, 5,0 M, 4,0 M), "Alerta de Consumo" (31,8 k; "8 whiskys que NO debes comprar", 4,6 M), "The Philosophy Of Mark" (116 k; Panera 3,3 M, Crumbl 3,3 M), "Fábrica Oculta" (Rolex 2,6 M con 72,5 k subs), "Detrás del titular" (38 k; Sinaloa 3,1 M), "Nigel Lewis" (347 k; cerdo 4,5 M).
+
+Conclusión para un canal nuevo: el patrón que más se repite en formatos de "por dentro" (cómo se fabrica, la verdad sobre productos, la fábrica, lo que nadie cuenta de una marca) con video largo. Las historias animadas de estafas y crímen también aparecen mucho. Dinero/millonarios genérico está saturado.
