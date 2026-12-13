@@ -321,6 +321,9 @@ def main():
     def igual(a, b):
         return all(all(abs(a[n][i][j] - b[n][i][j]) < 1e-5 for i in range(4) for j in range(4)) for n in a)
     for f in range(0, len(tray), paso):
+        if os.path.exists(os.path.join(dst, f"c_{f:04d}.png")) and \
+                os.path.exists(os.path.join(dst, f"_s1_{f:04d}.png")) and os.path.exists(os.path.join(dst, "_s0.png")):
+            continue  # ya estaba (Blender a veces se cierra solo en renders largos: se vuelve a correr y sigue)
         if f >= paso and igual(tray[f], tray[f - paso]):  # quieto: el mismo cuadro que el anterior
             shutil.copy(os.path.join(dst, f"c_{f - paso:04d}.png"), os.path.join(dst, f"c_{f:04d}.png"))
             shutil.copy(os.path.join(dst, f"_s1_{f - paso:04d}.png"), os.path.join(dst, f"_s1_{f:04d}.png"))
