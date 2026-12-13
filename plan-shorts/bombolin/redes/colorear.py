@@ -101,14 +101,15 @@ def hoja(png, quien, dst):
     pg.save(dst, dpi=(300, 300), quality=95)
 
 
-os.makedirs(os.path.join(OUT, "_tmp"), exist_ok=True)
-for q in QUIENES:
-    M._mats.clear()
-    sc = ARMAR[q]()
-    a_ids(sc)
-    pid = os.path.join(OUT, "_tmp", f"{q}_ids.png")
-    M.render(sc, pid)
-    p = os.path.join(OUT, "_tmp", f"{q}_linea.png")
-    lineas(pid, p)
-    hoja(p, q, os.path.join(OUT, f"Colorear_{NOMBRE[q].replace(' ', '_').replace('í', 'i')}.jpg"))
-    print("OK", q, flush=True)
+if __name__ == "__main__":
+    os.makedirs(os.path.join(OUT, "_tmp"), exist_ok=True)
+    for q in QUIENES:
+        M._mats.clear()
+        sc = ARMAR[q]()
+        a_ids(sc)
+        pid = os.path.join(OUT, "_tmp", f"{q}_ids.png")
+        M.render(sc, pid)
+        p = os.path.join(OUT, "_tmp", f"{q}_linea.png")
+        lineas(pid, p)
+        hoja(p, q, os.path.join(OUT, f"Colorear_{NOMBRE[q].replace(' ', '_').replace('í', 'i')}.jpg"))
+        print("OK", q, flush=True)
