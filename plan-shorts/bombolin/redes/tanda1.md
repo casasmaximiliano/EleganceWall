@@ -28,3 +28,17 @@ Colorear_Bombolin, Colorear_Toto, Colorear_Lula, Colorear_Zumbi y Colorear_Abu_T
 
 - **Pinterest (un pin por personaje):** «Dibujo para colorear de [nombre] — Bombolín y sus amigos». Descripción: «Dibujo gratis para imprimir y colorear de [nombre], de la serie infantil Bombolín y sus amigos. Ideal para niños de 2 a 6 años. Mira los episodios en YouTube.» El enlace va a la lista «Todos los episodios».
 - **Carrusel de Instagram:** los 5 juntos. Texto: «🖍️ ¡Dibujos GRATIS para colorear! Guarda esta publicación, imprímelos y dile a tu peque que elija a su favorito. ¿Cuál colorean primero?»
+
+## Borradores finales en Metricool (13/12, textos personalizados por red)
+
+| Día | Clip | TikTok | Instagram Reel | Pin (20:00) |
+|---|---|---|---|---|
+| Lun 14/12 18:00 | Muñeco (d19) | 466571672 | 466573595 | 466571301 Bombolín |
+| Mar 15/12 18:00 | Jarrón (d17) | 466571732 | 466573635 | 466571346 Toto |
+| Mié 16/12 18:00 | Pelota (d14) | 466571771 | 466573671 | 466571400 Lula |
+| Jue 17/12 18:00 | Ordenar (d12) | 466571822 | 466573723 | 466571465 Zumbi |
+| Vie 18/12 18:00 | Zumbi (d13) | 466571886 | 466573825 | 466571526 Abu Tortu |
+| Sáb 19/12 10:00 | Lula (d15) | 466571949 | 466573955 | — |
+| Dom 20/12 10:00 | Figurita (d16) | 466572010 | 466573999 | — |
+
+Carrusel de Instagram con los 5 dibujos: 466565375 (mar 15/12 12:00).
