@@ -21,6 +21,7 @@ abrazar). Tipos:
 - "abrazar":      se acerca a «hacia» hasta tocarlo (sin atravesarlo) con los brazos adelante y ojos felices
                   cerrados; si «hacia» es un objeto que lleva pegado (el peluche), lo aprieta contra el cuerpo.
 - "agacharse":    se achica en alto ~25 % y vuelve.
+- "recoger":      se agacha a agarrar o dejar algo y se endereza (1 s); la ponen solos los objetos vivos (vivos.py).
 - "esconderse":   detrás de «hacia» si es un personaje (se corre detrás y queda tapado), o hacia un lugar del mundo
                   (camina hasta ahí y queda escondido); sin «hacia», se achica, se tapa con los brazos y tiembla.
 - "temblar":      vibración pequeña y rápida (miedo o frío).
@@ -49,6 +50,7 @@ TIPOS = {
     "dormir": (None, 0.6, 0.5),
     "abrazar": (None, 0.45, 0.4),
     "agacharse": (None, 0.3, 0.3),
+    "recoger": (1.0, 0.0, 0.0),  # se agacha a agarrar (o dejar) algo y vuelve (la usan los objetos vivos)
     "esconderse": (None, 0.35, 0.35),
     "temblar": (None, 0.12, 0.2),
     "caer": (1.7, 0.0, 0.0),
@@ -193,6 +195,11 @@ def pose(estados, ctx):
             brazos(75.0, 75.0, k)
             m["ojos"] = m["ojos"] or k > 0.7
             m["sy"] *= 1 - 0.03 * k * (0.5 + 0.5 * math.sin(t * 5))
+        elif q == "recoger":  # baja, toma o deja el objeto (a la mitad) y se endereza
+            kk = math.sin(math.pi * min(1.0, e["p"]))
+            m["sy"] *= 1 - 0.22 * kk
+            m["sx"] *= 1 + 0.08 * kk
+            brazos(35.0, 35.0, kk)
         elif q == "agacharse":
             m["sy"] *= 1 - 0.25 * k
             m["sx"] *= 1 + 0.10 * k

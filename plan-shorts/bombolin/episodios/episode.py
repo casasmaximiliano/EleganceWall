@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
+import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
 from eps_1_5 import EPS_A  # noqa: E402
 from eps_6_9 import EPS_B  # noqa: E402
@@ -227,6 +228,15 @@ OBJ3D_DIR = os.environ.get("BOMBOLIN_OBJ3D")
 # Alto relativo de las variantes 3D (personaje + objeto en una sola imagen) respecto del personaje solo
 VAR_H = {"TOTO-sucio": 1.117, "TOTO-banera": 1.401, "TOTO-cama": 1.62, "TOTO-limpio": 1.131}
 _PROPS = {}
+
+
+def _realzar(im):
+    """El mismo realce de color que prop_img (para las capas de los contenedores)."""
+    from PIL import ImageEnhance
+    a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
+    im.putalpha(a)
+    return im
 
 
 def prop_img(name, h=None, w=None):
@@ -816,6 +826,7 @@ class Painter:
             self.race[si] = dict(f0=f0, v=np.array(vs), off=np.array(offs), start=start, end=off, cfg=r)
         # mundo 3D: escenas con dict(mode="mundo") cuyo tema tiene vistas renderizadas (si no, como siempre)
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
+        self.vivos, self._vivo_peg, self._zd_prev = {}, {}, {}
         self.zd, self.foot, self._flip = {}, {}, {}
         self.manos = {}
         self._sv = {}  # valores suavizados en el tiempo (ver _suave)
@@ -833,6 +844,10 @@ class Painter:
             esc.desde_inicio = bool(s.get("plano_desde_inicio"))  # el plano de la 1.ª frase rige desde el cuadro 0
             if esc.ok:
                 self.mundo[si] = esc
+                st_ = s.get("stage") or []
+                if any(it.get("mode") in ("vivo", "caja", "momento") for it in st_):  # objetos con vida propia (vivos.py)
+                    self.vivos[si] = VV.Vivos(st_, evs, esc, OBJ3D_DIR, outline=lambda im: outline(im, px=5),
+                                              realzar=_realzar)
 
     def boca(self, c, fi, is_sp):
         """Boca abierta o cerrada: se abre en tramos de 1/8 s (uno sí, uno no) mientras suena su voz. Se decide
@@ -1999,6 +2014,9 @@ class Painter:
 
     def _ground_mundo(self, layer, it, tt):
         """Objeto apoyado en su punto del piso del mundo 3D, con sombra y tapado por lo que tenga delante."""
+        if it.get("mode") == "_vivo":
+            it["fn"](layer)
+            return
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
@@ -2025,6 +2043,9 @@ class Painter:
         if its:
             self.stage_front(frame, its, tt, fase=fase)
             self._hechos.update(id(it) for it in its if fase != "antes")
+        if fase != "antes":  # objetos vivos que lleva en la mano (vivos.py)
+            for fn in self._vivo_peg.get(who, []):
+                fn(frame)
 
     def _pt_vuela(self, p):
         """Punto del camino de «vuela» en fracciones de la pantalla: (x, y); dict(who=...) = la cabeza de un
@@ -2666,6 +2687,7 @@ class Painter:
             self.heads = {}
             self.box = {}
             self.cbox = {}
+            self._zd_prev = dict(self.zd)  # (los objetos vivos usan la del cuadro anterior antes de dibujar)
             self.zd, self.foot = {}, {}
             stage = sg.get("stage") or []
             if STYLE2 and not stage and not sg.get("race") and not sg.get("clip") and sg.get("theme") != "board" \
@@ -2701,6 +2723,14 @@ class Painter:
                         zg = self._z_ground(it)
                         if zg is not None:
                             self._grounds.append((zg, it))
+                self._grounds.sort(key=lambda g: -g[0])
+            self._vivo_peg = {}
+            if self.mcur is not None and si in self.vivos:  # objetos con vida propia: por profundidad o pegados
+                for z_, peg, fn in VV.Dibujo(self, self.vivos[si], tt, li).dibujables():
+                    if peg is not None:
+                        self._vivo_peg.setdefault(peg, []).append(fn)
+                    else:
+                        self._grounds.append((z_, dict(mode="_vivo", fn=fn)))
                 self._grounds.sort(key=lambda g: -g[0])
             if items:
                 self.stage_back(layer, items, tt)

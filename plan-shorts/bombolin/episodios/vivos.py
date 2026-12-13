@@ -1,0 +1,557 @@
+"""Objetos con vida propia (fase 1 del plan de objetos, 13/12/2026).
+
+Un objeto se declara UNA vez por escena, con dónde empieza y la lista de lo que le pasa; el motor hace el
+movimiento completo (el personaje camina hasta él, se agacha, el objeto sube a su mano en un arco, lo acompaña
+mientras camina, entra en la caja por arriba y queda tapado por la pared de adelante). Nada aparece ni desaparece
+por arte de magia: si sale de la imagen es porque entró en algo, se lo llevaron o salió de cuadro.
+
+En la puesta en escena (solo escenas del mundo 3D, dict(mode="mundo")):
+
+    CAJA("caja", "toybox", en=(-3.2, 3.0), alto=0.9)            # contenedor abierto (3d/contenedores.py)
+    OBJ("auto", "car", en=(-1.9, -0.2), alto=0.45, pasa=[
+        ("agarra", "TOTO", 2),                                     # frase 2: va hasta el auto, se agacha y lo toma
+        ("guarda", "caja", 3),                                     # frase 3: lo lleva a la caja y lo mete
+    ])
+
+Verbos (verbo, argumento, frase[, opciones]):
+    agarra  QUIÉN           camina hasta el objeto (va=False: no camina), se agacha y lo toma
+    guarda  CAJA            camina hasta la caja (va=False: no) y lo mete adentro (queda tapado por el frente)
+    saca    QUIÉN           (el objeto está en una caja) camina hasta la caja, se agacha y lo saca
+    suelta  LUGAR o (x, y)  lo deja en el piso (camina hasta ahí si es un lugar lejano: va=True)
+    da      QUIÉN           se lo pasa a otro, de mano en mano, en un arco
+    tira    LUGAR o (x, y)  lo tira: vuela alto, cae y rebota dos veces
+Opciones: en=segundos desde que empieza la frase; arco=alto del arco en metros del mundo; giro=grados que gira.
+Un objeto puede empezar dentro de una caja: en="caja:ID".
+
+Momentos clave con física de verdad (fase 4, 3d/momentos.py; carpeta en BOMBOLIN_MOMENTOS):
+    MOMENTO("jarron", "jarron_mesita", frase=5, en=1.2)
+El objeto está en la escena desde el principio (el cuadro 0 del render: entero, con la luz y la perspectiva de la
+vista) y en la frase 5 (+1,2 s) se inclina, cae y se rompe con la física de Blender; después quedan los pedazos
+quietos en el piso. Suena «crash» en el cuadro del golpe. Se ve solo en la vista con la que se renderizó (el
+control avisa si la cámara está en otra).
+
+Cómo agarra cada uno: Bombolín y Abu con la mano; Toto en la cabeza; Zumbi colgando de las patitas; Lula al
+costado (con su viento).
+"""
+import json
+import math
+import os
+
+from PIL import Image
+
+DUR = dict(agarra=0.45, saca=0.55, guarda=0.85, suelta=0.5, da=0.6, tira=1.0)
+RECOGER = 1.0  # lo que dura la acción «recoger» (se agacha y vuelve); el objeto sube entre 0.35 y 0.8
+CAJA_D = 1.0 / 0.9  # fondo de la caja de juguetes por unidad de alto (para ubicar la pared de adelante)
+
+
+def MOMENTO(id, nombre, frase, en=0.0, frm=0, crash=True):
+    """Un momento clave renderizado con física (3d/momentos.py)."""
+    d = dict(mode="momento", id=id, nombre=nombre, frase=frase, en=en, frm=frm, crash=crash)
+    info, _ = _info_momento(nombre)
+    if info:  # la cámara lo encuadra en la frase en que se cae y la siguiente (y nadie se para donde caen los pedazos)
+        d.update(vista=info["vista"], mostrar=True, at=(info["x"] + 0.2, info["y"] - 1.0), alto=1.5, em=id,
+                 frm_mostrar=frase)
+    return d
+
+
+def _info_momento(nombre):
+    base = os.environ.get("BOMBOLIN_MOMENTOS", "")
+    try:
+        with open(os.path.join(base, nombre, "info.json")) as f:
+            return json.load(f), os.path.join(base, nombre)
+    except OSError:
+        print(f"AVISO vivos: falta el momento {nombre} en BOMBOLIN_MOMENTOS (3d/momentos.py)", flush=True)
+        return None, None
+
+
+def OBJ(id, sp, en, alto, pasa=(), frm=0, em="•", mostrar=True):
+    """Objeto con vida propia (ver arriba)."""
+    dentro = isinstance(en, str) and en.startswith("caja:")
+    return dict(mode="vivo", id=id, sp=sp, en=en, at=None if dentro else en, alto=alto, pasa=list(pasa), frm=frm,
+                em=em, mostrar=mostrar and not dentro)
+
+
+def CAJA(id, sp, en, alto=0.9, frm=0):
+    """Contenedor abierto en el piso (dos capas: atrás y frente)."""
+    return dict(mode="caja", id=id, sp=sp, en=en, at=en, alto=alto, frm=frm, mostrar=True)
+
+
+def _ev(e):
+    v, arg, fr = e[:3]
+    return v, arg, int(fr), (e[3] if len(e) > 3 else {})
+
+
+def _junto(destino, desde, ancho, delante=0.1):
+    """Lugar para pararse al lado de algo (nunca detrás: la caja lo taparía): del costado por donde viene, un poco
+    más cerca de la cámara. destino y desde son (x, y); si no se conocen, devuelve destino tal cual."""
+    if not isinstance(destino, tuple) or len(destino) != 2:
+        return destino, False
+    lado = 1.0
+    if isinstance(desde, tuple) and len(desde) == 2 and abs(desde[0] - destino[0]) > 1e-3:
+        lado = 1.0 if desde[0] > destino[0] else -1.0
+    return (destino[0] + lado * ancho, destino[1] - delante), True
+
+
+def expandir(stage):
+    """Agrega a la puesta en escena las caminatas y las acciones que piden los verbos (la hora exacta de cada acción
+    se ajusta después, cuando se sabe cuándo llega cada uno: ver Vivos)."""
+    out = list(stage)
+    for it in stage:  # el «crash» de cada momento clave, en el cuadro del golpe
+        if it.get("mode") == "momento" and it.get("crash"):
+            info, _ = _info_momento(it["nombre"])
+            if info and info.get("golpe") is not None:
+                t = it.get("en", 0.0) + (info["golpe"] - info["quieto"]) / info["fps"]
+                out.append(dict(mode="sfx", name="crash", frm=it["frase"], at=round(t, 3)))
+    cajas = {it["id"]: it for it in stage if it.get("mode") == "caja"}
+    donde = {it["who"]: it.get("at") for it in stage if it.get("mode") == "pos"}  # dónde está cada uno (si se sabe)
+    eventos = []  # (frase, orden, objeto, evento): los verbos de todos los objetos en el orden en que pasan
+    for it in stage:
+        if it.get("mode") == "vivo":
+            for j, e in enumerate(it["pasa"]):
+                eventos.append((_ev(e)[2], j, it, e))
+    estado = {it["id"]: (None, it["en"]) for it in stage if it.get("mode") == "vivo"}  # (quién lo tiene, dónde)
+
+    agacho = {}  # quién se acaba de agachar (la próxima caminata espera a que se enderece)
+
+    def camina(who, destino, ancho, fr, oid, e, delante=0.1):
+        tgt, junto = _junto(destino, donde.get(who), ancho, delante)
+        wk = dict(mode="walk", who=who, to=tgt, frm=fr, _vivo=oid, _e=e, dentro=junto)
+        if agacho.get(who) == fr:
+            wk["espera_prev"] = RECOGER
+        out.append(wk)
+        donde[who] = tgt
+
+    for fr, _, it, e in sorted(eventos, key=lambda x: (x[0], x[1])):
+        v, arg, fr, op = _ev(e)
+        quien, lugar = estado[it["id"]]
+        alto = it["alto"]
+        if v in ("agarra", "saca"):
+            if isinstance(lugar, str) and lugar.startswith("caja:"):
+                c = cajas[lugar[5:]]
+                destino, ancho, dl = c["en"], 0.7 * c["alto"] / 0.9 + 0.45, 0.5 * CAJA_D * c["alto"] + 0.45
+            else:
+                destino, ancho, dl = lugar, 0.25 + 0.5 * alto + 0.35, 0.1
+            if op.get("va", True) and destino is not None:
+                camina(arg, destino, op.get("lado_ancho", ancho), fr, it["id"], e, dl)
+            out.append(dict(mode="accion", who=arg, que="recoger", frm=fr, _vivo=(it["id"], e)))
+            agacho[arg] = fr
+            estado[it["id"]] = (arg, ("mano", arg))
+        elif v == "guarda":
+            c = cajas[arg]
+            if op.get("va", True) and quien:
+                camina(quien, c["en"], 0.7 * c["alto"] / 0.9 + 0.75, fr, it["id"], e, 0.5 * CAJA_D * c["alto"] + 0.2)
+            out.append(dict(mode="accion", who=quien, que="recoger", frm=fr, _vivo=(it["id"], e)))
+            agacho[quien] = fr
+            estado[it["id"]] = (None, "caja:" + arg)
+        elif v == "suelta":
+            if op.get("va", False) and quien:
+                camina(quien, arg, 0.7, fr, it["id"], e)
+            out.append(dict(mode="accion", who=quien, que="recoger", frm=fr, _vivo=(it["id"], e)))
+            estado[it["id"]] = (None, arg)
+        elif v == "da":
+            estado[it["id"]] = (arg, ("mano", arg))
+        elif v == "tira":
+            estado[it["id"]] = (None, arg)
+    return out
+
+
+class Vivos:
+    """Los objetos vivos y las cajas de una escena del mundo 3D, con su recorrido en el tiempo."""
+
+    def __init__(self, stage, evs, esc, obj_dir, outline=None, realzar=None):
+        self.esc, self.evs, self.dir = esc, evs, obj_dir
+        self.outline, self.realzar = outline, realzar
+        self.cajas = {it["id"]: dict(it) for it in stage if it.get("mode") == "caja"}
+        for c in self.cajas.values():
+            c["x"], c["y"] = esc._pt(c["en"], True)
+            c["img"] = self._capas(c["sp"])
+        self.momentos = []
+        for it in stage:
+            if it.get("mode") != "momento":
+                continue
+            info, d = _info_momento(it["nombre"])
+            if info is None:
+                continue
+            fr = it["frase"]
+            t0 = (evs[fr]["t"] if fr < len(evs) else 1e9) + it.get("en", 0.0)
+            self.momentos.append(dict(it=it, info=info, dir=d, t0=t0, cache={}))
+        self.objs = []
+        accs = {id(a.get("_vivo", (None, None))[1]): a for a in stage
+                if a.get("mode") == "accion" and isinstance(a.get("_vivo"), tuple)}
+        for it in stage:
+            if it.get("mode") != "vivo":
+                continue
+            o = dict(it=it, segs=[])
+            lug = self._lugar(it["en"])
+            quien = None
+            t_prev = -1e9
+            for e in it["pasa"]:
+                v, arg, fr, op = _ev(e)
+                if fr >= len(evs):
+                    print(f"AVISO vivos: {it['id']}: la frase {fr} no existe", flush=True)
+                    continue
+                te = evs[fr]["t"] + op.get("en", 0.0)
+                actor = arg if v in ("agarra", "saca") else quien
+                if v in ("agarra", "saca", "guarda", "suelta") and actor:
+                    te = max(te, self._llega(actor, e))
+                te = max(te, t_prev + 0.05)
+                acc = accs.get(id(e))
+                if acc is not None:  # la acción de agacharse empieza cuando llegó (y no antes)
+                    acc["delay"] = te - evs[fr]["t"] + 0.05
+                if v in ("agarra", "saca"):
+                    t0 = te + 0.35
+                    dest = ("mano", arg)
+                    quien = arg
+                elif v == "guarda":
+                    t0, dest, quien = te + 0.25, ("dentro", arg), None
+                elif v == "suelta":
+                    t0, dest, quien = te + 0.3, self._lugar(arg), None
+                elif v == "da":
+                    t0, dest, quien = te, ("mano", arg), arg
+                elif v == "tira":
+                    t0, dest, quien = te + 0.1, self._lugar(arg), None
+                else:
+                    print(f"AVISO vivos: {it['id']}: verbo «{v}» desconocido", flush=True)
+                    continue
+                d = op.get("dur", DUR[v])
+                o["segs"].append(dict(t0=t0, t1=t0 + d, a=lug, b=dest, v=v, arco=op.get("arco"),
+                                      giro=op.get("giro", 25.0 if v in ("tira", "guarda") else 10.0)))
+                lug, t_prev = dest, t0 + d
+            o["ini"] = self._lugar(it["en"])
+            self.objs.append(o)
+
+    # ---------------------------------------------------------------- armado
+    def _lugar(self, en):
+        if isinstance(en, str) and en.startswith("caja:"):
+            return ("dentro", en[5:])
+        if isinstance(en, tuple) and en and en[0] in ("mano", "dentro"):
+            return en
+        x, y = self.esc._pt(en, True)
+        return ("piso", x, y)
+
+    def _llega(self, who, e):
+        """Cuándo termina la caminata que pidió el evento e (si no caminó para eso: -inf)."""
+        tr = self.esc.tracks.get(who)
+        for sg in (tr or {}).get("segs", []):
+            if sg.get("wk") is not None and sg["wk"].get("_e") is e:
+                return sg["t1"] + 0.1
+        return -1e9
+
+    def _capas(self, sp):
+        base = os.path.join(self.dir, sp)
+        try:
+            at = Image.open(base + "_atras.png").convert("RGBA")
+            fr = Image.open(base + "_frente.png").convert("RGBA")
+            with open(base + ".json") as f:
+                js = json.load(f)
+        except OSError:
+            print(f"AVISO vivos: falta el contenedor {sp} en {self.dir} (3d/contenedores.py)", flush=True)
+            return None
+        if self.realzar:
+            at, fr = self.realzar(at), self.realzar(fr)
+        if self.outline:
+            at, fr = self.outline(at), self.outline(fr)
+            pad = (at.width - Image.open(base + "_atras.png").width) // 2
+        else:
+            pad = 0
+        return dict(atras=at, frente=fr, js=js, pad=pad, w0=at.width - 2 * pad, h0=at.height - 2 * pad, cache={})
+
+    # ---------------------------------------------------------------- estado en el tiempo
+    def visible(self, o, li):
+        return li >= o["it"].get("frm", 0)
+
+    def estado(self, o, tt):
+        """(lugar, None) quieto, o (seg, k) en movimiento."""
+        lug = o["ini"]
+        for s in o["segs"]:
+            if tt < s["t0"]:
+                break
+            if tt < s["t1"]:
+                return s, (tt - s["t0"]) / (s["t1"] - s["t0"])
+            lug = s["b"]
+        return lug, None
+
+    def quien_lleva(self, tt):
+        """{personaje: id del objeto} de lo que cada uno tiene en la mano en tt (para no dibujarle otra cosa)."""
+        out = {}
+        for o in self.objs:
+            lug, k = self.estado(o, tt)
+            if k is None and lug[0] == "mano":
+                out[lug[1]] = o["it"]["id"]
+        return out
+
+
+# -------------------------------------------------------------------- dibujo (lo usa episode.Painter)
+def _ease(k):
+    return k * k * (3 - 2 * k)
+
+
+class Dibujo:
+    """Convierte el estado de cada objeto en algo para dibujar en el cuadro, con su profundidad."""
+
+    def __init__(self, P, vv, tt, li):
+        self.P, self.vv, self.tt, self.li = P, vv, tt, li
+        mc = P.mcur
+        self.V, self.ox, self.esc = mc["V"], mc["ox"], mc["esc"]
+        self.W, self.H = P.W, P.H
+
+    def proy(self, x, y, h=0.0):
+        V = self.V
+        u, v, z = V.project((x, y, V.piso + self.esc.terreno(x, y) + h), self.W, self.H, self.ox)
+        return u, v, z, V.ppu(z, self.W, self.H) if z > 0.05 else 0.0
+
+    def mano(self, who, alto):
+        """Punto de apoyo del objeto en who: (u, v_abajo del objeto, z, alto_px, cómo)."""
+        P = self.P
+        b = P.box.get(who)
+        z = P.zd.get(who, P._zd_prev.get(who))
+        if b is None or z is None:
+            return None
+        px, top, ww, hh = b
+        h = alto * self.V.ppu(z, self.W, self.H)
+        z = z - 0.12  # delante del cuerpo
+        if who == "TOTO":  # sin brazos: lo lleva en la cabeza
+            h = min(h, 0.55 * hh)
+            return px, top + 0.08 * hh, z, h, "cabeza"
+        if who == "ZUMBI":  # colgando de las patitas
+            h = min(h, 0.9 * hh)
+            return px, top + 0.9 * hh + h, z, h, "colgado"
+        if who == "LULA":  # al costado, con su viento
+            return px + 0.45 * ww, top + 0.85 * hh, z, min(h, 0.6 * hh), "costado"
+        mm = P.manos.get(who) or {}
+        m = mm.get("der") or mm.get("izq")
+        if m is not None:
+            return m[0], m[1] + 0.5 * h, z, h, "mano"
+        return px + 0.38 * ww, top + 0.55 * hh + 0.5 * h, z, h, "mano"
+
+    def punto(self, lug, o):
+        """Lugar → (u, v_abajo, z, alto_px)."""
+        alto = o["it"]["alto"]
+        if lug[0] == "piso":
+            u, v, z, ppu = self.proy(lug[1], lug[2])
+            return u, v, z, alto * ppu
+        if lug[0] == "mano":
+            m = self.mano(lug[1], alto)
+            return None if m is None else m[:4]
+        if lug[0] == "dentro":
+            c = self.vv.cajas[lug[1]]
+            k = c["alto"] / 0.9
+            u, v, z, ppu = self.proy(c["x"], c["y"], 0.08 * k)
+            return u, v, z + 0.05, alto * ppu
+        return None
+
+    def boca(self, cid, o, alto_px):
+        """Arriba de la boca de la caja (el objeto pasa por ahí antes de caer adentro)."""
+        c = self.vv.cajas[cid]
+        u, v, z, ppu = self.proy(c["x"], c["y"], c["alto"] + 0.1)
+        return u, v, z, alto_px
+
+    def dibujables(self):
+        """Lista de (z, pegado_a, función(layer)) para este cuadro."""
+        out = []
+        for c in self.vv.cajas.values():
+            if self.li < c.get("frm", 0) or c["img"] is None:
+                continue
+            out += self._caja(c)
+        for m in self.vv.momentos:
+            out += self._momento(m)
+        for o in self.vv.objs:
+            if not self.vv.visible(o, self.li):
+                continue
+            peg = self._peg(o)
+            if peg is not None:  # pegado a un personaje: la posición se calcula recién al dibujarlo (su mano de ahora)
+                def f(layer, o=o):
+                    r2 = self._objeto(o)
+                    if r2 is not None:
+                        r2[2](layer)
+                out.append((0.0, peg, f))
+                continue
+            r = self._objeto(o)
+            if r is not None:
+                out.append(r)
+        return out
+
+    def _peg(self, o):
+        """A quién va pegado el objeto en este cuadro (se dibuja junto con ese personaje), o None."""
+        st, k = self.vv.estado(o, self.tt)
+        if k is None:
+            return st[1] if st[0] == "mano" else None
+        if st["b"][0] == "dentro":
+            return st["a"][1] if (st["a"][0] == "mano" and k < 0.35) else None
+        if st["b"][0] == "mano" and k > 0.5:
+            return st["b"][1]
+        if st["a"][0] == "mano" and k <= 0.5:
+            return st["a"][1]
+        return None
+
+    def _caja(self, c):
+        P, I = self.P, c["img"]
+        js, k = I["js"], c["alto"] / 0.9
+        yf = c["y"] - 0.5 * CAJA_D * c["alto"]  # pared de adelante
+        uf, vf, zf, ppu = self.proy(c["x"], yf)
+        _, vt, _, _ = self.proy(c["x"], yf, c["alto"])
+        if zf < 0.6 or vf - vt < 2:
+            return []
+        hpx = (vf - vt) / max(1e-3, js["piso"] - js["borde_frente"])  # alto de la imagen original en px
+        s = hpx / I["h0"]
+        key = int(hpx)
+        if key not in I["cache"]:
+            if len(I["cache"]) > 60:
+                I["cache"].clear()
+            I["cache"][key] = tuple(im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+                                    for im in (I["atras"], I["frente"]))
+        at, fr = I["cache"][key]
+        x0 = uf - (js["boca"][0] * I["w0"] + I["pad"]) * s
+        y0 = vf - (js["piso"] * I["h0"] + I["pad"]) * s
+        _, _, zc, _ = self.proy(c["x"], c["y"])
+        eps = 0.6 * at.width / max(1e-6, ppu)
+        from episode import soft_shadow  # noqa (import tardío: episode importa este módulo)
+        shd = soft_shadow(int(at.width * 0.55), 0.55)
+        xy = (int(x0), int(y0))
+
+        def f_at(layer, at=at, xy=xy, z=zc + 0.3):
+            P._put(layer, shd, (int(uf - shd.width / 2), int(vf - shd.height / 2)), z, eps=eps)
+            P._put(layer, at, xy, z, eps=eps)
+
+        def f_fr(layer, fr=fr, xy=xy, z=zc - 0.3):
+            P._put(layer, fr, xy, z, eps=eps)
+        return [(zc + 0.3, None, f_at), (zc - 0.3, None, f_fr)]
+
+    def _momento(self, m):
+        """El cuadro del render con física que toca ahora, ubicado con el mismo mapeo que el fondo de la vista."""
+        info, V = m["info"], self.V
+        if self.li < m["it"].get("frm", 0):
+            return []
+        if os.path.basename(V.base) != f"{info['tema']}_{info['vista']}":
+            return []  # la cámara está en otra vista: el render no sirve (lo avisa el control)
+        tt = self.tt
+        if tt < m["t0"]:
+            idx = 0
+        else:
+            idx = min(info["cuadros"] - 1, info["quieto"] + int((tt - m["t0"]) * info["fps"]))
+        paso = info.get("paso", 1)
+        idx = min(idx // paso * paso, (info["cuadros"] - 1) // paso * paso)
+        s, x0, y0 = V.mapping(self.W, self.H, self.ox)
+        k = s * V.Wv / info["res"][0]  # píxeles de la salida por píxel del render
+        key = (idx, round(k, 4))
+        if key not in m["cache"]:
+            if len(m["cache"]) > 8:
+                m["cache"].clear()
+            capas = []
+            for pre in ("s", "c"):
+                im = Image.open(os.path.join(m["dir"], f"{pre}_{idx:04d}.png")).convert("RGBA")
+                bb = im.getchannel("A").getbbox()
+                if bb is None:
+                    capas.append(None)
+                    continue
+                im = im.crop(bb)
+                if pre == "c" and self.vv.realzar:
+                    im = self.vv.realzar(im)
+                im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+                capas.append((im, (bb[0] * k, bb[1] * k)))
+            m["cache"][key] = capas
+        sh, co = m["cache"][key]
+        z = info["z"][min(idx, len(info["z"]) - 1)]
+        P = self.P
+        out = []
+        if co is not None:
+            im, (dx, dy) = co
+            eps = 0.6 * im.width / max(1e-6, V.ppu(z, self.W, self.H)) + 0.4
+
+            def f(layer, im=im, xy=(int(x0 + dx), int(y0 + dy)), sh=sh, eps=eps):
+                if sh is not None:
+                    P._put(layer, sh[0], (int(x0 + sh[1][0]), int(y0 + sh[1][1])), z + 0.4, eps=eps)
+                P._put(layer, im, xy, z, eps=eps)
+            out.append((z, None, f))
+        return out
+
+    def _img(self, o, h, rot=0.0, sq=1.0):
+        from episode import prop_img
+        im = prop_img(o["it"]["sp"], h=max(8, int(h * sq)))
+        if sq != 1.0:
+            im = im.resize((max(1, int(im.width / max(0.6, sq) ** 0.5)), im.height), Image.LANCZOS)
+        if abs(rot) > 0.5:
+            im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+        return im
+
+    def _objeto(self, o):
+        P, tt = self.P, self.tt
+        st, k = self.vv.estado(o, tt)
+        if k is None:  # quieto
+            lug = st
+            pt = self.punto(lug, o)  # adentro de una caja también se dibuja: asoma si es más alto que la pared
+            if pt is None:
+                return None
+            u, v, z, h = pt
+            peg = lug[1] if lug[0] == "mano" else None
+            bal = 3.0 * math.sin(tt * 4) if lug[0] == "mano" else 0.0  # se balancea un poquito al caminar
+            return z, peg, self._f(o, u, v, z, h, rot=bal, sombra=lug[0] == "piso", ocl=lug[0] != "mano")
+        s = st
+        A, B = self.punto(s["a"], o), self.punto(s["b"], o)
+        if A is None or B is None:
+            return None
+        ke = _ease(k)
+        if s["b"][0] == "dentro":  # arco hasta arriba de la boca (70 %) y después cae adentro
+            M = self.boca(s["b"][1], o, B[3])
+            if k < 0.7:
+                q = k / 0.7
+                qe = _ease(q)
+                u = A[0] + (M[0] - A[0]) * qe
+                v = A[1] + (M[1] - A[1]) * qe - (s["arco"] or 0.45) * self.V.ppu(M[2], self.W, self.H) * 4 * q * (1 - q)
+                z = A[2] + (B[2] - A[2]) * qe
+                h = A[3] + (B[3] - A[3]) * qe
+            else:
+                q = (k - 0.7) / 0.3
+                u, v = M[0] + (B[0] - M[0]) * q, M[1] + (B[1] - M[1]) * q * q
+                z, h = B[2], B[3]
+            rot = s["giro"] * math.sin(math.pi * k)
+            peg = s["a"][1] if (s["a"][0] == "mano" and k < 0.35) else None
+            return z, peg, self._f(o, u, v, z, h, rot=rot, ocl=peg is None)
+        arco = s["arco"]
+        if arco is None:
+            arco = {"agarra": 0.15, "saca": 0.35, "suelta": 0.12, "da": 0.3, "tira": 1.2}.get(s["v"], 0.2)
+        pp = self.V.ppu(0.5 * (A[2] + B[2]), self.W, self.H)
+        if s["v"] == "tira":  # vuelo alto y dos rebotes que pierden fuerza
+            k1 = min(1.0, k / 0.62)
+            u = A[0] + (B[0] - A[0]) * min(1.0, k / 0.8)
+            if k < 0.62:
+                v = A[1] + (B[1] - A[1]) * k1 - arco * pp * 4 * k1 * (1 - k1)
+            else:
+                r = (k - 0.62) / 0.38
+                n, rr = (0, r / 0.6) if r < 0.6 else (1, (r - 0.6) / 0.4)
+                v = B[1] - arco * pp * (0.28 if n == 0 else 0.1) * 4 * rr * (1 - rr)
+            z = A[2] + (B[2] - A[2]) * min(1.0, k / 0.8)
+            h = A[3] + (B[3] - A[3]) * min(1.0, k / 0.8)
+            rot = s["giro"] * 4 * k
+            sq = 0.85 if (0.62 <= k < 0.66 or 0.85 <= k < 0.88) else 1.0  # se aplasta al pegar en el piso
+            return z, None, self._f(o, u, v, z, h, rot=rot, sq=sq, sombra=True, ocl=True)
+        u = A[0] + (B[0] - A[0]) * ke
+        v = A[1] + (B[1] - A[1]) * ke - arco * pp * 4 * k * (1 - k)
+        z = A[2] + (B[2] - A[2]) * ke
+        h = A[3] + (B[3] - A[3]) * ke
+        rot = s["giro"] * math.sin(math.pi * k)
+        # pegado al personaje que lo tiene (o lo va a tener): se dibuja con él (lo tapan los que están delante)
+        if s["b"][0] == "mano" and k > 0.5:
+            peg = s["b"][1]
+        elif s["a"][0] == "mano" and k <= 0.5:
+            peg = s["a"][1]
+        else:
+            peg = None
+        sq = 0.88 if (s["b"][0] == "piso" and k > 0.93) else 1.0
+        return z, peg, self._f(o, u, v, z, h, rot=rot, sq=sq, sombra=s["b"][0] == "piso" and k > 0.6, ocl=peg is None)
+
+    def _f(self, o, u, v, z, h, rot=0.0, sq=1.0, sombra=False, ocl=True):
+        P = self.P
+        im = self._img(o, h, rot, sq)
+        xy = (int(u - im.width / 2), int(v - im.height * 0.94))
+        eps = 0.6 * im.width / max(1e-6, self.V.ppu(z, self.W, self.H))
+
+        def f(layer):
+            if sombra:
+                from episode import soft_shadow
+                shd = soft_shadow(int(im.width * 0.5), 0.6)
+                P._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), z, eps=eps)
+            # en el piso o en la caja: margen grande (el piso de adelante no le corta la base); en la mano: lo tapa lo
+            # mismo que al personaje
+            P._put(layer, im, xy, z, eps=eps if ocl else None)
+        return f

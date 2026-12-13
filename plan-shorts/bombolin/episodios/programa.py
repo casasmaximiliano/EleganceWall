@@ -20,6 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import episode as E  # noqa: E402
+import vivos as VV  # noqa: E402  (objetos con vida propia)
 import retencion as RT  # noqa: E402  (música de fondo, efectos, contador de la misión y luz bajita)
 from extras_s1 import EXTRA, SHORTS  # noqa: E402
 from staging import STAGE  # noqa: E402
@@ -97,25 +98,29 @@ def scene_seg(sc, key=None):
     seg = dict(kind="scene", theme=th, props=props, chars=chars, guests=guests, mood=mood,
                lines=[(x[0].replace("_", " "), x[1]) for x in lines], idx=0)
     if E.STYLE2 and key in STAGE:
-        seg["ret"] = [it for it in STAGE[key] if it["mode"] in RT.MODOS]  # efectos, misión, música y luz
-        seg["stage"] = [it for it in STAGE[key] if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES + RT.MODOS]
-        r3 = next((it for it in STAGE[key] if it["mode"] == "race3d"), None)
+        stg = VV.expandir(STAGE[key])  # objetos vivos: suman sus caminatas y acciones (vivos.py)
+        seg["ret"] = [it for it in stg if it["mode"] in RT.MODOS]  # efectos, misión, música y luz
+        seg["stage"] = [it for it in stg if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES + RT.MODOS]
+        r3 = next((it for it in stg if it["mode"] == "race3d"), None)
         en_pista = r3 is not None and pista3d()
         if r3 is not None and not en_pista:
             # todavía no está la pista 3D: queda la carrera de siempre (si la escena trae su dict(mode="race"))
             seg["stage"] = [it for it in seg["stage"] if not it.get("solo3d")]
         else:
             seg["stage"] = [it for it in seg["stage"] if not it.get("solo25d")]
-        if any(it["mode"] == "mundo" for it in STAGE[key]) and (r3 is None or en_pista):
+        if any(it["mode"] == "mundo" for it in stg) and (r3 is None or en_pista):
             # mundo 3D: lugares, caminatas y cámaras (mundo.py)
-            seg["mundo"] = {m: [it for it in STAGE[key] if it["mode"] == m] for m in ("pos", "walk", "cam")}
+            seg["mundo"] = {m: [it for it in stg if it["mode"] == m] for m in ("pos", "walk", "cam")}
             # objetos que se nombran y tienen que verse (la cámara los incluye en las frases desde su "frm")
-            seg["mundo"]["mostrar"] = [it for it in STAGE[key] if it.get("mostrar") and it.get("at") is not None]
+            seg["mundo"]["mostrar"] = [it for it in stg if it.get("mostrar") and it.get("at") is not None]
+            solo = sorted({it["vista"] for it in stg if it.get("mode") == "momento" and it.get("vista")})
+            if solo:  # el render con física sirve solo para su cámara: la escena usa esa vista (con sus planos)
+                seg["mundo"]["solo_vistas"] = solo
             seg["key"] = key
             if en_pista:  # carrera dentro del mundo: corren por sus carriles de la pista 3D
                 seg["mundo"]["race3d"] = r3
                 seg["theme"] = "pista"
-        for it in STAGE[key]:
+        for it in stg:
             if it["mode"] == "race" and not en_pista:  # carrera: pista que se mueve (3d/carrera.py); si no está, la pradera de siempre
                 seg["race"] = it
                 if os.path.exists(os.path.join(E.BG3D_DIR or "", "track_near_h.png")):

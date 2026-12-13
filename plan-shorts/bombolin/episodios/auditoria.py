@@ -1,7 +1,9 @@
 """Auditoría antes de renderizar: lista todo lo que saldría en pantalla como emoji (y no como modelo 3D), en las
 escenas del mundo 3D las frases en que el que habla no se ve bien en ninguna vista (avisos de mundo.py), y las
 frases que describen una acción (dormir, caerse, saltar, colgarse cabeza abajo...) que ningún personaje hace en la
-puesta en escena («ACCION: ...», ver revisar_acciones.py).
+puesta en escena («ACCION: ...», ver revisar_acciones.py) y, desde el día 20, los objetos que aparecen o desaparecen
+por arte de magia o que se nombran con un verbo (guardar, patear, dar...) que no hacen («OBJETO ...»,
+ver revisar_objetos.py).
 
 Uso: BOMBOLIN_ESTILO=2 BOMBOLIN_OBJ3D=... BOMBOLIN_GUESTS3D=... BOMBOLIN_BG3D=... python3 auditoria.py DIA [DIA...]
 Regla del canal: si la lista no está vacía, no se renderiza hasta modelar lo que falta.
@@ -13,6 +15,7 @@ from collections import Counter
 import episode as E
 import programa as P
 import revisar_acciones as RA
+import revisar_objetos as RO
 from props3d import EMOJI3D
 
 R = E.R
@@ -60,6 +63,9 @@ def audit(n, vdir, cache):
     for a in RA.revisar(segs):  # que se haga lo que se dice
         falta[a] += 1
         where.setdefault(a, set()).add("programa")
+    for a in RO.revisar(segs, n):  # nada aparece ni desaparece por arte de magia (desde el día 20)
+        falta[a] += 1
+        where.setdefault(a, set()).add("programa")
     for tag, ss in [("programa", segs)] + [(f"short{k + 1}", s[0]) for k, s in enumerate(shorts)]:
         for sg in ss:
             items = []
@@ -94,7 +100,7 @@ if __name__ == "__main__":
         print(f"== Día {d}: {len(falta)} cosas todavía sin modelo 3D, mal encuadradas en el mundo 3D o acciones que "
               f"no se ven")
         for ch, c in falta.most_common():
-            if ch.startswith(("AVISO mundo", "ACCION")):
+            if ch.startswith(("AVISO mundo", "ACCION", "OBJETO")):
                 print(f"  {ch}")
             else:
                 print(f"  {ch}  x{c}  ({', '.join(sorted(where[ch]))})  -> {EMOJI3D.get(ch, 'SIN MAPEO')}")

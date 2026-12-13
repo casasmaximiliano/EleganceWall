@@ -535,6 +535,8 @@ class Escena:
         ev_times = [e["t"] for e in evs]
         self.W, self.H = W, H
         names = temas_disponibles(theme)
+        if cfg.get("solo_vistas"):  # p. ej. un momento con física renderizado con una sola cámara (vivos.MOMENTO)
+            names = [n for n in names if n in cfg["solo_vistas"]] or names
         self.vistas = {n: vista(theme, n) for n in names}
         self.ok = "general" in self.vistas
         if not self.ok:
@@ -582,7 +584,7 @@ class Escena:
         self.mostrar = []
         for it in cfg.get("mostrar", []):
             fx, fy = self._pt(it["at"], True)
-            self.mostrar.append(dict(x=fx, y=fy, alto=it.get("alto", 0.6), frm=it.get("frm", 0),
+            self.mostrar.append(dict(x=fx, y=fy, alto=it.get("alto", 0.6), frm=it.get("frm_mostrar", it.get("frm", 0)),
                                      asp=ASPECTO_OBJETO(it.get("sp")), nombre=it.get("sp") or it.get("em", "?")))
         # --- lugares iniciales y caminatas
         pos = {}
@@ -631,8 +633,8 @@ class Escena:
                 if t is None:
                     continue
                 t += wk.get("delay", 0.0)
-                if segs:  # no empieza una caminata antes de terminar la anterior
-                    t = max(t, segs[-1]["t1"] + 0.1)
+                if segs:  # no empieza una caminata antes de terminar la anterior (ni antes de enderezarse: espera_prev)
+                    t = max(t, segs[-1]["t1"] + 0.1 + wk.get("espera_prev", 0.0))
                 ez = self._zof(wk.get("to"))
                 libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0
                 for iv in self.hidden.get(who, []):  # sale de su escondite al empezar a caminar
@@ -642,7 +644,8 @@ class Escena:
                 for o, q in finales.items():
                     if o != who and not libre and math.hypot(q[0] - tgt[0], q[1] - tgt[1]) < 0.9 * self._ancho(who, o):
                         tgt = self._al_lado(tgt, q, who, o)
-                tgt = self._sin_objetos(tgt, who)
+                if not wk.get("dentro"):  # dentro=True: se mete en un objeto (en la caja de juguetes)
+                    tgt = self._sin_objetos(tgt, who)
                 if libre:  # fuera del piso caminable (asomarse detrás de un mueble): camina por adentro y sale al final
                     path = camino(cur, _closest_inside(tgt, self.poly), self.poly) + [tgt]
                 else:
@@ -663,7 +666,7 @@ class Escena:
                 elif ez != ecur:
                     dur += 0.35
                 segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto,
-                                 correr=bool(wk.get("correr"))))
+                                 correr=bool(wk.get("correr")), wk=wk))
                 ecur = ez
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
