@@ -607,6 +607,18 @@ class Escena:
         extra = [dict(mode="walk", who=a["who"], to=a["hacia"], frm=a.get("frm", 0), escondido=True)
                  for a in acc if a.get("que") == "esconderse" and a.get("hacia") in self.lugares]
         self.acc_cam = [a for a in acc if a.get("que") == "mirar_camara"]
+        # en vertical la ventana sigue al que habla o al que hace una acción (ver _ox_vert)
+        def _t_frase(i, fin=False):
+            if not ev_times:
+                return t0
+            i = max(0, min(len(evs) - 1, int(i)))
+            return (evs[i]["t"] + max(0.3, evs[i].get("dur", 1.0))) if fin else evs[i]["t"]
+        self._actua = []
+        for a in acc:
+            if a.get("que") in ("mirar_camara", "esconderse") or not a.get("who"):
+                continue
+            h = a.get("hasta") if isinstance(a.get("hasta"), int) else a.get("frm", 0)
+            self._actua.append((_t_frase(a.get("frm", 0)), _t_frase(h, True), a["who"]))
         walks = sorted(cfg.get("walk", []) + extra, key=lambda w: w.get("frm", 0))
         finales = {w: pos[w] for w in items}
         for who in items:
@@ -859,7 +871,7 @@ class Escena:
     def sigue(self, V):
         """¿La ventana de esta vista sigue a los personajes? En la tira de seguimiento siempre; en vertical, en las
         carreras (en las demás escenas, el recorte fijo de siempre)."""
-        return V.tira or (self.carrera is not None and V.angosta(self.W, self.H))
+        return V.tira or V.angosta(self.W, self.H)
 
     def _usar(self, V, t):
         """Si la ventana sigue a los corredores, deja puesto el corrimiento de ese instante."""
@@ -874,6 +886,12 @@ class Escena:
         k = (id(V), round(t, 3))
         if not hasattr(self, "_oxc"):
             self._oxc = {}
+        if k not in self._oxc and not V.tira and self.carrera is None:
+            # vertical (no carrera): si entran todos, el grupo; si no, el que habla o actúa, con un paneo corto
+            # (promedio de ±0,2 s alrededor del instante: la cámara llega justo cuando empieza a hablar)
+            if len(self._oxc) > 20000:
+                self._oxc.clear()
+            self._oxc[k] = float(np.mean([self._ox_vert(V, t + d) for d in (-0.2, -0.1, 0.0, 0.1, 0.2)]))
         if k not in self._oxc:
             quien = (self.carrera["quien"] if self.carrera else list(self.tracks))
             us, dirs = [], []
@@ -894,6 +912,52 @@ class Escena:
                 self._oxc.clear()
             self._oxc[k] = (float(np.mean(us)) - V.Wv / 2 + lead) if us else 0.0
         return self._oxc[k]
+
+    def _ox_vert(self, V, t):
+        """Centro de la ventana vertical en el instante t (px de la vista desde el centro)."""
+        k = (id(V), round(t, 2), "v")
+        if not hasattr(self, "_oxv"):
+            self._oxv = {}
+        if k in self._oxv:
+            return self._oxv[k]
+        ventana = self.W * V.Hv / self.H
+        us = {}
+        for w in self.tracks:
+            if self._escondido(w, t):
+                continue
+            x, y = self._track_raw(w, t)[:2]
+            us[w] = float(V.project((x, y, V.piso), V.Wv, V.Hv, ox=0.0)[0])
+        if not us:
+            ox = 0.0
+        else:
+            ancho = 0.30 * ventana  # lo que ocupa un personaje (medio cuerpo a cada lado)
+            if max(us.values()) - min(us.values()) + ancho <= 0.92 * ventana:
+                c = (max(us.values()) + min(us.values())) / 2  # entran todos
+            else:
+                foco = next((w for a, b, w in reversed(self._actua) if a <= t < b and w in us), None)
+                if foco is None:  # el que habla, o el último que habló
+                    foco = next((w for a, b, w in reversed(self._habla) if a - 0.05 <= t and w in us), None)
+                if foco is None:
+                    foco = next((w for a, b, w in self._habla if w in us), None)
+                if foco is None:
+                    c = float(np.mean(list(us.values())))
+                else:
+                    # el foco y los que entran junto a él (centrado en el foco si no entra nadie más)
+                    uf = us[foco]
+                    cerca = [u for u in us.values() if abs(u - uf) + ancho <= 0.92 * ventana]
+                    lo, hi = min(cerca), max(cerca)
+                    if hi - lo + ancho > 0.92 * ventana:
+                        lo = hi = uf
+                    c = (lo + hi) / 2
+                    lim = 0.5 * (0.92 * ventana - ancho)  # el foco nunca lejos del centro
+                    c = min(uf + lim, max(uf - lim, c))
+            ox = c - V.Wv / 2
+        tope = max(0.0, (V.Wv - ventana) / 2)
+        ox = max(-tope, min(tope, ox))
+        if len(self._oxv) > 20000:
+            self._oxv.clear()
+        self._oxv[k] = ox
+        return ox
 
     def _place(self, who, V, t):
         o = self.places(V, t)[who]
