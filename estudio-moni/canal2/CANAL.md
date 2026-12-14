@@ -3,14 +3,19 @@
 Formato: historias de negocios en primera persona ("POV: Abres…"). Narrador en segunda persona (tú) y números reales en una "cuenta". Ver `../investigacion/canal_nuevo.md`.
 
 ## Identidad
-- **Nombre:** Hoy Abres
-- **Handle:** @hoyabres. Estaba libre el 14/12/2026, verificado con la API de YouTube. Alternativas libres: @abresunnegocio, @duenoporundia, @abreycierra.
+- **Nombre:** el usuario prefiere "Abres un Negocio" (@abresunnegocio) o "Dueño por un Día" (@duenoporundia, también libre con ñ). Los dos handles estaban libres el 14/12/2026 según la API de YouTube. "Hoy Abres" quedó como alternativa.
 - **Lema:** "Abres un negocio. Te mostramos la cuenta."
 - **Avatar y banner:** `marca/marca.html`, se generan con `node marca/hacer.js` y salen en `marca/out/`.
 - **Descripción:**
   > Cada episodio, tú abres un negocio: una heladería, un lavadero, una franquicia, una tienda de celulares. Te mostramos cuánto cuesta abrir, cuánto deja cada venta, qué sale mal y si al final la cuenta cierra. Historias animadas con números reales, en dólares, para que se entiendan en cualquier país.
   > Las historias son ilustrativas. No es asesoramiento financiero ni de inversión.
 - **Palabras clave:** negocios, emprender, abrir un negocio, POV, cuánto gana un negocio, historias de negocios, emprendimiento, finanzas, animación, rentabilidad.
+
+## Estilo visual (desde el 14/12)
+- 3D tipo diorama, en `../canal3d/`. Modelos CC0 de Kenney y Quaternius (`canal3d/modelos/`, licencia en `NOTICE_CC0.txt`), con personajes animados (idle, walk, sit, pick-up, emote-yes/no, interact).
+- Los locales de cada negocio se modelan en código, en el mismo estilo.
+- Luz de sol con sombras suaves, oclusión ambiental (GTAO), desenfoque de profundidad tipo tilt-shift y tono fílmico.
+- Descartados: dibujos vectoriales en 2D (se veían pobres) e imágenes con IA (sin cuota gratis).
 
 ## Reglas fijas
 - **Montos siempre en dólares (USD),** en español y en inglés, para que se entienda en Argentina, Chile, México o EE. UU. sin convertir.
