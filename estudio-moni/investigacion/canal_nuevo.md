@@ -60,4 +60,37 @@ Todos publican solo o casi solo largos, de 10 a 25 minutos (los de fábricas e h
 
 ## Cómo están hechos (Gemini)
 
-(se completa con el análisis de los videos)
+Gemini analizó 14 videos (2 fallaron). Archivos en el scratchpad `inv6/gemini/`.
+
+- **Imagen:** 9 de 14 son voz en off con imágenes de archivo o stock y gráficos; 3 son animación 2D sencilla; 2 mezclan un presentador con gráficos. Nadie usa un elenco de personajes con chistes.
+- **La animación 2D también funciona:** "Dinero Desarmado" (Argentina, creado el 03/11/2026) llegó a 2,8 M con "Cómo funciona REALMENTE el lavado de dinero", animación 2D con un personaje que narra. Economía Ilustrada (62,5 k) y "Marcos - Inversor Sin filtros" (580 k en un video) también son 2D.
+- **Ritmo:** de 2 a 4 cambios de imagen cada 10 segundos (los de EE.UU., de 7 a 8) y de 145 a 165 palabras por minuto. El primer dato llega entre el segundo 1 y el 14.
+- **Ganchos:** una escena concreta con una marca conocida ("Estás en Best Buy con un JBL Flip en la mano", "Esta es una camiseta básica de H&M", "Starbucks se fue de Tulum"), una cifra ("Esta marca de 7.500 millones se está derrumbando") o una cita.
+- **Promesa explícita antes del segundo 25:** "Analicé 10 marcas: 8 están sobrevaloradas y solo 2 son honestas".
+- **Lo que Gemini marca como débil en todos:** bloques de cifras o temas legales sin imagen nueva, el pedido de suscripción en mitad del video y las desviaciones históricas largas.
+
+## Propuesta
+
+**Un canal de documentales de negocios:** historias reales de empresas y plata, en videos de 15 a 22 minutos, para mirar en la tele o en la compu a la noche.
+
+Cuatro formatos que rotan (los cuatro están en el grupo de arriba de la tabla):
+
+1. **La verdad sobre [marca]** / "Analicé N marcas de X (solo 2 valen)". Es el que crece más rápido (JPaniagua, LA ETIQUETA, Detrás del Empaque, Alerta de Consumo). Ejemplos: Temu, Shein, Kirkland, Great Value, marcas propias del súper.
+2. **Auge y caída de [empresa]**. Ejemplos: Blockbuster, Kodak, Musimundo, Garbarino, FTX, Sriracha.
+3. **Cómo [fundador] creó [imperio]** / "La máquina de dinero de X". Ejemplos: Mercado Libre y Galperin, Amancio Ortega, Nvidia, Arcor.
+4. **Cómo funciona REALMENTE [lo oscuro de la plata]**: lavado, esquemas Ponzi, casinos, el dólar blue. Cripto y bolsa entran por acá, contados como historia: el robo a Bybit, la caída de FTX.
+
+Argentina y EE.UU. aparecen como escenario de las historias, no como tema aparte.
+
+- **Imagen:** documental ilustrado con identidad propia (bocetos, mapas, gráficos animados y fotos de producto), con un narrador y sin elenco. Se puede hacer con el renderizador que ya tenemos, más ilustraciones generadas. Hay que hacer un piloto para probarlo.
+- **Voz:** un solo narrador en ElevenLabs v3. Un video de 18 minutos tiene unas 2.700 palabras (unos 16.000 caracteres).
+- **Frecuencia:** 2 por semana. JPaniagua sacó 56 videos en 6 meses, más o menos 2 por semana. Sin Shorts sueltos.
+- **Público:** Latinoamérica (México es el mercado más grande), hombres y mujeres de 18 a 44 años, en la tele o la compu.
+- **Moni Finanzas:** pausarlo, no borrarlo. Borrar un canal no tiene vuelta atrás y no le suma nada al canal nuevo.
+
+## Riesgos y límites
+
+- **Sesgo de sobreviviente:** la búsqueda encuentra los canales que funcionaron. La mediana de los canales nuevos de cada formato sigue siendo chica (de 4 a 9 k suscriptores), así que lo que vale es la comparación entre formatos.
+- **La clasificación por palabras del título es aproximada:** hay telenovelas de "millonarios" mezcladas en la categoría de biografías.
+- **Material de terceros:** las imágenes de archivo de terceros tienen derechos. Por eso conviene el estilo ilustrado propio.
+- **Publicación automática:** Metricool puede programar en YouTube, pero necesita el video en un enlace público. Hasta resolverlo, la subida sigue por el calendario del iPhone.
