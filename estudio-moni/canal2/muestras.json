@@ -1,0 +1,47 @@
+{
+ "A_loteria": {"voz": "Charon", "titulo": "POV: Ganas la lotería… y al día siguiente vas a trabajar",
+  "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Intriguing, warm, cinematic. Brisk but clear pace, with short dramatic pauses between sentences:",
+  "frases": [
+   "Son las seis y cuarto de la mañana.",
+   "Suena la alarma, como todos los días desde hace once años.",
+   "Antes de entrar al trabajo, pasas por el kiosco de siempre y compras un boleto de lotería. Dos dólares.",
+   "Esa noche, en la tele, salen los números.",
+   "Uno… dos… tres… los seis.",
+   "Ganaste cuarenta y siete millones de dólares.",
+   "O eso dice el cartel.",
+   "Porque si lo cobras todo junto, te dan menos de la mitad: veintidós millones.",
+   "Y después de impuestos, te quedan unos catorce.",
+   "Sigue siendo una fortuna. Pero ahora viene la pregunta que nadie se hace:",
+   "¿mañana vas a trabajar?",
+   "Lo que hagas en las próximas veinticuatro horas va a decidir si en cinco años sigues siendo millonario… o si vuelves a poner la alarma a las seis y cuarto."
+  ]},
+ "B_heladeria": {"voz": "Charon", "titulo": "POV: Abres una heladería con $18.000",
+  "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Curious, energetic, like telling a friend a business story. Brisk but clear pace, short pauses between sentences:",
+  "frases": [
+   "Te ofrecen un local en una esquina con mucho paso.",
+   "Alquiler: mil doscientos dólares al mes.",
+   "Decides abrir una heladería.",
+   "Compras la máquina, las vitrinas, el congelador, y pagas los permisos.",
+   "Dieciocho mil dólares, antes de vender un solo cono.",
+   "Llega diciembre. Hay fila hasta la esquina.",
+   "Cada cono lo vendes a cuatro dólares, y hacerlo te cuesta uno con veinte.",
+   "Vendes trescientos por día. Haces la cuenta y te sientes un genio.",
+   "Pero llega julio. Hace frío. Y vendes setenta por ciento menos.",
+   "Ahí aparece la pregunta que define todo:",
+   "¿en cuántos meses recuperas los dieciocho mil?"
+  ]},
+ "C_dos_caminos": {"voz": "Puck", "titulo": "Dos hermanos heredan $100.000 a los 25 (10 años después)",
+  "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Intriguing, thoughtful, cinematic. Brisk but clear pace, short pauses between sentences:",
+  "frases": [
+   "Dos hermanos. Mismo día, misma herencia: cien mil dólares cada uno.",
+   "Tienen veinticinco años.",
+   "Martín hace lo que haría casi cualquiera: se compra el auto que siempre quiso. Cincuenta mil.",
+   "Con el resto viaja, se muda a un departamento mejor y vive tranquilo.",
+   "Lucía hace algo aburrido: pone los cien mil en un fondo que sigue a las quinientas empresas más grandes de Estados Unidos. Y no los toca.",
+   "Pasan diez años.",
+   "El auto de Martín hoy vale unos diez mil.",
+   "Y la plata de Lucía, si el mercado rindió como su promedio histórico, casi se duplicó: cerca de doscientos mil.",
+   "Mismo punto de partida. Dos vidas distintas.",
+   "Pero la historia no termina acá… porque a los treinta y cinco, Martín tiene algo que Lucía no tiene."
+  ]}
+}

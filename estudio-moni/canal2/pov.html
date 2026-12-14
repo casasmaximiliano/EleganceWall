@@ -1,0 +1,374 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#111}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Muestras del canal nuevo: historias de plata en primera persona. Estilo 2D plano, dibujado en canvas.
+// window.setup(datos) y window.frame(t) los usa render.js para sacar cada cuadro.
+const cv = document.getElementById('c'), X = cv.getContext('2d'), W = 1920, H = 1080;
+const P = {night:'#1B2440', night2:'#27345A', cream:'#F7EEDF', paper:'#FFFDF7', ink:'#1F2433', gold:'#F5B83D', gold2:'#FFD86B',
+  green:'#2FAE74', red:'#E4513F', teal:'#2A9D8F', sky:'#8FD3F0', sky2:'#CBEFFF', wall:'#E9DCC6', floor:'#C9A77E', grey:'#8A93A6'};
+const FONT = '"Inter Display","Inter",sans-serif', MONO = '"JetBrains Mono",monospace';
+let D = null;
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const k = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2) };
+const lerp = (a, b, x) => a + (b - a) * x;
+function rr(x, y, w, h, r, fill) { X.beginPath(); X.roundRect(x, y, w, h, r); X.fillStyle = fill; X.fill() }
+function circ(x, y, r, fill) { X.beginPath(); X.arc(x, y, r, 0, Math.PI * 2); X.fillStyle = fill; X.fill() }
+function txt(s, x, y, size, color, o = {}) {
+  X.save(); X.font = `${o.w || 900} ${size}px ${o.f || FONT}`; X.fillStyle = color; X.textAlign = o.al || 'center'; X.textBaseline = o.bl || 'middle';
+  if (o.sh) { X.shadowColor = 'rgba(0,0,0,.35)'; X.shadowOffsetY = size * .06; X.shadowBlur = size * .12 }
+  if (o.ls) X.letterSpacing = o.ls + 'px';
+  X.fillText(s, x, y); X.restore();
+}
+function shadow(x, y, w) { X.save(); X.globalAlpha = .18; X.beginPath(); X.ellipse(x, y, w, w * .16, 0, 0, Math.PI * 2); X.fillStyle = '#000'; X.fill(); X.restore() }
+function money(n) { return '$' + Math.round(n).toLocaleString('es-AR') }
+
+// ---------- personaje ----------
+// o: {x,y,s,skin,hair,hs(corto|largo|rodete|gorra),top,legs,pose,expr,face(-1 izq,1 der),t,walk,hold}
+function person(o) {
+  const s = o.s || 1, t = o.t || 0; X.save(); X.translate(o.x, o.y); X.scale(s * (o.face || 1), s);
+  if (o.rot) X.rotate(o.rot);
+  const bob = o.walk ? Math.abs(Math.sin(o.walk * Math.PI)) * -8 : Math.sin(t * 2.2) * 2.5;
+  if (!o.noShadow) shadow(0, 0, 70);
+  const sit = o.pose === 'sit';
+  // piernas
+  const sw = o.walk ? Math.sin(o.walk * Math.PI) * .45 : 0;
+  X.fillStyle = o.legs || '#34405E';
+  if (sit) { rr(-34, -120, 120, 34, 16, o.legs || '#34405E'); rr(-6, -120, 120, 34, 16, o.legs || '#34405E'); rr(70, -120, 30, 120, 14, o.legs || '#34405E'); rr(98, -120, 30, 120, 14, o.legs || '#34405E'); rr(66, -14, 64, 18, 9, '#222') }
+  else for (const [dx, a] of [[-22, sw], [22, -sw]]) { X.save(); X.translate(dx, -150 + bob); X.rotate(a); rr(-17, 0, 34, 150, 15, o.legs || '#34405E'); rr(-20, 136, 46, 18, 9, '#222'); X.restore() }
+  const ty = (sit ? -120 : -150) + bob;
+  // torso
+  rr(-60, ty - 170, 120, 185, 44, o.top || P.teal);
+  if (o.apron) { rr(-44, ty - 120, 88, 130, 20, '#FFFFFF'); rr(-44, ty - 120, 88, 14, 6, '#F28CA0') }
+  if (o.overall) { rr(-46, ty - 110, 92, 125, 18, '#3D6FB6'); rr(-46, ty - 150, 14, 50, 6, '#3D6FB6'); rr(32, ty - 150, 14, 50, 6, '#3D6FB6') }
+  // brazos
+  const A = {stand: [[.12, 0], [-.12, 0]], wave: [[.15, 0], [-2.6, .4]], hold: [[.15, 0], [-1.25, .2]], hold2: [[1.25, -.2], [-1.25, .2]],
+    up: [[2.6, -.3], [-2.6, .3]], think: [[.15, 0], [-2.2, 2.3]], shrug: [[1.0, -1.4], [-1.0, 1.4]], point: [[.1, 0], [-1.55, 0]], sad: [[.05, 0], [-.05, 0]]}[o.pose === 'sit' ? (o.arms || 'stand') : (o.pose || 'stand')] || [[.12, 0], [-.12, 0]];
+  const sk = o.skin || '#E8B48A';
+  for (const [i, [a, b]] of A.entries()) {
+    const sx = i ? 54 : -54, wig = o.pose === 'wave' && i ? Math.sin(t * 9) * .25 : 0, upw = o.pose === 'up' ? Math.sin(t * 8 + i) * .12 : 0;
+    X.save(); X.translate(sx, ty - 150); X.rotate(-(a + wig + upw) * (i ? 1 : 1)); rr(-15, 0, 30, 82, 14, o.top || P.teal);
+    X.translate(0, 78); X.rotate(-b); rr(-13, -6, 26, 76, 12, sk); circ(0, 74, 16, sk);
+    if (o.hold && i === 1) { X.save(); X.translate(0, 84); o.hold(); X.restore() }
+    X.restore();
+  }
+  // cuello y cabeza
+  rr(-16, ty - 196, 32, 34, 10, sk);
+  const hy = ty - 262;
+  X.save(); X.translate(0, hy); X.rotate((o.tilt || 0) + Math.sin(t * 1.3) * .02);
+  if (o.hs === 'largo') { rr(-84, -30, 40, 150, 20, o.hair || '#3B2A20'); rr(44, -30, 40, 150, 20, o.hair || '#3B2A20') }
+  circ(0, 0, 70, sk); circ(-68, 8, 13, sk); circ(68, 8, 13, sk);
+  X.fillStyle = o.hair || '#3B2A20';
+  if (o.hs === 'gorra') { X.beginPath(); X.arc(0, -8, 72, Math.PI * 1.02, Math.PI * 1.98); X.fill(); rr(-8, -26, 110, 20, 10, o.hair || P.red); }
+  else { X.beginPath(); X.arc(0, -6, 73, Math.PI * 1.05, Math.PI * 1.95); X.fill(); X.beginPath(); X.ellipse(-24, -46, 52, 28, -.3, 0, Math.PI * 2); X.fill(); if (o.hs === 'rodete') circ(0, -82, 30, o.hair) }
+  // cara
+  const e = o.expr || 'neutral', blink = (t % 3.7) > 3.55 ? .15 : 1, lx = (o.look || 0) * 6;
+  const eyeH = e === 'shock' ? 15 : 11;
+  X.fillStyle = P.ink;
+  for (const ex of [-25, 25]) { X.beginPath(); X.ellipse(ex + lx, 4, e === 'shock' ? 11 : 8, eyeH * blink, 0, 0, Math.PI * 2); X.fill() }
+  if (e === 'shock') { for (const ex of [-25, 25]) circ(ex + lx + 3, 0, 3.5, '#fff') }
+  X.strokeStyle = P.ink; X.lineWidth = 6; X.lineCap = 'round';
+  const br = {neutral: 0, happy: -3, shock: -10, worried: 4, sad: 4, sly: 2}[e] || 0;
+  for (const ex of [-25, 25]) { X.beginPath(); X.moveTo(ex - 13, -20 + br + (e === 'worried' || e === 'sad' ? (ex < 0 ? 4 : -4) * -1 : 0)); X.lineTo(ex + 13, -20 + br + (e === 'worried' || e === 'sad' ? (ex < 0 ? -4 : 4) * -1 : 0)); X.stroke() }
+  X.beginPath();
+  if (e === 'happy') { X.arc(lx, 26, 22, .15 * Math.PI, .85 * Math.PI); X.stroke() }
+  else if (e === 'shock') { X.ellipse(lx, 36, 13, 17, 0, 0, Math.PI * 2); X.fillStyle = '#5B2330'; X.fill() }
+  else if (e === 'sad') { X.arc(lx, 46, 16, 1.15 * Math.PI, 1.85 * Math.PI); X.stroke() }
+  else if (e === 'sly') { X.moveTo(-14 + lx, 34); X.quadraticCurveTo(lx + 4, 44, 20 + lx, 28); X.stroke() }
+  else { X.moveTo(-12 + lx, 34); X.lineTo(12 + lx, 34); X.stroke() }
+  X.globalAlpha = .25; circ(-40, 24, 11, '#E8706A'); circ(40, 24, 11, '#E8706A'); X.globalAlpha = 1;
+  X.restore(); X.restore();
+}
+
+// ---------- utilería ----------
+function bedroom(t, light) {
+  X.fillStyle = light ? '#D9CDB8' : '#28335A'; X.fillRect(0, 0, W, H);
+  X.fillStyle = light ? '#BFA98B' : '#1D2747'; X.fillRect(0, 760, W, 320);
+  // ventana
+  rr(1260, 170, 380, 300, 18, light ? '#AEE0F5' : '#0F1630'); X.fillStyle = light ? '#D9CDB8' : '#28335A'; X.fillRect(1444, 170, 12, 300); X.fillRect(1260, 314, 380, 12);
+  if (!light) for (let i = 0; i < 9; i++) circ(1290 + (i * 97) % 340, 200 + (i * 61) % 240, 3, '#FFF6C9');
+  // cama
+  rr(260, 600, 900, 180, 30, '#4C5D8C'); rr(260, 560, 220, 120, 40, '#F1F3F8'); rr(450, 590, 700, 120, 40, '#6F86C4');
+  rr(240, 520, 40, 300, 14, '#3A2E2A'); rr(1140, 620, 40, 200, 14, '#3A2E2A');
+}
+function clock(x, y, s, txt1, ring, t) {
+  X.save(); X.translate(x, y); X.scale(s, s); if (ring) X.rotate(Math.sin(t * 60) * .06);
+  rr(-130, -70, 260, 140, 30, '#222A3E'); rr(-110, -52, 220, 104, 18, '#0B0F1A');
+  txt(txt1, 0, 4, 78, ring || (t % 1 < .6) ? '#FF5A4E' : '#7A2A28', {f: MONO, w: 800});
+  if (ring) { X.strokeStyle = P.gold2; X.lineWidth = 8; X.lineCap = 'round'; for (const sg of [-1, 1]) for (let i = 0; i < 3; i++) { X.beginPath(); X.moveTo(sg * (150 + i * 4), -40 + i * 40); X.lineTo(sg * (190 + i * 10), -60 + i * 50); X.stroke() } }
+  X.restore();
+}
+function street(t, sky = P.sky, ground = '#B9B2A6') {
+  const g = X.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, sky); g.addColorStop(1, P.sky2); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  for (const [bx, bw, bh, c] of [[0, 300, 520, '#D7C7B0'], [300, 260, 420, '#C9B79C'], [1450, 300, 560, '#D2BFA4'], [1750, 260, 460, '#C4B092']]) { X.fillStyle = c; X.fillRect(bx, 820 - bh, bw, bh); for (let wy = 820 - bh + 60; wy < 760; wy += 110) for (let wx = bx + 40; wx < bx + bw - 60; wx += 90) rr(wx, wy, 50, 66, 6, '#9FC3D6') }
+  X.fillStyle = ground; X.fillRect(0, 820, W, 260); X.fillStyle = '#9C958A'; X.fillRect(0, 820, W, 14);
+}
+function kiosk(x, y) {
+  rr(x - 260, y - 420, 520, 420, 14, '#E2533F'); rr(x - 290, y - 470, 580, 80, 16, '#B83A2B');
+  txt('KIOSCO', x, y - 430, 52, '#FFF3D6'); rr(x - 220, y - 360, 440, 200, 10, '#FFF3D6');
+  for (let i = 0; i < 12; i++) rr(x - 205 + (i % 6) * 72, y - 345 + Math.floor(i / 6) * 95, 56, 80, 6, ['#F5B83D', '#2FAE74', '#4C7BD9', '#F28CA0'][i % 4]);
+  rr(x - 260, y - 150, 520, 26, 6, '#B83A2B');
+}
+function livingroom(tvOn, t) {
+  X.fillStyle = '#2A3358'; X.fillRect(0, 0, W, H); X.fillStyle = '#20284A'; X.fillRect(0, 780, W, 300);
+  // tele
+  rr(1080, 260, 620, 380, 20, '#0E1122'); rr(1104, 282, 572, 336, 10, tvOn ? '#16357A' : '#0A0C18'); rr(1340, 640, 100, 60, 8, '#0E1122'); rr(1240, 690, 300, 20, 8, '#0E1122');
+  if (tvOn) { X.save(); X.globalAlpha = .22 + Math.sin(t * 7) * .04; const g = X.createRadialGradient(1390, 450, 50, 1390, 450, 800); g.addColorStop(0, '#6FA8FF'); g.addColorStop(1, 'rgba(111,168,255,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H); X.restore() }
+  // sillón
+  rr(180, 600, 640, 200, 50, '#7A4E68'); rr(150, 560, 110, 260, 40, '#6A425A'); rr(760, 560, 110, 260, 40, '#6A425A'); rr(200, 520, 600, 130, 50, '#8A5C78');
+}
+function ball(x, y, r, n, c) { circ(x, y, r, c); circ(x, y, r * .55, '#fff'); txt(String(n), x, y + 2, r * .62, P.ink, {w: 900}); X.save(); X.globalAlpha = .35; circ(x - r * .35, y - r * .4, r * .2, '#fff'); X.restore() }
+function ticketProp(w = 120) { X.save(); X.rotate(-.15); rr(-w / 2, -w * .35, w, w * .7, 8, '#FFF6D8'); rr(-w / 2, -w * .35, w * .22, w * .7, 8, P.gold); txt('LOTO', w * .1, 0, w * .2, P.ink); X.restore() }
+function confetti(t, n = 70, seed = 1) { for (let i = 0; i < n; i++) { const r = Math.sin(i * 91.7 + seed) * 43758.5 % 1, x = (Math.abs(r) * W + i * 37) % W, y = ((t * (220 + (i % 7) * 40)) + i * 53) % (H + 100) - 50; X.save(); X.translate(x, y); X.rotate(t * 3 + i); X.fillStyle = [P.gold, P.green, P.red, '#4C7BD9', '#fff'][i % 5]; X.fillRect(-8, -4, 16, 8); X.restore() } }
+
+// ---------- el ticket (la cuenta) ----------
+// lines: [{l:'Alquiler', v:-1200, at:2.6, c}], tot: {l,v,at}
+function receipt(x, y, w, title, lines, t, o = {}) {
+  const lh = 64, n = lines.filter(L => t >= L.at).length, hh = 120 + Math.max(1, lines.length) * lh + (o.tot ? 110 : 30);
+  const appear = eo(k(t, o.in || 0, (o.in || 0) + .5));
+  X.save(); X.translate(x, y + (1 - appear) * 60); X.globalAlpha = appear; X.rotate(o.rot || -.025);
+  X.shadowColor = 'rgba(0,0,0,.3)'; X.shadowBlur = 30; X.shadowOffsetY = 14;
+  X.beginPath(); X.moveTo(0, 0); X.lineTo(w, 0); X.lineTo(w, hh); for (let i = 0; i <= 20; i++) X.lineTo(w - i * w / 20, hh + (i % 2 ? 16 : 0)); X.closePath(); X.fillStyle = P.paper; X.fill();
+  X.shadowColor = 'transparent';
+  txt(title, w / 2, 58, 34, P.ink, {f: MONO, w: 800, ls: 3});
+  X.setLineDash([10, 10]); X.strokeStyle = '#B9B2A6'; X.lineWidth = 3; X.beginPath(); X.moveTo(30, 98); X.lineTo(w - 30, 98); X.stroke(); X.setLineDash([]);
+  lines.forEach((L, i) => {
+    const a = eo(k(t, L.at, L.at + .35)); if (a <= 0) return;
+    X.save(); X.globalAlpha = a; const yy = 140 + i * lh;
+    txt(L.l, 34, yy, 30, '#3A3F4F', {f: MONO, w: 600, al: 'left'});
+    txt(L.s || money(L.v), w - 34, yy, 32, L.c || (L.v < 0 ? P.red : P.green), {f: MONO, w: 800, al: 'right'});
+    if (L.strike) { const sa = k(t, L.strike, L.strike + .4); X.strokeStyle = P.red; X.lineWidth = 5; X.beginPath(); X.moveTo(30, yy); X.lineTo(30 + (w - 60) * sa, yy); X.stroke() }
+    X.restore();
+  });
+  if (o.tot && t >= o.tot.at) {
+    const a = eo(k(t, o.tot.at, o.tot.at + .4)), yy = 140 + lines.length * lh + 30;
+    X.save(); X.globalAlpha = a; X.setLineDash([10, 10]); X.strokeStyle = '#B9B2A6'; X.beginPath(); X.moveTo(30, yy - 34); X.lineTo(w - 30, yy - 34); X.stroke(); X.setLineDash([]);
+    txt(o.tot.l, 34, yy + 10, 34, P.ink, {f: MONO, w: 800, al: 'left'});
+    txt(o.tot.s || money(o.tot.v), w - 34, yy + 10, 44, o.tot.c || P.ink, {f: MONO, w: 900, al: 'right'}); X.restore();
+  }
+  X.restore();
+}
+function nota(s, t0, t) { const a = k(t, t0, t0 + .4); if (!a) return; X.save(); X.globalAlpha = a * .9; rr(40, H - 74, W - 80, 48, 12, 'rgba(15,18,30,.72)'); txt(s, W / 2, H - 50, 22, '#E9ECF5', {w: 500}); X.restore() }
+function bigq(s, t, t0, color = '#fff', y = 540, size = 96) { const a = back(k(t, t0, t0 + .45)); X.save(); X.translate(W / 2, y); X.scale(a, a); txt(s, 0, 0, size, color, {sh: 1}); X.restore() }
+function chip(s, x, y, t, t0, bg = P.gold, fg = P.ink, size = 40) { const a = back(k(t, t0, t0 + .4)); if (a <= 0) return; X.save(); X.translate(x, y); X.scale(a, a); X.font = `900 ${size}px ${FONT}`; const w = X.measureText(s).width + size * 1.2; rr(-w / 2, -size * .85, w, size * 1.7, size * .85, bg); txt(s, 0, 2, size, fg); X.restore() }
+function card(title, sub, t, t0) { // tarjeta final
+  const a = eo(k(t, t0, t0 + .5)); X.save(); X.globalAlpha = a; X.fillStyle = 'rgba(12,15,28,.78)'; X.fillRect(0, 0, W, H);
+  X.translate(0, (1 - a) * 40); txt(title, W / 2, 470, 78, '#fff', {sh: 1}); txt(sub, W / 2, 580, 36, P.gold2, {w: 700}); txt('Muestra de estilo · ejemplo ilustrativo', W / 2, 980, 24, '#AEB6CA', {w: 500}); X.restore()
+}
+function cam(t, a, b, z0 = 1, z1 = 1.06, fx = W / 2, fy = H / 2) { const z = lerp(z0, z1, eio(k(t, a, b))); X.translate(fx, fy); X.scale(z, z); X.translate(-fx, -fy) }
+
+// ---------- escenas de cada muestra ----------
+const SC = {};
+SC.A_loteria = (t, S) => {
+  const [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11] = S;
+  const worker = {skin: '#D9A07A', hair: '#2E211A', top: '#E9E2D2', overall: 1, legs: '#2F5A9C'};
+  if (t < s2) { // dormitorio a oscuras, la alarma
+    X.save(); cam(t, 0, s2, 1, 1.08, 760, 600); bedroom(t, false);
+    const up = eo(k(t, s1 + .5, s1 + 1.4));
+    if (up < 1) person({...worker, x: 700, y: 640, s: .8, rot: -1.45 * (1 - up), pose: 'stand', expr: up > .5 ? 'worried' : 'neutral', t, noShadow: 1});
+    else person({...worker, x: 700, y: 760, s: .8, pose: 'sit', expr: 'worried', t});
+    rr(1200, 640, 200, 160, 10, '#3A2E2A'); clock(1300, 600, .75, '6:15', t > s1 && t < s1 + 2.2, t);
+    X.restore();
+    if (t > s1 + 1.6) { const a = k(t, s1 + 1.6, s1 + 2); X.save(); X.globalAlpha = a; for (let i = 0; i < 4; i++) { rr(1480 + i * 18, 160 + i * 14, 300, 220, 16, i === 3 ? '#fff' : '#E7E2D6') } txt('11 años', 1648, 250, 64, P.red); txt('todos los días', 1648, 320, 30, P.ink, {w: 700}); X.restore() }
+    return;
+  }
+  if (t < s3) { // kiosco
+    X.save(); cam(t, s2, s3, 1.04, 1); street(t); kiosk(1180, 830);
+    const wk = k(t, s2, s2 + 2.6); const px = lerp(200, 760, eo(wk));
+    person({...worker, x: px, y: 900, s: .9, walk: wk < 1 ? (t - s2) * 1.6 : 0, pose: t > s2 + 3.4 ? 'hold' : 'stand', hold: t > s2 + 3.4 ? () => ticketProp(90) : null, expr: t > s2 + 3.4 ? 'happy' : 'neutral', t});
+    person({x: 1180, y: 700, s: .55, skin: '#C98E68', hair: '#888', top: '#2FAE74', t, pose: t > s2 + 2.8 && t < s2 + 3.6 ? 'hold' : 'stand', face: -1, noShadow: 1});
+    X.restore();
+    receipt(1440, 120, 430, 'LA CUENTA', [{l: 'Boleto', v: -2, at: s2 + 4.6}], t, {in: s2 + 4.3});
+    return;
+  }
+  if (t < s5) { // living, la tele, las bolillas
+    X.save(); const zoomTV = k(t, s4 - .4, s4 + .3); cam(t, s3, s5, 1, 1, 1390, 450); X.translate(1390, 450); const z = 1 + eio(zoomTV) * 1.0; X.scale(z, z); X.translate(-1390, -450);
+    livingroom(true, t);
+    person({...worker, top: '#4C7BD9', overall: 0, x: 470, y: 800, s: .95, pose: 'sit', arms: 'hold', expr: 'neutral', t, hold: () => ticketProp(80)});
+    const marks = [s4 + .45, s4 + 1.25, s4 + 2.05, D.marcas.losseis, D.marcas.losseis + .15, D.marcas.losseis + .3], nums = [7, 14, 23, 31, 38, 42], cols = [P.red, P.gold, P.green, '#4C7BD9', '#F28CA0', P.teal];
+    txt('SORTEO', 1390, 320, 30, '#CFE0FF', {w: 800, ls: 6});
+    marks.forEach((m, i) => { const a = back(k(t, m, m + .3)); if (a > 0) { X.save(); X.translate(1190 + i * 80, 460); X.scale(a, a); ball(0, 0, 38, nums[i], cols[i]); X.restore() } });
+    X.restore();
+    if (t > s4) { const a = k(t, s4, s4 + .4); X.save(); X.globalAlpha = a; X.translate(250, 820); X.rotate(-.06); rr(0, 0, 640, 170, 16, '#FFF6D8'); rr(0, 0, 120, 170, 16, P.gold); txt('TU BOLETO', 380, 40, 30, P.ink, {w: 800});
+      [7, 14, 23, 31, 38, 42].forEach((n, i) => { txt(String(n), 170 + i * 80, 110, 44, P.ink); const m = [s4 + .45, s4 + 1.25, s4 + 2.05, D.marcas.losseis, D.marcas.losseis + .15, D.marcas.losseis + .3][i]; if (t > m + .15) { X.strokeStyle = P.green; X.lineWidth = 7; X.beginPath(); X.arc(170 + i * 80, 110, 34, 0, Math.PI * 2); X.stroke() } }); X.restore() }
+    return;
+  }
+  if (t < s7) { // 47 millones
+    X.fillStyle = '#121833'; X.fillRect(0, 0, W, H); const g = X.createRadialGradient(W / 2, 520, 50, W / 2, 520, 900); g.addColorStop(0, 'rgba(245,184,61,.45)'); g.addColorStop(1, 'rgba(245,184,61,0)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+    confetti(t - s5);
+    X.save(); X.translate(380, 1000); person({...worker, top: '#4C7BD9', overall: 0, x: 0, y: 0, s: 1.1, pose: 'up', expr: 'shock', t}); X.restore();
+    const a = back(k(t, s5 + .2, s5 + .7)); X.save(); X.translate(1180, 470); X.scale(a, a);
+    txt('$47.000.000', 0, 0, 170, P.gold2, {sh: 1}); X.restore();
+    if (t > s6) { const b = back(k(t, s6, s6 + .35)); X.save(); X.translate(1720, 330); X.scale(b, b); txt('*', 0, 0, 160, P.red); X.restore(); chip('o eso dice el cartel', 1180, 640, t, s6 + .3, P.red, '#fff', 42) }
+    return;
+  }
+  if (t < s9) { // la cuenta de verdad
+    X.fillStyle = P.cream; X.fillRect(0, 0, W, H);
+    for (let i = 0; i < 30; i++) circ((i * 211) % W, (i * 137) % H, 60, 'rgba(0,0,0,.025)');
+    const prem = 47e6, unico = 22e6, imp = 8.14e6, neto = 13.86e6;
+    receipt(980, 150, 760, 'TU PREMIO', [
+      {l: 'Premio anunciado', v: prem, at: s7 + .2, c: P.ink, strike: s7 + 2.2},
+      {l: 'Pago único (≈47 %)', v: unico, at: s7 + 2.4, c: P.ink},
+      {l: 'Impuestos (37 %)', v: -imp, at: s8 + .2}], t, {in: s7, tot: {l: 'TE QUEDAN', v: neto, at: s8 + 1.4, c: P.green}});
+    // barras
+    const bw = 620, bx = 200, by = 300, p1 = eo(k(t, s7 + .3, s7 + 1)), p2 = eo(k(t, s7 + 2.4, s7 + 3.4)), p3 = eo(k(t, s8 + 1.4, s8 + 2.3));
+    txt('Premio', bx, by - 30, 30, P.ink, {al: 'left', w: 800}); rr(bx, by, bw * p1, 70, 14, P.gold);
+    txt('Pago único', bx, by + 140, 30, P.ink, {al: 'left', w: 800}); rr(bx, by + 170, bw * unico / prem * p2, 70, 14, '#E0A23A');
+    txt('Después de impuestos', bx, by + 310, 30, P.ink, {al: 'left', w: 800}); rr(bx, by + 340, bw * neto / prem * p3, 70, 14, P.green);
+    if (p3 > .9) txt('≈ 14 millones', bx + bw * neto / prem + 30, by + 375, 44, P.green, {al: 'left'});
+    nota('Ejemplo ilustrativo · pago único ≈47 % del premio anunciado · impuesto federal de EE. UU., tasa máxima 37 % · estado sin impuesto propio (Texas)', s7 + .5, t);
+    return;
+  }
+  if (t < s10) { // la noche, la pregunta
+    X.save(); cam(t, s9, s10, 1, 1.12, 560, 560); livingroom(false, t);
+    person({...worker, top: '#4C7BD9', overall: 0, x: 470, y: 800, s: .95, pose: 'sit', arms: 'think', expr: 'worried', t, look: 1});
+    rr(900, 700, 260, 20, 8, '#3A2E2A'); clock(1030, 650, .55, '23:48', 0, t); X.restore();
+    return;
+  }
+  if (t < s11) { // ¿mañana vas a trabajar?
+    X.fillStyle = '#121833'; X.fillRect(0, 0, W, H); bigq('¿Mañana vas a trabajar?', t, s10, '#fff', 430, 104);
+    chip('SÍ', 760, 680, t, s10 + .6, P.green, '#fff', 70); chip('NO', 1160, 680, t, s10 + .8, P.red, '#fff', 70);
+    return;
+  }
+  // dos futuros
+  const sp = eo(k(t, s11, s11 + .6));
+  X.save(); X.beginPath(); X.rect(0, 0, W / 2, H); X.clip(); street(t, '#FFD9A8', '#B7C99A'); rr(260, 380, 520, 360, 20, '#F7F1E6'); X.fillStyle = '#C0553F'; X.beginPath(); X.moveTo(220, 400); X.lineTo(520, 200); X.lineTo(820, 400); X.fill(); rr(460, 560, 110, 180, 8, '#7A4E3A');
+  person({...worker, top: '#2FAE74', overall: 0, x: 330, y: 900, s: .8, pose: 'wave', expr: 'happy', t}); chip('5 años después: sigue rico', W / 4, 120, t, s11 + .8, P.green, '#fff', 40); X.restore();
+  X.save(); X.beginPath(); X.rect(W / 2, 0, W / 2, H); X.clip(); X.translate(W / 2, 0); X.scale(.5, 1); bedroom(t, false); X.restore();
+  X.save(); X.beginPath(); X.rect(W / 2, 0, W / 2, H); X.clip(); clock(W * .75, 520, .9, '6:15', (t - s11) % 3 < 1.6, t); chip('5 años después: alarma 6:15', W * .75, 120, t, s11 + 1.6, P.red, '#fff', 40); X.restore();
+  X.fillStyle = '#fff'; X.fillRect(W / 2 - 4, 0, 8, H * sp);
+  if (t > D.total - 2.6) card('POV: Ganas la lotería…', '…y al día siguiente vas a trabajar', t, D.total - 2.6);
+};
+
+SC.B_heladeria = (t, S) => {
+  const [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10] = S;
+  const yo = {skin: '#E8B48A', hair: '#5A3A24', hs: 'rodete', top: '#F28CA0', legs: '#34405E'};
+  const local = (open, winter) => {
+    street(0, winter ? '#9DB0C8' : P.sky, winter ? '#C9CDD4' : '#B9B2A6');
+    rr(560, 300, 800, 520, 10, winter ? '#D8D2C8' : '#F3E6D0'); rr(620, 400, 680, 420, 6, winter ? '#5C6E84' : '#87C4D9');
+    if (open) { rr(540, 230, 840, 110, 16, '#F28CA0'); txt('HELADERÍA', 960, 286, 66, '#fff'); for (let i = 0; i < 10; i++) rr(560 + i * 80, 330, 80, 50, 0, i % 2 ? '#fff' : '#F28CA0') }
+    else { rr(760, 470, 400, 150, 10, '#FFF'); txt('SE ALQUILA', 960, 545, 58, P.red) }
+  };
+  if (t < s3) {
+    X.save(); cam(t, 0, s3, 1, 1.07, 960, 600); local(t > s2, false);
+    for (let i = 0; i < 4; i++) { const ph = ((t * .09 + i * .27) % 1); person({skin: ['#C98E68', '#F0C29E', '#8D5B3E', '#E8B48A'][i], hair: ['#222', '#8A5A2B', '#111', '#C9A36A'][i], hs: i % 2 ? 'largo' : 'corto', top: ['#4C7BD9', P.gold, P.teal, '#9B6BD3'][i], x: lerp(-100, 2020, ph), y: 960 + i * 18, s: .55, walk: t * 1.4 + i, t, face: 1}) }
+    if (t > s2) person({...yo, apron: 1, x: 1420, y: 960, s: .8, pose: 'wave', expr: 'happy', t, face: -1});
+    X.restore();
+    if (t > s1) chip('Alquiler: $1.200 al mes', 960, 140, t, s1, P.paper, P.ink, 46);
+    return;
+  }
+  if (t < s5) { // la inversión
+    X.fillStyle = '#F3E6D0'; X.fillRect(0, 0, W, H); X.fillStyle = '#D9C3A2'; X.fillRect(0, 800, W, 280);
+    const items = [['Máquina de helado', 9000, s3 + .3], ['Vitrinas', 4500, s3 + 1.1], ['Congelador', 2500, s3 + 1.9], ['Permisos', 2000, s3 + 2.7]];
+    items.forEach(([n, v, a], i) => { const p = back(k(t, a, a + .45)); if (p <= 0) return; X.save(); X.translate(220 + (i % 2) * 380, 330 + Math.floor(i / 2) * 330); X.scale(p, p);
+      if (i === 0) { rr(-110, -150, 220, 280, 24, '#E9EDF3'); rr(-80, -110, 160, 90, 12, '#B8C3D6'); circ(-40, 60, 16, P.red); circ(40, 60, 16, P.green) }
+      if (i === 1) { rr(-150, -70, 300, 180, 16, '#B5DDEB'); for (let j = 0; j < 4; j++) rr(-130 + j * 68, -20, 56, 60, 8, ['#F28CA0', '#FFE3A1', '#8B5A3C', '#A7E0B5'][j]); rr(-150, 100, 300, 40, 8, '#8A96AA') }
+      if (i === 2) { rr(-110, -150, 220, 290, 18, '#DDE7F2'); rr(-90, -20, 180, 8, 4, '#9FB0C6'); rr(60, -110, 14, 70, 6, '#9FB0C6') }
+      if (i === 3) { rr(-110, -140, 220, 270, 10, '#fff'); for (let j = 0; j < 5; j++) rr(-80, -100 + j * 40, 160, 12, 6, '#C8CDD8'); circ(50, 90, 34, P.red); txt('OK', 50, 92, 24, '#fff') }
+      txt(n, 0, 175, 30, P.ink, {w: 800}); X.restore() });
+    receipt(1120, 110, 640, 'LA CUENTA', [{l: 'Alquiler (mes 1)', v: -1200, at: s1 - 100}, ...items.map(([n, v, a]) => ({l: n, v: -v, at: a + .25}))], t, {tot: {l: 'ANTES DE ABRIR', v: -19200, at: s4 + .3, c: P.red}});
+    if (t > s4 + .8) chip('Conos vendidos: 0', 560, 990, t, s4 + .8, P.ink, '#fff', 44);
+    nota('Ejemplo ilustrativo · precios orientativos', s3 + .5, t);
+    return;
+  }
+  if (t < s6) { // diciembre: fila
+    X.save(); cam(t, s5, s6, 1.08, 1, 960, 700); local(true, false); circ(1700, 140, 90, '#FFD35A');
+    for (let i = 0; i < 9; i++) person({skin: ['#C98E68', '#F0C29E', '#8D5B3E', '#E8B48A', '#D9A07A'][i % 5], hair: ['#222', '#8A5A2B', '#111', '#C9A36A'][i % 4], hs: i % 3 ? 'corto' : 'largo', top: ['#4C7BD9', P.gold, P.teal, '#9B6BD3', P.red][i % 5], x: 1180 - i * 150 + 1400 * (1 - eo(k(t, s5, s5 + 1.2 + i * .1))), y: 980, s: .6, walk: (t - s5) * 2, t, face: -1, expr: 'happy'});
+    X.restore(); chip('DICIEMBRE', 960, 120, t, s5, P.gold, P.ink, 50);
+    return;
+  }
+  if (t < s8) { // el margen por cono
+    X.fillStyle = P.cream; X.fillRect(0, 0, W, H);
+    const cone = (x, y, s) => { X.save(); X.translate(x, y); X.scale(s, s); X.fillStyle = '#E0A85B'; X.beginPath(); X.moveTo(-60, 0); X.lineTo(60, 0); X.lineTo(0, 190); X.closePath(); X.fill(); circ(-30, -20, 52, '#F28CA0'); circ(30, -20, 52, '#FFE3A1'); circ(0, -70, 52, '#8B5A3C'); X.restore() };
+    cone(330, 420, 1.3 * back(k(t, s6, s6 + .4)));
+    const p1 = eo(k(t, s6 + .6, s6 + 1.3)), p2 = eo(k(t, s6 + 2.2, s6 + 2.9));
+    txt('Precio', 640, 330, 40, P.ink, {al: 'left'}); rr(640, 360, 900 * p1, 80, 14, P.green); if (p1 > .9) txt('$4,00', 1560, 400, 46, P.green, {al: 'left'});
+    txt('Lo que te cuesta', 640, 500, 40, P.ink, {al: 'left'}); rr(640, 530, 900 * 1.2 / 4 * p2, 80, 14, P.red); if (p2 > .9) txt('$1,20', 640 + 270 + 20, 570, 46, P.red, {al: 'left'});
+    if (t > s6 + 3) chip('Te queda $2,80 por cono', 1090, 700, t, s6 + 3, P.ink, '#fff', 48);
+    if (t > s7) { chip('300 conos × $2,80 = $840 por día', 960, 860, t, s7 + .3, P.gold, P.ink, 52); person({...yo, apron: 1, x: 1720, y: 1080, s: .55, pose: 'up', expr: 'happy', t, face: -1}) }
+    nota('Ejemplo ilustrativo · todavía sin restar alquiler, sueldos, luz ni impuestos', s6 + 1, t);
+    return;
+  }
+  if (t < s9) { // julio
+    X.save(); cam(t, s8, s9, 1, 1.06, 960, 600); local(true, true);
+    for (let i = 0; i < 60; i++) { const x = (i * 97 + t * 30) % W, y = (i * 53 + t * 160) % H; circ(x, y, 5, 'rgba(255,255,255,.85)') }
+    person({...yo, apron: 1, top: '#6C7A96', x: 960, y: 900, s: .8, pose: 'sad', expr: 'sad', t}); X.restore();
+    chip('JULIO', 960, 120, t, s8, '#4C7BD9', '#fff', 50);
+    const p = eo(k(t, s8 + 2.6, s8 + 3.6)); rr(1460, 300, 120, 440, 14, 'rgba(255,255,255,.5)'); rr(1460, 740 - 440 * (1 - .7 * p), 120, 440 * (1 - .7 * p), 14, P.red); txt(p > .5 ? '−70 %' : '', 1520, 240, 56, P.red, {sh: 1});
+    return;
+  }
+  X.fillStyle = '#121833'; X.fillRect(0, 0, W, H);
+  if (t < s10) { person({...yo, apron: 1, x: 760, y: 980, s: 1, pose: 'think', expr: 'worried', t, look: 1}); receipt(1080, 180, 560, 'LA CUENTA', [{l: 'Inversión', v: -19200, at: -9}, {l: 'Diciembre', v: 25000, at: -9, s: '+ $$$'}, {l: 'Julio', v: -1, at: s9 + .6, s: '¿?', c: P.red}], t, {in: s9}); return }
+  bigq('¿En cuántos meses recuperas los $18.000?', t, s10, '#fff', 420, 82);
+  for (let m = 0; m < 12; m++) { const a = back(k(t, s10 + .6 + m * .08, s10 + 1 + m * .08)); X.save(); X.translate(330 + m * 115, 680); X.scale(a, a); rr(-45, -45, 90, 90, 14, m < 6 ? '#2A3358' : '#2A3358'); txt(['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'][m], 0, 2, 40, '#AEB6CA'); X.restore() }
+  if (t > D.total - 2.6) card('POV: Abres una heladería', 'con $18.000 y una esquina con mucho paso', t, D.total - 2.6);
+};
+
+SC.C_dos_caminos = (t, S) => {
+  const [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9] = S;
+  const mar = {skin: '#E2AA80', hair: '#2E211A', top: '#E4513F', legs: '#2F3A55'}, luc = {skin: '#E2AA80', hair: '#2E211A', hs: 'largo', top: '#2A9D8F', legs: '#2F3A55'};
+  const age = t < s5 ? 25 : 35;
+  if (t < s1 + .2) {
+    X.fillStyle = P.cream; X.fillRect(0, 0, W, H); X.fillStyle = '#E5D6BE'; X.fillRect(0, 820, W, 260);
+    person({...mar, x: 760, y: 900, s: 1, pose: t > s0 + 2.5 ? 'hold' : 'stand', expr: 'happy', t, hold: t > s0 + 2.5 ? () => { rr(-70, -40, 140, 80, 8, '#FFF6D8'); txt('$100.000', 0, 2, 26, P.green) } : null});
+    person({...luc, x: 1160, y: 900, s: 1, pose: t > s0 + 2.5 ? 'hold' : 'stand', expr: 'happy', t, face: -1, hold: t > s0 + 2.5 ? () => { X.scale(-1, 1); rr(-70, -40, 140, 80, 8, '#FFF6D8'); txt('$100.000', 0, 2, 26, P.green) } : null});
+    chip('Martín', 760, 150, t, .8, P.red, '#fff', 44); chip('Lucía', 1160, 150, t, 1.1, P.teal, '#fff', 44);
+    if (t > s1) chip('25 años', 960, 300, t, s1, P.ink, '#fff', 44);
+    return;
+  }
+  const half = (side, fn) => { X.save(); X.beginPath(); X.rect(side ? W / 2 : 0, 0, W / 2, H); X.clip(); X.translate(side ? W / 2 : 0, 0); fn(); X.restore() };
+  const bal = (v, x, c) => { txt(money(v), x, 150, 72, c, {sh: 1}) };
+  if (t < s5) {
+    half(0, () => { X.fillStyle = '#FCE3DD'; X.fillRect(0, 0, W / 2, H); X.fillStyle = '#EFC9C0'; X.fillRect(0, 820, W / 2, 260);
+      const car = eo(k(t, s2 + 2.3, s2 + 3.3));
+      if (t > s2 + 2) { X.save(); X.translate(lerp(-500, 560, car), 860); rr(-230, -120, 460, 110, 40, P.red); rr(-150, -200, 280, 100, 40, '#F07B6A'); rr(-120, -185, 100, 70, 14, '#BFE6F5'); rr(0, -185, 100, 70, 14, '#BFE6F5'); circ(-140, -10, 48, '#222'); circ(140, -10, 48, '#222'); circ(-140, -10, 20, '#bbb'); circ(140, -10, 20, '#bbb'); X.restore() }
+      if (t > s3) { const pl = k(t, s3 + .3, s3 + 2.6); X.save(); X.translate(lerp(-100, 1100, pl), 260 - pl * 120); X.rotate(-.15); rr(-90, -16, 180, 32, 16, '#fff'); X.fillStyle = '#fff'; X.beginPath(); X.moveTo(-20, 0); X.lineTo(30, 70); X.lineTo(50, 0); X.fill(); X.restore(); chip('viajes', 200, 330, t, s3 + .6, '#fff', P.red, 34); chip('departamento mejor', 300, 420, t, s3 + 2.2, '#fff', P.red, 34) }
+      person({...mar, x: 250, y: 930, s: .8, pose: t > s2 + 3.2 ? 'up' : 'stand', expr: 'happy', t});
+      const v = 100000 - 50000 * eo(k(t, s2 + 3, s2 + 3.8)) - 50000 * eo(k(t, s3 + .5, s3 + 4)); bal(v, W / 4, P.red); });
+    half(1, () => { X.fillStyle = '#DDF1EE'; X.fillRect(0, 0, W / 2, H); X.fillStyle = '#BFE2DC'; X.fillRect(0, 820, W / 2, 260);
+      person({...luc, x: 330, y: 930, s: .8, pose: t > s4 + .5 ? 'hold' : 'stand', expr: t > s4 ? 'sly' : 'neutral', t, face: -1});
+      if (t > s4 + .5) { const a = back(k(t, s4 + .5, s4 + 1.1)); X.save(); X.translate(620, 520); X.scale(a, a); rr(-200, -170, 400, 340, 26, '#fff'); txt('FONDO S&P 500', 0, -120, 30, P.ink, {w: 900});
+        for (let i = 0; i < 100; i++) rr(-170 + (i % 10) * 34, -80 + Math.floor(i / 10) * 22, 26, 14, 4, ['#4C7BD9', P.teal, P.gold, '#9B6BD3', P.green][i % 5]); txt('500 empresas', 0, 150, 26, '#666', {w: 700}); X.restore() }
+      if (t > s4 + 5) { const a = back(k(t, s4 + 5, s4 + 5.4)); X.save(); X.translate(820, 330); X.scale(a, a); rr(-40, -10, 80, 70, 12, P.gold); X.strokeStyle = P.gold; X.lineWidth = 12; X.beginPath(); X.arc(0, -10, 28, Math.PI, 0); X.stroke(); X.restore(); chip('no los toca', 620, 800, t, s4 + 5.3, P.teal, '#fff', 36) }
+      bal(100000, W / 4, P.teal); });
+    X.fillStyle = '#fff'; X.fillRect(W / 2 - 4, 0, 8, H);
+    chip(age + ' años', 960, 990, t, s1, P.ink, '#fff', 38);
+    return;
+  }
+  if (t < s6) { X.fillStyle = '#121833'; X.fillRect(0, 0, W, H); const p = k(t, s5, s5 + 1.2); for (let i = 0; i < 10; i++) { const a = k(p, i / 10, i / 10 + .1); X.save(); X.globalAlpha = 1 - a; rr(760 + i * 2, 200 - i * 2, 400, 260, 18, i % 2 ? '#fff' : '#EEE'); txt(String(2027 + i), 960, 330, 90, P.ink); X.restore() } bigq('10 años después', t, s5 + .4, P.gold2, 640, 100); return }
+  // 35 años
+  half(0, () => { X.fillStyle = '#FCE3DD'; X.fillRect(0, 0, W / 2, H); X.fillStyle = '#EFC9C0'; X.fillRect(0, 820, W / 2, 260);
+    X.save(); X.translate(560, 860); rr(-230, -120, 460, 110, 40, '#B98A84'); rr(-150, -200, 280, 100, 40, '#C9A09A'); rr(-120, -185, 100, 70, 14, '#9AB3BD'); rr(0, -185, 100, 70, 14, '#9AB3BD'); circ(-140, -10, 48, '#222'); circ(140, -10, 48, '#222'); X.restore();
+    person({...mar, hair: '#4A3A30', x: 230, y: 930, s: .8, pose: t > s9 ? 'wave' : 'stand', expr: t > s9 ? 'happy' : 'neutral', t});
+    const v = t > s6 ? lerp(50000, 9844, eo(k(t, s6 + .3, s6 + 2))) : 50000; txt('Auto: ' + money(v), W / 4, 150, 60, P.red, {sh: 1});
+    if (t > s9 + 1) for (let i = 0; i < 4; i++) { const a = back(k(t, s9 + 1 + i * .3, s9 + 1.4 + i * .3)); X.save(); X.translate(150 + i * 200, 420 + (i % 2) * 60); X.rotate((i - 1.5) * .12); X.scale(a, a); rr(-80, -60, 160, 120, 6, '#fff'); rr(-68, -50, 136, 82, 4, ['#8FD3F0', '#FFD59A', '#A7E0B5', '#F28CA0'][i]); circ(-20, -10, 16, '#FFF6C9'); X.restore() }
+  });
+  half(1, () => { X.fillStyle = '#DDF1EE'; X.fillRect(0, 0, W / 2, H); X.fillStyle = '#BFE2DC'; X.fillRect(0, 820, W / 2, 260);
+    person({...luc, x: 790, y: 930, s: .8, pose: 'stand', expr: 'sly', t, face: -1});
+    // gráfico de crecimiento
+    const p = eo(k(t, s7 + .3, s7 + 4)); X.save(); X.translate(80, 760); X.strokeStyle = '#9FC7C0'; X.lineWidth = 3; X.beginPath(); X.moveTo(0, 0); X.lineTo(600, 0); X.moveTo(0, 0); X.lineTo(0, -460); X.stroke();
+    X.strokeStyle = P.teal; X.lineWidth = 10; X.lineJoin = 'round'; X.beginPath(); const N = 100;
+    for (let i = 0; i <= N * p; i++) { const yr = i / N * 10, wob = Math.sin(i * .9) * 6 + Math.sin(i * .37) * 10, v = 100000 * Math.pow(1.07, yr); X.lineTo(i / N * 600, -(v - 50000) / 160000 * 460 + wob) } X.stroke();
+    for (let y = 0; y <= 10; y += 5) txt(String(25 + y), y * 60, 40, 24, '#557', {w: 700}); X.restore();
+    const v = t > s7 ? 100000 * Math.pow(1.07, 10 * p) : 100000; txt('Fondo: ' + money(v), W / 4, 150, 60, P.teal, {sh: 1});
+  });
+  X.fillStyle = '#fff'; X.fillRect(W / 2 - 4, 0, 8, H);
+  chip('35 años', 960, 990, t, s5 + .5, P.ink, '#fff', 38);
+  nota('Ejemplo ilustrativo · auto: −15 % por año · fondo: 7 % anual, promedio histórico real · el pasado no garantiza el futuro · no es recomendación de inversión', s6, t);
+  if (t > s8 && t < s9) { X.save(); X.globalAlpha = k(t, s8, s8 + .3) * .85; X.fillStyle = '#121833'; X.fillRect(0, 470, W, 180); X.restore(); bigq('Mismo punto de partida. Dos vidas.', t, s8 + .2, '#fff', 560, 70) }
+  if (t > s9 + 2) { const a = back(k(t, s9 + 2.6, s9 + 3)); X.save(); X.translate(480, 560); X.scale(a, a); txt('?', 0, 0, 220, P.gold2, {sh: 1}); X.restore() }
+  if (t > D.total - 2.6) card('Dos hermanos heredan $100.000 a los 25', '10 años después', t, D.total - 2.6);
+};
+
+window.setup = d => { D = d; D.total = d.dur + 3 };
+window.frame = t => {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H);
+  SC[D.clave](t, D.inicio);
+  // fundido de entrada y salida
+  const fi = 1 - k(t, 0, .4), fo = k(t, D.total - .35, D.total);
+  if (fi > 0 || fo > 0) { X.fillStyle = `rgba(0,0,0,${Math.max(fi, fo)})`; X.fillRect(0, 0, W, H) }
+};
+</script></body></html>
