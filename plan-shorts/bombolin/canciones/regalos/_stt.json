@@ -1,0 +1,2298 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "[campanillas de trineo] Uno para ti, uno para mí. Compartir es lindo, sí, sí, sí. Tin, tilín, la campanita, la Navidad es más bonita. [música navideña] Tengo un regalo, ¿qué será? Lo sacudo, tra, tra, tra. Se lo doy a mi amiguito, un abrazo apretadito. [música navideña] Uno para ti, uno para mí. Compartir es lindo, sí, sí, sí. Tin, tilín, la campanita, la Navidad es más bonita. [música navideña] Dos regalos, qué emoción. Pum, pum, pum, mi corazón. Uno lo guardo, otro lo doy y bailamos tú y yo. [música navideña] Uno para ti, uno para mí. Compartir es lindo, sí, sí, sí. Tin, tilín, la campanita, la Navidad es más bonita. [música navideña] Tres regalos bajo el árbol. Tic-tac, tic-tac, no los abras. Espero, espero, sí, señor. Esperar juntos es mejor. [música navideña] ¿Para quién? ¡Para ti! [risa] ¡Y para mí! [risa] ¡Para igual! ¡Compartir regalos es más mejor! Uno para ti, uno para mí. Compartir es lindo, sí, sí, sí. Tilín, tilín, la campanita, la Navidad es más bonita.",
+ "words": [
+  {
+   "text": "[campanillas de trineo]",
+   "start": 0.16,
+   "end": 3.24,
+   "type": "audio_event",
+   "logprob": -0.31
+  },
+  {
+   "text": " ",
+   "start": 3.24,
+   "end": 3.4,
+   "type": "spacing",
+   "logprob": -0.09
+  },
+  {
+   "text": "Uno",
+   "start": 3.42,
+   "end": 3.78,
+   "type": "word",
+   "logprob": -0.09
+  },
+  {
+   "text": " ",
+   "start": 3.78,
+   "end": 3.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 3.88,
+   "end": 4.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.12,
+   "end": 4.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ti,",
+   "start": 4.18,
+   "end": 4.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.34,
+   "end": 4.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uno",
+   "start": 4.54,
+   "end": 4.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.92,
+   "end": 5.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 5.04,
+   "end": 5.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.26,
+   "end": 5.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mí.",
+   "start": 5.34,
+   "end": 5.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.52,
+   "end": 5.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Compartir",
+   "start": 5.62,
+   "end": 6.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.22,
+   "end": 6.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 6.28,
+   "end": 6.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.46,
+   "end": 6.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lindo,",
+   "start": 6.5,
+   "end": 6.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.9,
+   "end": 7.06,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "sí,",
+   "start": 7.06,
+   "end": 7.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.22,
+   "end": 7.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 7.34,
+   "end": 7.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.5,
+   "end": 7.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 7.64,
+   "end": 8.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.08,
+   "end": 8.22,
+   "type": "spacing",
+   "logprob": -0.43
+  },
+  {
+   "text": "Tin,",
+   "start": 8.22,
+   "end": 8.42,
+   "type": "word",
+   "logprob": -0.41
+  },
+  {
+   "text": " ",
+   "start": 8.42,
+   "end": 8.52,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "tilín,",
+   "start": 8.52,
+   "end": 9.04,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 9.04,
+   "end": 9.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 9.1,
+   "end": 9.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.24,
+   "end": 9.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "campanita,",
+   "start": 9.38,
+   "end": 10.3,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 10.3,
+   "end": 10.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 10.4,
+   "end": 10.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.48,
+   "end": 10.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Navidad",
+   "start": 10.54,
+   "end": 11.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 11.42,
+   "end": 11.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 11.48,
+   "end": 11.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 11.66,
+   "end": 11.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más",
+   "start": 11.74,
+   "end": 12.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.0,
+   "end": 12.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bonita.",
+   "start": 12.04,
+   "end": 13.12,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 13.12,
+   "end": 13.12,
+   "type": "spacing",
+   "logprob": -0.04
+  },
+  {
+   "text": "[música navideña]",
+   "start": 13.12,
+   "end": 17.1,
+   "type": "audio_event",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 17.1,
+   "end": 17.16,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "Tengo",
+   "start": 17.16,
+   "end": 17.54,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 17.54,
+   "end": 17.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 17.56,
+   "end": 17.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.68,
+   "end": 17.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "regalo,",
+   "start": 17.78,
+   "end": 18.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.46,
+   "end": 18.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿qué",
+   "start": 18.6,
+   "end": 18.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.78,
+   "end": 18.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "será?",
+   "start": 18.94,
+   "end": 19.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.34,
+   "end": 19.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Lo",
+   "start": 19.78,
+   "end": 19.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.94,
+   "end": 20.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sacudo,",
+   "start": 20.04,
+   "end": 20.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 20.76,
+   "end": 20.92,
+   "type": "spacing",
+   "logprob": -0.19
+  },
+  {
+   "text": "tra,",
+   "start": 20.92,
+   "end": 21.06,
+   "type": "word",
+   "logprob": -0.15
+  },
+  {
+   "text": " ",
+   "start": 21.06,
+   "end": 21.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tra,",
+   "start": 21.2,
+   "end": 21.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.36,
+   "end": 21.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tra.",
+   "start": 21.5,
+   "end": 21.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.66,
+   "end": 21.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Se",
+   "start": 22.06,
+   "end": 22.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.22,
+   "end": 22.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lo",
+   "start": 22.36,
+   "end": 22.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.58,
+   "end": 22.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 22.66,
+   "end": 22.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.96,
+   "end": 23.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 23.04,
+   "end": 23.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 23.14,
+   "end": 23.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mi",
+   "start": 23.2,
+   "end": 23.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 23.3,
+   "end": 23.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amiguito,",
+   "start": 23.36,
+   "end": 24.28,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 24.28,
+   "end": 24.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 24.52,
+   "end": 24.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 24.68,
+   "end": 24.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "abrazo",
+   "start": 24.76,
+   "end": 25.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.32,
+   "end": 25.36,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "apretadito.",
+   "start": 25.36,
+   "end": 26.98,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 26.98,
+   "end": 26.98,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "[música navideña]",
+   "start": 26.98,
+   "end": 30.94,
+   "type": "audio_event",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 30.94,
+   "end": 31.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Uno",
+   "start": 31.1,
+   "end": 31.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 31.48,
+   "end": 31.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 31.58,
+   "end": 31.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 31.82,
+   "end": 31.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ti,",
+   "start": 31.88,
+   "end": 32.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.04,
+   "end": 32.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uno",
+   "start": 32.24,
+   "end": 32.619,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.619,
+   "end": 32.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 32.74,
+   "end": 32.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.96,
+   "end": 33.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mí.",
+   "start": 33.04,
+   "end": 33.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 33.2,
+   "end": 33.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Compartir",
+   "start": 33.32,
+   "end": 33.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 33.9,
+   "end": 33.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 33.98,
+   "end": 34.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.14,
+   "end": 34.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lindo,",
+   "start": 34.2,
+   "end": 34.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.6,
+   "end": 34.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 34.76,
+   "end": 34.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.92,
+   "end": 35.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 35.04,
+   "end": 35.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.18,
+   "end": 35.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 35.34,
+   "end": 35.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.74,
+   "end": 35.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Tin,",
+   "start": 35.92,
+   "end": 36.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.1,
+   "end": 36.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tilín,",
+   "start": 36.22,
+   "end": 36.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.72,
+   "end": 36.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 36.8,
+   "end": 36.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.94,
+   "end": 37.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "campanita,",
+   "start": 37.08,
+   "end": 38.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.0,
+   "end": 38.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 38.08,
+   "end": 38.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.16,
+   "end": 38.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Navidad",
+   "start": 38.24,
+   "end": 39.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.12,
+   "end": 39.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 39.16,
+   "end": 39.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.36,
+   "end": 39.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más",
+   "start": 39.42,
+   "end": 39.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.7,
+   "end": 39.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bonita.",
+   "start": 39.74,
+   "end": 40.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.82,
+   "end": 40.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "[música navideña]",
+   "start": 40.82,
+   "end": 45.1,
+   "type": "audio_event",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 45.1,
+   "end": 45.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Dos",
+   "start": 45.16,
+   "end": 45.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 45.38,
+   "end": 45.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "regalos,",
+   "start": 45.48,
+   "end": 46.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 46.26,
+   "end": 46.34,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "qué",
+   "start": 46.34,
+   "end": 46.42,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 46.42,
+   "end": 46.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "emoción.",
+   "start": 46.5,
+   "end": 47.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.22,
+   "end": 47.48,
+   "type": "spacing",
+   "logprob": -0.05
+  },
+  {
+   "text": "Pum,",
+   "start": 47.48,
+   "end": 47.66,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 47.66,
+   "end": 47.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pum,",
+   "start": 47.78,
+   "end": 47.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.96,
+   "end": 48.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pum,",
+   "start": 48.06,
+   "end": 48.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 48.26,
+   "end": 48.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mi",
+   "start": 48.34,
+   "end": 48.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 48.48,
+   "end": 48.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "corazón.",
+   "start": 48.62,
+   "end": 49.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.72,
+   "end": 49.76,
+   "type": "spacing",
+   "logprob": -0.63
+  },
+  {
+   "text": "Uno",
+   "start": 49.76,
+   "end": 49.96,
+   "type": "word",
+   "logprob": -0.63
+  },
+  {
+   "text": " ",
+   "start": 49.96,
+   "end": 50.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lo",
+   "start": 50.06,
+   "end": 50.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.24,
+   "end": 50.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "guardo,",
+   "start": 50.32,
+   "end": 50.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.72,
+   "end": 50.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "otro",
+   "start": 50.9,
+   "end": 51.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.12,
+   "end": 51.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lo",
+   "start": 51.22,
+   "end": 51.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.42,
+   "end": 51.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "doy",
+   "start": 51.5,
+   "end": 51.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.84,
+   "end": 52.14,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "y",
+   "start": 52.14,
+   "end": 52.32,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 52.32,
+   "end": 52.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bailamos",
+   "start": 52.4,
+   "end": 53.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.2,
+   "end": 53.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tú",
+   "start": 53.28,
+   "end": 53.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.56,
+   "end": 53.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 53.62,
+   "end": 53.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.74,
+   "end": 53.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo.",
+   "start": 53.86,
+   "end": 54.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.1,
+   "end": 54.24,
+   "type": "spacing",
+   "logprob": -0.06
+  },
+  {
+   "text": "[música navideña]",
+   "start": 54.24,
+   "end": 56.34,
+   "type": "audio_event",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 56.34,
+   "end": 56.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Uno",
+   "start": 56.48,
+   "end": 56.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 56.86,
+   "end": 56.96,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 56.96,
+   "end": 57.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 57.2,
+   "end": 57.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ti,",
+   "start": 57.26,
+   "end": 57.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 57.42,
+   "end": 57.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uno",
+   "start": 57.66,
+   "end": 58.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.0,
+   "end": 58.12,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 58.12,
+   "end": 58.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.34,
+   "end": 58.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mí.",
+   "start": 58.42,
+   "end": 58.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.6,
+   "end": 58.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Compartir",
+   "start": 58.7,
+   "end": 59.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.28,
+   "end": 59.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 59.34,
+   "end": 59.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.52,
+   "end": 59.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lindo,",
+   "start": 59.58,
+   "end": 60.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 60.0,
+   "end": 60.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 60.14,
+   "end": 60.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 60.3,
+   "end": 60.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 60.44,
+   "end": 60.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 60.58,
+   "end": 60.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 60.72,
+   "end": 61.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.16,
+   "end": 61.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Tin,",
+   "start": 61.3,
+   "end": 61.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.5,
+   "end": 61.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tilín,",
+   "start": 61.6,
+   "end": 62.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.12,
+   "end": 62.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 62.18,
+   "end": 62.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.32,
+   "end": 62.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "campanita,",
+   "start": 62.46,
+   "end": 63.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.38,
+   "end": 63.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 63.46,
+   "end": 63.54,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.54,
+   "end": 63.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Navidad",
+   "start": 63.6,
+   "end": 64.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 64.5,
+   "end": 64.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 64.56,
+   "end": 64.739,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 64.739,
+   "end": 64.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más",
+   "start": 64.8,
+   "end": 65.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 65.06,
+   "end": 65.099,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bonita.",
+   "start": 65.099,
+   "end": 66.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 66.2,
+   "end": 66.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "[música navideña]",
+   "start": 66.48,
+   "end": 70.48,
+   "type": "audio_event",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 70.48,
+   "end": 70.54,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Tres",
+   "start": 70.54,
+   "end": 70.8,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 70.8,
+   "end": 70.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "regalos",
+   "start": 70.86,
+   "end": 71.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.66,
+   "end": 71.7,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bajo",
+   "start": 71.7,
+   "end": 72.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.1,
+   "end": 72.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "el",
+   "start": 72.16,
+   "end": 72.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.28,
+   "end": 72.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "árbol.",
+   "start": 72.36,
+   "end": 72.78,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 72.78,
+   "end": 72.84,
+   "type": "spacing",
+   "logprob": -0.54
+  },
+  {
+   "text": "Tic-tac,",
+   "start": 72.84,
+   "end": 73.32,
+   "type": "word",
+   "logprob": -0.22
+  },
+  {
+   "text": " ",
+   "start": 73.32,
+   "end": 73.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tic-tac,",
+   "start": 73.4,
+   "end": 73.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.9,
+   "end": 74.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no",
+   "start": 74.0,
+   "end": 74.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.22,
+   "end": 74.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "los",
+   "start": 74.3,
+   "end": 74.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.56,
+   "end": 74.66,
+   "type": "spacing",
+   "logprob": -0.41
+  },
+  {
+   "text": "abras.",
+   "start": 74.66,
+   "end": 75.08,
+   "type": "word",
+   "logprob": -0.34
+  },
+  {
+   "text": " ",
+   "start": 75.08,
+   "end": 75.08,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Espero,",
+   "start": 75.08,
+   "end": 75.52,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 75.52,
+   "end": 75.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "espero,",
+   "start": 75.62,
+   "end": 76.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 76.14,
+   "end": 76.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 76.34,
+   "end": 76.46,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 76.46,
+   "end": 76.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "señor.",
+   "start": 76.62,
+   "end": 77.18,
+   "type": "word",
+   "logprob": -0.07
+  },
+  {
+   "text": " ",
+   "start": 77.18,
+   "end": 77.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Esperar",
+   "start": 77.24,
+   "end": 77.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.92,
+   "end": 78.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "juntos",
+   "start": 78.04,
+   "end": 78.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.6,
+   "end": 78.7,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 78.7,
+   "end": 78.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.94,
+   "end": 78.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mejor.",
+   "start": 78.94,
+   "end": 79.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.76,
+   "end": 79.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "[música navideña]",
+   "start": 81.2,
+   "end": 83.46,
+   "type": "audio_event",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.46,
+   "end": 83.5,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "¿Para",
+   "start": 83.5,
+   "end": 84.3,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 84.3,
+   "end": 84.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "quién?",
+   "start": 84.38,
+   "end": 84.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.8,
+   "end": 85.18,
+   "type": "spacing",
+   "logprob": -0.26
+  },
+  {
+   "text": "¡Para",
+   "start": 85.18,
+   "end": 85.42,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 85.42,
+   "end": 85.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ti!",
+   "start": 85.5,
+   "end": 85.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 85.8,
+   "end": 85.86,
+   "type": "spacing",
+   "logprob": -0.94
+  },
+  {
+   "text": "[risa]",
+   "start": 85.86,
+   "end": 86.54,
+   "type": "audio_event",
+   "logprob": -0.51
+  },
+  {
+   "text": " ",
+   "start": 86.54,
+   "end": 86.54,
+   "type": "spacing",
+   "logprob": -0.24
+  },
+  {
+   "text": "¡Y",
+   "start": 86.54,
+   "end": 86.54,
+   "type": "word",
+   "logprob": -0.18
+  },
+  {
+   "text": " ",
+   "start": 86.54,
+   "end": 86.54,
+   "type": "spacing",
+   "logprob": -0.86
+  },
+  {
+   "text": "para",
+   "start": 86.54,
+   "end": 86.66,
+   "type": "word",
+   "logprob": -0.86
+  },
+  {
+   "text": " ",
+   "start": 86.66,
+   "end": 86.78,
+   "type": "spacing",
+   "logprob": -0.11
+  },
+  {
+   "text": "mí!",
+   "start": 86.78,
+   "end": 86.94,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 86.94,
+   "end": 86.96,
+   "type": "spacing",
+   "logprob": -0.64
+  },
+  {
+   "text": "[risa]",
+   "start": 86.96,
+   "end": 87.5,
+   "type": "audio_event",
+   "logprob": -0.23
+  },
+  {
+   "text": " ",
+   "start": 87.5,
+   "end": 87.52,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "¡Para",
+   "start": 87.52,
+   "end": 87.92,
+   "type": "word",
+   "logprob": -0.21
+  },
+  {
+   "text": " ",
+   "start": 87.92,
+   "end": 87.96,
+   "type": "spacing",
+   "logprob": -1.27
+  },
+  {
+   "text": "igual!",
+   "start": 87.96,
+   "end": 88.36,
+   "type": "word",
+   "logprob": -1.06
+  },
+  {
+   "text": " ",
+   "start": 88.36,
+   "end": 88.7,
+   "type": "spacing",
+   "logprob": -0.13
+  },
+  {
+   "text": "¡Compartir",
+   "start": 88.7,
+   "end": 89.78,
+   "type": "word",
+   "logprob": -0.44
+  },
+  {
+   "text": " ",
+   "start": 89.78,
+   "end": 89.8,
+   "type": "spacing",
+   "logprob": -1.07
+  },
+  {
+   "text": "regalos",
+   "start": 89.8,
+   "end": 90.86,
+   "type": "word",
+   "logprob": -1.07
+  },
+  {
+   "text": " ",
+   "start": 90.86,
+   "end": 90.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 90.92,
+   "end": 91.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 91.1,
+   "end": 91.14,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "más",
+   "start": 91.14,
+   "end": 91.38,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 91.38,
+   "end": 91.44,
+   "type": "spacing",
+   "logprob": -0.26
+  },
+  {
+   "text": "mejor!",
+   "start": 91.44,
+   "end": 92.16,
+   "type": "word",
+   "logprob": -0.22
+  },
+  {
+   "text": " ",
+   "start": 92.16,
+   "end": 92.7,
+   "type": "spacing",
+   "logprob": -0.05
+  },
+  {
+   "text": "Uno",
+   "start": 93.36,
+   "end": 93.56,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 93.56,
+   "end": 93.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 93.62,
+   "end": 94.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.0,
+   "end": 94.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ti,",
+   "start": 94.06,
+   "end": 94.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.26,
+   "end": 94.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uno",
+   "start": 94.54,
+   "end": 94.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 94.7,
+   "end": 94.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "para",
+   "start": 94.8,
+   "end": 95.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 95.16,
+   "end": 95.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mí.",
+   "start": 95.22,
+   "end": 95.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 95.4,
+   "end": 95.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Compartir",
+   "start": 95.62,
+   "end": 96.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 96.22,
+   "end": 96.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 96.26,
+   "end": 96.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 96.42,
+   "end": 96.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lindo,",
+   "start": 96.5,
+   "end": 96.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 96.92,
+   "end": 97.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 97.1,
+   "end": 97.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 97.26,
+   "end": 97.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 97.38,
+   "end": 97.54,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 97.54,
+   "end": 97.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 97.68,
+   "end": 97.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 97.94,
+   "end": 98.08,
+   "type": "spacing",
+   "logprob": -0.23
+  },
+  {
+   "text": "Tilín,",
+   "start": 98.08,
+   "end": 98.44,
+   "type": "word",
+   "logprob": -0.12
+  },
+  {
+   "text": " ",
+   "start": 98.44,
+   "end": 98.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tilín,",
+   "start": 98.52,
+   "end": 98.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 98.96,
+   "end": 99.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 99.08,
+   "end": 99.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 99.22,
+   "end": 99.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "campanita,",
+   "start": 99.36,
+   "end": 100.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 100.18,
+   "end": 100.38,
+   "type": "spacing",
+   "logprob": -0.2
+  },
+  {
+   "text": "la",
+   "start": 100.38,
+   "end": 100.5,
+   "type": "word",
+   "logprob": -0.2
+  },
+  {
+   "text": " ",
+   "start": 100.5,
+   "end": 100.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Navidad",
+   "start": 100.54,
+   "end": 101.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 101.42,
+   "end": 101.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 101.48,
+   "end": 101.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 101.62,
+   "end": 101.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más",
+   "start": 101.72,
+   "end": 101.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 101.92,
+   "end": 101.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bonita.",
+   "start": 101.98,
+   "end": 102.66,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "lkLR0LqqvPqNFBgAPueK",
+ "audio_duration_secs": 106.60575
+}

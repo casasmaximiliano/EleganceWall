@@ -1,0 +1,148 @@
+{
+ "mecanica": "acumulativa con los dedos: cada estrofa suma un regalo (uno, dos, tres) y su gesto (sacudir la caja, el corazón que late, tic-tac con el dedo); el puente es pregunta y respuesta (¿para quién? ¡para ti!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "Latin cumbia for kids",
+   "accordion",
+   "güiro",
+   "sleigh bells",
+   "small bells",
+   "hand claps",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the answers",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "104 bpm",
+   "major key",
+   "festive"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "aggressive",
+   "distorted",
+   "rap",
+   "heavy bass",
+   "explicit",
+   "lullaby",
+   "sleepy",
+   "slow ballad",
+   "instrumental intro",
+   "merengue"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Uno para ti, uno para mí,",
+     "compartir es lindo, ¡sí, sí, sí!",
+     "Tilín, tilín, la campanita,",
+     "¡la Navidad es más bonita!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "Tengo un regalo, ¿qué será?",
+     "¡Lo sacudo: tra, tra, tra!",
+     "Se lo doy a mi amiguito,",
+     "¡un abrazo apretadito!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Uno para ti, uno para mí,",
+     "compartir es lindo, ¡sí, sí, sí!",
+     "Tilín, tilín, la campanita,",
+     "¡la Navidad es más bonita!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "Dos regalos, ¡qué emoción!",
+     "¡Pum, pum, pum!, mi corazón.",
+     "Uno lo guardo, otro lo doy,",
+     "¡y bailamos, tú y yo!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "¡Uno para ti, uno para mí,",
+     "compartir es lindo, ¡sí, sí, sí!",
+     "Tilín, tilín, la campanita,",
+     "¡la Navidad es más bonita!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "playful",
+     "tick tock percussion"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13500,
+    "lines": [
+     "Tres regalos bajo el árbol,",
+     "tic, tac, tic, tac, ¡no los abro!",
+     "Espero, espero, ¡sí, señor!,",
+     "¡esperar juntos es mejor!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids shout the answers"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¿Para quién? ¡Para ti!",
+     "¿Y este otro? ¡Para mí!",
+     "¿Y el más grande? ¡Para todos!",
+     "¡A compartir de mil modos!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big final chorus",
+     "everyone sings",
+     "sleigh bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 14500,
+    "lines": [
+     "¡Uno para ti, uno para mí,",
+     "compartir es lindo, ¡sí, sí, sí!",
+     "Tilín, tilín, la campanita,",
+     "¡la Navidad es más bonita!"
+    ]
+   }
+  ]
+ }
+}

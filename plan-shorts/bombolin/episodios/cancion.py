@@ -1203,6 +1203,97 @@ ESCENAS_MUNECO = {
     "Final Chorus": _coro_muneco(6, copito=True),
 }
 
+# ---- día 20: «¡Uno para ti, uno para mí!» (canciones/regalos, cumbia navideña): los regalos van de mano en mano ----
+_CN = dict(mode="theme", name="cuarto_navidad")
+_TODOS_X = "PIPO TOTO LULA:happy ZUMBI ABU"
+_TPOS_X = dict(PIPO=(-0.8, -1.2), TOTO=(0.6, -0.6), LULA=(-3.0, 0.2), ZUMBI=(2.6, -0.4), ABU=(3.6, 0.6))
+
+
+def _reg20(sp, at, alto=0.5):
+    return dict(sp=sp, em="•", mode="ground", at=at, alto=alto, mostrar=True)
+
+
+def _on20(sp, who, w=0.3):
+    return dict(sp=sp, em="•", mode="on", who=who, at=(0.45, 0.6), w=w)
+
+
+def _coro_regalos(grande=False):
+    return [
+        # «¡Uno para ti, uno para mí,»
+        ("room", "PIPO TOTO", [_MU, _CN, *_pos(PIPO=(-1.4, -1.4), TOTO=(0.6, -1.0)), dict(_cam("general"), grupo=True),
+                               _on20("gift_blue", "PIPO"), _on20("gift_green", "TOTO"), _ac("PIPO", "senalar", hacia="TOTO")]),
+        # «compartir es lindo, ¡sí, sí, sí!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ZUMBI")]]),
+        # «Tilín, tilín, la campanita,»
+        ("room", "LULA:happy ZUMBI", [_MU, _CN, *_pos(LULA=(-1.0, -1.2), ZUMBI=(1.0, -1.4)), dict(_cam("izq"), grupo=True),
+                                      _ac("ZUMBI", "girar"), _ac("LULA", "girar")]),
+        # «¡la Navidad es más bonita!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"), *([_reg20("gift_pile20", (0.3, 2.2), 1.3)] if grande else []),
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_REGALOS = {
+    "Chorus": _coro_regalos(),
+    "Chorus 2": _coro_regalos(),
+    "Chorus 3": _coro_regalos(),
+    "Verse 1": [
+        # «Tengo un regalo, ¿qué será?»
+        ("room", "TOTO PIPO", [_MU, _CN, *_pos(TOTO=(-0.4, -1.4), PIPO=(1.6, -1.0)), dict(_cam("general"), grupo=True),
+                               _on20("gift_yellow", "TOTO"), _ac("TOTO", "mirar_camara")]),
+        # «¡Lo sacudo: tra, tra, tra!»
+        ("room", "TOTO", [_MU, _CN, *_pos(TOTO="frente"), _on20("gift_yellow", "TOTO"), _ac("TOTO", "temblar")]),
+        # «Se lo doy a mi amiguito,»
+        ("room", "TOTO ZUMBI", [_MU, _CN, *_pos(TOTO=(-0.6, -1.2), ZUMBI=(1.2, -1.4)), dict(_cam("general"), grupo=True),
+                                _on20("gift_yellow", "ZUMBI", 0.26), _ac("TOTO", "senalar", hacia="ZUMBI")]),
+        # «¡un abrazo apretadito!»
+        ("room", "TOTO ZUMBI", [_MU, _CN, *_pos(TOTO=(-0.4, -1.2), ZUMBI=(0.8, -1.3)), dict(_cam("general"), grupo=True),
+                                _ac("ZUMBI", "abrazar", hacia="TOTO")]),
+    ],
+    "Verse 2": [
+        # «Dos regalos, ¡qué emoción!»
+        ("room", "LULA:happy PIPO", [_MU, _CN, *_pos(LULA=(-1.2, -1.0), PIPO=(1.0, -1.2)), dict(_cam("der"), grupo=True),
+                                     _reg20("gift_blue", (0.0, -0.4)), _reg20("gift_green", (0.5, -0.2), 0.45),
+                                     _ac("PIPO", "saltar_alto")]),
+        # «¡Pum, pum, pum!, mi corazón.»
+        ("room", "PIPO", [_MU, _CN, *_pos(PIPO="frente"), _ac("PIPO", "mirar_camara"), dict(mode="sparkle", who="PIPO")]),
+        # «Uno lo guardo, otro lo doy»
+        ("room", "PIPO LULA:happy", [_MU, _CN, *_pos(PIPO=(-0.8, -1.2), LULA=(1.2, -1.0)), dict(_cam("general"), grupo=True),
+                                     _on20("gift_blue", "PIPO"), _on20("gift_green", "LULA", 0.26),
+                                     _ac("PIPO", "senalar", hacia="LULA")]),
+        # «¡y bailamos, tú y yo!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"),
+                            *[_ac(w, "girar") for w in ("PIPO", "LULA", "TOTO")]]),
+    ],
+    "Verse 3": [
+        # «Tres regalos bajo el árbol,»
+        ("room", "PIPO TOTO ABU", [_MU, _CN, *_pos(PIPO=(-1.6, 1.6), TOTO=(1.8, 1.8), ABU=(0.4, 0.6)), _cam("general"),
+                                   _ac("ABU", "senalar", hacia="arbol")]),
+        # «tic, tac, tic, tac, ¡no los abras!»
+        ("room", "ABU TOTO", [_MU, _CN, *_pos(ABU=(-0.6, -1.0), TOTO=(1.2, -1.2)), dict(_cam("general"), grupo=True),
+                              _ac("ABU", "mirar_camara"), _ac("TOTO", "agacharse")]),
+        # «Espero, espero, ¡sí, señor!,»
+        ("room", "TOTO", [_MU, _CN, *_pos(TOTO="frente"), _ac("TOTO", "brazos_arriba")]),
+        # «¡esperar juntos es mejor!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"), _ac("ABU", "abrazar", hacia="TOTO")]),
+    ],
+    "Bridge": [
+        # «¿Para quién? ¡Para ti!»
+        ("room", "PIPO ZUMBI", [_MU, _CN, *_pos(PIPO="frente", ZUMBI=(1.6, -1.2)), _cam("general"),
+                                _on20("gift_blue", "PIPO"), _ac("PIPO", "mirar_camara")]),
+        # «¡Y para mí!»
+        ("room", "TOTO", [_MU, _CN, *_pos(TOTO="frente"), _on20("gift_green", "TOTO"), _ac("TOTO", "saltar_alto")]),
+        # «¡Para todos!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"), _reg20("gift_pile20", (0.3, 2.2), 1.3),
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "ZUMBI")]]),
+        # «¡Compartir regalos es mejor!»
+        ("room", _TODOS_X, [_MU, _CN, *_pos(**_TPOS_X), _cam("general"), dict(mode="sparkle", who="TOTO"),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "LULA", "ABU")]]),
+    ],
+    "Final Chorus": _coro_regalos(grande=True),
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1242,6 +1333,9 @@ SONGS = {
     # día 19: el muñeco de nieve (merengue navideño, acumulativa)
     "muneco": dict(escenas=ESCENAS_MUNECO, bpm=124, titulo="¡BOLA, BOLA, BOLITA!", nombre="¡Bola, bola, bolita!",
                    rotar=False),
+    # día 20: cumbia navideña acumulativa (uno, dos, tres regalos); arranca con el estribillo
+    "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
+                    rotar=False),
 }
 
 

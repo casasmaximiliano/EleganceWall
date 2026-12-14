@@ -248,3 +248,18 @@ EPS_C.append(dict(
     sum_en="Bombolin and friends build a snowman, but strange things happen… Is it alive?",
     thumb=dict(em="⛄", t1_es="¡SE MOVIÓ!", t1_en="IT MOVED!", t2_es="¿ESTÁ VIVO?", t2_en="ALIVE?", chars=["TOTO", "PIPO"]),
     shorts=[], s=S19))
+
+from eps_20_nuevo import S20  # noqa: E402
+
+EPS_C.append(dict(
+    n=20, slug="toto-quiere-todos-los-regalos", tes="¡Toto quiere TODOS los regalos!", ten="Toto Wants ALL the Presents!",
+    sticker="🎁", ces="¿Qué es un intercambio de regalos?", cen="What is a gift exchange?",
+    les="compartir da alegría y esperar jugando es más fácil",
+    len="sharing brings joy, and waiting is easier when you play",
+    dato_es="En muchos lugares, en Navidad se hace un intercambio: cada uno trae un regalo y cada uno se lleva otro.",
+    dato_en="In many places people do a gift exchange at Christmas: everyone brings one present and takes another.",
+    fuente="",
+    sum_es="¡Toto quiere TODOS los regalos del intercambio! Escribe una carta larguísima a Papá Noel que no entra en el buzón, el viento se la lleva hasta un pingüino que no tiene ni papel ni colores… ¿Toto se quedará con todos los regalos?",
+    sum_en="Toto wants ALL the presents! But his giant letter to Santa flies away to a penguin who has none…",
+    thumb=dict(em="🎁", t1_es="¡TODOS!", t1_en="ALL!", t2_es="¡PARA MÍ!", t2_en="FOR ME!", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S20))
