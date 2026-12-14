@@ -33,6 +33,7 @@ from modelos import mat  # noqa: E402
 
 VISTAS = os.environ.get("BOMBOLIN_VISTAS", "")
 FPS = 60
+POR_CORRIDA = 10  # cuadros nuevos por corrida (correr de nuevo hasta que diga LISTO)
 
 # ------------------------------------------------------------------ momentos disponibles
 MOMENTOS = {
@@ -165,133 +166,145 @@ def main():
     sc.render.fps = FPS
     cam = sc.camera
     m0 = {p.name: p.matrix_world.copy() for p in piezas}
+    # la trayectoria se guarda la primera vez: la física no sale igual en cada corrida y Blender se cierra solo
+    # cada ~16 renders, así que los reintentos renderizan exactamente la misma caída
+    trayf = os.path.join(dst, "trayectoria.json")
+    if os.path.exists(trayf) and not SOLO_FISICA:
+        with open(trayf) as f:
+            js_ = json.load(f)
+        golpe, vel = js_["golpe"], Vector(js_["vel"])
+        tray = [{n: Matrix(m) for n, m in fr.items()} for fr in js_["tray"]]
+    else:
 
-    def mundo_fisico(n):
-        sc.frame_start, sc.frame_end = 0, n
-        bpy.ops.rigidbody.world_add()
-        rw = sc.rigidbody_world
-        rw.point_cache.frame_start, rw.point_cache.frame_end = 0, n
-        rw.substeps_per_frame, rw.solver_iterations = 20, 20
-        for r in receptores:
-            _sel([r], r)
-            bpy.ops.rigidbody.object_add()
-            r.rigid_body.type = "PASSIVE"
-            r.rigid_body.friction, r.rigid_body.restitution = 0.8, 0.15
-            r.rigid_body.collision_collections[1] = True
-
-    def sin_fisica(obs):
-        for o in obs:
-            o.animation_data_clear()
-            if o.rigid_body:
-                _sel([o], o)
-                bpy.ops.rigidbody.object_remove()
-        for r in receptores:
-            if r.rigid_body:
+        def mundo_fisico(n):
+            sc.frame_start, sc.frame_end = 0, n
+            bpy.ops.rigidbody.world_add()
+            rw = sc.rigidbody_world
+            rw.point_cache.frame_start, rw.point_cache.frame_end = 0, n
+            rw.substeps_per_frame, rw.solver_iterations = 20, 20
+            for r in receptores:
                 _sel([r], r)
-                bpy.ops.rigidbody.object_remove()
-        bpy.ops.rigidbody.world_remove()
+                bpy.ops.rigidbody.object_add()
+                r.rigid_body.type = "PASSIVE"
+                r.rigid_body.friction, r.rigid_body.restitution = 0.8, 0.15
+                r.rigid_body.collision_collections[1] = True
 
-    # --- 1) entero
-    copias = []
-    for p in piezas:
-        o = p.copy()
-        o.data = p.data.copy()
-        sc.collection.objects.link(o)
-        copias.append(o)
-    _sel(copias, copias[0])
-    bpy.ops.object.join()
-    ent = copias[0]
-    ent.name = "entero"
-    _sel([ent], ent)
-    bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
-    mundo_fisico(N)
-    _sel([ent], ent)
-    bpy.ops.rigidbody.object_add()
-    rb = ent.rigid_body
-    rb.mass, rb.collision_shape, rb.collision_margin = 1.0, "CONVEX_HULL", 0.005
-    rb.friction, rb.restitution = 0.6, 0.2
-    hx, hy = cfg["hacia"]
-    n = math.hypot(hx, hy)
-    hx, hy = hx / n, hy / n
-    piv = base + Vector((hx, hy, 0)) * 0.32 * k
-    eje = Vector((-hy, hx, 0))
-    e0 = ent.matrix_world.copy()
-    for f in range(0, QUIETO + EMPUJE + 1):
-        ang = 0.0 if f <= QUIETO else math.radians(24) * ((f - QUIETO) / EMPUJE) ** 1.5
-        ent.matrix_world = Matrix.Translation(piv) @ Matrix.Rotation(ang, 4, eje) @ Matrix.Translation(-piv) @ e0
-        ent.keyframe_insert("location", frame=f)
-        ent.keyframe_insert("rotation_euler", frame=f)
-        rb.kinematic = True
-        rb.keyframe_insert("kinematic", frame=f)
-    rb.kinematic = False
-    rb.keyframe_insert("kinematic", frame=QUIETO + EMPUJE + 1)
-    vs = [v.co.copy() for v in list(ent.data.vertices)[::max(1, len(ent.data.vertices) // 400)]]
-    E, golpe = [], None
-    for f in range(0, N + 1):
-        sc.frame_set(f)
-        M_ = ent.matrix_world.copy()
-        E.append(M_)
-        if f > QUIETO + EMPUJE and min((M_ @ v).z for v in vs) < 0.04:
-            golpe = f
-            break
-    if golpe is None:
-        raise SystemExit("el jarrón no llegó al piso")
-    if SOLO_FISICA:
-        print("e0", tuple(e0.translation), "E0", tuple(E[0].translation), "Eg", tuple(E[golpe].translation),
-              "minz", min((E[golpe] @ v).z for v in vs), "maxz", max((E[golpe] @ v).z for v in vs), flush=True)
-        print("m0", [tuple(round(x, 2) for x in m0[p.name].translation) for p in piezas[:4]], flush=True)
-    sin_fisica([ent])
-    bpy.data.objects.remove(ent)
-    tray = []
-    for f in range(golpe):
-        D = E[f] @ E[0].inverted()
-        tray.append({p.name: D @ m0[p.name] for p in piezas})
-    vel = (E[golpe].translation - E[golpe - 1].translation) * FPS
-    D = E[golpe] @ E[0].inverted()
-    # --- 2) pedazos
-    mundo_fisico(N - golpe)
-    centro = Vector()
-    for p in piezas:
-        M_ = D @ m0[p.name]
-        loc, rot, esc = M_.decompose()
-        p.matrix_world = Matrix.LocRotScale(loc, rot, esc * 0.94)  # un poquito más chicos: sin dientes pisados
-        centro += loc
-    centro /= len(piezas)
-    for p in piezas:
-        _sel([p], p)
+        def sin_fisica(obs):
+            for o in obs:
+                o.animation_data_clear()
+                if o.rigid_body:
+                    _sel([o], o)
+                    bpy.ops.rigidbody.object_remove()
+            for r in receptores:
+                if r.rigid_body:
+                    _sel([r], r)
+                    bpy.ops.rigidbody.object_remove()
+            bpy.ops.rigidbody.world_remove()
+
+        # --- 1) entero
+        copias = []
+        for p in piezas:
+            o = p.copy()
+            o.data = p.data.copy()
+            sc.collection.objects.link(o)
+            copias.append(o)
+        _sel(copias, copias[0])
+        bpy.ops.object.join()
+        ent = copias[0]
+        ent.name = "entero"
+        _sel([ent], ent)
+        bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+        mundo_fisico(N)
+        _sel([ent], ent)
         bpy.ops.rigidbody.object_add()
-        rb = p.rigid_body
-        rb.mass = 0.3 if p.name != "ramo" else 0.15
-        rb.collision_shape, rb.collision_margin = "CONVEX_HULL", 0.004
-        rb.friction, rb.restitution = 0.85, 0.2
-        rb.linear_damping, rb.angular_damping = 0.3, 0.4
-        if p.name == "ramo":
-            rb.collision_collections[0], rb.collision_collections[1] = False, True
-        # el impulso: 3 cuadros cinemáticos que siguen la caída y se abren hacia afuera (la física hereda la velocidad)
-        fuera = (p.matrix_world.translation - centro)
-        fuera.z = 0
-        if fuera.length > 1e-4:
-            fuera.normalize()
-        alto_p = p.matrix_world.translation.z
-        vz = vel.z * 0.8 if alto_p > 0.3 * k * J.ALTO else 0.9  # los de arriba siguen cayendo; los del piso rebotan
-        v = Vector((vel.x * 0.3, vel.y * 0.3, vz)) + fuera * (0.7 if p.name != "ramo" else 0.3)
-        mp = p.matrix_world.copy()
-        giro = Matrix.Rotation(0.0, 4, "Z")
-        for f in range(0, 3):
-            t = f / FPS
-            giro = Matrix.Rotation(0.12 * f, 4, (fuera.cross(Vector((0, 0, 1))) or Vector((1, 0, 0))).normalized())
-            p.matrix_world = Matrix.Translation(v * t) @ Matrix.Translation(mp.translation) @ giro @ \
-                Matrix.Translation(-mp.translation) @ mp
-            p.keyframe_insert("location", frame=f)
-            p.keyframe_insert("rotation_euler", frame=f)
+        rb = ent.rigid_body
+        rb.mass, rb.collision_shape, rb.collision_margin = 1.0, "CONVEX_HULL", 0.005
+        rb.friction, rb.restitution = 0.6, 0.2
+        hx, hy = cfg["hacia"]
+        n = math.hypot(hx, hy)
+        hx, hy = hx / n, hy / n
+        piv = base + Vector((hx, hy, 0)) * 0.32 * k
+        eje = Vector((-hy, hx, 0))
+        e0 = ent.matrix_world.copy()
+        for f in range(0, QUIETO + EMPUJE + 1):
+            ang = 0.0 if f <= QUIETO else math.radians(24) * ((f - QUIETO) / EMPUJE) ** 1.5
+            ent.matrix_world = Matrix.Translation(piv) @ Matrix.Rotation(ang, 4, eje) @ Matrix.Translation(-piv) @ e0
+            ent.keyframe_insert("location", frame=f)
+            ent.keyframe_insert("rotation_euler", frame=f)
             rb.kinematic = True
             rb.keyframe_insert("kinematic", frame=f)
         rb.kinematic = False
-        rb.keyframe_insert("kinematic", frame=3)
-    for f in range(0, N - golpe + 1):
-        sc.frame_set(f)
-        tray.append({p.name: p.matrix_world.copy() for p in piezas})
-    sin_fisica(piezas)
+        rb.keyframe_insert("kinematic", frame=QUIETO + EMPUJE + 1)
+        vs = [v.co.copy() for v in list(ent.data.vertices)[::max(1, len(ent.data.vertices) // 400)]]
+        E, golpe = [], None
+        for f in range(0, N + 1):
+            sc.frame_set(f)
+            M_ = ent.matrix_world.copy()
+            E.append(M_)
+            if f > QUIETO + EMPUJE and min((M_ @ v).z for v in vs) < 0.04:
+                golpe = f
+                break
+        if golpe is None:
+            raise SystemExit("el jarrón no llegó al piso")
+        if SOLO_FISICA:
+            print("e0", tuple(e0.translation), "E0", tuple(E[0].translation), "Eg", tuple(E[golpe].translation),
+                  "minz", min((E[golpe] @ v).z for v in vs), "maxz", max((E[golpe] @ v).z for v in vs), flush=True)
+            print("m0", [tuple(round(x, 2) for x in m0[p.name].translation) for p in piezas[:4]], flush=True)
+        sin_fisica([ent])
+        bpy.data.objects.remove(ent)
+        tray = []
+        for f in range(golpe):
+            D = E[f] @ E[0].inverted()
+            tray.append({p.name: D @ m0[p.name] for p in piezas})
+        vel = (E[golpe].translation - E[golpe - 1].translation) * FPS
+        D = E[golpe] @ E[0].inverted()
+        # --- 2) pedazos
+        mundo_fisico(N - golpe)
+        centro = Vector()
+        for p in piezas:
+            M_ = D @ m0[p.name]
+            loc, rot, esc = M_.decompose()
+            p.matrix_world = Matrix.LocRotScale(loc, rot, esc * 0.94)  # un poquito más chicos: sin dientes pisados
+            centro += loc
+        centro /= len(piezas)
+        for p in piezas:
+            _sel([p], p)
+            bpy.ops.rigidbody.object_add()
+            rb = p.rigid_body
+            rb.mass = 0.3 if p.name != "ramo" else 0.15
+            rb.collision_shape, rb.collision_margin = "CONVEX_HULL", 0.004
+            rb.friction, rb.restitution = 0.85, 0.2
+            rb.linear_damping, rb.angular_damping = 0.3, 0.4
+            if p.name == "ramo":
+                rb.collision_collections[0], rb.collision_collections[1] = False, True
+            # el impulso: 3 cuadros cinemáticos que siguen la caída y se abren hacia afuera (la física hereda la velocidad)
+            fuera = (p.matrix_world.translation - centro)
+            fuera.z = 0
+            if fuera.length > 1e-4:
+                fuera.normalize()
+            alto_p = p.matrix_world.translation.z
+            vz = vel.z * 0.8 if alto_p > 0.3 * k * J.ALTO else 0.9  # los de arriba siguen cayendo; los del piso rebotan
+            v = Vector((vel.x * 0.3, vel.y * 0.3, vz)) + fuera * (0.7 if p.name != "ramo" else 0.3)
+            mp = p.matrix_world.copy()
+            giro = Matrix.Rotation(0.0, 4, "Z")
+            for f in range(0, 3):
+                t = f / FPS
+                giro = Matrix.Rotation(0.12 * f, 4, (fuera.cross(Vector((0, 0, 1))) or Vector((1, 0, 0))).normalized())
+                p.matrix_world = Matrix.Translation(v * t) @ Matrix.Translation(mp.translation) @ giro @ \
+                    Matrix.Translation(-mp.translation) @ mp
+                p.keyframe_insert("location", frame=f)
+                p.keyframe_insert("rotation_euler", frame=f)
+                rb.kinematic = True
+                rb.keyframe_insert("kinematic", frame=f)
+            rb.kinematic = False
+            rb.keyframe_insert("kinematic", frame=3)
+        for f in range(0, N - golpe + 1):
+            sc.frame_set(f)
+            tray.append({p.name: p.matrix_world.copy() for p in piezas})
+        sin_fisica(piezas)
+        with open(trayf, "w") as f:
+            json.dump(dict(golpe=golpe, vel=list(vel), tray=[{n: [list(r) for r in m] for n, m in fr.items()}
+                                                              for fr in tray]), f)
     zs = []
     for fr in tray:
         cen = sum((m.translation for m in fr.values()), Vector()) / len(fr)
@@ -320,10 +333,15 @@ def main():
 
     def igual(a, b):
         return all(all(abs(a[n][i][j] - b[n][i][j]) < 1e-5 for i in range(4) for j in range(4)) for n in a)
+    hechos = 0
     for f in range(0, len(tray), paso):
         if os.path.exists(os.path.join(dst, f"c_{f:04d}.png")) and \
                 os.path.exists(os.path.join(dst, f"_s1_{f:04d}.png")) and os.path.exists(os.path.join(dst, "_s0.png")):
             continue  # ya estaba (Blender a veces se cierra solo en renders largos: se vuelve a correr y sigue)
+        hechos += 1
+        if hechos > POR_CORRIDA:  # Blender se cierra solo después de ~16 renders: se corta antes y se vuelve a correr
+            print("SIGUE", f, flush=True)
+            sys.exit(3)
         if f >= paso and igual(tray[f], tray[f - paso]):  # quieto: el mismo cuadro que el anterior
             shutil.copy(os.path.join(dst, f"c_{f - paso:04d}.png"), os.path.join(dst, f"c_{f:04d}.png"))
             shutil.copy(os.path.join(dst, f"_s1_{f - paso:04d}.png"), os.path.join(dst, f"_s1_{f:04d}.png"))
