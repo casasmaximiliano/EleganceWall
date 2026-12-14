@@ -147,3 +147,26 @@ La frecuencia casi no cambia el resultado entre 1 y 8 videos por semana. Solo lo
   - Segundo canal (si se abre), español: **Charon** con estilo rioplatense (`rioplatense_charon`).
   - Segundo canal, inglés: queda por elegir. `ingles_charon` no le gusta.
 - Consecuencia: las muestras A y B se rehacen con Puck en la producción real.
+
+## Qué va a cada canal (14/12, con datos)
+
+El usuario no quiere los tres formatos en un canal. Pidió como máximo uno en Moni y el de más potencial en un canal nuevo. Comparación con títulos estrictos (rondas 1 a 7, videos largos de 4 minutos o más, publicados hace 2 semanas a 18 meses):
+
+| Formato | Largos | Canales | Mediana de vistas | Canales chicos que pasan 100 k | Canales chicos que pasan 10 k |
+|---|---|---|---|---|---|
+| B: POV de negocio | 61 | 18 | 2.896 | **6,8 %** | 30,5 % |
+| A: POV de plata personal | 103 | 30 | 5.362 | 5,1 % | 30,3 % |
+| C: dos vidas con plata | 63 | 43 | 1.243 | 1,9 % | 24,1 % |
+
+"Canales chicos" son los de menos de 100 k suscriptores.
+
+- **B es el que más explota en canales nuevos:**
+  - Rico em Silêncio: 328 k vistas con 1.440 suscriptores.
+  - Por 1 dia: 181 k con 1.650.
+  - Crimen Explicado: 189 k con 4.710.
+- **En español B casi no tiene competencia:** los éxitos están en portugués. Además, los mejores videos de A son en realidad historias de negocio ("compra-venta de consolas", "una máquina barata te hace millonario"). B absorbe a A.
+- **C es débil como video largo,** pero la comparación de dos caminos se cuenta entera en 50 segundos, así que sirve como Short.
+
+Decisión propuesta:
+- **Canal nuevo: POV de negocio** (B, con temas de A adentro). Voz: Puck en español y Charon en inglés.
+- **Moni: solo Shorts de "Dos caminos"** (C), con la voz rioplatense de Charon de Gemini, sin ElevenLabs. Los largos de Moni se pasan a privados en vez de borrarse: el efecto es el mismo y se puede deshacer.
