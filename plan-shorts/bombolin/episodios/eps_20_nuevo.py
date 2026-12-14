@@ -25,7 +25,7 @@ SN = dict(mode="theme", name="snow")
 TARDE = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")
 NOCHE = dict(mode="luz", nivel="bajita", frm=0, at="inicio")
 
-PILA = (0.3, 2.3)      # la torre de regalos, delante del árbol del cuarto
+PILA = (-1.0, 1.6)      # la torre de regalos, delante del árbol del cuarto
 MESA = (-2.6, 3.0)     # la mesita donde escriben las cartas
 BUZON = (2.6, 2.2)     # el buzón de Papá Noel en la plaza del pueblo
 H_BUZON = 1.35
@@ -238,7 +238,7 @@ S20 = [
 STAGE20 = {
     # 0 · gancho en primer plano: Toto con la boca abierta delante de la torre de regalos
     0: [MU, CN, CAM("general"),
-        *_cast(("TOTO", (0.4, 0.6)), ("PIPO", (-2.2, 0.2))),
+        *_cast(("TOTO", (0.6, 0.8)), ("PIPO", (2.4, 0.2))),
         G("gift_pile20", PILA, 1.4, 0, mostrar=True),
         A("TOTO", "mirar_camara", 0), dict(mode="cara", who="TOTO", que="sorpresa", frm=0, hasta=1),
         A("TOTO", "brazos_arriba", 1), A("PIPO", "senalar", 2, hacia="TOTO"), A("PIPO", "mirar_camara", 2)],
@@ -251,7 +251,7 @@ STAGE20 = {
         A("LULA", "saltar_alto", 3), A("TOTO", "temblar", 4), A("ABU", "brazos_arriba", 5)],
     # 3 · cartas en la mesita
     3: [MU, CN, CAM("izq"),
-        *_cast(("ABU", (-1.0, 3.0)), ("PIPO", (-3.6, 2.0)), ("LULA", (-4.6, 3.4)), ("ZUMBI", (-1.6, 1.4)),
+        *_cast(("ABU", (-1.0, 3.0)), ("PIPO", (-3.6, 2.0)), ("LULA", (-4.6, 3.4)), ("ZUMBI", (0.6, 2.6)),
                ("TOTO", (-0.8, 1.4))),
         G("letter20", MESA, 0.3, 0, mostrar=True, sobre="mesita"),
         A("ABU", "senalar", 0, hacia="mesita"), A("PIPO", "brazos_arriba", 1), A("LULA", "girar", 2),
@@ -270,7 +270,7 @@ STAGE20 = {
     5: [MU, CN, CAM("general"),
         *_cast(("TOTO", (0.6, 1.0)), ("ABU", (-2.6, 0.4)), ("LULA", (3.0, 0.6))),
         G("gift_pile20", PILA, 1.4, 0, hasta=0, magia=True),
-        ON("gift_pile20", "TOTO", 1, 3, magia=True, at=(0.5, -0.25), w=0.55, mano=False, detras=False),
+        ON("gift_pile20", "TOTO", 1, 3, magia=True, at=(0.5, -0.45), w=0.9, mano=False, detras=False),
         A("TOTO", "mirar_camara", 1), A("ABU", "senalar", 2, hacia="TOTO"), A("TOTO", "temblar", 3),
         dict(mode="cara", who="TOTO", que="sorpresa", frm=3, hasta=4),
         A("TOTO", "caer", 4), SFX("plop", 4),
@@ -303,7 +303,7 @@ STAGE20 = {
         dict(mode="walk", who="ZUMBI", to="puerta", frm=3), dict(mode="walk", who="PIPO", to="puerta", frm=3)],
     # 9 · el buzón
     9: [MU, PN, CAM("general"),
-        *_cast(("LULA", (0.6, 2.2)), ("PIPO", (1.4, 1.2)), ("ZUMBI", (3.8, 1.2)), ("TOTO", (-0.6, 0.6)),
+        *_cast(("LULA", (-1.0, 3.0)), ("PIPO", (1.4, 1.2)), ("ZUMBI", (3.8, 1.2)), ("TOTO", (-0.6, 0.6)),
                ("ABU", (-2.2, 1.4))),
         G("mailbox20", BUZON, H_BUZON, 0, mostrar=True),
         A("LULA", "senalar", 0, hacia="mailbox20"),
@@ -317,7 +317,7 @@ STAGE20 = {
         A("ABU", "mirar_camara", 5)],
     # 10 · el viento se lleva la carta
     10: [MU, PN, CAM("izq"),
-         *_cast(("ZUMBI", (1.6, 1.0)), ("TOTO", (0.0, 0.4)), ("PIPO", (-1.6, 0.8)), ("LULA", (-3.0, 1.6))),
+         *_cast(("ZUMBI", (3.0, 2.6)), ("TOTO", (0.0, 0.4)), ("PIPO", (-1.8, 0.4)), ("LULA", (-3.4, 2.6))),
          A("ZUMBI", "temblar", 0), SFX("whoosh", 0, at="fin"),
          VUELA([dict(who="TOTO", dy=0.0), (0.55, 0.35), (0.85, 0.15), (1.15, 0.05)], 1, 2, sp="letter20_long",
                size=0.16, demora=0.2),
@@ -333,7 +333,7 @@ STAGE20 = {
          dict(mode="cara", who="G:Pingüino", que="triste", frm=3, hasta=5), A("LULA", "agacharse", 4)],
     # 13 · el corazón de Toto
     13: [MU, SN, CAM("lago"),
-         *_cast(("TOTO", (5.0, 10.0)), ("ABU", (3.6, 9.4)), ("PIPO", (4.2, 8.6)), ("ZUMBI", (3.0, 9.8)),
+         *_cast(("TOTO", (5.0, 10.0)), ("ABU", (3.6, 9.4)), ("PIPO", (4.2, 8.6)), ("ZUMBI", (3.4, 10.6)),
                 ("G:Pingüino", (6.0, 11.2))),
          A("TOTO", "agacharse", 0), dict(mode="cara", who="TOTO", que="triste", frm=0, hasta=1),
          A("TOTO", "mirar_camara", 1), A("ABU", "abrazar", 2, hacia="TOTO"), A("PIPO", "mirar_camara", 3),
@@ -347,8 +347,8 @@ STAGE20 = {
          A("TOTO", "mirar_camara", 2), A("LULA", "saltar_alto", 3), A("G:Pingüino", "senalar", 4, hacia="TOTO"),
          A("ABU", "mirar_camara", 5)],
     # 15 · ahora sí entra
-    15: [MU, PN, CAM("general"),
-         *_cast(("TOTO", (1.6, 1.4)), ("PIPO", (-0.2, 0.6)), ("G:Pingüino", (3.8, 0.8)), ("ZUMBI", (-1.6, 1.4))),
+    15: [MU, PN, CAM("general", solo=True),
+         *_cast(("TOTO", (1.6, 1.4)), ("PIPO", (-0.2, 0.6)), ("G:Pingüino", (3.8, 0.8)), ("ZUMBI", (-0.8, 2.4))),
          G("mailbox20", BUZON, H_BUZON, 0, mostrar=True),
          VUELA([dict(who="TOTO", dy=0.1), SOBRE(*BUZON, H_BUZON * 0.78)], 0, 1, size=0.045, demora=0.6),
          SFX("ding", 0, at="fin"), A("PIPO", "brazos_arriba", 1), A("G:Pingüino", "saltar_alto", 2),
@@ -383,26 +383,26 @@ STAGE20 = {
          A("ABU", "senalar", 3, hacia="TOTO")],
     # 21 · el intercambio: Toto da su regalo
     21: [MU, PN, NOCHE, CAM("izq"),
-         *_cast(("G:Pingüino", (1.4, 1.2)), ("ABU", (-2.6, 1.8)), ("TOTO", (-0.4, 0.4))),
+         *_cast(("G:Pingüino", (2.6, 0.8)), ("ABU", (-2.6, 1.8)), ("TOTO", (-0.2, 0.0))),
          OBJ("amarillo", "gift_yellow", en=(-1.2, 0.0), alto=0.45,
              pasa=[("agarra", "TOTO", 2, dict(va=False)), ("da", "G:Pingüino", 2, dict(en=1.0))]),
          A("G:Pingüino", "saltar_alto", 0), A("ABU", "senalar", 1, hacia="arbol"),
          A("G:Pingüino", "brazos_arriba", 3), A("G:Pingüino", "abrazar", 4, hacia="TOTO"),
          A("TOTO", "mirar_camara", 5), dict(mode="sparkle", who="TOTO")],
     # 22 · los regalos para Toto
-    22: [MU, PN, NOCHE, CAM("general"),
-         *_cast(("PIPO", (-1.4, 0.8)), ("LULA", (-3.0, 1.8)), ("ZUMBI", (2.4, 0.6)), ("ABU", (3.8, 1.6)),
+    22: [MU, PN, NOCHE, CAM("general", solo=True),
+         *_cast(("PIPO", (-1.4, 0.8)), ("LULA", (-3.0, 1.8)), ("ZUMBI", (1.4, 2.4)), ("ABU", (2.4, 3.2)),
                 ("TOTO", (0.4, 0.2))),
          A("PIPO", "senalar", 0, hacia="TOTO"),
          OBJ("azul", "gift_blue", en=(-2.4, 1.2), alto=0.45, pasa=[("agarra", "LULA", 1, dict(va=False)), ("da", "TOTO", 1, dict(en=1.2))]),
-         OBJ("verde", "gift_green", en=(2.0, 0.2), alto=0.45, pasa=[("agarra", "ZUMBI", 2, dict(va=False)), ("da", "TOTO", 2, dict(en=1.2))]),
-         OBJ("gorro", "woolhat19", en=(3.4, 1.2), alto=0.35, pasa=[("agarra", "ABU", 3, dict(va=False)), ("da", "TOTO", 3, dict(en=1.2))]),
+         OBJ("verde", "gift_green", en=(1.2, 1.9), alto=0.45, pasa=[("agarra", "ZUMBI", 2, dict(va=False)), ("da", "TOTO", 2, dict(en=1.2))]),
+         OBJ("gorro", "woolhat19", en=(2.0, 2.8), alto=0.35, pasa=[("agarra", "ABU", 3, dict(va=False)), ("da", "TOTO", 3, dict(en=1.2))]),
          A("ZUMBI", "abrazar", 4, hacia="TOTO"),
          A("TOTO", "mirar_camara", 4), dict(mode="cara", who="TOTO", que="sorpresa", frm=4, hasta=4),
          A("TOTO", "brazos_arriba", 5), dict(mode="sparkle", who="TOTO")],
     # 24 · cierre junto al árbol del pueblo
     24: [MU, PN, NOCHE, CAM("izq"),
-         *_cast(("PIPO", "centro"), ("ABU", "izquierda"), ("TOTO", "plaza"), ("LULA", (2.6, 2.4)),
+         *_cast(("PIPO", "centro"), ("ABU", "izquierda"), ("TOTO", (2.0, 1.0)), ("LULA", (3.4, 2.8)),
                 ("G:Pingüino", "junto_baston")),
          A("PIPO", "mirar_camara", 0), A("ABU", "abrazar", 1, hacia="TOTO"), A("TOTO", "brazos_arriba", 2),
          A("PIPO", "mirar_camara", 3), A("LULA", "saltar_alto", 4), A("PIPO", "brazos_arriba", 5)],
@@ -418,7 +418,7 @@ _PERS = ("xmas", ["💨"], "ZUMBI TOTO PIPO LULA:happy", [
     L("ZUMBI", "¡Voy! ¡Zzzí… ya casi la tengo!"),
     L("LULA", "¡Oh, no! ¡Otra vez el viento! ¡Se va hacia el lago!")])
 _PERS_ST = [MU, PN, CAM("der"),
-            *_cast(("TOTO", (5.8, 4.6)), ("ZUMBI", (4.4, 3.6)), ("PIPO", (3.6, 2.4)), ("LULA", (2.4, 3.2))),
+            *_cast(("TOTO", (5.8, 4.6)), ("ZUMBI", (4.6, 3.2)), ("PIPO", (3.0, 3.8)), ("LULA", (1.4, 4.8))),
             VUELA([SOBRE(7.4, 5.4, 1.7), SOBRE(7.4, 5.4, 1.7)], 0, 5, sp="letter20_long", size=0.1),
             A("ZUMBI", "senalar", 0, hacia="farol"), A("TOTO", "saltar_alto", 1), A("TOTO", "caer", 2), SFX("plop", 2),
             dict(mode="cara", who="TOTO", que="sorpresa", frm=2, hasta=2), A("PIPO", "senalar", 3, hacia="ZUMBI"),
