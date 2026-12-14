@@ -166,7 +166,7 @@ class Rig:
             out[side] = (x - self.crop[0], y - self.crop[1])
         return out
 
-    def compose(self, m, c, mood=None, head=0.0, arm_l=0.0, arm_r=0.0, wings=0.0, gx=0.0, gy=0.0):
+    def compose(self, m, c, mood=None, head=0.0, arm_l=0.0, arm_r=0.0, wings=0.0, gx=0.0, gy=0.0, pie=None):
         cfg = self.cfg
         q = lambda v: round(v * 4) / 4  # noqa: E731
         gx, gy = q(gx), q(gy)
@@ -174,6 +174,26 @@ class Rig:
         body_f = "body.png" if has_head else (f"body_{mood}_m{m}_c{c}.png" if mood and
                                               os.path.exists(os.path.join(self.dir, f"body_{mood}_m{m}_c{c}.png"))
                                               else f"body_m{m}_c{c}.png")
+        pie_lay = None
+        if pie and pie[1] > 0.02 and cfg.get("pies"):  # patada (3d/pies.py): el cuerpo sin ese pie y el pie movido
+            s_ = "R" if pie[0] > 0 else "L"
+            sin = f"body_sinpie_{s_}.png" if has_head else f"body_sinpie_{s_}_m{min(m, 1)}_c0.png"
+            if os.path.exists(os.path.join(self.dir, sin)) and s_ in cfg["pies"]:
+                body_f = sin
+                u = round(pie[1] * 8) / 8
+                pv = cfg["pies"][s_]["pivot"]
+                ang = (24.0 if s_ == "R" else -24.0) * u  # la punta sube hacia el lado de la patada
+                dx, dy = (1 if s_ == "R" else -1) * 0.07 * self.N * u, -0.06 * self.N * u
+
+                def mk(s_=s_, ang=ang, dx=dx, dy=dy, pv=pv):
+                    im = self.img(f"pie_{s_}.png")
+                    if im is None:
+                        return None
+                    im = im.rotate(ang, resample=Image.BICUBIC, center=(pv[0] * WS, pv[1] * WS))
+                    out_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
+                    out_.paste(im, (int(dx), int(dy)), im)
+                    return out_
+                pie_lay = self._memo(("pie", s_, u), mk)
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in cfg.get("order", ["body"]):
             if name == "body":
@@ -202,6 +222,8 @@ class Rig:
                 lay = self.img(name + ".png")
             if lay is not None:
                 out.alpha_composite(lay)
+            if name == "body" and pie_lay is not None:
+                out.alpha_composite(pie_lay)
         return out.crop(self.crop)
 
 

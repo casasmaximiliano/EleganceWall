@@ -20,6 +20,10 @@ Verbos (verbo, argumento, frase[, opciones]):
     suelta  LUGAR o (x, y)  lo deja en el piso (camina hasta ahí si es un lugar lejano: va=True)
     da      QUIÉN           se lo pasa a otro, de mano en mano, en un arco
     tira    LUGAR o (x, y)  lo tira: vuela alto, cae y rebota dos veces
+    patea   QUIÉN           (opciones hacia=LUGAR o (x, y), fuerza=m/s (4.5), alto=0.35) camina detrás de la pelota,
+                            toma impulso y patea; la pelota sale cuando el pie la toca y sigue la física de
+                            fisica.py (pica, choca con paredes y muebles, rueda girando y frena). Después de una
+                            patada nadie camina solo hasta la pelota (no se sabe dónde queda hasta simularla).
 Opciones: en=segundos desde que empieza la frase; arco=alto del arco en metros del mundo; giro=grados que gira.
 Un objeto puede empezar dentro de una caja: en="caja:ID".
 
@@ -64,11 +68,12 @@ def _info_momento(nombre):
         return None, None
 
 
-def OBJ(id, sp, en, alto, pasa=(), frm=0, em="•", mostrar=True):
-    """Objeto con vida propia (ver arriba)."""
+def OBJ(id, sp, en, alto, pasa=(), frm=0, em="•", mostrar=True, sobre=None, giro=0.0):
+    """Objeto con vida propia (ver arriba). sobre="mesita": empieza arriba de ese mueble (en=(x, y) es el punto del
+    mueble donde está apoyado; se agarra estirando los brazos, sin agacharse)."""
     dentro = isinstance(en, str) and en.startswith("caja:")
     return dict(mode="vivo", id=id, sp=sp, en=en, at=None if dentro else en, alto=alto, pasa=list(pasa), frm=frm,
-                em=em, mostrar=mostrar and not dentro)
+                em=em, mostrar=mostrar and not dentro, sobre=sobre, giro=giro)
 
 
 def CAJA(id, sp, en, alto=0.9, frm=0):
@@ -131,9 +136,13 @@ def expandir(stage):
                 destino, ancho, dl = c["en"], 0.7 * c["alto"] / 0.9 + 0.45, 0.5 * CAJA_D * c["alto"] + 0.45
             else:
                 destino, ancho, dl = lugar, 0.25 + 0.5 * alto + 0.35, 0.1
+                if it.get("sobre") and lugar == it["en"]:  # arriba de un mueble: se para al costado del mueble
+                    ancho, dl = ancho + 0.9, 0.5
             if op.get("va", True) and destino is not None:
                 camina(arg, destino, op.get("lado_ancho", ancho), fr, it["id"], e, dl)
-            out.append(dict(mode="accion", who=arg, que="recoger", frm=fr, _vivo=(it["id"], e)))
+            alto_mueble = it.get("sobre") and lugar == it["en"]
+            out.append(dict(mode="accion", who=arg, que="alcanzar" if alto_mueble else "recoger", frm=fr,
+                            _vivo=(it["id"], e)))
             agacho[arg] = fr
             estado[it["id"]] = (arg, ("mano", arg))
         elif v == "guarda":
@@ -146,8 +155,29 @@ def expandir(stage):
         elif v == "suelta":
             if op.get("va", False) and quien:
                 camina(quien, arg, 0.7, fr, it["id"], e)
-            out.append(dict(mode="accion", who=quien, que="recoger", frm=fr, _vivo=(it["id"], e)))
+            out.append(dict(mode="accion", who=quien, que="alcanzar" if op.get("sobre") else "recoger", frm=fr,
+                            _vivo=(it["id"], e)))
             estado[it["id"]] = (None, arg)
+        elif v == "patea":
+            hacia = op.get("hacia")
+            lado = op.get("lado")
+            if isinstance(lugar, tuple) and isinstance(hacia, tuple):
+                ux, uy = hacia[0] - lugar[0], hacia[1] - lugar[1]
+                d = math.hypot(ux, uy) or 1.0
+                ux, uy = ux / d, uy / d
+                atras = 0.45 + 0.5 * alto
+                tgt = (lugar[0] - ux * atras, lugar[1] - uy * atras)
+                lado = lado or (1 if ux >= 0 else -1)
+                if op.get("va", True):
+                    wk = dict(mode="walk", who=arg, to=tgt, frm=fr, _vivo=it["id"], _e=e, dentro=True)
+                    if agacho.get(arg) == fr:
+                        wk["espera_prev"] = RECOGER
+                    out.append(wk)
+                    donde[arg] = tgt
+            elif op.get("va", True) and lugar is not None:
+                camina(arg, lugar, 0.55 + 0.5 * alto, fr, it["id"], e)
+            out.append(dict(mode="accion", who=arg, que="patear", frm=fr, lado=lado or 1, _vivo=(it["id"], e)))
+            estado[it["id"]] = (None, None)
         elif v == "da":
             estado[it["id"]] = (arg, ("mano", arg))
         elif v == "tira":
@@ -182,7 +212,7 @@ class Vivos:
             if it.get("mode") != "vivo":
                 continue
             o = dict(it=it, segs=[])
-            lug = self._lugar(it["en"])
+            lug = self._lugar(it["en"], it.get("sobre"))
             quien = None
             t_prev = -1e9
             for e in it["pasa"]:
@@ -192,7 +222,9 @@ class Vivos:
                     continue
                 te = evs[fr]["t"] + op.get("en", 0.0)
                 actor = arg if v in ("agarra", "saca") else quien
-                if v in ("agarra", "saca", "guarda", "suelta") and actor:
+                if v == "patea":
+                    actor = arg
+                if v in ("agarra", "saca", "guarda", "suelta", "patea") and actor:
                     te = max(te, self._llega(actor, e))
                 te = max(te, t_prev + 0.05)
                 acc = accs.get(id(e))
@@ -205,11 +237,26 @@ class Vivos:
                 elif v == "guarda":
                     t0, dest, quien = te + 0.25, ("dentro", arg), None
                 elif v == "suelta":
-                    t0, dest, quien = te + 0.3, self._lugar(arg), None
+                    t0, dest, quien = te + 0.3, self._lugar(arg, op.get("sobre")), None
                 elif v == "da":
                     t0, dest, quien = te, ("mano", arg), arg
                 elif v == "tira":
                     t0, dest, quien = te + 0.1, self._lugar(arg), None
+                elif v == "patea":  # la pelota sale cuando el pie la toca (0,3 s después de empezar la patada)
+                    import fisica as F
+                    if lug[0] != "piso":
+                        print(f"AVISO vivos: {it['id']}: solo se puede patear algo que está en el piso", flush=True)
+                        continue
+                    hx, hy = self.esc._pt(op.get("hacia", (lug[1], lug[2] - 2.0)), True)
+                    obst = [ob for ob in self.esc.g.cfg.get("obstaculos", [])]
+                    tray, golpes = F.lanzar(lug[1], lug[2], hx, hy, op.get("fuerza", 4.5), op.get("alto", 0.35),
+                                            0.5 * it["alto"], self.esc.poly, obst)
+                    t0 = te + 0.3
+                    fin = tray[-1]
+                    o["segs"].append(dict(t0=t0, t1=t0 + fin[0], a=lug, b=("piso", fin[1], fin[2]), v=v, arco=0.0,
+                                          giro=0.0, tray=tray, golpes=golpes))
+                    lug, quien, t_prev = ("piso", fin[1], fin[2]), None, t0 + fin[0]
+                    continue
                 else:
                     print(f"AVISO vivos: {it['id']}: verbo «{v}» desconocido", flush=True)
                     continue
@@ -217,15 +264,23 @@ class Vivos:
                 o["segs"].append(dict(t0=t0, t1=t0 + d, a=lug, b=dest, v=v, arco=op.get("arco"),
                                       giro=op.get("giro", 25.0 if v in ("tira", "guarda") else 10.0)))
                 lug, t_prev = dest, t0 + d
-            o["ini"] = self._lugar(it["en"])
+            o["ini"] = self._lugar(it["en"], it.get("sobre"))
             self.objs.append(o)
 
     # ---------------------------------------------------------------- armado
-    def _lugar(self, en):
+    def _lugar(self, en, sobre=None):
         if isinstance(en, str) and en.startswith("caja:"):
             return ("dentro", en[5:])
         if isinstance(en, tuple) and en and en[0] in ("mano", "dentro"):
             return en
+        if sobre:  # arriba de un mueble: a su altura (los muebles con «alto» de la vista general)
+            import escena3d as E3
+            m = E3.sobre(self.esc.g, sobre)
+            if m is None:
+                print(f"AVISO vivos: no hay un mueble «{sobre}» con alto en esta vista", flush=True)
+            else:
+                x, y = self.esc._pt(en, True) if en is not None else (m[0], m[1])
+                return ("piso", x, y, m[2])
         x, y = self.esc._pt(en, True)
         return ("piso", x, y)
 
@@ -328,7 +383,7 @@ class Dibujo:
         """Lugar → (u, v_abajo, z, alto_px)."""
         alto = o["it"]["alto"]
         if lug[0] == "piso":
-            u, v, z, ppu = self.proy(lug[1], lug[2])
+            u, v, z, ppu = self.proy(lug[1], lug[2], lug[3] if len(lug) > 3 else 0.0)
             return u, v, z, alto * ppu
         if lug[0] == "mano":
             m = self.mano(lug[1], alto)
@@ -465,9 +520,16 @@ class Dibujo:
             out.append((z, None, f))
         return out
 
-    def _img(self, o, h, rot=0.0, sq=1.0):
+    def _img(self, o, h, rot=0.0, sq=1.0, fase=None):
         from episode import prop_img
-        im = prop_img(o["it"]["sp"], h=max(8, int(h * sq)))
+        sp = o["it"]["sp"]
+        if fase is not None:  # objeto que rueda: la vuelta que toca, con la luz quieta (sp_r00..sp_r15, 16 vueltas)
+            fz = f"{sp}_r{int(fase * 16) % 16:02d}"
+            if os.path.exists(os.path.join(self.vv.dir, fz + ".png")):
+                sp = fz
+            else:  # sin las vueltas renderizadas: se gira la imagen
+                rot += -360.0 * fase
+        im = prop_img(sp, h=max(8, int(h * sq)))
         if sq != 1.0:
             im = im.resize((max(1, int(im.width / max(0.6, sq) ** 0.5)), im.height), Image.LANCZOS)
         if abs(rot) > 0.5:
@@ -483,10 +545,40 @@ class Dibujo:
             if pt is None:
                 return None
             u, v, z, h = pt
+            if lug[0] == "piso":  # quieto en el piso o en un mueble: el render dentro del escenario, si está hecho
+                import escena3d as E3
+                zb = (lug[3] if len(lug) > 3 else 0.0) + self.esc.terreno(lug[1], lug[2])
+                dd = E3.dibujables(P, self.V, self.ox, o["it"]["sp"], lug[1], lug[2], zb, o["it"]["alto"],
+                                   o["it"].get("giro", 0.0))
+                if dd:
+                    fns = [fn for _, fn in dd]
+
+                    def f(layer, fns=fns):
+                        for fn in fns:
+                            fn(layer)
+                    return dd[0][0], None, f
             peg = lug[1] if lug[0] == "mano" else None
             bal = 3.0 * math.sin(tt * 4) if lug[0] == "mano" else 0.0  # se balancea un poquito al caminar
             return z, peg, self._f(o, u, v, z, h, rot=bal, sombra=lug[0] == "piso", ocl=lug[0] != "mano")
         s = st
+        if s["v"] == "patea":  # física de dibujo animado (fisica.py): vuela, pica, choca, rueda girando y frena
+            import fisica as F
+            dur = s["t1"] - s["t0"]
+            x, y, hgt, rod = F.en(s["tray"], k * dur)
+            u, v, z, ppu = self.proy(x, y, hgt)
+            if z < 0.05:
+                return None
+            ug, vg, _, _ = self.proy(x, y, 0.0)
+            x2, y2, h2, _ = F.en(s["tray"], min(dur, k * dur + 0.05))
+            u2 = self.proy(x2, y2, h2)[0]
+            sentido = 1.0 if u2 >= u else -1.0
+            radio = 0.5 * o["it"]["alto"]
+            vueltas = rod / (2 * math.pi * radio)
+            tk = k * dur
+            sq = 0.8 if any(g == "piso" and abs(tk - tg) < 0.04 for tg, g in s["golpes"]) else 1.0
+            hpx = o["it"]["alto"] * ppu
+            return z, None, self._f(o, u, v, z, hpx, sq=sq, sombra=True, sombra_uv=(ug, vg),
+                                    fase=(vueltas * sentido) % 1.0)
         A, B = self.punto(s["a"], o), self.punto(s["b"], o)
         if A is None or B is None:
             return None
@@ -540,17 +632,22 @@ class Dibujo:
         sq = 0.88 if (s["b"][0] == "piso" and k > 0.93) else 1.0
         return z, peg, self._f(o, u, v, z, h, rot=rot, sq=sq, sombra=s["b"][0] == "piso" and k > 0.6, ocl=peg is None)
 
-    def _f(self, o, u, v, z, h, rot=0.0, sq=1.0, sombra=False, ocl=True):
+    def _f(self, o, u, v, z, h, rot=0.0, sq=1.0, sombra=False, ocl=True, sombra_uv=None, fase=None):
         P = self.P
-        im = self._img(o, h, rot, sq)
-        xy = (int(u - im.width / 2), int(v - im.height * 0.94))
+        im = self._img(o, h, rot, sq, fase)
+        if fase is not None or abs(rot) > 0.5:  # girado: se ubica por el centro (la imagen girada crece)
+            xy = (int(u - im.width / 2), int(v - 0.5 * h * sq - im.height / 2))
+        else:
+            xy = (int(u - im.width / 2), int(v - im.height * 0.94))
         eps = 0.6 * im.width / max(1e-6, self.V.ppu(z, self.W, self.H))
+        su, sv = sombra_uv if sombra_uv else (u, v)
+        alto_aire = max(0.0, (sv - v) / max(1.0, h))  # en el aire: la sombra se achica y se aclara
 
         def f(layer):
             if sombra:
                 from episode import soft_shadow
-                shd = soft_shadow(int(im.width * 0.5), 0.6)
-                P._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), z, eps=eps)
+                shd = soft_shadow(max(4, int(im.width * 0.5 / (1 + 0.6 * alto_aire))), 0.6 / (1 + alto_aire))
+                P._put(layer, shd, (int(su - shd.width / 2), int(sv - shd.height / 2)), z, eps=eps)
             # en el piso o en la caja: margen grande (el piso de adelante no le corta la base); en la mano: lo tapa lo
             # mismo que al personaje
             P._put(layer, im, xy, z, eps=eps if ocl else None)

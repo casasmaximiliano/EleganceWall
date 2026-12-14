@@ -22,6 +22,9 @@ abrazar). Tipos:
                   cerrados; si «hacia» es un objeto que lleva pegado (el peluche), lo aprieta contra el cuerpo.
 - "agacharse":    se achica en alto ~25 % y vuelve.
 - "recoger":      se agacha a agarrar o dejar algo y se endereza (1 s); la ponen solos los objetos vivos (vivos.py).
+- "patear":       toma impulso para atrás y patea hacia «lado» (+1 derecha, −1 izquierda de la pantalla); el pie
+                  toca la pelota a los 0,3 s (la ponen solos los objetos vivos con el verbo «patea»).
+- "alcanzar":     estira los brazos hacia adelante a la altura de una mesa, sin agacharse (objeto arriba de un mueble).
 - "esconderse":   detrás de «hacia» si es un personaje (se corre detrás y queda tapado), o hacia un lugar del mundo
                   (camina hasta ahí y queda escondido); sin «hacia», se achica, se tapa con los brazos y tiembla.
 - "temblar":      vibración pequeña y rápida (miedo o frío).
@@ -51,6 +54,8 @@ TIPOS = {
     "abrazar": (None, 0.45, 0.4),
     "agacharse": (None, 0.3, 0.3),
     "recoger": (1.0, 0.0, 0.0),  # se agacha a agarrar (o dejar) algo y vuelve (la usan los objetos vivos)
+    "alcanzar": (1.0, 0.0, 0.0),
+    "patear": (0.8, 0.0, 0.0),  # impulso (0–0,25 s), patada (contacto a los 0,3 s) y vuelve  # agarra (o deja) algo arriba de un mueble, sin agacharse
     "esconderse": (None, 0.35, 0.35),
     "temblar": (None, 0.12, 0.2),
     "caer": (1.7, 0.0, 0.0),
@@ -200,6 +205,31 @@ def pose(estados, ctx):
             m["sy"] *= 1 - 0.22 * kk
             m["sx"] *= 1 + 0.08 * kk
             brazos(35.0, 35.0, kk)
+        elif q == "patear":
+            T = p * TIPOS["patear"][0]
+            sd = it.get("lado") or 1
+            if T < 0.25:  # se echa para atrás y se agacha un poquito (toma impulso)
+                u = suave(T / 0.25)
+                m["rot"] += 9.0 * sd * u
+                m["dx"] -= 0.04 * hh * sd * u
+                m["sy"] *= 1 - 0.06 * u
+            elif T < 0.4:  # ¡patada!: se tira para adelante y se estira
+                u = (T - 0.25) / 0.15
+                m["rot"] += 9.0 * sd + (-21.0 * sd) * u
+                m["dx"] += (-0.04 + 0.14 * u) * hh * sd
+                m["sy"] *= 0.94 + 0.12 * u
+                m["pie"] = (sd, u)
+            else:  # vuelve a su lugar
+                u = suave((T - 0.4) / 0.4)
+                m["rot"] += -12.0 * sd * (1 - u)
+                m["dx"] += 0.10 * hh * sd * (1 - u)
+                m["sy"] *= 1.06 - 0.06 * u
+                m["pie"] = (sd, 1 - u)
+            brazos(70.0, 70.0, 0.8 if 0.25 <= T < 0.6 else 0.3)
+        elif q == "alcanzar":  # se estira un poquito y adelanta los brazos
+            kk = math.sin(math.pi * min(1.0, e["p"]))
+            m["sy"] *= 1 + 0.04 * kk
+            brazos(60.0, 60.0, kk)
         elif q == "agacharse":
             m["sy"] *= 1 - 0.25 * k
             m["sx"] *= 1 + 0.10 * k

@@ -26,6 +26,7 @@ import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
 import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
+import escena3d as E3  # noqa: E402  (objetos renderizados dentro del escenario, con su luz y su sombra)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
 from eps_1_5 import EPS_A  # noqa: E402
 from eps_6_9 import EPS_B  # noqa: E402
@@ -1042,7 +1043,13 @@ class Painter:
         if k not in self._mground:
             W, H = self.W, self.H
             g = esc.g
-            if it.get("at") is not None:
+            m = E3.sobre(g, it["sobre"]) if it.get("sobre") else None
+            if it.get("sobre") and m is None:
+                print(f"AVISO objetos: no hay un mueble «{it['sobre']}» con alto en esta vista", flush=True)
+            if m is not None:  # arriba de un mueble (mesita, puf, cama...): a la altura del mueble
+                fx, fy = esc._pt(it["at"], True) if it.get("at") is not None else (m[0], m[1])
+                it["_zb"] = m[2]
+            elif it.get("at") is not None:
                 fx, fy = esc._pt(it["at"], True)  # un objeto puede estar fuera del piso caminable
             else:
                 fl = g.to_floor(it["x"] * W, self._base_y() - (0.10 * H if it.get("back") else 0.025 * H), W, H)
@@ -1408,8 +1415,11 @@ class Painter:
                                 ra = ra + (ang_ - ra) * w_
                             else:
                                 rb = rb + (ang_ - rb) * w_
+                    pie_ = acc.get("pie") if acc else None  # patada (acciones «patear»): el pie de ese lado
+                    if pie_ and flip:
+                        pie_ = (-pie_[0], pie_[1])
                     comp = rg.compose(mouth, bl, self._mood_de(c, sg), head=head, arm_l=-ra, arm_r=rb,
-                                      wings=22 * math.sin(tt * 42), gx=gx, gy=gy)
+                                      wings=22 * math.sin(tt * 42), gx=gx, gy=gy, pie=pie_)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
                     rig_pad = int(rg.pad_top * kk)
@@ -2007,7 +2017,7 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
-        u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy)), W, H, ox)
+        u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy) + it.get("_zb", 0.0)), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return None
         return float(z)
@@ -2020,9 +2030,16 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
-        u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy)), W, H, ox)
+        zb = self.mcur["esc"].terreno(fx, fy) + it.get("_zb", 0.0)
+        u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return  # detrás de la cámara en esta vista
+        if has_prop(it) and not it.get("plano"):  # render dentro del escenario (escena3d.py), si ya está hecho
+            dd = E3.dibujables(self, V, ox, it["sp"], fx, fy, zb, hw, it.get("giro", 0.0))
+            if dd:
+                for _, fn in dd:
+                    fn(layer)
+                return
         sz = max(8, int(hw * V.ppu(z, W, H)))
         e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
         if u < -e.width or u > W + e.width:
