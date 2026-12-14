@@ -53,14 +53,15 @@ def _regalo(caja, cinta, lunar, W=1.2, H=0.95, mono="arriba", tag="20"):
         sphere((0, -0.02, zt + 0.1), (0.13, 0.12, 0.11), Rb)
         for sx in (-1, 1):
             box((sx * 0.17, -0.25, zt + 0.0), (0.16, 0.36, 0.03), Rb, 0.01, rot=(R(10), 0, R(sx * 25)))
-    elif mono == "frente":  # moñito chato pegado al frente (para las cajas de abajo de la torre)
-        zf = H * 0.55
-        y = -S / 2 - 0.06
+    elif mono == "frente":  # moño en 3D sobre el frente: lazos que salen hacia adelante, nudo y colitas
+        zf = H * 0.58
+        y = -S / 2 - 0.02
         for sx in (-1, 1):
-            o = torus((sx * 0.17, y, zf + 0.03), 0.15, 0.055, Rb, rot=(0, R(sx * -25), 0))
-            o.rotation_euler = (R(90), R(sx * 25), 0)
-            o.scale = (1.0, 0.7, 1.0)
-        sphere((0, y - 0.02, zf), (0.09, 0.07, 0.09), Rb)
+            o = torus((sx * 0.17, y - 0.1, zf + 0.05), 0.15, 0.055, Rb, rot=(R(130), R(sx * 30), 0))
+            o.scale = (1.0, 0.8, 1.0)
+        sphere((0, y - 0.07, zf), (0.1, 0.09, 0.09), Rb)
+        for sx in (-1, 1):
+            box((sx * 0.1, y - 0.07, zf - 0.16), (0.1, 0.03, 0.26), Rb, 0.01, rot=(R(-20), R(sx * 25), 0))
 
 
 def _gift_solo(caja, cinta, lunar, tag):
@@ -224,7 +225,6 @@ def mailbox20():
     Wt = mat("canewht20", (255, 252, 248), 0.35)
     Cr = mat("canered20", (230, 35, 50), 0.3)
     Sn = mat("snow20", (245, 250, 255), 0.55)
-    Sh = mat("snowb20", (205, 222, 248), 0.6)
     P = 1.05  # alto del poste
     # poste: cilindro blanco con rayas rojas en espiral
     cyl((0, 0, P / 2), 0.075, P, Wt)
@@ -242,7 +242,8 @@ def mailbox20():
     Wb, Db, Hb = 0.62, 0.7, 0.42
     zb = P + Hb / 2
     box((0, 0, zb), (Wb, Db, Hb), Rd, 0.04)
-    roof = cyl((0, 0, P + Hb), Wb / 2, Db, Rd, rot=(R(90), 0, 0))
+    # (más corto que la caja: la mitad de abajo queda escondida adentro y su tapa no toca la cara de adelante)
+    roof = cyl((0, 0, P + Hb), Wb / 2 - 0.01, Db - 0.05, Rd, rot=(R(90), 0, 0))
     roof.scale = (1.0, 0.75, 1.0)  # techito un poco más bajo que un medio círculo
     box((0, 0, P - 0.02), (Wb + 0.08, Db + 0.08, 0.06), Au, 0.02)  # base dorada
     # frente: marco dorado, ranura y estrella
@@ -262,7 +263,6 @@ def mailbox20():
     elems.append(((-0.32, -0.12, P + Hb - 0.02), (0.06, 0.08, 0.1)))  # gotita que cuelga
     elems.append(((0.31, 0.15, P + Hb - 0.01), (0.05, 0.07, 0.08)))
     meta("nievetecho20", Sn, elems, res=0.015)
-    sphere((0.05, -0.2, P + Hb + 0.32), (0.06, 0.04, 0.03), Sh)
     cam(sc, (0, 0, 0.8), 2.2, height=1.4)
     return sc
 
