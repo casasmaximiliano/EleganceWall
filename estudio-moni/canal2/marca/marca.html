@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c"></canvas><script>
+// Marca de "Hoy Abres": avatar 800x800 y banner 2560x1440 (zona segura 1546x423 al centro)
+const P={night:'#1B2440',cream:'#F7EEDF',paper:'#FFFDF7',ink:'#1F2433',gold:'#F5B83D',green:'#2FAE74',red:'#E4513F',pink:'#F08AA0',sky:'#8FD3F0'};
+const F='"Inter Display","Inter",sans-serif',M='"JetBrains Mono",monospace';
+const c=document.getElementById('c'),X=c.getContext('2d');
+function rr(x,y,w,h,r,f){X.beginPath();X.roundRect(x,y,w,h,r);X.fillStyle=f;X.fill()}
+function t(s,x,y,sz,col,o={}){X.font=`${o.w||900} ${sz}px ${o.f||F}`;X.fillStyle=col;X.textAlign=o.al||'center';X.textBaseline='middle';X.fillText(s,x,y)}
+// toldo + local: centrado en (cx,cy), ancho w
+function tienda(cx,cy,w){const h=w*.78,x=cx-w/2,y=cy-h/2;
+  rr(x+w*.06,y+h*.28,w*.88,h*.72,w*.03,P.paper);                 // fachada
+  rr(x+w*.2,y+h*.5,w*.6,h*.5,w*.02,P.sky);                         // vidriera/puerta
+  rr(x+w*.2,y+h*.5,w*.6,h*.06,0,'rgba(0,0,0,.08)');
+  const n=6,sw=w/n; for(let i=0;i<n;i++){X.beginPath();X.moveTo(x+i*sw,y+h*.18);X.lineTo(x+(i+1)*sw,y+h*.18);X.lineTo(x+(i+1)*sw,y+h*.36);
+    X.arc(x+(i+.5)*sw,y+h*.36,sw/2,0,Math.PI);X.closePath();X.fillStyle=i%2?P.paper:P.red;X.fill()}
+  rr(x-w*.02,y+h*.06,w*1.04,h*.14,w*.03,P.red);
+  // cartel ABIERTO colgando
+  X.save();X.translate(cx,y+h*.66);X.rotate(-.06);rr(-w*.2,-w*.065,w*.4,w*.13,w*.02,P.green);t('ABIERTO',0,2,w*.075,'#fff');X.restore()}
+function ticket(x,y,w,rot){X.save();X.translate(x,y);X.rotate(rot);const h=w*1.25;
+  X.beginPath();X.moveTo(0,0);X.lineTo(w,0);for(let i=10;i>=0;i--)X.lineTo(w*i/10,h+(i%2?-w*.04:0));X.closePath();X.fillStyle=P.paper;X.shadowColor='rgba(0,0,0,.25)';X.shadowBlur=w*.08;X.fill();X.shadowBlur=0;
+  t('LA CUENTA',w/2,w*.15,w*.1,P.ink,{f:M,w:700});
+  [['Alquiler','-1.200'],['Equipos','-9.000'],['Ventas','+3.400']].forEach((r,i)=>{t(r[0],w*.1,w*(.36+i*.17),w*.08,P.ink,{f:M,w:500,al:'left'});t(r[1],w*.9,w*(.36+i*.17),w*.08,r[1][0]=='+'?P.green:P.red,{f:M,w:700,al:'right'})});
+  X.fillStyle=P.ink;X.fillRect(w*.1,w*.86,w*.8,3);t('¿?',w*.9,w*1.0,w*.12,P.green,{f:M,al:'right'});t('TOTAL',w*.1,w*1.0,w*.09,P.ink,{f:M,w:700,al:'left'});X.restore()}
+window.avatar=()=>{c.width=c.height=800;rr(0,0,800,800,0,P.night);
+  X.beginPath();X.arc(400,400,330,0,7);X.fillStyle=P.gold;X.fill();tienda(400,430,420)}
+window.banner=()=>{c.width=2560;c.height=1440;rr(0,0,2560,1440,0,P.cream);
+  for(let i=0;i<40;i++){X.globalAlpha=.06;X.beginPath();X.arc((i*397)%2560,(i*631)%1440,40+(i*13)%60,0,7);X.fillStyle=P.ink;X.fill()}X.globalAlpha=1;
+  tienda(700,720,300); ticket(1800,610,200,.08);
+  t('Hoy Abres',1280,640,140,P.ink); t('Abres un negocio. Te mostramos la cuenta.',1280,760,46,P.red,{w:700});
+  t('Historias de negocios en primera persona',1280,850,34,P.ink,{w:600});
+}
+</script>
