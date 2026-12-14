@@ -476,15 +476,101 @@ def _seg_ok(a, b, poly):
     return all(_inside((a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n), poly) for k in range(n + 1))
 
 
-def camino(a, b, poly, margin=0.35):
+# muebles que se pueden pisar (no se esquivan al caminar)
+PISABLES = ("escalon", "entrada")
+RADIO_CUERPO = 0.4  # distancia mínima del centro del personaje al borde de un mueble
+
+
+def muebles(cfg, poly):
+    """Obstáculos de la vista que están dentro del piso caminable (mesita, puf, árbol…): las caminatas los rodean."""
+    out = []
+    for o in cfg.get("obstaculos", []) or []:
+        nom = str(o.get("nombre", "")).lower()
+        if any(k in nom for k in PISABLES):
+            continue
+        if "c" in o:
+            c = tuple(o["c"])
+        else:
+            x0, y0, x1, y1 = o["rect"]
+            c = ((x0 + x1) / 2, (y0 + y1) / 2)
+        if _inside(c, poly):
+            out.append(o)
+    return out
+
+
+def _en_mueble(p, o, m=RADIO_CUERPO):
+    if "c" in o:
+        return math.hypot(p[0] - o["c"][0], p[1] - o["c"][1]) < o["r"] + m
+    x0, y0, x1, y1 = o["rect"]
+    return x0 - m < p[0] < x1 + m and y0 - m < p[1] < y1 + m
+
+
+def _seg_libre(a, b, obst):
+    if not obst:
+        return True
+    ax, ay, bx, by = a[0], a[1], b[0], b[1]
+    dx, dy = bx - ax, by - ay
+    L2 = dx * dx + dy * dy or 1e-9
+    for o in obst:
+        if _en_mueble(a, o) or _en_mueble(b, o):  # sale de (o llega a) un lugar junto/detrás del mueble
+            continue
+        if "c" in o:
+            cx, cy = o["c"]
+            t = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / L2))
+            if math.hypot(ax + dx * t - cx, ay + dy * t - cy) < o["r"] + RADIO_CUERPO:
+                return False
+        else:  # rectángulo agrandado: recorte de Liang-Barsky
+            x0, y0, x1, y1 = o["rect"]
+            m = RADIO_CUERPO
+            t0, t1 = 0.0, 1.0
+            fuera = False
+            for p_, q_ in ((-dx, ax - (x0 - m)), (dx, (x1 + m) - ax), (-dy, ay - (y0 - m)), (dy, (y1 + m) - ay)):
+                if abs(p_) < 1e-12:
+                    if q_ < 0:
+                        fuera = True
+                        break
+                    continue
+                r = q_ / p_
+                if p_ < 0:
+                    t0 = max(t0, r)
+                else:
+                    t1 = min(t1, r)
+                if t0 > t1:
+                    fuera = True
+                    break
+            if not fuera:
+                return False
+    return True
+
+
+def _nodos_mueble(o, poly, m=RADIO_CUERPO * 1.35):
+    pts = []
+    if "c" in o:
+        R = o["r"] + m
+        for k in range(10):
+            a = 2 * math.pi * k / 10
+            pts.append((o["c"][0] + R * math.cos(a), o["c"][1] + R * math.sin(a)))
+    else:
+        x0, y0, x1, y1 = o["rect"]
+        for x in (x0 - m, (x0 + x1) / 2, x1 + m):
+            for y in (y0 - m, (y0 + y1) / 2, y1 + m):
+                if not (x0 - m < x < x1 + m and y0 - m < y < y1 + m) or (x in (x0 - m, x1 + m) or y in (y0 - m, y1 + m)):
+                    pts.append((x, y))
+    return [p for p in pts if _inside(p, poly)]
+
+
+def camino(a, b, poly, margin=0.35, obst=None):
     """Camino dentro del polígono caminable de a a b (recto si se puede; si no, por los vértices: grafo de
-    visibilidad con los vértices corridos hacia adentro)."""
+    visibilidad con los vértices corridos hacia adentro). obst: muebles del medio (mesita, puf…) que se rodean."""
     b = _closest_inside(b, poly, margin)
     a = _closest_inside(a, poly, margin)
-    if _seg_ok(a, b, poly):
+    ok = lambda p, q: _seg_ok(p, q, poly) and _seg_libre(p, q, obst)
+    if ok(a, b):
         return [a, b]
     n = len(poly)
     nodes = [a, b]
+    for o in obst or []:
+        nodes += [q for q in _nodos_mueble(o, poly) if not any(_en_mueble(q, o2) for o2 in obst)]
     for i in range(n):
         p0, p1, p2 = (np.array(poly[(i - 1) % n], float), np.array(poly[i], float), np.array(poly[(i + 1) % n], float))
         e1 = (p1 - p0) / max(1e-9, np.hypot(*(p1 - p0)))
@@ -498,6 +584,8 @@ def camino(a, b, poly, margin=0.35):
             if _inside(q, poly):
                 nodes.append((float(q[0]), float(q[1])))
                 break
+    if obst:  # ningún punto de paso intermedio dentro de un mueble
+        nodes = nodes[:2] + [q for q in nodes[2:] if not any(_en_mueble(q, o) for o in obst)]
     import heapq
     dist = {0: 0.0}
     prev = {}
@@ -509,7 +597,7 @@ def camino(a, b, poly, margin=0.35):
         if d > dist.get(i, 1e18):
             continue
         for j in range(len(nodes)):
-            if j == i or not _seg_ok(nodes[i], nodes[j], poly):
+            if j == i or not ok(nodes[i], nodes[j]):
                 continue
             nd = d + math.hypot(nodes[j][0] - nodes[i][0], nodes[j][1] - nodes[i][1])
             if nd < dist.get(j, 1e18):
@@ -553,6 +641,7 @@ class Escena:
             for k, zz in v.cfg.get("lugares_z", {}).items():
                 self.lugares_z.setdefault(k, float(zz))
         self.poly = g.caminable_mundo
+        self.muebles = muebles(g.cfg, self.poly)
         self.relieve = next((v for v in self.vistas.values() if v.relieve), None)
         self.alto, self.vuelo = g.alto, g.vuelo
         # --- vistas por frase: (t desde, vista, transición)
@@ -647,9 +736,9 @@ class Escena:
                 if not wk.get("dentro"):  # dentro=True: se mete en un objeto (en la caja de juguetes)
                     tgt = self._sin_objetos(tgt, who)
                 if libre:  # fuera del piso caminable (asomarse detrás de un mueble): camina por adentro y sale al final
-                    path = camino(cur, _closest_inside(tgt, self.poly), self.poly) + [tgt]
+                    path = camino(cur, _closest_inside(tgt, self.poly), self.poly, obst=self.muebles) + [tgt]
                 else:
-                    path = camino(cur, tgt, self.poly)
+                    path = camino(cur, tgt, self.poly, obst=self.muebles)
                 L = [0.0]
                 for a, b in zip(path, path[1:]):
                     L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
