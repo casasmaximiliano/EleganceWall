@@ -141,4 +141,9 @@ La frecuencia casi no cambia el resultado entre 1 y 8 videos por semana. Solo lo
 
 - Le gustan los tres formatos de muestra: A (POV de plata), B (POV de negocio) y C (Dos caminos).
 - Voces: una voz por idioma, sin mezclar. La voz con acento de inglés se usa solo para inglés y la voz elegida en español, solo para español. Si se abre un segundo canal, ese canal usa las voces que no se eligieron, en los dos idiomas.
-- Falta confirmar cuál de las dos voces (Charon en A y B, Puck en C) le suena a inglés. Gemini 3.5 Flash Lite calificó a las dos como nativas (Puck, 1/10 de acento extranjero, "de España"), así que manda el oído del usuario.
+- Voces confirmadas por el usuario:
+  - Canal principal, español: **Puck** con estilo neutro (`neutro_puck`).
+  - Canal principal, inglés: **Charon** con estilo neutro (`neutro_charon`). En español le suena a inglés, así que va solo para la pista en inglés.
+  - Segundo canal (si se abre), español: **Charon** con estilo rioplatense (`rioplatense_charon`).
+  - Segundo canal, inglés: queda por elegir. `ingles_charon` no le gusta.
+- Consecuencia: las muestras A y B se rehacen con Puck en la producción real.

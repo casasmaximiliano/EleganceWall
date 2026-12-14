@@ -1,5 +1,7 @@
 {
- "A_loteria": {"voz": "Charon", "titulo": "POV: Ganas la lotería… y al día siguiente vas a trabajar",
+ "A_loteria": {
+  "voz": "Puck",
+  "titulo": "POV: Ganas la lotería… y al día siguiente vas a trabajar",
   "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Intriguing, warm, cinematic. Brisk but clear pace, with short dramatic pauses between sentences:",
   "frases": [
    "Son las seis y cuarto de la mañana.",
@@ -14,8 +16,11 @@
    "Sigue siendo una fortuna. Pero ahora viene la pregunta que nadie se hace:",
    "¿mañana vas a trabajar?",
    "Lo que hagas en las próximas veinticuatro horas va a decidir si en cinco años sigues siendo millonario… o si vuelves a poner la alarma a las seis y cuarto."
-  ]},
- "B_heladeria": {"voz": "Charon", "titulo": "POV: Abres una heladería con $18.000",
+  ]
+ },
+ "B_heladeria": {
+  "voz": "Puck",
+  "titulo": "POV: Abres una heladería con $18.000",
   "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Curious, energetic, like telling a friend a business story. Brisk but clear pace, short pauses between sentences:",
   "frases": [
    "Te ofrecen un local en una esquina con mucho paso.",
@@ -29,8 +34,11 @@
    "Pero llega julio. Hace frío. Y vendes setenta por ciento menos.",
    "Ahí aparece la pregunta que define todo:",
    "¿en cuántos meses recuperas los dieciocho mil?"
-  ]},
- "C_dos_caminos": {"voz": "Puck", "titulo": "Dos hermanos heredan $100.000 a los 25 (10 años después)",
+  ]
+ },
+ "C_dos_caminos": {
+  "voz": "Puck",
+  "titulo": "Dos hermanos heredan $100.000 a los 25 (10 años después)",
   "estilo": "Read this as a documentary storyteller in neutral Latin American Spanish (Mexican-friendly). Intriguing, thoughtful, cinematic. Brisk but clear pace, short pauses between sentences:",
   "frases": [
    "Dos hermanos. Mismo día, misma herencia: cien mil dólares cada uno.",
@@ -43,5 +51,6 @@
    "Y la plata de Lucía, si el mercado rindió como su promedio histórico, casi se duplicó: cerca de doscientos mil.",
    "Mismo punto de partida. Dos vidas distintas.",
    "Pero la historia no termina acá… porque a los treinta y cinco, Martín tiene algo que Lucía no tiene."
-  ]}
+  ]
+ }
 }
