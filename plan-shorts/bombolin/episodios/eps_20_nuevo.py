@@ -239,7 +239,7 @@ STAGE20 = {
     # 0 · gancho en primer plano: Toto con la boca abierta delante de la torre de regalos
     0: [MU, CN, CAM("general"),
         *_cast(("TOTO", (0.6, 0.8)), ("PIPO", (2.4, 0.2))),
-        G("gift_pile20", PILA, 1.4, 0, mostrar=True),
+        G("gift_pile20", (-0.7, 1.0), 2.0, 0, mostrar=True),
         A("TOTO", "mirar_camara", 0), dict(mode="cara", who="TOTO", que="sorpresa", frm=0, hasta=1),
         A("TOTO", "brazos_arriba", 1), A("PIPO", "senalar", 2, hacia="TOTO"), A("PIPO", "mirar_camara", 2)],
     # 1 · explicación
@@ -303,7 +303,7 @@ STAGE20 = {
         dict(mode="walk", who="ZUMBI", to="puerta", frm=3), dict(mode="walk", who="PIPO", to="puerta", frm=3)],
     # 9 · el buzón
     9: [MU, PN, CAM("general"),
-        *_cast(("LULA", (-1.0, 3.0)), ("PIPO", (1.4, 1.2)), ("ZUMBI", (3.8, 1.2)), ("TOTO", (-0.6, 0.6)),
+        *_cast(("LULA", (-1.0, 3.0)), ("PIPO", (1.4, 1.2)), ("ZUMBI", (4.6, 2.4)), ("TOTO", (-0.6, 0.6)),
                ("ABU", (-2.2, 1.4))),
         G("mailbox20", BUZON, H_BUZON, 0, mostrar=True),
         A("LULA", "senalar", 0, hacia="mailbox20"),
@@ -411,19 +411,19 @@ STAGE20 = {
 
 # --- dos escenas más (el primer armado duró 9:57 y el mínimo es 10 min): se insertan sin estirar las demás ---
 _PERS = ("xmas", ["💨"], "ZUMBI TOTO PIPO LULA:happy", [
-    L("ZUMBI", "¡Zzzí! ¡Miren! ¡La carta se enganchó en el farol!"),
+    L("ZUMBI", "¡Zzzí! ¡Miren! ¡La carta se enganchó en el bastón de caramelo!"),
     L("TOTO", "¡Yo la alcanzo! ¡Salto, salto…!"),
     L("TOTO", "¡Uy! ¡No llego! ¡Pum, de cola en la nieve!"),
     L("PIPO", "¡Zumbi, tú vuelas! ¡Ayúdalo!"),
     L("ZUMBI", "¡Voy! ¡Zzzí… ya casi la tengo!"),
     L("LULA", "¡Oh, no! ¡Otra vez el viento! ¡Se va hacia el lago!")])
-_PERS_ST = [MU, PN, CAM("der"),
-            *_cast(("TOTO", (5.8, 4.6)), ("ZUMBI", (4.6, 3.2)), ("PIPO", (3.0, 3.8)), ("LULA", (1.4, 4.8))),
-            VUELA([SOBRE(7.4, 5.4, 1.7), SOBRE(7.4, 5.4, 1.7)], 0, 5, sp="letter20_long", size=0.1),
-            A("ZUMBI", "senalar", 0, hacia="farol"), A("TOTO", "saltar_alto", 1), A("TOTO", "caer", 2), SFX("plop", 2),
+_PERS_ST = [MU, PN, CAM("general"),
+            *_cast(("TOTO", (-0.6, 2.2)), ("ZUMBI", (0.8, 3.2)), ("PIPO", (1.6, 1.2)), ("LULA", (3.0, 2.6))),
+            VUELA([SOBRE(-1.8, 3.4, 1.7), SOBRE(-1.8, 3.4, 1.7)], 0, 5, sp="letter20_long", size=0.1),
+            A("ZUMBI", "senalar", 0, hacia="junto_baston"), A("TOTO", "saltar_alto", 1), A("TOTO", "caer", 2), SFX("plop", 2),
             dict(mode="cara", who="TOTO", que="sorpresa", frm=2, hasta=2), A("PIPO", "senalar", 3, hacia="ZUMBI"),
-            dict(mode="walk", who="ZUMBI", to=(6.6, 4.9), frm=4), SFX("whoosh", 5),
-            VUELA([SOBRE(7.4, 5.4, 1.7), (0.9, 0.2), (1.15, 0.1)], 5, 1, sp="letter20_long", size=0.14),
+            dict(mode="walk", who="ZUMBI", to=(-1.0, 3.0), frm=4), SFX("whoosh", 5),
+            VUELA([SOBRE(-1.8, 3.4, 1.7), (0.9, 0.2), (1.15, 0.1)], 5, 1, sp="letter20_long", size=0.14),
             A("LULA", "temblar", 5)]
 _INT = ("snow", ["🎁"], "G:Pingüino PIPO ZUMBI TOTO", [
     L("G:Pingüino", "¿Qué es un intercambio de regalos?"),
