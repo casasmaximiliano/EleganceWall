@@ -94,3 +94,45 @@ Argentina y EE.UU. aparecen como escenario de las historias, no como tema aparte
 - **La clasificación por palabras del título es aproximada:** hay telenovelas de "millonarios" mezcladas en la categoría de biografías.
 - **Material de terceros:** las imágenes de archivo de terceros tienen derechos. Por eso conviene el estilo ilustrado propio.
 - **Publicación automática:** Metricool puede programar en YouTube, pero necesita el video en un enlace público. Hasta resolverlo, la subida sigue por el calendario del iPhone.
+
+## Ronda 7 (parcial, 14/12): historias de plata en primera persona
+
+Con los datos que ya teníamos (todavía faltan las 75 búsquedas que quedaron para el 15/12):
+
+- **Telenovelas de millonarios:** son el formato que más explota (13,6 % de los largos de canales chicos pasa 100k, con 40 minutos de mediana). Son casi todas dramas chinos doblados o historias armadas con imágenes de IA en masa: Destino Real Vadube, 16,1 M; Gemini lo clasifica como "mixto", con 2 cortes cada 10 segundos y diálogos de telenovela. Es justo lo que apunta la política de contenido no auténtico y la ola de desmonetizaciones de noviembre de 2026. **Descartado.**
+- **Historias donde el público decide:** 85 largos, 4,3 %. **Historias de tratos:** 13 largos, ninguno pasa 100k. Hay pocos datos; en largo casi no existen.
+- **Historias de plata en primera persona (POV):** 375 largos, 4,8 % en promedio, pero con casos fuera de serie en canales muy chicos y nuevos:
+  - Rico em Silêncio (1.440 subs, septiembre de 2026): 328 k con "POV: empezás a revender celulares usados con R$3.000".
+  - Agu explica (1.020 subs): 290 k con "POV: así vivís con 1.500 € en cada país".
+  - Relatos Pintados (Argentina, 8.510 subs, enero de 2026): 274 k con "POV: te convertís en el primer millonario de tu familia".
+  - Crimen Explicado (4.710 subs): 189 k con "POV: creás un casino para blanquear dinero".
+  - Luis Finance (17,5 k): 144 k con "POV: ganaste la lotería y al día siguiente fuiste a trabajar".
+  - La Primera Venta (5.860 subs): 140 k con "POV: descubrís la compraventa de consolas".
+- **Cómo están hechas (Gemini, 6 videos):**
+  - Animación 2D con un narrador que habla en segunda persona ("Son las 6:15 y estás pasando tu tarjeta por el reloj del almacén").
+  - Arrancan con un dilema concreto con un precio ("Te ofrecen una consola usada por 2.200 pesos").
+  - Avanzan por "niveles" o etapas del negocio y hacen cuentas reales de costos, márgenes e impuestos ("los 47 millones quedan en 14").
+  - De 2 a 4 cortes cada 10 segundos y unas 150 palabras por minuto.
+  - Lo débil: bloques de números seguidos sin acción y reflexiones largas.
+- **Los Ecomonos** (476 k subs, creado en marzo de 2025) usa un elenco animado (monos y plátanos) para explicar economía: "Qué pasaría si la burbuja de la IA explota, explicado con plátanos" tiene 634 k. Un elenco animado sí puede funcionar en finanzas cuando cada video es una historia con una pregunta grande de actualidad.
+
+## Videos por semana
+
+Canales creados desde junio de 2025, con 20 videos o más y 80 % o más de largos:
+
+| Videos por semana | Canales | Subs (mediana) | Con 10k+ | Con 50k+ |
+|---|---|---|---|---|
+| 0 a 1,5 | 110 | 8.995 | 49 % | 21 % |
+| 1,5 a 3 | 138 | 8.380 | 46 % | 14 % |
+| 3 a 5 | 116 | 5.530 | 38 % | 11 % |
+| 5 a 8 | 102 | 9.510 | 49 % | 13 % |
+| 8 o más | 44 | 17.350 | 59 % | 32 % |
+
+La frecuencia casi no cambia el resultado entre 1 y 8 videos por semana. Solo los de 8 o más por semana salen mejor, y suelen ser equipos grandes o contenido reciclado. Pesan más la calidad y la coherencia de los primeros videos que la cantidad.
+
+## Política de YouTube (texto oficial, vía búsqueda)
+
+- **Contenido no auténtico** (julio de 2025): no se monetizan los canales donde los videos parecen intercambiables, incluido el contenido de IA hecho con plantillas genéricas o poco originales que da la impresión de producción en masa. Si se usan herramientas automáticas, el resultado tiene que mostrar visión creativa y aportar valor educativo o de entretenimiento.
+- **Personas de IA en temas sensibles:** no se monetiza el contenido que se presenta como un experto humano dando consejos sobre salud, temas legales, finanzas o política.
+- **Divulgación:** hay que declarar el contenido realista alterado o sintético.
+- **Doblaje automático:** está abierto a todos los creadores desde el 04/02/2026, en 27 idiomas. Las pistas de audio propias en otros idiomas se están habilitando de a poco para canales con funciones avanzadas.
