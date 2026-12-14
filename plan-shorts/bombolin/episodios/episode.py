@@ -16,7 +16,7 @@ import zlib
 from multiprocessing import Pool
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -26,6 +26,7 @@ import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
 import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
+import unicodedata  # noqa: E402
 import escena3d as E3  # noqa: E402  (objetos renderizados dentro del escenario, con su luz y su sombra)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
 from eps_1_5 import EPS_A  # noqa: E402
@@ -224,6 +225,7 @@ def vgrad(W, H, c1, c2):
 SPRITE_DIR = os.environ.get("BOMBOLIN_SPRITES3D")
 BG3D_DIR = os.environ.get("BOMBOLIN_BG3D")
 # Estilo 2 (desde el día 2, 27/11): colores vivos, contorno, profundidad de campo, entradas, gestos y chispas
+MEJORAS = os.environ.get("BOMBOLIN_MEJORAS", "1") != "0"  # las 6 mejoras de imagen del 14/12 (luz, sombras, pasos, fondo vivo, bocas, desenfoque)
 STYLE2 = os.environ.get("BOMBOLIN_ESTILO") == "2"
 OBJ3D_DIR = os.environ.get("BOMBOLIN_OBJ3D")
 # Alto relativo de las variantes 3D (personaje + objeto en una sola imagen) respecto del personaje solo
@@ -862,7 +864,115 @@ class Painter:
             return 0
         a, b = int(math.ceil(slot * FPS / 8)), int(math.ceil((slot + 1) * FPS / 8))
         seg = arr[max(0, a):min(len(arr), b)]
-        return 1 if len(seg) and float(seg.mean()) > 0.06 else 0
+        abre = 1 if len(seg) and float(seg.mean()) > 0.06 else 0
+        if not hasattr(self, "_forma"):
+            self._forma = {}
+        self._forma[c] = self._vocal((slot + 0.5) / 8) if abre and MEJORAS else None
+        return abre
+
+    def _sombra_sol(self, frame, s2, px, foot_y, z, air, theme):
+        """Mejora 2 (14/12): sombra alargada del personaje, como la proyecta el sol de los escenarios de Blender
+        (3d/escenarios.py, sun rot=(0.9, 0.2, 0.6)): sale de los pies hacia atrás y a la izquierda. Es la silueta
+        achatada y torcida, borrosa y transparente; la profundidad del escenario la tapa como al personaje."""
+        a = s2.getchannel("A")
+        k = 3
+        w, h = max(2, a.width // k), max(2, int(a.height * 0.28) // k)
+        sm = a.resize((w, h), Image.BILINEAR)
+        sh = 1.5  # corrimiento a la izquierda por cada píxel de alto
+        W2 = w + int(h * sh) + 2
+        sm = sm.transform((W2, h), Image.AFFINE, (1, -sh, 0, 0, 1, 0), resample=Image.BILINEAR)
+        sm = sm.filter(ImageFilter.GaussianBlur(max(1.0, w * 0.03)))
+        fuerza = 0.30 * (1 - air)
+        if theme in ("xmas", "night", "pueblo_navidad", "cuarto_noche", "cave"):
+            fuerza *= 0.55
+        al = sm.point(lambda v, f_=fuerza: int(v * f_))
+        img = Image.new("RGBA", sm.size, (25, 25, 55, 0))
+        img.putalpha(al)
+        img = img.resize((img.width * k, img.height * k), Image.BILINEAR)
+        xy = (int(px - img.width + w * k / 2), int(foot_y - img.height + 0.02 * img.height))
+        self._put(frame, img, xy, z, eps=0.08)
+
+    def _reluz(self, layer, theme, vn, big, cx, cy, z):
+        """Mejora 1 (14/12): los personajes y objetos toman un poco del color y la luz del escenario (el rosado
+        del cuarto, el azul de la nieve, la noche), así no parecen pegados encima."""
+        key = ("tinte", theme, vn)
+        if key not in self._mbg:
+            m = np.asarray(big.resize((64, 36)).convert("RGB"), dtype=np.float32).reshape(-1, 3).mean(0)
+            col = m / max(1.0, m.max())
+            lum = float(m.mean()) / 255
+            b = min(1.0, 0.86 + 0.22 * lum)
+            self._mbg[key] = np.clip((0.82 + 0.18 * col) * b, 0.6, 1.0).astype(np.float32)
+        t = self._mbg[key]
+        if float(np.min(t)) > 0.995:
+            return layer
+        arr = np.asarray(layer).copy()
+        bb = layer.getbbox()
+        if bb is None:
+            return layer
+        x0, y0, x1, y1 = bb
+        sub = arr[y0:y1, x0:x1, :3].astype(np.float32) * t
+        arr[y0:y1, x0:x1, :3] = sub.clip(0, 255).astype(np.uint8)
+        return Image.fromarray(arr, "RGBA")
+
+    def _luces(self, fr, theme, vn, big, ks, win, tt):
+        """Mejora 4 (14/12): el escenario con vida: las lucecitas del árbol y de las guirnaldas titilan (cada una a
+        su ritmo) y en el pueblo de la Navidad cae nieve."""
+        W, H = self.W, self.H
+        x0, y0, x1, y1 = win
+        sx = W / max(1.0, x1 - x0)
+        d = ImageDraw.Draw(fr, "RGBA")
+        if theme in ("cuarto_navidad", "pueblo_navidad", "xmas"):
+            key = ("luces", theme, vn)
+            if key not in self._mbg:
+                small = big.resize((480, int(480 * big.height / big.width))).convert("HSV")
+                hsv = np.asarray(small, dtype=np.float32) / 255
+                v, sat = hsv[..., 2], hsv[..., 1]
+                vm = np.asarray(small.getchannel("V").filter(ImageFilter.MaxFilter(7)), dtype=np.float32) / 255
+                cand = (v >= vm - 1e-3) & (v > 0.86) & (sat > 0.28)
+                ys, xs = np.nonzero(cand)
+                orden = np.argsort(-(v[ys, xs] + 0.5 * sat[ys, xs]))
+                pts, rgb = [], np.asarray(small.convert("RGB"))
+                for j in orden:
+                    x_, y_ = int(xs[j]), int(ys[j])
+                    if all((x_ - a_) ** 2 + (y_ - b_) ** 2 > 64 for a_, b_, _ in pts):
+                        pts.append((x_, y_, tuple(int(q) for q in rgb[y_, x_])))
+                    if len(pts) >= 70:
+                        break
+                kb = big.width / 480
+                self._mbg[key] = [(x_ * kb / ks, y_ * kb / ks, c_) for x_, y_, c_ in pts]
+            for n, (X, Y, c_) in enumerate(self._mbg[key]):
+                px, py = (X - x0) * sx, (Y - y0) * sx
+                if not (-20 < px < W + 20 and -20 < py < H + 20):
+                    continue
+                on = 0.5 + 0.5 * math.sin(tt * (1.6 + (n * 0.37) % 1.8) + n * 2.3)
+                a = int(170 * on ** 2)
+                r = 0.006 * H * sx
+                cl = tuple(min(255, int(q * 0.6 + 110)) for q in c_)
+                d.ellipse([px - 2.6 * r, py - 2.6 * r, px + 2.6 * r, py + 2.6 * r], fill=cl + (a // 5,))
+                d.ellipse([px - r, py - r, px + r, py + r], fill=(255, 255, 240, a))
+        if theme == "pueblo_navidad":
+            for k in range(46):
+                x = W * ((k * 0.618) % 1.0) + 30 * math.sin(tt * 1.2 + k)
+                y = (H * ((k * 0.377) % 1.0) + tt * 0.06 * H * (1 + (k % 3) * 0.4)) % H
+                r = 0.004 * H * (1 + k % 3)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 220))
+
+    def _vocal(self, t):
+        """Mejora 5 (14/12): la vocal que suena en el tiempo t de la frase actual, estimada por la posición dentro
+        del texto. «o» → boca redonda grande, «u» → boca redonda chiquita; a, e, i → la boca abierta de siempre."""
+        ev = self.cur_ev
+        if not ev or not ev.get("text"):
+            return None
+        dur = max(0.2, len(ev["a"]) / SR)
+        f = min(0.999, max(0.0, (t - ev["t"]) / dur))
+        txt = "".join(ch for ch in unicodedata.normalize("NFD", ev["text"].lower()) if ch.isalpha())
+        if not txt:
+            return None
+        i = int(f * len(txt))
+        for ch in txt[i:i + 3]:
+            if ch in "aeiou":
+                return ch if ch in "ou" else None
+        return None
 
     def _suave(self, key, val, tau, tag=None):
         """Suaviza en el tiempo un valor que el motor decide cuadro por cuadro (posición, ángulo, corrección de
@@ -1418,7 +1528,16 @@ class Painter:
                     pie_ = acc.get("pie") if acc else None  # patada (acciones «patear»): el pie de ese lado
                     if pie_ and flip:
                         pie_ = (-pie_[0], pie_[1])
-                    comp = rg.compose(mouth, bl, self._mood_de(c, sg), head=head, arm_l=-ra, arm_r=rb,
+                    if MEJORAS and mc and not pie_ and rg.cfg.get("pies") and pl[c].get("walk", 0) > 0.05:
+                        # mejora 3: camina de frente y levanta un pie y el otro (dos pasos por segundo)
+                        s_ph = math.sin(tt * 2 * math.pi * 1.8 + i)
+                        pie_ = (1 if s_ph > 0 else -1, min(1.0, pl[c]["walk"]) * 0.75 * abs(s_ph), "paso")
+                    m_, mood_ = mouth, self._mood_de(c, sg)
+                    forma = getattr(self, "_forma", {}).get(c) if MEJORAS else None
+                    if forma and m_ == 1 and mood_ is None and c in ("PIPO", "TOTO", "ZUMBI", "ABU"):
+                        # mejora 5: la «o» redonda grande y la «u» redonda chiquita
+                        mood_, m_ = "sorpresa", (1 if forma == "o" else 0)
+                    comp = rg.compose(m_, bl, mood_, head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy, pie=pie_)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
@@ -1463,6 +1582,8 @@ class Painter:
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
                 sink = int(0.012 * hh)  # los pies «pisan» un poco la sombra
+                if MEJORAS and mc and lift <= 0.02 * hh:
+                    self._sombra_sol(frame, s2, px, by_, zc, air, sg.get("theme"))
             else:
                 sh = ImageDraw.Draw(frame, "RGBA")
                 sw_ = ww * (0.36 if lift else 0.42) * (1 - min(0.3, bounce / (0.08 * H)))
@@ -2770,6 +2891,12 @@ class Painter:
                 big, ks = self.mundo_bg(theme, self.mcur["vn"], self.mcur["V"], self.mcur["ox"])
                 x0, y0, x1, y1 = self.mcur["esc"].ventana(max(1.0, z), cx, cy)
                 fr = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1))).resize((W, H), Image.BILINEAR)
+                if MEJORAS:
+                    zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
+                    if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
+                        fr = fr.filter(ImageFilter.GaussianBlur(min(3.2, (zz - 1.18) * 7) * W / 1920))
+                    self._luces(fr, theme, self.mcur["vn"], big, ks, (x0, y0, x1, y1), tt)
+                    layer = self._reluz(layer, theme, self.mcur["vn"], big, cx, cy, z)
                 if STYLE2:
                     self.ambient(fr, theme, tt)
                     fr = vignette_fast(fr)

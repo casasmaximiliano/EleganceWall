@@ -182,8 +182,13 @@ class Rig:
                 body_f = sin
                 u = round(pie[1] * 8) / 8
                 pv = cfg["pies"][s_]["pivot"]
-                ang = (24.0 if s_ == "R" else -24.0) * u  # la punta sube hacia el lado de la patada
-                dx, dy = (1 if s_ == "R" else -1) * 0.07 * self.N * u, -0.06 * self.N * u
+                paso = len(pie) > 2 and pie[2] == "paso"
+                if paso:  # caminata de frente (mejora 3): el pie sube derecho, apenas girado
+                    ang = (7.0 if s_ == "R" else -7.0) * u
+                    dx, dy = 0.0, -0.07 * self.N * u
+                else:
+                    ang = (24.0 if s_ == "R" else -24.0) * u  # la punta sube hacia el lado de la patada
+                    dx, dy = (1 if s_ == "R" else -1) * 0.07 * self.N * u, -0.06 * self.N * u
 
                 def mk(s_=s_, ang=ang, dx=dx, dy=dy, pv=pv):
                     im = self.img(f"pie_{s_}.png")
@@ -193,7 +198,7 @@ class Rig:
                     out_ = Image.new("RGBA", im.size, (0, 0, 0, 0))
                     out_.paste(im, (int(dx), int(dy)), im)
                     return out_
-                pie_lay = self._memo(("pie", s_, u), mk)
+                pie_lay = self._memo(("pie", s_, u, paso), mk)
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in cfg.get("order", ["body"]):
             if name == "body":
