@@ -136,3 +136,9 @@ La frecuencia casi no cambia el resultado entre 1 y 8 videos por semana. Solo lo
 - **Personas de IA en temas sensibles:** no se monetiza el contenido que se presenta como un experto humano dando consejos sobre salud, temas legales, finanzas o política.
 - **Divulgación:** hay que declarar el contenido realista alterado o sintético.
 - **Doblaje automático:** está abierto a todos los creadores desde el 04/02/2026, en 27 idiomas. Las pistas de audio propias en otros idiomas se están habilitando de a poco para canales con funciones avanzadas.
+
+## Decisiones del usuario (14/12)
+
+- Le gustan los tres formatos de muestra: A (POV de plata), B (POV de negocio) y C (Dos caminos).
+- Voces: una voz por idioma, sin mezclar. La voz con acento de inglés se usa solo para inglés y la voz elegida en español, solo para español. Si se abre un segundo canal, ese canal usa las voces que no se eligieron, en los dos idiomas.
+- Falta confirmar cuál de las dos voces (Charon en A y B, Puck en C) le suena a inglés. Gemini 3.5 Flash Lite calificó a las dos como nativas (Puck, 1/10 de acento extranjero, "de España"), así que manda el oído del usuario.
