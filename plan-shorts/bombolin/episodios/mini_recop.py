@@ -29,7 +29,15 @@ def main():
     f = f.crop(((f.width - W) // 2, (f.height - H) // 2, (f.width - W) // 2 + W, (f.height - H) // 2 + H))
     im = ImageEnhance.Color(f.filter(ImageFilter.GaussianBlur(3))).enhance(1.3).convert("RGBA")
     T._glow(im, W * 0.55, H * 0.5, H * 0.45, alpha=90)
-    if len(sys.argv) > 4 and sys.argv[4] == "2":  # semana 2: ordenar, esperar, compartir, enojo, figurita, jarrón
+    if len(sys.argv) > 4 and sys.argv[4] == "canciones":  # recopilación de canciones (16/12): todos cantan
+        T.place_prop(im, "music_notes", W * 0.14, H * 0.30, 330, tilt=-8)
+        T.place_prop(im, "snowman", W * 0.11, H * 0.70, 380, tilt=-3)
+        T.place_char(im, ("LULA", "happy"), W * 0.30, H * 0.30, T.FACE_H["LULA"] * H * 0.5, tilt=-6)
+        T.place_char(im, "TOTO", W * 0.80, H * 0.62, T.FACE_H["TOTO"] * H * 0.6, tilt=8)
+        T.place_prop(im, "gift", W * 0.66, H * 0.84, 220, tilt=6)
+        T.place_char(im, "PIPO", W * 0.50, H * 0.47, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
+        T.place_prop(im, "microphone", W * 0.33, H * 0.80, 260, tilt=-10)
+    elif len(sys.argv) > 4 and sys.argv[4] == "2":  # semana 2: ordenar, esperar, compartir, enojo, figurita, jarrón
         T.place_prop(im, "flower_magic", W * 0.10, H * 0.55, 430, tilt=-3)
         T.place_char(im, ("LULA", "angry"), W * 0.24, H * 0.30, T.FACE_H["LULA"] * H * 0.55, tilt=-6)
         T.place_char(im, "TOTO", W * 0.80, H * 0.60, T.FACE_H["TOTO"] * H * 0.62, tilt=8)

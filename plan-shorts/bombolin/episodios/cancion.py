@@ -1294,6 +1294,81 @@ ESCENAS_REGALOS = {
     "Final Chorus": _coro_regalos(grande=True),
 }
 
+# ---- día 21: «¡Cinco, cuatro, tres… luz!» (canciones/luces, rock infantil, 118 bpm): estrofas a oscuras (cantadas
+# bajito, solo alumbra Lula o la linterna) y estribillos con las luces del árbol prendidas ----
+_TODOS_L = "PIPO TOTO LULA:happy ZUMBI ABU"
+_TPOS_L = dict(PIPO=(-0.8, -1.2), TOTO=(0.6, -0.6), LULA=(-3.0, 0.2), ZUMBI=(2.6, -0.4), ABU=(3.6, 0.6))
+
+
+def _osc(*luces, alpha=0.88):
+    return dict(mode="apagon", frm=0, luces=list(luces), alpha=alpha)
+
+
+def _coro_luces(final=False):
+    return [
+        # «¡Cinco, cuatro, tres, dos, uno,»
+        ("room", "PIPO", [_MU20, *_pos(PIPO="frente"), _ac("PIPO", "mirar_camara"), _ac("PIPO", "brazos_arriba")]),
+        # «no hay miedo ninguno!»
+        ("room", "LULA:happy TOTO", [_MU20, *_pos(LULA=(-1.0, -1.0), TOTO=(1.0, -1.2)), dict(_cam("general"), grupo=True),
+                                     _ac("LULA", "saltar_alto"), dict(mode="sparkle", who="LULA")]),
+        # «Si se apaga, ¡clic, clac, clic!,»
+        ("room", "LULA:happy ZUMBI", [_MU20, *_pos(LULA=(-1.0, -1.2), ZUMBI=(1.0, -1.4)), dict(_cam("general"), grupo=True),
+                                      _osc("LULA"), _ac("ZUMBI", "temblar")]),
+        # «¡prendo la luz, y brilla así!»
+        ("room", _TODOS_L, [_MU20, *_pos(**_TPOS_L), _cam("general"), dict(mode="flash", lines=[0]),
+                            dict(mode="sparkle", who="PIPO"), *([dict(mode="sparkle", who="TOTO")] if final else []),
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_LUCES = {
+    "Chorus": _coro_luces(),
+    "Chorus 2": _coro_luces(),
+    "Chorus 3": _coro_luces(),
+    "Chorus 4": _coro_luces(),
+    "Verse 1": [
+        # «Bajito, bajito, ¡shhh!, ratón,»
+        ("room", "PIPO LULA:happy", [_MU20, *_pos(PIPO=(-0.6, -1.2), LULA=(1.2, -1.0)), dict(_cam("general"), grupo=True),
+                                     _osc("LULA"), _ac("PIPO", "agacharse")]),
+        # «la noche llegó a mi rincón.»
+        ("room", "LULA:happy", [_MU20, *_pos(LULA="frente"), _osc("LULA"), _ac("LULA", "mirar_camara")]),
+        # «Mis ojos miran: ¡tic, tic, tac!,»
+        ("room", "TOTO", [_MU20, *_pos(TOTO="frente"), _on20("flashlight", "TOTO", 0.4),
+                          _osc(dict(who="TOTO", dy=-0.02, r=0.26)), _ac("TOTO", "mirar_camara")]),
+        # «¿y mis amigos? ¡Aquí están!»
+        ("room", _TODOS_L, [_MU20, *_pos(**_TPOS_L), _cam("general"), _on20("flashlight", "TOTO", 0.4),
+                            _osc("LULA", dict(at=[(0.15, 0.55), (0.85, 0.55)], r=0.22, periodo=2.6), alpha=0.8),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "ZUMBI", "ABU")]]),
+    ],
+    "Verse 2": [
+        # «Una sombra hace ¡buuu, buuu!,»
+        ("room", "TOTO", [_MU20, *_pos(TOTO="frente"), _on20("flashlight", "TOTO", 0.4),
+                          _osc(dict(who="TOTO", r=0.24)), _ac("TOTO", "temblar")]),
+        # «¿será un monstruo? ¡No, eres tú!»
+        ("room", "PIPO ZUMBI", [_MU20, *_pos(PIPO=(-0.8, -1.2), ZUMBI=(1.2, -1.4)), dict(_cam("general"), grupo=True),
+                                _osc(dict(who="ZUMBI", r=0.24), dict(who="PIPO", r=0.2)),
+                                _ac("PIPO", "senalar", hacia="ZUMBI")]),
+        # «Con la mano hago un conejo,»
+        ("room", "ABU", [_MU20, *_pos(ABU="frente"), _osc(dict(who="ABU", r=0.3)), _ac("ABU", "brazos_arriba")]),
+        # «¡salta, salta en el espejo!»
+        ("room", _TODOS_L, [_MU20, *_pos(**_TPOS_L), _cam("general"), _osc("LULA", dict(at=(0.5, 0.55), r=0.32), alpha=0.78),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ZUMBI", "ABU")]]),
+    ],
+    "Bridge": [
+        # «¿Quién está ahí? ¡Soy yo!»
+        ("room", "PIPO", [_MU20, *_pos(PIPO="frente"), _osc(dict(who="PIPO", r=0.28)), _ac("PIPO", "mirar_camara")]),
+        # «¿Y quién canta? ¡Yo, yo, yo!»
+        ("room", _TODOS_L, [_MU20, *_pos(**_TPOS_L), _cam("general"),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ZUMBI")]]),
+        # «¿Y si hay miedo? ¡Un abrazo!»
+        ("room", "ABU LULA:happy", [_MU20, *_pos(ABU=(-0.6, -1.0), LULA=(1.0, -1.0)), dict(_cam("general"), grupo=True),
+                                    _ac("ABU", "abrazar", hacia="LULA"), dict(mode="sparkle", who="LULA")]),
+        # «¡Pum, pum, pum!, ¡y paso a paso!»
+        ("room", "TOTO", [_MU20, *_pos(TOTO="frente"), _ac("TOTO", "saltar_alto")]),
+    ],
+    "Final Chorus": _coro_luces(final=True),
+}
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1334,6 +1409,9 @@ SONGS = {
     "muneco": dict(escenas=ESCENAS_MUNECO, bpm=124, titulo="¡BOLA, BOLA, BOLITA!", nombre="¡Bola, bola, bolita!",
                    rotar=False),
     # día 20: cumbia navideña acumulativa (uno, dos, tres regalos); arranca con el estribillo
+    # día 21: rock infantil; estrofas a oscuras, estribillos con luz (cuenta regresiva, fuerte y bajito)
+    "luces": dict(escenas=ESCENAS_LUCES, bpm=118, titulo="¡CINCO, CUATRO, TRES… LUZ!", nombre="¡Cinco, cuatro, tres… luz!",
+                  rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
                     rotar=False),
 }

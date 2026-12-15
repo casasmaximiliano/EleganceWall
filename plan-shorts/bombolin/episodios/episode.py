@@ -957,6 +957,104 @@ class Painter:
                 r = 0.004 * H * (1 + k % 3)
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 220))
 
+    def _apagon_item(self, sg, si, tt):
+        """El apagón activo en este cuadro (o None): dict(mode="apagon", frm, hasta, luces=[...], alpha)."""
+        if sg.get("kind") != "scene" or not sg.get("stage"):
+            return None
+        li = sum(1 for e in self.events if e["seg"] == si and e["t"] <= tt) - 1
+        evs = [e for e in self.events if e["seg"] == si]
+        for it in sg["stage"]:
+            if it["mode"] != "apagon" or li < it.get("frm", 0):
+                continue
+            h = it.get("hasta")
+            if h is not None:
+                at = it.get("at", "fin")  # se prende al terminar la frase «hasta» (o al empezarla con at="inicio")
+                if at == "inicio" and li >= h:
+                    continue
+                if at != "inicio" and h + 1 < len(evs) and tt >= evs[h + 1]["t"] - 0.05:
+                    continue
+            return it
+        return None
+
+    def _apagon(self, fr, it, tt):
+        """Día 21: se apagaron las luces. Todo queda muy oscuro (azul de noche) menos donde hay una luz:
+        «LULA» (u otro personaje) = halo cálido alrededor de su cabeza (Lula brilla cuando se anima);
+        dict(who=X, dx, dy, r) = luz junto a un personaje (la linterna que alumbra delante de él);
+        dict(at=(fx, fy) o [(fx, fy), ...], r, periodo) = círculo de linterna fijo o que barre entre puntos."""
+        W, H = self.W, self.H
+        cx, cy, z = getattr(self, "_cam_now", (W / 2, H / 2, 1.0))
+        z = max(1.0, z)
+        cw, ch = W / z, H / z
+        x0 = min(max(cx - cw / 2, 0), W - cw)
+        y0 = min(max(cy - ch / 2, 0), H - ch)
+        w, h = W // 8, H // 8
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        luz = np.zeros((h, w), np.float32)
+        tibio = np.zeros((h, w), np.float32)
+        luces = list(it.get("luces", []))
+        if it.get("caras"):  # los ojos se acostumbran: cada cara se ve apenas (las frases siempre se ven)
+            luces += [dict(who=w_, r=it["caras"]) for w_ in self.heads if w_ in self.box]
+        sombras = []
+        for L_ in luces:
+            if isinstance(L_, str):
+                L_ = dict(who=L_, r=0.24, calida=True)
+            r = L_.get("r", 0.2) * H * (1 + 0.04 * math.sin(tt * 7.3))
+            if "who" in L_:
+                hd = self.heads.get(L_["who"])
+                if not hd:
+                    continue
+                px = (hd[0] - x0) * z + L_.get("dx", 0) * W
+                py = (hd[1] - y0) * z + L_.get("dy", 0) * H
+                r *= min(1.3, z)
+            else:
+                pts = L_["at"] if isinstance(L_["at"], list) else [L_["at"]]
+                if len(pts) == 1:
+                    fx, fy = pts[0]
+                else:
+                    per = L_.get("periodo", 4.0)
+                    u = (tt % per) / per * (len(pts) - 1)
+                    k = min(len(pts) - 2, int(u)); f = u - k
+                    f = f * f * (3 - 2 * f)
+                    fx = pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f
+                    fy = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f
+                px, py = fx * W, fy * H
+            if L_.get("sombra"):
+                sombras.append((L_["sombra"], px, py, r))
+            g = np.exp(-(((xx - px / 8) ** 2 + (yy - py / 8) ** 2) / (2 * (r / 8 / 2.1) ** 2)))
+            luz = np.maximum(luz, g)
+            if L_.get("calida"):
+                tibio = np.maximum(tibio, g)
+        a = it.get("alpha", 0.88) * (1 - np.clip(luz * 1.1, 0, 1))
+        m = Image.fromarray((a * 255).astype(np.uint8), "L").resize((W, H), Image.BILINEAR)
+        out = Image.composite(Image.new("RGB", (W, H), (5, 8, 30)), fr.convert("RGB"), m)
+        for tipo, px, py, r in sombras:  # sombra chinesca en la pared (el conejo de la mano de Bombolín)
+            d_ = ImageDraw.Draw(out, "RGBA")
+            k = r * 0.55
+            col = (20, 16, 40, 215)
+            if tipo == "conejo":
+                sal = abs(math.sin(tt * 4.0)) * 0.18 * k
+                cy_ = py + 0.25 * k - sal
+                d_.ellipse([px - 0.55 * k, cy_ - 0.38 * k, px + 0.55 * k, cy_ + 0.38 * k], fill=col)
+                for sx_, ang in ((-1, -0.28 + 0.08 * math.sin(tt * 6)), (1, 0.22)):
+                    ex, ey = px + sx_ * 0.2 * k, cy_ - 0.3 * k
+                    pts = []
+                    for j in range(24):
+                        u_ = 2 * math.pi * j / 24
+                        lx, ly = 0.15 * k * math.cos(u_), -0.55 * k + 0.55 * k * math.sin(u_)
+                        pts.append((ex + lx * math.cos(ang) - ly * math.sin(ang), ey + lx * math.sin(ang) + ly * math.cos(ang)))
+                    d_.polygon(pts, fill=col)
+                d_.ellipse([px + 0.18 * k, cy_ - 0.12 * k, px + 0.3 * k, cy_], fill=(255, 245, 200, 200))  # el ojito
+            else:  # «gigante»: un bulto con dos orejas largas (el «monstruo» antes de descubrir que es una mano)
+                d_.ellipse([px - 0.9 * k, py - 0.2 * k, px + 0.9 * k, py + 1.4 * k], fill=col)
+                for sx_ in (-1, 1):
+                    d_.ellipse([px + sx_ * 0.45 * k - 0.2 * k, py - 1.1 * k, px + sx_ * 0.45 * k + 0.2 * k, py + 0.2 * k],
+                               fill=col)
+        if tibio.max() > 0.01:  # el halo de Lula tiñe de amarillo suave lo que alumbra
+            from PIL import ImageChops
+            t_ = Image.fromarray((np.stack([tibio * 70, tibio * 52, tibio * 8], -1)).astype(np.uint8), "RGB")
+            out = ImageChops.screen(out, t_.resize((W, H), Image.BILINEAR))
+        return out
+
     def _vocal(self, t):
         """Mejora 5 (14/12): la vocal que suena en el tiempo t de la frase actual, estimada por la posición dentro
         del texto. «o» → boca redonda grande, «u» → boca redonda chiquita; a, e, i → la boca abierta de siempre."""
@@ -2884,6 +2982,7 @@ class Painter:
                     z *= 1 + 0.03 * (1 - since / 0.35)
             if STYLE2 and not sg.get("clip"):  # ninguna cara cortada por el borde (también en el mundo 3D)
                 cx, cy, z = self.camara_estable(si, tt, (cx, cy, z), speaking if speaking in self.box else None)
+            self._cam_now = (cx, cy, z)
             # paralaje: el fondo se mueve y acerca menos que los personajes (sensación de profundidad)
             zb = 1 + (z - 1) * 0.55
             bx, by = W / 2 + (cx - W / 2) * 0.55, H / 2 + (cy - H / 2) * 0.55
@@ -2895,7 +2994,8 @@ class Painter:
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
                     if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
                         fr = fr.filter(ImageFilter.GaussianBlur(min(3.2, (zz - 1.18) * 7) * W / 1920))
-                    self._luces(fr, theme, self.mcur["vn"], big, ks, (x0, y0, x1, y1), tt)
+                    if self._apagon_item(sg, si, tt) is None:  # apagón: las lucecitas del árbol no titilan
+                        self._luces(fr, theme, self.mcur["vn"], big, ks, (x0, y0, x1, y1), tt)
                     layer = self._reluz(layer, theme, self.mcur["vn"], big, cx, cy, z)
                 if STYLE2:
                     self.ambient(fr, theme, tt)
@@ -2922,6 +3022,9 @@ class Painter:
             for it in sg["stage"]:
                 if it["mode"] == "dark" and li >= it.get("frm", 0):
                     d.rectangle([0, 0, W, H], fill=(10, 15, 45, it.get("alpha", 120)))
+                if it["mode"] == "apagon" and it is self._apagon_item(sg, si, tt):
+                    fr = self._apagon(fr, it, tt)
+                    d = ImageDraw.Draw(fr, "RGBA")
                 if it["mode"] == "flash" and li in it.get("lines", [0]):
                     t0 = next((e["t"] for e in self.events if e["seg"] == si and
                                sum(1 for e2 in self.events if e2["seg"] == si and e2["t"] <= e["t"]) - 1 == li), None)

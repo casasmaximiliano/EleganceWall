@@ -263,3 +263,18 @@ EPS_C.append(dict(
     sum_en="Toto wants ALL the presents! But his giant letter to Santa flies away to a penguin who has none…",
     thumb=dict(em="🎁", t1_es="¡TODOS!", t1_en="ALL!", t2_es="¡PARA MÍ!", t2_en="FOR ME!", chars=["TOTO", "PIPO"]),
     shorts=[], s=S20))
+
+from eps_21_nuevo import S21  # noqa: E402
+
+EPS_C.append(dict(
+    n=21, slug="se-apagaron-las-luces-del-arbol", tes="¡Se apagaron las luces del árbol!", ten="The Tree Lights Went Out!",
+    sticker="💡", ces="¿Por qué se apagan todas las luces?", cen="Why do all the lights go out?",
+    les="todos tenemos miedo a veces, y con amigos y respirando el miedo se achica",
+    len="everyone gets scared sometimes; with friends and a deep breath, fear gets smaller",
+    dato_es="En algunas tiras de luces viejas, si una lucecita se quema, se apagan todas: la corriente pasa por cada una.",
+    dato_en="In some old light strings, if one bulb burns out they all go dark: the current passes through each bulb.",
+    fuente="",
+    sum_es="¡Se apagaron las luces del árbol de Navidad y el cuarto quedó a oscuras! Lula tiene miedo, aparece una sombra gigante con orejas, la linterna se queda sin pilas… ¿Podrán prender el árbol otra vez?",
+    sum_en="The Christmas tree lights went out! Lula is scared of the dark… Can they turn the tree back on?",
+    thumb=dict(em="💡", t1_es="¡SIN LUZ!", t1_en="NO LIGHTS!", t2_es="¿Y AHORA?", t2_en="NOW WHAT?", chars=["TOTO", "LULA"]),
+    shorts=[], s=S21))

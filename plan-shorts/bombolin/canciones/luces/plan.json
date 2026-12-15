@@ -1,0 +1,161 @@
+{
+ "mecanica": "cuenta regresiva y fuerte y bajito: en las estrofas se canta bajito, como en la oscuridad (shhh), y en el estribillo se cuenta 5-4-3-2-1 con los dedos y se grita fuerte al prender la luz; el puente es pregunta y respuesta (¿quién está ahí? ¡soy yo!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "soft kids rock",
+   "clean electric guitar",
+   "bass",
+   "light rock drums",
+   "hand claps",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the answers",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "118 bpm",
+   "major key",
+   "fun",
+   "whispered verses and loud choruses"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "distorted heavy metal",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "loud"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Cinco, cuatro, tres, dos, uno,",
+     "no hay miedo ninguno!",
+     "Si se apaga, ¡clic, clac, clic!,",
+     "¡prendo la luz, y brilla así!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "whispered",
+     "quiet",
+     "soft guitar"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Bajito, bajito, ¡shhh!, ratón,",
+     "la noche llegó a mi rincón.",
+     "Mis ojos miran: ¡tic, tic, tac!,",
+     "¿y mis amigos? ¡Aquí están!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "loud",
+     "full band"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Cinco, cuatro, tres, dos, uno,",
+     "no hay miedo ninguno!",
+     "Si se apaga, ¡clic, clac, clic!,",
+     "¡prendo la luz, y brilla así!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "whispered",
+     "quiet"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Una sombra hace ¡buuu, buuu!,",
+     "¿será un monstruo? ¡No, eres tú!",
+     "Con la mano hago un conejo,",
+     "¡salta, salta en el espejo!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "loud",
+     "full band"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Cinco, cuatro, tres, dos, uno,",
+     "no hay miedo ninguno!",
+     "Si se apaga, ¡clic, clac, clic!,",
+     "¡prendo la luz, y brilla así!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids shout the answers"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¿Quién está ahí? ¡Soy yo!",
+     "¿Y quién canta? ¡Yo, yo, yo!",
+     "¿Y si hay miedo? ¡Un abrazo!",
+     "¡Pum, pum, pum!, ¡y paso a paso!"
+    ]
+   },
+   {
+    "section_name": "Chorus 4",
+    "positive_local_styles": [
+     "loud",
+     "full band"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Cinco, cuatro, tres, dos, uno,",
+     "no hay miedo ninguno!",
+     "Si se apaga, ¡clic, clac, clic!,",
+     "¡prendo la luz, y brilla así!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big final chorus",
+     "everyone sings",
+     "faster"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Cinco, cuatro, tres, dos, uno,",
+     "no hay miedo ninguno!",
+     "Si se apaga, ¡clic, clac, clic!,",
+     "¡prendo la luz, y brilla así!"
+    ]
+   }
+  ]
+ }
+}
