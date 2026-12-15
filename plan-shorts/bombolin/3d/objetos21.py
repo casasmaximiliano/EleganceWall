@@ -13,7 +13,7 @@ import os
 import bpy  # noqa: F401
 
 from objetos import cam, setup
-from objetos4 import fit, R, box, shape, tube, group, since, star_pts
+from objetos4 import fit, R, box, shape, tube, group, since, star_pts, meta
 from modelos import mat, sphere, cyl, torus
 import modelos as M
 
@@ -92,7 +92,7 @@ def bulb21_off():
     Gr = mat("glassoff21", (95, 98, 108), 0.55)
     Bk = mat("burn21", (14, 12, 14), 0.8)
     Ck = mat("crack21", (205, 210, 220), 0.5)
-    Sm = mat("smoke21", (200, 203, 210), 0.9, alpha=0.8)
+    Sm = mat("smoke21", (215, 218, 226), 0.9)
     Hl = mat("hloff21", (235, 238, 245), 0.2, emis=0.4)
     objs, zg, ztop = _bulbo(Gr, tag="off")
     def sup(dx, tt, off=0.01):
@@ -113,17 +113,19 @@ def bulb21_off():
     # brillo especular: rayita clara a la izquierda del vidrio, para que el gris se lea de noche
     hl = [sup(-0.15, tt, 0.006) for tt in (0.2, 0.32, 0.44, 0.55)]
     objs.append(tube(hl, 0.02, Hl, radii=[0.4, 1.0, 1.0, 0.4]))
-    # voluta de humo continua: un tubo que nace de la punta, se enrosca y se ensancha
-    hum = []
-    radii = []
-    n = 30
+    # voluta de humo continua: cadena de elipsoides fundidos (metaball) que nace de la punta, se enrosca en S y se
+    # ensancha hacia arriba, terminando en un rulito redondo
+    els = []
+    n = 16
     for i in range(n + 1):
         t = i / n
-        a = t * 2.2 * math.pi
-        rr = 0.03 + 0.09 * t
-        hum.append((0.06 * t + rr * math.sin(a), rr * math.cos(a) * 0.6, ztop - 0.02 + 0.62 * t))
-        radii.append(0.5 + 2.6 * t)
-    objs.append(tube(hum, 0.022, Sm, radii=radii))
+        x = 0.1 * math.sin(t * 2.4 * math.pi) + 0.05 * t
+        z = ztop - 0.03 + 0.6 * t
+        r = 0.035 + 0.06 * t
+        els.append(((x, 0, z), (r, r * 0.8, r)))
+    els.append(((0.02, 0, ztop + 0.66), (0.1, 0.08, 0.085)))
+    els.append(((0.14, 0, ztop + 0.68), (0.08, 0.07, 0.075)))
+    objs.append(meta("humo21", Sm, els, res=0.012, thr=0.6))
     group(objs, rot=(0, R(14), 0))
     cam(sc, (0, 0, 0.7), 2.0, height=1.4)
     return sc
