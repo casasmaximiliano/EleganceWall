@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// plano.html?esc=nombre&q=alta|media|borrador  → window.renderAt(t), window.listo, window.DUR
+import {crearMotor} from './motor.js';
+const q = new URLSearchParams(location.search);
+const mod = await import('./escenas/' + q.get('esc') + '.js');
+const M = await crearMotor({calidad: q.get('q') || 'alta', ...(mod.opciones || {})});
+const esc = await mod.default(M);
+window.DUR = esc.dur || 10;
+window.renderAt = t => { esc.camara(t); M.render(t) };
+window.listo = true;
+</script>
