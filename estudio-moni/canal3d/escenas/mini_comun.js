@@ -2,7 +2,8 @@
 // - Tamaño del lienzo por URL: plano.html?esc=mini_heladeria&W=1920&H=1080  (cada escena hace `export {opciones} from './mini_comun.js'`)
 // - Q: parámetros de la URL (toma, emo, etc.)
 // - camaraMini: cámara de miniatura con tilt-shift fuerte (apertura amplia) y foco en el personaje
-// - cara: cejas / lágrima / mejillas 3D pegadas al hueso de la cabeza (la cara del modelo Kenney es fija)
+// - caraDibujada: reemplaza ojos y boca del modelo Kenney (fijos) por una cara expresiva: feliz, wow, triste, shock, canchera
+// - enMano: pega un prop al puño (sigue la animación)
 export const Q = new URLSearchParams(location.search);
 export const opciones = {W: +(Q.get('W') || 1920), H: +(Q.get('H') || 1080)};
 export const qn = (k, d) => Q.has(k) ? +Q.get(k) : d;
@@ -13,20 +14,6 @@ export function camaraMini(M, {pos, mira, foco = mira, fov = 30, apertura = .004
   M.foco.set(...foco);
   if (M.dof) { M.dof.uniforms.aperture.value = apertura; M.dof.uniforms.maxblur.value = maxblur }
   return () => { cam.position.set(...pos); cam.lookAt(...mira) } }
-
-// Expresiones extra sobre la cara (unidades nativas del modelo, cabeza ≈ .4 de ancho, cara en z ≈ .2)
-export function cara(M, o, {cejas = null, lagrima = false, mejillas = false, sudor = false} = {}) {
-  const {THREE} = M; const head = o.getObjectByName('head'); if (!head) return;
-  const mat = c => new THREE.MeshStandardMaterial({color: c, roughness: .6});
-  const add = (geo, c, x, y, z, rz = 0) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); m.rotation.z = rz; head.add(m); return m };
-  // cejas: 'triste' (caen hacia afuera), 'enojo' (caen hacia adentro), 'sorpresa' (altas)
-  if (cejas) { const g = new THREE.BoxGeometry(.075, .016, .01); const a = {triste: .38, enojo: -.4, sorpresa: 0}[cejas] ?? 0, dy = cejas === 'sorpresa' ? .035 : 0;
-    for (const s of [-1, 1]) add(g, '#7a3b22', s * .075, .215 + dy, .205, s * a) }
-  if (lagrima) { const m = new THREE.Mesh(new THREE.SphereGeometry(.018, 16, 10), new THREE.MeshStandardMaterial({color: '#6cc8ff', roughness: .1, emissive: '#3aa0e0', emissiveIntensity: .4}));
-    m.scale.set(1, 1.5, .6); m.position.set(.1, .12, .207); head.add(m) }
-  if (sudor) { const m = new THREE.Mesh(new THREE.SphereGeometry(.02, 16, 10), new THREE.MeshStandardMaterial({color: '#9fdcff', roughness: .1})); m.scale.set(1, 1.5, .6); m.position.set(-.17, .26, .16); head.add(m) }
-  if (mejillas) { const g = new THREE.CircleGeometry(.028, 20); for (const s of [-1, 1]) { const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: '#ff8fa0', transparent: true, opacity: .55})); m.position.set(s * .12, .1, .206); head.add(m) } }
-}
 
 // prop en la mano (sigue la animación). El brazo de los mini_* va por -x del hueso (derecho) / +x (izquierdo); el puño está en |x|≈.25.
 // f(g) arma el objeto en unidades nativas del modelo (alto total ≈ .62), con y hacia arriba en la pose idle.

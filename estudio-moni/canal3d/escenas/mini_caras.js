@@ -1,4 +1,4 @@
-// Prueba de caras dibujadas (caraDibujada) en primer plano.
+// Hoja de caras dibujadas (caraDibujada): node marca/miniatura.js 3d mini_caras 1600 600 0 out/caras.png
 import {kit} from '../lib/kit.js';
 import {luz} from '../lib/luces.js';
 import {tu} from '../lib/tu.js';

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Banner</title>
+<!-- Banner 2560×1440 de "You Open a Business". Zona segura (todas las pantallas): 1546×423 centrada → x 507–2053, y 508–931.
+     El cartel del canal va centrado dentro de la zona segura, sobre el hueco de la cuadra-diorama (escenas/marca_banner.js). -->
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../lib/fonts/fredoka-latin-700-normal.woff2) format('woff2') }
+@font-face { font-family: Fredoka; font-weight: 600; src: url(../lib/fonts/fredoka-latin-600-normal.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 800; src: url(../lib/fonts/nunito-latin-800-normal.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 900; src: url(../lib/fonts/nunito-latin-900-normal.woff2) format('woff2') }
+:root { --crema: #FFF6EF; --tinta: #1F2433; --verde: #2FAE74; --rojo: #E4513F; --oro: #F5B83D; --azul: #5AA9E6 }
+html, body { margin: 0; width: 2560px; height: 1440px; overflow: hidden; background: #8fd0ff }
+#fondo { position: absolute; inset: 0; width: 2560px; height: 1440px; filter: saturate(1.25) contrast(1.06) }
+/* cartel-local: toldo rayado arriba + panel crema con borde tinta */
+#cartel { position: absolute; left: 50%; top: 720px; transform: translate(-50%, -50%); width: max-content; filter: drop-shadow(0 14px 0 rgba(31,36,51,.9)) drop-shadow(0 26px 30px rgba(0,0,0,.25)) }
+.toldo { height: 66px; border: 8px solid var(--tinta); border-bottom: none; border-radius: 26px 26px 0 0; overflow: hidden; position: relative;
+  background: repeating-linear-gradient(90deg, var(--rojo) 0 62px, var(--crema) 62px 124px) }
+.festones { height: 26px; margin-top: -2px; background:
+  radial-gradient(circle at 31px 0, var(--rojo) 0 29px, transparent 30px) 0 0 / 124px 26px repeat-x,
+  radial-gradient(circle at 93px 0, var(--crema) 0 29px, transparent 30px) 0 0 / 124px 26px repeat-x; position: relative; z-index: 2 }
+.panel { background: var(--crema); border: 8px solid var(--tinta); border-top: none; border-radius: 0 0 30px 30px; margin-top: -30px; padding: 50px 46px 30px; text-align: center }
+.nombre { font: 700 92px/1 Fredoka, sans-serif; color: var(--tinta); letter-spacing: -1px; white-space: nowrap }
+.nombre .you { display: inline-block; background: var(--oro); padding: 2px 22px 10px; border-radius: 26px; border: 7px solid var(--tinta); box-shadow: 0 8px 0 var(--tinta); transform: rotate(-3deg); margin-right: 6px }
+.lema { font: 800 40px/1.2 Nunito, sans-serif; color: var(--tinta); margin-top: 20px; white-space: nowrap }
+.lema b { font-weight: 900; color: var(--verde) }
+.pill { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; font: 900 30px/1 Nunito, sans-serif; color: #fff; background: var(--tinta); padding: 12px 28px 14px 18px; border-radius: 40px; letter-spacing: .5px }
+.pill svg { width: 34px; height: 34px }
+#guias { position: absolute; inset: 0; pointer-events: none; display: none }
+</style></head>
+<body>
+<img id="fondo" alt="">
+<div id="cartel">
+  <svg id="toldo" height="96" style="display:block"></svg>
+  <div class="panel">
+    <div class="nombre"><span class="you">You</span> Open a Business</div>
+    <div class="lema">You open it. We show you <b>every dollar.</b></div>
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>New episodes every week</div>
+  </div>
+</div>
+<svg id="guias" width="2560" height="1440">
+  <rect x="507" y="508" width="1546" height="423" fill="none" stroke="#ff00aa" stroke-width="6" stroke-dasharray="20 12"/>
+  <rect x="0" y="508" width="2560" height="423" fill="none" stroke="#00e0ff" stroke-width="4" stroke-dasharray="10 10"/>
+  <text x="520" y="500" font-family="Nunito" font-weight="900" font-size="34" fill="#ff00aa">safe area 1546×423 (all devices)</text>
+  <text x="20" y="964" font-family="Nunito" font-weight="900" font-size="34" fill="#00e0ff">desktop 2560×423</text>
+</svg>
+<script>
+window.listo = false;
+window.armar = async d => { const img = document.getElementById('fondo'); img.src = d.fondo; await img.decode().catch(() => {});
+  if (d.guias) document.getElementById('guias').style.display = 'block'; await document.fonts.ready;
+  // el cartel tiene que entrar en la zona segura (423 px de alto): se escala si hace falta
+  // toldo rayado con festones (SVG al ancho del panel)
+  const c = document.getElementById('cartel'), W = c.querySelector('.panel').offsetWidth, n = Math.round(W / 70), sw = W / n, T = document.getElementById('toldo');
+  T.setAttribute('width', W); T.setAttribute('viewBox', `0 0 ${W} 96`); let g = '';
+  for (let i = 0; i < n; i++) { const x = i * sw, col = i % 2 ? '#FFF6EF' : '#E4513F';
+    g += `<path d="M${x},8 h${sw} v56 a${sw / 2},${sw / 2.6} 0 0 1 ${-sw},0 z" fill="${col}"/>` }
+  T.innerHTML = `<defs><clipPath id="cl"><rect x="4" y="4" width="${W - 8}" height="92" rx="26"/></clipPath></defs>
+    <rect x="4" y="4" width="${W - 8}" height="64" rx="26" fill="#FFF6EF"/><g clip-path="url(#cl)">${g}</g>
+    <path d="M4,64 V30 a26,26 0 0 1 26,-26 H${W - 30} a26,26 0 0 1 26,26 V64" fill="none" stroke="#1F2433" stroke-width="8"/>
+    ${Array.from({length: n}, (_, i) => `<path d="M${i * sw},64 a${sw / 2},${sw / 2.6} 0 0 0 ${sw},0" fill="none" stroke="#1F2433" stroke-width="6"/>`).join('')}`;
+  const r = c.getBoundingClientRect(), k = Math.min(d.escala ?? .86, 400 / r.height, 1500 / r.width);
+  c.style.transform = `translate(-50%, -50%) scale(${k})`; window.listo = true };
+</script></body></html>

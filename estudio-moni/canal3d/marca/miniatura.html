@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Miniatura</title>
+<!-- Plantilla de miniatura 1280×720 de "You Open a Business". La arma marca/miniatura.js con window.armar(datos). -->
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../lib/fonts/fredoka-latin-700-normal.woff2) format('woff2') }
+@font-face { font-family: Fredoka; font-weight: 600; src: url(../lib/fonts/fredoka-latin-600-normal.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 900; src: url(../lib/fonts/nunito-latin-900-normal.woff2) format('woff2') }
+:root { --crema: #FFF6EF; --tinta: #1F2433; --verde: #2FAE74; --rojo: #E4513F; --oro: #F5B83D; --azul: #5AA9E6 }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--tinta) }
+#lienzo { position: relative; width: 1280px; height: 720px; overflow: hidden }
+#fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.35) contrast(1.1) brightness(1.02) }
+/* viñeta: oscurece el lado del texto y los bordes para que el número "salte" */
+#vineta { position: absolute; inset: 0; pointer-events: none }
+.bloque { position: absolute; top: 34px; display: flex; flex-direction: column; gap: 4px }
+.bloque.izq { left: 40px; align-items: flex-start } .bloque.der { right: 40px; align-items: flex-end }
+.num { font: 700 200px/0.9 Fredoka, sans-serif; letter-spacing: -2px; white-space: nowrap; transform-origin: left center;
+  -webkit-text-stroke: 26px var(--tinta); paint-order: stroke fill; filter: drop-shadow(0 10px 0 var(--tinta)) drop-shadow(0 14px 18px rgba(0,0,0,.45)) }
+.num span { background: linear-gradient(180deg, #FFF1A8 0%, #FFD24D 38%, #F5B83D 62%, #E58E12 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+/* text-stroke + background-clip: el trazo va en una capa de atrás (data-t) */
+.num { position: relative } .num::before { content: attr(data-t); position: absolute; left: 0; top: 0; color: var(--tinta); -webkit-text-stroke: 26px var(--tinta); z-index: -1 }
+.num { -webkit-text-stroke: 0 } .num span { -webkit-text-stroke: 0 }
+.num.rojo span { background: linear-gradient(180deg, #FF8A78 0%, #F2553F 55%, #C7321F 100%); -webkit-background-clip: text; background-clip: text }
+.num.verde span { background: linear-gradient(180deg, #A9F0C6 0%, #43C987 50%, #1F9A5E 100%); -webkit-background-clip: text; background-clip: text }
+.num.blanco span { background: linear-gradient(180deg, #FFFFFF 0%, #FFF6EF 70%, #E9DCCF 100%); -webkit-background-clip: text; background-clip: text }
+.pal { font: 900 78px/1 Nunito, sans-serif; color: #fff; letter-spacing: 1px; text-transform: uppercase; position: relative; white-space: nowrap;
+  filter: drop-shadow(0 6px 0 var(--tinta)) }
+.pal::before { content: attr(data-t); position: absolute; left: 0; top: 0; -webkit-text-stroke: 18px var(--tinta); color: var(--tinta); z-index: -1 }
+.pal.chip { background: var(--rojo); padding: 6px 26px 12px; border-radius: 22px; border: 7px solid var(--tinta); box-shadow: 0 8px 0 var(--tinta) }
+.pal.chip::before { display: none }
+.sobre { font: 900 64px/1 Nunito, sans-serif; color: #fff; text-transform: uppercase; background: var(--rojo); padding: 4px 22px 10px; border-radius: 18px;
+  border: 6px solid var(--tinta); box-shadow: 0 7px 0 var(--tinta); transform: rotate(-4deg); margin-left: 8px; margin-bottom: 10px }
+#flecha, #sello { position: absolute; pointer-events: none }
+.sello { font: 900 62px/1 Nunito, sans-serif; color: var(--rojo); text-transform: uppercase; letter-spacing: 4px; padding: 10px 26px 14px;
+  border: 9px solid var(--rojo); border-radius: 16px; background: rgba(255,246,239,.92); box-shadow: 0 0 0 7px var(--tinta), 0 10px 0 7px var(--tinta) }
+.sello.oro { color: var(--tinta); border-color: var(--oro); background: var(--oro) }
+#guias { position: absolute; inset: 0; display: none; pointer-events: none }
+</style></head>
+<body><div id="lienzo">
+  <img id="fondo" alt="">
+  <svg id="vineta" width="1280" height="720"></svg>
+  <div id="bloque" class="bloque izq"></div>
+  <svg id="flecha" width="1280" height="720" style="left:0;top:0"></svg>
+  <div id="sello"></div>
+</div>
+<script>
+// datos: {fondo, numero, color, sobre, palabras, palabrasChip, lado, numTam, numMaxW, rot, flecha:{x,y,rot,largo,curva}, sello:{texto,x,y,rot,color}, vineta}
+window.listo = false;
+window.armar = async (d) => {
+  const $ = id => document.getElementById(id);
+  const img = $('fondo'); if (d.fondo) { img.src = d.fondo; await img.decode().catch(() => {}) }
+  const lado = d.lado || 'izq', B = $('bloque'); B.className = 'bloque ' + lado;
+  if (d.bloqueTop != null) B.style.top = d.bloqueTop + 'px';
+  // viñeta: degradé oscuro del lado del texto + bordes
+  const v = d.vineta ?? .55, gx = lado === 'izq' ? ['0%', '100%'] : ['100%', '0%'];
+  $('vineta').innerHTML = `<defs><linearGradient id="g" x1="${gx[0]}" x2="${gx[1]}" y1="0" y2="0"><stop offset="0" stop-color="#1F2433" stop-opacity="${v}"/><stop offset=".55" stop-color="#1F2433" stop-opacity="0"/></linearGradient>
+    <radialGradient id="r" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs>
+    <rect width="1280" height="720" fill="url(#g)"/><rect width="1280" height="720" fill="url(#r)"/>`;
+  let html = '';
+  if (d.sobre) html += `<div class="sobre">${d.sobre}</div>`;
+  if (d.numero) html += `<div class="num ${d.color || 'oro'}" data-t="${d.numero}"><span>${d.numero}</span></div>`;
+  if (d.palabras) html += `<div class="pal ${d.palabrasChip ? 'chip' : ''}" data-t="${d.palabras}">${d.palabras}</div>`;
+  B.innerHTML = html; await document.fonts.ready;
+  // el número se ajusta a un ancho máximo y lleva una leve rotación
+  const n = B.querySelector('.num'); if (n) { if (d.numTam) n.style.fontSize = d.numTam + 'px';
+    const maxW = d.numMaxW || 700, w = n.getBoundingClientRect().width; const k = Math.min(1, maxW / w);
+    n.style.transform = `rotate(${d.rot ?? -4}deg) scale(${k})`; n.style.marginBottom = `${-(1 - k) * n.offsetHeight}px`; n.style.transformOrigin = lado === 'izq' ? 'left top' : 'right top' }
+  const p = B.querySelector('.pal'); if (p) p.style.transform = `rotate(${d.rotPal ?? -4}deg)`;
+  // flecha roja curva con borde tinta: sale de (x,y), apunta hacia rot (grados, 0 = derecha), largo px
+  if (d.flecha) { const f = d.flecha, L = f.largo || 160, c = f.curva ?? .35;
+    const path = `M0,0 Q${L * .5},${-L * c} ${L},0`;
+    $('flecha').innerHTML = `<g transform="translate(${f.x},${f.y}) rotate(${f.rot || 0})">
+      <path d="${path}" fill="none" stroke="#1F2433" stroke-width="44" stroke-linecap="round"/>
+      <polygon points="${L + 30},6 ${L - 28},-40 ${L - 16},44" fill="#1F2433" stroke="#1F2433" stroke-width="22" stroke-linejoin="round"/>
+      <path d="${path}" fill="none" stroke="#E4513F" stroke-width="24" stroke-linecap="round"/>
+      <polygon points="${L + 30},6 ${L - 28},-40 ${L - 16},44" fill="#E4513F" stroke="#E4513F" stroke-width="4" stroke-linejoin="round"/></g>` }
+  if (d.sello) { const s = d.sello, el = $('sello'); el.innerHTML = `<div class="sello ${s.color === 'oro' ? 'oro' : ''}">${s.texto}</div>`;
+    el.style.left = s.x + 'px'; el.style.top = s.y + 'px'; el.style.transform = `rotate(${s.rot ?? -8}deg)` }
+  window.listo = true };
+</script></body></html>

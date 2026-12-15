@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Comparación</title>
+<!-- Hoja de comparación: nuestras miniaturas al tamaño del feed (168×94) y grandes, al lado de la hoja de la competencia. -->
+<style>
+@font-face { font-family: Nunito; font-weight: 900; src: url(../lib/fonts/nunito-latin-900-normal.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 700; src: url(../lib/fonts/nunito-latin-700-normal.woff2) format('woff2') }
+html, body { margin: 0; width: 1400px; height: 900px; background: #0f0f0f; color: #f1f1f1; font: 700 15px Nunito, sans-serif; overflow: hidden }
+.col { position: absolute; top: 0; bottom: 0 }
+#izq { left: 0; width: 560px; padding: 24px; box-sizing: border-box }
+#der { left: 560px; right: 0; padding: 24px 24px 24px 0; box-sizing: border-box }
+h2 { font: 900 20px Nunito; margin: 0 0 14px; letter-spacing: .5px }
+h2 small { font: 700 13px Nunito; color: #aaa; margin-left: 8px }
+.feed { display: grid; grid-template-columns: repeat(3, 168px); gap: 12px 10px }
+.feed img { width: 168px; height: 94px; border-radius: 6px; display: block; object-fit: cover }
+.feed .t { font: 700 11px/1.25 Nunito; color: #ddd; margin-top: 5px; height: 28px; overflow: hidden }
+.feed .mia { outline: 3px solid #F5B83D; outline-offset: 2px }
+.grandes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px }
+.grandes img { width: 100%; border-radius: 8px; display: block }
+#refs { width: 100%; height: 820px; object-fit: contain; object-position: left top; border-radius: 8px }
+</style></head>
+<body>
+<div class="col" id="izq">
+  <h2>Feed a 168×94 <small>(dorado = nuestras)</small></h2>
+  <div class="feed" id="feed"></div>
+  <h2 style="margin-top:22px">A / B a 1280×720 (reducidas)</h2>
+  <div class="grandes" id="grandes"></div>
+</div>
+<div class="col" id="der"><h2>Competencia <small>(hoja de referencia)</small></h2><img id="refs" alt=""></div>
+<script>
+window.listo = false;
+// d = {mias: ['ep01_mini_A.png', ...], refs: 'ref/refs.jpg', titulos: [...]}
+window.armar = async d => {
+  const feed = document.getElementById('feed'), gr = document.getElementById('grandes'), R = document.getElementById('refs');
+  const tit = d.titulos || [];
+  // feed simulado: las nuestras mezcladas con recortes de la competencia a la misma escala
+  const celdas = [];
+  d.mias.forEach((m, i) => celdas.push({src: m, mia: true, t: tit[i] || 'POV: You Open an Ice Cream Shop With $60,000'}));
+  if (d.refs) { // recortes de la hoja de referencia (celdas de 454×255 aprox. en una hoja de 1817 px de ancho)
+    const img = new Image(); img.src = d.refs; await img.decode(); const sx = img.naturalWidth / 1817, cw = 454 * sx, ch = 255 * sx;
+    const pos = [[0, 0], [0, 255], [0, 768], [0, 1023], [0, 1278], [0, 1533], [0, 1788], [908, 1023], [1362, 0], [454, 768]];
+    for (const [x, y] of pos) { const c = document.createElement('canvas'); c.width = 336; c.height = 188; const g = c.getContext('2d');
+      g.drawImage(img, x * sx, y * sx, cw, ch * .995, 0, 0, 336, 188); celdas.push({src: c.toDataURL('image/jpeg', .9), mia: false, t: 'Competitor'}) }
+    R.src = d.refs }
+  // orden: mezclar para ver cómo compiten en un feed
+  const orden = [celdas[2], celdas[0], celdas[3], celdas[4], celdas[5], celdas[1], ...celdas.slice(6)].filter(Boolean).slice(0, 12);
+  feed.innerHTML = orden.map(c => `<div><img class="${c.mia ? 'mia' : ''}" src="${c.src}"><div class="t">${c.t}</div></div>`).join('');
+  gr.innerHTML = d.mias.map(m => `<img src="${m}">`).join('');
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); window.listo = true };
+</script></body></html>

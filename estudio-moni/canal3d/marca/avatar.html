@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Avatar</title>
+<!-- Avatar 800×800 de "You Open a Business". Modos (window.armar({modo})):
+     '3d'     → el render de escenas/marca_avatar.js a sangre (YouTube lo recorta en círculo)
+     'plano'  → versión gráfica plana (SVG): local con toldo, moneda $ y "YOU" (respaldo / favicon / redes)
+     'prueba' → hoja de control: las dos versiones en círculo a 160, 98, 48 y 32 px, sobre fondo claro y oscuro -->
+<style>
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../lib/fonts/fredoka-latin-700-normal.woff2) format('woff2') }
+@font-face { font-family: Nunito; font-weight: 900; src: url(../lib/fonts/nunito-latin-900-normal.woff2) format('woff2') }
+html, body { margin: 0; overflow: hidden; background: #4A9FE3 }
+#fondo { display: block; width: 800px; height: 800px; filter: saturate(1.15) contrast(1.04) }
+#plano { display: none }
+#prueba { display: none; width: 900px; height: 300px; font: 900 14px Nunito }
+#prueba .fila { display: flex; align-items: center; gap: 22px; padding: 0 24px; height: 150px }
+#prueba .claro { background: #fff; color: #0f0f0f } #prueba .oscuro { background: #0f0f0f; color: #f1f1f1 }
+#prueba img { border-radius: 50%; display: block }
+</style></head>
+<body>
+<img id="fondo" alt="">
+<svg id="plano" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="cielo" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#6DB8F0"/><stop offset="1" stop-color="#3C8FD6"/></radialGradient>
+    <clipPath id="toldoClip"><rect x="148" y="300" width="504" height="96" rx="22"/></clipPath>
+  </defs>
+  <rect width="800" height="800" fill="url(#cielo)"/>
+  <!-- piso -->
+  <ellipse cx="400" cy="640" rx="300" ry="64" fill="#1F2433" opacity=".22"/>
+  <!-- local -->
+  <rect x="172" y="330" width="456" height="300" rx="26" fill="#FF8FB0" stroke="#1F2433" stroke-width="16"/>
+  <rect x="150" y="270" width="500" height="54" rx="20" fill="#FFF6EF" stroke="#1F2433" stroke-width="16"/>
+  <!-- vidriera y puerta -->
+  <rect x="210" y="420" width="220" height="150" rx="16" fill="#CDEBFF" stroke="#1F2433" stroke-width="14"/>
+  <path d="M232 470 h176 M232 520 h176" stroke="#9CCBEB" stroke-width="10" stroke-linecap="round"/>
+  <rect x="468" y="420" width="122" height="210" rx="14" fill="#2FC0B0" stroke="#1F2433" stroke-width="14"/>
+  <circle cx="568" cy="530" r="10" fill="#F5B83D" stroke="#1F2433" stroke-width="5"/>
+  <!-- toldo rayado con festones -->
+  <g clip-path="url(#toldoClip)">
+    <rect x="148" y="300" width="504" height="96" fill="#FFF6EF"/>
+    <g fill="#E4513F"><rect x="148" y="300" width="63" height="96"/><rect x="274" y="300" width="63" height="96"/><rect x="400" y="300" width="63" height="96"/><rect x="526" y="300" width="63" height="96"/></g>
+  </g>
+  <path d="M148 360 V322 a22 22 0 0 1 22 -22 H630 a22 22 0 0 1 22 22 V360" fill="none" stroke="#1F2433" stroke-width="16" stroke-linejoin="round"/>
+  <g fill="#FFF6EF" stroke="#1F2433" stroke-width="14">
+    <path d="M148 358 a31.5 26 0 0 0 63 0 z" fill="#E4513F"/><path d="M211 358 a31.5 26 0 0 0 63 0 z"/><path d="M274 358 a31.5 26 0 0 0 63 0 z" fill="#E4513F"/><path d="M337 358 a31.5 26 0 0 0 63 0 z"/>
+    <path d="M400 358 a31.5 26 0 0 0 63 0 z" fill="#E4513F"/><path d="M463 358 a31.5 26 0 0 0 63 0 z"/><path d="M526 358 a31.5 26 0 0 0 63 0 z" fill="#E4513F"/><path d="M589 358 a31.5 26 0 0 0 63 0 z"/>
+  </g>
+  <!-- moneda $ en el techo -->
+  <rect x="386" y="222" width="28" height="56" fill="#1F2433"/>
+  <circle cx="400" cy="160" r="96" fill="#E09A1C" stroke="#1F2433" stroke-width="16"/>
+  <circle cx="400" cy="154" r="76" fill="#F5B83D"/>
+  <text x="400" y="200" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="138" fill="#FFF6EF" stroke="#B8720F" stroke-width="10" paint-order="stroke">$</text>
+</svg>
+<div id="prueba"><div class="fila claro" id="f1"></div><div class="fila oscuro" id="f2"></div></div>
+<script>
+window.listo = false;
+window.armar = async d => {
+  const $ = id => document.getElementById(id); await document.fonts.ready;
+  if (d.modo === '3d') { $('fondo').src = d.fondo; await $('fondo').decode().catch(() => {}) }
+  if (d.modo === 'plano') { $('fondo').style.display = 'none'; $('plano').style.display = 'block' }
+  if (d.modo === 'prueba') { $('fondo').style.display = 'none'; $('prueba').style.display = 'block'; document.body.style.background = '#fff';
+    const fila = src => [160, 98, 48, 32].map(s => `<img src="${src}?v=${Date.now()}" width="${s}" height="${s}">`).join('');
+    for (const f of ['f1', 'f2']) $(f).innerHTML = fila(d.a) + '<span style="width:24px"></span>' + fila(d.b);
+    await Promise.all([...document.images].map(i => i.decode().catch(() => {}))) }
+  window.listo = true };
+</script></body></html>

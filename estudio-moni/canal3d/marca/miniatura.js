@@ -52,25 +52,24 @@ async function miniatura({out, escena, t = 1, render = true, ...datos}) {
   return componer('miniatura.html', datos, {W: 1280, H: 720, out}) }
 
 // Hoja comparativa: nuestras miniaturas a 168×94 junto a la hoja de la competencia
-async function comparacion(mias, {out = path.join(MARCA, 'comparacion.jpg'), refs = path.join(MARCA, 'ref', 'refs.jpg')} = {}) {
-  return componer('comparacion.html', {mias: mias.map(m => path.basename(m) + '?v=' + Date.now()), refs: fs.existsSync(refs) ? 'ref/refs.jpg' : null}, {W: 1400, H: 900, out}) }
+async function comparacion(mias, {out = path.join(MARCA, 'comparacion.jpg'), refs = path.join(MARCA, 'ref', 'refs.jpg'), titulos = []} = {}) {
+  return componer('comparacion.html', {mias: mias.map(m => path.basename(m) + '?v=' + Date.now()), titulos, refs: fs.existsSync(refs) ? 'ref/refs.jpg' : null}, {W: 1400, H: 900, out}) }
 
 // ======== EPISODIOS ========
 const EP = {
-  ep01: [
-    {out: 'ep01_mini_A.png', escena: 'mini_heladeria?toma=A', t: .55, numero: '$60,000', color: 'oro', palabras: 'ALL IN?', lado: 'izq',
-      flecha: {x: 560, y: 330, rot: 25, largo: 150}},
-    {out: 'ep01_mini_B.png', escena: 'mini_heladeria?toma=B', t: 1, sobre: 'ONLY', numero: '5 MONTHS', color: 'oro', lado: 'izq', sello: {texto: 'CLOSED', x: 330, y: 560, rot: -8, color: 'rojo'}},
-  ],
+  ep01: {titulo: 'POV: You Open an Ice Cream Shop With $60,000', variantes: [
+    {out: 'ep01_mini_A.png', escena: 'mini_heladeria?toma=A', t: .5, numero: '$60,000', color: 'oro', palabras: 'WORTH IT?', palabrasChip: true, lado: 'izq'},
+    {out: 'ep01_mini_B.png', escena: 'mini_heladeria?toma=B', t: .2, sobre: 'ONLY', numero: '5 MONTHS', color: 'oro', lado: 'izq', titulo: 'POV: You Open an Ice Cream Shop That Only Earns 5 Months a Year'},
+  ]},
 };
 
-async function episodio(id) { const outs = [];
-  for (const v of EP[id]) outs.push(await miniatura({...v, out: path.join(MARCA, v.out)}));
-  await comparacion(outs); return outs }
+async function episodio(id) { const ep = EP[id], outs = [];
+  for (const {titulo, ...v} of ep.variantes) outs.push(await miniatura({...v, out: path.join(MARCA, v.out)}));
+  await comparacion(outs, {titulos: ep.variantes.map(v => v.titulo || ep.titulo)}); return outs }
 
 // ======== AVATAR Y BANNER ========
 async function avatar() {
-  const base = await render3d('marca_avatar', {W: 1600, H: 1600, t: 1.1, out: path.join(RENDER, 'avatar_3d.png')});
+  const base = await render3d('marca_avatar', {W: 1600, H: 1600, t: .3, out: path.join(RENDER, 'avatar_3d.png')});
   await componer('avatar.html', {fondo: 'render/avatar_3d.png', modo: '3d'}, {W: 800, H: 800, out: path.join(MARCA, 'avatar.png')});
   await componer('avatar.html', {modo: 'plano'}, {W: 800, H: 800, out: path.join(MARCA, 'avatar_flat.png')});
   await componer('avatar.html', {modo: 'prueba', a: 'avatar.png', b: 'avatar_flat.png'}, {W: 900, H: 300, out: path.join(RENDER, 'avatar_prueba.png')}) }
@@ -89,5 +88,6 @@ if (require.main === module) (async () => {
     else if (cmd === 'banner') await banner();
     else if (cmd === 'todo') { await avatar(); await banner(); for (const id of Object.keys(EP)) await episodio(id) }
     else if (EP[cmd]) await episodio(cmd);
+    else if (cmd === 'componer' && EP[r[0]]) { const ep = EP[r[0]]; const outs = []; for (const {titulo, ...v} of ep.variantes) outs.push(await miniatura({...v, render: false, out: path.join(MARCA, v.out)})); await comparacion(outs, {titulos: ep.variantes.map(v => v.titulo || ep.titulo)}) }
     else console.log('uso: node marca/miniatura.js ep01|avatar|banner|todo|3d ...');
   } finally { await cerrar() } })();
