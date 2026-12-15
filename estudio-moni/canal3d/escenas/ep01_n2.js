@@ -319,7 +319,7 @@ export const TOMAS = {
     const [yo, d] = await Promise.all([tu(M, {...m.detras, x: -2.5, ry: v === 'tu' ? Math.PI / 2 - .35 : 0, look: 'helado', tramos: fase === 'muere' ? [[0, 'interact-right'], [p.dur * .45, 'emote-no']] : [[0, 'emote-no']]}),
       extra(M, DANI[0], {...m.detras, x: v === 'tu' ? .6 : -.8, look: DANI[1], tramos: [[0, 'interact-right'], [p.dur * .5, 'idle']]}),
       gente(M, [[-2.4, -.25, Math.PI], [-1.5, -.2, Math.PI + .15], [-.5, .2, Math.PI + .3, 'emote-no'], [.6, .5, Math.PI + .3], [1.6, 1.0, Math.PI + .5], [2.6, 1.5, Math.PI + .6, 'emote-no'],
-        [3.6, 1.9, Math.PI + .7], [-3.2, .7, Math.PI - .3], [-1.9, 1.3, Math.PI], [-.6, 1.6, Math.PI + .2, 'emote-no'], [.8, 2.2, Math.PI + .3], [2.2, 2.6, Math.PI + .5]].filter(([x, z]) => !(cerca && z < 1.4 && x < -.8)), {excl: [DANI[0]]})]);
+        [3.6, 1.9, Math.PI + .7], [-3.2, .7, Math.PI - .3], [-1.9, 1.3, Math.PI], [-.6, 1.6, Math.PI + .2, 'emote-no'], [.8, 2.2, Math.PI + .3], [2.2, 2.6, Math.PI + .5]].filter(([x, z]) => !(cerca && z < 1.4 && x < -.8) && !(v === 'frente' && z > .6 && x < 1.2)), {excl: [DANI[0]]})]);
     caraDibujada(M, yo, fase === 'muere' ? 'wow' : 'shock'); caraDibujada(M, d, 'shock');
     const ev = fase === 'muere' ? p.dur * (p.ev ?? .22) : -1;
     // vitrina: bochas que se derriten, la tira de luz que se apaga, chorreaduras y charquitos
@@ -337,7 +337,7 @@ export const TOMAS = {
       for (const [l, i0] of luces) l.intensity = i0 * f; M.hemi.intensity = h0 * (.55 + .45 * f) });
     humo(K, {x: -3.3, y: .95, z: -1.5, t0: ev >= 0 ? ev : -3, n: 20, alto: 2.6, tam: cerca ? .1 : .17, color: '#555a66', deriva: [-.2, 0, -.6]}); if (v !== 'tu') humo(K, {x: -1.3, y: .95, z: -1.5, t0: ev >= 0 ? ev + .3 : -2, n: 12, alto: 1.8, tam: cerca ? .07 : .12, color: '#6b707c', deriva: [.2, 0, -.6]});
     if (ev >= 0) chispas(K, {x: -2.2, y: .55, z: -.9, t0: ev}), chispas(K, {x: -1.4, y: .5, z: -.9, t0: ev + .25, n: 16});
-    if (v === 'frente') { M.foco.set(-2.2, 1.2, -1.3); return viaje(M, p, [-1.0, 3.4, 4.8], [-1.6, 3.0, 3.6], {mA: [-2.0, 1.1, -1.4], mB: [-2.2, 1.15, -1.5]}) }
+    if (v === 'frente') { M.foco.set(-2.2, 1.2, -1.3); return viaje(M, p, [-1.0, 3.9, 4.6], [-1.8, 3.6, 3.2], {mA: [-2.0, 1.1, -1.4], mB: [-2.2, 1.15, -1.5]}) }
     if (v === 'tu') { M.foco.set(-2.5, 1.45, -2.2); return viaje(M, p, [-.15, 1.7, -1.35], [-.4, 1.66, -1.5], {mA: [-2.5, 1.18, -2.1], mB: [-2.5, 1.2, -2.1]}) }
     if (v === 'clientes') { M.foco.set(.5, 1.2, 1.0); return viaje(M, p, [5.2, 3.3, 3.2], [5.0, 3.4, 2.6], {mA: [-.8, 1.0, .3], mB: [-1.0, 1.1, .2]}) }
     M.foco.set(-2.2, 1.0, -1.3); return viaje(M, p, [-1.5, 1.42, -.15], [-2.0, 1.36, -.25], {mA: [-2.2, 1.0, -1.15], mB: [-2.4, 1.0, -1.15]}) },

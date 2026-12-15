@@ -393,7 +393,7 @@
       "es": "conos"
      },
      "color": "#E4572E",
-     "palabra": "seventy",
+     "palabra": "this one",
      "hasta": "fin"
     }
    ],
@@ -405,7 +405,7 @@
     },
     {
      "s": "drain",
-     "palabra": "seventy",
+     "palabra": "this one",
      "gan": -8
     }
    ]
@@ -493,14 +493,18 @@
     {
      "c": "callout",
      "at": {
-      "x": 1320,
-      "y": 560
+      "x": 1150,
+      "y": 430
      },
-     "dx": 170,
-     "dy": -170,
+     "dx": 230,
+     "dy": -130,
      "icon": "sun",
      "value": 28300,
      "sign": false,
+     "unit": {
+      "en": "no rain",
+      "es": "sin lluvia"
+     },
      "palabra": "twenty-eight",
      "hasta": "fin"
     }
@@ -749,14 +753,14 @@
     {
      "c": "callout",
      "at": {
-      "x": 1300,
-      "y": 480
+      "x": 640,
+      "y": 420
      },
-     "dx": 180,
-     "dy": -150,
+     "dx": -200,
+     "dy": -120,
      "icon": "receipt",
      "value": -150,
-     "palabra": "a hundred and fifty",
+     "palabra": "re-inspection",
      "hasta": "fin"
     }
    ],
@@ -869,7 +873,7 @@
     "p": {
      "fase": "muere",
      "v": "frente",
-     "ev": 1.4
+     "ev": 0.72
     }
    },
    "pausa": 0.6,
@@ -1162,11 +1166,11 @@
     {
      "c": "callout",
      "at": {
-      "x": 1330,
-      "y": 430
+      "x": 1450,
+      "y": 330
      },
-     "dx": 180,
-     "dy": -140,
+     "dx": 150,
+     "dy": -130,
      "icon": "supplies",
      "text": "+8%",
      "color": "#E4572E",
@@ -1192,11 +1196,11 @@
     {
      "c": "callout",
      "at": {
-      "x": 1240,
-      "y": 560
+      "x": 1400,
+      "y": 470
      },
-     "dx": 200,
-     "dy": -180,
+     "dx": 50,
+     "dy": -260,
      "icon": "cone",
      "text": "$0.90 → $0.97",
      "unit": {
@@ -1351,9 +1355,9 @@
      "palabra": "fifteen hundred",
      "hasta": "fin",
      "x": 1440,
-     "y": 330,
+     "y": 290,
      "w": 640,
-     "h": 440,
+     "h": 380,
      "items": [
       {
        "v": -1500,
