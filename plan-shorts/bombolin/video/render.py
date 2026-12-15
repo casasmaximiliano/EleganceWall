@@ -103,6 +103,8 @@ def get_short(sid):
 
 def is_countdown(t):
     t = norm(t)
+    if "cinco" in t or "five" in t:  # la cuenta desde cinco (día 21) no lleva el círculo 3-2-1
+        return False
     return "tres, dos, uno" in t or "three, two, one" in t
 
 
