@@ -40,7 +40,9 @@ const cerca = (M, x, z, r = .12, y = null) => M.S.children.filter(o => Math.hypo
 const conMetodo = (M, k) => { const r = []; M.S.traverse(o => { if (typeof o[k] === 'function' && o !== M.S) r.push(o) }); return r };
 
 // three r160 ignora scene.environmentIntensity (llegó en r163): de noche bajamos el entorno material por material
-function nocturno(M, k = .12) { M.S.traverse(o => { if (!o.material) return; for (const m of [].concat(o.material)) if ('envMapIntensity' in m) m.envMapIntensity = k }) }
+// vestuario fijo del elenco (continuidad EP01)
+const LOOK_DANI = {delantal: P.menta, gorro: 'papel', gorroColor: '#ffffff'};
+const LOOK_RUTH = {panuelo: '#e8505f'};
 // textura con canvas propio (no cacheada)
 function lienzo(K, w, h, f) { return K.tex(w, h, f) }
 function rrect(c, x, y, w, h, r, col) { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = col; c.fill() }
@@ -130,7 +132,7 @@ async function cocina(M, {conTu = true, cara = null} = {}) {
   luz(M, 'interiorNoche', {radio: 6, brillo: .8});
   let yo = null;
   if (conTu) { yo = await tu(M, {x: -.82, y: ySentado(.48), z: 0, ry: Math.PI / 2, look: 'casa', tramos: [[0, 'sit']]}); if (cara) caraDibujada(M, yo, cara) }
-  nocturno(M); return {K, yo} }
+  return {K, yo} }
 
 // mesa de estudio para insertos: tablero de madera y fondo liso
 function estudio(M, {fondo = '#f6d8de', mesa = P.maderaClara, preset = 'interior'} = {}) {
@@ -210,19 +212,19 @@ export const TOMAS = {
     await Promise.all([
       tu(M, {x: 5, y: .15, z: 1.75, h: 1.55, ry: -Math.PI / 2, look: 'casa', tramos: [[0, 'walk'], [tl, 'idle']],
         upd: (t, o) => { const u = u01(t, 0, tl); o.position.x = lerp(5.2, .9, u); o.rotation.y = lerp(-Math.PI / 2, -.9, u01(t, tl - .2, tl + .3)) }}),
-      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, tramos: [[0, 'idle'], [tl + .2, 'emote-yes']]})]);
+      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, look: LOOK_RUTH, tramos: [[0, 'idle'], [tl + .2, 'emote-yes']]})]);
     return {dur, camara: viaje(M, p, [-5, 8.5, 19], [2.6, 1.8, 8.6], [0, 2.2, 0], [.6, 1.25, 1.6], {foco: [.3, 1.2, 1.7]})} },
   // RUTH habla: por encima del hombro de TÚ
   async n1_ruth_vereda(M, p) { const dur = D(p); await calleBase(M, {vacia: true, gente: false}); luz(M, 'lluvia', {radio: 20}); forRent(M); hojas(M, {n: 18, centro: [0, 1.9, .4], area: [16, 2, 1.6]});
     const g = dur / 4;
     const [, ruth] = await Promise.all([tu(M, {x: .9, y: .15, z: 1.6, h: 1.55, ry: -.9, look: 'casa', tramos: [[0, 'idle']]}),
-      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, tramos: [[0, 'interact-right'], [g, 'idle'], [g * 1.6, 'interact-left'], [g * 2.6, 'emote-no'], [g * 3.4, 'emote-yes']]})]);
+      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, look: LOOK_RUTH, tramos: [[0, 'interact-right'], [g, 'idle'], [g * 1.6, 'interact-left'], [g * 2.6, 'emote-no'], [g * 3.4, 'emote-yes']]})]);
     caraDibujada(M, ruth, 'canchera');
     return {dur, camara: viaje(M, p, [2.1, 1.75, 4.1], [1.75, 1.68, 3.5], [-.4, 1.35, 1.7], [-.45, 1.38, 1.7], {foco: [-.5, 1.3, 1.7]})} },
   // primer plano de TÚ en shock: "si el local no paga, pagás vos"
   async n1_garantia(M, p) { await calleBase(M, {vacia: true, gente: false}); luz(M, 'lluvia', {radio: 20}); forRent(M); hojas(M, {n: 18, centro: [0, 1.9, .4], area: [16, 2, 1.6]});
     const [yo] = await Promise.all([tu(M, {x: .9, y: .15, z: 1.6, h: 1.55, ry: -.9, look: 'casa', tramos: [[0, 'idle'], [1.4, 'emote-no']]}),
-      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, tramos: [[0, 'idle']]})]);
+      extra(M, ELENCO.franquicia, {x: -.5, y: .15, z: 1.7, h: 1.6, ry: .9, look: LOOK_RUTH, tramos: [[0, 'idle']]})]);
     caraDibujada(M, yo, 'shock');
     return {dur: D(p), camara: viaje(M, p, [-.85, 1.62, 2.98], [-.5, 1.57, 2.72], [.9, 1.22, 1.6], [.9, 1.25, 1.6], {foco: [.9, 1.4, 1.6]})} },
   // inserto: contrato y la llave que cae sobre la firma (depósito + primer mes)
@@ -323,21 +325,21 @@ export const TOMAS = {
   // entrevista a DANI en una mesa del local
   async n1_dani_entrevista(M, p) { const K = kit(M); await heladeria(M); luz(M, 'interior', {radio: 10});
     const [, dani] = await Promise.all([tu(M, {x: 1.85, y: ySentado(.48), z: 1.2, ry: Math.PI / 2, look: 'casa', tramos: [[0, 'sit']]}),
-      extra(M, ELENCO.empleada, {x: 3.35, y: ySentado(.48), z: 1.2, ry: -Math.PI / 2, tramos: [[0, 'sit']]})]);
+      extra(M, ELENCO.empleada, {x: 3.35, y: ySentado(.48), z: 1.2, ry: -Math.PI / 2, look: LOOK_DANI, tramos: [[0, 'sit']]})]);
     caraDibujada(M, dani, 'feliz'); PR.papel(K, {x: 2.4, y: .781, z: 1.35, ry: .4});
     return {dur: D(p), camara: viaje(M, p, [.9, 1.7, 3.7], [1.4, 1.6, 3.15], [3.0, 1.05, 1.2], [3.1, 1.08, 1.2], {foco: [3.35, 1.1, 1.2]})} },
   // DANI habla: detrás del mostrador, ya armando un cucurucho de barquillo
   async n1_dani_habla(M, p) { const dur = D(p); const K = kit(M); await heladeria(M); luz(M, 'interior', {radio: 10});
     planchaWaffle(K, {x: -3.35, y: .95, z: -1.55, ry: .3});
     const g = dur / 4;
-    const dani = await extra(M, ELENCO.empleada, {x: -3.0, y: .2, z: -2.25, h: 1.5, ry: -1.15, look: {delantal: P.rosa}, tramos: [[0, 'interact-left'], [g, 'emote-yes'], [g * 2, 'interact-right'], [g * 3, 'holding-right']]});
+    const dani = await extra(M, ELENCO.empleada, {x: -3.0, y: .2, z: -2.25, h: 1.5, ry: -1.15, look: LOOK_DANI, tramos: [[0, 'interact-left'], [g, 'emote-yes'], [g * 2, 'interact-right'], [g * 3, 'holding-right']]});
     caraDibujada(M, dani, 'feliz'); enMano(M, dani, gg => PR.cucurucho(K, {parent: gg, s: 1.1, gustos: [P.manteca]}), {y: -.06});
     return {dur, camara: viaje(M, p, [-5.4, 1.95, -1.15], [-5.05, 1.88, -1.45], [-3.0, 1.28, -2.25], [-3.0, 1.3, -2.3], {foco: [-3.0, 1.4, -2.25]})} },
   // el equipo: DANI y el segundo empleado detrás del mostrador; dolly lateral
   async n1_staff(M, p) { await heladeria(M); luz(M, 'interior', {radio: 10});
     const [dani, emp] = await Promise.all([
-      extra(M, ELENCO.empleada, {x: -3.2, y: .2, z: -2.2, h: 1.5, ry: .15, look: {delantal: P.rosa, gorro: 'papel', gorroColor: '#ffffff'}, tramos: [[0, 'idle'], [1.2, 'emote-yes']]}),
-      extra(M, ELENCO.empleado, {x: -1.7, y: .2, z: -2.2, h: 1.55, ry: -.15, look: {delantal: P.rosa, gorro: 'papel', gorroColor: '#ffffff'}, tramos: [[0, 'interact-right'], [2.2, 'idle']]}),
+      extra(M, ELENCO.empleada, {x: -3.2, y: .2, z: -2.2, h: 1.5, ry: .15, look: LOOK_DANI, tramos: [[0, 'idle'], [1.2, 'emote-yes']]}),
+      extra(M, ELENCO.empleado, {x: -1.7, y: .2, z: -2.2, h: 1.55, ry: -.15, look: LOOK_DANI, tramos: [[0, 'interact-right'], [2.2, 'idle']]}),
       tu(M, {x: -.2, y: 0, z: .2, h: 1.55, ry: -2.5, look: 'casa', tramos: [[0, 'idle'], [1.8, 'emote-yes']]})]);
     caraDibujada(M, dani, 'feliz');
     return {dur: D(p), camara: viaje(M, p, [-4.4, 2.35, 2.2], [-1.1, 2.3, 2.5], [-2.7, 1.25, -1.9], [-2.2, 1.25, -1.9], {foco: [-2.4, 1.3, -2]})} },
@@ -354,7 +356,7 @@ export const TOMAS = {
   async n1_dia_apertura(M, p) { const dur = D(p); await heladeria(M); luz(M, 'interiorFrio', {radio: 10});
     const relojes = conMetodo(M, 'hora');
     const [, dani, c1, c2] = await Promise.all([tu(M, {x: -2.6, y: .2, z: -2.2, h: 1.55, ry: .2, look: 'helado', tramos: [[0, 'idle']]}),
-      extra(M, ELENCO.empleada, {x: -.8, y: .2, z: -2.2, h: 1.5, ry: 0, look: {delantal: P.rosa}, tramos: [[0, 'interact-left']]}),
+      extra(M, ELENCO.empleada, {x: -.8, y: .2, z: -2.2, h: 1.5, ry: 0, look: LOOK_DANI, tramos: [[0, 'interact-left']]}),
       extra(M, ELENCO.clientes[2], {x: .4, y: 0, z: -.3, h: 1.5, ry: Math.PI * .95, tramos: [[0, 'idle']]}),
       extra(M, ELENCO.clientes[1], {x: 1.1, y: 0, z: -.2, h: 1.45, ry: Math.PI * 1.05, tramos: [[0, 'idle']]})]);
     const cam = viaje(M, p, [4.6, 2.5, 6.4], [3.3, 2.15, 4.8], [-1.6, 1.3, -1.8], [-1.9, 1.3, -1.9], {foco: [-1.8, 1.2, -2]});
@@ -365,7 +367,7 @@ export const TOMAS = {
     return {dur: D(p), camara: viaje(M, p, [-.3, 1.78, -1.72], [-.62, 1.74, -1.95], [-2.2, 1.3, -2.65], [-2.2, 1.32, -2.7], {foco: [-2.6, 1.5, -2.2]})} },
   // DANI limpia un mostrador que ya está limpio
   async n1_dani_limpia(M, p) { const dur = D(p); const K = kit(M); await heladeria(M); luz(M, 'interiorFrio', {radio: 10});
-    const dani = await extra(M, ELENCO.empleada, {x: 1.45, y: .2, z: -2.0, h: 1.5, ry: 0, look: {delantal: P.rosa}, tramos: [[0, 'interact-left'], [dur * .5, 'interact-right']]});
+    const dani = await extra(M, ELENCO.empleada, {x: 1.45, y: .2, z: -2.0, h: 1.5, ry: 0, look: LOOK_DANI, tramos: [[0, 'interact-left'], [dur * .5, 'interact-right']]});
     enMano(M, dani, g => K.rb(.14, .03, .1, P.cielo, 0, 0, 0, {parent: g, rad: .01}), {lado: 'left'});
     return {dur, camara: viaje(M, p, [2.1, 1.9, .65], [1.75, 1.85, .2], [1.95, 1.3, -2.0], [2.0, 1.32, -2.0], {foco: [1.45, 1.3, -2]})} },
   // time-lapse exterior: de nublado a sol (llega el fin de semana)
@@ -405,7 +407,7 @@ export const TOMAS = {
     const l = new M.THREE.PointLight('#ffd7a0', 7, 4, 1.5); l.position.set(2.6, 2.3, 1.2); M.S.add(l);
     PR.papel(K, {x: 2.35, y: .781, z: 1.25, ry: .3}); PR.boligrafo(K, {x: 2.4, y: .79, z: 1.1}); PR.calculadora(K, {x: 2.55, y: .78, z: 1.45, cifra: '10,000'});
     const yo = await tu(M, {x: 1.85, y: ySentado(.48), z: 1.2, ry: Math.PI / 2, look: 'helado', tramos: [[0, 'sit']]});
-    nocturno(M); return {dur: D(p), camara: viaje(M, p, [5.0, 2.3, 4.6], [4.2, 1.95, 3.6], [2.3, 1.0, 1.1], [2.2, 1.0, 1.2], {foco: [2.1, 1.0, 1.2]})} },
+    return {dur: D(p), camara: viaje(M, p, [5.0, 2.3, 4.6], [4.2, 1.95, 3.6], [2.3, 1.0, 1.1], [2.2, 1.0, 1.2], {foco: [2.1, 1.0, 1.2]})} },
   // inserto cenital: las facturas del mes caen sobre la mesa, una por monto
   async n1_facturas(M, p) { const dur = D(p); const K = estudio(M, {fondo: '#2b3150', mesa: P.madera, preset: 'interiorNoche'});
     const l = new M.THREE.PointLight('#ffd7a0', 6, 4, 1.4); l.position.set(-.1, 1.9, .2); M.S.add(l);
@@ -414,7 +416,7 @@ export const TOMAS = {
     const hojas = fs.map(([ic, m, col, x, z, ry], i) => { const g = K.grupo(x, .752 + i * .002, z, {ry}); K.panel(.3, .4, texFactura(K, ic, m, col), 0, 0, 0, {parent: g, rx: -Math.PI / 2, ei: .25}); g.userData.tc = ts[i] * dur * .95; return g });
     K.tick(t => hojas.forEach(g => { const u = cl((t - g.userData.tc) / .45); g.visible = u > 0; g.position.y = .752 + .9 * (1 - ease(u)); g.rotation.z = (1 - u) * .8 }));
     PR.boligrafo(K, {x: .15, y: .76, z: .1}); PR.taza(K, {x: .2, y: .75, z: -.3, color: P.rosa});
-    nocturno(M); return {dur, camara: orbita(M, p, [.1, 0, .05], .35, 2.3, .3, -.2, [.12, .75, 0], {y1: 2.05, r1: .25})} },
+    return {dur, camara: orbita(M, p, [.1, 0, .05], .35, 2.3, .3, -.2, [.12, .75, 0], {y1: 2.05, r1: .25})} },
   // punto de equilibrio: un tubo que se llena de helado hasta la meta de 85 por día
   async n1_breakeven(M, p) { const dur = D(p); const K = kit(M); await heladeria(M); luz(M, 'interiorNoche', {radio: 10});
     const l = new M.THREE.PointLight('#ffe2b8', 6, 6, 1.4); l.position.set(.6, 2.8, 2.2); M.S.add(l);
@@ -425,7 +427,7 @@ export const TOMAS = {
     K.tick(t => { const nivel = meta * ease(u01(t, dur * .12, dur * .55)) + .04 * Math.sin(t * 5) * u01(t, dur * .55, dur * .6); const hc = Math.max(.001, nivel) / 6;
       capas.forEach((m, i) => { m.scale.y = hc; m.position.y = .12 + hc * (i + .5) }) });
     await tu(M, {x: -.7, y: 0, z: 1.5, h: 1.55, ry: 1.0, look: 'helado', tramos: [[0, 'idle']]});
-    nocturno(M); return {dur, camara: viaje(M, p, [3.6, 2.0, 6.4], [2.1, 1.75, 4.3], [.4, 1.45, 1.0], [.5, 1.5, 1.0], {foco: [.6, 1.5, 1]})} },
+    return {dur, camara: viaje(M, p, [3.6, 2.0, 6.4], [2.1, 1.75, 4.3], [.4, 1.45, 1.0], [.5, 1.5, 1.0], {foco: [.6, 1.5, 1]})} },
   // mayo se termina: los días se tachan en el calendario
   async n1_mayo_cierra(M, p) { const dur = D(p); const K = estudio(M, {fondo: '#ffe9c9', mesa: P.maderaClara});
     const cal = calendarioMes(K, {x: 0, y: 1.6, z: -1.5}); PR.monedas(K, {x: .5, y: .75, z: -.6, n: 9}); PR.pilaBilletes(K, {x: -.55, y: .75, z: -.6, alto: .08, ry: .3}); PR.planta(K, {x: 1.1, y: .75, z: -1.2, tipo: 'suculenta'});
@@ -434,7 +436,7 @@ export const TOMAS = {
   // TÚ y DANI chocan los cucuruchos como un brindis; confeti
   async n1_brindis(M, p) { const dur = D(p); const K = kit(M); await heladeria(M); luz(M, 'interior', {radio: 10});
     const [yo, dani] = await Promise.all([tu(M, {x: 1.5, y: 0, z: .5, h: 1.55, ry: .75, look: 'helado', tramos: [[0, 'holding-right'], [dur * .6, 'emote-yes']]}),
-      extra(M, ELENCO.empleada, {x: 2.4, y: 0, z: .5, h: 1.5, ry: -.75, look: {delantal: P.rosa}, tramos: [[0, 'holding-right'], [dur * .65, 'emote-yes']]})]);
+      extra(M, ELENCO.empleada, {x: 2.4, y: 0, z: .5, h: 1.5, ry: -.75, look: LOOK_DANI, tramos: [[0, 'holding-right'], [dur * .65, 'emote-yes']]})]);
     for (const [o, c] of [[yo, P.rosaFuerte], [dani, P.menta]]) { caraDibujada(M, o, 'feliz'); enMano(M, o, g => PR.cucurucho(K, {parent: g, s: 1.2, gustos: [c]}), {y: -.06}) }
     confeti(K, {centro: [1.95, 2.3, .6], t0: dur * .3, n: 180, radio: 1.6});
     return {dur, camara: viaje(M, p, [1.85, 1.75, 3.6], [1.95, 1.65, 2.95], [1.95, 1.08, .5], [1.95, 1.1, .5], {foco: [1.95, 1.3, .5]})} },

@@ -1,0 +1,1700 @@
+{
+ "secciones": {
+  "4": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "n2_calle_nivel",
+    "p": {
+     "clima": "nubes"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 3,
+      "icon": "percent",
+      "sub": {
+       "en": "HIDDEN COST #1",
+       "es": "COSTO OCULTO #1"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "5": {
+   "musica": "tema_verano",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "n2_calle_nivel",
+    "p": {
+     "clima": "sol"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 4,
+      "icon": "fire",
+      "sub": {
+       "en": "HIDDEN COST #2",
+       "es": "COSTO OCULTO #2"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "6": {
+   "musica": "tema_invierno",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "n2_calle_nivel",
+    "p": {
+     "clima": "otono"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 5,
+      "icon": "scale",
+      "sub": {
+       "en": "THE MATH",
+       "es": "LA CUENTA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s04_l00": {
+   "toma": "n2_extracto_banco",
+   "sub": {
+    "en": "June. Something doesn't add up.",
+    "es": "Junio. Algo no cierra."
+   },
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.25,
+     "gan": -10
+    }
+   ]
+  },
+  "s04_l01": {
+   "toma": {
+    "k": "n2_lector_tarjeta",
+    "p": {
+     "v": "medio"
+    }
+   },
+   "sub": {
+    "en": "8 of 10 pay by card: 2.6% + 10¢ each",
+    "es": "8 de 10 pagan con tarjeta: 2.6% + 10¢ cada una"
+   },
+   "sub_en": 0.1,
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "revela": [
+      {
+       "n": 1,
+       "icon": "percent",
+       "linea": "s04_l01",
+       "palabra": "two point six"
+      }
+     ]
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 560
+     },
+     "dx": 190,
+     "dy": -170,
+     "icon": "percent",
+     "text": "2.6% + 10¢",
+     "palabra": "two point six",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "stinger_costo",
+     "palabra": "two point six",
+     "gan": -4
+    },
+    {
+     "s": "pop",
+     "palabra": "plus ten",
+     "gan": -10
+    }
+   ]
+  },
+  "s04_l02": {
+   "toma": {
+    "k": "n2_lector_tarjeta",
+    "p": {
+     "v": "macro"
+    }
+   },
+   "sub": {
+    "en": "$5 cone → −$0.23 = 4.6% of every sale",
+    "es": "Cono de $5 → −$0.23 = 4.6% de cada venta"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1180,
+      "y": 600
+     },
+     "dx": 200,
+     "dy": -200,
+     "icon": "cone",
+     "text": "−$0.23",
+     "unit": {
+      "en": "/cone",
+      "es": "/cono"
+     },
+     "color": "#E4572E",
+     "palabra": "twenty-three",
+     "hasta": "linea:s04_l03"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1180,
+      "y": 600
+     },
+     "dx": 200,
+     "dy": 30,
+     "icon": "percent",
+     "text": "4.6%",
+     "color": "#E4572E",
+     "palabra": "four point six",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "twenty-three",
+     "gan": -8
+    }
+   ]
+  },
+  "s04_l03": {
+   "toma": "n2_cono_margen",
+   "sub": {
+    "en": "Profit per cone: $4.10 → $3.92",
+    "es": "Ganancia por cono: $4.10 → $3.92"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1300,
+      "y": 520
+     },
+     "dx": 170,
+     "dy": -160,
+     "icon": "cone",
+     "text": "$4.10 → $3.92",
+     "unit": {
+      "en": "/cone",
+      "es": "/cono"
+     },
+     "palabra": "three ninety",
+     "mas": -0.2,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "three ninety",
+     "gan": -9
+    }
+   ]
+  },
+  "s04_l04": {
+   "toma": "n2_fuga_monedas",
+   "sub": {
+    "en": "Card fees in a year: $7,428",
+    "es": "Comisiones de tarjeta en un año: $7,428"
+   },
+   "sub_en": 0.3,
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "seven thousand",
+     "hasta": "linea:s04_l06",
+     "x": 1420,
+     "y": 470,
+     "w": 700,
+     "h": 560,
+     "items": [
+      {
+       "v": -7428,
+       "icon": "percent",
+       "label": {
+        "en": "Card fees",
+        "es": "Comisiones"
+       }
+      },
+      {
+       "v": -7500,
+       "icon": "key",
+       "label": {
+        "en": "3 months rent",
+        "es": "3 meses de alquiler"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.05,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "palabra": "seven thousand",
+     "gan": -6
+    }
+   ]
+  },
+  "s04_l05": {
+   "toma": [
+    {
+     "k": "n2_fuga_monedas",
+     "en": 0
+    },
+    {
+     "k": "n2_buzon",
+     "en": 0.5
+    }
+   ],
+   "sub": {
+    "en": "= 3 months of rent. No invoice.",
+    "es": "= 3 meses de alquiler. Sin factura."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.5,
+     "gan": -12
+    }
+   ]
+  },
+  "s04_l06": {
+   "toma": {
+    "k": "n2_lluvia_calle",
+    "p": {
+     "v": "dolly"
+    }
+   },
+   "sub": {
+    "en": "Last weekend of June: rain",
+    "es": "Último fin de semana de junio: lluvia"
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "it rains",
+     "gan": -6
+    }
+   ]
+  },
+  "s04_l07": {
+   "toma": {
+    "k": "n2_split",
+    "p": {
+     "modo": "lluvia"
+    }
+   },
+   "sub": {
+    "en": "Sunny Saturday 300 cones · rainy 70",
+    "es": "Sábado de sol 300 conos · con lluvia 70"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 480,
+      "y": 640
+     },
+     "dx": 150,
+     "dy": -200,
+     "icon": "sun",
+     "text": "300",
+     "unit": {
+      "en": "cones",
+      "es": "conos"
+     },
+     "color": "#F2A541",
+     "palabra": "three hundred",
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1440,
+      "y": 640
+     },
+     "dx": 150,
+     "dy": -200,
+     "icon": "rain",
+     "text": "70",
+     "unit": {
+      "en": "cones",
+      "es": "conos"
+     },
+     "color": "#E4572E",
+     "palabra": "seventy",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "three hundred",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "seventy",
+     "gan": -8
+    }
+   ]
+  },
+  "s04_l08": {
+   "toma": {
+    "k": "n2_lluvia_calle",
+    "p": {
+     "v": "charco"
+    }
+   },
+   "sub": {
+    "en": "2 days of rain: −460 cones = −$2,300 of sales",
+    "es": "2 días de lluvia: −460 conos = −$2,300 de ventas"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1100,
+      "y": 520
+     },
+     "dx": 220,
+     "dy": -170,
+     "icon": "cone",
+     "text": "−460",
+     "unit": {
+      "en": "cones",
+      "es": "conos"
+     },
+     "color": "#E4572E",
+     "palabra": "four hundred",
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1100,
+      "y": 520
+     },
+     "dx": 220,
+     "dy": 60,
+     "icon": "cash",
+     "value": -2300,
+     "palabra": "twenty-three",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "twenty-three",
+     "gan": -6
+    }
+   ]
+  },
+  "s04_l09": {
+   "toma": "n2_tu_puerta_lluvia",
+   "sub": {
+    "en": "Rent, staff, freezers: still paid",
+    "es": "Alquiler, sueldos, heladeras: igual se pagan"
+   },
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "gan": -14,
+     "hasta": 3.0
+    }
+   ]
+  },
+  "s04_l10": {
+   "toma": "n2_timelapse_sol",
+   "sub": {
+    "en": "June profit: +$10,363",
+    "es": "Ganancia de junio: +$10,363"
+   },
+   "caja": [
+    {
+     "v": 28961,
+     "palabra": "ten thousand three hundred"
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1320,
+      "y": 560
+     },
+     "dx": 170,
+     "dy": -170,
+     "icon": "sun",
+     "value": 28300,
+     "sign": false,
+     "palabra": "twenty-eight",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "ten thousand three hundred",
+     "gan": -6
+    }
+   ]
+  },
+  "s05_l00": {
+   "toma": {
+    "k": "n2_julio_fila_esquina",
+    "p": {
+     "v": "esquina"
+    }
+   },
+   "sub": {
+    "en": "July: 200 cones a day",
+    "es": "Julio: 200 conos por día"
+   },
+   "sub_en": 0.3,
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1300,
+      "y": 520
+     },
+     "dx": 180,
+     "dy": -170,
+     "icon": "cone",
+     "text": "200",
+     "unit": {
+      "en": "/day",
+      "es": "/día"
+     },
+     "palabra": "two hundred",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.15,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.4,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "palabra": "two hundred",
+     "gan": -8
+    }
+   ]
+  },
+  "s05_l01": {
+   "toma": {
+    "k": "n2_dani_agotada",
+    "p": {
+     "v": "medio"
+    }
+   }
+  },
+  "s05_l02": {
+   "toma": {
+    "k": "n2_dani_agotada",
+    "p": {
+     "v": "cu"
+    }
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "DANI",
+      "es": "DANI"
+     },
+     "sub": {
+      "en": "your employee",
+      "es": "tu empleada"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 830
+     },
+     "en": 0.05,
+     "hasta": "fin"
+    }
+   ]
+  },
+  "s05_l03": {
+   "toma": "n2_ayudante",
+   "sub": {
+    "en": "Summer helper: $1,300/month · Jul + Aug",
+    "es": "Ayudante de verano: $1,300/mes · jul + ago"
+   },
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n2_staff",
+     "en": 0.1,
+     "hasta": "fin",
+     "icon": "staff",
+     "no": "0705",
+     "max": 3,
+     "width": 500,
+     "title": {
+      "en": "Summer helper",
+      "es": "Ayudante de verano"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1400,
+       "y": 150,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n2_staff",
+     "icon": "calendar",
+     "label": {
+      "en": "July",
+      "es": "Julio"
+     },
+     "amount": -1300,
+     "palabra": "thirteen hundred"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n2_staff",
+     "icon": "calendar",
+     "label": {
+      "en": "August",
+      "es": "Agosto"
+     },
+     "amount": -1300,
+     "palabra": "for july"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "thirteen hundred",
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "palabra": "for july",
+     "gan": -10
+    }
+   ]
+  },
+  "s05_l04": {
+   "toma": {
+    "k": "n2_inspectora",
+    "p": {
+     "v": "entra"
+    }
+   },
+   "sub": {
+    "en": "Wednesday, 11 a.m. Surprise inspection.",
+    "es": "Miércoles, 11 de la mañana. Inspección sorpresa."
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "palabra": "walks in",
+     "gan": -6
+    },
+    {
+     "s": "golpe_grave",
+     "palabra": "no warning",
+     "gan": -10
+    }
+   ]
+  },
+  "s05_l05": {
+   "toma": [
+    {
+     "k": "n2_inspectora",
+     "en": 0,
+     "p": {
+      "v": "heladera"
+     }
+    },
+    {
+     "k": "n2_inspectora",
+     "en": 0.5,
+     "p": {
+      "v": "lavamanos"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "palabra": "fine",
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "palabra": "full of boxes",
+     "gan": -9
+    }
+   ]
+  },
+  "s05_l06": {
+   "toma": {
+    "k": "n2_inspectora",
+    "p": {
+     "v": "habla"
+    }
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "THE INSPECTOR",
+      "es": "LA INSPECTORA"
+     },
+     "sub": {
+      "en": "health department",
+      "es": "bromatología"
+     },
+     "icon": "check",
+     "at": {
+      "x": 90,
+      "y": 830
+     },
+     "en": 0.05,
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1300,
+      "y": 480
+     },
+     "dx": 180,
+     "dy": -150,
+     "icon": "receipt",
+     "value": -150,
+     "palabra": "a hundred and fifty",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "a hundred and fifty",
+     "gan": -8
+    }
+   ]
+  },
+  "s05_l07": {
+   "toma": {
+    "k": "n2_inspectora",
+    "p": {
+     "v": "sello"
+    }
+   },
+   "sub": {
+    "en": "Re-inspection: −$150",
+    "es": "Re-inspección: −$150"
+   },
+   "caja": [
+    {
+     "v": 28811,
+     "palabra": "a hundred and fifty"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.15,
+     "gan": -6
+    },
+    {
+     "s": "drain",
+     "palabra": "a hundred and fifty",
+     "mas": 0.1,
+     "gan": -8
+    }
+   ]
+  },
+  "s05_l08": {
+   "toma": {
+    "k": "n2_julio_fila_esquina",
+    "p": {
+     "v": "grua"
+    }
+   },
+   "sub": {
+    "en": "July profit: +$12,046 · best month ever",
+    "es": "Ganancia de julio: +$12,046 · el mejor mes"
+   },
+   "caja": [
+    {
+     "v": 41007,
+     "palabra": "twelve thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "twelve thousand",
+     "gan": -6
+    }
+   ]
+  },
+  "s05_l09": {
+   "toma": {
+    "k": "n2_ola_calor",
+    "p": {
+     "v": "termometro"
+    }
+   },
+   "sub": {
+    "en": "August. Heat wave: 98°F",
+    "es": "Agosto. Ola de calor: 37 °C"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l10": {
+   "toma": {
+    "k": "n2_ola_calor",
+    "p": {
+     "v": "fila"
+    }
+   },
+   "sub": {
+    "en": "Saturday, 3 p.m. Busiest hour of the year.",
+    "es": "Sábado, 3 de la tarde. La hora más fuerte del año."
+   },
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.3,
+     "gan": -12,
+     "hasta": 3.2
+    }
+   ]
+  },
+  "s05_l11": {
+   "toma": {
+    "k": "n2_compresor_humo",
+    "p": {
+     "fase": "muere",
+     "v": "frente",
+     "ev": 1.4
+    }
+   },
+   "pausa": 0.6,
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "percent"
+      },
+      {
+       "n": 2,
+       "icon": "fire",
+       "linea": "s05_l11",
+       "palabra": "dies"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "dies",
+     "gan": -4
+    },
+    {
+     "s": "stinger_costo",
+     "palabra": "dies",
+     "gan": -4
+    }
+   ]
+  },
+  "s05_l12": {
+   "toma": [
+    {
+     "k": "n2_compresor_humo",
+     "en": 0,
+     "p": {
+      "fase": "derrite",
+      "v": "tu"
+     }
+    },
+    {
+     "k": "n2_compresor_humo",
+     "en": 0.45,
+     "p": {
+      "fase": "derrite",
+      "v": "clientes"
+     }
+    }
+   ],
+   "sub": {
+    "en": "12 flavors melting · 20 customers",
+    "es": "12 sabores derritiéndose · 20 clientes"
+   }
+  },
+  "s05_l13": {
+   "toma": "n2_tecnico",
+   "sub": {
+    "en": "Emergency repair: −$3,200",
+    "es": "Arreglo de urgencia: −$3,200"
+   },
+   "sub_en": 0.6,
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n2_rep",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "repair",
+     "no": "0817",
+     "max": 3,
+     "width": 520,
+     "title": {
+      "en": "Repair",
+      "es": "Arreglo"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1380,
+       "y": 130,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n2_rep",
+     "icon": "fire",
+     "label": {
+      "en": "Visit + compressor + melted stock",
+      "es": "Visita + compresor + helado tirado"
+     },
+     "amount": -3200,
+     "palabra": "three thousand two hundred"
+    }
+   ],
+   "caja": [
+    {
+     "v": 37807,
+     "palabra": "three thousand two hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "three thousand two hundred",
+     "mas": -0.3,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "palabra": "three thousand two hundred",
+     "gan": -5
+    }
+   ]
+  },
+  "s05_l14": {
+   "toma": [
+    {
+     "k": "L",
+     "en": 0
+    },
+    {
+     "k": "n2_compresor_humo",
+     "en": 0.5,
+     "p": {
+      "fase": "derrite",
+      "v": "vitrina"
+     }
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 520
+     },
+     "dx": 190,
+     "dy": -170,
+     "icon": "piggy",
+     "value": 4000,
+     "palabra": "four thousand",
+     "hasta": 1.8
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 520
+     },
+     "dx": 190,
+     "dy": -170,
+     "icon": "fire",
+     "value": -3200,
+     "palabra": "in august",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "four thousand",
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "palabra": "takes back",
+     "gan": -7
+    }
+   ]
+  },
+  "s05_l15": {
+   "toma": {
+    "k": "n2_ola_calor",
+    "p": {
+     "v": "atardecer"
+    }
+   },
+   "sub": {
+    "en": "August profit: +$7,430",
+    "es": "Ganancia de agosto: +$7,430"
+   },
+   "caja": [
+    {
+     "v": 48437,
+     "palabra": "seven thousand four hundred thirty"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "seven thousand four hundred thirty",
+     "gan": -7
+    }
+   ]
+  },
+  "s05_l16": {
+   "toma": "n2_tu_celebra",
+   "sub": {
+    "en": "Bank: $48,437",
+    "es": "Banco: $48,437"
+   },
+   "sub_en": 0.25,
+   "sfx": [
+    {
+     "s": "monedas",
+     "palabra": "winning",
+     "gan": -10
+    }
+   ]
+  },
+  "s06_l00": {
+   "toma": [
+    {
+     "k": "n2_septiembre_calle",
+     "en": 0
+    },
+    {
+     "k": "n2_septiembre_playa_vacia",
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "September: back to school",
+    "es": "Septiembre: vuelven las clases"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.55,
+     "gan": -12
+    }
+   ]
+  },
+  "s06_l01": {
+   "toma": {
+    "k": "n2_proveedor_camion",
+    "p": {
+     "v": "llega"
+    }
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.1,
+     "gan": -14
+    }
+   ]
+  },
+  "s06_l02": {
+   "toma": {
+    "k": "n2_proveedor_camion",
+    "p": {
+     "v": "habla"
+    }
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "WALT",
+      "es": "WALT"
+     },
+     "sub": {
+      "en": "your supplier",
+      "es": "tu proveedor"
+     },
+     "icon": "truck",
+     "at": {
+      "x": 90,
+      "y": 830
+     },
+     "en": 0.05,
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1330,
+      "y": 430
+     },
+     "dx": 180,
+     "dy": -140,
+     "icon": "supplies",
+     "text": "+8%",
+     "color": "#E4572E",
+     "palabra": "eight percent",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "eight percent",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l03": {
+   "toma": "n2_hoja_precios",
+   "sub": {
+    "en": "Cost per scoop: $0.90 → $0.97",
+    "es": "Costo por bocha: $0.90 → $0.97"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1240,
+      "y": 560
+     },
+     "dx": 200,
+     "dy": -180,
+     "icon": "cone",
+     "text": "$0.90 → $0.97",
+     "unit": {
+      "en": "/scoop",
+      "es": "/bocha"
+     },
+     "color": "#E4572E",
+     "palabra": "becomes",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "seven cents",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l04": {
+   "toma": "n2_cajas_proveedor",
+   "sub": {
+    "en": "Sep → Apr: −$1,373",
+    "es": "Sep → abr: −$1,373"
+   },
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n2_prov",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "supplies",
+     "no": "0901",
+     "max": 2,
+     "width": 520,
+     "title": {
+      "en": "Supplier +8%",
+      "es": "Proveedor +8%"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1380,
+       "y": 150,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n2_prov",
+     "icon": "supplies",
+     "label": {
+      "en": "Sep → Apr",
+      "es": "Sep → abr"
+     },
+     "amount": -1373,
+     "palabra": "one thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "one thousand",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "seventy-three",
+     "gan": -8
+    }
+   ]
+  },
+  "s06_l05": {
+   "toma": [
+    {
+     "k": "n2_yogur_competidor",
+     "en": 0,
+     "p": {
+      "v": "mapa"
+     }
+    },
+    {
+     "k": "n2_yogur_competidor",
+     "en": 0.6,
+     "p": {
+      "v": "fachada"
+     }
+    }
+   ],
+   "sub": {
+    "en": "3 blocks away: frozen yogurt, −50%",
+    "es": "A 3 cuadras: yogur helado, −50%"
+   },
+   "sub_en": 0.2,
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 420
+     },
+     "dx": 200,
+     "dy": -130,
+     "icon": "map",
+     "text": {
+      "en": "3 blocks",
+      "es": "3 cuadras"
+     },
+     "palabra": "three blocks",
+     "hasta": 1.6
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1180,
+      "y": 330
+     },
+     "dx": 220,
+     "dy": -100,
+     "icon": "alert",
+     "text": "−50%",
+     "color": "#E4572E",
+     "palabra": "half price",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "frozen yogurt",
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "palabra": "half price",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l06": {
+   "toma": {
+    "k": "n2_split",
+    "p": {
+     "modo": "yogur"
+    }
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "fifteen hundred",
+     "hasta": "fin",
+     "x": 1440,
+     "y": 330,
+     "w": 640,
+     "h": 440,
+     "items": [
+      {
+       "v": -1500,
+       "icon": "leaf",
+       "label": {
+        "en": "Sep",
+        "es": "Sep"
+       }
+      },
+      {
+       "v": -1500,
+       "icon": "leaf",
+       "label": {
+        "en": "Oct",
+        "es": "Oct"
+       }
+      },
+      {
+       "v": -1000,
+       "icon": "snow",
+       "label": {
+        "en": "Nov",
+        "es": "Nov"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "fifteen hundred",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "in october",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "a thousand",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l07": {
+   "toma": "n2_pasan_de_largo",
+   "sub": {
+    "en": "−$4,000 of sales = −$3,077 of profit",
+    "es": "−$4,000 de ventas = −$3,077 de ganancia"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 480
+     },
+     "dx": 200,
+     "dy": -170,
+     "icon": "cart",
+     "value": -4000,
+     "palabra": "four thousand",
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1250,
+      "y": 480
+     },
+     "dx": 200,
+     "dy": 60,
+     "icon": "cash",
+     "value": -3077,
+     "palabra": "three thousand",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "four thousand",
+     "gan": -8
+    },
+    {
+     "s": "drain",
+     "palabra": "three thousand",
+     "gan": -8
+    }
+   ]
+  },
+  "s06_l08": {
+   "toma": "n2_columnas_caja",
+   "sub": {
+    "en": "September: +$3,461 · bank $51,898 (the peak)",
+    "es": "Septiembre: +$3,461 · banco $51,898 (el pico)"
+   },
+   "sub_en": 0.2,
+   "caja": [
+    {
+     "v": 51898,
+     "palabra": "fifty-one"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "fifty-one",
+     "gan": -8
+    },
+    {
+     "s": "ding",
+     "palabra": "highest",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l09": {
+   "toma": {
+    "k": "n2_octubre_roja",
+    "p": {
+     "v": "interior"
+    }
+   },
+   "sub": {
+    "en": "October: 83 cones/day · break-even: 85",
+    "es": "Octubre: 83 conos/día · equilibrio: 85"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1240,
+      "y": 520
+     },
+     "dx": 190,
+     "dy": -190,
+     "icon": "cone",
+     "text": "83",
+     "unit": {
+      "en": "/day",
+      "es": "/día"
+     },
+     "color": "#E4572E",
+     "palabra": "eighty-three",
+     "hasta": "fin"
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1240,
+      "y": 520
+     },
+     "dx": 190,
+     "dy": 50,
+     "icon": "scale",
+     "text": "85",
+     "unit": {
+      "en": "break-even",
+      "es": "equilibrio"
+     },
+     "palabra": "break-even",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "eighty-three",
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "palabra": "eighty-five",
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l10": {
+   "toma": {
+    "k": "n2_octubre_roja",
+    "p": {
+     "v": "exterior"
+    }
+   },
+   "sub": {
+    "en": "October: −$385. First month in the red.",
+    "es": "Octubre: −$385. Primer mes en rojo."
+   },
+   "sub_en": 0.3,
+   "caja": [
+    {
+     "v": 51513,
+     "palabra": "minus three hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "minus three hundred",
+     "gan": -5
+    }
+   ]
+  },
+  "s06_l11": {
+   "toma": {
+    "k": "n2_calle_nivel",
+    "p": {
+     "clima": "otono"
+    }
+   },
+   "sub": {
+    "en": "The rent doesn't know what season it is.",
+    "es": "El alquiler no sabe en qué estación estamos."
+   },
+   "sub_en": 0.4,
+   "hud": [
+    {
+     "c": "linea",
+     "en": 0,
+     "hasta": "fin",
+     "data": [
+      4098,
+      10363,
+      12046,
+      7430,
+      3461,
+      -385
+     ],
+     "start": 5,
+     "letters": true,
+     "icon": "up",
+     "total": true,
+     "w": 900,
+     "h": 520,
+     "x": 960,
+     "y": 420,
+     "title": {
+      "en": "Monthly profit",
+      "es": "Ganancia por mes"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -12
+    }
+   ]
+  },
+  "s06_l12": {
+   "toma": {
+    "k": "n2_split",
+    "p": {
+     "modo": "estaciones"
+    }
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "thirty thousand",
+     "hasta": "fin",
+     "x": 960,
+     "y": 360,
+     "w": 640,
+     "h": 460,
+     "badge": "−70%",
+     "items": [
+      {
+       "v": 30000,
+       "icon": "sun",
+       "label": {
+        "en": "Best month",
+        "es": "Mejor mes"
+       }
+      },
+      {
+       "v": 9000,
+       "icon": "snow",
+       "label": {
+        "en": "Worst month",
+        "es": "Peor mes"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "thirty thousand",
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "palabra": "sell nine",
+     "gan": -8
+    }
+   ]
+  },
+  "s06_l13": {
+   "toma": {
+    "k": "n2_split",
+    "p": {
+     "modo": "estaciones",
+     "viga": true
+    }
+   },
+   "sub": {
+    "en": "Fixed costs: $10,000 every month",
+    "es": "Costos fijos: $10,000 todos los meses"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 960,
+      "y": 470
+     },
+     "dx": 200,
+     "dy": -170,
+     "icon": "key",
+     "value": -10000,
+     "unit": {
+      "en": "/month",
+      "es": "/mes"
+     },
+     "palabra": "ten thousand",
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "fixed costs",
+     "gan": -6
+    }
+   ]
+  }
+ }
+}

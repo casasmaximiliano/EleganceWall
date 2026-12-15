@@ -130,7 +130,7 @@ for r in tl:
         elif isinstance(h, (int, float)): e['t1'] = e['t0'] + h
         hud.append(e)
     for ev in pl.get('caja', []):
-        cajas.append({'t': round(t_en(r, ev), 3), 'v': ev['v']})
+        cajas.append({'t': round(t_en(r, ev), 3), 'v': ev['v'], **({'reset': True} if ev.get('reset') else {})})
     for ev in pl.get('sfx', []):
         sfx.append({'s': ev['s'], 't': round(t_en(r, ev), 3), 'gan': ev.get('gan', -6), 'hasta': ev.get('hasta')})
 
