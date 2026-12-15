@@ -1,0 +1,1262 @@
+[
+ {
+  "sec": 0,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "You have sixty thousand dollars. Every cent you saved in six years.",
+  "wav": "lineas/s00_l00.wav",
+  "dur": 4.67,
+  "oido": "You have sixty thousand dollars. every cent you saved in six years",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "And there's an empty corner shop for rent, two blocks from the beach.",
+  "wav": "lineas/s00_l01.wav",
+  "dur": 3.197,
+  "oido": "And there's an empty corner shop for rent. two blocks from the beach",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "So you do it. You open an ice cream shop.",
+  "wav": "lineas/s00_l02.wav",
+  "dur": 2.741,
+  "oido": "So you do it. You open an ice cream shop.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "By opening day, forty-five thousand five hundred dollars are gone.",
+  "wav": "lineas/s00_l03.wav",
+  "dur": 3.627,
+  "oido": "My opening day forty-five thousand five hundred dollars are gone",
+  "sim": 0.98
+ },
+ {
+  "sec": 0,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "And that's not the scary part.",
+  "wav": "lineas/s00_l04.wav",
+  "dur": 1.363,
+  "oido": "And that's not the scary part.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Three costs nobody puts in the business plan are coming for you. One of them, every single day.",
+  "wav": "lineas/s00_l05.wav",
+  "dur": 5.6,
+  "oido": "three costs nobody puts in the business plan are coming for you. one of them every single day",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "This is every real dollar of your first year.",
+  "wav": "lineas/s00_l06.wav",
+  "dur": 2.127,
+  "oido": "This is every real dollar of your first year.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "It's a Tuesday night in March. You're at your kitchen table with a spreadsheet open.",
+  "wav": "lineas/s01_l00.wav",
+  "dur": 3.541,
+  "oido": "It's a Tuesday night in March You're at your kitchen table with a spreadsheet open.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Here's why you picked ice cream. A scoop sells for five dollars. It costs you about ninety cents to make.",
+  "wav": "lineas/s01_l01.wav",
+  "dur": 5.56,
+  "oido": "Here's why you picked ice cream. A scoop sells for five dollars. It costs you about ninety cents to make.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "No cooking. No grill. No chef. Just freezers, cones and a line of happy people.",
+  "wav": "lineas/s01_l02.wav",
+  "dur": 5.229,
+  "oido": "no cooking, no grill, no chef zero zero zero zero just freezers cones and a line of happy people",
+  "sim": 0.88
+ },
+ {
+  "sec": 1,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You don't borrow a dollar. No bank, no partner. It's all your money.",
+  "wav": "lineas/s01_l03.wav",
+  "dur": 4.256,
+  "oido": "You don't borrow a dollar. no bank no partner It's all your money.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "The corner gets beach traffic all summer. You walk past it every morning.",
+  "wav": "lineas/s01_l04.wav",
+  "dur": 3.71,
+  "oido": "The corner gets beach traffic all summer. You walk past it every morning.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "You tell yourself you'll earn it back in one good year.",
+  "wav": "lineas/s01_l05.wav",
+  "dur": 2.407,
+  "oido": "you tell yourself you'll earn it back in one good year.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You won't see the three hidden costs until they hit. But I'll number them for you as they arrive.",
+  "wav": "lineas/s01_l06.wav",
+  "dur": 4.509,
+  "oido": "you won't see the three hidden costs until they hit I will number them for you as they arrive.",
+  "sim": 0.97
+ },
+ {
+  "sec": 2,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "It's April. Fifty-five degrees and windy. You meet the landlord on the sidewalk.",
+  "wav": "lineas/s02_l00.wav",
+  "dur": 4.572,
+  "oido": "it's April fifty- You meet the landlord on the sidewalk.",
+  "sim": 0.83
+ },
+ {
+  "sec": 2,
+  "n": 1,
+  "quien": "RUTH",
+  "texto": "Five-year lease. Twenty-five hundred a month. And you sign the personal guarantee. Everyone does.",
+  "wav": "lineas/s02_l01.wav",
+  "dur": 4.839,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 2,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "A personal guarantee means that if the shop can't pay, you pay. With your own savings.",
+  "wav": "lineas/s02_l02.wav",
+  "dur": 4.872,
+  "oido": "a personal guarantee means that if the shop can't pay UP with your own savings",
+  "sim": 0.97
+ },
+ {
+  "sec": 2,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "She wants two months of deposit plus the first month. Seven thousand five hundred dollars.",
+  "wav": "lineas/s02_l03.wav",
+  "dur": 4.395,
+  "oido": "She wants two months of deposit. close to the first month seven thousand five hundred dollars",
+  "sim": 0.96
+ },
+ {
+  "sec": 2,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "The space used to be a phone repair store. There's no sink, no drain, no outlet for a freezer.",
+  "wav": "lineas/s02_l04.wav",
+  "dur": 5.148,
+  "oido": "The space used to be a phone repair store. There is no sink Don no outlet for a freezer",
+  "sim": 0.95
+ },
+ {
+  "sec": 2,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Plumbing and build-out: eighteen thousand dollars. That's the biggest line on the receipt, and you can't even see it once it's done.",
+  "wav": "lineas/s02_l05.wav",
+  "dur": 6.456,
+  "oido": "plumbing and build out eighteen thousand dollars That and you can't even see it once it's done.",
+  "sim": 0.85
+ },
+ {
+  "sec": 2,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You find a used twelve-flavor dipping cabinet for four thousand five hundred. New, it would be eight thousand five hundred.",
+  "wav": "lineas/s02_l06.wav",
+  "dur": 5.883,
+  "oido": "you find a used twelve-flavor Dippin' Dots cabinet for four thousand five hundred no it would be eighty-five hundred",
+  "sim": 0.92
+ },
+ {
+  "sec": 2,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You save four thousand dollars. Remember that number.",
+  "wav": "lineas/s02_l07.wav",
+  "dur": 2.772,
+  "oido": "You say four thousand dollars. Remember that number.",
+  "sim": 0.97
+ },
+ {
+  "sec": 2,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Permits and licenses: two thousand. A point-of-sale system and a card reader: fifteen hundred.",
+  "wav": "lineas/s02_l08.wav",
+  "dur": 4.859,
+  "oido": "permits and licenses two thousand a point of sale system and a card reader fifteen hundred",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "Scoops, blenders and a waffle-cone iron: three thousand. Your first load of ice cream, cones and cups: four thousand.",
+  "wav": "lineas/s02_l09.wav",
+  "dur": 6.802,
+  "oido": "scoops, blenders, and a waffle cone iron. three thousand Your first load of ice cream, cones and cups, four thousand",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "Tables, chairs, and a sign big enough to read from the beach: five thousand.",
+  "wav": "lineas/s02_l10.wav",
+  "dur": 3.722,
+  "oido": "tables chairs and a sign big enough to read from the beach five thousand",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "Forty-five thousand five hundred dollars. You have fourteen thousand five hundred left. That's your safety net.",
+  "wav": "lineas/s02_l11.wav",
+  "dur": 6.081,
+  "oido": "forty-five thousand five hundred dollars You have fourteen thousand five hundred left. That",
+  "sim": 0.91
+ },
+ {
+  "sec": 2,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "Last thing. You need people. You hire Dani, nineteen, who worked two summers at a snack bar.",
+  "wav": "lineas/s02_l12.wav",
+  "dur": 6.154,
+  "oido": "last thing You need people. You hired Danny. nineteen who worked two summers at a snack bar",
+  "sim": 0.98
+ },
+ {
+  "sec": 2,
+  "n": 13,
+  "quien": "DANI",
+  "texto": "I can do every weekend. And I already know how to roll a waffle cone.",
+  "wav": "lineas/s02_l13.wav",
+  "dur": 5.204,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 2,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "You hire her and one more person, at fifteen dollars an hour. Four hundred hours a month between the two of them.",
+  "wav": "lineas/s02_l14.wav",
+  "dur": 5.828,
+  "oido": "You hire her and one more person at fifteen dollars an hour. four hundred hours a month between the two of them",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "On the first of May, you flip the sign.",
+  "wav": "lineas/s02_l15.wav",
+  "dur": 2.035,
+  "oido": "on the first of May flipped the",
+  "sim": 0.82
+ },
+ {
+  "sec": 3,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Opening day is sixty-one degrees and cloudy. You sell thirty-eight cones. All day.",
+  "wav": "lineas/s03_l00.wav",
+  "dur": 5.914,
+  "oido": "Opening day is sixty-one degrees and cloudy. South Dakota Co- all day",
+  "sim": 0.83
+ },
+ {
+  "sec": 3,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "You do the math in your head. Thirty-eight cones is a hundred and ninety dollars. Just keeping the doors open costs you three hundred thirty-three dollars a day.",
+  "wav": "lineas/s03_l01.wav",
+  "dur": 7.796,
+  "oido": "You do the math in your head. thirty- just keeping the doors open costs you three hundred thirty three dollars a day",
+  "sim": 0.84
+ },
+ {
+  "sec": 3,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Then the weekend comes, and the sun comes with it.",
+  "wav": "lineas/s03_l02.wav",
+  "dur": 2.044,
+  "oido": "Then the weekend comes and the sun comes with it.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "By the end of May, you're averaging a hundred and twenty cones a day.",
+  "wav": "lineas/s03_l03.wav",
+  "dur": 4.823,
+  "oido": "by the every cone is five dollars",
+  "sim": 0.44
+ },
+ {
+  "sec": 3,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Every cone is five dollars. Ice cream, cone and napkin cost you ninety cents.",
+  "wav": "lineas/s03_l04.wav",
+  "dur": 2.814,
+  "oido": "ice cream cone and napkin cost you ninety cents",
+  "sim": 0.78
+ },
+ {
+  "sec": 3,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "That looks like four dollars and ten cents of profit on every single one.",
+  "wav": "lineas/s03_l05.wav",
+  "dur": 3.148,
+  "oido": "That looks like four dollars and ten cents of profit on every single one.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "But the shop has bills before it sells anything.",
+  "wav": "lineas/s03_l06.wav",
+  "dur": 2.171,
+  "oido": "at the shop has bills before it sells anything.",
+  "sim": 0.97
+ },
+ {
+  "sec": 3,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Rent: two thousand five hundred. Staff: six thousand. Electricity for the freezers: nine hundred. Insurance and everything else: six hundred.",
+  "wav": "lineas/s03_l07.wav",
+  "dur": 7.64,
+  "oido": "rent twenty-five hundred Staff six thousand Electricity for the freezers, nine hundred. insurance and everything else six hundred",
+  "sim": 0.95
+ },
+ {
+  "sec": 3,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Ten thousand dollars a month before the first scoop. To cover it, you need about eighty-five cones every day. Every month. Including the cold ones.",
+  "wav": "lineas/s03_l08.wav",
+  "dur": 8.171,
+  "oido": "ten thousand dollars a month before the first scoop To cover it, you need about eighty-five cones every day. every month including the cold ones",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "May ends. You made four thousand and ninety-eight dollars.",
+  "wav": "lineas/s03_l09.wav",
+  "dur": 2.908,
+  "oido": "May you made four thousand and ninety eight",
+  "sim": 0.87
+ },
+ {
+  "sec": 3,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "You did it. You're a business owner.",
+  "wav": "lineas/s03_l10.wav",
+  "dur": 1.881,
+  "oido": "zero hundred You're a business owner.",
+  "sim": 0.79
+ },
+ {
+  "sec": 4,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "June. You open your bank statement and something doesn't add up.",
+  "wav": "lineas/s04_l00.wav",
+  "dur": 3.428,
+  "oido": "June You open your bank statement and something doesn't add up.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Eight out of ten customers pay with a card. And every tap costs you two point six percent, plus ten cents.",
+  "wav": "lineas/s04_l01.wav",
+  "dur": 5.395,
+  "oido": "eight out and every tap costs you two point six percent plus ten cents",
+  "sim": 0.81
+ },
+ {
+  "sec": 4,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "On a five-dollar cone, that's twenty-three cents. Four point six percent of every sale, gone before you touch it.",
+  "wav": "lineas/s04_l02.wav",
+  "dur": 5.65,
+  "oido": "on a five dollar cone that's twenty three cents four point six percent of every sale gone before",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Your four dollars and ten cents of profit per cone is really three ninety-two.",
+  "wav": "lineas/s04_l03.wav",
+  "dur": 3.489,
+  "oido": "four dollars and ten cents of profit per cone is really three ninety two",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "It sounds tiny. Over the whole year it adds up to seven thousand four hundred twenty-eight dollars.",
+  "wav": "lineas/s04_l04.wav",
+  "dur": 5.077,
+  "oido": "It sounds over the whole year it adds up to seven thousand four hundred twenty eight dollars",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "That's three months of rent, paid to the card company. Nobody sends you an invoice for it. It just never arrives.",
+  "wav": "lineas/s04_l05.wav",
+  "dur": 6.202,
+  "oido": "three months of rent paid to the Ford company Nobody sends you an invoice for it. It just",
+  "sim": 0.88
+ },
+ {
+  "sec": 4,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Then the last weekend of June, it rains. Saturday and Sunday. Nonstop.",
+  "wav": "lineas/s04_l06.wav",
+  "dur": 4.184,
+  "oido": "then the last weekend of June it rains. Saturday and nonstop",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "A sunny Saturday is three hundred cones. This one is seventy.",
+  "wav": "lineas/s04_l07.wav",
+  "dur": 3.141,
+  "oido": "A sunny Saturday is three hundred counts. This one is seventy.",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Two days of rain take four hundred sixty cones away. Twenty-three hundred dollars of sales that never happen.",
+  "wav": "lineas/s04_l08.wav",
+  "dur": 5.208,
+  "oido": "Two days of rain take four hundred sixty cones away. twenty three hundred dollars of sales that never happened",
+  "sim": 0.99
+ },
+ {
+  "sec": 4,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "And the rent, the staff, the freezers, they all still get paid.",
+  "wav": "lineas/s04_l09.wav",
+  "dur": 3.092,
+  "oido": "and the rent the staff, the freezers They also get paid.",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "June still ends at ten thousand three hundred sixty-three dollars of profit. Without the rain, June would have sold twenty-eight thousand three hundred.",
+  "wav": "lineas/s04_l10.wav",
+  "dur": 6.538,
+  "oido": "June still ends at ten thousand three hundred sixty three dollars of profit. without the rain tune would have sold twenty eight thousand three hundred",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "July. This is the month you dreamed about. Two hundred cones a day.",
+  "wav": "lineas/s05_l00.wav",
+  "dur": 5.228,
+  "oido": "July This is the month you dreamed about. two hundred cones a day",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "The line wraps around the corner and Dani hasn't sat down since noon.",
+  "wav": "lineas/s05_l01.wav",
+  "dur": 3.544,
+  "oido": "the line wraps around the corner and Danny hasn't sat down since noon.",
+  "sim": 0.98
+ },
+ {
+  "sec": 5,
+  "n": 2,
+  "quien": "DANI",
+  "texto": "We need another person. I'm not joking. I scooped through my lunch.",
+  "wav": "lineas/s05_l02.wav",
+  "dur": 4.126,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 5,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "So you hire a summer helper. Twenty hours a week, thirteen hundred dollars a month, for July and August.",
+  "wav": "lineas/s05_l03.wav",
+  "dur": 5.101,
+  "oido": "So you hire a summer helper. twenty hours a week thirteen hundred dollars a month for July",
+  "sim": 0.94
+ },
+ {
+  "sec": 5,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "On a Wednesday at eleven in the morning, the health inspector walks in. No warning. There never is.",
+  "wav": "lineas/s05_l04.wav",
+  "dur": 5.13,
+  "oido": "on a Wednesday at eleven in the morning the health inspector walks in no warning There never is.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "She checks the freezer temperatures. Fine. She checks the hand sink. It's full of boxes of cones.",
+  "wav": "lineas/s05_l05.wav",
+  "dur": 5.883,
+  "oido": "She checked the freezer temperatures. Fine She checks the hand sink. It's full of boxes of cones.",
+  "sim": 0.98
+ },
+ {
+  "sec": 5,
+  "n": 6,
+  "quien": "LA INSPECTORA",
+  "texto": "The hand sink is for hands. I'll be back in ten days. The re-inspection is a hundred and fifty.",
+  "wav": "lineas/s05_l06.wav",
+  "dur": 6.368,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 5,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "A hundred and fifty dollars, for a stack of boxes in the wrong place.",
+  "wav": "lineas/s05_l07.wav",
+  "dur": 3.075,
+  "oido": "one hundred and fifty dollars for a stack of boxes in the wrong place.",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "July still ends at twelve thousand and forty-six dollars of profit. Your best month ever.",
+  "wav": "lineas/s05_l08.wav",
+  "dur": 3.868,
+  "oido": "Joy Lawry owns twelve thousand at forty six dollars of profit. your best month ever.",
+  "sim": 0.85
+ },
+ {
+  "sec": 5,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "August. Heat wave. Ninety-eight degrees outside.",
+  "wav": "lineas/s05_l09.wav",
+  "dur": 3.4,
+  "oido": "August heat wave ninety eight degrees outside",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "It's Saturday, three in the afternoon. The busiest hour of the busiest day of the year.",
+  "wav": "lineas/s05_l10.wav",
+  "dur": 4.285,
+  "oido": "It's Saturday. three in the afternoon the busiest hour of the busiest day of the year",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "And the compressor in your used dipping cabinet dies.",
+  "wav": "lineas/s05_l11.wav",
+  "dur": 2.356,
+  "oido": "in the compressor and your used dipping cabinet dies.",
+  "sim": 0.94
+ },
+ {
+  "sec": 5,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "Twelve flavors start to melt in front of twenty customers.",
+  "wav": "lineas/s05_l12.wav",
+  "dur": 2.385,
+  "oido": "twelve flavors start to melt in front of twenty customers",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "The emergency visit on a weekend, the new compressor and the ice cream you throw away: three thousand two hundred dollars.",
+  "wav": "lineas/s05_l13.wav",
+  "dur": 5.968,
+  "oido": "the emergency visit on a weekend the new compressor and the ice cream you throw away three thousand",
+  "sim": 0.91
+ },
+ {
+  "sec": 5,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "In April, the used cabinet saved you four thousand dollars. In August, it takes back most of it in one afternoon.",
+  "wav": "lineas/s05_l14.wav",
+  "dur": 5.42,
+  "oido": "In April, the used cabinet saved you forty-four thousand dollars. in August it takes back most of it in one afternoon.",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "You still make seven thousand four hundred thirty dollars in August. Summer forgives a lot.",
+  "wav": "lineas/s05_l15.wav",
+  "dur": 4.209,
+  "oido": "You still make seven thousand four hundred thirty dollars an August. summer forgets a lot",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 16,
+  "quien": "NARRADOR",
+  "texto": "Your bank account says forty-eight thousand four hundred thirty-seven. It feels like you're winning.",
+  "wav": "lineas/s05_l16.wav",
+  "dur": 4.589,
+  "oido": "your bank account says forty-eight thousand four hundred thirty-seven. It feels like you're winning",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "September. The kids go back to school. The beach empties out on weekdays.",
+  "wav": "lineas/s06_l00.wav",
+  "dur": 4.24,
+  "oido": "September kids back to school The beach empties out on weekdays.",
+  "sim": 0.95
+ },
+ {
+  "sec": 6,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "And your supplier hands you a new price sheet with the delivery.",
+  "wav": "lineas/s06_l01.wav",
+  "dur": 2.242,
+  "oido": "If your supplier hands you a new price sheet with a delivery",
+  "sim": 0.93
+ },
+ {
+  "sec": 6,
+  "n": 2,
+  "quien": "WALT",
+  "texto": "Everything's up eight percent on the first. Cream, cones, cups. It's not just you.",
+  "wav": "lineas/s06_l02.wav",
+  "dur": 5.808,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 6,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Ninety cents a scoop becomes ninety-seven. Seven cents.",
+  "wav": "lineas/s06_l03.wav",
+  "dur": 4.034,
+  "oido": "ninety cents a scoop becomes ninety-seven. zero point seven cents",
+  "sim": 0.91
+ },
+ {
+  "sec": 6,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "From September to April, those seven cents cost you one thousand three hundred seventy-three dollars.",
+  "wav": "lineas/s06_l04.wav",
+  "dur": 4.257,
+  "oido": "from September to April, those seven cents cost you one thousand three hundred seventy-three dollars.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "The same week, three blocks away, a frozen yogurt shop opens. Grand opening. Half price for a week.",
+  "wav": "lineas/s06_l05.wav",
+  "dur": 5.692,
+  "oido": "the same week three blocks away a frozen grand opening half price for a week",
+  "sim": 0.89
+ },
+ {
+  "sec": 6,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "He takes fifteen hundred dollars of your sales in September, fifteen hundred in October, and a thousand in November.",
+  "wav": "lineas/s06_l06.wav",
+  "dur": 5.424,
+  "oido": "He takes fifteen hundred dollars of your sales in September. fifteen hundred in October thousand and November",
+  "sim": 0.96
+ },
+ {
+  "sec": 6,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Four thousand dollars of sales. Three thousand and seventy-seven of them would have been profit.",
+  "wav": "lineas/s06_l07.wav",
+  "dur": 4.82,
+  "oido": "four thousand dollars of sales three thousand and seventy seven of them would have",
+  "sim": 0.93
+ },
+ {
+  "sec": 6,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "September still makes three thousand four hundred sixty-one. Your account hits fifty-one thousand eight hundred ninety-eight. It's the highest it will ever be.",
+  "wav": "lineas/s06_l08.wav",
+  "dur": 8.639,
+  "oido": "September still makes three thousand four hundred sixty-one. Your account hits fifty-one thousand, eight hundred ninety-eight. It's the highest it will ever be.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "October: eighty-three cones a day. Your break-even is eighty-five.",
+  "wav": "lineas/s06_l09.wav",
+  "dur": 4.438,
+  "oido": "October eighty three coins a day break even is eighty five dollars",
+  "sim": 0.88
+ },
+ {
+  "sec": 6,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "For the first time, a month ends in the red. Minus three hundred eighty-five dollars.",
+  "wav": "lineas/s06_l10.wav",
+  "dur": 5.11,
+  "oido": "for the first time a month ends in the red negative three hundred eighty five dollars",
+  "sim": 0.93
+ },
+ {
+  "sec": 6,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "Here's the math every ice cream shop lives with: the rent doesn't know what season it is.",
+  "wav": "lineas/s06_l11.wav",
+  "dur": 4.105,
+  "oido": "Here's the math every ice cream shop lives with. The rent doesn't know what",
+  "sim": 0.92
+ },
+ {
+  "sec": 6,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "Your best month sells thirty thousand dollars. Your worst one will sell nine.",
+  "wav": "lineas/s06_l12.wav",
+  "dur": 4.554,
+  "oido": "your best month sells thirty thousand dollars your",
+  "sim": 0.8
+ },
+ {
+  "sec": 6,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "And the ten thousand dollars of fixed costs stay exactly where they are.",
+  "wav": "lineas/s06_l13.wav",
+  "dur": 3.597,
+  "oido": "and the ten thousand dollars of fixed costs stay exactly where they are",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "November. Sixty-seven cones a day.",
+  "wav": "lineas/s07_l00.wav",
+  "dur": 2.659,
+  "oido": "November sixty seven cones a day",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Minus two thousand three hundred eight dollars.",
+  "wav": "lineas/s07_l01.wav",
+  "dur": 2.601,
+  "oido": "minus two thousand three hundred eight dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Dani asks you the question you've been avoiding.",
+  "wav": "lineas/s07_l02.wav",
+  "dur": 2.231,
+  "oido": "Danny asks you the question you've been avoiding.",
+  "sim": 0.97
+ },
+ {
+  "sec": 7,
+  "n": 3,
+  "quien": "DANI",
+  "texto": "Are you letting us go for the winter? You can tell me.",
+  "wav": "lineas/s07_l03.wav",
+  "dur": 3.115,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 7,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "You do the numbers. If you let them go, you save money now. And in May, you start over with strangers.",
+  "wav": "lineas/s07_l04.wav",
+  "dur": 6.587,
+  "oido": "You do the numbers. If you let them go, You save money now and in May, you start over with strangers.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "You keep them both. And you cut your own pay to zero.",
+  "wav": "lineas/s07_l05.wav",
+  "dur": 2.929,
+  "oido": "You keep them both. And you cut your own pay to zero.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Then you try something. Ice cream cakes for the holidays. Forty dollars each.",
+  "wav": "lineas/s07_l06.wav",
+  "dur": 4.319,
+  "oido": "Then you try something. ice cream cakes for the holidays forty dollars each",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You sell seventy in December. Two thousand eight hundred dollars.",
+  "wav": "lineas/s07_l07.wav",
+  "dur": 3.622,
+  "oido": "He two thousand eight hundred dollars",
+  "sim": 0.72
+ },
+ {
+  "sec": 7,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "After ingredients, boxes and card fees, the cakes leave you one thousand eight hundred ninety-six.",
+  "wav": "lineas/s07_l08.wav",
+  "dur": 5.549,
+  "oido": "after ingredients, boxes, and card fees, the case leave you one thousand eight hundred ninety-six",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "December still loses seven hundred twenty dollars. Without the cakes, it would have lost two thousand six hundred sixteen.",
+  "wav": "lineas/s07_l09.wav",
+  "dur": 6.671,
+  "oido": "December still loses seven hundred twenty dollars without the cakes, it would have lost two thousand six hundred sixteen.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "And here's the cost nobody warns you about.",
+  "wav": "lineas/s07_l10.wav",
+  "dur": 2.114,
+  "oido": "And here's the cost nobody warns you about.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "Your freezers don't care that nobody's buying. They run all night, all winter.",
+  "wav": "lineas/s07_l11.wav",
+  "dur": 4.385,
+  "oido": "Your freezers don't care that nobody's buying. They run all night all winter",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "Nine hundred dollars of electricity a month. Three thousand six hundred over the winter, to keep cold a product nobody wants.",
+  "wav": "lineas/s07_l12.wav",
+  "dur": 7.285,
+  "oido": "nine hundred dollars of electricity a month three thousand six hundred over the winter to keep cold a product nobody wants",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "On January first, the landlord stops by.",
+  "wav": "lineas/s07_l13.wav",
+  "dur": 2.219,
+  "oido": "On January",
+  "sim": 0.42
+ },
+ {
+  "sec": 7,
+  "n": 14,
+  "quien": "RUTH",
+  "texto": "Rent's due on the first. Snow doesn't change that.",
+  "wav": "lineas/s07_l14.wav",
+  "dur": 2.948,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 7,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "Four months of winter rent: ten thousand dollars.",
+  "wav": "lineas/s07_l15.wav",
+  "dur": 2.942,
+  "oido": "four months of winter rent ten thousand dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 16,
+  "quien": "NARRADOR",
+  "texto": "January: sixty cones a day. Minus three thousand seventy-seven.",
+  "wav": "lineas/s07_l16.wav",
+  "dur": 4.491,
+  "oido": "January sixty minus three thousand seventy-seven",
+  "sim": 0.89
+ },
+ {
+  "sec": 7,
+  "n": 17,
+  "quien": "NARRADOR",
+  "texto": "On the way home, you pass the frozen yogurt shop. The lights are off. There's a sign in the window. For lease.",
+  "wav": "lineas/s07_l17.wav",
+  "dur": 6.491,
+  "oido": "On the way home you pass the frozen lights are off There's a sign in the window. for lease",
+  "sim": 0.92
+ },
+ {
+  "sec": 7,
+  "n": 18,
+  "quien": "NARRADOR",
+  "texto": "He didn't make it to February.",
+  "wav": "lineas/s07_l18.wav",
+  "dur": 1.306,
+  "oido": "he didn't make it to February.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 19,
+  "quien": "NARRADOR",
+  "texto": "February: minus two thousand six hundred ninety-three.",
+  "wav": "lineas/s07_l19.wav",
+  "dur": 3.289,
+  "oido": "February minus two thousand six hundred ninety three",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 20,
+  "quien": "NARRADOR",
+  "texto": "Four months of winter cost you eight thousand seven hundred ninety-eight dollars.",
+  "wav": "lineas/s07_l20.wav",
+  "dur": 3.999,
+  "oido": "four months",
+  "sim": 0.24
+ },
+ {
+  "sec": 7,
+  "n": 21,
+  "quien": "NARRADOR",
+  "texto": "You scoop, you clean, you do the books at midnight. And you get paid nothing for any of it.",
+  "wav": "lineas/s07_l21.wav",
+  "dur": 4.809,
+  "oido": "You scoop, you clean, you do the books at midnight. and you get paid nothing for any of it.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "In March, a man in a good coat walks in, orders one scoop of pistachio and doesn't eat it.",
+  "wav": "lineas/s08_l00.wav",
+  "dur": 6.138,
+  "oido": "zero zero colon zero zero in March a man in a good coat walks in. orders one scoop of pistachio doesn't need it.",
+  "sim": 0.82
+ },
+ {
+  "sec": 8,
+  "n": 1,
+  "quien": "EL HOMBRE DE LA OFERTA",
+  "texto": "Equipment, lease, the name. Forty thousand. Cash.",
+  "wav": "lineas/s08_l01.wav",
+  "dur": 3.872,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 8,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "He knows exactly what you know.",
+  "wav": "lineas/s08_l02.wav",
+  "dur": 1.379,
+  "oido": "He knows exactly what you know.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 3,
+  "quien": "EL HOMBRE DE LA OFERTA",
+  "texto": "I always buy in March. Nobody sells in July.",
+  "wav": "lineas/s08_l03.wav",
+  "dur": 5.167,
+  "oido": "",
+  "sim": 0.0
+ },
+ {
+  "sec": 8,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Do the math. You have forty-two thousand seven hundred fifteen in the bank. Take his forty thousand and you walk away with eighty-two thousand seven hundred fifteen.",
+  "wav": "lineas/s08_l04.wav",
+  "dur": 8.644,
+  "oido": "Do the math. You have forty-two thousand seven hundred fifteen in the bank. take his forty thousand, and you walk away with eighty-two thousand seven hundred fifteen",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "That's twenty-two thousand more than you started with.",
+  "wav": "lineas/s08_l05.wav",
+  "dur": 2.305,
+  "oido": "That's twenty-two thousand more than you started with.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "But you think about the line around the corner. About Dani. About the cakes.",
+  "wav": "lineas/s08_l06.wav",
+  "dur": 4.634,
+  "oido": "what you think about the line around the corner about Danny About the cakes.",
+  "sim": 0.95
+ },
+ {
+  "sec": 8,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You say no.",
+  "wav": "lineas/s08_l07.wav",
+  "dur": 0.57,
+  "oido": "You say no.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "March ends at zero. Not a dollar up, not a dollar down.",
+  "wav": "lineas/s08_l08.wav",
+  "dur": 3.612,
+  "oido": "March ends at zero. not a dollar over ",
+  "sim": 0.79
+ },
+ {
+  "sec": 8,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "April: plus three thousand seventy-six. The sun is back.",
+  "wav": "lineas/s08_l09.wav",
+  "dur": 4.159,
+  "oido": "April plus three thousand seventy six The sun is back.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "One year. Forty thousand and twenty cones. Two hundred two thousand nine hundred dollars in sales.",
+  "wav": "lineas/s09_l00.wav",
+  "dur": 6.984,
+  "oido": "one year  two hundred two thousand nine hundred dollars in sales",
+  "sim": 0.81
+ },
+ {
+  "sec": 9,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Then take out the ice cream, the card fees, the staff, the rent, the freezers, the inspection and a dead compressor.",
+  "wav": "lineas/s09_l01.wav",
+  "dur": 8.582,
+  "oido": "three take out the ice cream, the card fees, the staff, the rent   ",
+  "sim": 0.71
+ },
+ {
+  "sec": 9,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "The shop made thirty-one thousand two hundred ninety-one dollars.",
+  "wav": "lineas/s09_l02.wav",
+  "dur": 2.569,
+  "oido": "thirty-one thousand two hundred ninety-one dollars",
+  "sim": 0.88
+ },
+ {
+  "sec": 9,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You still haven't earned back the forty-five thousand five hundred you spent to open. You're fourteen thousand two hundred nine dollars short.",
+  "wav": "lineas/s09_l03.wav",
+  "dur": 6.748,
+  "oido": "You still haven't earned back the forty-five thousand five hundred you spent to open. you're fourteen thousand two hundred nine dollars short.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "And you worked sixty hours a week, all year. That's ten dollars and three cents an hour. Less than Dani.",
+  "wav": "lineas/s09_l04.wav",
+  "dur": 7.109,
+  "oido": " all year That's ten dollars and three cents an hour. less than ten",
+  "sim": 0.77
+ },
+ {
+  "sec": 9,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "For context: of all the businesses opened in the US in 2013, only thirty-four point seven percent were still open ten years later.",
+  "wav": "lineas/s09_l05.wav",
+  "dur": 7.205,
+  "oido": " of all the businesses opened in the United States in twenty thirteen, ",
+  "sim": 0.56
+ },
+ {
+  "sec": 9,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Your neighbor with the frozen yogurt didn't make it one winter.",
+  "wav": "lineas/s09_l06.wav",
+  "dur": 2.216,
+  "oido": "Your neighbor with the frozen yogurt didn't make it one winter.",
+  "sim": 1.0
+ },
+ {
+  "sec": 10,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "It's the first of May again. You flip the sign. The line is back.",
+  "wav": "lineas/s10_l00.wav",
+  "dur": 3.982,
+  "oido": "It's the first of May again. You flip the sign ",
+  "sim": 0.85
+ },
+ {
+  "sec": 10,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "And this time, you know exactly what every cone costs.",
+  "wav": "lineas/s10_l01.wav",
+  "dur": 5.074,
+  "oido": "and this time   ",
+  "sim": 0.47
+ },
+ {
+  "sec": 10,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "So, the man in March. Forty thousand dollars, cash. Would you have taken it? One for yes, two for no. Tell me in the comments.",
+  "wav": "lineas/s10_l02.wav",
+  "dur": 7.965,
+  "oido": "forty thousand dollars cash  One for yes.   ",
+  "sim": 0.53
+ },
+ {
+  "sec": 10,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Next time, you open a food truck, and find out the truck is the cheap part.",
+  "wav": "lineas/s10_l03.wav",
+  "dur": 3.652,
+  "oido": "You open a food truck. and find ",
+  "sim": 0.6
+ }
+]

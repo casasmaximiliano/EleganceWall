@@ -102,14 +102,36 @@ def asignar(trs, textos):
     return cuts[::-1]
 
 
+SOLO = [int(x) for x in sys.argv[sys.argv.index('--tandas') + 1].split(',')] if '--tandas' in sys.argv else None
+previo = {(r['sec'], r['n']): r for r in json.load(open(f'{D}/lineas.json'))} if os.path.exists(f'{D}/lineas.json') else {}
 res = []
 for tj in sorted(glob.glob(f'{D}/tanda_*.json'), key=lambda p: int(re.findall(r'(\d+)\.json', p)[0])):
-    t = json.load(open(tj)); wav = tj.replace('.json', '.wav'); segs = segmentos(wav); trs = []
+    kt = int(re.findall(r'(\d+)\.json', tj)[0]); t = json.load(open(tj)); wav = tj.replace('.json', '.wav'); segs = segmentos(wav); trs = []
+    if SOLO is not None and kt not in SOLO:
+        res += [previo[(l['sec'], l['n'])] for l in t['lineas'] if (l['sec'], l['n']) in previo]; continue
+    cache = f'{D}/trans_{kt}.json'; viejo = json.load(open(cache)) if os.path.exists(cache) else {}
+    if t['tipo'] == 'personajes':   # sin texto confiable: reparte tramos por duración esperada (palabras) con programación dinámica
+        n = len(t['lineas']); W = [len(l['texto'].split()) for l in t['lineas']]; tot_d = segs[-1][1] - segs[0][0]
+        esp = [w / sum(W) * tot_d for w in W]; m = len(segs); INF = 1e9
+        dp = [[INF] * (m + 1) for _ in range(n + 1)]; pv = [[0] * (m + 1) for _ in range(n + 1)]; dp[0][0] = 0
+        for i in range(1, n + 1):
+            for bb in range(1, m + 1):
+                for aa in range(i - 1, bb):
+                    if dp[i - 1][aa] >= INF: continue
+                    v = dp[i - 1][aa] + abs((segs[bb - 1][1] - segs[aa][0]) - esp[i - 1]) - (segs[aa][0] - segs[aa - 1][1] if aa else 0) * 2
+                    if v < dp[i][bb]: dp[i][bb] = v; pv[i][bb] = aa
+        bordes, bb = [], m
+        for i in range(n, 0, -1): aa = pv[i][bb]; bordes.append((aa, bb)); bb = aa
+        segs = [[segs[aa][0], segs[bb - 1][1]] for aa, bb in bordes[::-1]]
     for a, b in segs:
+        clave = f'{a:.2f}-{b:.2f}'
+        if viejo.get(clave): trs.append(viejo[clave]); continue
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', wav, '-ac', '1', '-ar', '16000', '/tmp/_seg.mp3'], check=True)
-        trs.append(transcribir('/tmp/_seg.mp3') if VERIF else '')
+        trs.append(transcribir('/tmp/_seg.mp3') if VERIF else ''); viejo[clave] = trs[-1]
+    json.dump(viejo, open(cache, 'w'), ensure_ascii=False)
     textos = [x['texto'] for x in t['lineas']]
-    for (a, b), l in zip(asignar(trs, textos), t['lineas']):
+    cortes_ = [(i, i + 1) for i in range(len(segs))] if t['tipo'] == 'personajes' else asignar(trs, textos)
+    for (a, b), l in zip(cortes_, t['lineas']):
         t0, t1 = max(0, segs[a][0] - .04), segs[b - 1][1] + .06
         o = f"{D}/lineas/s{l['sec']:02d}_l{l['n']:02d}.wav"
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', wav, o], check=True)

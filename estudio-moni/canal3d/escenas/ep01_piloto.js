@@ -47,7 +47,7 @@ function forRent(M) { const K = kit(M); const c = document.createElement('canvas
   const m = new M.THREE.Mesh(new M.THREE.PlaneGeometry(1.6, .8), new M.THREE.MeshStandardMaterial({map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: .25}));
   m.position.set(-1.6, 1.6, .2); M.S.add(m); return m }
 
-const TOMAS = {
+export const TOMAS = {
   // 0:00 "You have sixty thousand dollars": de noche, la calle; TÚ sola en la vereda con la alcancía de ahorros; se encienden las luces
   async A(M) { await calleBase(M, {gente: false, vacia: true}); luz(M, 'atardecer', {radio: 20}); forRent(M);
     const yo = await tu(M, {x: 1.4, y: .15, z: 2.2, h: 1.55, ry: -.35, look: 'casa', tramos: [[0, 'idle']]});

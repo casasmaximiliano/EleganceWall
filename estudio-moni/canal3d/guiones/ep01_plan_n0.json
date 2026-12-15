@@ -1,0 +1,17 @@
+{
+ "secciones": {"0": {"musica": "tema_apertura", "musica_gan": -3}},
+ "lineas": {
+  "s00_l00": {"toma": "A", "hud": [{"c": "gancho", "en": 0, "mas": -0.3, "hasta": "fin", "y": 300, "amount": 60000, "icon": "piggy", "then": ["store", "cone", "question"]}],
+              "sfx": [{"s": "golpe_grave", "en": 0, "mas": -0.25, "gan": -5}, {"s": "click_luz", "en": 0, "gan": -6}]},
+  "s00_l01": {"toma": "B", "caja": [{"v": 60000, "en": 0}], "sfx": [{"s": "ding", "en": 0, "gan": -8}]},
+  "s00_l02": {"toma": "C", "sub": {"en": "You open an ice cream shop.", "es": "Abrís una heladería."},
+              "sfx": [{"s": "pop", "en": 0.05, "gan": -10}, {"s": "pop", "en": 0.2, "gan": -12}, {"s": "pop", "en": 0.35, "gan": -10}, {"s": "pop", "en": 0.5, "gan": -12}, {"s": "pop", "en": 0.65, "gan": -10}, {"s": "pop", "en": 0.8, "gan": -12}]},
+  "s00_l03": {"toma": "D", "sub": {"en": "By opening day: $45,500 gone.", "es": "Antes de abrir: $45,500 gastados."}, "sub_en": 0.25,
+              "caja": [{"v": 14500, "palabra": "forty-five"}], "sfx": [{"s": "drain", "palabra": "forty-five", "gan": -4}]},
+  "s00_l04": {"toma": "E", "sub": {"en": "That's not the scary part.", "es": "Y eso no es lo que asusta."}},
+  "s00_l05": {"toma": [{"k": "F1", "en": 0}, {"k": "F2", "en": 0.34}, {"k": "F3", "en": 0.67}],
+              "hud": [{"c": "ocultos", "en": 0, "hasta": "fin", "ts": []}],
+              "sfx": [{"s": "tic_tac", "en": 0, "gan": -12, "hasta": 5.5}, {"s": "pop", "en": 0.03, "gan": -6}, {"s": "pop", "en": 0.36, "gan": -6}, {"s": "pop", "en": 0.69, "gan": -6}]},
+  "s00_l06": {"toma": "G", "hud": [{"c": "fuentes", "en": 0.1, "hasta": "fin"}], "sfx": [{"s": "whoosh", "en": 0.1, "gan": -10}]}
+ }
+}
