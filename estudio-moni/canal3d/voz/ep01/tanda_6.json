@@ -1,0 +1,21 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "LA INSPECTORA",
+  "WALT"
+ ],
+ "lineas": [
+  {
+   "sec": 5,
+   "n": 6,
+   "quien": "LA INSPECTORA",
+   "texto": "The hand sink is for hands. I'll be back in ten days. The re-inspection is a hundred and fifty."
+  },
+  {
+   "sec": 6,
+   "n": 2,
+   "quien": "WALT",
+   "texto": "Everything's up eight percent on the first. Cream, cones, cups. It's not just you."
+  }
+ ]
+}

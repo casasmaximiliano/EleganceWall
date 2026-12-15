@@ -1,0 +1,20 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "EL HOMBRE DE LA OFERTA"
+ ],
+ "lineas": [
+  {
+   "sec": 8,
+   "n": 1,
+   "quien": "EL HOMBRE DE LA OFERTA",
+   "texto": "Equipment, lease, the name. Forty thousand. Cash."
+  },
+  {
+   "sec": 8,
+   "n": 3,
+   "quien": "EL HOMBRE DE LA OFERTA",
+   "texto": "I always buy in March. Nobody sells in July."
+  }
+ ]
+}

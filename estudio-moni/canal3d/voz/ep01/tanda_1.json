@@ -1,0 +1,137 @@
+{
+ "tipo": "narrador",
+ "lineas": [
+  {
+   "sec": 3,
+   "n": 0,
+   "quien": "NARRADOR",
+   "texto": "Opening day is sixty-one degrees and cloudy. You sell thirty-eight cones. All day."
+  },
+  {
+   "sec": 3,
+   "n": 1,
+   "quien": "NARRADOR",
+   "texto": "You do the math in your head. Thirty-eight cones is a hundred and ninety dollars. Just keeping the doors open costs you three hundred thirty-three dollars a day."
+  },
+  {
+   "sec": 3,
+   "n": 2,
+   "quien": "NARRADOR",
+   "texto": "Then the weekend comes, and the sun comes with it."
+  },
+  {
+   "sec": 3,
+   "n": 3,
+   "quien": "NARRADOR",
+   "texto": "By the end of May, you're averaging a hundred and twenty cones a day."
+  },
+  {
+   "sec": 3,
+   "n": 4,
+   "quien": "NARRADOR",
+   "texto": "Every cone is five dollars. Ice cream, cone and napkin cost you ninety cents."
+  },
+  {
+   "sec": 3,
+   "n": 5,
+   "quien": "NARRADOR",
+   "texto": "That looks like four dollars and ten cents of profit on every single one."
+  },
+  {
+   "sec": 3,
+   "n": 6,
+   "quien": "NARRADOR",
+   "texto": "But the shop has bills before it sells anything."
+  },
+  {
+   "sec": 3,
+   "n": 7,
+   "quien": "NARRADOR",
+   "texto": "Rent: two thousand five hundred. Staff: six thousand. Electricity for the freezers: nine hundred. Insurance and everything else: six hundred."
+  },
+  {
+   "sec": 3,
+   "n": 8,
+   "quien": "NARRADOR",
+   "texto": "Ten thousand dollars a month before the first scoop. To cover it, you need about eighty-five cones every day. Every month. Including the cold ones."
+  },
+  {
+   "sec": 3,
+   "n": 9,
+   "quien": "NARRADOR",
+   "texto": "May ends. You made four thousand and ninety-eight dollars."
+  },
+  {
+   "sec": 3,
+   "n": 10,
+   "quien": "NARRADOR",
+   "texto": "You did it. You're a business owner."
+  },
+  {
+   "sec": 4,
+   "n": 0,
+   "quien": "NARRADOR",
+   "texto": "June. You open your bank statement and something doesn't add up."
+  },
+  {
+   "sec": 4,
+   "n": 1,
+   "quien": "NARRADOR",
+   "texto": "Eight out of ten customers pay with a card. And every tap costs you two point six percent, plus ten cents."
+  },
+  {
+   "sec": 4,
+   "n": 2,
+   "quien": "NARRADOR",
+   "texto": "On a five-dollar cone, that's twenty-three cents. Four point six percent of every sale, gone before you touch it."
+  },
+  {
+   "sec": 4,
+   "n": 3,
+   "quien": "NARRADOR",
+   "texto": "Your four dollars and ten cents of profit per cone is really three ninety-two."
+  },
+  {
+   "sec": 4,
+   "n": 4,
+   "quien": "NARRADOR",
+   "texto": "It sounds tiny. Over the whole year it adds up to seven thousand four hundred twenty-eight dollars."
+  },
+  {
+   "sec": 4,
+   "n": 5,
+   "quien": "NARRADOR",
+   "texto": "That's three months of rent, paid to the card company. Nobody sends you an invoice for it. It just never arrives."
+  },
+  {
+   "sec": 4,
+   "n": 6,
+   "quien": "NARRADOR",
+   "texto": "Then the last weekend of June, it rains. Saturday and Sunday. Nonstop."
+  },
+  {
+   "sec": 4,
+   "n": 7,
+   "quien": "NARRADOR",
+   "texto": "A sunny Saturday is three hundred cones. This one is seventy."
+  },
+  {
+   "sec": 4,
+   "n": 8,
+   "quien": "NARRADOR",
+   "texto": "Two days of rain take four hundred sixty cones away. Twenty-three hundred dollars of sales that never happen."
+  },
+  {
+   "sec": 4,
+   "n": 9,
+   "quien": "NARRADOR",
+   "texto": "And the rent, the staff, the freezers, they all still get paid."
+  },
+  {
+   "sec": 4,
+   "n": 10,
+   "quien": "NARRADOR",
+   "texto": "June still ends at ten thousand three hundred sixty-three dollars of profit. Without the rain, June would have sold twenty-eight thousand three hundred."
+  }
+ ]
+}

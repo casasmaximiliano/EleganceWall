@@ -1,0 +1,39 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "RUTH",
+  "DANI"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 1,
+   "quien": "RUTH",
+   "texto": "Five-year lease. Twenty-five hundred a month. And you sign the personal guarantee. Everyone does."
+  },
+  {
+   "sec": 2,
+   "n": 13,
+   "quien": "DANI",
+   "texto": "I can do every weekend. And I already know how to roll a waffle cone."
+  },
+  {
+   "sec": 5,
+   "n": 2,
+   "quien": "DANI",
+   "texto": "We need another person. I'm not joking. I scooped through my lunch."
+  },
+  {
+   "sec": 7,
+   "n": 3,
+   "quien": "DANI",
+   "texto": "Are you letting us go for the winter? You can tell me."
+  },
+  {
+   "sec": 7,
+   "n": 14,
+   "quien": "RUTH",
+   "texto": "Rent's due on the first. Snow doesn't change that."
+  }
+ ]
+}
