@@ -13,7 +13,8 @@ const FLAGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--igno
   const N = Math.round(dur * FPS); for (const tm of tomas) { tm.a = Math.round(tm.t0 * FPS); }
   tomas.forEach((tm, i) => tm.n = (i + 1 < tomas.length ? tomas[i + 1].a : N) - tm.a);
   const b = await chromium.launch({args: FLAGS}); const t0 = Date.now();
-  if (!SOLO) { const cola = tomas.slice().sort((x, y) => y.n - x.n);
+  const SOLO_T = process.env.TOMAS ? process.env.TOMAS.split(',') : null;   // TOMAS=A,B re-renderiza solo esas
+  if (!SOLO) { const cola = tomas.filter(tm => !SOLO_T || SOLO_T.includes(tm.k)).sort((x, y) => y.n - x.n);
     await Promise.all(Array.from({length: +WK}, async () => { for (let tm; (tm = cola.shift());) {
       const f = `${TOM}/${tm.k}.mp4`; const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error(tm.k, e.message));
       await p.goto('file://' + path.resolve(__dirname, 'plano.html') + `?esc=ep01_piloto&q=${Q}&toma=${tm.k}`); await p.waitForFunction(() => window.listo, null, {timeout: 180000});

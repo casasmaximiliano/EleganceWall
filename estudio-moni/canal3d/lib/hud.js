@@ -382,7 +382,7 @@ function calendario(hud, p) {
 // ================================================================================================
 // 7. SUBTÍTULOS palabra por palabra (opcional). cues: [{t0, t1, text}]; el tiempo de cada palabra es proporcional a su largo.
 function subtitulos(hud, p) {
-  const {cues = [], y = 930, color = COL.oro} = p;
+  const {cues = [], y = 930, color = COL.oro, karaoke = true} = p;   // karaoke:false → sin resaltado por palabra; los montos ($…) van en oro
   const w = el('div', 'cap', hud.root); w.style.top = y + 'px';
   let cur = -1, spans = [], tiempos = [];
   return hud.add(t => {
@@ -393,6 +393,7 @@ function subtitulos(hud, p) {
       const lens = words.map(x => x.length + 2), tot = lens.reduce((a, b) => a + b, 0), D = c.t1 - c.t0; let acc = c.t0; tiempos = lens.map(l => { const a = acc; acc += D * l / tot; return a });
     }
     const pop = E.outBack(k01(t, c.t0, c.t0 + .15)); w.style.transform = `scale(${(.9 + .1 * pop).toFixed(3)})`; w.style.transformOrigin = '50% 100%';
+    if (!karaoke) { spans.forEach(s => { const m = /\$|\d/.test(s.textContent); s.style.color = m ? color : '#fff'; s.style.transform = '' }); return }
     let act = 0; tiempos.forEach((a, j) => { if (t >= a) act = j });
     spans.forEach((s, j) => { const on = j === act, dt = t - tiempos[j]; s.style.color = on ? color : '#fff'; s.style.transform = `scale(${on ? 1 + .1 * E.outBack(k01(dt, 0, .12)) - .04 * k01(dt, .12, .3) : 1})` });
   });

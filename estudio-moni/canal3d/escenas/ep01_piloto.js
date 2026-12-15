@@ -31,7 +31,8 @@ async function calleBase(M, {gente = true, vacia = false} = {}) {
   await calle(M);
   local(M, {cartel: vacia ? null : carteles.cucurucho, interior: vacia ? null : interiores.heladeria, toldo: vacia ? ['#9aa3b3', '#e9ecf1'] : undefined, color: vacia ? '#d9d3cc' : undefined});
   const {put, persona} = M;
-  const ps = [put('bush', {x: -4.6, y: .85, z: -.1, h: .9}), put('bush', {x: 4.2, y: .85, z: -.1, h: .9}), put('delivery_van', {x: 6.5, z: 8.4, h: 2.3, ry: Math.PI / 2})];
+  for (const x of [-4.6, 4.2]) { M.cyl(.32, .5, '#d98b62', x, .25, -.1, {r2: .25}); M.esf(.42, '#5bbf8a', x, .85, -.1); M.esf(.28, '#6fd19b', x + .18, 1.1, .05) }
+  const ps = [put('delivery_van', {x: 6.5, z: 8.4, h: 2.3, ry: Math.PI / 2})];
   if (gente) ps.push(
     persona('mini_female_d', {y: .15, z: 3.2, h: 1.5, ry: Math.PI / 2, tramos: [[0, 'walk']], upd: (t, o) => o.position.x = -12 + .9 * t}),
     persona('mini_male_e', {y: .15, z: 2.2, h: 1.55, ry: -Math.PI / 2, tramos: [[0, 'walk']], upd: (t, o) => o.position.x = 10 - .85 * t}),
@@ -51,10 +52,10 @@ const TOMAS = {
   async A(M) { await calleBase(M, {gente: false, vacia: true}); luz(M, 'atardecer', {radio: 20}); forRent(M);
     const yo = await tu(M, {x: 1.4, y: .15, z: 2.2, h: 1.55, ry: -.35, look: 'casa', tramos: [[0, 'idle']]});
     M.foco.set(1.4, 1, 2.2);
-    return {dur: 5, camara(t) { const u = ease(u01(t, 0, 5)); M.cam.position.set(lerp(-3.5, -1.2, u), lerp(1.3, 1.8, u), lerp(9.5, 7, u)); M.cam.lookAt(lerp(.6, .9, u), lerp(1.6, 1.3, u), 1.2) }} },
+    return {dur: 5, camara(t) { const u = ease(u01(t, 0, 5)); M.cam.position.set(lerp(-3.5, -1.6, u), lerp(1.5, 1.9, u), lerp(9.5, 7.4, u)); M.cam.lookAt(lerp(-.4, -.2, u), lerp(2.1, 1.9, u), 1.2) }} },
   // "empty corner shop for rent": dolly-in al local vacío
   async B(M) { await calleBase(M, {vacia: true}); luz(M, 'manana', {radio: 20}); forRent(M); M.foco.set(-1.6, 1.6, .2);
-    return {dur: 5, camara(t) { const u = ease(u01(t, 0, 5)); M.cam.position.set(lerp(-9, -2.6, u), lerp(5, 2.2, u), lerp(22, 7.5, u)); M.cam.lookAt(lerp(-.5, -1.5, u), lerp(2.6, 1.6, u), 0) }} },
+    return {dur: 5, camara(t) { const u = ease(u01(t, 0, 5)); M.cam.position.set(lerp(-9, -2.2, u), lerp(5, 2.4, u), lerp(22, 9, u)); M.cam.lookAt(lerp(-.5, -1.5, u), lerp(2.6, 1.6, u), 0) }} },
   // "So you do it": el interior se arma pieza por pieza (vista sin techo, desde arriba en diagonal)
   async C(M) { const n0 = M.S.children.length; const {marcas: m} = await setHeladeria(M, {estacion: 'verano', techo: false}); luz(M, 'interior', {radio: 10});
     const n1 = M.S.children.length; await tu(M, {...m.detras, look: 'helado', tramos: [[0, 'emote-yes']]});
@@ -66,15 +67,15 @@ const TOMAS = {
     return {dur: 4.2, camara(t) { const u = ease(u01(t, 0, 4.2)); const a = lerp(-.25, .1, u); M.cam.position.set(-1 + Math.sin(a) * 9.5, 2.4, -1 + Math.cos(a) * 9.5); M.cam.lookAt(-1.2, 1.25, -1.6) }} },
   // "And that's not the scary part": primer plano de TÚ (empuje lento)
   async E(M) { const {marcas: m} = await setHeladeria(M, {estacion: 'verano'}); luz(M, 'interior', {radio: 10});
-    await tu(M, {...m.detras, look: 'helado', tramos: [[0, 'emote-no']]}); M.foco.set(-2.6, 1.3, -2.2);
-    return {dur: 2.2, camara(t) { const u = ease(u01(t, 0, 2.2)); M.cam.position.set(-2.6, lerp(2.55, 2.35, u), lerp(1.6, .9, u)); M.cam.lookAt(-2.6, 1.55, -2.2) }} },
+    await tu(M, {x: 1.35, y: .2, z: -2.2, ry: -.15, look: 'helado', tramos: [[0, 'emote-no']]}); M.foco.set(1.35, 1.45, -2.2);
+    return {dur: 2.2, camara(t) { const u = ease(u01(t, 0, 2.2)); M.cam.position.set(lerp(2.0, 1.8, u), 1.6, lerp(1.4, .8, u)); M.cam.lookAt(1.35, 1.35, -2.2) }} },
   // montaje de 3 insertos de 2 s: #1 lector de tarjetas, #2 vitrina, #3 vidriera con nieve (invierno)
   async F1(M) { const {marcas: m} = await setHeladeria(M, {estacion: 'verano'}); luz(M, 'interior', {radio: 10});
     await extra(M, 'mini_female_c', {...m.cliente, tramos: [[0, 'interact-right']]}); M.foco.set(.85, 1, -1.15);
     return {dur: 2.1, camara(t) { const u = ease(u01(t, 0, 2.1)); M.cam.position.set(lerp(1.9, 1.6, u), 1.55, lerp(.4, .1, u)); M.cam.lookAt(.8, 1.0, -1.15) }} },
   async F2(M) { await setHeladeria(M, {estacion: 'verano'}); luz(M, 'interior', {radio: 10}); M.foco.set(-2.2, 1.05, -1.3);
     return {dur: 2.1, camara(t) { const u = ease(u01(t, 0, 2.1)); M.cam.position.set(lerp(-3.4, -1.2, u), 1.75, .2); M.cam.lookAt(-2.2, 1.0, -1.3) }} },
-  async F3(M) { await calleBase(M, {gente: false}); luz(M, 'invierno', {radio: 20}); nieve(kit(M), {centro: [-1, 4, 5], area: [18, 9, 12], n: 2400, tam: .09}); M.foco.set(-1.5, 1.5, .2);
+  async F3(M) { await calleBase(M, {gente: false}); luz(M, 'lluvia', {radio: 20}); nieve(kit(M), {centro: [-1, 4, 5], area: [18, 9, 12], n: 3500, tam: .045, vel: .6}); M.box(30, .04, 5, '#f4f6f9', 0, .17, 3.2, {cast: false}); M.foco.set(-1.5, 1.5, .2);
     return {dur: 2.1, camara(t) { const u = ease(u01(t, 0, 2.1)); M.cam.position.set(lerp(-5, -3.6, u), 2.6, lerp(15, 13, u)); M.cam.lookAt(-1, 2.6, 0) }} },
   // "every real dollar of your first year": grúa que sube sobre el barrio
   async G(M) { await calleBase(M); luz(M, 'mediodia', {radio: 22}); await tu(M, {x: 1.2, y: .15, z: .9, h: 1.55, ry: .25, look: 'helado', tramos: [[0, 'emote-yes']]}); M.foco.set(.5, 1.5, 0);
@@ -89,11 +90,12 @@ const TOMAS = {
     M.foco.set(.2, 1.1, 1.6);
     return {dur: 6.4, camara(t) { const u = ease(u01(t, 0, 6.4)); M.cam.position.set(lerp(3.6, 2.6, u), 1.55, lerp(7.4, 5.6, u)); M.cam.lookAt(.2, 1.15, 1.4) }} },
   // depósito + primer mes: interior vacío, frío, paneo lateral
-  async J(M) { await setHeladeria(M, {estacion: 'invierno'}); luz(M, 'interiorFrio', {radio: 10}); M.foco.set(0, 1.2, -1.5);
+  async J(M) { const n0 = M.S.children.length; await setHeladeria(M, {estacion: 'invierno'}); luz(M, 'interiorFrio', {radio: 10}); M.foco.set(0, 1.2, -1.5);
+    const vacio = armarCaida(M, n0, {t0: 1e6}); vacio(0);
     return {dur: 5.5, camara(t) { const u = ease(u01(t, 0, 5.5)); M.cam.position.set(lerp(4.5, -3.5, u), 2.1, 5.4); M.cam.lookAt(lerp(2.5, -2, u), 1.3, -1.5) }} },
   // build-out $18,000: corte sin techo, desde arriba, la obra cae en su lugar
   async K(M) { const n0 = M.S.children.length; const {marcas: m} = await setHeladeria(M, {estacion: 'verano', techo: false}); luz(M, 'interior', {radio: 10});
-    await tu(M, {...m.puerta, y: 0, look: 'casa', ry: -Math.PI / 2, tramos: [[0, 'idle']]});
+    await tu(M, {...m.puerta, x: m.puerta.x - .9, y: 0, look: 'casa', ry: -Math.PI / 2, tramos: [[0, 'idle']]});
     const caer = armarCaida(M, n0, {t0: 1.0, en: 6.5, dur: .5}); M.foco.set(-.5, .8, -1);
     return {dur: 8.9, camara(t) { caer(t); const a = .55 - t * .05; M.cam.position.set(-1 + Math.sin(a) * 12, 11, -1 + Math.cos(a) * 12); M.cam.lookAt(-1, .3, -1) }} },
   // vitrina usada de 12 gustos: inserto con dolly

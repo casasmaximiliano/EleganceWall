@@ -32,27 +32,28 @@ export default async function () {
   const hud = await crearHud();
   // ---- cold open
   hud.caja({t0: 5.2, t1: 26.8, keys: [{t: 5.2, v: 60000}, {t: 12.4, v: 14500}], ref: 60000});
-  hud.subtitulos({cues: [
+  hud.subtitulos({karaoke: false, cues: [
     {t0: 9.94, t1: 11.8, text: {en: 'You open an ice cream shop.', es: 'Abrís una heladería.'}},
-    {t0: 11.9, t1: 15.7, text: {en: '$45,500 gone by opening day.', es: '$45,500 gastados antes de abrir.'}},
+    {t0: 12.6, t1: 15.7, text: {en: 'By opening day: $45,500 gone.', es: 'Antes de abrir: $45,500 gastados.'}},
     {t0: 15.85, t1: 17.6, text: {en: "That's not the scary part.", es: 'Y eso no es lo que asusta.'}},
-    {t0: 29.4, t1: 35.6, text: {en: 'Rent: $2,500 a month.', es: 'Alquiler: $2,500 por mes.'}},
-    {t0: 35.8, t1: 41.1, text: {en: 'Deposit + first month: $7,500', es: 'Depósito + primer mes: $7,500'}},
-    {t0: 46.2, t1: 50.0, text: {en: 'Plumbing and build-out: $18,000', es: 'Plomería y obra: $18,000'}},
-    {t0: 50.2, t1: 56.6, text: {en: 'Used 12-flavor cabinet: $4,500', es: 'Vitrina usada de 12 gustos: $4,500'}}]});
+    {t0: 29.4, t1: 32.9, text: {en: "It's April. You sign a lease.", es: 'Es abril. Firmás el alquiler.'}},
+    {t0: 33.0, t1: 35.6, text: {en: 'Rent: $2,500 a month.', es: 'Alquiler: $2,500 por mes.'}},
+    {t0: 38.6, t1: 41.1, text: {en: 'Deposit + first month: $7,500', es: 'Depósito + primer mes: $7,500'}},
+    {t0: 47.15, t1: 50.0, text: {en: 'Plumbing and build-out: $18,000', es: 'Plomería y obra: $18,000'}},
+    {t0: 52.3, t1: 56.6, text: {en: 'Used 12-flavor cabinet: $4,500', es: 'Vitrina usada de 12 gustos: $4,500'}}]});
   ocultos(hud, {t0: 17.68, t1: 23.6, ts: [17.85, 19.85, 21.85]});
   fuentes(hud, {t0: 24.0, t1: 26.8});
   // ---- level 1
-  hud.caja({t0: 29.3, t1: DUR, keys: [{t: 29.3, v: 60000}, {t: 37.45, v: 52500}, {t: 46.95, v: 34500}, {t: 53.45, v: 30000}], ref: 60000});
-  hud.callout({t0: 30.6, t1: 35.4, at: {x: 760, y: 470}, dx: 300, dy: -190, icon: 'key', value: -2500, unit: 'perMonth'});
-  hud.recibo({t0: 35.9, t1: DUR, no: '0001', icon: 'cone', max: 6, lines: [
-    {t: 37.0, icon: 'key', label: {en: 'Deposit', es: 'Depósito'}, amount: -7500},
-    {t: 46.5, icon: 'build', label: {en: 'Build-out', es: 'Obra'}, amount: -18000},
-    {t: 53.0, icon: 'fridge', label: {en: 'Cabinet', es: 'Vitrina'}, amount: -4500}],
-    states: [{t: 35.9, mode: 'big', x: 1380, y: 150}, {t: 40.6, mode: 'small'}]});
-  hud.callout({t0: 51.2, t1: 56.6, at: {x: 760, y: 560}, dx: -300, dy: -230, icon: 'fridge', value: -4500});
+  hud.caja({t0: 29.3, t1: DUR, keys: [{t: 29.3, v: 60000}, {t: 39.1, v: 52500}, {t: 48.7, v: 34500}, {t: 52.9, v: 30000}], ref: 60000});
+  hud.callout({t0: 33.6, t1: 35.15, at: {x: 640, y: 300}, dx: 320, dy: -120, icon: 'key', value: -2500, unit: 'perMonth'});
+  hud.recibo({t0: 36.0, t1: DUR, no: '0001', icon: 'cone', max: 6, lines: [
+    {t: 38.7, icon: 'key', label: {en: 'Deposit', es: 'Depósito'}, amount: -7500},
+    {t: 48.3, icon: 'build', label: {en: 'Build-out', es: 'Obra'}, amount: -18000},
+    {t: 52.5, icon: 'fridge', label: {en: 'Cabinet', es: 'Vitrina'}, amount: -4500}],
+    states: [{t: 36.0, mode: 'big', x: 1380, y: 150}, {t: 41.0, mode: 'small'}]});
+  hud.callout({t0: 52.4, t1: 56.6, at: {x: 760, y: 560}, dx: -300, dy: -230, icon: 'fridge', value: -4500});
   hud.callout({t0: 54.0, t1: 56.6, at: {x: 1180, y: 600}, dx: 260, dy: -250, icon: 'sparkles', text: {en: 'New: $8,500', es: 'Nueva: $8,500'}});
-  hud.nivel({t0: 26.94, dur: 2.36, n: 1, icon: 'store', sub: '$45,500', of: 7});
-  hud.gancho({t0: 0.3, t1: 4.9, amount: 60000, icon: 'piggy', then: ['store', 'cone', 'question']});
+  hud.nivel({t0: 26.94, dur: 2.36, n: 1, icon: 'store', sub: {en: 'THE SETUP', es: 'LA PREPARACIÓN'}, of: 7});
+  hud.gancho({t0: 0, t1: 4.9, y: 300, amount: 60000, icon: 'piggy', then: ['store', 'cone', 'question']});
   return {dur: DUR, hud};
 }

@@ -55,6 +55,14 @@ export async function crearMotor({calidad = 'alta', W = 1920, H = 1080, cielo = 
     if (ent.mx || upd) anim.push(ent);
     o.userData.ent = ent; return o }
   function ponerAnim(ent, nombre) { const clip = ent.g.animations.find(a => a.name === nombre || a.name.endsWith('|' + nombre)); if (!clip) return; ent.mx.stopAllAction(); ent.accion = ent.mx.clipAction(clip); ent.accion.play() }
+  // tramos con fundido determinista de .3 s entre animaciones (sin saltos de pose)
+  function mezclarTramos(e, t) {
+    e._acc ??= {}; const acc = n => { if (!(n in e._acc)) { const clip = e.g.animations.find(a => a.name === n || a.name.endsWith('|' + n)); e._acc[n] = clip ? e.mx.clipAction(clip) : null; if (e._acc[n]) e._acc[n].play() } return e._acc[n] };
+    let i = 0; e.tramos.forEach((tr, k) => { if (t >= tr[0]) i = k }); const cur = e.tramos[i], prev = i > 0 ? e.tramos[i - 1] : null, u = prev ? Math.min(1, (t - cur[0]) / .3) : 1;
+    for (const a of Object.values(e._acc)) if (a) a.setEffectiveWeight(0);
+    const A = acc(cur[1]); if (A) { A.setEffectiveWeight(u); A.time = Math.max(0, t - cur[0]) }
+    if (prev && u < 1) { const B = acc(prev[1]); if (B && B !== A) { B.setEffectiveWeight(1 - u); B.time = Math.max(0, t - prev[0]) } }
+    e.mx.update(0) }
   // personaje con guion de animaciones: tramos [[t0,'idle'],[t3,'walk'],...]
   async function persona(f, {tramos = [[0, 'idle']], ...o} = {}) {
     const p = await put(f, o); const e = p.userData.ent; e.tramos = tramos; return p }
@@ -69,7 +77,7 @@ export async function crearMotor({calidad = 'alta', W = 1920, H = 1080, cielo = 
   const foco = new THREE.Vector3();
   function render(t) {
     for (const e of anim) {
-      if (e.mx) { if (e.tramos) { let cur = e.tramos[0]; for (const tr of e.tramos) if (t >= tr[0]) cur = tr; if (e._act !== cur[1]) { ponerAnim(e, cur[1]); e._act = cur[1] } e.mx.setTime(t - cur[0]) } else e.mx.setTime(t) }
+      if (e.mx) { if (e.tramos) { mezclarTramos(e, t) } else e.mx.setTime(t) }
       if (e.upd) e.upd(t, e.o) }
     if (dof) dof.uniforms.focus.value = cam.position.distanceTo(foco);
     C.render() }

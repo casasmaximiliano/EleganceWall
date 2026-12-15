@@ -58,7 +58,7 @@ mus = np.zeros_like(pista)
 
 
 def musica(nombre, t0, t1, gan=0.0, fin=.6):
-    a = bucle(leer(f'{M}/{nombre}.wav'), t1 - t0)
+    a = bucle(leer(f'{M}/{nombre}.wav'), t1 - t0) * db(gan)
     n = int(fin * SR)
     a[-n:] *= np.linspace(1, 0, n)[:, None]
     m = int(.08 * SR)
@@ -67,7 +67,7 @@ def musica(nombre, t0, t1, gan=0.0, fin=.6):
     mus[i:i + len(a)] += a[:len(mus) - i]
 
 
-musica('tema_apertura', 0.0, 26.9)
+musica('tema_apertura', 0.0, 26.9, gan=-3)
 musica('tema_construccion', 29.1, DUR, fin=1.5)
 
 # ducking según la envolvente de la voz
@@ -87,7 +87,7 @@ poner(voz, T_VOZ, 0)
 
 # ---- SFX (mismos tiempos que escenas/ep01_piloto_hud.js)
 sfx = {n: leer(f'{S}/{n}.wav') for n in ['golpe_grave', 'click_luz', 'ding', 'pop', 'drain', 'tic_tac', 'whoosh', 'impresora', 'ka_ching', 'monedas']}
-poner(sfx['golpe_grave'], 0.25, -3)
+poner(sfx['golpe_grave'], 0.05, -5)
 poner(sfx['click_luz'], 0.35, -6)
 poner(sfx['ding'], 5.2, -8)
 for i in range(8):
@@ -99,14 +99,14 @@ for t in (17.85, 19.85, 21.85):
 poner(sfx['whoosh'], 24.0, -10)
 poner(sfx['whoosh'], 26.85, -6)
 poner(leer(f'{M}/stinger_nivel.wav'), 27.05, -2)
-poner(sfx['pop'], 30.6, -8)
-for t in (35.9, 37.0, 46.5, 53.0):
+poner(sfx['pop'], 33.6, -8)
+for t in (36.0, 38.7, 48.3, 52.5):
     poner(sfx['impresora'], t, -11)
-for t, g in ((37.35, -8), (46.85, -6), (53.35, -8)):
+for t, g in ((39.05, -8), (48.65, -6), (52.85, -8)):
     poner(sfx['drain'], t, g)
 for i in range(18):
-    poner(sfx['pop'], 42.25 + i * .36, -14 - (i % 3) * 2)
-poner(sfx['pop'], 51.2, -8)
+    poner(sfx['pop'], 42.25 + i * .36, -18 - (i % 3) * 2)
+poner(sfx['pop'], 52.4, -8)
 poner(sfx['pop'], 54.0, -8)
 
 pk = np.abs(pista).max()
