@@ -36,7 +36,7 @@ export function vestir(M, o, look = {}) {
     K.rb(.08, .04, .008, '#ffffff', 0, .05, .121, {...t, rad: .003}); for (const s of [-1, 1]) K.bx(.014, .1, .012, look.delantal, s * .06, .19, .06, {...t, rx: -.35}) }
   if (look.saco) { for (const s of [-1, 1]) K.rb(.085, .18, .014, look.saco, s * .06, .07, .092, {...t, rad: .005}); K.bx(.04, .1, .008, P.rojo, 0, .1, .1, t) }
   const g = look.gorro, gc = look.gorroColor ?? P.rojo;
-  if (g === 'gorra') { K.sp(.2, gc, 0, .3, -.01, {...c, s: [1.05, .5, 1.02], seg: 20}); K.rb(.26, .022, .16, gc, 0, .29, .22, {...c, rad: .01}); K.sp(.025, gc, 0, .4, -.01, c) }
+  if (g === 'gorra') { K.sp(.2, gc, 0, .31, -.01, {...c, s: [1.06, .42, 1.03], seg: 20}); K.rb(.3, .025, .2, gc, 0, .3, .24, {...c, rad: .012}); K.rb(.36, .05, .2, '#ffffff', 0, .31, -.12, {...c, rad: .02}); K.sp(.022, P.blanco, 0, .395, -.01, c) }
   if (g === 'visera') { K.rb(.42, .06, .4, gc, 0, .25, 0, {...c, rad: .02}); K.rb(.3, .02, .16, gc, 0, .24, .26, {...c, rad: .008}) }
   if (g === 'papel') { K.rb(.36, .11, .34, gc, 0, .36, 0, {...c, rad: .012}); K.rb(.37, .03, .35, P.rosa, 0, .32, 0, {...c, rad: .01}) }
   if (g === 'boina') { K.cy(.2, .07, gc, .02, .35, -.01, {...c, r2: .14, rz: -.12}); K.sp(.018, gc, .03, .4, 0, c) }

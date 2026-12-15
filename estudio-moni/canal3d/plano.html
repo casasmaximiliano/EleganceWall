@@ -7,7 +7,7 @@ const q = new URLSearchParams(location.search);
 const mod = await import('./escenas/' + q.get('esc') + '.js');
 const M = await crearMotor({calidad: q.get('q') || 'alta', ...(mod.opciones || {})});
 const esc = await mod.default(M);
-window.DUR = esc.dur || 10;
+window.DUR = esc.dur || 10; window.M = M; window.ESC = esc;
 window.renderAt = t => { esc.camara(t); M.render(t); esc.hud?.update(t) };   // HUD opcional (lib/hud.js)
 window.listo = true;
 </script>
