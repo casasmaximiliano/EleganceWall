@@ -46,6 +46,7 @@ export default async function () {
     if (c === 'ocultos') { if (!a.ts?.length) a.ts = [0, 1, 2].map(i => a.t0 + .15 + i * (a.t1 - a.t0) / 3); ocultos(hud, a); continue }
     if (c === 'fuentes') { fuentes(hud, a); continue }
     if (c === 'recibo') { const {id, ...r} = a; hud.recibo({...r, lines: recibos[id] || []}); continue }
+    if (c === 'etiqueta' && a.mode === 'lower' && !a.at) a.at = {x: 90, y: 830};
     if (!hud[c]) throw new Error('componente HUD? ' + c);
     hud[c](a);
   }

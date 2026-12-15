@@ -142,12 +142,13 @@ function recibo(hud, p) {
     rows.forEach((r, k) => {
       const tl = r.L.t, a = k01(t, tl, tl + .35), nx = rows[k + max], c = nx ? E.inOutCubic(k01(t, nx.L.t, nx.L.t + .4)) : 0;
       r.wrap.style.height = (ROW * E.outCubic(a) * (1 - c)).toFixed(2) + 'px';
+      total += r.L.amount * E.outCubic(k01(t, tl + .45, tl + 1.05));   // las líneas plegadas también suman
       if (a <= 0 || c >= 1) { r.row.style.opacity = 0; return }
       r.row.style.opacity = (1 - c).toFixed(3);
       const n = Math.round(r.str.length * k01(t, tl + .08, tl + .42)); setText(r.a, r.str.slice(0, n)); setText(r.g, r.str.slice(n));
       r.row.style.background = rgba(COL.oro, .38 * (1 - k01(t, tl + .25, tl + 1.2)));
       r.row.style.transform = `translateX(${((1 - E.outBack(a)) * -40).toFixed(2)}px)`;
-      total += r.L.amount * E.outCubic(k01(t, tl + .45, tl + 1.05)); bump = Math.max(bump, pulse(t - tl - .95, .35));
+      bump = Math.max(bump, pulse(t - tl - .95, .35));
       feed += 7 * pulse(t - tl, .22);
     });
     setText(tv, money(Math.round(total))); tv.style.color = colorDe(Math.round(total));

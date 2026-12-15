@@ -98,6 +98,20 @@ for i, e in enumerate(edl):
         print(f"AVISO toma {e['k']} dura {e['dur']} s en {e['t0']}")
 
 # ---------- eventos por línea
+def resolver(v):
+    """tiempos anidados: {"linea": "sXX_lYY", "palabra"|"en": ...} → "t" absoluto (p. ej. ocultos.revela[].t, recibo.states[].t)"""
+    if isinstance(v, list):
+        return [resolver(x) for x in v]
+    if isinstance(v, dict):
+        if 'linea' in v and ('palabra' in v or 'en' in v):
+            r = next(x for x in tl if x['clave'] == v['linea'])
+            out = {k: resolver(x) for k, x in v.items() if k not in ('linea', 'palabra', 'en', 'mas')}
+            out['t'] = round(t_en(r, v), 3)
+            return out
+        return {k: resolver(x) for k, x in v.items()}
+    return v
+
+
 fin_sec = {}
 for r in tl:
     fin_sec[r['sec']] = r['t1']
@@ -106,7 +120,7 @@ for r in tl:
     if pl.get('sub'):
         hud.append({'c': 'sub', 't0': r['t0'] + pl.get('sub_en', 0) * r['dur'], 't1': r['t1'] + .15, 'text': pl['sub']})
     for ev in pl.get('hud', []):
-        e = {k: v for k, v in ev.items() if k not in ('palabra', 'en', 'mas', 'hasta')}
+        e = {k: resolver(v) for k, v in ev.items() if k not in ('palabra', 'en', 'mas', 'hasta')}
         e['t0'] = round(t_en(r, ev), 3)
         h = ev.get('hasta')
         if h == 'fin': e['t1'] = r['t1'] + .2

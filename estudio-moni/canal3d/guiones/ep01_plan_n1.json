@@ -1,0 +1,1369 @@
+{
+ "secciones": {
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -4
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "antes": {
+    "dur": 2.4,
+    "toma": "n1_orbita",
+    "p": {
+     "vacia": true,
+     "clima": "lluvia"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "store",
+      "sub": {
+       "en": "THE SETUP",
+       "es": "EL ARMADO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_apertura",
+   "musica_gan": -2,
+   "antes": {
+    "dur": 2.4,
+    "toma": "n1_orbita",
+    "p": {
+     "vacia": false,
+     "clima": "lluvia"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "cone",
+      "sub": {
+       "en": "OPENING MONTH",
+       "es": "EL PRIMER MES"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s01_l00": {
+   "toma": "n1_cocina_noche",
+   "caja": [
+    {
+     "v": 60000,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "gan": -10
+    }
+   ],
+   "sub": {
+    "en": "March · your kitchen table",
+    "es": "Marzo · la mesa de tu cocina"
+   }
+  },
+  "s01_l01": {
+   "toma": "n1_laptop",
+   "sub": {
+    "en": "Sells for $5.00 · costs $0.90",
+    "es": "Se vende a $5.00 · cuesta $0.90"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "five dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 1290,
+      "y": 420
+     },
+     "dx": -430,
+     "dy": -150,
+     "icon": "cone",
+     "text": "$5.00",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "palabra": "ninety cents",
+     "hasta": "fin",
+     "at": {
+      "x": 1290,
+      "y": 540
+     },
+     "dx": -430,
+     "dy": 110,
+     "icon": "receipt",
+     "text": "$0.90",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "five dollars",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "ninety cents",
+     "gan": -8
+    }
+   ]
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "n1_cono_gira",
+     "en": 0
+    },
+    {
+     "k": "n1_fila",
+     "p": {
+      "cam": "baja"
+     },
+     "en": 0.392
+    }
+   ],
+   "sub": {
+    "en": "No cooking. No grill. No chef.",
+    "es": "Sin cocina. Sin parrilla. Sin chef."
+   }
+  },
+  "s01_l03": {
+   "toma": "n1_alcancia",
+   "sub": {
+    "en": "All your money: $60,000",
+    "es": "Todo tu dinero: $60,000"
+   },
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n1a",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "piggy",
+     "no": "0000",
+     "max": 2,
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1500,
+       "y": 200,
+       "s": 0.72
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1a",
+     "icon": "piggy",
+     "label": "savings",
+     "amount": 60000,
+     "en": 0.12
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1a",
+     "icon": "bank",
+     "label": {
+      "en": "Loan",
+      "es": "Préstamo"
+     },
+     "amount": 0,
+     "palabra": "No bank"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.12,
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "palabra": "No bank",
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": "n1_mapa_playa",
+   "sub": {
+    "en": "2 blocks from the beach",
+    "es": "A 2 cuadras de la playa"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2,
+     "gan": -6
+    },
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": "n1_tu_sonrie"
+  },
+  "s01_l06": {
+   "toma": {
+    "k": "n1_orbita",
+    "p": {
+     "vacia": true,
+     "clima": "atardecer"
+    }
+   },
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": []
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "gan": -14,
+     "hasta": 4
+    },
+    {
+     "s": "pop",
+     "en": 0.05,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.35,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.65,
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": "n1_abril_calle",
+   "sub": {
+    "en": "April · 55°F and windy",
+    "es": "Abril · 55 °F y viento"
+   }
+  },
+  "s02_l01": {
+   "toma": "n1_ruth_vereda",
+   "sub": {
+    "en": "5-year lease · $2,500 a month",
+    "es": "Contrato a 5 años · $2,500 por mes"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "en": 0,
+     "hasta": "fin",
+     "mode": "lower",
+     "name": {
+      "en": "RUTH",
+      "es": "RUTH"
+     },
+     "sub": {
+      "en": "LANDLORD",
+      "es": "DUEÑA DEL LOCAL"
+     },
+     "icon": "key",
+     "at": {
+      "x": 90,
+      "y": 640
+     }
+    }
+   ]
+  },
+  "s02_l02": {
+   "toma": "n1_garantia",
+   "sub": {
+    "en": "If the shop can't pay, you pay.",
+    "es": "Si el local no paga, pagás vos."
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "you pay",
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l03": {
+   "toma": "n1_llave",
+   "sub": {
+    "en": "Deposit + first month: $7,500",
+    "es": "Depósito + primer mes: $7,500"
+   },
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n1",
+     "en": 0,
+     "hasta": "linea:s02_l12",
+     "icon": "store",
+     "no": "0001",
+     "max": 8,
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1600,
+       "y": 40,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "key",
+     "label": {
+      "en": "Deposit",
+      "es": "Depósito"
+     },
+     "amount": -7500,
+     "palabra": "Seven thousand"
+    }
+   ],
+   "caja": [
+    {
+     "v": 52500,
+     "palabra": "Seven thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "Seven thousand",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "Seven thousand",
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l04": {
+   "toma": "n1_techo_vacio",
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "no sink",
+     "hasta": "fin",
+     "at": {
+      "x": 700,
+      "y": 520
+     },
+     "dx": -260,
+     "dy": -170,
+     "icon": "x",
+     "text": {
+      "en": "NO SINK",
+      "es": "SIN PILETA"
+     },
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "palabra": "no drain",
+     "hasta": "fin",
+     "at": {
+      "x": 640,
+      "y": 760
+     },
+     "dx": -300,
+     "dy": 60,
+     "icon": "x",
+     "text": {
+      "en": "NO DRAIN",
+      "es": "SIN DESAGÜE"
+     },
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "palabra": "no outlet",
+     "hasta": "fin",
+     "at": {
+      "x": 1250,
+      "y": 560
+     },
+     "dx": 120,
+     "dy": -200,
+     "icon": "x",
+     "text": {
+      "en": "NO OUTLET",
+      "es": "SIN ENCHUFE"
+     },
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "no sink",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "no drain",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "no outlet",
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l05": {
+   "toma": "n1_obra",
+   "sub": {
+    "en": "Plumbing & build-out: $18,000",
+    "es": "Plomería y obra: $18,000"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "build",
+     "label": {
+      "en": "Build-out",
+      "es": "Obra"
+     },
+     "amount": -18000,
+     "palabra": "eighteen thousand"
+    }
+   ],
+   "caja": [
+    {
+     "v": 34500,
+     "palabra": "eighteen thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "eighteen thousand",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "eighteen thousand",
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.1,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.25,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": "n1_vitrina",
+   "sub": {
+    "en": "Used: $4,500 · New: $8,500",
+    "es": "Usada: $4,500 · Nueva: $8,500"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "fridge",
+     "label": {
+      "en": "Used cabinet",
+      "es": "Vitrina usada"
+     },
+     "amount": -4500,
+     "palabra": "four thousand five hundred"
+    }
+   ],
+   "caja": [
+    {
+     "v": 30000,
+     "palabra": "four thousand five hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "four thousand five hundred",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "four thousand five hundred",
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "palabra": "eight thousand",
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l07": {
+   "toma": "n1_tu_guino",
+   "sub": {
+    "en": "You save $4,000.",
+    "es": "Te ahorrás $4,000."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "four thousand",
+     "hasta": "fin",
+     "at": {
+      "x": 560,
+      "y": 330
+     },
+     "dx": -40,
+     "dy": 230,
+     "icon": "piggy",
+     "text": "+$4,000",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "palabra": "four thousand",
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l08": {
+   "toma": [
+    {
+     "k": "n1_permisos",
+     "en": 0
+    },
+    {
+     "k": "n1_pos",
+     "en": 0.383
+    }
+   ],
+   "sub": {
+    "en": "Permits $2,000 · POS $1,500",
+    "es": "Permisos $2,000 · Caja y posnet $1,500"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "check",
+     "label": "permits",
+     "amount": -2000,
+     "palabra": "two thousand"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "receipt",
+     "label": {
+      "en": "POS",
+      "es": "Caja"
+     },
+     "amount": -1500,
+     "palabra": "fifteen hundred"
+    }
+   ],
+   "caja": [
+    {
+     "v": 28000,
+     "palabra": "two thousand"
+    },
+    {
+     "v": 26500,
+     "palabra": "fifteen hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "palabra": "two thousand",
+     "gan": -6
+    },
+    {
+     "s": "impresora",
+     "palabra": "two thousand",
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "palabra": "fifteen hundred",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "fifteen hundred",
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l09": {
+   "toma": [
+    {
+     "k": "n1_utensilios",
+     "en": 0
+    },
+    {
+     "k": "n1_inventario",
+     "en": 0.487
+    }
+   ],
+   "sub": {
+    "en": "Equipment $3,000 · Inventory $4,000",
+    "es": "Utensilios $3,000 · Mercadería $4,000"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "supplies",
+     "label": "supplies",
+     "amount": -3000,
+     "palabra": "three thousand"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "cone",
+     "label": {
+      "en": "Inventory",
+      "es": "Mercadería"
+     },
+     "amount": -4000,
+     "palabra": "four thousand"
+    }
+   ],
+   "caja": [
+    {
+     "v": 23500,
+     "palabra": "three thousand"
+    },
+    {
+     "v": 19500,
+     "palabra": "four thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "three thousand",
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "palabra": "four thousand",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "four thousand",
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.08,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.2,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.62,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.75,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l10": {
+   "toma": "n1_muebles_cartel",
+   "sub": {
+    "en": "Tables, chairs & sign: $5,000",
+    "es": "Mesas, sillas y cartel: $5,000"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "n1",
+     "icon": "store",
+     "label": {
+      "en": "Furniture & sign",
+      "es": "Muebles y cartel"
+     },
+     "amount": -5000,
+     "palabra": "five thousand"
+    }
+   ],
+   "caja": [
+    {
+     "v": 14500,
+     "palabra": "five thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "five thousand",
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "palabra": "five thousand",
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.52,
+     "gan": -6
+    }
+   ]
+  },
+  "s02_l11": {
+   "toma": "n1_total",
+   "sub": {
+    "en": "$45,500 spent · $14,500 left",
+    "es": "$45,500 gastados · quedan $14,500"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "safety net",
+     "hasta": "fin",
+     "at": {
+      "x": 300,
+      "y": 140
+     },
+     "dx": 150,
+     "dy": 200,
+     "icon": "piggy",
+     "text": {
+      "en": "SAFETY NET",
+      "es": "RED DE SEGURIDAD"
+     },
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "Forty-five",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "safety net",
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l12": {
+   "toma": "n1_dani_entrevista",
+   "hud": [
+    {
+     "c": "etiqueta",
+     "palabra": "Dani",
+     "hasta": "fin",
+     "mode": "lower",
+     "name": {
+      "en": "DANI",
+      "es": "DANI"
+     },
+     "sub": {
+      "en": "AGE 19 · 2 SUMMERS",
+      "es": "19 AÑOS · 2 VERANOS"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s02_l13": {
+   "toma": "n1_dani_habla",
+   "hud": [
+    {
+     "c": "etiqueta",
+     "en": 0,
+     "hasta": "fin",
+     "mode": "lower",
+     "name": {
+      "en": "DANI",
+      "es": "DANI"
+     },
+     "sub": {
+      "en": "YOUR FIRST HIRE",
+      "es": "TU PRIMERA EMPLEADA"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s02_l14": {
+   "toma": "n1_staff",
+   "sub": {
+    "en": "2 employees · $15/h · 400 h/month",
+    "es": "2 empleados · $15/h · 400 h/mes"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "fifteen dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 560,
+      "y": 640
+     },
+     "dx": -60,
+     "dy": -330,
+     "icon": "staff",
+     "text": {
+      "en": "$15/h",
+      "es": "$15/h"
+     },
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "palabra": "Four hundred",
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 640
+     },
+     "dx": 80,
+     "dy": -330,
+     "icon": "clock",
+     "text": {
+      "en": "400 h/mo",
+      "es": "400 h/mes"
+     },
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "fifteen dollars",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "Four hundred",
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l15": {
+   "toma": "n1_cartel_open",
+   "sub": {
+    "en": "May 1st.",
+    "es": "1 de mayo."
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.35,
+     "gan": -6
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": "n1_dia_apertura",
+   "sub": {
+    "en": "Opening day: 61°F · 38 cones",
+    "es": "Día de apertura: 61 °F · 38 conos"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "thirty-eight",
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 470
+     },
+     "dx": 160,
+     "dy": -200,
+     "icon": "cone",
+     "text": {
+      "en": "38 cones",
+      "es": "38 conos"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.05,
+     "gan": -14,
+     "hasta": 4
+    },
+    {
+     "s": "pop",
+     "palabra": "thirty-eight",
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "n1_reloj_mira",
+     "en": 0
+    },
+    {
+     "k": "n1_dani_limpia",
+     "en": 0.509
+    }
+   ],
+   "sub": {
+    "en": "$190 in · $333 a day out",
+    "es": "Entran $190 · salen $333 por día"
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "hundred and ninety",
+     "hasta": "fin",
+     "x": 1440,
+     "y": 470,
+     "w": 640,
+     "h": 560,
+     "title": {
+      "en": "PER DAY",
+      "es": "POR DÍA"
+     },
+     "items": [
+      {
+       "v": 190,
+       "icon": "cone",
+       "color": "#2FAE74",
+       "label": {
+        "en": "Sales",
+        "es": "Ventas"
+       }
+      },
+      {
+       "v": 333,
+       "icon": "store",
+       "color": "#E4513F",
+       "label": {
+        "en": "Costs",
+        "es": "Costos"
+       }
+      }
+     ],
+     "badge": "−$143"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "hundred and ninety",
+     "gan": -8
+    },
+    {
+     "s": "drain",
+     "palabra": "three hundred thirty-three",
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": "n1_timelapse_sol",
+   "hud": [
+    {
+     "c": "calendario",
+     "en": 0,
+     "dur": 2.1,
+     "n": 4,
+     "unit": "days",
+     "from": "rain",
+     "to": "sun"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": "n1_fila",
+   "sub": {
+    "en": "May average: 120 cones a day",
+    "es": "Promedio de mayo: 120 conos por día"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "a hundred and twenty",
+     "hasta": "fin",
+     "at": {
+      "x": 1000,
+      "y": 600
+     },
+     "dx": 140,
+     "dy": -260,
+     "icon": "cone",
+     "text": {
+      "en": "120 cones/day",
+      "es": "120 conos/día"
+     },
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "a hundred and twenty",
+     "gan": -7
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.05,
+     "gan": -14
+    }
+   ]
+  },
+  "s03_l04": {
+   "toma": "n1_cono_costo",
+   "sub": {
+    "en": "Price $5.00 · cost $0.90",
+    "es": "Precio $5.00 · costo $0.90"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "five dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 860,
+      "y": 300
+     },
+     "dx": -360,
+     "dy": -60,
+     "icon": "cash",
+     "text": "$5.00",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "palabra": "ninety cents",
+     "hasta": "fin",
+     "at": {
+      "x": 900,
+      "y": 640
+     },
+     "dx": 330,
+     "dy": 40,
+     "icon": "receipt",
+     "text": "$0.90",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "five dollars",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "ninety cents",
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": "n1_cono_mano",
+   "sub": {
+    "en": "$4.10 profit per cone?",
+    "es": "¿$4.10 de ganancia por cono?"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "four dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 560,
+      "y": 470
+     },
+     "dx": -60,
+     "dy": -270,
+     "icon": "coins",
+     "text": "+$4.10",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "four dollars",
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": "n1_noche_libreta",
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l07": {
+   "toma": "n1_facturas",
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "n1m",
+     "en": 0,
+     "hasta": "linea:s03_l09",
+     "icon": "receipt",
+     "no": "0005",
+     "max": 4,
+     "title": {
+      "en": "EVERY MONTH",
+      "es": "CADA MES"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1460,
+       "y": 60,
+       "s": 0.7
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1m",
+     "icon": "key",
+     "label": "rent",
+     "amount": -2500,
+     "palabra": "two thousand five hundred"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1m",
+     "icon": "staff",
+     "label": "staff",
+     "amount": -6000,
+     "palabra": "six thousand"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1m",
+     "icon": "power",
+     "label": "power",
+     "amount": -900,
+     "palabra": "nine hundred"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "n1m",
+     "icon": "tax",
+     "label": {
+      "en": "Insurance+",
+      "es": "Seguro y otros"
+     },
+     "amount": -600,
+     "palabra": "six hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "palabra": "two thousand five hundred",
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "palabra": "six thousand",
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "palabra": "nine hundred",
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "palabra": "six hundred",
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l08": {
+   "toma": "n1_breakeven",
+   "sub": {
+    "en": "$10,000 a month = 85 cones a day",
+    "es": "$10,000 por mes = 85 conos por día"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "eighty-five",
+     "hasta": "fin",
+     "at": {
+      "x": 1080,
+      "y": 300
+     },
+     "dx": -420,
+     "dy": 40,
+     "icon": "flag",
+     "text": {
+      "en": "85 cones/day",
+      "es": "85 conos/día"
+     },
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "palabra": "Including the cold ones",
+     "hasta": "fin",
+     "at": {
+      "x": 1080,
+      "y": 640
+     },
+     "dx": -460,
+     "dy": 60,
+     "icon": "snow",
+     "text": {
+      "en": "EVERY month",
+      "es": "TODOS los meses"
+     },
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "palabra": "Ten thousand",
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "palabra": "eighty-five",
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "palabra": "Including",
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": "n1_mayo_cierra",
+   "sub": {
+    "en": "May profit: +$4,098",
+    "es": "Ganancia de mayo: +$4,098"
+   },
+   "caja": [
+    {
+     "v": 18598,
+     "palabra": "four thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "four thousand",
+     "gan": -5
+    },
+    {
+     "s": "stinger_nivel",
+     "palabra": "four thousand",
+     "mas": 0.3,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l10": {
+   "toma": "n1_brindis",
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3,
+     "gan": -6
+    },
+    {
+     "s": "monedas",
+     "en": 0.3,
+     "gan": -12
+    }
+   ]
+  }
+ }
+}

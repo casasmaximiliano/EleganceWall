@@ -76,6 +76,9 @@ export async function crearMotor({calidad = 'alta', W = 1920, H = 1080, cielo = 
 
   const foco = new THREE.Vector3();
   function render(t) {
+    // three r160 no tiene scene.environmentIntensity: en presets nocturnos (env < .25) se aplica a los materiales que siguen en 1
+    if (!S.userData._env && S.environmentIntensity !== undefined && S.environmentIntensity < .25) { S.userData._env = 1;
+      S.traverse(o => { for (const m of [].concat(o.material || [])) if (m.envMapIntensity === 1) m.envMapIntensity = S.environmentIntensity }) }
     for (const e of anim) {
       if (e.mx) { if (e.tramos) { mezclarTramos(e, t) } else e.mx.setTime(t) }
       if (e.upd) e.upd(t, e.o) }
