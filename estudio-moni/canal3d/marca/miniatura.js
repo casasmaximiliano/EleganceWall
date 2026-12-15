@@ -1,0 +1,93 @@
+// Renderer de marca y miniaturas de "You Open a Business" (Playwright + SwiftShader, igual que foto.js).
+//
+//   node marca/miniatura.js ep01            → marca/ep01_mini_A.png, ep01_mini_B.png (+ comparacion.jpg)
+//   node marca/miniatura.js avatar          → marca/avatar.png (3D) + marca/avatar_flat.png
+//   node marca/miniatura.js banner          → marca/banner.png
+//   node marca/miniatura.js todo            → todo lo anterior
+//   node marca/miniatura.js 3d <escena?params> <W> <H> <t> <salida.png> [q]   → solo el render 3D (para iterar)
+//   Opción global: --q=media (borrador rápido; por defecto 'alta' = AO + tilt-shift)
+//
+// Uso como módulo (fórmula de cada episodio):
+//   const {miniatura} = require('./marca/miniatura.js');
+//   await miniatura({out: 'marca/ep02_mini_A.png', escena: 'mini_lavadero?toma=A', t: 1.2,
+//                    numero: '$250,000', color: 'oro', palabras: 'WORTH IT?', lado: 'izq', flecha: {...}, sello: {...}});
+const {chromium} = require('playwright'); const path = require('path'); const fs = require('fs');
+const RAIZ = path.resolve(__dirname, '..'); const MARCA = __dirname; const RENDER = path.join(MARCA, 'render');
+const ARG = process.argv.slice(2); const Qarg = (ARG.find(a => a.startsWith('--q=')) || '--q=alta').slice(4);
+fs.mkdirSync(RENDER, {recursive: true});
+
+let _b = null;
+async function navegador() { return _b ??= await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files']}) }
+async function cerrar() { if (_b) await _b.close(); _b = null }
+
+// Render 3D de una escena (escenas/<nombre>.js) a W×H. escena puede traer parámetros: 'mini_heladeria?toma=A&emo=emote-yes'
+async function render3d(escena, {W = 1920, H = 1080, t = 1, out, q = Qarg} = {}) {
+  const [esc, qs = ''] = escena.split('?'); const b = await navegador();
+  const p = await b.newPage({viewport: {width: W, height: H}});
+  p.on('pageerror', e => console.error('pageerror', e.message)); p.on('console', m => m.type() === 'error' && console.error(m.text()));
+  const url = 'file://' + path.join(RAIZ, 'plano.html') + `?esc=${esc}&q=${q}&W=${W}&H=${H}` + (qs ? '&' + qs : '');
+  await p.goto(url); await p.waitForFunction(() => window.listo, null, {timeout: 300000});
+  const t0 = Date.now(); await p.evaluate(t => window.renderAt(+t), t);
+  await p.screenshot({path: out, type: 'png'}); await p.close(); console.log('3d', escena, `${W}x${H}`, 't=' + t, Date.now() - t0, 'ms →', path.relative(RAIZ, out)); return out }
+
+// Composición HTML (miniatura.html / banner.html / avatar.html) con datos → PNG
+async function componer(html, datos, {W, H, out}) {
+  const b = await navegador(); const p = await b.newPage({viewport: {width: W, height: H}});
+  p.on('pageerror', e => console.error('pageerror', e.message));
+  await p.goto('file://' + path.join(MARCA, html)); await p.evaluate(d => window.armar(d), datos);
+  await p.waitForFunction(() => window.listo === true, null, {timeout: 60000});
+  await p.screenshot({path: out, type: out.endsWith('.jpg') ? 'jpeg' : 'png', ...(out.endsWith('.jpg') ? {quality: 92} : {})}); await p.close(); console.log('html', html, '→', path.relative(RAIZ, out)); return out }
+
+// ======== FÓRMULA DE MINIATURA (una llamada por variante) ========
+// escena: 'mini_<negocio>?toma=X' (3D con camaraMini) · t: cuadro de la animación
+// numero: el número grande ('$60,000', '5 MONTHS', '−$3,200') · color: 'oro' | 'rojo' | 'verde' | 'blanco'
+// sobre: palabra chica arriba del número ('ONLY') · palabras: línea de abajo ('WORTH IT?')  → en total ≤ 3 palabras
+// lado: 'izq' | 'der' (dónde va el bloque de texto; el personaje va del otro lado)
+// flecha: {x, y, rot, largo} en px de 1280×720 (apunta con la punta hacia rot) · sello: {texto, x, y, rot, color}
+// render: true = volver a renderizar el 3D aunque exista marca/render/<nombre>.png
+async function miniatura({out, escena, t = 1, render = true, ...datos}) {
+  const base = path.join(RENDER, path.basename(out).replace(/\.png$/, '_3d.png'));
+  if (render || !fs.existsSync(base)) await render3d(escena, {W: 1920, H: 1080, t, out: base});
+  datos.fondo = 'render/' + path.basename(base);
+  return componer('miniatura.html', datos, {W: 1280, H: 720, out}) }
+
+// Hoja comparativa: nuestras miniaturas a 168×94 junto a la hoja de la competencia
+async function comparacion(mias, {out = path.join(MARCA, 'comparacion.jpg'), refs = path.join(MARCA, 'ref', 'refs.jpg')} = {}) {
+  return componer('comparacion.html', {mias: mias.map(m => path.basename(m) + '?v=' + Date.now()), refs: fs.existsSync(refs) ? 'ref/refs.jpg' : null}, {W: 1400, H: 900, out}) }
+
+// ======== EPISODIOS ========
+const EP = {
+  ep01: [
+    {out: 'ep01_mini_A.png', escena: 'mini_heladeria?toma=A', t: .55, numero: '$60,000', color: 'oro', palabras: 'ALL IN?', lado: 'izq',
+      flecha: {x: 560, y: 330, rot: 25, largo: 150}},
+    {out: 'ep01_mini_B.png', escena: 'mini_heladeria?toma=B', t: 1, sobre: 'ONLY', numero: '5 MONTHS', color: 'oro', lado: 'izq', sello: {texto: 'CLOSED', x: 330, y: 560, rot: -8, color: 'rojo'}},
+  ],
+};
+
+async function episodio(id) { const outs = [];
+  for (const v of EP[id]) outs.push(await miniatura({...v, out: path.join(MARCA, v.out)}));
+  await comparacion(outs); return outs }
+
+// ======== AVATAR Y BANNER ========
+async function avatar() {
+  const base = await render3d('marca_avatar', {W: 1600, H: 1600, t: 1.1, out: path.join(RENDER, 'avatar_3d.png')});
+  await componer('avatar.html', {fondo: 'render/avatar_3d.png', modo: '3d'}, {W: 800, H: 800, out: path.join(MARCA, 'avatar.png')});
+  await componer('avatar.html', {modo: 'plano'}, {W: 800, H: 800, out: path.join(MARCA, 'avatar_flat.png')});
+  await componer('avatar.html', {modo: 'prueba', a: 'avatar.png', b: 'avatar_flat.png'}, {W: 900, H: 300, out: path.join(RENDER, 'avatar_prueba.png')}) }
+async function banner() {
+  await render3d('marca_banner', {W: 2560, H: 1440, t: 1, out: path.join(RENDER, 'banner_3d.png')});
+  await componer('banner.html', {fondo: 'render/banner_3d.png'}, {W: 2560, H: 1440, out: path.join(MARCA, 'banner.png')});
+  await componer('banner.html', {fondo: 'render/banner_3d.png', guias: true}, {W: 2560, H: 1440, out: path.join(RENDER, 'banner_guias.jpg')}) }
+
+module.exports = {render3d, componer, miniatura, comparacion, episodio, avatar, banner, EP};
+
+if (require.main === module) (async () => {
+  const [cmd, ...r] = ARG.filter(a => !a.startsWith('--'));
+  try {
+    if (cmd === '3d') await render3d(r[0], {W: +r[1], H: +r[2], t: +r[3], out: path.resolve(r[4]), q: r[5] || Qarg});
+    else if (cmd === 'avatar') await avatar();
+    else if (cmd === 'banner') await banner();
+    else if (cmd === 'todo') { await avatar(); await banner(); for (const id of Object.keys(EP)) await episodio(id) }
+    else if (EP[cmd]) await episodio(cmd);
+    else console.log('uso: node marca/miniatura.js ep01|avatar|banner|todo|3d ...');
+  } finally { await cerrar() } })();

@@ -18,6 +18,13 @@ def leer(p):
     return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
 
 
+def media(x, w):
+    c = np.cumsum(np.concatenate([[0.], x.astype(np.float64)]))
+    r = (c[w:] - c[:-w]) / w
+    pad = len(x) - len(r)
+    return np.pad(r, (pad // 2, pad - pad // 2), 'edge').astype(np.float32)
+
+
 def db(x):
     return 10 ** (x / 20)
 
@@ -67,11 +74,11 @@ musica('tema_construccion', 29.1, DUR, fin=1.5)
 env = np.zeros(len(pista), np.float32)
 v = np.abs(voz).max(1)
 w = int(.05 * SR)
-v = np.convolve(v, np.ones(w) / w, 'same')
+v = media(v, w)
 i0 = int(T_VOZ * SR)
 env[i0:i0 + len(v)] = (v > .02)[:len(env) - i0]
 k = int(.25 * SR)  # ataque/relajación suaves
-env = np.convolve(env, np.ones(k) / k, 'same')
+env = media(env, k)
 duck = 1 - env * (1 - db(-9))
 pista += mus * duck[:, None] * db(-2)
 
