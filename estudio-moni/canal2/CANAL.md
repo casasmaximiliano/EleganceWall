@@ -1,5 +1,7 @@
 # Hoy Abres: ficha del canal nuevo
 
+> **Obsoleta desde el 15/12:** el canal nuevo es "You Open a Business", en inglés. La ficha vigente es `../canal3d/CANAL.md`.
+
 Formato: historias de negocios en primera persona ("POV: Abres…"). Narrador en segunda persona (tú) y números reales en una "cuenta". Ver `../investigacion/canal_nuevo.md`.
 
 ## Identidad

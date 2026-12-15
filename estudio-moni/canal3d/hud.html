@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;width:1920px;height:1080px;overflow:hidden}</style>
+<script type="module">
+// Página solo-HUD (fondo transparente) para renderizar la capa de gráficos aparte: hud.html?hud=ep01_piloto_hud&lang=en
+const q = new URLSearchParams(location.search);
+const mod = await import('./escenas/' + q.get('hud') + '.js');
+const r = await mod.default();
+window.DUR = r.dur; window.renderAt = t => r.hud.update(t); window.listo = true;
+</script>
