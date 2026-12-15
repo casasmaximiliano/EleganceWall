@@ -170,3 +170,113 @@ El usuario no quiere los tres formatos en un canal. Pidió como máximo uno en M
 Decisión propuesta:
 - **Canal nuevo: POV de negocio** (B, con temas de A adentro). Voz: Puck en español y Charon en inglés.
 - **Moni: solo Shorts de "Dos caminos"** (C), con la voz rioplatense de Charon de Gemini, sin ElevenLabs. Los largos de Moni se pasan a privados en vez de borrarse: el efecto es el mismo y se puede deshacer.
+
+## Ronda 7 completa y plan final (15/12)
+
+### Datos
+Ronda 7: 77 búsquedas, 2.013 canales y 85.293 videos. Total acumulado: **11.269 canales y 465.474 videos**.
+
+POV de negocios en videos largos, publicados hace 2 semanas a 18 meses:
+
+| Idioma | Videos | Canales | Mediana de vistas | Videos con más de 100 k |
+|---|---|---|---|---|
+| Español | 168 | 76 | **391** | 5 |
+| Portugués | 160 | 47 | 2.240 | 9 |
+| Inglés | 185 | 59 | **6.719** | 18 |
+
+- **En los canales chicos** (menos de 100 k suscriptores), el 5,9 % de los POV de negocio pasa 100 k vistas, contra el 3,5 % de otros POV. Sigue siendo el mejor subformato.
+- **En español el formato se está llenando de copias flojas:**
+  - "POV: Abres una Lavandería con $30.000 y Descubres la Realidad": 54 vistas.
+  - Canales nuevos como Mente Millonaria (0 suscriptores) o El Primer Billete (2).
+  - Conclusión: **la fórmula sola no alcanza, deciden la calidad y el empaque.**
+- **Ganadores en español:**
+  - Mr Explica: 11 k suscriptores, mediana de 58 k vistas con solo 15 videos, 17 minutos y 1,8 videos por semana.
+  - La Primera Venta, Relatos Pintados, Realidad X.
+- **En inglés:** Mr. Ranks ("Your Life as an Airport Owner", 400 k), BGBID (creado en octubre de 2026, mediana de 25 k) y Finance POV.
+- **En portugués:** Hipoteticamente (mediana 14 k, 34 minutos), Por 1 dia y Rico em Silêncio.
+- **El inglés rinde 17 veces más en la mediana.** Esto refuerza la pista de audio en inglés en el mismo canal.
+
+### Cómo están hechos los 11 mejores (Gemini 3.5 Flash Lite)
+1. **Arrancan en un momento concreto, con hora y lugar:** "Son las 5:20 de la mañana…", "Viernes, 7:40, patio de una transportadora…", "Tu jefe acaba de despedirte". Nunca arrancan con "hoy vamos a ver".
+2. **El detonante es una pérdida o una presión:** un despido, un préstamo, una herencia que da pérdidas, un trabajo agotador.
+3. **Avanzan por niveles o capítulos** ("Level One: The First Machine") y el dinero se cuenta en cada paso.
+4. **Los costos ocultos son el corazón del video:** burocracia, capital de trabajo, comisiones, el gas. Las mejores historias en portugués (churrasquería, pollería, pizzería) son realistas: muestran "facturación alta contra margen real". Ese es el ángulo útil que pidió el usuario.
+5. **Hay un giro cada 2 a 4 minutos:** un robo, la pandemia, un competidor, el agotamiento.
+6. **Cierran con una reflexión en una frase,** a veces con un loop o una pregunta para los comentarios.
+7. **Ritmo y duración:** 130–165 palabras por minuto, 2 a 4 cortes cada 10 segundos, 12 a 28 minutos.
+
+### Plan del canal
+- **Canales:** 1 canal nuevo (POV de negocios) más Moni, que pasa a solo Shorts de "Dos caminos". Los largos de Moni se pasan a privados.
+- **Nombre:** "Abres un Negocio" (@abresunnegocio, recomendado) o "Dueño por un Día" (@duenoporundia). Los dos handles están libres. Lo decide el usuario.
+- **Nicho:** negocios y emprendimiento.
+- **Subnicho:** "abres un negocio de verdad y ves la cuenta real". Son negocios de barrio que cualquiera podría abrir, con números reales en USD, costos ocultos y finales que no siempre son felices.
+  - Es la diferencia contra las copias en español del tipo "…y te haces MILLONARIO" (fantasía).
+  - Sirve de verdad para quien quiere emprender, sin ser asesoramiento financiero.
+- **Público:** 20 a 45 años, empleados y emprendedores de Latinoamérica e hispanos de EE. UU. que fantasean con "poner algo". En inglés: el mismo perfil en EE. UU.
+- **Formato:**
+  - Segunda persona ("tú"), con un arranque en un momento concreto.
+  - 4 a 6 niveles o capítulos.
+  - "La cuenta" (el ticket) se actualiza en cada nivel.
+  - Un giro cada 2 a 4 minutos.
+  - Balance final: cuánto ganaste por hora, en cuántos meses recuperaste la inversión.
+  - Cierre con una frase y una pregunta.
+- **Duración:** 15 a 18 minutos. Es el rango de Mr Explica y La Primera Venta, y lo que se puede renderizar.
+- **Frecuencia:** 2 por semana (miércoles y domingo a las 18:00, hora de Argentina) durante los primeros 10.
+  - Los datos muestran que publicar más no acelera; el que más rinde en español publica 1,8 por semana.
+  - El render 3D da para eso.
+  - Si el render se optimiza, se sube a 3 por semana desde el video 11.
+- **Estilo visual:** 3D tipo diorama (`canal3d/`), con modelos CC0 de Kenney y Quaternius y locales modelados en código. "La cuenta" aparece en 3D en la escena. Las imágenes no llevan palabras, solo números.
+- **Voz:** Gemini TTS en el plan gratis. Puck para español neutro y Charon para inglés. Un video por día como máximo por modelo.
+  - Hay que cortar la instrucción de estilo, que el TTS lee en voz alta.
+- **Idiomas:**
+  - Español es el audio principal.
+  - Inglés va como pista propia cuando YouTube habilite el audio multilingüe al canal; hasta entonces, el doblaje automático de YouTube.
+  - Títulos, descripciones y subtítulos en los dos idiomas.
+  - Montos siempre en USD.
+- **Shorts:** ninguno hasta tener 15 largos. Después, cortes verticales de los mismos largos.
+
+### Riesgos de monetización y cómo se cubren
+- **Contenido no auténtico** (julio de 2025):
+  - Cada historia se investiga aparte, con costos reales de fuentes citadas en la descripción.
+  - Negocio, estructura, giros y final cambian en cada video.
+  - Nada de plantillas con datos intercambiables.
+  - El 3D se arma por escena.
+- **Personas de IA que dan consejos de finanzas:** el narrador no es un experto ni da consejos. Cuenta la historia de "tú". El cierre aclara "historia ilustrativa, no es asesoramiento financiero".
+- **Anunciantes:** nada de temas de delito (lavado de dinero, casinos truchos, narcos), aunque rindan.
+- **Contenido sintético realista:** no aplica, porque es animación con estilo de juguete.
+
+### Primeros 10 videos
+Los números son ilustrativos y se verifican con Python en cada guion.
+
+| # | Título | Gancho (primeros segundos) | Miniatura |
+|---|---|---|---|
+| 1 | POV: Abres una heladería con $18.000… y llega el invierno | "Son las 7 de la mañana del 1 de diciembre y tienes la llave de un local vacío." | Tú frente a la heladería, nieve, ticket con "-$18.000" en rojo |
+| 2 | POV: Abres un lavadero de autos y el primer mes pierdes $2.400 | "Es sábado, llueve, y tienes 6 autos en fila… que se van." | Auto con espuma, tú con la manguera, "-$2.400" |
+| 3 | POV: Te despiden y gastas la indemnización en un food truck | "Tu jefe acaba de despedirte. Te dan un sobre con $14.000." | Caja de cartón contra food truck, flecha, "$14.000" |
+| 4 | POV: Compras una franquicia famosa y descubres cuánto se lleva la marca | "Firmas 40 páginas. En la página 31 dice 6 %." | Contrato gigante, tú pequeño, "6 %" en rojo |
+| 5 | POV: Abres una hamburguesería solo por delivery y la app se queda con el 30 % | "Son las 21:40 y tienes 38 pedidos. Ninguno es tuyo del todo." | Hamburguesa partida en 70/30 |
+| 6 | POV: Abres una cafetería justo enfrente de una cadena gigante | "Del otro lado de la calle hay una fila de 20 personas. En tu local, cero." | Dos cafeterías enfrentadas, la tuya vacía |
+| 7 | POV: Heredas el negocio de tu abuelo y pierde $3.000 por mes | "El abogado te da un llavero y una carpeta roja." | Llave antigua, ferretería vieja, "-$3.000/mes" |
+| 8 | POV: Tu barbería se llena tanto que empieza a perder plata | "Hay 9 personas esperando. Y este mes vas a perder plata." | Fila larga y ticket en rojo |
+| 9 | POV: Abres un gimnasio de barrio: en enero se llena, en marzo no | "2 de enero, 7 de la mañana: hay fila para entrar." | Gimnasio lleno contra vacío, calendario |
+| 10 | POV: Pones un kiosco al lado de una escuela | "Suena el timbre de las 10:15. Tienes 15 minutos para vender todo el día." | Kiosco con chicos y reloj |
+
+Orden pensado para el algoritmo:
+- Los videos 1 a 3 son los más universales y visuales: definen el público.
+- Los videos 4 y 5 suman el ángulo de "letra chica".
+- Ninguno usa "te haces millonario". Los finales se alternan entre buenos y malos.
+- Se descartaron como primeros temas la máquina expendedora y la reventa de celulares, porque ya existen en inglés y en portugués con mucho éxito.
+
+### Producción (por video)
+1. Investigación de costos y números con Python, y guion de 2.200–2.600 palabras con niveles y la cuenta.
+2. Voz con Gemini TTS en bloques y alineación de frases.
+3. Escenas 3D por nivel y render de noche, con una meta de 6 horas o menos por video.
+4. Música, efectos, subtítulos en español e inglés, y miniatura 3D (dos versiones para Probar y comparar).
+5. Programación con Metricool. La pista en inglés la carga el usuario en Studio (unos 2 minutos).
+
+### Pendiente del usuario
+- Elegir el nombre.
+- Aprobar el estilo 3D.
+- Crear el canal como cuenta de marca y verificar el teléfono.
+- Conectar el canal nuevo y Moni en Metricool.
+- Pasar los largos de Moni a privados.
