@@ -1,0 +1,125 @@
+/* HUD de "You Open a Business": capa HTML sobre el canvas WebGL (1920x1080). Sin transitions ni animations:
+   todo estilo dinámico lo calcula lib/hud.js en función de t. Fuentes locales (OFL): Fredoka (números) y Nunito (etiquetas). */
+@font-face { font-family: 'HudDisplay'; src: url(fonts/fredoka-latin-500-normal.woff2) format('woff2'); font-weight: 500; }
+@font-face { font-family: 'HudDisplay'; src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2'); font-weight: 600; }
+@font-face { font-family: 'HudDisplay'; src: url(fonts/fredoka-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'HudText'; src: url(fonts/nunito-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'HudText'; src: url(fonts/nunito-latin-800-normal.woff2) format('woff2'); font-weight: 800; }
+@font-face { font-family: 'HudText'; src: url(fonts/nunito-latin-900-normal.woff2) format('woff2'); font-weight: 900; }
+
+.hud {
+  --crema: #FFF6EF; --tinta: #1F2433; --verde: #2FAE74; --rojo: #E4513F; --oro: #F5B83D; --azul: #5AA9E6; --gris: #7A8194;
+  --sombra: 0 5px 0 rgba(31,36,51,.13), 0 22px 50px rgba(31,36,51,.30);
+  position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; pointer-events: none; z-index: 10;
+  font-family: 'HudText', 'Inter', sans-serif; font-weight: 900; color: var(--tinta);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+}
+.hud * { box-sizing: border-box; transition: none !important; animation: none !important; }
+.hud .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.hud .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.hud .num { font-family: 'HudDisplay', 'Inter Display', sans-serif; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.hud .chip { display: flex; align-items: center; justify-content: center; border-radius: 50%; flex: none; }
+.hud .chip svg { display: block; }
+.hud .card { background: var(--crema); border-radius: 30px; box-shadow: var(--sombra); }
+.hud .dim { background: radial-gradient(ellipse at 50% 50%, rgba(31,36,51,.25) 0%, rgba(31,36,51,.62) 100%); }
+
+/* 1. Recibo */
+.hud .rc { filter: drop-shadow(0 22px 22px rgba(31,36,51,.32)) drop-shadow(0 3px 3px rgba(31,36,51,.18)); }
+.hud .rc-edge svg { display: block; }
+.hud .rc-body { background: var(--crema); padding: 14px 40px 22px; }
+.hud .rc-head { display: flex; align-items: center; gap: 18px; padding: 8px 0 18px; }
+.hud .rc-title { font-family: 'HudDisplay'; font-weight: 600; font-size: 38px; line-height: 1; }
+.hud .rc-no { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 24px; color: var(--gris); text-align: right; line-height: 1.25; }
+.hud .rc-rule { height: 0; border-top: 4px dashed rgba(31,36,51,.28); margin: 4px 0 10px; }
+.hud .rc-rule2 { height: 10px; border-top: 4px solid var(--tinta); border-bottom: 4px solid var(--tinta); margin: 12px 0 12px; }
+.hud .rc-line { overflow: hidden; height: 0; }
+.hud .rc-row { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 10px; margin: 0 -10px; border-radius: 14px; }
+.hud .rc-lab { font-weight: 800; font-size: 28px; color: var(--gris); white-space: nowrap; }
+.hud .rc-amt { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 44px; letter-spacing: -.02em; white-space: pre; }
+.hud .rc-ghost { color: transparent; }
+.hud .rc-total { display: flex; align-items: center; justify-content: space-between; height: 84px; transform-origin: 100% 50%; }
+.hud .rc-tl { font-weight: 900; font-size: 34px; letter-spacing: .14em; }
+.hud .rc-tv { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 58px; letter-spacing: -.03em; }
+.hud .rc-bar { margin-top: 14px; display: flex; justify-content: center; opacity: .75; }
+
+/* 2. Nivel */
+.hud .lv-panel { background: var(--tinta); }
+.hud .lv-panel::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,246,239,.07) 3px, transparent 3.5px); background-size: 46px 46px; }
+.hud .lv-stripe { background: var(--oro); }
+.hud .lv-cont { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hud .lv-row { display: flex; align-items: center; gap: 56px; }
+.hud .lv-word { font-weight: 900; font-size: 64px; letter-spacing: .3em; color: var(--oro); line-height: 1; margin-left: .3em; }
+.hud .lv-num { font-size: 330px; line-height: .82; color: var(--crema); }
+.hud .lv-sub { margin-top: 44px; font-family: 'HudDisplay'; font-weight: 600; font-size: 76px; color: var(--crema); line-height: 1; }
+.hud .lv-dots { margin-top: 44px; display: flex; gap: 18px; }
+.hud .lv-dots i { display: block; width: 22px; height: 22px; border-radius: 11px; background: rgba(255,246,239,.25); }
+.hud .lv-dots i.on { background: var(--oro); width: 64px; }
+.hud .lv-dots i.done { background: rgba(245,184,61,.6); }
+.hud .lv-wm { position: absolute; right: -60px; bottom: -120px; color: rgba(255,246,239,.05); transform: rotate(-14deg); }
+
+/* 3. Caja / saldo */
+.hud .mb-pill { display: flex; align-items: center; gap: 20px; padding: 16px 34px 16px 16px; border-radius: 999px; }
+.hud .mb-val { font-size: 70px; line-height: 1; min-width: 300px; }
+.hud .mb-track { margin-top: 10px; height: 12px; border-radius: 6px; background: rgba(31,36,51,.12); overflow: hidden; width: 300px; }
+.hud .mb-fill { height: 100%; border-radius: 6px; width: 0; }
+.hud .mb-pop { padding: 10px 26px; border-radius: 999px; font-size: 48px; color: var(--crema); box-shadow: 0 4px 0 rgba(31,36,51,.18), 0 14px 30px rgba(31,36,51,.3); white-space: nowrap; transform-origin: 0 50%; }
+
+/* 4. Callout */
+.hud .co-b { display: flex; align-items: center; gap: 16px; padding: 12px 30px 12px 12px; border-radius: 999px; white-space: nowrap; }
+.hud .co-v { font-size: 60px; line-height: 1; }
+.hud .co-u { font-weight: 800; font-size: 32px; color: var(--gris); }
+
+/* 5. Gráficos */
+.hud .ch { padding: 34px 44px 30px; }
+.hud .ch-head { display: flex; align-items: center; gap: 18px; height: 72px; }
+.hud .ch-title { font-family: 'HudDisplay'; font-weight: 600; font-size: 44px; }
+.hud .ch-tot { margin-left: auto; display: flex; align-items: baseline; gap: 14px; }
+.hud .ch-tot b { font-weight: 900; font-size: 26px; letter-spacing: .14em; color: var(--gris); }
+.hud .ch-tot span { font-size: 56px; }
+.hud .br-area { position: relative; }
+.hud .br-col { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center; }
+.hud .br-v { font-size: 54px; line-height: 1; margin-bottom: 14px; white-space: nowrap; }
+.hud .br-bar { border-radius: 22px 22px 8px 8px; }
+.hud .br-base { position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: var(--tinta); }
+.hud .br-ic { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.hud .br-lab { font-weight: 800; font-size: 28px; color: var(--gris); }
+.hud .br-badge { position: absolute; padding: 8px 24px; border-radius: 999px; color: var(--crema); font-size: 50px; transform-origin: 50% 50%; box-shadow: 0 4px 0 rgba(31,36,51,.2); }
+.hud .ln-svg text { font-family: 'HudText'; font-weight: 900; }
+
+/* 6. Calendario */
+.hud .cal-card { position: absolute; width: 560px; border-radius: 34px; overflow: visible; }
+.hud .cal-top { height: 92px; background: var(--rojo); border-radius: 34px 34px 0 0; position: relative; }
+.hud .cal-ring { position: absolute; top: -22px; width: 26px; height: 64px; border-radius: 13px; background: var(--tinta); box-shadow: inset 0 -8px 0 rgba(255,255,255,.12); }
+.hud .cal-body { height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.hud .cal-n { font-size: 250px; line-height: .9; display: flex; align-items: flex-start; }
+.hud .cal-n small { font-size: 130px; color: var(--oro); margin-top: 18px; margin-right: 6px; }
+.hud .cal-w { margin-top: 10px; font-size: 46px; letter-spacing: .12em; text-align: center; line-height: 1.1; }
+.hud .cal-sheet { position: absolute; left: 0; top: 92px; width: 560px; height: 380px; border-radius: 0 0 34px 34px; background: #f3e6da; transform-origin: 50% 0; box-shadow: 0 10px 20px rgba(31,36,51,.15); }
+.hud .cal-sea { position: absolute; width: 230px; height: 230px; border-radius: 50%; box-shadow: var(--sombra); display: flex; align-items: center; justify-content: center; }
+
+/* 7. Subtítulos */
+.hud .cap { position: absolute; left: 160px; width: 1600px; text-align: center; font-weight: 900; font-size: 62px; line-height: 1.18; color: #fff;
+  -webkit-text-stroke: 12px var(--tinta); paint-order: stroke fill; }
+.hud .cap span { display: inline-block; margin: 0 .02em; transform-origin: 50% 70%; }
+
+/* 8. Pregunta final */
+.hud .end-card { position: absolute; width: 1120px; padding: 48px 70px 54px; display: flex; flex-direction: column; align-items: center; }
+.hud .end-amt { font-size: 180px; line-height: 1; color: var(--verde); margin-top: 18px; }
+.hud .end-q { font-family: 'HudDisplay'; font-weight: 600; font-size: 74px; line-height: 1.1; text-align: center; margin-top: 14px; }
+.hud .end-opts { display: flex; gap: 60px; margin-top: 40px; }
+.hud .end-opt { position: relative; }
+.hud .end-opt b { position: absolute; right: -10px; top: -10px; width: 58px; height: 58px; border-radius: 50%; background: var(--tinta); color: var(--crema); font-family: 'HudDisplay'; font-weight: 700; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+.hud .end-disc { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: 800; font-size: 30px; color: var(--crema); letter-spacing: .02em; }
+
+/* 9. Gancho + etiqueta "You" */
+.hud .hk-pill { display: flex; align-items: center; gap: 34px; padding: 26px 70px 26px 26px; border-radius: 999px; background: var(--tinta); box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 40px 80px rgba(0,0,0,.35); }
+.hud .hk-num { font-size: 230px; line-height: .9; color: var(--crema); white-space: nowrap; }
+.hud .hk-row { display: flex; align-items: center; gap: 30px; }
+.hud .hk-q { font-size: 150px; color: var(--tinta); line-height: 1; }
+.hud .tag { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; }
+.hud .tag-pill { display: flex; align-items: center; gap: 14px; padding: 10px 30px 10px 10px; border-radius: 999px; background: var(--tinta); box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 16px 34px rgba(31,36,51,.35); }
+.hud .tag-name { font-weight: 900; font-size: 40px; letter-spacing: .1em; color: var(--crema); line-height: 1; white-space: nowrap; }
+.hud .tag-tip { width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 18px solid var(--tinta); margin-top: -1px; }
+.hud .lt { display: flex; align-items: center; gap: 22px; padding: 16px 44px 16px 16px; border-radius: 999px; }
+.hud .lt-name { font-weight: 900; font-size: 52px; letter-spacing: .08em; line-height: 1; }
+.hud .lt-sub { font-size: 44px; line-height: 1; margin-top: 6px; }
