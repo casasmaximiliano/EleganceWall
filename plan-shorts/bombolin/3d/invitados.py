@@ -1647,6 +1647,103 @@ def copito(o):
     frame(sc)
     return sc
 
+
+def _galleta_mate(m):
+    """Masa horneada: mate (sin barniz) y con granito fino, para que no parezca de plástico."""
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.92
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.0
+    if "Specular IOR Level" in b.inputs:
+        b.inputs["Specular IOR Level"].default_value = 0.25
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 90.0
+    nz.inputs["Detail"].default_value = 4.0
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.12
+    nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    # tostado: un poco más oscuro en manchitas, como galleta de verdad
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    nz2 = nt.nodes.new("ShaderNodeTexNoise")
+    nz2.inputs["Scale"].default_value = 6.0
+    mix.inputs["Factor"].default_value = 0.0
+    rmp = nt.nodes.new("ShaderNodeMapRange")
+    rmp.inputs["From Min"].default_value = 0.45
+    rmp.inputs["From Max"].default_value = 0.75
+    rmp.inputs["To Max"].default_value = 0.35
+    nt.links.new(nz2.outputs["Fac"], rmp.inputs["Value"])
+    nt.links.new(rmp.outputs["Result"], mix.inputs["Factor"])
+    mix.inputs["A"].default_value = b.inputs["Base Color"].default_value[:]
+    mix.inputs["B"].default_value = tuple(M.srgb2lin(c) for c in (160, 88, 38)) + (1,)
+    nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
+
+
+def jengibrito(o):
+    """Jengibrito, la galleta de jengibre que cobra vida (día 22): galleta gordita color jengibre con glaseado blanco
+    ondulado en las puntas de brazos y piernas, tres botones de caramelo rojo, verde y rojo, ojos grandes, mejillas
+    rosadas de glaseado, moño rojo de Navidad y boca que habla. Brazos «arm» y pies «foot» (con su glaseado) se
+    mueven en los perfiles."""
+    sc = setup()
+    Gi = mat("ginger", (196, 122, 62), 0.75)
+    _galleta_mate(Gi)
+    Ic = mat("icing", (255, 252, 245), 0.35)
+    # cuerpo y cabeza (galleta gruesa y redondeada: se lee también de perfil)
+    bc, br = (0, 0, 0.78), (0.42, 0.33, 0.42)
+    sphere(bc, br, Gi, name="body")
+    hc, hr = (0, 0, 1.45), (0.46, 0.42, 0.42)
+    sphere(hc, hr, Gi, seg=64, name="head")
+    # glaseado ondulado alrededor de la cabeza (borde de la galleta, como en las de verdad)
+    for k in range(26):
+        a = math.radians(-110 + k * 220 / 25)
+        x, z = hc[0] + math.sin(a) * hr[0] * 0.86, hc[2] + math.cos(a) * hr[2] * 0.86
+        sphere((x, surf_y(hc, hr, x, z) + 0.01, z), (0.028, 0.015, 0.028), Ic, seg=12, name="icing")
+    # brazos: cortitos y redondos, un poco abiertos; glaseado en zigzag cerca de la mano
+    for s_ in (-1, 1):
+        a = sphere((s_ * 0.5, -0.02, 0.9), (0.27, 0.15, 0.14), Gi, name="arm")
+        a.rotation_euler = (0, s_ * math.radians(28), 0)
+        # línea de glaseado ondulada que cruza la muñeca (bolitas pegadas = línea suave)
+        ca, sa = math.cos(math.radians(28)), math.sin(math.radians(28))
+        cx, cz = s_ * (0.5 + 0.7 * 0.27 * ca), 0.9 - 0.7 * 0.27 * sa
+        for k in range(23):
+            p = -0.085 + 0.17 * k / 22
+            q = 0.018 * math.sin(k / 22 * math.pi * 4)
+            x = cx + s_ * sa * p + s_ * ca * q
+            z = cz + ca * p - sa * q
+            y = -0.02 - 0.107 * math.sqrt(max(0.0, 1 - (p / 0.1) ** 2)) - 0.004
+            sphere((x, y, z), (0.017, 0.012, 0.017), Ic, seg=10, name="arm")
+    # piernas («foot»): bastoncitos redondos con glaseado en zigzag abajo
+    for s_ in (-1, 1):
+        sphere((s_ * 0.2, -0.02, 0.24), (0.15, 0.16, 0.26), Gi, name="foot")
+        for k in range(23):
+            dx = -0.11 + 0.22 * k / 22
+            z = 0.13 + 0.018 * math.sin(k / 22 * math.pi * 4)
+            y = -0.02 - 0.142 * math.sqrt(max(0.0, 1 - (dx / 0.133) ** 2)) - 0.004
+            sphere((s_ * 0.2 + dx, y, z), (0.017, 0.012, 0.017), Ic, seg=10, name="foot")
+    # botones de caramelo
+    for z, col in [(0.98, (230, 40, 50)), (0.8, (60, 170, 90)), (0.62, (230, 40, 50))]:
+        sphere((0, surf_y(bc, br, 0, z) + 0.01, z), (0.06, 0.035, 0.06), mat(f"candy{col}", col, 0.2), name="button")
+        sphere((-0.02, surf_y(bc, br, 0, z) - 0.02, z + 0.025), (0.018, 0.01, 0.014), mat("glint", (255, 255, 255),
+               0.1, emis=1.0), name="button")
+    # moño rojo de Navidad en el cuello
+    Rd = mat("gbow", (215, 30, 45), 0.4)
+    yb = surf_y(bc, br, 0, 1.12) - 0.02
+    for s_ in (-1, 1):
+        b = sphere((s_ * 0.1, yb, 1.13), (0.1, 0.045, 0.065), Rd, name="bow")
+        b.rotation_euler = (0, s_ * math.radians(12), 0)
+    sphere((0, yb - 0.02, 1.13), (0.04, 0.04, 0.045), Rd, name="bow")
+    # cara: ojos grandes (sin cejas), mejillas de glaseado rosado, boca que habla
+    eyes(hc, hr, 0.16, 1.53, 0.12, (80, 50, 30), Gi)
+    for s_ in (-1, 1):
+        x = s_ * 0.3
+        sphere((x, surf_y(hc, hr, x, 1.37) + 0.005, 1.37), (0.07, 0.02, 0.05), mat("gcheek", (255, 140, 165), 0.5),
+               name="cheek")
+    put_mouth(hc, hr, 1.33, 0.2, o)
+    frame(sc)
+    return sc
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1658,6 +1755,7 @@ ANIMALS = {
     "Abeja": abeja, "Mariposa": mariposa,
     "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
     "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
+    "Jengibrito": jengibrito,
 }
 
 

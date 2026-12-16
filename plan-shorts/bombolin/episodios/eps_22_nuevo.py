@@ -36,17 +36,35 @@ Jengibrito (invitados.py + ciclo de correr + voz JENGIBRITO en ElevenLabs + GUES
 (musica, stt, alinear, ESCENAS_GALLETAS; _req.json listo, 100/100); registrar el día (EPS_C, staging, ORIGINAL,
 MUSICA 22); voces. Miniatura: Toto con la boca muy abierta + Jengibrito grande corriendo, fondo de la cocina.
 """
+import math
+
 from vivos import OBJ
 
 MU = dict(mode="mundo")
 CO = dict(mode="theme", name="cocina_navidad")
 
-# lugares de la cocina (coordenadas del mundo 3D; ajustar cuando exista el tema)
-MESA = (0.0, 2.4)        # la mesa del medio, donde se cocina (alto ≈ 0,8)
-HORNO = (5.6, 6.2)       # delante del horno
-FREGADERO = (-5.0, 6.2)  # delante de la pileta de lavar
-VENTANA = (2.0, 7.4)
-PUERTA = (-9.4, 1.2)
+# lugares de la cocina (coordenadas reales del tema cocina_navidad, 3d/cocina.py)
+MESA = (0.0, 2.6)          # la mesa del medio (rect x −2,05..2,05, y 1,45..3,75; alto 0,94; mantel hasta 0,32)
+HORNO = (7.4, 6.5)         # delante del horno
+DENTRO_HORNO = (7.4, 8.3)  # adentro del horno: la profundidad lo tapa (la bandeja entra y sale sin cortes)
+FREGADERO = (-5.0, 6.8)    # delante de la pileta de lavar
+VENTANA = (2.6, 7.9)
+PUERTA = (-9.6, 1.2)
+MESA_RECT = (-2.05, 2.05, 1.45, 3.75)
+
+
+def _fuera(p, margen=0.45):
+    """Nadie se para DENTRO de la mesa: un punto que cae en la mesa pasa detrás (cocinan del otro lado, de frente a
+    la cámara, como en un programa de cocina) o al costado si está cerca de una punta."""
+    if not isinstance(p, tuple):
+        return p
+    x0, x1, y0, y1 = MESA_RECT
+    x, y = p
+    if x0 - margen < x < x1 + margen and y0 - margen < y < y1 + margen:
+        if abs(x) > 1.7:
+            return (math.copysign(x1 + margen + 0.05, x), min(max(y, y0), y1))
+        return (x, y1 + margen + 0.05)
+    return p
 
 # objetos 3D que hay que modelar (3d/objetos22.py)
 OBJ22 = ["flour22", "egg22", "bowl22", "dough22", "dough22_man", "rollpin22", "cutter22", "cutter22_man",
@@ -78,7 +96,7 @@ def CARA(who, que, frm, hasta=None):
 
 
 def _cast(*pares):
-    return [dict(mode="pos", who=w, at=a) for w, a in pares]
+    return [dict(mode="pos", who=w, at=_fuera(a)) for w, a in pares]
 
 
 def G(sp, at, alto, frm=0, hasta=None, **kw):
@@ -269,12 +287,15 @@ S22 = [
         L("PIPO", "¡Un, dos, tres, a descubrir otra vez!")]),
 ]
 
-# lugares de la persecución (ajustar con el tema real)
-BAJO_MESA = (0.0, 2.6)
-JUNTO_HORNO = (4.6, 5.4)
-HARINA = (-2.6, 3.8)
-JUNTO_VENTANA = (2.4, 6.6)
-WALK = lambda who, to, frm, **kw: dict(mode="walk", who=who, to=to, frm=frm, **kw)
+# lugares de la persecución (tema cocina_navidad)
+BAJO_MESA = "bajo_mesa"        # (0, 2,7): debajo de la mesa, el mantel lo tapa
+JUNTO_HORNO = "junto_horno"    # (5,6, 6,3)
+HARINA = (-2.6, 5.0)
+JUNTO_VENTANA = "junto_ventana"  # (1,1, 6,9)
+
+
+def WALK(who, to, frm, **kw):
+    return dict(mode="walk", who=who, to=to if kw.get("escondido") else _fuera(to), frm=frm, **kw)
 
 STAGE22 = {
     # 0 · gancho = primer cuadro: Toto enorme con la boca abierta delante del bol (plano cercano)
@@ -339,7 +360,7 @@ STAGE22 = {
         *_cast(("ABU", (4.2, 4.6)), ("TOTO", (5.2, 3.8)), ("PIPO", (2.6, 3.0)), ("LULA", (3.4, 2.0))),
         ON("mitt22", "ABU", 0, w=0.3),
         OBJ("bandeja", "tray22_raw", en=(3.4, 4.4), alto=0.25, mostrar=True,
-            pasa=[("agarra", "ABU", 0), ("suelta", HORNO, 4)]),
+            pasa=[("agarra", "ABU", 0), ("suelta", DENTRO_HORNO, 4)]),
         WALK("TOTO", HORNO, 1), A("TOTO", "senalar", 1, hacia="horno"), CARA("PIPO", "sorpresa", 2),
         A("PIPO", "brazos_arriba", 2), A("LULA", "mirar_camara", 3), A("LULA", "brazos_arriba", 3),
         A("TOTO", "agacharse", 3), SFX("ding", 4, at="fin")],
@@ -358,7 +379,7 @@ STAGE22 = {
          *_cast(("ABU", (4.4, 4.4)), ("TOTO", (2.8, 2.6)), ("PIPO", (1.8, 1.4)), ("LULA", (3.8, 1.6)),
                 ("ZUMBI", (1.0, 3.2))),
          ON("mitt22", "ABU", 0, w=0.3),
-         OBJ("doradas", "tray22_gold", en=HORNO, alto=0.25, frm=0, mostrar=True,
+         OBJ("doradas", "tray22_gold", en=DENTRO_HORNO, alto=0.25, frm=0, mostrar=True,
              pasa=[("agarra", "ABU", 0), ("suelta", MESA, 1)]),
          dict(mode="sparkle", who="ABU"), A("PIPO", "brazos_arriba", 1), A("TOTO", "saltar_alto", 2),
          A("LULA", "brazos_arriba", 3), A("PIPO", "mirar_camara", 4)],
@@ -439,3 +460,31 @@ STAGE22 = {
          A("PIPO", "mirar_camara", 0), A("LULA", "saltar_alto", 1), A(J, "girar", 2), A("TOTO", "girar", 3),
          A("PIPO", "brazos_arriba", 4)],
 }
+
+
+# ------------------------------------------------------------------ ajustes a la cocina real (16/12)
+# En la vista «detalle» (la mesa de cerca) solo entra lo que está DETRÁS de la mesa: ahí cocinan del otro lado,
+# de frente a la cámara, como en un programa de cocina. Jengibrito despierta parado ARRIBA de la mesa
+# (lugar «sobre_mesa», alto 0,94: al bajarse salta).
+_DETRAS = [(-2.9, 4.35), (-1.45, 4.5), (0.0, 4.35), (1.45, 4.5), (2.9, 4.35)]
+
+
+def _detras_de_la_mesa(st):
+    pos = [d for d in st if isinstance(d, dict) and d.get("mode") == "pos" and d["who"] != J]
+    pos.sort(key=lambda d: d["at"][0] if isinstance(d["at"], tuple) else 0.0)
+    slots = _DETRAS if len(pos) >= 4 else _DETRAS[1:4] if len(pos) == 3 else [(-1.0, 4.4), (1.0, 4.4)][:len(pos)]
+    for d, p in zip(pos, slots):
+        d["at"] = p
+
+
+for _k, _st in STAGE22.items():
+    _cam0 = next((d for d in _st if isinstance(d, dict) and d.get("mode") == "cam" and d.get("frm", 0) == 0), None)
+    if _cam0 and _cam0["vista"] == "detalle":
+        _detras_de_la_mesa(_st)
+    for _d in _st:
+        if isinstance(_d, dict) and _d.get("mode") == "pos" and _d["who"] == J and _d["at"] in ((0.4, 4.25), (0.4, 2.2)):
+            _d["at"] = "sobre_mesa"
+# escena 15: seis en cuadro; Abu va al costado derecho de la mesa (no delante, que en «detalle» queda afuera)
+for _d in STAGE22[15]:
+    if isinstance(_d, dict) and _d.get("mode") == "pos" and _d["who"] == "ABU":
+        _d["at"] = (3.3, 3.3)

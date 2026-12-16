@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room cuarto_noche cuarto_navidad pueblo_navidad bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
+Temas: room cuarto_noche cuarto_navidad pueblo_navidad cocina_navidad bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -1071,6 +1071,9 @@ TEMAS["pueblo_navidad"] = dict(
              "arbol": (-3.4, 2.4), "regalos": (-4.6, 2.6), "muneco": (5.6, 5.8), "farol": (7.4, 5.4),
              "camino": (0.0, 6.0), "fondo": (0.0, 7.6), "junto_baston": (-1.8, 3.4), "plaza": (1.2, 3.8)},
 )
+# ---- Día 22 (16/12): la cocina navideña de Abu Tortu (3d/cocina.py) ----
+import cocina as _cocina  # noqa: E402
+TEMAS["cocina_navidad"] = _cocina.TEMA
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).
