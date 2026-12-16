@@ -3,3 +3,4 @@ node_modules
 musica/*.wav
 voz/ep01/*.wav
 voz/ep01/lineas/
+voz/ep01/trans_*.json
