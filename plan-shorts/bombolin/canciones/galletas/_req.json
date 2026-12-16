@@ -1,0 +1,162 @@
+{
+ "mecanica": "acumulativa con gestos: cada estrofa suma un paso de la receta con su gesto y su sonido (lavar las manos ¡chas!, harina ¡puf!, romper el huevo ¡crac!, batir ¡tac!, el rodillo, cortar estrellas) y el niño los imita; en el estribillo amasa con las manos (¡plas, plas, plas!) y se queda quieto en «a esperar»; el puente es pregunta y respuesta (¿el horno quema? ¡sí, señor!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "kids pop with hand claps",
+   "bright piano",
+   "finger snaps",
+   "sleigh bells",
+   "pop bass",
+   "light pop drums",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the answers",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "112 bpm",
+   "major key",
+   "fun",
+   "cozy kitchen"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rock",
+   "electric guitar",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "ukulele"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Galletita, galletita,",
+     "redondita y calentita!",
+     "Mezclo, amaso: ¡plas, plas, plas!,",
+     "¡y al horno… a esperar!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Primero lavo mis manitas,",
+     "¡chas, chas, chas!, con burbujitas.",
+     "Harina blanca: ¡puf, puf, puf!,",
+     "¡me hace cosquillas: achú!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "full band",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Galletita, galletita,",
+     "redondita y calentita!",
+     "Mezclo, amaso: ¡plas, plas, plas!,",
+     "¡y al horno… a esperar!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "lighter"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Rompo un huevo: ¡crac, crac, crac!,",
+     "lo bato rápido: ¡tac, tac, tac!",
+     "Con el rodillo, ruedo, ruedo,",
+     "y hago estrellas con mis dedos."
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "full band",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Galletita, galletita,",
+     "redondita y calentita!",
+     "Mezclo, amaso: ¡plas, plas, plas!,",
+     "¡y al horno… a esperar!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids shout the answers"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¿El horno quema? ¡Sí, señor!",
+     "¿Lo tocamos? ¡No, mejor no!",
+     "¿Cuánto falta? ¡Un ratito!",
+     "¿Y qué hacemos? ¡Un bailecito!"
+    ]
+   },
+   {
+    "section_name": "Chorus 4",
+    "positive_local_styles": [
+     "full band",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Galletita, galletita,",
+     "redondita y calentita!",
+     "Mezclo, amaso: ¡plas, plas, plas!,",
+     "¡y al horno… a esperar!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big final chorus",
+     "everyone sings",
+     "faster"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Galletita, galletita,",
+     "redondita y calentita!",
+     "Mezclo, amaso: ¡plas, plas, plas!,",
+     "¡y al horno… a esperar!"
+    ]
+   }
+  ]
+ }
+}
