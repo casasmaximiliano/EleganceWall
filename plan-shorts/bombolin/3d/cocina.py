@@ -165,6 +165,7 @@ def _window():
 def _jardin(X):
     """El jardín de afuera en 3D, con los mismos pinos nevados, lomas y muñeco del escenario de nieve: se ve por
     la puerta-ventana con profundidad de verdad (cambia con cada vista), no un dibujo pegado en el vidrio."""
+    antes = set(bpy.data.objects)
     Sn = mat("snowg", (236, 243, 255), 0.65)
     cube((X, 26, -0.02), (22, 16.8, 0.04), Sn, 0.0)  # piso de nieve (empieza detrás de la pared)
     for (x, y, sx, sz, c) in [(X - 10, 38, 12, 5, (225, 235, 255)), (X + 9, 40, 14, 6, (215, 228, 252)),
@@ -182,6 +183,24 @@ def _jardin(X):
         sph((X + rnd.uniform(-6, 6), rnd.uniform(9.6, 20), rnd.uniform(0.4, 6)), (rnd.uniform(0.04, 0.08),) * 3,
             mat("kflake", WHITE, 0.6, emis=0.8), seg=8)
     # sin luz propia afuera: en EEVEE una luz fuerte detrás de la pared se filtra y deja una trama de cuadritos
+    # en su lugar, todo lo de afuera tiene un poco de luz propia (día nublado de invierno), con materiales copiados
+    # para no iluminar las cosas de adentro que comparten material
+    copias = {}
+    for o in set(bpy.data.objects) - antes:
+        for sl in getattr(o, "material_slots", []):
+            m = sl.material
+            if m is None or m.name.startswith("ksky") or m.name.startswith("kflake"):
+                continue
+            if m.name not in copias:
+                c = m.copy()
+                c.name = m.name + "_afuera"
+                b = c.node_tree.nodes.get("Principled BSDF")
+                if b is not None:
+                    col = b.inputs["Base Color"].default_value
+                    b.inputs["Emission Color"].default_value = (col[0], col[1], col[2], 1)
+                    b.inputs["Emission Strength"].default_value = 0.55
+                copias[m.name] = c
+            sl.material = copias[m.name]
 
 
 def _oven():
