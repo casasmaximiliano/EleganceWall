@@ -93,7 +93,7 @@ CHAR = {
                     amp={"caminar": (0.12, 0.14, 18), "correr": (0.2, 0.3, 30)}),
     # Jengibrito (día 22): galleta de jengibre; piernas «foot» y brazos «arm» con su glaseado; corre mucho
     "Jengibrito": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"bow"}, face_c=(0, 0),
-                       feet={"foot"}, hip=0.46, mov={"arm": "arm"}, guest=True, cara={"perfil": 36.0, "tres4": 30.0},
+                       feet={"foot"}, hip=0.46, mov={"arm": "arm"}, guest=True, cara={"perfil": 36.0, "tres4": 30.0}, drop_lejos={"perfil": {"cheek"}},
                        incl={"correr": 12.0},
                        amp={"caminar": (0.2, 0.12, 24), "correr": (0.34, 0.22, 40)}),
 }
@@ -172,6 +172,8 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
         o["lado"] = 1 if o.matrix_world.translation.x > cf["pivot"][0] else -1
         if base(o) in cf.get("drop", ()):
             bpy.data.objects.remove(o, do_unlink=True)
+        elif base(o) in cf.get("drop_lejos", {}).get(orient, ()) and o["lado"] == cf.get("lado_lejos", 1):
+            bpy.data.objects.remove(o, do_unlink=True)  # de perfil, el cachete del lado lejano se salía de la cara
     piv = cf["pivot"]
     th_b, th_f = ANG[orient]
     th_f = cf.get("cara", {}).get(orient, th_f)  # Toto: la boca casi no se veía de perfil

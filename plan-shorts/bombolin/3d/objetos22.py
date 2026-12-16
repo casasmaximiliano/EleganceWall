@@ -444,7 +444,7 @@ def icing22():
     cone((0, 0, 0.09), 0.06, 0.02, 0.16, mat("icingtip22", (210, 215, 225), 0.2, metal=0.8))
     Ic = mat("icing22w", BLANCO, 0.15)
     # una gota gorda de glaseado colgando de la punta (no un hilo que parezca una letra)
-    meta("gota22", Ic, [((0, 0, -0.02), (0.045, 0.045, 0.06)), ((0, 0, -0.1), (0.07, 0.07, 0.07))], res=0.008)
+    meta("gota22", Ic, [((0, 0, -0.01), (0.03, 0.03, 0.05)), ((0, 0, -0.07), (0.048, 0.048, 0.048))], res=0.006)
     for o in list(sc.objects):
         if o.parent is None:
             o.matrix_world = Matrix.Rotation(R(-45), 4, "Y") @ o.matrix_world
@@ -538,8 +538,11 @@ def sparkle22():
                 tube([(t * ca, 0, t * sa), (t * ca + 0.14 * math.cos(b), 0, t * sa + 0.14 * math.sin(b))], 0.035, Bl)
         sphere((0.55 * ca, 0, 0.55 * sa), (0.07,) * 3, Wh, seg=20)
     sphere((0, -0.02, 0), (0.13,) * 3, Au, seg=32)
-    halo = mat("sparkle22halo", (200, 230, 255), 0.5, emis=0.6, alpha=0.25)
-    sphere((0, 0.06, 0), (0.72, 0.02, 0.72), halo, seg=48)
+    # resplandor que se desvanece hacia afuera: discos apilados muy transparentes (más denso en el centro)
+    halo = mat("sparkle22halo", (215, 238, 255), 0.5, emis=0.5, alpha=0.028)
+    for k in range(20):
+        r = 0.2 + 0.028 * k
+        sphere((0, 0.06 + 0.002 * k, 0), (r, 0.001, r), halo, seg=64)
     for (x, z, r) in [(0.72, 0.5, 0.11), (-0.7, -0.45, 0.09), (-0.6, 0.62, 0.07)]:
         shape(star_pts(5, r, r * 0.45), Au, depth=0.02, bevel=0.02, loc=(x, -0.05, z), smooth=False)
     for o in sc.objects:  # de frente a la cámara (que mira desde -Y, un poco desde arriba)
