@@ -25,40 +25,76 @@ VENTANA_X = 2.6
 FREG_X = -5.0
 HELADERA = dict(x=10.0, y=3.4)
 
-WALL = (255, 228, 170)
-CAB = (130, 190, 240)
-CAB2 = (165, 210, 245)
+# MISMA CASA que el cuarto de Bombolín (escenarios.room): empapelado amarillo con lunares y estrellitas, zócalo
+# celeste de friso con moldura blanca, piso de madera, banderines y muebles gruesos de colores fuertes
+WALL, WALL2 = (255, 236, 150), (255, 214, 120)
+CAB = (120, 195, 255)
+CAB2 = (255, 250, 235)
 WHITE = (255, 255, 255)
 WOOD = (225, 170, 110)
 
 
 def _floor():
-    slab((0, 0, -0.05), (22, 22, 0.05), tiles("kfloor", (255, 246, 228), (175, 215, 240), (236, 228, 212), size=1.25,
-                                              plane="floor", rough=0.35), 0.0)
+    """Piso de madera igual al del cuarto y una alfombra redonda grande (menta con borde blanco) bajo la mesa."""
+    wood = bpy.data.materials.new("wood")
+    wood.use_nodes = True
+    nt = wood.node_tree
+    b = nt.nodes["Principled BSDF"]
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.inputs["Scale"].default_value = 8.0
+    rp = nt.nodes.new("ShaderNodeValToRGB")
+    rp.color_ramp.elements[0].color = (0.66, 0.43, 0.25, 1)
+    rp.color_ramp.elements[1].color = (0.85, 0.62, 0.40, 1)
+    nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
+    nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
+    bpy.ops.mesh.primitive_plane_add(size=40)
+    bpy.context.object.data.materials.append(wood)
+    cyl((0, 1.9, 0.02), 4.6, 0.04, mat("krug", (140, 215, 185), 0.95), v=64)
+    torus((0, 1.9, 0.05), 4.35, 0.12, mat("krugrim", WHITE, 0.95), sc=(1, 1, 0.4))
+    torus((0, 1.9, 0.05), 3.5, 0.05, mat("krugrim2", (200, 240, 220), 0.95), sc=(1, 1, 0.4))
 
 
 def _walls():
     cube((0, 9, 8), (20, 0.2, 9), mat("kwall", WALL, 0.9), 0.01)
-    cube((-11, 0, 8), (0.2, 20, 9), mat("kwall2", (255, 214, 150), 0.9), 0.01)
-    cube((11, 0, 8), (0.2, 20, 9), mat("kwall2", (255, 214, 150), 0.9), 0.01)
-    # zócalo blanco y friso de azulejos a la altura de la mesada en las tres paredes
-    for (loc, sc) in [((0, 8.76, 0.12), (20, 0.05, 0.12)), ((-10.76, 0, 0.12), (0.05, 20, 0.12)),
-                      ((10.76, 0, 0.12), (0.05, 20, 0.12))]:
-        cube(loc, sc, mat("kbase", WHITE, 0.5), 0.01)
-    rod((-20, 8.74, 6.95), (20, 8.74, 6.95), 0.07, mat("ktrim", WHITE, 0.4))
+    cube((-11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
+    cube((11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
+    # zócalo de friso celeste con moldura blanca (como en el cuarto), en las tres paredes
+    cube((0, 8.78, 0.9), (20, 0.06, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
+    for (x0, x1) in [(-0.4, 1.05), (4.15, 6.2), (10.6, 20)]:  # la moldura no cruza los azulejos de las mesadas
+        rod((x0, 8.7, 1.82), (x1, 8.7, 1.82), 0.09, mat("trim", WHITE, 0.4))
+    for k in range(-24, 25):
+        cube((k * 0.8, 8.72, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
+    for s in (-1, 1):
+        cube((s * 10.78, 0, 0.9), (0.06, 20, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
+        rod((s * 10.7, -20, 1.82), (s * 10.7, 20, 1.82), 0.09, mat("trim", WHITE, 0.4))
+        for k in range(-12, 12):
+            cube((s * 10.72, k * 0.8, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
+    # empapelado: lunares y estrellitas alternados (igual al cuarto), sin tapar la ventana ni la campana
+    rnd = random.Random(21)
+    for row in range(10):
+        z = 2.8 + row * 1.0
+        for col in range(-12, 13):
+            x = col * 1.0 + (0.5 if row % 2 else 0)
+            if abs(x - VENTANA_X) < 1.9 and z < 5.9 or abs(x - HORNO_X) < 1.5 and z < 6.3 or z < 4.5 and x < -0.3:
+                continue
+            if (col + row) % 2:
+                disc((x, 8.79, z), 0.12, mat("dot", WHITE, 0.8, emis=0.25), 0.02)
+            else:
+                star((x, 8.79, z), 0.16, mat("wstar", (255, 200, 110), 0.8), 0.02, spin=rnd.uniform(-0.3, 0.3))
 
 
 def _counter(x0, x1, sink_x=None):
     """Mueble bajo con puertas, mesada de madera y azulejos detrás."""
     xm, hw = (x0 + x1) / 2, (x1 - x0) / 2
-    cube((xm, 8.15, 0.52), (hw, 0.62, 0.5), mat("kcab", CAB, 0.5), 0.04)
+    cube((xm, 8.15, 0.55), (hw, 0.62, 0.55), mat("kcab", CAB, 0.5), 0.1)
     n = max(1, round((x1 - x0) / 1.1))
+    KC = [(255, 120, 140), (255, 210, 70), (130, 215, 120), (190, 140, 255)]
     for k in range(n):
         cx = x0 + (k + 0.5) * (x1 - x0) / n
-        cube((cx, 7.5, 0.55), ((x1 - x0) / n / 2 - 0.08, 0.04, 0.38), mat("kcabdoor", CAB2, 0.5), 0.05)
-        sph((cx + ((x1 - x0) / n / 2 - 0.25) * (1 if k % 2 else -1), 7.43, 0.75), (0.07,) * 3, mat("kknob", WHITE, 0.3), seg=12)
-    cube((xm, 8.08, 1.07), (hw + 0.06, 0.72, 0.06), mat("ktop", WOOD, 0.45), 0.03)
-    slab((xm, 8.77, 1.85), (hw, 0.03, 0.75), tiles("ksplash", WHITE, (205, 232, 250), (225, 235, 245), size=0.42, rough=0.2), 0.0)
+        cube((cx, 7.5, 0.58), ((x1 - x0) / n / 2 - 0.1, 0.05, 0.4), mat("kcabdoor", CAB2, 0.6), 0.08)
+        sph((cx, 7.4, 0.85), (0.1,) * 3, mat(f"kknob{k % 4}", KC[k % 4], 0.35), seg=16)
+    cube((xm, 8.08, 1.16), (hw + 0.08, 0.74, 0.08), mat("ktop", (255, 180, 90), 0.45), 0.05)
+    slab((xm, 8.62, 1.95), (hw, 0.03, 0.72), tiles("ksplash", WHITE, (255, 200, 215), (240, 225, 230), size=0.42, rough=0.2), 0.0)
     if sink_x is not None:  # fregadero: pileta de acero, canilla en arco y jabón
         cube((sink_x, 8.0, 1.06), (0.75, 0.45, 0.06), mat("ksteel", (205, 215, 225), 0.25), 0.04)
         cube((sink_x, 8.0, 1.08), (0.62, 0.34, 0.05), mat("ksink", (120, 135, 150), 0.3), 0.03)
@@ -137,20 +173,20 @@ def _oven():
     """Cocina con horno: cuerpo crema, hornallas, puerta con vidrio y luz naranja adentro, manija y 3 perillas
     (la del medio, ROJA y grande: la que gira Toto). Campana arriba y mesada chiquita al lado."""
     X = HORNO_X
-    C = mat("koven", (252, 246, 236), 0.35)
-    cube((X, 8.1, 0.62), (1.1, 0.66, 0.62), C, 0.06)
+    C = mat("koven", (240, 80, 85), 0.35)
+    cube((X, 8.1, 0.62), (1.1, 0.66, 0.62), C, 0.12)
     cube((X, 8.1, 1.27), (1.12, 0.68, 0.04), mat("kstovetop", (70, 70, 80), 0.3), 0.02)
     for (dx, dy) in [(-0.5, -0.25), (0.5, -0.25), (-0.5, 0.3), (0.5, 0.3)]:
         torus((X + dx, 8.1 + dy, 1.32), 0.2, 0.03, mat("kburner", (40, 40, 45), 0.4))
     cube((X, 8.6, 1.55), (1.1, 0.12, 0.25), C, 0.04)  # panel de atrás
     # puerta del horno con vidrio iluminado
-    cube((X, 7.42, 0.6), (0.98, 0.04, 0.48), mat("kovendoor", (240, 232, 220), 0.35), 0.04)
+    cube((X, 7.42, 0.6), (0.98, 0.04, 0.48), mat("kovendoor", (255, 235, 220), 0.35), 0.04)
     cube((X, 7.39, 0.58), (0.7, 0.02, 0.3), mat("kovenglass", (255, 150, 60), 0.2, emis=1.6), 0.03)
     rod((X - 0.7, 7.3, 1.0), (X + 0.7, 7.3, 1.0), 0.045, mat("kchrome", (230, 235, 240), 0.15))
     for s in (-1, 1):
         rod((X + s * 0.6, 7.42, 1.0), (X + s * 0.6, 7.3, 1.0), 0.035, mat("kchrome", (230, 235, 240), 0.15))
     # perillas en el frente de arriba: la del medio roja y grande
-    for (dx, r, c) in [(-0.7, 0.09, (230, 230, 230)), (0.0, 0.15, (235, 45, 55)), (0.7, 0.09, (230, 230, 230))]:
+    for (dx, r, c) in [(-0.7, 0.09, (255, 255, 255)), (0.0, 0.15, (255, 210, 60)), (0.7, 0.09, (255, 255, 255))]:
         cyl((X + dx, 7.4, 1.16), r, 0.08, mat(f"kknob{c}", c, 0.3), rot=(math.pi / 2, 0, 0), v=24)
         cube((X + dx, 7.34, 1.16 + r * 0.45), (0.015, 0.02, r * 0.45), mat("kknobline", WHITE, 0.3), 0.005)
     # pies
@@ -177,9 +213,9 @@ def _oven():
 
 def _fridge():
     X, Y = HELADERA["x"], HELADERA["y"]
-    F = mat("kfridge", (255, 135, 140), 0.35)
+    F = mat("kfridge", (150, 220, 190), 0.35)
     cube((X, Y, 1.75), (0.75, 1.05, 1.75), F, 0.25)
-    cube((X - 0.77, Y, 2.65), (0.02, 1.0, 0.02), mat("kfline", (220, 95, 105), 0.4), 0.005)  # unión de las puertas
+    cube((X - 0.77, Y, 2.65), (0.02, 1.0, 0.02), mat("kfline", (110, 185, 155), 0.4), 0.005)  # unión de las puertas
     for z0, z1 in ((0.4, 2.4), (2.9, 3.3)):
         rod((X - 0.82, Y - 0.75, z0), (X - 0.82, Y - 0.75, z1), 0.05, mat("kchrome", (230, 235, 240), 0.15))
     for (dy, dz, c) in [(0.3, 3.0, (255, 220, 80)), (0.0, 1.7, (120, 190, 255)), (0.45, 1.3, (130, 215, 120)),
@@ -298,8 +334,12 @@ def _table():
 
 
 def _xmas():
+    BC = [(255, 110, 140), (255, 210, 70), (110, 190, 255), (130, 215, 120), (190, 140, 255)]
+    S.bunting(-10.5, 10.5, 6.8, 8.6, 0.2, BC, n=24, size=0.38)  # la guirnalda de banderines de toda la casa
+    S.potted_plant(9.7, 5.9, 0, 1.2, pot=(255, 255, 255), leaf=(70, 180, 90), seed=6)
+    S.potted_plant(-1.0, 8.2, 1.24, 0.42, pot=(255, 160, 90), leaf=(90, 190, 90))  # plantita en la mesada
     LC = [(255, 80, 80), (255, 215, 70), (90, 180, 255), (120, 230, 120), (255, 130, 220)]
-    pts = [(-10.6, 8.6, 7.6), (-6.0, 8.6, 7.6), (-1.6, 8.6, 7.6), (1.0, 8.6, 6.4), (4.2, 8.6, 6.4), (6.4, 8.6, 7.6), (10.6, 8.6, 7.6)]
+    pts = [(-10.6, 8.6, 7.8), (-6.0, 8.6, 7.8), (-1.6, 8.6, 7.8), (1.0, 8.6, 7.6), (4.2, 8.6, 7.6), (6.4, 8.6, 7.8), (10.6, 8.6, 7.8)]
     for a, b in zip(pts, pts[1:]):
         S.light_string(a, b, 0.4, 10, LC)
     for zz in (6.6,):
@@ -356,6 +396,7 @@ TEMA = dict(
     obstaculos=[dict(rect=[MESA["x"] - MESA["hx"] - 0.15, MESA["y"] - MESA["hy"] - 0.15,
                            MESA["x"] + MESA["hx"] + 0.15, MESA["y"] + MESA["hy"] + 0.15], nombre="mesa", alto=MESA["alto"]),
                 dict(rect=[HELADERA["x"] - 0.8, HELADERA["y"] - 1.1, 10.8, HELADERA["y"] + 1.1], nombre="heladera"),
+                dict(c=[9.7, 5.9], r=0.9, nombre="planta"),
                 dict(c=[MESA["x"] - 2.7, MESA["y"] + 0.6], r=0.4, nombre="banquito", alto=0.6),
                 dict(c=[MESA["x"] + 2.7, MESA["y"] + 0.6], r=0.4, nombre="banquito", alto=0.6)],
     lugares={"centro": (0, 0.4), "frente": (0, -2.6), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (0, 6.4),
