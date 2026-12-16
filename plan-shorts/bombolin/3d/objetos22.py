@@ -252,23 +252,26 @@ def bowl22():
 
 
 def dough22():
-    """bollo de masa de jengibre: mate, aplastado abajo, con pliegues suaves"""
+    """bollo de masa de jengibre (mismo tono que la masa estirada): alto y abombado, con huella de dedo, un pliegue
+    y harina espolvoreada encima y alrededor, sobre la mesa"""
     sc = setup()
-    Ms = _mate(mat("dough22", (178, 108, 55), 0.9), grano=0.16)
-    meta("bollo22", Ms, [((0, 0, 0.17), (0.56, 0.49, 0.25)), ((0.2, -0.08, 0.27), (0.24, 0.22, 0.15)),
-                         ((-0.22, 0.06, 0.26), (0.26, 0.24, 0.14)), ((0.02, 0.2, 0.3), (0.2, 0.18, 0.1))])
-    # marca de dedo arriba (hoyito más oscuro)
-    sphere((0.08, -0.12, 0.415), (0.07, 0.06, 0.02), mat("dent22", (140, 82, 40), 0.95), seg=24)
-    # harina espolvoreada encima
+    Ms = _mate(mat("dough22", (215, 152, 92), 0.85), grano=0.14)
+    meta("bollo22", Ms, [((0, 0, 0.3), (0.5, 0.45, 0.32)), ((0.16, -0.06, 0.42), (0.26, 0.24, 0.22)),
+                         ((-0.18, 0.05, 0.4), (0.27, 0.25, 0.2)), ((0.0, 0.0, 0.1), (0.5, 0.45, 0.1))])
+    Dk = mat("dent22", (175, 112, 60), 0.95)
+    sphere((0.16, -0.1, 0.63), (0.07, 0.065, 0.025), Dk, seg=24)  # huella de dedo
     Fl = mat("dust22", (252, 250, 245), 0.95)
     import random as _r
     rr = _r.Random(22)
-    for _ in range(34):
-        a, d = rr.uniform(0, 6.28), rr.uniform(0, 0.33)
+    for _ in range(30):  # harina arriba
+        a, d = rr.uniform(0, 6.28), rr.uniform(0, 0.28)
         x, y = d * math.cos(a), d * math.sin(a) * 0.9
-        z = 0.2 + 0.22 * math.sqrt(max(0.0, 1 - (x / 0.58) ** 2 - (y / 0.5) ** 2)) + 0.03
-        sphere((x, y, z), (0.03, 0.03, 0.008), Fl, seg=8)
-    cam(sc, (0, 0, 0.22), 1.3, height=2.4)
+        sphere((x, y, 0.66 - 0.6 * d * d), (0.03, 0.03, 0.008), Fl, seg=8)
+    for _ in range(40):  # harina en la mesa, alrededor
+        a, d = rr.uniform(0, 6.28), rr.uniform(0.6, 0.95)
+        sphere((d * math.cos(a), d * math.sin(a) * 0.8, 0.005), (0.04, 0.04, 0.008), Fl, seg=8)
+    meta("harinamesa22", Fl, [((0.7, -0.35, 0.02), (0.18, 0.14, 0.05)), ((-0.65, -0.4, 0.015), (0.13, 0.1, 0.04))])
+    cam(sc, (0, 0, 0.3), 1.6, height=2.0)
     return sc
 
 
@@ -285,10 +288,11 @@ def dough22_man():
     _cinta(sil, 0.012, 0.012, mat("cutline22", (150, 90, 45), 0.9), z0=0.105, name="cutline22")
     _ = man
     # el cortante rojo al costado, como recién levantado
-    pts = _suave(_hombrecito(0.55), 4)
-    c = _cinta([(x + 1.55, z - 0.3) for (x, z) in pts], 0.14, 0.014, mat("cutterman22", ROJO, 0.55), z0=0.0)
-    _ = c
-    cam(sc, (0.25, 0, 0.05), 2.9, height=4.0)
+    pts = _suave(_hombrecito(1.0), 4)  # cortante grande, apoyado inclinado sobre el borde de la masa
+    c = _cinta([(x, z - 0.5) for (x, z) in pts], 0.2, 0.022, mat("cutterman22", ROJO, 0.35), z0=0.0)
+    c.location = (1.2, 0.05, 0.24)
+    c.rotation_euler = (0, R(-14), R(-20))
+    cam(sc, (0.35, 0, 0.05), 3.2, height=4.0)
     return sc
 
 
@@ -322,14 +326,15 @@ def rollpin22():
 
 
 def cutter22():
-    """cortante de galletas en forma de estrella, verde brillante, con la estrella de masa recién cortada al lado"""
+    """cortante de galletas en forma de estrella, amarillo brillante, visto desde arriba, con una estrella de masa
+    recién cortada al lado"""
     sc = setup()
-    pts = [(x, y) for (x, y) in star_pts(5, 0.52, 0.27)]
-    _cinta(_suave(pts, 2), 0.2, 0.024, mat("cutterstar22", (45, 185, 95), 0.3))
-    Ms = _mate(mat("starcookie22", MASA, 0.9), grano=0.12)
-    shape(_suave([(x * 0.55, y * 0.55) for (x, y) in star_pts(5, 0.52, 0.27)], 4), Ms, depth=0.03, bevel=0.03,
-          loc=(0.8, -0.25, 0.0), rot=(0, 0, R(15)), smooth=True)
-    cam(sc, (0.3, -0.1, 0.1), 1.9, height=2.2)
+    pts = [(x, y) for (x, y) in star_pts(5, 0.55, 0.26)]
+    _cinta(_suave(pts, 2), 0.2, 0.026, mat("cutterstar22", (255, 190, 30), 0.3))
+    Ms = _mate(mat("starcookie22", (215, 152, 92), 0.85), grano=0.12)
+    shape(_suave([(x * 0.8, y * 0.8) for (x, y) in star_pts(5, 0.55, 0.24)], 2), Ms, depth=0.035, bevel=0.035,
+          loc=(1.05, -0.3, 0.0), rot=(0, 0, R(15)), smooth=True)
+    cam(sc, (0.5, -0.15, 0.1), 2.1, height=5.0)
     return sc
 
 
@@ -438,9 +443,8 @@ def icing22():
     torus((0, 0, 1.0), 0.135, 0.035, mat("icingtie22", (60, 170, 90), 0.4))
     cone((0, 0, 0.09), 0.06, 0.02, 0.16, mat("icingtip22", (210, 215, 225), 0.2, metal=0.8))
     Ic = mat("icing22w", BLANCO, 0.15)
-    pts = [(0, 0, 0.01), (0, 0, -0.05)] + [(0.07 * math.cos(k * 0.9), 0.07 * math.sin(k * 0.9), -0.09 - 0.035 * k)
-                                          for k in range(8)]
-    tube(pts, 0.035, Ic)
+    # una gota gorda de glaseado colgando de la punta (no un hilo que parezca una letra)
+    meta("gota22", Ic, [((0, 0, -0.02), (0.045, 0.045, 0.06)), ((0, 0, -0.1), (0.07, 0.07, 0.07))], res=0.008)
     for o in list(sc.objects):
         if o.parent is None:
             o.matrix_world = Matrix.Rotation(R(-45), 4, "Y") @ o.matrix_world
@@ -518,24 +522,30 @@ def recipe22():
 
 
 def sparkle22():
-    """copo de nieve mágico que brilla: seis brazos celestes y blancos con ramitas y un halo de luz"""
+    """copo de nieve mágico: brazos gorditos celestes y lilas con volumen, centro dorado, halo suave y
+    estrellitas doradas alrededor"""
     sc = setup()
-    Wh = mat("sparkle22", (235, 248, 255), 0.2, emis=2.2)
-    Bl = mat("sparkle22b", (140, 210, 255), 0.2, emis=1.6)
+    Wh = mat("sparkle22", (200, 235, 255), 0.25, emis=0.35)
+    Bl = mat("sparkle22b", (170, 150, 255), 0.25, emis=0.3)
+    Au = mat("sparkle22au", (255, 205, 60), 0.25, emis=0.5)
     for k in range(6):
         a = R(k * 60 + 90)
         ca, sa = math.cos(a), math.sin(a)
-        tube([(0, 0, 0), (0.5 * ca, 0, 0.5 * sa)], 0.035, Wh)
-        for t in (0.28, 0.42):
-            for s in (-1, 1):
-                b = a + s * R(45)
-                tube([(t * ca, 0, t * sa), (t * ca + 0.13 * math.cos(b), 0, t * sa + 0.13 * math.sin(b))], 0.022, Bl)
-        sphere((0.54 * ca, 0, 0.54 * sa), (0.05,) * 3, Wh, seg=16)
-    sphere((0, 0, 0), (0.09,) * 3, Wh, seg=24)
-    for o in sc.objects:  # de frente a la cámara (que mira desde −Y, un poco desde arriba)
-        if o.type in ("MESH", "CURVE"):
-            o.location.z += 0.7
-    cam(sc, (0, 0, 0.7), 1.5, height=1.0)
+        tube([(0, 0, 0), (0.5 * ca, 0, 0.5 * sa)], 0.055, Wh)
+        for t in (0.26, 0.4):
+            for s_ in (-1, 1):
+                b = a + s_ * R(45)
+                tube([(t * ca, 0, t * sa), (t * ca + 0.14 * math.cos(b), 0, t * sa + 0.14 * math.sin(b))], 0.035, Bl)
+        sphere((0.55 * ca, 0, 0.55 * sa), (0.07,) * 3, Wh, seg=20)
+    sphere((0, -0.02, 0), (0.13,) * 3, Au, seg=32)
+    halo = mat("sparkle22halo", (200, 230, 255), 0.5, emis=0.6, alpha=0.25)
+    sphere((0, 0.06, 0), (0.72, 0.02, 0.72), halo, seg=48)
+    for (x, z, r) in [(0.72, 0.5, 0.11), (-0.7, -0.45, 0.09), (-0.6, 0.62, 0.07)]:
+        shape(star_pts(5, r, r * 0.45), Au, depth=0.02, bevel=0.02, loc=(x, -0.05, z), smooth=False)
+    for o in sc.objects:  # de frente a la cámara (que mira desde -Y, un poco desde arriba)
+        if o.type in ("MESH", "CURVE", "META"):
+            o.location.z += 0.8
+    cam(sc, (0, 0, 0.8), 1.8, height=1.0)
     return sc
 
 

@@ -93,7 +93,7 @@ CHAR = {
                     amp={"caminar": (0.12, 0.14, 18), "correr": (0.2, 0.3, 30)}),
     # Jengibrito (día 22): galleta de jengibre; piernas «foot» y brazos «arm» con su glaseado; corre mucho
     "Jengibrito": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"bow"}, face_c=(0, 0),
-                       feet={"foot"}, hip=0.46, mov={"arm": "arm"}, guest=True, cara={"perfil": 48.0, "tres4": 30.0},
+                       feet={"foot"}, hip=0.46, mov={"arm": "arm"}, guest=True, cara={"perfil": 36.0, "tres4": 30.0},
                        incl={"correr": 12.0},
                        amp={"caminar": (0.2, 0.12, 24), "correr": (0.34, 0.22, 40)}),
 }

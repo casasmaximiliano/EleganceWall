@@ -181,7 +181,7 @@ def _jardin(X):
     for _ in range(70):
         sph((X + rnd.uniform(-6, 6), rnd.uniform(9.6, 20), rnd.uniform(0.4, 6)), (rnd.uniform(0.04, 0.08),) * 3,
             mat("kflake", WHITE, 0.6, emis=0.8), seg=8)
-    S.area_light((X, 16, 14), 2600, 16, (0.95, 0.97, 1.0))
+    # sin luz propia afuera: en EEVEE una luz fuerte detrás de la pared se filtra y deja una trama de cuadritos
 
 
 def _oven():
@@ -384,7 +384,7 @@ def cocina_build():
     S.area_light((0, 3, 15), 900, 12, (1, 0.97, 0.9))
     S.area_light((0, -6, 5), 500, 8, (1, 0.95, 0.85)).rotation_euler = (math.radians(70), 0, 0)
     S.point((HORNO_X, 6.9, 0.7), 60, (255, 150, 70), 0.4, shadow=False)
-    S.point((MESA["x"], MESA["y"], 4.6), 140, (255, 220, 160), 0.6)
+    S.point((MESA["x"], MESA["y"], 4.6), 140, (255, 220, 160), 0.6, shadow=False)
 
 
 def R(*p):
