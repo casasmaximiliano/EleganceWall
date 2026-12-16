@@ -26,8 +26,8 @@ import bmesh  # noqa: E402 (después de bpy)
 from mathutils import Matrix, Vector  # noqa: F401
 
 from objetos import cam, setup
-from objetos4 import fit, R, box, shape, tube, meta, star_pts, link
-from modelos import mat, sphere, cyl, torus
+from objetos4 import fit, R, box, shape, tube, meta, star_pts, link, ell_y
+from modelos import mat, sphere, cyl, torus, cone
 import modelos as M
 
 BLANCO = (255, 255, 255)
@@ -147,52 +147,48 @@ def _suave(pts, n=6):
 
 # ------------------------------------------------------------------ objetos
 def flour22():
-    """bolsa de harina de papel crema, abierta arriba con la harina asomando, etiqueta azul con espiga dorada"""
+    """bolsa de harina blanca y gordita, con franja azul, una espiga dorada grande, la boca atada con un moño rojo
+    y una nube de harina asomando; montoncito de harina al costado"""
     sc = setup()
-    Pa = _mate(mat("paper22", (220, 180, 130), 0.85), grano=0.08, escala=40)
-    W, D, H = 0.7, 0.45, 1.0
-    o = box((0, 0, H / 2), (W, D, H), Pa, 0.09)
-    me = o.data  # un poco más ancha abajo y con la panza abombada, como una bolsa llena
-    for v in me.vertices:
-        z = v.co.z / H + 0.5
-        f = 1.06 - 0.1 * z + 0.06 * math.sin(math.pi * z)
-        v.co.x *= f
-        v.co.y *= f
-    # boca enrollada: un rollo de papel alrededor de la abertura
-    for (x, y, sx, sy) in [(0, -D / 2, W / 2 + 0.03, 0.05), (0, D / 2, W / 2 + 0.03, 0.05),
-                           (-W / 2, 0, 0.05, D / 2 + 0.03), (W / 2, 0, 0.05, D / 2 + 0.03)]:
-        sphere((x, y, H + 0.0), (sx, sy, 0.06), Pa, seg=32)
-    # pliegues verticales a los costados
+    Pa = _mate(mat("paper22", (250, 248, 240), 0.7), grano=0.05, escala=40)
+    W, D, H = 0.78, 0.55, 1.0
+    meta("bolsa22", Pa, [((0, 0, 0.42), (0.42, 0.3, 0.42)), ((0, 0, 0.72), (0.36, 0.26, 0.3)),
+                         ((0, 0, 0.2), (0.43, 0.31, 0.2))], res=0.015)
+    # cuello fruncido arriba y moño rojo
+    meta("cuello22", Pa, [((0, 0, 1.02), (0.16, 0.13, 0.08)), ((0, 0, 1.12), (0.24, 0.18, 0.07))], res=0.012)
+    Rd = mat("flourtie22", (230, 45, 60), 0.35)
+    torus((0, 0, 1.03), 0.16, 0.035, Rd)
     for s_ in (-1, 1):
-        tube([(s_ * W * 0.5, -D * 0.2, 0.08), (s_ * W * 0.49, -D * 0.2, H - 0.08)], 0.01,
-             mat("paperfold22", (190, 150, 105), 0.9))
-    # harina asomando (montañita blanca)
-    Fl = _mate(mat("flourpow22", (252, 252, 250), 0.95), grano=0.25, escala=120)
-    meta("harina22", Fl, [((0, 0, H + 0.04), (0.3, 0.18, 0.1)), ((0.08, 0.02, H + 0.12), (0.14, 0.1, 0.09)),
-                          ((-0.1, -0.03, H + 0.1), (0.12, 0.09, 0.07))])
-    # etiqueta azul con borde blanco y una espiga dorada
-    Bl = mat("flourlab22", (70, 130, 220), 0.5)
-    box((0, -D / 2 - 0.006, 0.52), (0.58, 0.012, 0.5), mat("flourlabw22", BLANCO, 0.5), 0.01)
-    box((0, -D / 2 - 0.013, 0.52), (0.52, 0.012, 0.44), Bl, 0.01)
-    Au = mat("wheat22", (250, 200, 70), 0.4)
-    tube([(0, -D / 2 - 0.03, 0.34), (0.01, -D / 2 - 0.03, 0.55), (0.03, -D / 2 - 0.03, 0.7)], 0.012, Au)
-    for k in range(4):
-        z = 0.5 + k * 0.055
+        o = torus((s_ * 0.13, -0.15, 1.08), 0.08, 0.03, Rd, rot=(R(80), R(s_ * 30), 0))
+        o.scale = (1.0, 0.8, 1.0)
+    sphere((0, -0.15, 1.05), (0.045,) * 3, Rd)
+    # harina que se escapa arriba (nube esponjosa)
+    Fl = _mate(mat("flourpow22", (255, 255, 255), 0.9), grano=0.2, escala=120)
+    meta("harina22", Fl, [((0, 0, 1.22), (0.2, 0.16, 0.1)), ((0.1, -0.02, 1.27), (0.12, 0.1, 0.08)),
+                          ((-0.09, 0.02, 1.26), (0.11, 0.09, 0.07))])
+    # franja azul con borde blanco y una espiga dorada grande al frente
+    Bl = mat("flourband22", (60, 130, 230), 0.4)
+    for z in (0.3, 0.62):
+        torus((0, 0, z), 1.0, 0.02, Bl).scale = (0.43, 0.31, 1.0)
+    Au = mat("wheat22", (255, 195, 50), 0.35)
+    yf = -0.31
+    tube([(0, yf - 0.03, 0.18), (0.01, yf - 0.04, 0.5), (0.04, yf - 0.03, 0.78)], 0.018, Au)
+    for k in range(5):
+        z = 0.45 + k * 0.07
         for s in (-1, 1):
-            g = sphere((0.01 + 0.004 * k + s * 0.035, -D / 2 - 0.035, z), (0.025, 0.012, 0.045), Au, seg=16)
+            g = sphere((0.012 + 0.006 * k + s * 0.05, yf - 0.05, z), (0.036, 0.018, 0.06), Au, seg=16)
             g.rotation_euler = (0, s * R(-30), 0)
-    sphere((0.032, -D / 2 - 0.035, 0.73), (0.022, 0.012, 0.04), Au, seg=16)
-    # un poco de harina derramada en la base
-    meta("harinapiso22", Fl, [((0.5, -0.32, 0.05), (0.14, 0.12, 0.08)), ((0.58, -0.25, 0.03), (0.1, 0.09, 0.05)),
-                              ((0.42, -0.38, 0.025), (0.08, 0.07, 0.04))])
-    cam(sc, (0, 0, 0.55), 1.8, height=1.3)
+    sphere((0.045, yf - 0.05, 0.82), (0.03, 0.018, 0.055), Au, seg=16)
+    meta("harinapiso22", Fl, [((0.55, -0.3, 0.06), (0.16, 0.14, 0.1)), ((0.66, -0.22, 0.04), (0.11, 0.1, 0.06)),
+                              ((0.46, -0.4, 0.03), (0.09, 0.08, 0.05))])
+    cam(sc, (0, 0, 0.6), 1.8, height=1.4)
     return sc
 
 
 def egg22():
-    """huevo blanco cremita, liso"""
+    """huevo cremita con pintitas, gordito y brillante, en una huevera roja con lunares blancos"""
     sc = setup()
-    o = sphere((0, 0, 0.42), (0.31, 0.31, 0.42), mat("egg22", (252, 244, 228), 0.45), seg=64)
+    o = sphere((0, 0, 0.6), (0.31, 0.31, 0.42), mat("egg22", (250, 228, 196), 0.3), seg=64)
     bm = bmesh.new()  # forma de huevo: más angosto arriba
     bm.from_mesh(o.data)
     for v in bm.verts:
@@ -202,23 +198,56 @@ def egg22():
             v.co.y *= f
     bm.to_mesh(o.data)
     bm.free()
-    cam(sc, (0, 0, 0.42), 1.2, height=1.2)
+    Eg = o.data.materials[0]  # pintitas con textura (no bolitas pegadas)
+    nt = Eg.node_tree; b = nt.nodes["Principled BSDF"]
+    vz = nt.nodes.new("ShaderNodeTexVoronoi"); vz.inputs["Scale"].default_value = 14.0
+    rmp = nt.nodes.new("ShaderNodeValToRGB")
+    rmp.color_ramp.elements[0].position = 0.06; rmp.color_ramp.elements[0].color = (0.55, 0.33, 0.2, 1)
+    rmp.color_ramp.elements[1].position = 0.09; rmp.color_ramp.elements[1].color = (0.95, 0.77, 0.55, 1)
+    nt.links.new(vz.outputs["Distance"], rmp.inputs["Fac"]); nt.links.new(rmp.outputs["Color"], b.inputs["Base Color"])
+    Rd = mat("eggcup22", ROJO, 0.3)
+    antes = set(sc.objects)
+    _cuenco(0.3, 0.3, Rd, grosor=0.04)
+    for ob in set(sc.objects) - antes:
+        ob.location.z += 0.2
+    cyl((0, 0, 0.11), 0.12, 0.2, Rd)
+    cyl((0, 0, 0.03), 0.24, 0.06, Rd)
+    torus((0, 0, 0.5), 0.28, 0.03, mat("eggcuprim22", BLANCO, 0.3))
+    Dt = mat("eggcupdot22", BLANCO, 0.35)
+    for k in range(5):
+        a = R(-90 + (k - 2) * 32)
+        sphere((0.27 * math.cos(a), 0.27 * math.sin(a), 0.36), (0.035, 0.012, 0.035), Dt, seg=12).rotation_euler = (0, 0, a + R(90))
+    cam(sc, (0, 0, 0.5), 1.4, height=1.2)
     return sc
 
 
 def bowl22():
-    """bol celeste grande con la masa de jengibre adentro y una cuchara de madera apoyada"""
+    """bol rojo brillante con lunares blancos (como los regalos), borde blanco grueso, masa de jengibre bien redonda
+    adentro y una cuchara de madera gordita"""
     sc = setup()
-    Bw = mat("bowl22", (120, 190, 235), 0.3)
-    r, h = 0.75, 0.48
-    _cuenco(r, h, Bw)
-    Ms = _mate(mat("dough22b", (205, 140, 80), 0.9), grano=0.12)
-    meta("masabol22", Ms, [((0, 0, h - 0.06), (0.62, 0.62, 0.1)), ((0.15, -0.1, h + 0.02), (0.3, 0.26, 0.09)),
-                           ((-0.18, 0.1, h + 0.01), (0.26, 0.22, 0.08))])
-    Wd = mat("spoon22", MADERA, 0.6)
-    tube([(0.1, 0.05, h + 0.05), (0.5, 0.25, h + 0.35), (0.85, 0.42, h + 0.62)], 0.035, Wd)
-    sphere((0.05, 0.02, h + 0.06), (0.14, 0.1, 0.04), Wd)
-    cam(sc, (0, 0, 0.45), 2.2, height=1.6)
+    Bw = mat("bowl22", (235, 60, 75), 0.3)
+    r, h = 0.78, 0.55
+    _cuenco(r, h, Bw, grosor=0.07)
+    torus((0, 0, h), r - 0.035, 0.07, mat("bowlrim22", BLANCO, 0.3))
+    cyl((0, 0, 0.04), 0.36, 0.08, mat("bowlfoot22", BLANCO, 0.3))
+    Dt = mat("bowldot22", BLANCO, 0.35)
+    for k in range(9):  # lunares en la panza del bol (los de adelante se ven)
+        a = R(-90 + (k - 4) * 26)
+        for zz, rr in ((0.24, 0.7), (0.42, 0.775)):
+            if (k + (zz > 0.3)) % 2:
+                continue
+            x, y = rr * math.cos(a), rr * math.sin(a)
+            o = sphere((x, y, zz), (0.07, 0.02, 0.07), Dt, seg=20)
+            o.rotation_euler = (0, 0, a + R(90))
+    Ms = _mate(mat("dough22b", (190, 118, 60), 0.85), grano=0.14)
+    meta("masabol22", Ms, [((0, 0, h - 0.04), (0.66, 0.66, 0.1)), ((0.05, -0.05, h + 0.08), (0.42, 0.38, 0.17)),
+                           ((-0.2, 0.12, h + 0.05), (0.24, 0.2, 0.1))])
+    Wd = mat("spoon22", (220, 160, 95), 0.5)
+    tube([(0.12, 0.08, h + 0.12), (0.5, 0.28, h + 0.45), (0.85, 0.45, h + 0.78)], 0.05, Wd)
+    o = sphere((0.08, 0.05, h + 0.1), (0.17, 0.12, 0.06), Wd)
+    o.rotation_euler = (0, R(-35), R(25))
+    sphere((0.88, 0.47, h + 0.82), (0.06,) * 3, Wd)
+    cam(sc, (0, 0, 0.5), 2.2, height=1.8)
     return sc
 
 
@@ -264,25 +293,43 @@ def dough22_man():
 
 
 def rollpin22():
-    """palote de madera clara acostado, con mangos rojos"""
+    """palote de madera gordito con vetas, mangos rojos brillantes con anillos blancos y harina pegada"""
     sc = setup()
-    Wd = _mate(mat("rollpin22", (225, 180, 125), 0.6), grano=0.05, escala=30)
-    Rd = mat("rollhandle22", ROJO, 0.35)
-    cyl((0, 0, 0.18), 0.18, 1.3, Wd, rot=(0, R(90), 0))
+    Wd = mat("rollpin22", (232, 182, 120), 0.5)
+    nt = Wd.node_tree; b = nt.nodes["Principled BSDF"]  # vetas suaves de la madera
+    wv = nt.nodes.new("ShaderNodeTexWave"); wv.inputs["Scale"].default_value = 3.0
+    wv.inputs["Distortion"].default_value = 4.0
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
+    mx.inputs[6].default_value = (0.8, 0.5, 0.24, 1); mx.inputs[7].default_value = (0.72, 0.43, 0.19, 1)
+    nt.links.new(wv.outputs["Fac"], mx.inputs[0]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    Rd = mat("rollhandle22", ROJO, 0.25)
+    Wh = mat("rollring22", BLANCO, 0.3)
+    cyl((0, 0, 0.26), 0.26, 1.4, Wd, rot=(0, R(90), 0))
     for s in (-1, 1):
-        cyl((s * 0.72, 0, 0.18), 0.05, 0.16, Wd, rot=(0, R(90), 0))
-        o = sphere((s * 0.92, 0, 0.18), (0.2, 0.075, 0.075), Rd)
-        _ = o
-    cam(sc, (0, 0, 0.18), 2.3, height=1.4)
+        torus((s * 0.7, 0, 0.26), 0.25, 0.03, Wd, rot=(0, R(90), 0))
+        cyl((s * 0.8, 0, 0.26), 0.07, 0.2, Wd, rot=(0, R(90), 0))
+        sphere((s * 1.04, 0, 0.26), (0.22, 0.12, 0.12), Rd, seg=32)
+        torus((s * 0.88, 0, 0.26), 0.1, 0.025, Wh, rot=(0, R(90), 0))
+    Fl = mat("rollflour22", (252, 250, 245), 0.95)
+    import random as _r
+    rr = _r.Random(3)
+    for _ in range(22):
+        x, a = rr.uniform(-0.6, 0.6), rr.uniform(R(200), R(300))
+        sphere((x, 0.255 * math.cos(a) * -1 * 0 + 0.26 * math.cos(a), 0.26 + 0.26 * math.sin(a) * -1),
+               (0.035, 0.035, 0.012), Fl, seg=8)
+    cam(sc, (0, 0, 0.26), 2.6, height=1.6)
     return sc
 
 
 def cutter22():
-    """cortante de galletas en forma de estrella, verde"""
+    """cortante de galletas en forma de estrella, verde brillante, con la estrella de masa recién cortada al lado"""
     sc = setup()
-    pts = [(x, y) for (x, y) in star_pts(5, 0.5, 0.24)]
-    _cinta(_suave(pts, 2), 0.18, 0.018, mat("cutterstar22", VERDE, 0.55))
-    cam(sc, (0, 0, 0.09), 1.4, height=9.0)
+    pts = [(x, y) for (x, y) in star_pts(5, 0.52, 0.27)]
+    _cinta(_suave(pts, 2), 0.2, 0.024, mat("cutterstar22", (45, 185, 95), 0.3))
+    Ms = _mate(mat("starcookie22", MASA, 0.9), grano=0.12)
+    shape(_suave([(x * 0.55, y * 0.55) for (x, y) in star_pts(5, 0.52, 0.27)], 4), Ms, depth=0.03, bevel=0.03,
+          loc=(0.8, -0.25, 0.0), rot=(0, 0, R(15)), smooth=True)
+    cam(sc, (0.3, -0.1, 0.1), 1.9, height=2.2)
     return sc
 
 
@@ -296,16 +343,19 @@ def cutter22_man():
 
 
 def _bandeja(m_galleta, deco=False, tag="raw"):
-    Me = mat("tray22", (205, 210, 220), 0.25, metal=0.6)
-    W, D = 2.5, 1.3
-    box((0, 0, 0.03), (W, D, 0.06), Me, 0.03)
-    for (x, y, sx, sy) in [(0, -D / 2, W, 0.05), (0, D / 2, W, 0.05), (-W / 2, 0, 0.05, D), (W / 2, 0, 0.05, D)]:
-        box((x, y, 0.08), (sx, sy, 0.1), Me, 0.02)
-    # papel de horno
-    box((0, 0, 0.065), (W - 0.15, D - 0.15, 0.01), _mate(mat("bakepaper22", (250, 240, 220), 0.9), grano=0.03), 0.004)
-    for k, (x, y, rz) in enumerate([(-0.78, -0.38, R(4)), (0.0, -0.38, R(-5)), (0.78, -0.38, R(3))]):
-        _galleta((x, y, 0.07), 0.72, m_galleta, deco=deco, rot_z=rz, grosor=0.04, nombre=f"cookie{tag}{k}")
-    cam(sc_actual[0], (0, 0, 0.05), 2.8, height=6.5)
+    Me = mat("tray22", (215, 220, 230), 0.22, metal=0.6)
+    W, D = 2.5, 1.35
+    box((0, 0, 0.04), (W, D, 0.08), Me, 0.04)
+    for (x, y, sx, sy) in [(0, -D / 2, W, 0.08), (0, D / 2, W, 0.08), (-W / 2, 0, 0.08, D), (W / 2, 0, 0.08, D)]:
+        box((x, y, 0.1), (sx, sy, 0.14), Me, 0.04)
+    for s_ in (-1, 1):  # asas rojas
+        tube([(s_ * (W / 2 + 0.02), -0.3, 0.14), (s_ * (W / 2 + 0.22), -0.25, 0.16), (s_ * (W / 2 + 0.22), 0.25, 0.16),
+              (s_ * (W / 2 + 0.02), 0.3, 0.14)], 0.045, mat("trayhandle22", (230, 50, 65), 0.35))
+    # papel de horno con cuadritos
+    box((0, 0, 0.085), (W - 0.18, D - 0.18, 0.012), _mate(mat("bakepaper22", (255, 245, 225), 0.85), grano=0.03), 0.004)
+    for k, (x, y, rz) in enumerate([(-0.8, -0.38, R(6)), (0.0, -0.36, R(-6)), (0.8, -0.38, R(4))]):
+        _galleta((x, y, 0.09), 0.74, m_galleta, deco=deco, rot_z=rz, grosor=0.06, nombre=f"cookie{tag}{k}")
+    cam(sc_actual[0], (0, 0, 0.05), 2.9, height=5.0)
 
 
 sc_actual = [None]
@@ -328,19 +378,27 @@ def tray22_gold():
 
 
 def mitt22():
-    """guante de cocina rojo acolchado con puño blanco y un copo de nieve blanco"""
+    """guante de cocina rojo acolchado con lunares blancos, copo de nieve, puño blanco esponjoso y una tirita verde
+    para colgarlo"""
     sc = setup()
-    Rd = _mate(mat("mitt22", ROJO, 0.8), grano=0.18, escala=25)
-    meta("guante22", Rd, [((0, 0, 0.58), (0.32, 0.16, 0.42)), ((0, 0, 0.95), (0.27, 0.14, 0.2)),
-                          ((-0.33, 0, 0.62), (0.1, 0.11, 0.22), (0, R(-30), 0))])
-    Wh = _mate(mat("mittcuff22", BLANCO, 0.9), grano=0.25, escala=60)
-    meta("puno22", Wh, [((0, 0, 0.22), (0.27, 0.15, 0.085)), ((0, 0, 0.26), (0.26, 0.145, 0.07))])
-    Sn = mat("mittflake22", BLANCO, 0.4)
+    Rd = mat("mitt22", (230, 40, 55), 0.55)
+    meta("guante22", Rd, [((0, 0, 0.58), (0.33, 0.17, 0.42)), ((0, 0, 0.95), (0.28, 0.15, 0.2)),
+                          ((-0.34, 0, 0.62), (0.11, 0.12, 0.23), (0, R(-30), 0))], res=0.015)
+    Wh = _mate(mat("mittcuff22", BLANCO, 0.9), grano=0.3, escala=60)
+    meta("puno22", Wh, [((0, 0, 0.22), (0.3, 0.18, 0.1)), ((0, 0, 0.27), (0.29, 0.17, 0.08))])
+    Dt = mat("mittdot22", BLANCO, 0.4)
+    for (x, z) in [(-0.16, 0.95), (0.17, 0.9), (0.2, 0.42), (-0.2, 0.4), (0.02, 1.08)]:
+        sphere((x, ell_y((0, 0, 0.58), (0.33, 0.17, 0.42), x, z) - 0.005, z), (0.04, 0.012, 0.04), Dt, seg=16)
+    Sn = mat("mittflake22", BLANCO, 0.35)
     for k in range(3):
-        a = R(k * 60)
-        tube([(0.17 * math.cos(a), -0.17, 0.6 + 0.17 * math.sin(a)),
-              (-0.17 * math.cos(a), -0.17, 0.6 - 0.17 * math.sin(a))], 0.018, Sn)
-    cam(sc, (0, 0, 0.55), 1.6, height=1.4)
+        a = R(k * 60 + 90)
+        p0 = (0.16 * math.cos(a), -0.18, 0.66 + 0.16 * math.sin(a))
+        p1 = (-0.16 * math.cos(a), -0.18, 0.66 - 0.16 * math.sin(a))
+        tube([p0, p1], 0.022, Sn)
+        for p in (p0, p1):
+            sphere(p, (0.035,) * 3, Sn, seg=12)
+    torus((0.12, 0.0, 1.17), 0.09, 0.025, mat("mittloop22", (60, 170, 90), 0.4), rot=(R(90), 0, 0))
+    cam(sc, (0, 0, 0.6), 1.6, height=1.4)
     return sc
 
 
@@ -370,17 +428,20 @@ def timer22():
 
 
 def icing22():
-    """manga de glaseado blanca (cono de tela) con boquilla plateada y un hilito de glaseado que sale"""
+    """manga de glaseado a rayas rojas y blancas (como un bastón de caramelo), boquilla plateada y un rulo de
+    glaseado blanco brillante que sale; inclinada como cuando se decora"""
     sc = setup()
-    Cl = _mate(mat("icingbag22", (70, 175, 105), 0.6), grano=0.03)
-    meta("manga22", Cl, [((0, 0, 0.75), (0.24, 0.24, 0.3)), ((0, 0, 0.45), (0.15, 0.15, 0.25)),
-                         ((0, 0, 0.22), (0.07, 0.07, 0.14)), ((0, 0, 1.06), (0.12, 0.12, 0.08))])
-    torus((0, 0, 1.0), 0.13, 0.03, mat("icingtie22", ROJO, 0.4))
-    cyl((0, 0, 0.09), 0.035, 0.12, mat("icingtip22", (200, 205, 215), 0.2, metal=0.7))
-    Ic = mat("icing22w", BLANCO, 0.3)
-    tube([(0, 0, 0.03), (0, 0, -0.05)] + [(0.06 * math.cos(k * 0.9), 0.06 * math.sin(k * 0.9), -0.08 - 0.03 * k)
-                                          for k in range(8)], 0.028, Ic)
-    for o in list(sc.objects):  # inclinada 45°, como cuando se decora
+    import invitados as I
+    Cl = I.stripes_mat("icingbag22", (235, 50, 65), (255, 255, 255), freq=22.0, rough=0.4, split=0.5)
+    meta("manga22", Cl, [((0, 0, 0.75), (0.25, 0.25, 0.3)), ((0, 0, 0.45), (0.16, 0.16, 0.25)),
+                         ((0, 0, 0.22), (0.075, 0.075, 0.14)), ((0, 0, 1.06), (0.13, 0.13, 0.08))], res=0.012)
+    torus((0, 0, 1.0), 0.135, 0.035, mat("icingtie22", (60, 170, 90), 0.4))
+    cone((0, 0, 0.09), 0.06, 0.02, 0.16, mat("icingtip22", (210, 215, 225), 0.2, metal=0.8))
+    Ic = mat("icing22w", BLANCO, 0.15)
+    pts = [(0, 0, 0.01), (0, 0, -0.05)] + [(0.07 * math.cos(k * 0.9), 0.07 * math.sin(k * 0.9), -0.09 - 0.035 * k)
+                                          for k in range(8)]
+    tube(pts, 0.035, Ic)
+    for o in list(sc.objects):
         if o.parent is None:
             o.matrix_world = Matrix.Rotation(R(-45), 4, "Y") @ o.matrix_world
     cam(sc, (0, 0, 0.45), 1.6, height=1.3)
@@ -403,39 +464,56 @@ def plate22():
 
 
 def milk22():
-    """vaso de vidrio con leche blanca, un poquito de espuma y una pajita roja y blanca"""
+    """vaso de leche gordito: vidrio con borde grueso y brillo, leche con espuma, pajita a rayas doblada """
     sc = setup()
-    Gl = mat("glass22", (215, 235, 250), 0.05, alpha=0.35)
-    Mk = mat("milk22", (252, 252, 248), 0.4)
-    cyl((0, 0, 0.45), 0.25, 0.9, Gl)
-    cyl((0, 0, 0.38), 0.225, 0.72, Mk)
-    sphere((0, 0, 0.74), (0.225, 0.225, 0.03), Mk)
-    torus((0, 0, 0.9), 0.25, 0.012, Gl)
-    for k in range(8):  # pajita a rayas
-        z0, z1 = 0.25 + k * 0.12, 0.25 + (k + 1) * 0.12
-        f = lambda z: (0.06 + (z - 0.25) * 0.12, 0.04, z)  # noqa: E731
-        tube([f(z0), f(z1)], 0.03, mat(f"straw22{k % 2}", ROJO if k % 2 == 0 else BLANCO, 0.4))
+    Gl = mat("glass22", (215, 235, 250), 0.05, alpha=0.3)
+    Mk = mat("milk22", (255, 255, 252), 0.35)
+    cyl((0, 0, 0.45), 0.3, 0.9, Gl)
+    cyl((0, 0, 0.39), 0.275, 0.74, Mk)
+    meta("espuma22", Mk, [((0, 0, 0.77), (0.27, 0.27, 0.04)), ((0.08, 0.05, 0.79), (0.1, 0.1, 0.04)),
+                          ((-0.1, -0.06, 0.79), (0.09, 0.09, 0.035))])
+    torus((0, 0, 0.9), 0.3, 0.022, mat("glassrim22", (230, 245, 255), 0.05, alpha=0.6))
+    cyl((0, 0, 0.03), 0.3, 0.06, mat("glassbase22", (220, 240, 255), 0.05, alpha=0.5))
+    sphere((-0.15, -0.26, 0.55), (0.03, 0.01, 0.2), mat("glint22", BLANCO, 0.1, emis=1.2), seg=16)  # brillo
+    pts = [(0.08, 0.05, 0.2), (0.1, 0.05, 0.85), (0.14, 0.05, 1.08), (0.32, 0.05, 1.16)]
+    for k in range(3):
+        tube(pts[k:k + 2], 0.035, mat(f"straw22{k % 2}", (230, 45, 60) if k % 2 == 0 else BLANCO, 0.35))
     cam(sc, (0, 0, 0.5), 1.4, height=1.3)
     return sc
 
 
 def recipe22():
-    """tarjeta de receta cremita con borde rojo, el dibujo de una galleta de jengibre y renglones de garabatos"""
+    """tarjeta de receta cremita con borde de cuadritos rojos, ramito de acebo, dibujo grande de una galleta de
+    jengibre decorada y renglones de garabatos de colores"""
     sc = setup()
-    Pa = _mate(mat("recipe22", (255, 248, 230), 0.85), grano=0.03)
-    box((0, 0, 0.6), (0.9, 0.02, 1.2), mat("recipeborder22", ROJO, 0.5), 0.02)
-    box((0, -0.012, 0.6), (0.82, 0.02, 1.12), Pa, 0.01)
-    G = _mate(mat("goldcookie22r", HORNEADA, 0.85), grano=0.05)
-    sh = shape(_hombrecito(0.42), G, depth=0.006, bevel=0.006, loc=(0, -0.03, 0.72), smooth=True)
-    _ = sh
+    Pa = _mate(mat("recipe22", (255, 248, 230), 0.8), grano=0.03)
+    box((0, 0, 0.62), (0.96, 0.04, 1.26), mat("recipeborder22", ROJO, 0.4), 0.04)
+    box((0, -0.025, 0.62), (0.84, 0.02, 1.14), Pa, 0.01)
+    Wh = mat("recipechk22", BLANCO, 0.4)
+    for k in range(12):  # cuadritos blancos en el borde
+        for (x, z) in [(-0.45 + k * 0.082, 1.22), (-0.45 + k * 0.082, 0.02)]:
+            if k % 2 == 0:
+                box((x, -0.022, z), (0.04, 0.01, 0.04), Wh, 0.005)
+    G = _mate(mat("goldcookie22r", HORNEADA, 0.8), grano=0.05)
+    shape(_hombrecito(0.5), G, depth=0.012, bevel=0.012, loc=(0, -0.04, 0.66), rot=(R(90), 0, 0), smooth=True)
+    Ic = mat("recipeicing22", BLANCO, 0.3)
     for s in (-1, 1):
-        sphere((s * 0.03, -0.045, 0.72 + 0.37), (0.012, 0.005, 0.012), mat("recipeeye22", (50, 35, 30), 0.4), seg=10)
-    cols = [(90, 110, 200), (90, 110, 200), (220, 70, 80), (90, 110, 200)]
+        sphere((s * 0.035, -0.07, 0.66 + 0.44), (0.016, 0.008, 0.016), mat("recipeeye22", (50, 35, 30), 0.4), seg=10)
+    for k, col in enumerate([ROJO, VERDE]):
+        sphere((0, -0.07, 0.66 + 0.29 - 0.08 * k), (0.022, 0.008, 0.022), mat(f"recipebtn22{k}", col, 0.3), seg=12)
+    tube([(-0.05, -0.07, 1.06), (0, -0.07, 1.045), (0.05, -0.07, 1.06)], 0.008, Ic)
+    cols = [(70, 120, 220), (230, 70, 90), (50, 165, 90), (70, 120, 220)]
     for k in range(4):
-        z = 0.5 - k * 0.1
-        pts = [(-0.3 + 0.6 * j / 12, -0.03, z + 0.012 * math.sin(j * 1.7 + k)) for j in range(13)]
-        tube(pts[: 13 - (3 if k % 2 else 0)], 0.007, mat(f"scribble22{k}", cols[k], 0.6))
-    cam(sc, (0, 0, 0.6), 1.5, height=1.2)
+        z = 0.53 - k * 0.11
+        sphere((-0.33, -0.04, z), (0.018, 0.006, 0.018), mat(f"scribdot22{k}", cols[k], 0.4), seg=10)
+        pts = [(-0.27 + 0.6 * j / 12, -0.04, z + 0.014 * math.sin(j * 1.7 + k)) for j in range(13)]
+        tube(pts[: 13 - (3 if k % 2 else 0)], 0.009, mat(f"scribble22{k}", cols[k], 0.5))
+    Gr = mat("holly22", (40, 160, 80), 0.35)
+    for s in (-1, 1):  # acebo en la esquina
+        sphere((0.36 + s * 0.07, -0.05, 1.18 + 0.03 * s), (0.09, 0.012, 0.045), Gr, seg=20).rotation_euler = (0, s * R(30), 0)
+    for (dx, dz) in [(0, 0), (0.04, -0.03), (-0.03, -0.035)]:
+        sphere((0.36 + dx, -0.07, 1.14 + dz), (0.03,) * 3, mat("hollyberry22", ROJO, 0.2), seg=12)
+    cam(sc, (0, 0, 0.62), 1.55, height=1.2)
     return sc
 
 

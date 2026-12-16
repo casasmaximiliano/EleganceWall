@@ -55,14 +55,21 @@ def _floor():
 
 
 def _walls():
-    cube((0, 9, 8), (20, 0.2, 9), mat("kwall", WALL, 0.9), 0.01)
+    X0, X1, ZT = VENTANA_X - 1.3, VENTANA_X + 1.3, 4.4  # hueco de la puerta-ventana (se ve el jardín 3D)
+    Wm = mat("kwall", WALL, 0.9)
+    cube(((-20 + X0) / 2, 9, 8), ((X0 + 20) / 2, 0.2, 9), Wm, 0.01)
+    cube(((X1 + 20) / 2, 9, 8), ((20 - X1) / 2, 0.2, 9), Wm, 0.01)
+    cube((VENTANA_X, 9, (ZT + 17) / 2), (1.3, 0.2, (17 - ZT) / 2), Wm, 0.01)
     cube((-11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
     cube((11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
     # zócalo de friso celeste con moldura blanca (como en el cuarto), en las tres paredes
-    cube((0, 8.78, 0.9), (20, 0.06, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
+    for (a, b) in [(-20, X0), (X1, 20)]:
+        cube(((a + b) / 2, 8.78, 0.9), ((b - a) / 2, 0.06, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
     for (x0, x1) in [(-0.4, 1.05), (4.15, 6.2), (10.6, 20)]:  # la moldura no cruza los azulejos de las mesadas
         rod((x0, 8.7, 1.82), (x1, 8.7, 1.82), 0.09, mat("trim", WHITE, 0.4))
     for k in range(-24, 25):
+        if X0 - 0.1 < k * 0.8 < X1 + 0.1:
+            continue
         cube((k * 0.8, 8.72, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
     for s in (-1, 1):
         cube((s * 10.78, 0, 0.9), (0.06, 20, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
@@ -134,26 +141,12 @@ def _shelves():
 def _window():
     """Puerta-ventana al jardín nevado (hasta el piso): marco blanco, vidrio de cielo de invierno con copos y nieve."""
     X = VENTANA_X
-    cube((X, 8.82, 2.25), (1.45, 0.14, 2.25), mat("kwframe", WHITE, 0.4), 0.05)
-    cube((X, 8.72, 2.3), (1.25, 0.1, 2.08), mat("kglass", (165, 205, 245), 0.2, emis=0.45), 0.02)
-    rnd = random.Random(22)
-    # jardín de afuera pintado en capas delante de la cara del vidrio (y 8,62): pinitos de tres pisos con nieve,
-    # loma delante de sus pies y copos adelante de todo (sin nada metido dentro del vidrio)
-    Pn = mat("kpineout", (60, 150, 110), 0.7, emis=0.25)
-    Ps = mat("ksnowcap", (250, 252, 255), 0.7, emis=0.35)
-    for (dx, h, yy) in [(-0.75, 1.7, 8.616), (0.7, 1.3, 8.613), (0.05, 0.9, 8.61)]:
-        for t in range(3):
-            w = 0.42 * h / 1.6 * (1 - 0.22 * t)
-            z0 = 0.55 + h * 0.3 * t
-            flat([(-w, 0), (w, 0), (0, h * 0.45)], Pn, (X + dx, yy, z0), 0.0005)
-            flat([(-w * 0.45, 0), (w * 0.45, 0), (0, h * 0.2)], Ps, (X + dx, yy - 0.001, z0 + h * 0.25), 0.0005)
-        flat([(-0.05, 0), (0.05, 0), (0.05, 0.25), (-0.05, 0.25)], mat("ktrunk", (130, 90, 60), 0.8, emis=0.2),
-             (X + dx, yy + 0.0007, 0.35), 0.0005)
-    loma = [(-1.22, 0.0), (1.22, 0.0)] + [(1.22 - 2.44 * k / 16, 0.42 + 0.18 * math.sin(k / 16 * math.pi * 1.6)) for k in range(17)]
-    flat(loma, mat("ksnowout", (245, 250, 255), 0.6, emis=0.35), (X, 8.603, 0.2), 0.0005)
-    for _ in range(36):
-        disc((X + rnd.uniform(-1.15, 1.15), 8.598, rnd.uniform(0.9, 4.3)), rnd.uniform(0.03, 0.065),
-             mat("kflake", WHITE, 0.6, emis=0.9), 0.001)
+    Fr = mat("kwframe", WHITE, 0.4)
+    for (loc, sc) in [((X - 1.35, 8.82, 2.25), (0.12, 0.16, 2.25)), ((X + 1.35, 8.82, 2.25), (0.12, 0.16, 2.25)),
+                      ((X, 8.82, 4.4), (1.47, 0.16, 0.12)), ((X, 8.82, 0.1), (1.47, 0.16, 0.1))]:
+        cube(loc, sc, Fr, 0.04)
+    cube((X, 8.82, 2.3), (1.25, 0.01, 2.08), mat("kglass", (200, 230, 255), 0.05, alpha=0.12), 0.0)
+    _jardin(X)
     cube((X, 8.6, 2.3), (0.06, 0.06, 2.08), mat("kwframe", WHITE, 0.4), 0.02)  # parante del medio
     cube((X, 8.6, 3.05), (1.25, 0.05, 0.05), mat("kwframe", WHITE, 0.4), 0.02)
     sph((X + 0.25, 8.5, 1.9), (0.08,) * 3, mat("kbrass", (240, 190, 90), 0.3), seg=12)
@@ -167,6 +160,28 @@ def _window():
         a = k * math.pi / 4
         sph((X + 0.5 * math.cos(a), 8.5, 5.05 + 0.5 * math.sin(a)), (0.07,) * 3, mat("kberry", (235, 50, 60), 0.3), seg=10)
     flat([(-0.25, 0), (0.25, 0), (0, -0.3)], mat("kbow", (235, 50, 60), 0.5), (X, 8.48, 4.62), 0.04)
+
+
+def _jardin(X):
+    """El jardín de afuera en 3D, con los mismos pinos nevados, lomas y muñeco del escenario de nieve: se ve por
+    la puerta-ventana con profundidad de verdad (cambia con cada vista), no un dibujo pegado en el vidrio."""
+    Sn = mat("snowg", (236, 243, 255), 0.65)
+    cube((X, 26, -0.02), (22, 16.8, 0.04), Sn, 0.0)  # piso de nieve (empieza detrás de la pared)
+    for (x, y, sx, sz, c) in [(X - 10, 38, 12, 5, (225, 235, 255)), (X + 9, 40, 14, 6, (215, 228, 252)),
+                              (X - 4, 24, 8, 2.2, (240, 246, 255)), (X + 6, 26, 9, 2.6, (232, 240, 255))]:
+        sph((x, y, -0.6), (sx, 5, sz), mat("hill" + str(c), c, 0.8), seg=48)
+    for (dx, y, sc_, g) in [(-2.2, 12.5, 0.85, (45, 150, 100)), (2.4, 14.0, 1.0, (55, 160, 95)),
+                            (-0.4, 18.5, 1.25, (40, 140, 105)), (4.8, 19.5, 1.1, (50, 155, 110)),
+                            (-4.6, 16.5, 1.2, (60, 165, 100)), (1.6, 24.0, 1.3, (45, 150, 100)),
+                            (-7.0, 22.0, 1.4, (55, 155, 95)), (7.5, 14.5, 0.9, (65, 170, 100))]:
+        S.snowy_pine(X + dx, y, sc_, g)
+    # cielo de invierno y copos cayendo
+    cube((X, 46, 12), (40, 0.1, 22), mat("ksky", (170, 205, 250), 0.9, emis=0.9), 0.0)
+    rnd = random.Random(23)
+    for _ in range(70):
+        sph((X + rnd.uniform(-6, 6), rnd.uniform(9.6, 20), rnd.uniform(0.4, 6)), (rnd.uniform(0.04, 0.08),) * 3,
+            mat("kflake", WHITE, 0.6, emis=0.8), seg=8)
+    S.area_light((X, 16, 14), 2600, 16, (0.95, 0.97, 1.0))
 
 
 def _oven():

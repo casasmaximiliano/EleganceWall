@@ -410,7 +410,7 @@ STAGE22 = {
     17: [MU, CO, CAM("piso"),
          *_cast((J, (-3.4, 1.4)), ("TOTO", (-1.6, 0.2)), ("PIPO", (-2.4, -0.4)), ("ZUMBI", (-0.4, 1.0))),
          WALK(J, BAJO_MESA, 0, escondido=True), A("PIPO", "senalar", 0, hacia="mesa"),
-         WALK("TOTO", (-0.8, 1.6), 1), A("TOTO", "caer", 1), SFX("plop", 1, at="fin"), CARA("TOTO", "sorpresa", 1, 2),
+         WALK("TOTO", (-0.8, 0.85), 1), A("TOTO", "caer", 1), SFX("plop", 1, at="fin"), CARA("TOTO", "sorpresa", 1, 2),
          A("ZUMBI", "senalar", 2, hacia="TOTO"), WALK(J, (2.4, 3.0), 3), A(J, "saltar_alto", 3),
          A("TOTO", "temblar", 4)],
     # 18 · ¡hacia el horno! → ¡QUEMA, QUEMA!
