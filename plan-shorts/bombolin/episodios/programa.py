@@ -191,9 +191,12 @@ def timeline(segs, vdir, cache):
 def build_program(n, vdir, cache):
     ep = E.EPISODES[n]
     st = story(n)
-    head = [scene_seg(st[0], (n, 0)),
-            dict(kind="title", lines=[("ALL", "¡Bombolín y sus amigos!")])]  # presentación corta (29/11: los chicos se iban acá)
-    for i, sc in enumerate(st[1:]):
+    # desde el día 22 (17/12): sin cartel de presentación y el programa puede arrancar con el estribillo cantado
+    # (la mitad del público se iba en los primeros 15 s con gancho hablado + cartel + presentación)
+    head = []
+    for i, sc in enumerate(st):
+        if i == 1 and n < 22:
+            head.append(dict(kind="title", lines=[("ALL", "¡Bombolín y sus amigos!")]))  # presentación corta (29/11)
         if sc[0] == "SONG":  # canción nueva entera dentro de la historia (con karaoke y baile)
             import cancion
             plan_, song_, _ = cancion.load_song(sc[1])
@@ -202,7 +205,7 @@ def build_program(n, vdir, cache):
             import cancion
             head += cancion.clip(sc[1], sc[2], sc[3])
         else:
-            head.append(scene_seg(sc, (n, i + 1)))
+            head.append(scene_seg(sc, (n, i)))
     # bloques de relleno (en orden), con su presentación
     used, blocks = set(), []
     songs = day_songs(n)

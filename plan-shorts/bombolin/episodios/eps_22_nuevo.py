@@ -488,3 +488,36 @@ for _k, _st in STAGE22.items():
 for _d in STAGE22[15]:
     if isinstance(_d, dict) and _d.get("mode") == "pos" and _d["who"] == "ABU":
         _d["at"] = (3.3, 3.3)
+
+
+# ------------------------------------------------------------------ versión 3 (17/12): retención de los primeros 2 min
+# Datos del día 20: la mitad se iba en los primeros 15 s (gancho hablado + cartel + «¡Hola, soy Bombolín!» +
+# instrucciones), y la música retiene 3 veces más (recopilación de canciones 3:05 contra ~1:00 de los episodios).
+# Cambios: (1) arranca con el estribillo cantado y bailado en la cocina (sin cartel: programa.py desde el día 22);
+# (2) enseguida el gag de Toto con la promesa del título («¡algunas cobran vida!»), sin presentación ni «¡A cantar!»;
+# (3) el estribillo vuelve después del huevo (~1:15): en los primeros 2 min nunca más de ~45 s sin música cantada.
+# OJO al hacer ESCENAS_GALLETAS: el primer estribillo (Chorus#1) es el PRIMER CUADRO del video = la miniatura:
+# cocina, Toto en primer plano con la boca muy abierta junto al bol y los demás amasando detrás (¡plas, plas, plas!).
+_V2_S, _V2_ST = S22, STAGE22
+_CORO = ("SONGCLIP", "galletas", 0.0, 12.0)
+_gag = (_V2_S[0][0], _V2_S[0][1], "TOTO ABU PIPO", [
+    L("TOTO", "¡Uy, uy, uy! ¡Qué rica masa! ¡Ñam!"),
+    L("ABU", "¡Toto, no! ¡Es la masa de la galleta de jengibre!"),
+    L("ABU", "Dicen que en Navidad… ¡algunas cobran vida!"),
+    L("TOTO", "¿¡Vida!? ¡Uy, uy, uy!")])
+# orden nuevo: índices de la versión 2 (la escena 1 de presentación sale; "CORO" = estribillo repetido)
+_ORDEN = [2, "GAG", 3, 4, 5, "CORO"] + list(range(6, len(_V2_S)))
+S22, STAGE22 = [], {}
+for _k in _ORDEN:
+    _i = len(S22)
+    if _k == "GAG":
+        S22.append(_gag)
+        STAGE22[_i] = [d for d in _V2_ST[0] if not (isinstance(d, dict) and d.get("mode") == "accion"
+                                                   and d.get("who") == "PIPO")] + [
+            dict(mode="sparkle", who="ABU"), CARA("TOTO", "sorpresa", 3), A("TOTO", "saltar_alto", 3)]
+    elif _k == "CORO":
+        S22.append(_CORO)
+    else:
+        S22.append(_V2_S[_k])
+        if _k in _V2_ST:
+            STAGE22[_i] = _V2_ST[_k]
