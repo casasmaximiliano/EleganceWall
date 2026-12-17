@@ -30,3 +30,12 @@ Cada clip sale el mismo día en TikTok, Instagram Reels y Facebook Reels (ids de
 Cada programa de 10–14 min tiene 2 o 3 momentos más que sirven solos (acción fuerte y sonido en el primer
 segundo, el problema claro y un pedacito de la canción). Se eligen leyendo el guion (`episodios/eps_NN_nuevo.py`)
 antes de cada tanda y se anotan acá: días 12, 13, 14, 15, 16, 17 y 19.
+
+## Videos largos en Facebook (prueba)
+
+| Programa | Sale | Estado |
+|---|---|---|
+| Día 19 · ¡El muñeco de nieve se movió! (11 min) | mié 16/12 21:00 | publicado (id Metricool 467683135) |
+
+Se evalúa el 23/12: si pasa de ~300 vistas de 1 minuto o suma seguidores, se sube un episodio largo por semana
+(y las recopilaciones); si no, en Facebook solo Reels.
