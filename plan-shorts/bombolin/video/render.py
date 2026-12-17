@@ -283,6 +283,10 @@ def tts_eleven(key, text, cache, echo=False):
         text = emo_v3(text)
     h = hashlib.md5(f"ELEVEN|{vid}|{model}|{text}|{echo}|e1".encode()).hexdigest()
     out = os.path.join(cache, h + ".wav")
+    if not os.path.exists(out) and os.environ.get("BOMBOLIN_SOLO_CACHE"):
+        # clips de redes: nunca gastar ElevenLabs; la frase sin voz guardada queda en silencio (se avisa)
+        print(f"SIN VOZ GUARDADA ({key}): {text[:80]}", file=sys.stderr)
+        return np.zeros(int(SR * max(1.0, 0.07 * len(text))), dtype=np.float32)
     if not os.path.exists(out):
         mp3 = out + ".mp3"
         body = _json.dumps({"text": tts_text(text), "model_id": model,
