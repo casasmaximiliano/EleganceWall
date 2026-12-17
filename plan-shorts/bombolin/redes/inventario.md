@@ -27,11 +27,6 @@ Cada clip sale el mismo día en TikTok, Instagram Reels y Facebook Reels (ids de
 
 ## Segundo clip (otro momento) de programas que ya tienen uno
 
-Cada programa tiene 2 o 3 momentos más que sirven solos (acción fuerte en el primer segundo):
-- Día 19: Copito estornuda / bola de nieve que rueda
-- Día 17: Toto esconde los pedazos y miente / el jarrón arreglado con costuras doradas
-- Día 14: Koki el koala / la patada
-- Día 12: Toto tropieza con los juguetes
-- Día 13: la flor mágica se abre
-- Día 15: el cuadro embarrado
-- Día 16: Toto en el arbusto / «me estiro como una jirafa»
+Cada programa de 10–14 min tiene 2 o 3 momentos más que sirven solos (acción fuerte y sonido en el primer
+segundo, el problema claro y un pedacito de la canción). Se eligen leyendo el guion (`episodios/eps_NN_nuevo.py`)
+antes de cada tanda y se anotan acá: días 12, 13, 14, 15, 16, 17 y 19.
