@@ -1368,6 +1368,92 @@ ESCENAS_LUCES = {
     ],
     "Final Chorus": _coro_luces(final=True),
 }
+# ---- día 22: «¡Galletita, galletita!» (canciones/galletas, pop infantil navideño, 112 bpm): en la cocina de Abu;
+# acumulativa con gestos (lavar ¡chas!, harina ¡puf!, huevo ¡crac!, batir ¡tac!, rodillo, estrellas) y el estribillo
+# amasando (¡plas, plas, plas!). El PRIMER estribillo es el primer cuadro del programa = la miniatura: Toto en primer
+# plano con la boca muy abierta junto al bol y los demás amasando detrás.
+_MU22 = dict(mode="mundo", tema="cocina_navidad")
+_TODOS_G = "PIPO TOTO LULA:happy ZUMBI ABU"
+_TPOS_G = dict(PIPO=(-0.9, -1.2), TOTO=(0.7, -0.8), LULA=(-3.2, 0.2), ZUMBI=(2.6, -0.6), ABU=(3.6, 0.4))
+
+
+def _mesa22(sp, alto, dx=0.0, mostrar=True):
+    return dict(sp=sp, em="•", mode="ground", at=(dx, 2.6), alto=alto, sobre="mesa", mostrar=mostrar)
+
+
+def _on22(sp, who, w=0.3):
+    return dict(sp=sp, em="•", mode="on", who=who, at=(0.45, 0.6), w=w)
+
+
+def _coro_galletas(primero=False, final=False):
+    return [
+        # «¡Galletita, galletita,»
+        ("room", "TOTO PIPO ABU", [_MU22, *_pos(TOTO=(0.2, 0.4), PIPO=(-2.6, 0.9), ABU=(2.6, 1.0)), _cam("detalle"),
+                                   _mesa22("bowl22", 0.55), _ac("TOTO", "mirar_camara"),
+                                   dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0),
+                                   _ac("PIPO", "brazos_arriba"), _ac("ABU", "brazos_arriba")]),
+        # «redondita y calentita!»
+        ("room", _TODOS_G, [_MU22, *_pos(**_TPOS_G), _cam("general"), _mesa22("dough22", 0.3),
+                            *[_ac(w, "girar") for w in ("PIPO", "LULA", "ZUMBI")]]),
+        # «Mezclo, amaso: ¡plas, plas, plas!,»
+        ("room", "PIPO TOTO", [_MU22, *_pos(PIPO=(-1.0, 0.6), TOTO=(1.0, 0.6)), dict(_cam("detalle"), grupo=True),
+                               _mesa22("dough22_man", 0.3), _ac("PIPO", "saltar_alto"), _ac("TOTO", "saltar_alto")]),
+        # «¡y al horno… a esperar!»
+        ("room", _TODOS_G, [_MU22, *_pos(**_TPOS_G), _cam("general"),
+                            *([dict(mode="sparkle", who="TOTO")] if final else []),
+                            *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ]
+
+
+ESCENAS_GALLETAS = {
+    "Chorus": _coro_galletas(primero=True),
+    "Chorus 2": _coro_galletas(),
+    "Chorus 3": _coro_galletas(),
+    "Chorus 4": _coro_galletas(),
+    "Verse 1": [
+        # «Primero lavo mis manitas,»
+        ("room", "PIPO ABU", [_MU22, *_pos(PIPO=(-4.2, 5.0), ABU=(-2.6, 4.6)), dict(_cam("izq"), grupo=True),
+                              _ac("ABU", "senalar", hacia="fregadero"), _ac("PIPO", "mirar_camara")]),
+        # «¡chas, chas, chas!, con burbujitas.»
+        ("room", "PIPO TOTO", [_MU22, *_pos(PIPO=(-4.2, 5.0), TOTO=(-5.6, 4.6)), dict(_cam("izq"), grupo=True),
+                               dict(sp="bubble", em="•", mode="rise", n=10), _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltar_alto")]),
+        # «Harina blanca: ¡puf, puf, puf!,»
+        ("room", "TOTO LULA:happy", [_MU22, *_pos(TOTO=(-0.6, 0.6), LULA=(1.6, 0.4)), dict(_cam("detalle"), grupo=True),
+                                     _mesa22("flour22", 0.6, -0.6), _ac("TOTO", "brazos_arriba")]),
+        # «¡me hace cosquillas: achú!»
+        ("room", "TOTO", [_MU22, *_pos(TOTO="frente"), _ac("TOTO", "temblar"),
+                          dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0)]),
+    ],
+    "Verse 2": [
+        # «Rompo un huevo: ¡crac, crac, crac!,»
+        ("room", "ZUMBI LULA:happy", [_MU22, *_pos(ZUMBI=(-0.8, 0.6), LULA=(1.4, 0.4)), dict(_cam("detalle"), grupo=True),
+                                      _mesa22("bowl22", 0.55), _on22("egg22", "ZUMBI", 0.22), _ac("ZUMBI", "saltar_alto")]),
+        # «lo bato rápido: ¡tac, tac, tac!»
+        ("room", "ZUMBI", [_MU22, *_pos(ZUMBI="frente"), _on22("bowl22", "ZUMBI", 0.3), _ac("ZUMBI", "girar")]),
+        # «Con el rodillo, ruedo, ruedo,»
+        ("room", "ABU PIPO", [_MU22, *_pos(ABU=(-0.8, 0.6), PIPO=(1.4, 0.6)), dict(_cam("detalle"), grupo=True),
+                              _mesa22("dough22", 0.3, 0.3), _on22("rollpin22", "ABU", 0.36), _ac("ABU", "senalar", hacia="PIPO")]),
+        # «y hago estrellas con mis dedos.»
+        ("room", "PIPO", [_MU22, *_pos(PIPO="frente"), _on22("cutter22", "PIPO", 0.26), _ac("PIPO", "mirar_camara"),
+                          dict(mode="sparkle", who="PIPO")]),
+    ],
+    "Bridge": [
+        # «¿El horno quema? ¡Sí, señor!»
+        ("room", "ABU TOTO", [_MU22, *_pos(ABU=(5.0, 5.0), TOTO=(3.4, 4.0)), dict(_cam("der"), grupo=True),
+                              _ac("ABU", "senalar", hacia="horno"), _ac("TOTO", "temblar")]),
+        # «¿Lo tocamos? ¡No, mejor no!»
+        ("room", "TOTO", [_MU22, *_pos(TOTO="frente"), _ac("TOTO", "mirar_camara"),
+                          dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0)]),
+        # «¿Cuánto falta? ¡Un ratito!»
+        ("room", "ZUMBI LULA:happy", [_MU22, *_pos(ZUMBI=(-1.0, -1.0), LULA=(1.0, -0.8)), dict(_cam("general"), grupo=True),
+                                      _on22("timer22", "ZUMBI", 0.24), _ac("LULA", "senalar", hacia="horno")]),
+        # «¿Y qué hacemos? ¡Un bailecito!»
+        ("room", _TODOS_G, [_MU22, *_pos(**_TPOS_G), _cam("general"),
+                            *[_ac(w, "girar") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+    ],
+    "Final Chorus": _coro_galletas(final=True),
+}
+
 
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
@@ -1412,6 +1498,9 @@ SONGS = {
     # día 21: rock infantil; estrofas a oscuras, estribillos con luz (cuenta regresiva, fuerte y bajito)
     "luces": dict(escenas=ESCENAS_LUCES, bpm=118, titulo="¡CINCO, CUATRO, TRES… LUZ!", nombre="¡Cinco, cuatro, tres… luz!",
                   rotar=False),
+    # día 22: pop navideño en la cocina, acumulativa con gestos; arranca con el estribillo
+    "galletas": dict(escenas=ESCENAS_GALLETAS, bpm=112, titulo="¡GALLETITA, GALLETITA!", nombre="¡Galletita, galletita!",
+                     rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
                     rotar=False),
 }

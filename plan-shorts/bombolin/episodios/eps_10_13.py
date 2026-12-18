@@ -278,3 +278,18 @@ EPS_C.append(dict(
     sum_en="The Christmas tree lights went out! Lula is scared of the dark… Can they turn the tree back on?",
     thumb=dict(em="💡", t1_es="¡SIN LUZ!", t1_en="NO LIGHTS!", t2_es="¿Y AHORA?", t2_en="NOW WHAT?", chars=["TOTO", "LULA"]),
     shorts=[], s=S21))
+
+from eps_22_nuevo import S22  # noqa: E402
+
+EPS_C.append(dict(
+    n=22, slug="la-galleta-se-escapo", tes="¡La galleta se escapó!", ten="The Cookie Ran Away!",
+    sticker="🍪", ces="¿Por qué corre la galleta?", cen="Why does the cookie run?",
+    les="en la cocina ayudamos con las manos limpias, el horno lo toca un adulto, y si alguien tiene miedo, le hablamos despacito",
+    len="in the kitchen we help with clean hands, grown-ups touch the oven, and if someone is scared we talk gently",
+    dato_es="Las galletas de jengibre se hacen desde hace cientos de años, y en Navidad muchas familias las decoran con glaseado blanco.",
+    dato_en="Gingerbread cookies have been baked for hundreds of years, and at Christmas many families decorate them with white icing.",
+    fuente="",
+    sum_es="¡Bombolín y sus amigos hacen galletas de Navidad con Abu Tortu! Pero la magia de Navidad despierta a Jengibrito, la galleta de jengibre, ¡y se escapa por toda la cocina! ¿Podrán alcanzarlo?",
+    sum_en="Christmas cookies with Grandma Tortu! But Christmas magic wakes up Jengibrito the gingerbread cookie… and he runs away!",
+    thumb=dict(em="🍪", t1_es="¡SE ESCAPÓ!", t1_en="RUN AWAY!", t2_es="¡ATRÁPALO!", t2_en="CATCH HIM!", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S22))

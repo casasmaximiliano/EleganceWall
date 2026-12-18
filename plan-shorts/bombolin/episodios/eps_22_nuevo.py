@@ -92,7 +92,7 @@ def CAM(vista, frm=0, **kw):
 
 
 def CARA(who, que, frm, hasta=None):
-    return dict(mode="cara", who=who, que=que, frm=frm, hasta=frm if hasta is None else hasta)
+    return dict(mode="cara", who=who, emo=que, frm=frm, hasta=frm if hasta is None else hasta)
 
 
 def _cast(*pares):
@@ -430,7 +430,7 @@ STAGE22 = {
          *_cast((J, JUNTO_VENTANA), ("PIPO", (1.2, 4.6)), ("TOTO", (3.4, 4.4)), ("LULA", (0.4, 5.4)),
                 ("ZUMBI", (3.6, 5.6))),
          A(J, "temblar", 0), CARA(J, "triste", 0), A("PIPO", "brazos_arriba", 1), A("PIPO", "mirar_camara", 2),
-         dict(mode="cara", who="LULA", que="sad", frm=3, hasta=3), A("TOTO", "agacharse", 4), CARA("TOTO", "triste", 4)],
+         dict(mode="cara", who="LULA", emo="triste", frm=3, hasta=3), A("TOTO", "agacharse", 4), CARA("TOTO", "triste", 4)],
     # 22 · amigos (abrazo suavecito)
     22: [MU, CO, CAM("ventana"),
          *_cast((J, JUNTO_VENTANA), ("ABU", (1.0, 5.2)), ("TOTO", (3.4, 5.0)), ("LULA", (0.6, 4.2)),
@@ -521,3 +521,141 @@ for _k in _ORDEN:
         S22.append(_V2_S[_k])
         if _k in _V2_ST:
             STAGE22[_i] = _V2_ST[_k]
+
+# ---- versión 4 (18/12): con voces reales dio 9:26 → dos escenas de acción nuevas (sin estirar las otras) ----
+# (a) entre el horno y la harina: Zumbi lo persigue volando y Jengibrito hace zigzag (Zumbi se marea);
+# (b) después de hacerse amigos: «¡corre en tu lugar como Jengibrito!» (el niño corre y se congela).
+_ZIG = ("room", ["🐝"], "G:Jengibrito ZUMBI LULA TOTO", [
+    L("ZUMBI", "¡Zzzí! ¡Yo vuelo más rápido que él!"),
+    L(J, "¡Zigzag, zigzag! ¡No me alcanzas!"),
+    L("ZUMBI", "¡Uy! ¡Me mareé! ¡Todo da vueltas!"),
+    L("LULA", "¡Ja, ja! ¡Zumbi, aterriza despacito!"),
+    L("TOTO", "¡Uy, uy, uy! ¡Esta galleta es un campeón!")])
+_ZIG_ST = [MU, CO, CAM("general"),
+           *_cast((J, (3.0, 3.4)), ("ZUMBI", (1.2, 0.2)), ("LULA", (-1.6, 0.4)), ("TOTO", (-3.0, 0.0))),
+           A("ZUMBI", "brazos_arriba", 0), WALK(J, (4.4, 0.4), 1), SFX("whoosh", 1),
+           A("ZUMBI", "girar", 2), CARA("ZUMBI", "sorpresa", 2), WALK(J, (3.0, 3.4), 2),
+           A("LULA", "senalar", 3, hacia="ZUMBI"), A("TOTO", "brazos_arriba", 4)]
+_TAP = ("room", ["👟"], "G:Jengibrito PIPO TOTO ZUMBI LULA", [
+    L(J, "¿Quieren correr conmigo? ¡Pero sin chocar!"),
+    L("PIPO", "¡Corre en tu lugar con nosotros! ¡Tap, tap, tap!"),
+    L("TOTO", "¡Uy, uy, uy! ¡Mis patitas van solas!"),
+    L("ZUMBI", "¡Zzzí! ¡Ahora más rápido! ¡Tap, tap, tap!"),
+    L(J, "¡Y ahora… quietos como galletas!"),
+    L("LULA", "¡Ja, ja, ja! ¡Toto se quedó en una pata!")])
+_TAP_ST = [MU, CO, CAM("ventana"),
+           *_cast((J, JUNTO_VENTANA), ("PIPO", (1.8, 4.4)), ("TOTO", (3.4, 5.0)), ("ZUMBI", (3.6, 5.8)),
+                  ("LULA", (0.6, 4.2))),
+           A(J, "mirar_camara", 0), A("PIPO", "mirar_camara", 1), A("PIPO", "saltar_alto", 1),
+           A("TOTO", "saltar_alto", 2), A("ZUMBI", "girar", 3), A(J, "saltar_alto", 3), A(J, "brazos_arriba", 4),
+           A("TOTO", "temblar", 5), A("LULA", "senalar", 5, hacia="TOTO")]
+
+
+def _insertar(despues_de, esc, st):
+    global S22, STAGE22
+    k = despues_de + 1
+    S22 = S22[:k] + [esc] + S22[k:]
+    STAGE22 = {(i if i < k else i + 1): v for i, v in STAGE22.items()}
+    STAGE22[k] = st
+
+
+_insertar(22, _TAP, _TAP_ST)   # primero el de más atrás, así no cambia el índice del otro
+_insertar(18, _ZIG, _ZIG_ST)
+
+# ---- versión 5 (18/12, hoja de control): posiciones nuevas ----
+# · la vista «ventana» tiene la cámara en (−0,6, 4,3): los que estaban en y≈4,4 quedaban encima de la cámara y la
+#   escena caía a la vista general (todos detrás de la mesa y Jengibrito chiquito). Ahora se paran entre la cámara y
+#   la ventana (y 6–7,7), cerca y grandes.
+# · el horno se ve en la vista «ventana» (de cerca) en vez de «der» (de lejos).
+# · el zigzag va en la vista «piso» (cámara baja, Jengibrito grande delante de la mesa).
+# · el huevo: Toto estaba pegado a la cámara (cara cortada abajo).
+
+
+def _rep(k, pos=None, walks=None, cam=None):
+    st = STAGE22[k]
+    if pos:
+        st = [d for d in st if not (isinstance(d, dict) and d.get("mode") == "pos")] + \
+             [dict(mode="pos", who=w, at=a) for w, a in pos.items()]
+    if walks is not None:
+        st = [d for d in st if not (isinstance(d, dict) and d.get("mode") == "walk")] + walks
+    if cam:
+        st = [d for d in st if not (isinstance(d, dict) and d.get("mode") == "cam")] + [CAM(cam)]
+    STAGE22[k] = st
+
+
+def _k(texto):
+    return next(i for i, s in enumerate(S22) if s[0] not in ("SONG", "SONGCLIP") and s[3][0][1] == texto)
+
+
+_rep(_k("¡Zzzí! ¡Yo rompo el huevo! ¡Rapidito!"), pos=dict(ZUMBI=(0.4, 4.25), LULA=(-2.55, 1.6), ABU=(2.55, 1.6),
+                                                          TOTO=(-3.6, 0.6)))
+_rep(_k("¡Me escondo junto a esa caja calentita!"), cam="ventana",
+     pos={J: (2.0, 5.7), "LULA": (0.2, 7.6), "PIPO": (2.7, 7.3), "ABU": (3.7, 7.6)},
+     walks=[WALK(J, JUNTO_HORNO, 0), WALK(J, (2.6, 5.9), 3)])
+_rep(_k("¡Zzzí! ¡Yo vuelo más rápido que él!"), cam="piso",
+     pos={J: (1.4, -0.6), "ZUMBI": (0.2, 0.6), "LULA": (-2.6, 1.0), "TOTO": (2.8, 1.0)},
+     walks=[WALK(J, (-1.4, -0.5), 1), WALK(J, (1.2, -0.7), 2)])
+_rep(_k("¡Ahora sí! ¡Salto sobre la harina!"), pos={J: (2.6, -0.4), "TOTO": (-0.6, 4.25), "ZUMBI": (0.6, 4.25),
+                                                    "PIPO": (-1.6, 0.6)})
+_rep(_k("¡Por favor, no me coman!"), pos={J: JUNTO_VENTANA, "PIPO": (2.5, 6.3), "TOTO": (4.0, 6.8),
+                                         "LULA": (0.0, 7.7), "ZUMBI": (3.2, 7.8)})
+_rep(_k("Nadie te va a comer. Eres nuestro invitado."),
+     pos={J: JUNTO_VENTANA, "ABU": (2.7, 6.2), "TOTO": (4.1, 6.9), "LULA": (0.0, 7.7), "G:Copito": (3.3, 8.0),
+          "PIPO": (1.9, 7.7)})
+_rep(_k("¿Quieren correr conmigo? ¡Pero sin chocar!"),
+     pos={J: JUNTO_VENTANA, "PIPO": (2.5, 6.3), "TOTO": (4.0, 6.8), "ZUMBI": (3.2, 7.8), "LULA": (0.0, 7.7)})
+# ajuste de la segunda hoja: Lula iba pegada a la cámara (enorme a la izquierda) y Jengibrito cortado abajo; Copito
+# fuera de la vista hacía caer la escena a la vista general.
+_rep(_k("¡Me escondo junto a esa caja calentita!"), pos={J: (2.0, 6.0), "LULA": (4.7, 7.9), "PIPO": (2.7, 7.3),
+                                                         "ABU": (3.6, 6.5)},
+     walks=[WALK(J, JUNTO_HORNO, 0), WALK(J, (2.5, 6.9), 3)])
+_rep(_k("¡Por favor, no me coman!"), pos={J: (1.6, 7.4), "PIPO": (2.5, 6.3), "TOTO": (4.0, 6.9),
+                                         "LULA": (4.8, 7.9), "ZUMBI": (3.2, 7.9)})
+_rep(_k("Nadie te va a comer. Eres nuestro invitado."),
+     pos={J: (1.6, 7.4), "ABU": (3.3, 6.4), "TOTO": (4.2, 7.3), "LULA": (4.9, 8.0), "G:Copito": (2.5, 8.0),
+          "PIPO": (2.3, 6.3)})
+_rep(_k("¿Quieren correr conmigo? ¡Pero sin chocar!"),
+     pos={J: (1.6, 7.4), "PIPO": (2.5, 6.3), "TOTO": (4.0, 6.9), "ZUMBI": (3.2, 7.9), "LULA": (4.8, 7.9)})
+# controles (18/12): los que dicen «corre» corren de verdad; los cambios de objeto de la cocina son gags de dibujo
+# animado (la masa vuela, el huevo se cae con nube de golpe) y se marcan con magia=True.
+
+
+def _obj(k, sp, frm, **cambios):
+    for d in STAGE22[k]:
+        if isinstance(d, dict) and d.get("sp") == sp and d.get("frm", 0) == frm:
+            for a, v in cambios.items():
+                if v is None:
+                    d.pop(a, None)
+                else:
+                    d[a] = v
+
+
+def _walks(k, **kw):
+    for d in STAGE22[k]:
+        if isinstance(d, dict) and d.get("mode") == "walk" and d.get("who") == J:
+            d.update(kw)
+
+
+_k3, _k4 = _k("Mi receta: harina, huevo, mantequilla y azúcar."), _k("¡Zzzí! ¡Yo rompo el huevo! ¡Rapidito!")
+_obj(_k3, "recipe22", 0, hasta=None)
+_obj(_k4, "egg22", 0, magia=True)
+_obj(_k4, "egg22", 1, magia=True)
+_obj(_k4, "egg22", 3, magia=True)
+STAGE22[_k4].append(dict(mode="rompe", obj=(0.6, 0.6, 0.25), frm=0, at="fin", dur=0.9, n=0))
+_obj(_k("¡Yo mezclo! ¡Rápido, rápido, rápido!"), "dough22", 3, magia=True)
+_k7 = _k("Ahora se amasa. ¡Aprieto, doblo, aprieto!")
+_obj(_k7, "rollpin22", 3, hasta=None, magia=True)
+_k8 = _k("¡Los moldes! ¿Qué forma es esta?")
+_obj(_k8, "cutter22", 0, magia=True)
+_obj(_k8, "cutter22_man", 3, magia=True)
+_obj(_k8, "dough22_man", 3, magia=True)
+_obj(_k("¡Ahora sí! ¡Salto sobre la harina!"), "flour22", 0, magia=True)
+for _t in ("¿¡Ñam!? ¡Ay, no! ¡No me coman!", "¡Se metió debajo de la mesa!", "¡Me escondo junto a esa caja calentita!",
+           "¡Zzzí! ¡Yo vuelo más rápido que él!", "¡Ahora sí! ¡Salto sobre la harina!"):
+    _walks(_k(_t), correr=True)
+STAGE22[_k("¡Se metió debajo de la mesa!")].append(WALK(J, (3.6, 1.0), 4, correr=True))
+STAGE22[_k("¡Me escondo junto a esa caja calentita!")].append(A(J, "esconderse", 0))
+_kmiedo = _k("¡Por favor, no me coman!")
+_rep(_kmiedo, pos={J: (1.6, 7.4), "PIPO": (2.5, 6.3), "TOTO": (4.7, 7.5), "LULA": (4.8, 8.0), "ZUMBI": (3.2, 7.9)})
+STAGE22[_kmiedo].append(WALK("TOTO", (4.0, 6.9), 1, correr=True))
+STAGE22[_k("¿Quieren correr conmigo? ¡Pero sin chocar!")].append(WALK("PIPO", (2.9, 6.4), 1, correr=True))
