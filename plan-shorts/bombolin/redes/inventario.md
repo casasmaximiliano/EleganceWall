@@ -21,7 +21,7 @@ Solo se sacan clips de los programas con la calidad nueva (día 10 en adelante);
 | Día 22 · ¡La galleta se escapó! | Jengibrito cobra vida y se escapa | Clip_Dia22_a | lun 21/12 12:30 |
 | Día 14 (2.º) | turnos: Zumbi con la nariz, Toto se tira de panza, Abu | Clip_Dia14_b | lun 21/12 18:00 |
 | Día 21 (2.º) | sombra gigante = conejito con la linterna | Clip_Dia21_b | mar 22/12 12:30 |
-| Día 12 (2.º) | Lula sopla la ropa, pijama en la cabeza de Toto | Clip_Dia12_b | mar 22/12 18:00 |
+| Día 12 (2.º) | Lula sopla la ropa, pijama en la cabeza de Toto | Clip_Dia12_b2 (sin el estribillo repetido; ids 475291486 / 475291652 / 475291768) | mar 22/12 18:00 |
 | Día 22 (2.º) | la harina «¡fuuu!» y el huevo al piso + estribillo | Clip_Dia22_b | mié 23/12 12:30 |
 | Día 13 (2.º) | sombrero que vuela + Toto ronca | Clip_Dia13_b | mié 23/12 18:00 |
 | Día 20 (2.º) | cinco regalos en la cabeza, lluvia de regalos | Clip_Dia20_b | jue 24/12 12:30 |
@@ -29,7 +29,7 @@ Solo se sacan clips de los programas con la calidad nueva (día 10 en adelante);
 | Día 22 (3.º) | «¡corre como Jengibrito!» + decorar galletas | Clip_Dia22_c | vie 25/12 12:30 |
 | Día 21 (3.º) | linterna apagada, Lula brilla | Clip_Dia21_c | vie 25/12 18:00 |
 | Día 15 (2.º) | colita pisada + técnica de la tortuga | Clip_Dia15_b | sáb 26/12 10:00 |
-| Día 20 (3.º) | el viento se lleva la carta + estribillo | Clip_Dia20_c | sáb 26/12 18:00 |
+| Día 20 (3.º) | el viento se lleva la carta + estribillo | Clip_Dia20_c2 (sin el estribillo repetido; ids 475291875 / 475291978 / 475292054) | sáb 26/12 18:00 |
 | Día 16 (2.º) | la figurita en el globo, Toto en el arbusto | Clip_Dia16_b | dom 27/12 10:00 |
 | Día 17 (3.º) | Toto trompo + el pedacito en el baúl | Clip_Dia17_c | dom 27/12 18:00 |
 
@@ -49,7 +49,24 @@ Cada clip sale el mismo día en TikTok, Instagram Reels y Facebook Reels (ids de
 
 Cada programa de 10–14 min tiene 2 o 3 momentos más que sirven solos (acción fuerte y sonido en el primer
 segundo, el problema claro y un pedacito de la canción). Se eligen leyendo el guion (`episodios/eps_NN_nuevo.py`)
-antes de cada tanda y se anotan acá. Tanda 2 (21–27/12, ids en `tanda2.md`): los días 12 a 16 ya tienen 2 clips; 17, 19, 20, 21 y 22 tienen 3. Lo que queda: tercer clip de 12 a 16, días 10 y 11 (faltan voces) y Reels hechos desde cero (personaje bailando el estribillo).
+antes de cada tanda y se anotan acá. Tanda 2 (21–27/12, ids en `tanda2.md`): los días 12 a 16 ya tienen 2 clips; 17, 19, 20, 21 y 22 tienen 3. Lo que queda: tercer clip de 12 a 16, días 10 y 11 (faltan voces).
+
+## Reels de baile (tercer Reel del día, 20:30)
+
+Hechos desde cero con `baile.py` (personajes bailando el estribillo de nuestras canciones, cámara quieta, cuerpo
+entero, sin diálogo). Textos en `bailes_tanda.py`. Ids TikTok / Instagram / Facebook:
+
+| Sale | Baile | Archivo | Ids |
+|---|---|---|---|
+| lun 21/12 | Toto, «¡Uno para ti, uno para mí!» | Baile_regalos_toto | 475301799 / 475301875 / 475301961 |
+| mar 22/12 | Bombolín, «¡Bola, bola, bolita!» | Baile_muneco_pipo | 475302081 / 475302161 / 475302204 |
+| mié 23/12 | Zumbi, «¡Galletita, galletita!» | Baile_galletas_zumbi | 475302261 / 475302393 / 475302423 |
+| jue 24/12 | Bombolín y Toto (Nochebuena) | Baile_regalos_grupo | 475302460 / 475302551 / 475302583 |
+| vie 25/12 | Bombolín y Lula (Navidad) | Baile_muneco_grupo | 475302622 / 475302701 / 475302759 |
+| sáb 26/12 | Lula, «¡Cinco, cuatro, tres… luz!» | Baile_luces_lula | 475302815 / 475302878 / 475302939 |
+| dom 27/12 | Lula y Toto | Baile_luces_grupo | 475302997 / 475303857 / 475303901 |
+
+Quedan por hacer con baile: `tortuga`, `otravez`, `turno`, `guardar`, `esperar`, `verdad`, `pedacito`, `galletas` en grupo.
 
 ## Videos largos en Facebook (prueba)
 

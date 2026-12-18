@@ -62,6 +62,7 @@ def una_escena(segs, events, hasta):
     """Todo el baile en UNA escena continua (sin cortes ni entradas nuevas en cada sección de la canción): las
     frases de las escenas siguientes se pasan a la primera."""
     s0 = segs[0]
+    s0["sin_entrada"] = True  # el primer cuadro ya con todos bailando en su lugar (sin entrar saltando)
     for k, sg in enumerate(segs[1:], 1):
         if sg["t0"] >= hasta:
             break
