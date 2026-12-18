@@ -19,13 +19,15 @@ const hecha = tm => fs.existsSync(tm.f) && fs.existsSync(tm.f + '.ok') && fs.rea
   if (!process.env.SOLOHUD) {
     const cola = tomas.filter(tm => tm.n > 0 && (solo ? solo.includes(tm.i) : !hecha(tm))).sort((x, y) => y.n - x.n); let hechas = 0; const total = cola.length;
     await Promise.all(Array.from({length: +WK}, async () => { for (let tm; (tm = cola.shift());) {
-      const p = await b.newPage({viewport: {width: W, height: H}}); p.on('pageerror', e => console.error(tm.i, tm.k, e.message));
+      const p = await b.newPage({viewport: {width: W, height: H}}); p.on('pageerror', e => console.error(tm.i, tm.k, e.message)); try {
       const url = 'file://' + path.resolve(__dirname, 'plano.html') + `?esc=${EP}&q=${Q}&toma=${encodeURIComponent(tm.k)}&dur=${(tm.n / FPS).toFixed(3)}&p=${encodeURIComponent(JSON.stringify(tm.p || {}))}`;
       await p.goto(url); await p.waitForFunction(() => window.listo, null, {timeout: 240000});
       const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=1920:1080:flags=lanczos`, '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', tm.f]); const done = new Promise(r => ff.on('close', r));
       for (let i = 0; i < tm.n; i++) { await p.evaluate(t => window.renderAt(t), i / FPS); const buf = await p.screenshot({type: 'jpeg', quality: 94}); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)) }
       ff.stdin.end(); await done; await p.close(); fs.writeFileSync(tm.f + '.ok', tm.marca);
-      console.log(`toma ${tm.i} ${tm.k} ${tm.n} cuadros · ${++hechas}/${total} · ${Math.round((Date.now() - t0) / 60000)} min`) } })); }
+      console.log(`toma ${tm.i} ${tm.k} ${tm.n} cuadros · ${++hechas}/${total} · ${Math.round((Date.now() - t0) / 60000)} min`)
+      } catch (e) { console.log(`FALLO toma ${tm.i} ${tm.k}: ${String(e.message).split('\n')[0]}`); await p.close().catch(() => {}); tm.intentos = (tm.intentos || 0) + 1; if (tm.intentos < 2) cola.push(tm) } } }));
+    const faltan = tomas.filter(tm => tm.n > 0 && !hecha(tm)); if (faltan.length && !solo) { console.log('FALTAN', faltan.map(tm => tm.i + ' ' + tm.k).join(', ')); await b.close(); process.exit(2) } }
   { const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error('hud', e.message));
     await p.goto('file://' + path.resolve(__dirname, 'hud.html') + `?hud=episodio_hud&ep=${EP}&lang=${LANG}`); await p.waitForFunction(() => window.listo, null, {timeout: 60000});
     for (const f of fs.readdirSync(HUD)) fs.unlinkSync(HUD + '/' + f);
