@@ -1336,6 +1336,20 @@ class Escena:
         cara = {w: face_box(w, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"]) for w, o in pl.items()
                 if o["vis"] and self.face_vis(w, vn, tm) >= VIS_MIN}
         quien = sorted(cara, key=lambda w: (cara[w][0] + cara[w][2]) / 2)
+        if any(c.get("cuerpo") for c in getattr(self, "cam_items", [])) and quien:
+            # cuerpo entero (bailes, 18/12): de los pies a la cabeza, con aire arriba y abajo para los saltos
+            # (el que salta sube ~0,5 de su alto) y para la letra karaoke de abajo
+            tops, bots, xs = [], [], []
+            for w in quien:
+                o = pl[w]
+                hh = o["alto"] * o["ppu"]
+                tops.append(o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"] - 0.55 * hh)
+                bots.append(o["by"] + 0.08 * hh)
+                xs += [cara[w][0] - 0.25 * hh, cara[w][2] + 0.25 * hh]
+            y0, y1, x0, x1 = min(tops), max(bots), min(xs), max(xs)
+            z = max(1.0, min(Z_MAX, 0.85 * W / max(1.0, x1 - x0), 0.66 * H / max(1.0, y1 - y0)))
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 0.06 * H / z
+            return dict(z=z, cx=cx, cy=cy, alto=0.0)
         while quien:
             bs = [cara[w] for w in quien]
             x0, y0 = min(b[0] for b in bs), min(b[1] for b in bs)
