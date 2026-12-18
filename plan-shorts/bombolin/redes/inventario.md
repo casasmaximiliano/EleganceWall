@@ -18,6 +18,20 @@ Solo se sacan clips de los programas con la calidad nueva (día 10 en adelante);
 | Día 19 · ¡El muñeco de nieve se movió! (2.º) | la bola rueda sola + Toto patina + el pingüino | Clip_Dia19_b | vie 18/12 12:30 |
 | Día 17 · ¡Toto rompió el jarrón! (2.º) | pega el jarrón con miel + se disfraza de jarrón | Clip_Dia17_b | sáb 19/12 18:00 |
 | Día 21 · ¡Se apagaron las luces del árbol! | apagón + «¡Cinco, cuatro, tres… luz!» | Clip_Dia21 | dom 20/12 18:00 |
+| Día 22 · ¡La galleta se escapó! | Jengibrito cobra vida y se escapa | Clip_Dia22_a | lun 21/12 12:30 |
+| Día 14 (2.º) | turnos: Zumbi con la nariz, Toto se tira de panza, Abu | Clip_Dia14_b | lun 21/12 18:00 |
+| Día 21 (2.º) | sombra gigante = conejito con la linterna | Clip_Dia21_b | mar 22/12 12:30 |
+| Día 12 (2.º) | Lula sopla la ropa, pijama en la cabeza de Toto | Clip_Dia12_b | mar 22/12 18:00 |
+| Día 22 (2.º) | la harina «¡fuuu!» y el huevo al piso + estribillo | Clip_Dia22_b | mié 23/12 12:30 |
+| Día 13 (2.º) | sombrero que vuela + Toto ronca | Clip_Dia13_b | mié 23/12 18:00 |
+| Día 20 (2.º) | cinco regalos en la cabeza, lluvia de regalos | Clip_Dia20_b | jue 24/12 12:30 |
+| Día 19 (3.º) | Copito habla + bolas de nieve | Clip_Dia19_c | jue 24/12 18:00 |
+| Día 22 (3.º) | «¡corre como Jengibrito!» + decorar galletas | Clip_Dia22_c | vie 25/12 12:30 |
+| Día 21 (3.º) | linterna apagada, Lula brilla | Clip_Dia21_c | vie 25/12 18:00 |
+| Día 15 (2.º) | colita pisada + técnica de la tortuga | Clip_Dia15_b | sáb 26/12 10:00 |
+| Día 20 (3.º) | el viento se lleva la carta + estribillo | Clip_Dia20_c | sáb 26/12 18:00 |
+| Día 16 (2.º) | la figurita en el globo, Toto en el arbusto | Clip_Dia16_b | dom 27/12 10:00 |
+| Día 17 (3.º) | Toto trompo + el pedacito en el baúl | Clip_Dia17_c | dom 27/12 18:00 |
 
 Desde el 17/12: **2 Reels por día** (lunes a viernes 12:30 y 18:00; sábado y domingo 10:00 y 18:00).
 Ids de Metricool de los 4 extra (TikTok / Instagram / Facebook): d20 472169836 / 472169990 / 472170158;
@@ -30,13 +44,12 @@ Cada clip sale el mismo día en TikTok, Instagram Reels y Facebook Reels (ids de
 - Día 10 · Ramito, el reno perdido (patina en el hielo, «Respira como un globito») — le faltan voces guardadas
 - Día 11 · ¡Bombolín NO tiene sueño! («¡A dormir, a dormir!», la estrella) — le faltan voces guardadas
   (para estos dos habría que regenerar algunas frases con ElevenLabs: pedir permiso antes)
-- Día 22 · ¡La galleta se escapó! (cuando esté hecho: Jengibrito cobra vida y se escapa)
 
 ## Segundo clip (otro momento) de programas que ya tienen uno
 
 Cada programa de 10–14 min tiene 2 o 3 momentos más que sirven solos (acción fuerte y sonido en el primer
 segundo, el problema claro y un pedacito de la canción). Se eligen leyendo el guion (`episodios/eps_NN_nuevo.py`)
-antes de cada tanda y se anotan acá: días 12, 13, 14, 15, 16, 20 y 21 (los días 17 y 19 ya tienen 2).
+antes de cada tanda y se anotan acá. Tanda 2 (21–27/12, ids en `tanda2.md`): los días 12 a 16 ya tienen 2 clips; 17, 19, 20, 21 y 22 tienen 3. Lo que queda: tercer clip de 12 a 16, días 10 y 11 (faltan voces) y Reels hechos desde cero (personaje bailando el estribillo).
 
 ## Videos largos en Facebook (prueba)
 
