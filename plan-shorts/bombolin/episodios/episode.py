@@ -2993,7 +2993,7 @@ class Painter:
                 if MEJORAS:
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
                     if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
-                        fr = fr.filter(ImageFilter.GaussianBlur(min(3.2, (zz - 1.18) * 7) * W / 1920))
+                        fr = fr.filter(ImageFilter.GaussianBlur(float(min(3.2, (zz - 1.18) * 7) * W / 1920)))
                     if self._apagon_item(sg, si, tt) is None:  # apagón: las lucecitas del árbol no titilan
                         self._luces(fr, theme, self.mcur["vn"], big, ks, (x0, y0, x1, y1), tt)
                     layer = self._reluz(layer, theme, self.mcur["vn"], big, cx, cy, z)
