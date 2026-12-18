@@ -659,3 +659,8 @@ _kmiedo = _k("¡Por favor, no me coman!")
 _rep(_kmiedo, pos={J: (1.6, 7.4), "PIPO": (2.5, 6.3), "TOTO": (4.7, 7.5), "LULA": (4.8, 8.0), "ZUMBI": (3.2, 7.9)})
 STAGE22[_kmiedo].append(WALK("TOTO", (4.0, 6.9), 1, correr=True))
 STAGE22[_k("¿Quieren correr conmigo? ¡Pero sin chocar!")].append(WALK("PIPO", (2.9, 6.4), 1, correr=True))
+# hoja 3: en «¿Y si espío…?» la vista detalle dejaba el mantel tapando a todos: la escena queda en la vista «der»
+_rep(_k("¿Y si espío un poquito? ¡Abro la puerta!"), cam="der")
+for _d in STAGE22[_k("¿Y si espío un poquito? ¡Abro la puerta!")]:
+    if isinstance(_d, dict) and _d.get("mode") == "cam":
+        _d["solo"] = True
