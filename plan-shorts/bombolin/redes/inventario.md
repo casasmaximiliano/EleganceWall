@@ -58,6 +58,7 @@ entero, sin diálogo). Textos en `bailes_tanda.py`. Ids TikTok / Instagram / Fac
 
 | Sale | Baile | Archivo | Ids |
 |---|---|---|---|
+| sáb 19/12 | Bombolín y Abu, villancico «¡Navidad, Navidad!» | Baile_navidad_grupo | 475313623 / 475313663 / 475313696 |
 | lun 21/12 | Toto, «¡Uno para ti, uno para mí!» | Baile_regalos_toto | 475301799 / 475301875 / 475301961 |
 | mar 22/12 | Bombolín, «¡Bola, bola, bolita!» | Baile_muneco_pipo | 475302081 / 475302161 / 475302204 |
 | mié 23/12 | Zumbi, «¡Galletita, galletita!» | Baile_galletas_zumbi | 475302261 / 475302393 / 475302423 |
