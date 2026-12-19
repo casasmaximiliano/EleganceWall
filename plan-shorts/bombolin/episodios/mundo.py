@@ -1346,6 +1346,9 @@ class Escena:
                 tops.append(o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"] - 0.55 * hh)
                 bots.append(o["by"] + 0.08 * hh)
                 xs += [cara[w][0] - 0.25 * hh, cara[w][2] + 0.25 * hh]
+                # el cuerpo entero a lo ancho (Abu es 1,44 veces más ancha que alta: con la cara sola quedaba cortada)
+                aw = 0.55 * ASPECT.get(w.split(":")[0], 1.0) * hh
+                xs += [o["px"] - aw, o["px"] + aw]
             y0, y1, x0, x1 = min(tops), max(bots), min(xs), max(xs)
             z = max(1.0, min(Z_MAX, 0.85 * W / max(1.0, x1 - x0), 0.66 * H / max(1.0, y1 - y0)))
             cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + 0.06 * H / z

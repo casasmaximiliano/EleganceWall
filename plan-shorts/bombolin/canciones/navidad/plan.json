@@ -1,0 +1,149 @@
+{
+ "mecanica": "acumulativa de instrumentos: cada estrofa suma uno con su gesto y su sonido (campana: mover la mano, ¡tilín!; tambor: golpear las piernas, ¡pom!; trompeta: soplar, ¡tu-tú!) y en la última suenan todos juntos; el puente es pregunta y respuesta (¿cómo suena la campana? ¡tilín!)",
+ "genero": "marcha navideña con cascabeles y bronces, 120 bpm",
+ "composition_plan": {
+  "positive_global_styles": [
+   "traditional children's Christmas carol",
+   "festive Christmas march",
+   "sleigh bells",
+   "jingle bells",
+   "bright brass",
+   "marching snare drum",
+   "glockenspiel",
+   "tuba bass",
+   "bright cheerful female lead vocal",
+   "kids-style backing choir shouting the sounds",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "joyful",
+   "sing-along"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rock",
+   "electric guitar",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "reggaeton"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Navidad, Navidad,",
+     "hoy es la Navidad!",
+     "Con campanas este día",
+     "¡vamos a festejar!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter",
+     "bells"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "La campana va a sonar:",
+     "¡tilín, tilín, tilán!",
+     "Mueve la mano de aquí a allá:",
+     "¡tilín, tilín, tilán!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "full band"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Navidad, Navidad,",
+     "hoy es la Navidad!",
+     "Con campanas este día",
+     "¡vamos a festejar!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "snare drum"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "El tambor ya llegó:",
+     "¡pom, pom, pom, pom!",
+     "La campana lo siguió:",
+     "¡tilín, tilín, pom, pom!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "full band"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Navidad, Navidad,",
+     "hoy es la Navidad!",
+     "Con campanas este día",
+     "¡vamos a festejar!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "brass",
+     "building up"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "La trompeta va a cantar:",
+     "¡tu-tú, tu-tú, tu-tú!",
+     "Todos juntos a la par:",
+     "¡tilín, pom, pom, tu-tú!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "biggest",
+     "full band",
+     "ends with a bright final chord"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 14000,
+    "lines": [
+     "¡Navidad, Navidad,",
+     "hoy es la Navidad!",
+     "Con campanas este día",
+     "¡vamos a festejar!"
+    ]
+   }
+  ]
+ },
+ "nota": "Una sola generación (18/12). El puente y el estribillo final salieron con sílabas inventadas y risas: se cortó en 72,75 s y se pegó el estribillo 3 (48,7–61,2 s) en el mismo punto del compás (período de 24 s), con fundido final. Original en cancion_original.mp3. La letra de plan.json es la que se canta («hoy es la Navidad»)."
+}

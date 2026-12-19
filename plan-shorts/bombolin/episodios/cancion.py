@@ -1501,6 +1501,9 @@ SONGS = {
     # día 22: pop navideño en la cocina, acumulativa con gestos; arranca con el estribillo
     "galletas": dict(escenas=ESCENAS_GALLETAS, bpm=112, titulo="¡GALLETITA, GALLETITA!", nombre="¡Galletita, galletita!",
                      rotar=False),
+    # villancico «Navidad, Navidad» (estribillo tradicional, estrofas nuestras), marcha navideña, acumulativa de
+    # instrumentos; por ahora solo para los Reels de baile (redes/baile.py), sin escenas propias
+    "navidad": dict(escenas={}, bpm=120, titulo="¡NAVIDAD, NAVIDAD!", nombre="¡Navidad, Navidad!", rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
                     rotar=False),
 }

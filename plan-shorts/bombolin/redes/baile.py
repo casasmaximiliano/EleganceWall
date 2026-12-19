@@ -53,6 +53,9 @@ BAILES = {
                           pos=dict(PIPO=(0.9, 2.4), TOTO=(2.7, 2.7))),
     "muneco_grupo": dict(cancion="muneco", tema="pueblo_navidad", who="PIPO LULA:happy", hasta=27.0,
                          pos=dict(PIPO=(0.9, 2.6), LULA=(2.7, 2.3))),
+    # villancico «Navidad, Navidad» (19/12): Bombolín y Abu Tortu en la plaza; estribillo + estrofa de la campana
+    "navidad_grupo": dict(cancion="navidad", tema="pueblo_navidad", who="PIPO ABU", hasta=24.0,
+                          pos=dict(PIPO=(0.9, 2.4), ABU=(2.8, 2.7))),
     "luces_grupo": dict(cancion="luces", tema="cuarto_navidad", who="LULA:happy TOTO", hasta=24.0,
                         pos=dict(LULA=(-2.9, 1.2), TOTO=(-1.2, 1.4))),
 }
