@@ -56,6 +56,10 @@ BAILES = {
     # villancico «Navidad, Navidad» (19/12): Bombolín y Abu Tortu en la plaza; estribillo + estrofa de la campana
     "navidad_grupo": dict(cancion="navidad", tema="pueblo_navidad", who="PIPO ABU", hasta=24.0,
                           pos=dict(PIPO=(0.9, 2.4), ABU=(2.8, 2.7))),
+    # domingo 20/12: Toto y Zumbi en la cocina de Abu con «¡Galletita, galletita!»; vista general, delante de la mesa
+    # (en la vista ventana el piso libre empieza en x≈1 y Toto quedaba detrás del mueble)
+    "galletas_grupo": dict(cancion="galletas", tema="cocina_navidad", who="TOTO ZUMBI", hasta=24.0,
+                           pos=dict(TOTO=(-0.9, -0.4), ZUMBI=(0.9, -0.6))),
     "luces_grupo": dict(cancion="luces", tema="cuarto_navidad", who="LULA:happy TOTO", hasta=24.0,
                         pos=dict(LULA=(-2.9, 1.2), TOTO=(-1.2, 1.4))),
 }

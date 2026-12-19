@@ -59,6 +59,7 @@ entero, sin diálogo). Textos en `bailes_tanda.py`. Ids TikTok / Instagram / Fac
 | Sale | Baile | Archivo | Ids |
 |---|---|---|---|
 | sáb 19/12 | Bombolín y Abu, villancico «¡Navidad, Navidad!» | Baile_navidad_grupo | 475313623 / 475313663 / 475313696 |
+| dom 20/12 | Toto y Zumbi, «¡Galletita, galletita!» (cocina) | Baile_galletas_grupo | 475324123 / 475324257 / 475324414 |
 | lun 21/12 | Toto, «¡Uno para ti, uno para mí!» | Baile_regalos_toto | 475301799 / 475301875 / 475301961 |
 | mar 22/12 | Bombolín, «¡Bola, bola, bolita!» | Baile_muneco_pipo | 475302081 / 475302161 / 475302204 |
 | mié 23/12 | Zumbi, «¡Galletita, galletita!» | Baile_galletas_zumbi | 475302261 / 475302393 / 475302423 |
@@ -67,7 +68,7 @@ entero, sin diálogo). Textos en `bailes_tanda.py`. Ids TikTok / Instagram / Fac
 | sáb 26/12 | Lula, «¡Cinco, cuatro, tres… luz!» | Baile_luces_lula | 475302815 / 475302878 / 475302939 |
 | dom 27/12 | Lula y Toto | Baile_luces_grupo | 475302997 / 475303857 / 475303901 |
 
-Quedan por hacer con baile: `tortuga`, `otravez`, `turno`, `guardar`, `esperar`, `verdad`, `pedacito`, `galletas` en grupo.
+Quedan por hacer con baile: `tortuga`, `otravez`, `turno`, `guardar`, `esperar`, `verdad`, `pedacito`.
 
 ## Videos largos en Facebook (prueba)
 
