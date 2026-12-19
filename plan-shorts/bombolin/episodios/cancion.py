@@ -1474,11 +1474,11 @@ def _vuelo(to, alto, **kw):
 def _coro_volar(final=False):
     mu = _MUP if final else _MU
     esc = "xmas" if final else "snow"
-    todos = _TODOS_V + (" G:Mamá Reno" if final else "")
-    pos = dict(_TPOS_V, **({"G:Mamá Reno": (3.4, 1.2)} if final else {}))
+    todos = _TODOS_V
+    pos = _TPOS_V
     if final:
         pos = dict(PIPO=(-1.6, -1.2), TOTO=(1.6, -1.0), LULA=(-3.0, 0.2), ZUMBI=(3.0, -0.4),
-                   **{_RA: (0.0, -0.6), "G:Mamá Reno": (2.4, 1.6)})
+                   **{_RA: (0.0, -0.6)})
     return [
         # «¡Arriba, arriba, a volar!»
         (esc, f"{_RA} PIPO", [mu, *_pos(**{_RA: (0.4, -1.6), "PIPO": (-1.2, -1.8)}), _vc("general", True),

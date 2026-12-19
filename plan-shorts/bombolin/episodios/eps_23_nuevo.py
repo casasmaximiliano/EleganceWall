@@ -20,7 +20,7 @@ TARDE = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")
 NOCHE = dict(mode="luz", nivel="bajita", frm=0, at="inicio")
 
 R = "G:Reno"          # Ramito
-M = "G:Mamá Reno"
+M = "G:Mamá Reno"  # en el reparto va «G:Mamá_Reno» (el espacio separa personajes)
 P = "G:Pingüino"
 B = "G:Búho"
 PINO = (3.6, 1.6)     # el «pino» hasta donde vuela la primera vez (en el aire, a la derecha)
@@ -78,7 +78,7 @@ S23 = [
         L("TOTO", "¡Pum! ¡Me aplastó un reno! ¡Ja, ja!"),
         L("PIPO", "¡Ramito! ¡Es nuestro amigo, el renito!")]),
     # 2 · la promesa (antes de los 30 s) y el juego del niño
-    ("snow", ["🦌"], "G:Mamá Reno G:Reno PIPO ZUMBI LULA:happy", [
+    ("snow", ["🦌"], "G:Mamá_Reno G:Reno PIPO ZUMBI LULA:happy", [
         L(M, "¡Ramito! Esta noche es Nochebuena."),
         L(M, "Papá Noel necesita a todos los renos para volar."),
         L(R, "Pero yo nunca volé… ¡y me da mucho miedo!"),
@@ -152,7 +152,7 @@ S23 = [
         L("ZUMBI", "¡Zzzí! ¡Cada vez vuelas un poquito más!"),
         L("TOTO", "¡Yo corrí tan rápido que me mareé! ¡Uy, uy, uy!")]),
     # 14 · la tarde: las campanas del trineo
-    ("snow", ["🔔"], "ZUMBI G:Mamá Reno G:Reno PIPO", [
+    ("snow", ["🔔"], "ZUMBI G:Mamá_Reno G:Reno PIPO", [
         L("ZUMBI", "¡Zzzí! ¡Miren el cielo! Se está haciendo de noche."),
         L(M, "¡Escuchen! ¡Las campanas del trineo!"),
         L(M, "¡Ramito, ya es la hora! ¡Vamos al pueblo!"),
@@ -176,7 +176,7 @@ S23 = [
         L(R, "¡La veo! ¡Brilla un montón!")]),
     ("SONGCLIP", "volar", 37.0, 51.0),
     # 17 · el pueblo de noche: el trineo de Papá Noel
-    ("xmas", ["🛷"], "LULA:happy G:Mamá Reno TOTO G:Reno PIPO", [
+    ("xmas", ["🛷"], "LULA:happy G:Mamá_Reno TOTO G:Reno PIPO ZUMBI", [
         L("LULA", "¡Qué lindo está el pueblo de noche!"),
         L(M, "Ahí está el trineo de Papá Noel. ¡Ya casi sale!"),
         L("TOTO", "¡Uy, uy, uy! ¡Está lleno de regalos!"),
@@ -200,14 +200,14 @@ S23 = [
         L(R, "¡Estoy volando! ¡Mamá, mírame! ¡Estoy volando!")]),
     ("SONGCLIP", "volar", 82.0, 95.9),
     # 21 · orgullo y la lección
-    ("xmas", ["⭐"], "G:Mamá Reno G:Reno ABU PIPO", [
+    ("xmas", ["⭐"], "G:Mamá_Reno G:Reno ABU PIPO", [
         L(M, "¡Ramito, estoy muy orgullosa de ti!"),
         L(R, "Todavía tengo un poquito de miedo…"),
         L(R, "¡Pero lo hice igual!"),
         L("ABU", "Valiente no es no tener miedo. Es intentarlo igual."),
         L("PIPO", "¡Ramito es el reno más valiente!")]),
     # 22 · Ramito se va con el trineo
-    ("xmas", ["🎁"], "G:Reno G:Mamá Reno TOTO LULA:happy ZUMBI", [
+    ("xmas", ["🎁"], "G:Reno G:Mamá_Reno TOTO LULA:happy ZUMBI", [
         L(R, "¡Gracias, amigos! ¡Me voy con Papá Noel!"),
         L(M, "¡Feliz Navidad a todos!"),
         L("TOTO", "¡Adiós, Ramito! ¡Lleva muchos regalos!"),
@@ -266,7 +266,7 @@ STAGE23 = {
         A(R, "brazos_arriba", 5)],
     # 9 · Toto en trineo por la loma
     9: [MU, SN, CAM("detalle"),
-        *_cast(("TOTO", "mitad_loma"), ("ZUMBI", (4.6, 2.8)), (R, (3.8, 2.2)), ("LULA", (3.0, 2.6))),
+        *_cast(("TOTO", "mitad_loma"), ("ZUMBI", (5.0, 4.8)), (R, (4.4, 3.4)), ("LULA", (6.6, 4.4))),
         G("sled", "mitad_loma", 0.55, 0, 1, mostrar=True),
         A("TOTO", "brazos_arriba", 0), A("ZUMBI", "temblar", 1),
         WALK("TOTO", (5.0, 3.0), 2, correr=True), G("sled", (5.0, 3.2), 0.55, 2, 3), SFX("whoosh", 2),
@@ -309,8 +309,8 @@ STAGE23 = {
          A("LULA", "senalar", 4, hacia="cielo"), A("LULA", "mirar_camara", 4), A(R, "saltar_alto", 5)],
     # 18 · el pueblo de noche y el trineo
     18: [MU, PN, NOCHE, CAM("general"),
-         *_cast(("LULA", "izquierda"), (M, (3.8, 2.0)), ("TOTO", (1.6, 1.4)), (R, "centro"), ("PIPO", (-1.4, 0.8)),
-                ("ZUMBI", (-2.6, 1.6))),
+         *_cast(("LULA", (-3.4, 1.8)), (M, (3.6, 1.8)), ("TOTO", (1.6, 0.4)), (R, (0.2, 0.8)), ("PIPO", (-1.6, 0.4)),
+                ("ZUMBI", (-0.6, 2.2))),
          G("sled", TRINEO, 0.8, 0, mostrar=True),
          A("LULA", "brazos_arriba", 0), A(M, "senalar", 1, hacia="sled"), A("TOTO", "saltar_alto", 2),
          A(R, "temblar", 3), CARA("TOTO", "sorpresa", 2), A("PIPO", "abrazar", 4, hacia=R), A("ZUMBI", "brazos_arriba", 5)],
@@ -330,8 +330,8 @@ STAGE23 = {
          VUELA((0.4, 3.0), 2.3, 4, dur=2.6), dict(mode="sparkle", who=R, frm=4),
          VUELA((-1.4, 3.6), 2.6, 5), SFX("tada", 5)],
     # 22 · orgullo
-    22: [MU, PN, NOCHE, CAM("der"),
-         *_cast((M, "derecha"), (R, (1.8, 1.2)), ("ABU", "centro"), ("PIPO", (-0.6, -0.4))),
+    22: [MU, PN, NOCHE, CAM("general"),
+         *_cast((M, (2.6, 1.4)), (R, (1.0, 0.6)), ("ABU", (-1.0, 0.8)), ("PIPO", (-2.6, 0.4))),
          G("sled", TRINEO, 0.8, 0),
          A(M, "abrazar", 0, hacia=R), A(R, "agacharse", 1), A(R, "saltar_alto", 2), A("ABU", "mirar_camara", 3),
          A("PIPO", "brazos_arriba", 4)],
@@ -345,8 +345,8 @@ STAGE23 = {
          dict(sp="star", em="•", mode="sky", x=0.55, y=0.14, size=0.04, frm=3),
          A("LULA", "senalar", 3, hacia="cielo"), A("ZUMBI", "senalar", 4, hacia="cielo")],
     # 24 · cierre junto al árbol
-    24: [MU, PN, NOCHE, CAM("izq"),
-         *_cast(("PIPO", "centro"), ("TOTO", "plaza"), ("ABU", "izquierda"), ("LULA", "camino")),
+    24: [MU, PN, NOCHE, CAM("general"),
+         *_cast(("PIPO", (-0.4, 0.2)), ("TOTO", (1.6, 0.6)), ("ABU", (-2.4, 0.8)), ("LULA", (3.4, 1.4))),
          A("PIPO", "mirar_camara", 0), A("TOTO", "temblar", 1), A("ABU", "abrazar", 2, hacia="TOTO"),
          A("LULA", "saltar_alto", 3), A("PIPO", "brazos_arriba", 4)],
 }
