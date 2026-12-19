@@ -313,9 +313,9 @@
   "sec": 3,
   "n": 3,
   "quien": "NARRADOR",
-  "texto": "Every ticket is thirteen dollars. The food is four sixteen. The card reader takes forty-nine cents.",
+  "texto": "Every ticket is thirteen dollars. The food is four sixteen. When they pay by card, the reader takes forty-nine cents.",
   "wav": "lineas/s03_l03.wav",
-  "dur": 4.841,
+  "dur": 6.48,
   "oido": "Every ticket is thirteen dollars. the food is four sixteen the card reader takes forty nine cents",
   "sim": 1.0
  },
@@ -323,11 +323,11 @@
   "sec": 3,
   "n": 4,
   "quien": "NARRADOR",
-  "texto": "That leaves you eight dollars and forty-five cents on every order.",
+  "texto": "Eight out of ten do. So on average, that leaves you eight dollars and forty-five cents on every order.",
   "wav": "lineas/s03_l04.wav",
-  "dur": 2.636,
+  "dur": 5.11,
   "oido": "it leaves you eight dollars and forty five cents on every order",
-  "sim": 0.97
+  "sim": 1.0
  },
  {
   "sec": 3,

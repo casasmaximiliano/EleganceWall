@@ -83,8 +83,8 @@ Day one: forty-one customers. Five hundred thirty-three dollars.
 [HUD callout: $533 vs −$316/day] [SFX ka-ching]
 Just being open costs you three hundred sixteen dollars a day. So day one, you're above water. Barely.
 [HUD callout sobre el ticket: $13.00 · −$4.16 · −$0.49]
-Every ticket is thirteen dollars. The food is four sixteen. The card reader takes forty-nine cents.
-That leaves you eight dollars and forty-five cents on every order.
+Every ticket is thirteen dollars. The food is four sixteen. When they pay by card, the reader takes forty-nine cents.
+Eight out of ten do. So on average, that leaves you eight dollars and forty-five cents on every order.
 [ESC TÚ con la libreta en la mesa de picnic al atardecer, la cámara deriva]
 But the truck has bills before it sells anything.
 [HUD recibo mensual: spot −$1,000 · Rosa −$3,359 · fuel −$700 · insurance −$400 · repairs −$300 · −$200]
