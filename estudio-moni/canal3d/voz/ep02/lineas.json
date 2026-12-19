@@ -1095,9 +1095,9 @@
   "quien": "NARRADOR",
   "texto": "You bought a truck so you could drive anywhere. You spent the year driving between the same two places.",
   "wav": "lineas/s09_l06.wav",
-  "dur": 4.099,
+  "dur": 5.39,
   "oido": "You bought You spent a year driving between the same two places.",
-  "sim": 0.76
+  "sim": 1.0
  },
  {
   "sec": 10,
