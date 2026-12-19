@@ -1,0 +1,26 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "GRANT"
+ ],
+ "lineas": [
+  {
+   "sec": 4,
+   "n": 10,
+   "quien": "GRANT",
+   "texto": "Food truck rally, Saturday. Two hundred fifty to get in, ten percent of sales. Thousands of people."
+  },
+  {
+   "sec": 7,
+   "n": 1,
+   "quien": "GRANT",
+   "texto": "Music festival, two weekends in October. A hundred thousand people. I take twenty percent of your gross. That's the deal for everyone."
+  },
+  {
+   "sec": 8,
+   "n": 1,
+   "quien": "GRANT",
+   "texto": "I need one more truck for spring. Yours, with the wrap. Forty thousand. Cash."
+  }
+ ]
+}

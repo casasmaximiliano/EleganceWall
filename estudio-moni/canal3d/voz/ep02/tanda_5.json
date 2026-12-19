@@ -1,0 +1,27 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "ROSA",
+  "LA INSPECTORA DE BOMBEROS"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 6,
+   "quien": "LA INSPECTORA DE BOMBEROS",
+   "texto": "This suppression system hasn't been serviced in years. And it's not rated for a fryer. You fail."
+  },
+  {
+   "sec": 2,
+   "n": 13,
+   "quien": "ROSA",
+   "texto": "I can work a flat-top in any heat. Just promise me the AC works."
+  },
+  {
+   "sec": 5,
+   "n": 3,
+   "quien": "ROSA",
+   "texto": "It's a hundred and twenty in here. I'm not joking. I need a break every hour or I'm going down."
+  }
+ ]
+}
