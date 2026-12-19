@@ -725,6 +725,9 @@ class Escena:
                 if segs:  # no empieza una caminata antes de terminar la anterior (ni antes de enderezarse: espera_prev)
                     t = max(t, segs[-1]["t1"] + 0.1 + wk.get("espera_prev", 0.0))
                 ez = self._zof(wk.get("to"))
+                vuela = wk.get("alto") is not None  # vuelo: sube (o baja) despacio en el aire durante la caminata
+                if vuela:
+                    ez = float(wk["alto"])
                 libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0
                 for iv in self.hidden.get(who, []):  # sale de su escondite al empezar a caminar
                     iv[1] = min(iv[1], t)
@@ -745,7 +748,9 @@ class Escena:
                 vel = wk.get("vel", (3.2 if wk.get("correr") else 1.6) * self.alto.get(who.split(":")[0], 1.3))
                 dur = wk.get("dur") or max(0.9, L[-1] / max(0.2, vel))
                 salto = None
-                if ez > ecur and len(L) >= 3:
+                if vuela:
+                    dur = max(dur, 1.2)
+                elif ez > ecur and len(L) >= 3:
                     # se mete de un salto: camina hasta el borde y el último tramo (por encima del borde hasta su
                     # lugar adentro) lo hace en el aire, en un arco corto
                     hop = max(0.35, min(0.5, 0.2 * (L[-1] - L[-2])))
@@ -755,7 +760,7 @@ class Escena:
                 elif ez != ecur:
                     dur += 0.35
                 segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto,
-                                 correr=bool(wk.get("correr")), wk=wk))
+                                 correr=bool(wk.get("correr")), wk=wk, vuela=vuela))
                 ecur = ez
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
@@ -868,6 +873,9 @@ class Escena:
                 return e0
             d = sg["t1"] - sg["t0"]
             L = sg["L"]
+            if sg.get("vuela"):  # vuelo: sube o baja suave a lo largo de toda la caminata
+                f = min(1.0, max(0.0, (tt - sg["t0"]) / max(0.1, d)))
+                return e0 + (e1 - e0) * f * f * (3 - 2 * f)
             if sg.get("salto"):  # el arco corto del salto (sube y baja rápido)
                 tw, hop = sg["salto"]
                 f = (tt - sg["t0"] - tw) / hop

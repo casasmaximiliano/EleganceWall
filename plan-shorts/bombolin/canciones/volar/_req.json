@@ -1,0 +1,166 @@
+{
+ "mecanica": "acumulativa con gestos para despegar: cada estrofa suma una parte del cuerpo del reno con su sonido (patitas ¡tap, tap!, colita ¡flap, flap!, orejitas ¡flip, flip!, nariz ¡blip, blip!) y el niño la mueve; en el estribillo respira, cuenta ¡uno, dos, tres! y salta como si despegara; el puente es pregunta y respuesta sobre el miedo (¿quién tiene miedo? ¡yo también!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "playful Christmas swing",
+   "big band horns",
+   "walking upright bass",
+   "brushed swing drums",
+   "sleigh bells",
+   "bright piano",
+   "finger snaps",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the answers",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "116 bpm",
+   "major key",
+   "fun",
+   "flying in the snowy sky"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "rock",
+   "electric guitar",
+   "ukulele"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Arriba, arriba, a volar!",
+     "¡Con miedo puedo empezar!",
+     "Respiro y cuento: ¡uno, dos, tres!",
+     "¡Y despego de una vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Mis patitas hacen ¡tap, tap!,",
+     "mi colita hace ¡flap, flap!,",
+     "las muevo, muevo sin parar,",
+     "¡ya casi empiezo a volar!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "full band",
+     "horns",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Arriba, arriba, a volar!",
+     "¡Con miedo puedo empezar!",
+     "Respiro y cuento: ¡uno, dos, tres!",
+     "¡Y despego de una vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "lighter"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Mis orejitas: ¡flip, flip, flip!,",
+     "mi nariz brilla: ¡blip, blip, blip!",
+     "Y mis patitas: ¡tap, tap, tap!,",
+     "con mi colita: ¡flap, flap, flap!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "full band",
+     "horns",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Arriba, arriba, a volar!",
+     "¡Con miedo puedo empezar!",
+     "Respiro y cuento: ¡uno, dos, tres!",
+     "¡Y despego de una vez!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids shout the answers"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¿Quién tiene miedo? ¡Yo también!",
+     "¿Y qué hacemos? ¡Respirar bien!",
+     "¿Y si me caigo? ¡Me levanto!",
+     "¿Y si lo logro? ¡Canto y canto!"
+    ]
+   },
+   {
+    "section_name": "Chorus 4",
+    "positive_local_styles": [
+     "full band",
+     "horns",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Arriba, arriba, a volar!",
+     "¡Con miedo puedo empezar!",
+     "Respiro y cuento: ¡uno, dos, tres!",
+     "¡Y despego de una vez!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big final chorus",
+     "everyone sings",
+     "faster"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Arriba, arriba, a volar!",
+     "¡Con miedo puedo empezar!",
+     "Respiro y cuento: ¡uno, dos, tres!",
+     "¡Y despego de una vez!"
+    ]
+   }
+  ]
+ }
+}

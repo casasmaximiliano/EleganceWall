@@ -293,3 +293,18 @@ EPS_C.append(dict(
     sum_en="Christmas cookies with Grandma Tortu! But Christmas magic wakes up Jengibrito the gingerbread cookie… and he runs away!",
     thumb=dict(em="🍪", t1_es="¡SE ESCAPÓ!", t1_en="RUN AWAY!", t2_es="¡ATRÁPALO!", t2_en="CATCH HIM!", chars=["TOTO", "PIPO"]),
     shorts=[], s=S22))
+
+from eps_23_nuevo import S23  # noqa: E402
+
+EPS_C.append(dict(
+    n=23, slug="ramito-tiene-miedo-de-volar", tes="¡Ramito tiene miedo de volar!", ten="Ramito Is Scared to Fly!",
+    sticker="🦌", ces="¿Por qué le da miedo volar?", cen="Why is he scared to fly?",
+    les="tener miedo está bien: respiro como un globito, miro a mis amigos, empiezo con algo chiquito y lo intento igual",
+    len="it is okay to be scared: breathe like a balloon, look at your friends, start small and try anyway",
+    dato_es="Los renos de verdad no vuelan, pero caminan muchísimo: en invierno recorren miles de kilómetros por la nieve buscando comida.",
+    dato_en="Real reindeer can't fly, but they walk a lot: in winter they travel thousands of kilometers through the snow looking for food.",
+    fuente="",
+    sum_es="¡Es Nochebuena y Papá Noel necesita a todos sus renos! Pero Ramito nunca voló y tiene mucho miedo. Bombolín y sus amigos lo ayudan a practicar. ¿Llegará al trineo a tiempo?",
+    sum_en="It's Christmas Eve and Santa needs all his reindeer! But Ramito has never flown and he is scared. Can his friends help him in time?",
+    thumb=dict(em="🦌", t1_es="¡A VOLAR!", t1_en="LET'S FLY!", t2_es="¿PODRÁ?", t2_en="CAN HE?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S23))

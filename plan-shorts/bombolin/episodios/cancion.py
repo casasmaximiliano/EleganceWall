@@ -1455,6 +1455,96 @@ ESCENAS_GALLETAS = {
 }
 
 
+# ---- día 23: «¡Arriba, a volar!» (Ramito, el reno, se anima a volar): swing navideño, acumulativa con gestos ----
+# En la nieve (loma y cielo abierto). Ramito (G:Reno) vuela de verdad: una caminata con «alto» lo sube en el aire.
+_RA = "G:Reno"
+_TODOS_V = "PIPO TOTO LULA:happy ZUMBI G:Reno"
+_TPOS_V = dict(PIPO=(-1.4, -1.6), TOTO=(1.4, -1.4), LULA=(-3.0, -0.4), ZUMBI=(3.0, -0.6), **{_RA: (0.0, -0.8)})
+_MUP = dict(mode="mundo", tema="pueblo_navidad")
+
+
+def _vc(vista, grupo=False):
+    return dict(mode="cam", vista=vista, frm=0, grupo=grupo)
+
+
+def _vuelo(to, alto, **kw):
+    return dict(mode="walk", who=_RA, to=to, frm=0, alto=alto, **kw)
+
+
+def _coro_volar(final=False):
+    mu = _MUP if final else _MU
+    esc = "xmas" if final else "snow"
+    todos = _TODOS_V + (" G:Mamá Reno" if final else "")
+    pos = dict(_TPOS_V, **({"G:Mamá Reno": (3.4, 1.2)} if final else {}))
+    if final:
+        pos = dict(PIPO=(-1.6, -1.2), TOTO=(1.6, -1.0), LULA=(-3.0, 0.2), ZUMBI=(3.0, -0.4),
+                   **{_RA: (0.0, -0.6), "G:Mamá Reno": (2.4, 1.6)})
+    return [
+        # «¡Arriba, arriba, a volar!»
+        (esc, f"{_RA} PIPO", [mu, *_pos(**{_RA: (0.4, -1.6), "PIPO": (-1.2, -1.8)}), _vc("general", True),
+                              _ac(_RA, "mirar_camara"), _ac(_RA, "saltar_alto"), _ac("PIPO", "brazos_arriba")]),
+        # «¡Con miedo puedo empezar!»
+        (esc, f"{_RA} LULA:happy TOTO", [mu, *_pos(**{_RA: (0.0, -1.2), "LULA": (-1.8, -0.8), "TOTO": (1.8, -1.0)}),
+                                         _vc("general", True), _ac(_RA, "temblar"), _ac("LULA", "abrazar", hacia=_RA)]),
+        # «Respiro y cuento: ¡uno, dos, tres!»
+        (esc, todos, [mu, *_pos(**pos), _vc("general"),
+                      *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "ZUMBI")], _ac(_RA, "agacharse")]),
+        # «¡Y despego de una vez!»
+        (esc, todos, [mu, *_pos(**pos), _vc("general"), _vuelo((0.6, 0.6), 2.2 if final else 1.5),
+                      dict(mode="sparkle", who=_RA), *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA")]]),
+    ]
+
+
+ESCENAS_VOLAR = {
+    "Chorus": _coro_volar(),
+    "Chorus 2": _coro_volar(),
+    "Chorus 3": _coro_volar(),
+    "Chorus 4": _coro_volar(),
+    "Final Chorus": _coro_volar(final=True),
+    "Verse 1": [
+        # «Mis patitas hacen ¡tap, tap!,»
+        ("snow", f"{_RA} TOTO", [_MU, *_pos(**{_RA: (-0.8, -1.4), "TOTO": (1.2, -1.4)}), _vc("general", True),
+                                 _ac(_RA, "saltar_alto"), _ac("TOTO", "saltar_alto")]),
+        # «mi colita hace ¡flap, flap!,»
+        ("snow", f"{_RA} ZUMBI", [_MU, *_pos(**{_RA: (-0.8, -1.4), "ZUMBI": (1.2, -1.2)}), _vc("general", True),
+                                  _ac(_RA, "girar"), _ac("ZUMBI", "girar")]),
+        # «las muevo, muevo sin parar,»
+        ("snow", _TODOS_V, [_MU, *_pos(**_TPOS_V), _vc("general"),
+                            *[_ac(w, "girar") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", _RA)]]),
+        # «¡ya casi empiezo a volar!»
+        ("snow", f"{_RA} PIPO", [_MU, *_pos(**{_RA: (0.0, -1.4), "PIPO": (-1.8, -1.6)}), _vc("general", True),
+                                 _vuelo((0.3, -1.0), 0.5), _ac("PIPO", "senalar", hacia=_RA)]),
+    ],
+    "Verse 2": [
+        # «Mis orejitas: ¡flip, flip, flip!,»
+        ("snow", f"{_RA} LULA:happy", [_MU, *_pos(**{_RA: (-0.6, -1.4), "LULA": (1.4, -1.0)}), _vc("general", True),
+                                       _ac(_RA, "girar"), _ac("LULA", "girar")]),
+        # «mi nariz brilla: ¡blip, blip, blip!»
+        ("snow", _RA, [_MU, *_pos(**{_RA: "frente"}), _ac(_RA, "mirar_camara"), dict(mode="sparkle", who=_RA)]),
+        # «Y mis patitas: ¡tap, tap, tap!,»
+        ("snow", f"{_RA} TOTO PIPO", [_MU, *_pos(**{_RA: (0.0, -1.2), "TOTO": (1.8, -1.2), "PIPO": (-1.8, -1.4)}),
+                                      _vc("general", True), *[_ac(w, "saltar_alto") for w in (_RA, "TOTO", "PIPO")]]),
+        # «con mi colita: ¡flap, flap, flap!»
+        ("snow", _TODOS_V, [_MU, *_pos(**_TPOS_V), _vc("general"),
+                            *[_ac(w, "girar") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", _RA)]]),
+    ],
+    "Bridge": [
+        # «¿Quién tiene miedo? ¡Yo también!»
+        ("snow", f"LULA:happy TOTO {_RA}", [_MU, *_pos(**{"LULA": (-1.8, -0.8), "TOTO": (1.8, -1.0), _RA: (0.0, -1.2)}),
+                                           _vc("general", True), *[_ac(w, "temblar") for w in ("LULA", "TOTO", _RA)]]),
+        # «¿Y qué hacemos? ¡Respirar bien!»
+        ("snow", f"ABU {_RA}", [_MU, *_pos(**{"ABU": (-1.2, -1.2), _RA: (1.0, -1.2)}), _vc("general", True),
+                                _ac("ABU", "brazos_arriba"), _ac(_RA, "brazos_arriba")]),
+        # «¿Y si me caigo? ¡Me levanto!»
+        ("snow", "TOTO PIPO", [_MU, *_pos(TOTO=(0.6, -1.4), PIPO=(-1.4, -1.6)), _vc("general", True),
+                               _ac("TOTO", "caer"), _ac("PIPO", "senalar", hacia="TOTO")]),
+        # «¿Y si lo logro? ¡Canto y canto!»
+        ("snow", _TODOS_V, [_MU, *_pos(**_TPOS_V), _vc("general"),
+                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", _RA)]]),
+    ],
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1499,6 +1589,8 @@ SONGS = {
     "luces": dict(escenas=ESCENAS_LUCES, bpm=118, titulo="¡CINCO, CUATRO, TRES… LUZ!", nombre="¡Cinco, cuatro, tres… luz!",
                   rotar=False),
     # día 22: pop navideño en la cocina, acumulativa con gestos; arranca con el estribillo
+    # día 23: swing navideño, acumulativa con gestos (patitas, colita, orejitas, nariz); Ramito vuela en «despego»
+    "volar": dict(escenas=ESCENAS_VOLAR, bpm=116, titulo="¡ARRIBA, A VOLAR!", nombre="¡Arriba, a volar!", rotar=False),
     "galletas": dict(escenas=ESCENAS_GALLETAS, bpm=112, titulo="¡GALLETITA, GALLETITA!", nombre="¡Galletita, galletita!",
                      rotar=False),
     # villancico «Navidad, Navidad» (estribillo tradicional, estrofas nuestras), marcha navideña, acumulativa de
