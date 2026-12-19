@@ -364,7 +364,7 @@ export const TOMAS = {
   // primer plano: TÚ mirando el reloj, haciendo cuentas
   async n1_reloj_mira(M, p) { await heladeria(M); luz(M, 'interiorFrio', {radio: 10});
     const yo = await tu(M, {x: -2.2, y: .2, z: -2.2, h: 1.55, ry: 1.2, look: 'helado', tramos: [[0, 'idle']]}); caraDibujada(M, yo, 'shock');
-    return {dur: D(p), camara: viaje(M, p, [-.3, 1.78, -1.72], [-.62, 1.74, -1.95], [-2.2, 1.3, -2.65], [-2.2, 1.32, -2.7], {foco: [-2.6, 1.5, -2.2]})} },
+    return {dur: D(p), camara: viaje(M, p, [-.3, 1.78, -1.72], [-.5, 1.76, -1.85], [-2.2, 1.12, -2.65], [-2.2, 1.15, -2.7], {foco: [-2.6, 1.5, -2.2]})} },
   // DANI limpia un mostrador que ya está limpio
   async n1_dani_limpia(M, p) { const dur = D(p); const K = kit(M); await heladeria(M); luz(M, 'interiorFrio', {radio: 10});
     const dani = await extra(M, ELENCO.empleada, {x: 1.45, y: .2, z: -2.0, h: 1.5, ry: 0, look: LOOK_DANI, tramos: [[0, 'interact-left'], [dur * .5, 'interact-right']]});

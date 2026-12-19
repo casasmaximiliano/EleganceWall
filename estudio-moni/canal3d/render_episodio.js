@@ -28,7 +28,7 @@ const hecha = tm => fs.existsSync(tm.f) && fs.existsSync(tm.f + '.ok') && fs.rea
       console.log(`toma ${tm.i} ${tm.k} ${tm.n} cuadros · ${++hechas}/${total} · ${Math.round((Date.now() - t0) / 60000)} min`)
       } catch (e) { console.log(`FALLO toma ${tm.i} ${tm.k}: ${String(e.message).split('\n')[0]}`); await p.close().catch(() => {}); tm.intentos = (tm.intentos || 0) + 1; if (tm.intentos < 2) cola.push(tm) } } }));
     const faltan = tomas.filter(tm => tm.n > 0 && !hecha(tm)); if (faltan.length && !solo) { console.log('FALTAN', faltan.map(tm => tm.i + ' ' + tm.k).join(', ')); await b.close(); process.exit(2) } }
-  { const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error('hud', e.message));
+  if (!process.env.SINHUD) { const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error('hud', e.message));
     await p.goto('file://' + path.resolve(__dirname, 'hud.html') + `?hud=episodio_hud&ep=${EP}&lang=${LANG}`); await p.waitForFunction(() => window.listo, null, {timeout: 60000});
     for (const f of fs.readdirSync(HUD)) fs.unlinkSync(HUD + '/' + f);
     for (let i = 0; i < N; i++) { await p.evaluate(t => window.renderAt(t), i / FPS); await p.screenshot({path: `${HUD}/${String(i).padStart(6, '0')}.png`, omitBackground: true}) }

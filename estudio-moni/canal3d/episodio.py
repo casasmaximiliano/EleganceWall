@@ -179,7 +179,7 @@ if '--audio' in sys.argv:
         f = f"{AQ}/sfx/{e['s']}.wav" if os.path.exists(f"{AQ}/sfx/{e['s']}.wav") else f"{AQ}/musica/{e['s']}.wav"
         cache.setdefault(f, leer(f)); poner(fx, cache[f], e['t'], e['gan'], e.get('hasta'))
     env = media((media(np.abs(voz).max(1), int(.05 * SR)) > .02).astype(np.float32), int(.3 * SR))
-    pista = voz + mus * (1 - env * (1 - db(-10)))[:, None] * db(-3) + fx * (1 - env * (1 - db(-3)))[:, None]
+    pista = voz + mus * (1 - env * (1 - db(-10)))[:, None] * db(-3) + fx * (1 - env * (1 - db(-10)))[:, None]
     pk = np.abs(pista).max()
     if pk > .98: pista *= .98 / pk
     wav = f'{OUT}/mezcla_{LANG}.wav'

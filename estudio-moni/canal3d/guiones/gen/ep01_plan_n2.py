@@ -72,7 +72,7 @@ L["s05_l06"] = {"toma": tk("n2_inspectora", v="habla"),
   "sfx": [{"s": "drain", "palabra": "a hundred and fifty", "gan": -8}]}
 L["s05_l07"] = {"toma": tk("n2_inspectora", v="sello"), "sub": S("Re-inspection: −$150", "Re-inspección: −$150"),
   "caja": [{"v": 28811, "palabra": "a hundred and fifty"}],
-  "sfx": [{"s": "sello", "en": .15, "gan": -6}, {"s": "drain", "palabra": "a hundred and fifty", "mas": .1, "gan": -8}]}
+  "sfx": [{"s": "sello", "en": .15, "gan": -10}, {"s": "drain", "palabra": "a hundred and fifty", "mas": .1, "gan": -14}]}
 L["s05_l08"] = {"toma": tk("n2_julio_fila_esquina", v="grua"), "sub": S("July profit: +$12,046 · best month ever", "Ganancia de julio: +$12,046 · el mejor mes"),
   "caja": [{"v": 41007, "palabra": "twelve thousand"}],
   "sfx": [{"s": "ka_ching", "palabra": "twelve thousand", "gan": -6}]}

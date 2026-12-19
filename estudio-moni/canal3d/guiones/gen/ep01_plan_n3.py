@@ -7,7 +7,7 @@ L = {}
 # ===== 7 · LEVEL 6 · WINTER
 L["s07_l00"] = {"toma": "n3_noviembre_vacio", "sub": sub("November: 67 cones a day.", "Noviembre: 67 conos por día."), "sfx": [{"s": "puerta_campanita", "en": .3, "gan": -14}]}
 L["s07_l01"] = {"toma": {"k": "n3_tu_primer_plano", "p": {"expr": "preocupada", "set": "invierno"}}, "sub": sub("November: −$2,308", "Noviembre: −$2,308"), "caja": [{"v": 49205, "palabra": "Minus"}],
-               "hud": [mes("NOVEMBER", "NOVIEMBRE", -2308, palabra="Minus")], "sfx": [{"s": "drain", "palabra": "Minus", "gan": -6}]}
+               "hud": [mes("NOVEMBER", "NOVIEMBRE", -2308, palabra="Minus")], "sfx": [{"s": "drain", "palabra": "Minus", "gan": -12}]}
 L["s07_l02"] = {"toma": "n3_mesa_dani"}
 L["s07_l03"] = {"toma": "n3_dani_pregunta", "hud": [quien("DANI", "DANI", "staff")]}
 L["s07_l04"] = {"toma": [{"k": "n3_mesa_dani", "p": {"vista": "tu"}, "en": 0}, {"k": "n3_tu_primer_plano", "p": {"expr": "cansada", "set": "invierno"}, "en": .5}]}

@@ -793,13 +793,13 @@
     {
      "s": "sello",
      "en": 0.15,
-     "gan": -6
+     "gan": -10
     },
     {
      "s": "drain",
      "palabra": "a hundred and fifty",
      "mas": 0.1,
-     "gan": -8
+     "gan": -14
     }
    ]
   },

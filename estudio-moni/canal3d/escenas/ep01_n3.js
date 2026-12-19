@@ -187,7 +187,7 @@ export const TOMAS = {
     const brillo = new M.THREE.Mesh(new M.THREE.BoxGeometry(3.1, .02, .5), new M.THREE.MeshBasicMaterial({color: '#bfeaff'})); brillo.position.set(-2.2, 1.0, -1.3); M.S.add(brillo);
     const med = medidor(M, {x: 5.88, y: 1.9, z: 1.0, ry: -Math.PI / 2, vel: p.vista === 'medidor' ? 7 : 4});
     const lunaN = nieve(K, {centro: [-8, 2, 0], area: [2, 4, 8], n: 300, tam: .03, vel: .5});
-    const hum = t => { const f = .85 + .15 * Math.sin(t * 37) * Math.sin(t * 5.3); zum[0].intensity = 6 * f; zum[1].intensity = 4 * f; med(t) };
+    const hum = t => { const f = .93 + .07 * Math.sin(t * 2.2); zum[0].intensity = 6 * f; zum[1].intensity = 4 * f; med(t) };
     if (p.vista === 'medidor') { M.foco.set(5.88, 1.9, 1.0); return {camara(t) { hum(t); cam(M, u01(t, 0, d), [4.0, 1.95, 1.7], [4.45, 1.92, 1.3], [5.88, 1.85, 1.0], [5.88, 1.85, 1.0]) }} }
     M.foco.set(-2.2, 1.1, -1.3);
     return {camara(t) { hum(t); cam(M, u01(t, 0, d), [3.2, 2.6, 6.6], [-.4, 1.8, 2.4], [-1.6, 1.1, -1.3], [-2.2, 1.05, -1.3]) }} },
