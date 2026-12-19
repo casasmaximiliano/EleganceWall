@@ -1,0 +1,1910 @@
+{
+ "secciones": {
+  "7": {
+   "musica": "tema_tension",
+   "antes": {
+    "dur": 2.8,
+    "toma": "e2c_festival",
+    "p": {
+     "vista": "aerea"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 6,
+      "icon": "percent",
+      "sub": {
+       "en": "HIDDEN COST #3",
+       "es": "COSTO OCULTO #3"
+      },
+      "of": 7,
+      "color": "#FF7A1A"
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh",
+      "mas": 0.4
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.5
+     }
+    ]
+   }
+  },
+  "8": {
+   "musica": "tema_invierno",
+   "antes": {
+    "dur": 2.4,
+    "toma": "e2c_parque",
+    "p": {
+     "est": "mar"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 7,
+      "icon": "scale",
+      "sub": {
+       "en": "THE DECISION",
+       "es": "LA DECISIÓN"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "9": {
+   "musica": "tema_cierre",
+   "antes": {
+    "dur": 1.6,
+    "toma": "e2c_pyl",
+    "p": {
+     "vista": "alta"
+    },
+    "hud": [
+     {
+      "c": "calendario",
+      "dur": 1.5,
+      "n": 12,
+      "unit": "months",
+      "from": "sun",
+      "to": "flower"
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     }
+    ]
+   }
+  },
+  "10": {}
+ },
+ "lineas": {
+  "s07_l00": {
+   "toma": {
+    "k": "e2c_grant",
+    "p": {
+     "vista": "llega"
+    }
+   },
+   "sub": {
+    "en": "September: Grant is back.",
+    "es": "Septiembre: vuelve Grant."
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GRANT · EVENT ORGANIZER",
+      "es": "GRANT · ORGANIZADOR DE EVENTOS"
+     },
+     "icon": "party",
+     "en": 0,
+     "hasta": 3.2,
+     "at": {
+      "x": 90,
+      "y": 830
+     }
+    }
+   ]
+  },
+  "s07_l01": {
+   "toma": [
+    {
+     "k": "e2c_grant",
+     "p": {
+      "vista": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_grant",
+     "p": {
+      "vista": "pulsera",
+      "ev": 0.3
+     },
+     "en": 0.78
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GRANT",
+      "es": "GRANT"
+     },
+     "icon": "party",
+     "en": 0,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 830
+     }
+    },
+    {
+     "c": "callout",
+     "palabra": "twenty percent",
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 560
+     },
+     "dx": 300,
+     "dy": -260,
+     "icon": "percent",
+     "text": {
+      "en": "20% of your gross",
+      "es": "20% de tus ventas"
+     },
+     "color": "#FF7A1A"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "palabra": "twenty percent",
+     "gan": -10
+    }
+   ]
+  },
+  "s07_l02": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "aerea"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "fila"
+     },
+     "en": 0.48
+    }
+   ],
+   "sub": {
+    "en": "6 festival days · 360 orders a day",
+    "es": "6 días de festival · 360 pedidos por día"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "three hundred sixty",
+     "hasta": "fin",
+     "at": {
+      "x": 760,
+      "y": 560
+     },
+     "dx": 260,
+     "dy": -300,
+     "icon": "receipt",
+     "text": {
+      "en": "× 6 = 2,160 orders",
+      "es": "× 6 = 2.160 pedidos"
+     },
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "six festival",
+     "gan": -12
+    }
+   ]
+  },
+  "s07_l03": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "ventanilla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "noche"
+     },
+     "en": 0.55
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "fest",
+     "palabra": "Twenty-eight",
+     "hasta": "linea:s07_l08",
+     "icon": "party",
+     "no": "1031",
+     "max": 5,
+     "width": 560,
+     "title": {
+      "en": "FESTIVAL",
+      "es": "FESTIVAL"
+     },
+     "states": [
+      {
+       "linea": "s07_l03",
+       "palabra": "Twenty-eight",
+       "mode": "big",
+       "x": 1500,
+       "y": 110
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "fest",
+     "icon": "income",
+     "label": "sales",
+     "amount": 28080.0,
+     "palabra": "Twenty-eight"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "Twenty-eight",
+     "gan": -9
+    },
+    {
+     "s": "ka_ching",
+     "palabra": "The biggest",
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "palabra": "ever see",
+     "gan": -12
+    }
+   ]
+  },
+  "s07_l04": {
+   "toma": [
+    {
+     "k": "e2c_corte",
+     "p": {
+      "ev": 2.76
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "plancha"
+     },
+     "en": 0.7
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "fest",
+     "icon": "percent",
+     "label": {
+      "en": "Grant 20%",
+      "es": "Grant 20%"
+     },
+     "amount": -5616,
+     "palabra": "five thousand"
+    },
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "store"
+      },
+      {
+       "n": 2,
+       "t": 0,
+       "icon": "sun"
+      },
+      {
+       "n": 3,
+       "linea": "s07_l04",
+       "palabra": "Off the top",
+       "icon": "percent"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "five thousand",
+     "gan": -13
+    },
+    {
+     "s": "stinger_costo",
+     "palabra": "Off the top",
+     "gan": -4
+    }
+   ]
+  },
+  "s07_l05": {
+   "toma": [
+    {
+     "k": "e2c_ticket",
+     "p": {
+      "vista": "bandeja"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_ticket",
+     "p": {
+      "vista": "monedas",
+      "ev": 0.05
+     },
+     "en": 0.38
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "thirteen-dollar",
+     "hasta": "linea:s07_l06",
+     "at": {
+      "x": 700,
+      "y": 520
+     },
+     "dx": -240,
+     "dy": -250,
+     "icon": "receipt",
+     "value": 13.0,
+     "sign": false
+    },
+    {
+     "c": "callout",
+     "palabra": "two sixty",
+     "hasta": "fin",
+     "at": {
+      "x": 1350,
+      "y": 520
+     },
+     "dx": 160,
+     "dy": -260,
+     "icon": "percent",
+     "text": "−$2.60",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "palabra": "eight forty-five",
+     "hasta": "fin",
+     "at": {
+      "x": 900,
+      "y": 700
+     },
+     "dx": -120,
+     "dy": -330,
+     "icon": "coins",
+     "text": "$8.45 → $5.85",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "palabra": "two sixty",
+     "gan": -13
+    }
+   ]
+  },
+  "s07_l06": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "equipo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_parque_vacio",
+     "en": 0.5
+    }
+   ],
+   "sub": {
+    "en": "4 weekend days away from your spot",
+    "es": "4 días de fin de semana sin tu lugar"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "fest",
+     "icon": "staff",
+     "label": {
+      "en": "2 helpers",
+      "es": "2 ayudantes"
+     },
+     "amount": -2790,
+     "palabra": "two thousand seven"
+    },
+    {
+     "c": "callout",
+     "palabra": "two thousand twenty-eight",
+     "hasta": "fin",
+     "at": {
+      "x": 700,
+      "y": 640
+     },
+     "dx": -220,
+     "dy": -330,
+     "icon": "store",
+     "text": {
+      "en": "Park days lost −$2,028",
+      "es": "Días de parque perdidos −$2,028"
+     },
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "two thousand seven",
+     "gan": -14
+    },
+    {
+     "s": "drain",
+     "palabra": "two thousand twenty-eight",
+     "gan": -14
+    }
+   ]
+  },
+  "s07_l07": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "noche"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_tu_ventana",
+     "p": {
+      "expr": "feliz",
+      "anim": "emote-yes",
+      "est": "oct"
+     },
+     "en": 0.58
+    }
+   ],
+   "sub": {
+    "en": "Festival net: $9,842",
+    "es": "Neto del festival: $9,842"
+   },
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "fest",
+     "icon": "supplies",
+     "label": {
+      "en": "Food & card fees",
+      "es": "Comida y tarjeta"
+     },
+     "amount": -9832,
+     "palabra": "nine thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "nine thousand",
+     "gan": -8
+    }
+   ],
+   "sub_en": 0.277
+  },
+  "s07_l08": {
+   "toma": {
+    "k": "e2c_cuenta",
+    "p": {
+     "vista": "caja"
+    }
+   },
+   "sub": {
+    "en": "October: +$12,007",
+    "es": "Octubre: +$12,007"
+   },
+   "caja": [
+    {
+     "v": 41615,
+     "palabra": "twelve thousand"
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "OCTOBER",
+      "es": "OCTUBRE"
+     },
+     "icon": "party",
+     "color": "#F5B83D",
+     "sub": 12007,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": "fin",
+     "palabra": "twelve thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "twelve thousand",
+     "gan": -7
+    },
+    {
+     "s": "stinger_nivel",
+     "palabra": "Your best",
+     "gan": -12
+    }
+   ],
+   "sub_en": 0.202
+  },
+  "s07_l09": {
+   "toma": [
+    {
+     "k": "e2c_carpa",
+     "p": {
+      "vista": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_carpa",
+     "p": {
+      "vista": "cerca"
+     },
+     "en": 0.5
+    }
+   ],
+   "sub": {
+    "en": "Grant: $5,616 · your fire system: $3,500",
+    "es": "Grant: $5,616 · tu sistema contra incendios: $3,500"
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "fire system",
+     "hasta": "fin",
+     "x": 1460,
+     "y": 470,
+     "w": 640,
+     "h": 560,
+     "max": 5616,
+     "items": [
+      {
+       "v": 5616,
+       "icon": "percent",
+       "color": "#FF7A1A",
+       "label": {
+        "en": "Grant",
+        "es": "Grant"
+       }
+      },
+      {
+       "v": 3500,
+       "icon": "fire",
+       "color": "#5AA9E6",
+       "label": {
+        "en": "Fire system",
+        "es": "Anti-incendio"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1,
+     "gan": -14
+    }
+   ],
+   "sub_en": 0.486
+  },
+  "s07_l10": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "desarme"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_parque",
+     "p": {
+      "est": "nov"
+     },
+     "en": 0.3
+    },
+    {
+     "k": "e2c_parque",
+     "p": {
+      "est": "dic"
+     },
+     "en": 0.58
+    }
+   ],
+   "caja": [
+    {
+     "v": 45436,
+     "palabra": "three thousand eight"
+    },
+    {
+     "v": 47398,
+     "palabra": "one thousand nine"
+    }
+   ],
+   "hud": [
+    {
+     "c": "linea",
+     "en": 0,
+     "hasta": "linea:s07_l11",
+     "data": [
+      3821,
+      4564,
+      3226,
+      -256,
+      647,
+      2706,
+      12007,
+      3821
+     ],
+     "start": 4,
+     "letters": true,
+     "icon": "up",
+     "total": false,
+     "w": 900,
+     "h": 520,
+     "y": 480,
+     "x": 760
+    },
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "NOVEMBER",
+      "es": "NOVIEMBRE"
+     },
+     "icon": "leaf",
+     "color": "#F5B83D",
+     "sub": 3821,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": 3.0,
+     "palabra": "November"
+    },
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "DECEMBER",
+      "es": "DICIEMBRE"
+     },
+     "icon": "rain",
+     "color": "#5AA9E6",
+     "sub": 1962,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": "fin",
+     "palabra": "December"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "palabra": "three thousand eight",
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "palabra": "one thousand nine",
+     "gan": -12
+    }
+   ]
+  },
+  "s07_l11": {
+   "toma": {
+    "k": "e2c_parque",
+    "p": {
+     "est": "ene"
+    }
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.1,
+     "gan": -16
+    }
+   ]
+  },
+  "s07_l12": {
+   "toma": [
+    {
+     "k": "e2c_parque",
+     "p": {
+      "est": "ene",
+      "vista": "parabrisas"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_tu_ventana",
+     "p": {
+      "expr": "cansada",
+      "est": "ene"
+     },
+     "en": 0.42
+    }
+   ],
+   "sub": {
+    "en": "January: 40 customers a day",
+    "es": "Enero: 40 clientes por día"
+   },
+   "caja": [
+    {
+     "v": 47873,
+     "palabra": "Four hundred"
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JANUARY",
+      "es": "ENERO"
+     },
+     "icon": "cold",
+     "color": "#5AA9E6",
+     "sub": 475,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": "fin",
+     "palabra": "Four hundred"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "palabra": "Four hundred",
+     "gan": -12
+    }
+   ],
+   "sub_en": 0.077
+  },
+  "s07_l13": {
+   "toma": {
+    "k": "e2c_parque",
+    "p": {
+     "est": "feb"
+    }
+   },
+   "caja": [
+    {
+     "v": 50207,
+     "palabra": "two thousand"
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "FEBRUARY",
+      "es": "FEBRERO"
+     },
+     "icon": "cold",
+     "color": "#5AA9E6",
+     "sub": 2334,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": "fin",
+     "palabra": "two thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "two thousand",
+     "gan": -11
+    }
+   ]
+  },
+  "s07_l14": {
+   "toma": [
+    {
+     "k": "e2c_commissary",
+     "p": {
+      "vista": "llega"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_commissary",
+     "p": {
+      "vista": "manguera"
+     },
+     "en": 0.45
+    }
+   ],
+   "sub": {
+    "en": "Commissary: 11 p.m., every night",
+    "es": "Commissary: 11 p.m., todas las noches"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "the thousand dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 1100,
+      "y": 600
+     },
+     "dx": 250,
+     "dy": -260,
+     "icon": "store",
+     "value": -1000,
+     "unit": "perMonth"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "gan": -15,
+     "hasta": 2
+    },
+    {
+     "s": "drain",
+     "palabra": "the thousand dollars",
+     "gan": -13
+    }
+   ]
+  },
+  "s08_l00": {
+   "toma": [
+    {
+     "k": "e2c_grant",
+     "p": {
+      "vista": "camina",
+      "mes": "mar"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_grant",
+     "p": {
+      "vista": "golpe",
+      "mes": "mar"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "March",
+    "es": "Marzo"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "palabra": "He's not",
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "palabra": "book you",
+     "gan": -12
+    }
+   ]
+  },
+  "s08_l01": {
+   "toma": {
+    "k": "e2c_grant",
+    "p": {
+     "vista": "habla",
+     "mes": "mar"
+    }
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GRANT",
+      "es": "GRANT"
+     },
+     "icon": "party",
+     "en": 0,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 830
+     }
+    },
+    {
+     "c": "callout",
+     "palabra": "Forty thousand",
+     "hasta": "fin",
+     "at": {
+      "x": 1180,
+      "y": 560
+     },
+     "dx": 220,
+     "dy": -280,
+     "icon": "cash",
+     "value": 40000,
+     "sign": false,
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "palabra": "Forty thousand",
+     "gan": -9
+    }
+   ]
+  },
+  "s08_l02": {
+   "toma": [
+    {
+     "k": "e2c_camion_valor",
+     "p": {
+      "vista": "precio",
+      "ev": 99
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_camion_valor",
+     "p": {
+      "vista": "gira"
+     },
+     "en": 0.3
+    },
+    {
+     "k": "e2c_camion_valor",
+     "p": {
+      "vista": "precio",
+      "ev": 0.77
+     },
+     "en": 0.6
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "forty-five",
+     "hasta": "fin",
+     "at": {
+      "x": 1180,
+      "y": 520
+     },
+     "dx": -300,
+     "dy": -280,
+     "icon": "truck",
+     "text": {
+      "en": "Paid $45,000",
+      "es": "Pagaste $45,000"
+     },
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "palabra": "five thousand",
+     "hasta": "fin",
+     "at": {
+      "x": 1300,
+      "y": 600
+     },
+     "dx": 220,
+     "dy": -120,
+     "icon": "down",
+     "text": "$40,000 (−$5,000)",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "five thousand",
+     "gan": -13
+    }
+   ]
+  },
+  "s08_l03": {
+   "toma": {
+    "k": "e2c_camion_valor",
+    "p": {
+     "vista": "pila"
+    }
+   },
+   "sub": {
+    "en": "The truck was never the expensive part.",
+    "es": "El camión nunca fue la parte cara."
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1,
+     "gan": -10
+    }
+   ]
+  },
+  "s08_l04": {
+   "toma": [
+    {
+     "k": "e2c_decision",
+     "p": {
+      "lado": "a"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_decision",
+     "p": {
+      "lado": "ambos"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "$50,207 + $40,000 = $90,207",
+    "es": "$50,207 + $40,000 = $90,207"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "fifty thousand",
+     "hasta": "linea:s08_l05",
+     "at": {
+      "x": 640,
+      "y": 620
+     },
+     "dx": -230,
+     "dy": -320,
+     "icon": "bank",
+     "value": 50207,
+     "sign": false
+    },
+    {
+     "c": "callout",
+     "palabra": "Take his",
+     "hasta": "linea:s08_l05",
+     "at": {
+      "x": 800,
+      "y": 660
+     },
+     "dx": 250,
+     "dy": -380,
+     "icon": "cash",
+     "value": 40000,
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "ninety thousand",
+     "gan": -8
+    }
+   ],
+   "sub_en": 0.128
+  },
+  "s08_l05": {
+   "toma": {
+    "k": "e2c_decision",
+    "p": {
+     "lado": "a2"
+    }
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0,
+     "hasta": "fin",
+     "x": 1380,
+     "y": 470,
+     "w": 760,
+     "h": 600,
+     "badge": "+$15,207",
+     "badgeColor": "#2FAE74",
+     "items": [
+      {
+       "v": 90207,
+       "icon": "cash",
+       "label": {
+        "en": "Sell",
+        "es": "Vender"
+       }
+      },
+      {
+       "v": 75000,
+       "icon": "piggy",
+       "color": "#F5B83D",
+       "label": {
+        "en": "Savings",
+        "es": "Ahorros"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "s08_l06": {
+   "toma": [
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "fila",
+      "flash": true
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_rosa",
+     "p": {
+      "vista": "rie"
+     },
+     "en": 0.36
+    },
+    {
+     "k": "e2c_parque",
+     "p": {
+      "est": "mar",
+      "vista": "regulares"
+     },
+     "en": 0.62
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "gan": -12
+    }
+   ]
+  },
+  "s08_l07": {
+   "toma": {
+    "k": "e2c_tu_ventana",
+    "p": {
+     "expr": "preocupada",
+     "anim": "emote-no",
+     "est": "mar"
+    }
+   },
+   "pausa": 0.8,
+   "sub": {
+    "en": "You say no.",
+    "es": "Decís que no."
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "gan": -10
+    }
+   ]
+  },
+  "s08_l08": {
+   "toma": {
+    "k": "e2c_parque",
+    "p": {
+     "est": "mar"
+    }
+   },
+   "sub": {
+    "en": "March: +$4,564",
+    "es": "Marzo: +$4,564"
+   },
+   "caja": [
+    {
+     "v": 54771,
+     "palabra": "four thousand"
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "MARCH",
+      "es": "MARZO"
+     },
+     "icon": "flower",
+     "color": "#F5B83D",
+     "sub": 4564,
+     "at": {
+      "x": 1330,
+      "y": 40
+     },
+     "hasta": "fin",
+     "palabra": "four thousand"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "four thousand",
+     "gan": -8
+    }
+   ],
+   "sub_en": 0.095
+  },
+  "s09_l00": {
+   "toma": [
+    {
+     "k": "e2c_pyl",
+     "p": {
+      "vista": "orbita"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_festival",
+     "p": {
+      "vista": "aerea"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "1 year · 15,770 orders · $205,010 in sales",
+    "es": "1 año · 15.770 pedidos · $205.010 en ventas"
+   },
+   "hud": [
+    {
+     "c": "linea",
+     "en": 0,
+     "hasta": "fin",
+     "data": [
+      3821,
+      4564,
+      3226,
+      -256,
+      647,
+      2706,
+      12007,
+      3821,
+      1962,
+      475,
+      2334,
+      4564
+     ],
+     "start": 4,
+     "letters": true,
+     "icon": "up",
+     "total": true,
+     "w": 1000,
+     "h": 560,
+     "y": 470,
+     "marks": [
+      {
+       "m": 6,
+       "icon": "party",
+       "color": "#FF7A1A"
+      },
+      {
+       "m": 3,
+       "icon": "sun",
+       "color": "#E4513F"
+      },
+      {
+       "m": 9,
+       "icon": "cold"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "palabra": "Two hundred five",
+     "gan": -10
+    }
+   ],
+   "sub_en": 0.073
+  },
+  "s09_l01": {
+   "toma": [
+    {
+     "k": "e2c_pyl",
+     "p": {
+      "vista": "alta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_commissary",
+     "p": {
+      "vista": "llega"
+     },
+     "en": 0.38
+    },
+    {
+     "k": "e2c_aire",
+     "en": 0.78
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "pyl",
+     "en": 0,
+     "hasta": "linea:s09_l03",
+     "icon": "receipt",
+     "no": "0365",
+     "max": 9,
+     "width": 660,
+     "title": {
+      "en": "YEAR ONE",
+      "es": "AÑO UNO"
+     },
+     "states": [
+      {
+       "linea": "s09_l01",
+       "en": 0,
+       "mode": "big",
+       "x": 1440,
+       "y": 60
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "income",
+     "label": "sales",
+     "amount": 205010,
+     "en": 0.02
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "supplies",
+     "label": {
+      "en": "Food & packaging",
+      "es": "Comida y envases"
+     },
+     "amount": -65602,
+     "palabra": "the food"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "staff",
+     "label": {
+      "en": "Staff (Rosa + helpers)",
+      "es": "Sueldos (Rosa + ayudantes)"
+     },
+     "amount": -43098,
+     "palabra": "Rosa"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "key",
+     "label": {
+      "en": "Park spot",
+      "es": "Lugar en el parque"
+     },
+     "amount": -12000,
+     "palabra": "the spot"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "store",
+     "label": {
+      "en": "Commissary",
+      "es": "Commissary"
+     },
+     "amount": -12000,
+     "palabra": "the commissary"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "truck",
+     "label": {
+      "en": "Fuel, propane & generator",
+      "es": "Combustible, propano y generador"
+     },
+     "amount": -8800,
+     "palabra": "the fuel"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "percent",
+     "label": {
+      "en": "Event cuts",
+      "es": "Cortes de eventos"
+     },
+     "amount": -5957,
+     "palabra": "the cuts"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "cash",
+     "label": {
+      "en": "Card fees",
+      "es": "Comisiones de tarjeta"
+     },
+     "amount": -6182,
+     "palabra": "the card fees"
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
+     "icon": "repair",
+     "label": {
+      "en": "Insurance, repairs & other",
+      "es": "Seguro, arreglos y otros"
+     },
+     "amount": -11500,
+     "palabra": "a dead air"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.02,
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "palabra": "the spot",
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "palabra": "the cuts",
+     "gan": -12
+    }
+   ]
+  },
+  "s09_l02": {
+   "toma": {
+    "k": "e2c_cuenta",
+    "p": {
+     "vista": "laptop"
+    }
+   },
+   "sub": {
+    "en": "Year-one profit: $39,871",
+    "es": "Ganancia del primer año: $39,871"
+   },
+   "sfx": [
+    {
+     "s": "stinger_nivel",
+     "palabra": "thirty-nine",
+     "gan": -8
+    }
+   ],
+   "sub_en": 0.194
+  },
+  "s09_l03": {
+   "toma": [
+    {
+     "k": "e2c_dolar",
+     "p": {
+      "vista": "centavos",
+      "ev": 0.75
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_dolar",
+     "p": {
+      "vista": "industria",
+      "ev": 0.4
+     },
+     "en": 0.4
+    },
+    {
+     "k": "e2c_tu_ventana",
+     "p": {
+      "expr": "cansada",
+      "est": "noche"
+     },
+     "en": 0.72
+    }
+   ],
+   "sub": {
+    "en": "You kept 19¢ because your pay was $0.",
+    "es": "Te quedaron 19¢ porque tu sueldo fue $0."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "nineteen cents",
+     "hasta": "linea:s09_l04",
+     "at": {
+      "x": 960,
+      "y": 330
+     },
+     "dx": -300,
+     "dy": -150,
+     "icon": "coins",
+     "text": {
+      "en": "19¢ of every $1",
+      "es": "19¢ de cada $1"
+     },
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "palabra": "six to nine",
+     "hasta": "linea:s09_l04",
+     "at": {
+      "x": 1100,
+      "y": 420
+     },
+     "dx": 280,
+     "dy": -180,
+     "icon": "business",
+     "text": {
+      "en": "Industry: 6–9¢",
+      "es": "Industria: 6–9¢"
+     },
+     "color": "#F5B83D"
+    },
+    {
+     "c": "fuentes",
+     "palabra": "Industry guides",
+     "hasta": 3.5,
+     "text": {
+      "en": "Source: Toast · average food truck margin 6–9%",
+      "es": "Fuente: Toast · margen promedio de un food truck 6–9%"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "palabra": "nineteen cents",
+     "gan": -11
+    }
+   ]
+  },
+  "s09_l04": {
+   "toma": [
+    {
+     "k": "e2c_parque",
+     "p": {
+      "est": "noche",
+      "vista": "solo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_camion_valor",
+     "p": {
+      "vista": "pila"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "Opening cost $60,100 · still $20,229 short",
+    "es": "Abrir costó $60,100 · faltan $20,229"
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "palabra": "sixty thousand",
+     "hasta": "fin",
+     "x": 1380,
+     "y": 470,
+     "w": 760,
+     "h": 600,
+     "badge": "−$20,229",
+     "items": [
+      {
+       "v": -60100,
+       "icon": "build",
+       "label": {
+        "en": "Opening",
+        "es": "Apertura"
+       }
+      },
+      {
+       "v": 39871,
+       "icon": "up",
+       "label": {
+        "en": "Profit",
+        "es": "Ganancia"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "palabra": "twenty thousand",
+     "gan": -12
+    }
+   ],
+   "sub_en": 0.221
+  },
+  "s09_l05": {
+   "toma": [
+    {
+     "k": "e2c_commissary",
+     "p": {
+      "vista": "manguera"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_tu_rosa",
+     "en": 0.5
+    }
+   ],
+   "sub": {
+    "en": "60 h a week → $12.78/h",
+    "es": "60 h por semana → $12.78/h"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "palabra": "twelve dollars",
+     "hasta": "fin",
+     "at": {
+      "x": 660,
+      "y": 300
+     },
+     "dx": -170,
+     "dy": -120,
+     "icon": "you",
+     "text": "$12.78/h",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "palabra": "Rosa makes",
+     "hasta": "fin",
+     "at": {
+      "x": 1260,
+      "y": 300
+     },
+     "dx": 170,
+     "dy": -120,
+     "icon": "staff",
+     "text": "$18.00/h",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "gan": -15,
+     "hasta": 3
+    }
+   ],
+   "sub_en": 0.533
+  },
+  "s09_l06": {
+   "toma": [
+    {
+     "k": "e2c_mapa",
+     "p": {
+      "vista": "arriba"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_mapa",
+     "p": {
+      "vista": "bajo"
+     },
+     "en": 0.5
+    }
+   ],
+   "sub": {
+    "en": "Park ⇄ commissary, all year",
+    "es": "Parque ⇄ commissary, todo el año"
+   }
+  },
+  "s10_l00": {
+   "toma": [
+    {
+     "k": "e2c_abril",
+     "p": {
+      "vista": "ventana"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_abril",
+     "p": {
+      "vista": "fila"
+     },
+     "en": 0.62
+    }
+   ],
+   "sub": {
+    "en": "April again.",
+    "es": "Otra vez abril."
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "palabra": "You open",
+     "gan": -10
+    },
+    {
+     "s": "puerta_campanita",
+     "palabra": "The line",
+     "gan": -12
+    }
+   ]
+  },
+  "s10_l01": {
+   "toma": {
+    "k": "e2c_rosa",
+    "p": {
+     "vista": "guino"
+    }
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "ROSA",
+      "es": "ROSA"
+     },
+     "icon": "staff",
+     "en": 0,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 830
+     }
+    }
+   ]
+  },
+  "s10_l02": {
+   "toma": [
+    {
+     "k": "e2c_abril",
+     "p": {
+      "vista": "alta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_abril",
+     "p": {
+      "vista": "frente"
+     },
+     "en": 0.55
+    }
+   ],
+   "hud": [
+    {
+     "c": "pregunta",
+     "palabra": "Forty thousand",
+     "hasta": "fin",
+     "amount": 40000,
+     "icon": "truck",
+     "q": {
+      "en": "Would you sell?",
+      "es": "¿Lo venderías?"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "palabra": "One for yes",
+     "gan": -10
+    }
+   ]
+  },
+  "s10_l03": {
+   "toma": [
+    {
+     "k": "e2c_teaser",
+     "p": {
+      "vista": "grua"
+     },
+     "en": 0
+    },
+    {
+     "k": "e2c_teaser",
+     "p": {
+      "vista": "vidriera"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "Next: you open a laundromat.",
+    "es": "Próximo: abrís un lavadero."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.05,
+     "gan": -10
+    }
+   ]
+  }
+ }
+}
