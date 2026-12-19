@@ -371,9 +371,9 @@ export const TOMAS = {
 
   // ===================================================== 6 · THE MATH
   // la pila de costos alrededor del camión. Izquierda: el camión sobre su barra de $45,000; derecha: bloques que se apilan.
-  // p.n0 = bloques ya apilados al empezar; p.caen = [[índice, fracción de la toma]]; p.cam = frente | lado | alto | grua | comparar; p.total, p.extra (llave +$18,339)
+  // p.n0 = bloques ya apilados al empezar; p.caen = [[índice, fracción de la toma]]; p.cam = frente | lado | alto | grua | comparar; p.total, p.extra (llave +$18,539)
   async e2b_pila(M, p) { const d = D(p), K = pedestal(M, {fondo: '#e3ecf7', r: 4.2, preset: 'manana'});
-    const ITEMS = [['ubicacion', 12000, P.verde], ['gota', 12000, P.rojo], ['rayo', 8800, P.naranja], ['check', 4800, P.azul], ['llave', 4300, P.lila], ['tarjeta', 6182, P.cielo], ['porcentaje', 5957, P.rosaFuerte], ['documento', 1800, P.verdeOsc], ['estrella', 7500, P.coral]];
+    const ITEMS = [['ubicacion', 12000, P.verde], ['gota', 12000, P.rojo], ['rayo', 8800, P.naranja], ['check', 4800, P.azul], ['llave', 4300, P.lila], ['tarjeta', 6182, P.cielo], ['porcentaje', 5957, P.rosaFuerte], ['documento', 2000, P.verdeOsc], ['estrella', 7500, P.coral]];
     const S = 1 / 10000, x1 = 1.5, W = 2.2;
     // barra del camión
     K.rb(W, 45000 * S, 1.3, P.dorado, -1.6, .3 + 45000 * S / 2, 0, {rad: .05, m: .3, r: .4}); K.panel(1.8, .5, T.numero(K, '$45,000', {col: P.tinta, fondo: '#fff6ef', w: 384, h: 110}), -1.6, 1.0, .66, {ei: .5});
@@ -385,10 +385,10 @@ export const TOMAS = {
       K.panel(Math.min(1.3, s * 2.6), s * .5, T.numero(K, '$' + v.toLocaleString('en-US'), {col: '#ffffff', w: 384, h: 128}), .35, h / 2, .66, {parent: g, ei: .6, alpha: true}); bs.push([g, y, i]); y += h });
     const tope = y; const top = i => .3 + ITEMS.slice(0, i).reduce((a, it) => a + it[1] * S, 0);
     K.tick(t => bs.forEach(([g, y0, i]) => { if (i < n0) return; if (caen[i] === undefined) { g.visible = false; return } const t0 = d * caen[i]; g.visible = t >= t0; g.position.y = y0 + cae(t, t0, {alto: .8, dur: .8}) }));
-    if (p.total) { const tt = d * (p.tTotal ?? .15), tot = K.grupo(x1, tope + .55, 0); K.panel(2.4, .62, T.numero(K, '$63,339', {col: '#ffffff', fondo: P.rojo, w: 448, h: 116}), 0, 0, .3, {parent: tot, ei: .7});
+    if (p.total) { const tt = d * (p.tTotal ?? .15), tot = K.grupo(x1, tope + .55, 0); K.panel(2.4, .62, T.numero(K, '$63,539', {col: '#ffffff', fondo: P.rojo, w: 448, h: 116}), 0, 0, .3, {parent: tot, ei: .7});
       K.tick(t => { tot.visible = t > tt; tot.scale.setScalar(Math.max(.001, E2(u01(t, tt, tt + .45)))) }) }
     if (p.extra) { const te = d * (p.tExtra ?? .5), br = K.grupo(x1 + 1.35, 0, .4); const h = tope - 4.8; const barra = K.rb(.12, h, .12, P.rojo, 0, 4.8 + h / 2, 0, {parent: br, e: P.rojo, ei: .4});
-      for (const yy of [4.8, tope]) K.rb(.4, .1, .12, P.rojo, -.15, yy, 0, {parent: br, e: P.rojo, ei: .4}); const tx = K.panel(1.7, .48, T.numero(K, '+$18,339', {col: '#ffffff', fondo: P.rojo, w: 400, h: 112}), 1.05, 4.8 + h / 2, 0, {parent: br, ei: .7});
+      for (const yy of [4.8, tope]) K.rb(.4, .1, .12, P.rojo, -.15, yy, 0, {parent: br, e: P.rojo, ei: .4}); const tx = K.panel(1.7, .48, T.numero(K, '+$18,539', {col: '#ffffff', fondo: P.rojo, w: 400, h: 112}), 1.05, 4.8 + h / 2, 0, {parent: br, ei: .7});
       K.tick(t => { br.visible = t > te; barra.scale.y = Math.max(.001, ease(u01(t, te, te + .6))); tx.scale.setScalar(Math.max(.001, E2(u01(t, te + .4, te + .8)))) }) }
     const cam = p.cam || 'frente', ultimo = Math.max(n0, ...Object.keys(caen).map(Number).map(i => i + 1)); const yTop = top(Math.min(ultimo, 9));
     if (cam === 'lado') { M.foco.set(.5, yTop - .5, 0); return viaje(M, p, [-7.5, yTop - .4, 9.5], [-6.4, yTop + .2, 9.0], {mA: [.6, yTop - 1, 0], mB: [.8, yTop - .8, 0]}) }
@@ -448,7 +448,7 @@ export const TOMAS = {
     const tapa = K.grupo(0, .006, .4, {parent: g}); const tp = K.pl(.58, .8, '#fffdf3', 0, 0, 0, {parent: tapa, rx: -Math.PI / 2}); tp.geometry = tp.geometry.clone(); tp.geometry.translate(0, .4, 0);
     const pen = K.grupo(0, .02, 0, {parent: g}); K.cy(.01, .17, P.azul, 0, 0, 0, {parent: pen, rz: Math.PI / 2 - .5, ry: .5});
     K.tick(t => { const u = es(u01(t, d * .05, d * .92)); const vis = .11 + u * .66; tapa.scale.z = Math.max(.001, 1 - vis / .8); const yy = -.4 + vis; pen.position.set(-.1 + Math.sin(t * 2.4) * .12, .03, -yy + .02) });
-    PR.calculadora(K, {x: .55, y: .75, z: -.2, ry: -.4, cifra: '63,339'}); PR.taza(K, {x: -.55, y: .75, z: -.3, color: P.manteca});
+    PR.calculadora(K, {x: .55, y: .75, z: -.2, ry: -.4, cifra: '63,539'}); PR.taza(K, {x: -.55, y: .75, z: -.3, color: P.manteca});
     M.foco.set(0, .76, 0); return viaje(M, p, [.25, 1.75, .95], [.1, 1.6, .7], {mA: [0, .76, -.02], mB: [0, .76, .02]}) },
 };
 

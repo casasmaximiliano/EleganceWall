@@ -190,8 +190,8 @@
       "es": "COMMISSARY"
      },
      "sub": {
-      "en": "required by state",
-      "es": "obligatorio por ley"
+      "en": "required for your truck",
+      "es": "obligatorio para tu camión"
      },
      "icon": "store",
      "at": {
@@ -1763,8 +1763,8 @@
     }
    ],
    "sub": {
-    "en": "Card fees $6,182 · event cuts $5,957 · permits $1,800 · wrap + fire $7,500",
-    "es": "Tarjetas $6,182 · eventos $5,957 · permisos $1,800 · wrap + incendio $7,500"
+    "en": "Card fees $6,182 · event cuts $5,957 · permits $2,000 · wrap + fire $7,500",
+    "es": "Tarjetas $6,182 · eventos $5,957 · permisos $2,000 · wrap + incendio $7,500"
    },
    "sfx": [
     {
@@ -1810,8 +1810,8 @@
     }
    ],
    "sub": {
-    "en": "Around the truck: $63,339 in a year · +$18,339 vs the truck",
-    "es": "Alrededor del camión: $63,339 en un año · +$18,339 vs. el camión"
+    "en": "Around the truck: $63,539 in a year · +$18,539 vs the truck",
+    "es": "Alrededor del camión: $63,539 en un año · +$18,539 vs. el camión"
    },
    "hud": [
     {
@@ -1822,7 +1822,7 @@
      "y": 420,
      "w": 560,
      "h": 520,
-     "badge": "+$18,339",
+     "badge": "+$18,539",
      "items": [
       {
        "v": 45000,
@@ -1834,7 +1834,7 @@
        }
       },
       {
-       "v": -63339,
+       "v": -63539,
        "icon": "receipt",
        "label": {
         "en": "Around it",

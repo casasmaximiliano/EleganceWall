@@ -436,17 +436,17 @@ Object.assign(TOMAS, {
     const bol = K.grupo(0, 0, 0, {parent: g}); K.cy(.008, .14, P.azulOsc, 0, .07, 0, {parent: bol, rz: -.5}); K.co(.008, .02, P.tinta, -.035, .005, 0, {parent: bol, rz: -.5 + Math.PI});
     const cam = viaje(M, p, [.15, 1.35, .7], [.1, 1.2, .5], [.05, .75, .02], [.12, .75, .05], {foco: [.1, .76, .05]});
     return {dur, camara(t) { const u = u01(t, dur * .15, dur * .75); tapa.scale.x = Math.max(.001, 1 - u); bol.position.set(lerp(.08, .28, u), .01 + .01 * Math.sin(t * 9), .075 + .01 * Math.sin(t * 7)); cam(t) }} },
-  // permisos: p.v = 'estado' (permiso de Texas, sello con estrella, $618) | 'insp' (planilla de inspección que se tilda, $400)
+  // permisos: p.v = 'estado' (permiso de Texas, sello con estrella, $876, tipo III) | 'insp' (planilla de inspección que se tilda, $500)
   async e2a_permiso(M, p) { const dur = D(p), insp = p.v === 'insp'; const K = estudio(M, {fondo: insp ? '#e9eefa' : '#e4f2e8', mesa: P.maderaClara});
     if (!insp) { K.panel(.3, .39, K.tex(400, 520, (c, w, h) => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.strokeStyle = P.azulOsc; c.lineWidth = 14; c.strokeRect(14, 14, w - 28, h - 28); dibEstrella(c, w / 2, 120, 70, P.azulOsc);
-        c.fillStyle = '#ccd3dc'; for (let i = 0; i < 5; i++) c.fillRect(60, 220 + i * 34, 280 - (i % 2) * 60, 12); txt(c, '$618', w / 2, 440, 60, P.tinta) }, 'permisoTX'), -.05, .752, 0, {rx: -Math.PI / 2, ei: .15});
+        c.fillStyle = '#ccd3dc'; for (let i = 0; i < 5; i++) c.fillRect(60, 220 + i * 34, 280 - (i % 2) * 60, 12); txt(c, '$876', w / 2, 440, 60, P.tinta) }, 'permisoTX'), -.05, .752, 0, {rx: -Math.PI / 2, ei: .15});
       const marca = K.panel(.12, .12, K.tex(128, 128, (c, w) => { c.strokeStyle = 'rgba(232,80,95,.9)'; c.lineWidth = 8; c.beginPath(); c.arc(w / 2, w / 2, 54, 0, 7); c.stroke(); dibEstrella(c, w / 2, w / 2, 36, 'rgba(232,80,95,.9)') }, 'selloTX'), .05, .754, .08, {rx: -Math.PI / 2, ei: .3, alpha: true}); marca.visible = false;
       const sello = K.grupo(.05, 1.2, .08); K.rb(.13, .05, .13, P.rojo, 0, 0, 0, {parent: sello, rad: .01}); K.cy(.03, .12, P.maderaOsc, 0, .08, 0, {parent: sello}); K.sp(.05, P.maderaOsc, 0, .17, 0, {parent: sello});
       const th = dur * .5; K.tick(t => { const d = u01(t, th - .35, th), up = u01(t, th + .15, th + .6); sello.position.y = .78 + (1 - d * d) * .4 + up * .35; marca.visible = t >= th });
       return {dur, camara: viaje(M, p, [.12, 1.5, .78], [.06, 1.3, .55], [0, .75, 0], [0, .76, .02], {foco: [0, .76, 0]})} }
     const tabla = K.grupo(0, .752, 0, {ry: -.12}); K.rb(.34, .012, .46, P.madera, 0, .006, 0, {parent: tabla, rad: .01}); K.rb(.12, .03, .04, P.acero, 0, .02, -.21, {parent: tabla, m: .7});
     K.panel(.3, .4, K.tex(400, 520, (c, w, h) => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = P.azulOsc; c.fillRect(0, 0, w, 60); icono(c, 'documento', 40, 30, 44);
-      for (let i = 0; i < 6; i++) { c.strokeStyle = '#9aa3b2'; c.lineWidth = 4; c.strokeRect(40, 100 + i * 50, 30, 30); c.fillStyle = '#ccd3dc'; c.fillRect(90, 110 + i * 50, 200 - (i % 3) * 40, 12) } txt(c, '$400', w / 2, 460, 60, P.tinta) }, 'planillaInsp'), 0, .013, .01, {parent: tabla, rx: -Math.PI / 2, ei: .15});
+      for (let i = 0; i < 6; i++) { c.strokeStyle = '#9aa3b2'; c.lineWidth = 4; c.strokeRect(40, 100 + i * 50, 30, 30); c.fillStyle = '#ccd3dc'; c.fillRect(90, 110 + i * 50, 200 - (i % 3) * 40, 12) } txt(c, '$500', w / 2, 460, 60, P.tinta) }, 'planillaInsp'), 0, .013, .01, {parent: tabla, rx: -Math.PI / 2, ei: .15});
     const tick = K.tex(64, 64, (c, w) => icono(c, 'check', w / 2, w / 2, 56), 'tickV'); const ts = [];
     for (let i = 0; i < 6; i++) { const m = K.panel(.03, .03, tick, -.105, .015, -.2 + (100 + i * 50 + 15) / 520 * .4 + .0, {parent: tabla, rx: -Math.PI / 2, alpha: true, ei: .4}); ts.push(m) }
     const pp = pop(ts, ts.map((_, i) => dur * (.12 + i * .1)), .3);
@@ -502,12 +502,12 @@ Object.assign(TOMAS, {
     const c = K.grupo(-1.0, 1.95, 1.17); K.cy(.006, .3, P.tinta, -.2, .2, 0, {parent: c, rz: -.6, cast: false}); K.cy(.006, .3, P.tinta, .2, .2, 0, {parent: c, rz: .6, cast: false}); K.panel(.62, .31, texCartel(K, 'CLOSED', P.rojo), 0, 0, .01, {parent: c, ei: .3});
     const e0 = M.R.toneMappingExposure, orb = orbita(M, p, [-.6, 0, .8], 9, 2.4, .45, .1, [-.8, 1.6, .9]);
     return {dur, camara(t) { c.rotation.z = .05 * Math.sin(t * 1.8); M.R.toneMappingExposure = e0 * lerp(1, .78, u01(t, 0, dur)); orb(t) }} },
-  // papeles: carnet de manipulador, permisos e inspecciones ($1,800)
+  // papeles: carnet de manipulador, permisos e inspecciones ($2,000)
   async e2a_papeles(M, p) { const dur = D(p); const K = estudio(M, {fondo: '#e4ecf7'});
     const hojas_ = [['documento', P.azulOsc, -.22, -.05, .15], ['persona', P.verde, .02, .06, -.1], ['check', P.rojo, .24, -.04, .2]].map(([ic, col, x, z, ry], i) => { const g = K.grupo(x, .752 + i * .002, z, {ry});
       K.panel(.22, .29, K.tex(300, 400, (c, w, h) => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, w, h); c.fillStyle = col; c.fillRect(0, 0, w, 64); icono(c, ic, 40, 32, 46); c.fillStyle = '#ccd3dc'; for (let k = 0; k < 6; k++) c.fillRect(30, 100 + k * 36, 200 - (k % 2) * 50, 10);
         if (i === 0) dibEstrella(c, w - 60, h - 70, 36, P.azulOsc) }, 'papel' + ic), 0, 0, 0, {parent: g, rx: -Math.PI / 2, ei: .2}); return g });
-    const pp = pop(hojas_, [.05, .25, .45].map(f => f * dur), .45); etiquetaPrecio(K, '$1,800', .0, .99, -.12, {w: .4, base: .75, fondo: P.manteca});
+    const pp = pop(hojas_, [.05, .25, .45].map(f => f * dur), .45); etiquetaPrecio(K, '$2,000', .0, .99, -.12, {w: .4, base: .75, fondo: P.manteca});
     return {dur, camara: junto(pp, viaje(M, p, [.05, 1.95, .95], [.02, 1.8, .8], [0, .76, -.18], [0, .78, -.2], {foco: [0, .76, 0]}))} },
   // el posnet cae en el mostrador de la ventanilla
   async e2a_posnet(M, p) { const dur = D(p); const {K, ft} = await parqueEP2(M, {clima: 'manana'}); const m = ft.mostrador;

@@ -48,8 +48,8 @@ It's February. You find a twelve-year-old step van with a full kitchen inside. G
 Forty-five thousand dollars. The biggest check you've ever written.
 [ESC montaje: el wrap amarillo y turquesa se pega sobre el camión] [HUD recibo: wrap −$4,000]
 A wrap, so people can read your name from across the parking lot: four thousand.
-[ESC inserto: formulario estatal, sello de Texas] [HUD recibo: permit −$618 · inspection −$400]
-Your state mobile vendor permit is six hundred eighteen dollars, plus a four-hundred-dollar inspection before they'll even issue it.
+[ESC inserto: formulario estatal, sello de Texas] [HUD recibo: permit −$876 · inspection −$500]
+Your state mobile vendor permit is eight hundred seventy-six dollars, plus a five-hundred-dollar inspection before they'll even issue it.
 [HUD callout: fire inspection −$222]
 And because you cook with propane, the fire department has to inspect you too. Two hundred twenty-two.
 [ESC la INSPECTORA DE BOMBEROS sube al camión con linterna; TÚ detrás con el delantal puesto]
@@ -61,8 +61,8 @@ On inspection day, she spends four minutes inside. She points her flashlight at 
 A new fire suppression system: three thousand five hundred dollars. The second inspection: two hundred ninety-six.
 [HUD calendario: +9 days]
 And nine days where your truck can't sell a single taco.
-[HUD recibo: permits total −$1,800 · POS −$800 · food −$3,000 · commissary −$2,000]
-With your food handler papers, permits and inspections add up to eighteen hundred. A card reader: eight hundred. Your first load of food and supplies: three thousand. And two thousand up front for something called a commissary. We'll get to that.
+[HUD recibo: permits total −$2,000 · POS −$800 · food −$2,800 · commissary −$2,000]
+With your food handler papers, permits and inspections add up to two thousand. A card reader: eight hundred. Your first load of food and supplies: twenty-eight hundred. And two thousand up front for something called a commissary. We'll get to that.
 [HUD recibo TOTAL −$60,100 · caja $14,900] [SFX drain]
 Sixty thousand one hundred dollars. You have fourteen thousand nine hundred left.
 [HUD barras: truck $45,000 vs everything else $15,100]
@@ -103,9 +103,9 @@ You're a business owner. With wheels.
 [ESC noche, el camión entrando a un galpón industrial con luces de sodio] [SFX motor, portón metálico]
 It's eleven at night. You've been working since nine in the morning. And you're not going home.
 [ESC TÚ arrastrando una manguera, descargando el tanque de aguas grises]
-In Texas, every food truck, without exception, has to be tied to a commissary. A licensed kitchen where you prep, dump your gray water, fill fresh water and park overnight.
-[HUD etiqueta: COMMISSARY · REQUIRED BY STATE]
-Your truck can't legally sleep in your driveway.
+Your truck can't handle its own waste, so in Austin it has to be tied to a commissary. A licensed kitchen where you prep, dump your gray water, fill fresh water and park overnight.
+[HUD etiqueta: COMMISSARY · REQUIRED FOR YOUR TRUCK]
+Your truck can't just sleep in your driveway.
 [HUD recibo: commissary −$1,000/mo]
 You knew you needed one. You paid two thousand up front. What nobody told you is what it costs after that.
 Yours costs a thousand dollars a month. That's the line that was missing.
@@ -175,10 +175,10 @@ Not the truck. Everything around the truck.
 Your spot: twelve thousand a year. The commissary: twelve thousand.
 [HUD barra apilada: fuel $8,800 · insurance $4,800 · repairs $4,300]
 Fuel, propane and the generator: eight thousand eight hundred. Insurance: four thousand eight hundred. Maintenance and the AC: four thousand three hundred.
-[HUD barra apilada: card fees $6,182 · event cuts $5,957 · permits $1,800 · wrap + fire $7,500]
+[HUD barra apilada: card fees $6,182 · event cuts $5,957 · permits $2,000 · wrap + fire $7,500]
 Card fees, event cuts, permits, the wrap and the fire system.
-[HUD barras: truck $45,000 vs around it $63,339 · badge +$18,339] [SFX golpe grave]
-Sixty-three thousand three hundred thirty-nine dollars. In one year. Eighteen thousand more than the truck itself.
+[HUD barras: truck $45,000 vs around it $63,539 · badge +$18,539] [SFX golpe grave]
+Sixty-three thousand five hundred thirty-nine dollars. In one year. Eighteen thousand more than the truck itself.
 [ESC inserto: el camión nuevo de concesionaria, brillante, etiqueta $100,000]
 If you'd bought a new truck for a hundred thousand, every one of these bills would still be here. The shiny truck doesn't make the commissary cheaper.
 [HUD barra de break-even: $6,959/mes · 37/day]
@@ -272,7 +272,7 @@ Next time, you open a laundromat, the business everyone calls passive income, an
 ## FUENTES (descripción)
 - Truck prices: squareup.com/us/en/townsquare/food-truck-cost (used $40,000–$80,000) · restroworks.com/blog/food-truck-cost (used ~$46,800, 2026) · merchants.doordash.com (new fitted $75,000–$200,000) · joinhomebase.com (average total startup ~$100,000)
 - Wrap: profitableventure.com/cost-wrap-food-truck ($2,500–$5,000) · Fire suppression: mobilefoodmath.pages.dev ($2,000–$6,500 for a food truck)
-- Texas permits: dshs.texas.gov/retail-food-establishments/mobile-food-vendors (type II $618 + $400 pre-licensing inspection; DSHS licenses Austin vendors since July 1, 2026) · Austin Fire FY26 fee schedule ($222 inspection, $296 subsequent inspection)
+- Texas permits: dshs.texas.gov/retail-food-establishments/mobile-food-vendors (type III $876 + $500 pre-licensing inspection; DSHS licenses Austin vendors since July 1, 2026) · Austin Fire FY26 fee schedule ($222 inspection, $296 subsequent inspection)
 - Commissary requirement: austintexas.gov/health/programs/mobile-food-vendors ("a State requirement that all mobile vending units, without exception, have a central preparation facility") · cost: roaminghunger.com (Austin $1,000–$1,500/month)
 - Food truck park spot: neuhausre.com (Food Park on Ken Street, Austin: $1,000/month per space)
 - Monthly expenses (fuel & propane $400–$900, insurance $300–$600, maintenance $200–$500): pos.toasttab.com/blog/on-the-line/food-truck-monthly-expenses

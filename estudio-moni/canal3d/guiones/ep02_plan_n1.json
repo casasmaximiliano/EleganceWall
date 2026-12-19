@@ -761,15 +761,15 @@
     },
     {
      "k": "e2a_permiso",
-     "en": 0.492,
+     "en": 0.511,
      "p": {
       "v": "insp"
      }
     }
    ],
    "sub": {
-    "en": "State permit $618 + inspection $400",
-    "es": "Permiso estatal $618 + inspección $400"
+    "en": "State permit $876 + inspection $500",
+    "es": "Permiso estatal $876 + inspección $500"
    },
    "hud": [
     {
@@ -780,8 +780,8 @@
       "en": "Vendor permit",
       "es": "Permiso de venta"
      },
-     "amount": -618,
-     "palabra": "six hundred eighteen"
+     "amount": -876,
+     "palabra": "eight hundred seventy-six"
     },
     {
      "c": "recibo_linea",
@@ -791,39 +791,39 @@
       "en": "Inspection",
       "es": "Inspección"
      },
-     "amount": -400,
-     "palabra": "four-hundred-dollar"
+     "amount": -500,
+     "palabra": "five-hundred-dollar"
     }
    ],
    "caja": [
     {
-     "v": 25382,
-     "palabra": "six hundred eighteen"
+     "v": 25124,
+     "palabra": "eight hundred seventy-six"
     },
     {
-     "v": 24982,
-     "palabra": "four-hundred-dollar"
+     "v": 24624,
+     "palabra": "five-hundred-dollar"
     }
    ],
    "sfx": [
     {
      "s": "sello",
-     "palabra": "six hundred eighteen",
+     "palabra": "eight hundred seventy-six",
      "gan": -6
     },
     {
      "s": "impresora",
-     "palabra": "six hundred eighteen",
+     "palabra": "eight hundred seventy-six",
      "gan": -9
     },
     {
      "s": "impresora",
-     "palabra": "four-hundred-dollar",
+     "palabra": "five-hundred-dollar",
      "gan": -9
     },
     {
      "s": "drain",
-     "palabra": "four-hundred-dollar",
+     "palabra": "five-hundred-dollar",
      "gan": -13
     }
    ]
@@ -858,7 +858,7 @@
    ],
    "caja": [
     {
-     "v": 24760,
+     "v": 24402,
      "palabra": "Two hundred twenty-two"
     }
    ],
@@ -999,11 +999,11 @@
    ],
    "caja": [
     {
-     "v": 21260,
+     "v": 20902,
      "palabra": "three thousand five hundred"
     },
     {
-     "v": 20964,
+     "v": 20606,
      "palabra": "two hundred ninety-six"
     }
    ],
@@ -1059,15 +1059,15 @@
     },
     {
      "k": "e2a_posnet",
-     "en": 0.337
+     "en": 0.319
     },
     {
      "k": "e2a_inventario",
-     "en": 0.459
+     "en": 0.44
     },
     {
      "k": "e2a_commissary_puerta",
-     "en": 0.679
+     "en": 0.681
     },
     {
      "k": "e2a_teaser_commissary",
@@ -1075,14 +1075,14 @@
     }
    ],
    "sub": {
-    "en": "Paperwork $1,800 · card reader $800 · food $3,000 · commissary $2,000",
-    "es": "Papeles $1,800 · posnet $800 · mercadería $3,000 · commissary $2,000"
+    "en": "Paperwork $2,000 · card reader $800 · food $2,800 · commissary $2,000",
+    "es": "Papeles $2,000 · posnet $800 · mercadería $2,800 · commissary $2,000"
    },
    "hud": [
     {
      "c": "callout",
-     "palabra": "eighteen hundred",
-     "hasta": 0.99,
+     "palabra": "add up to two thousand",
+     "hasta": 1.47,
      "at": {
       "x": 960,
       "y": 300
@@ -1091,8 +1091,8 @@
      "dy": -60,
      "icon": "permits",
      "text": {
-      "en": "$1,800 total",
-      "es": "$1,800 en total"
+      "en": "$2,000 total",
+      "es": "$2,000 en total"
      },
      "color": "#F5B83D"
     },
@@ -1104,8 +1104,8 @@
       "en": "Food handler +",
       "es": "Carnet y otros"
      },
-     "amount": -264,
-     "palabra": "eighteen hundred"
+     "amount": -106,
+     "palabra": "add up to two thousand"
     },
     {
      "c": "recibo_linea",
@@ -1123,8 +1123,8 @@
      "id": "e2a1",
      "icon": "supplies",
      "label": "supplies",
-     "amount": -3000,
-     "palabra": "three thousand"
+     "amount": -2800,
+     "palabra": "twenty-eight hundred"
     },
     {
      "c": "recibo_linea",
@@ -1140,16 +1140,16 @@
    ],
    "caja": [
     {
-     "v": 20700,
-     "palabra": "eighteen hundred"
+     "v": 20500,
+     "palabra": "add up to two thousand"
     },
     {
-     "v": 19900,
+     "v": 19700,
      "palabra": "eight hundred"
     },
     {
      "v": 16900,
-     "palabra": "three thousand"
+     "palabra": "twenty-eight hundred"
     },
     {
      "v": 14900,
@@ -1159,7 +1159,7 @@
    "sfx": [
     {
      "s": "impresora",
-     "palabra": "eighteen hundred",
+     "palabra": "add up to two thousand",
      "gan": -9
     },
     {
@@ -1169,12 +1169,12 @@
     },
     {
      "s": "impresora",
-     "palabra": "three thousand",
+     "palabra": "twenty-eight hundred",
      "gan": -9
     },
     {
      "s": "drain",
-     "palabra": "three thousand",
+     "palabra": "twenty-eight hundred",
      "gan": -13
     },
     {

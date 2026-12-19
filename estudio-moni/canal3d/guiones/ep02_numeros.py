@@ -12,14 +12,14 @@ camion_nuevo = 100_000
 wrap = 4_000              # wrap de vinilo: "$2,500 and $5,000" (profitableventure) / "$2,000 to $6,000" (thepricer)
 supresion = 3_500         # sistema de supresión de incendios: food truck "$2,000 and $6,500" (mobilefoodmath),
                           # Buckeye para food truck $2,500–3,500 (instalador). El del camión usado no pasa la inspección.
-permiso_dshs = 618        # DSHS Texas, Mobile Food Vendor tipo II (cocina en el camión): $618 al aplicar
-insp_dshs = 400           # + $400 de inspección previa a la licencia (DSHS). Desde el 1/7/2026 DSHS reemplaza a Austin Public Health.
+permiso_dshs = 876        # DSHS Texas, Mobile Food Vendor tipo III (prepara y cocina en el camión): $876 al aplicar (tipo II = $618)
+insp_dshs = 500           # + $500 de inspección previa (tipo III; tipo II = $400) a la licencia (DSHS). Desde el 1/7/2026 DSHS reemplaza a Austin Public Health.
 insp_bomberos = 222       # Austin Fire Dept: inspección de vendedor móvil con propano $222 (APH/AFD FY26)
 reinsp_bomberos = 296     # AFD: "subsequent inspection" $296 (mismo cuadro de tasas)
-otros_tramites = 264      # ilustrativo: certificado de Food Manager, carnets de manipulador, nombre comercial (DBA)
+otros_tramites = 106      # ilustrativo: certificado de Food Manager, carnets de manipulador, nombre comercial (DBA)
 permisos = permiso_dshs + insp_dshs + insp_bomberos + reinsp_bomberos + otros_tramites
 pos = 800                 # ilustrativo: lector Square + tablet
-inventario = 3_000        # ilustrativo: primera compra de comida, descartables, utensilios chicos
+inventario = 2_800        # ilustrativo: primera compra de comida, descartables, utensilios chicos
 garantias = 2_000         # ilustrativo: primer mes + depósito del commissary
 apertura = {"Used truck (fitted)": camion, "Wrap": wrap, "Fire suppression system": supresion, "Permits & inspections": permisos,
             "POS": pos, "First inventory & smallwares": inventario, "Commissary first month + deposit": garantias}

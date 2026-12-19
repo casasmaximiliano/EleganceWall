@@ -82,13 +82,13 @@ l['s02_l01'] = {'toma': 'e2a_cheque', 'sub': S('The biggest check of your life: 
 l['s02_l02'] = {'toma': {'k': 'e2a_montaje_wrap', 'p': {'cam': 'lado'}}, 'sub': S('Wrap: $4,000', 'Ploteo: $4,000'),
                 'hud': [rl('four thousand', 'ads', S('Wrap', 'Ploteo'), -4000)], 'caja': [{'v': 26000, 'palabra': 'four thousand'}],
                 'sfx': imp('four thousand') + [{'s': 'pop', 'en': e, 'gan': -12} for e in [.05, .17, .29, .55]]}
-l['s02_l03'] = {'toma': T('s02_l03', ('', 'e2a_permiso', {'v': 'estado'}), ('plus a four', 'e2a_permiso', {'v': 'insp'})),
-                'sub': S('State permit $618 + inspection $400', 'Permiso estatal $618 + inspección $400'),
-                'hud': [rl('six hundred eighteen', 'permits', S('Vendor permit', 'Permiso de venta'), -618), rl('four-hundred-dollar', 'check', S('Inspection', 'Inspección'), -400)],
-                'caja': [{'v': 25382, 'palabra': 'six hundred eighteen'}, {'v': 24982, 'palabra': 'four-hundred-dollar'}],
-                'sfx': [{'s': 'sello', 'palabra': 'six hundred eighteen', 'gan': -6}] + imp('six hundred eighteen', False) + imp('four-hundred-dollar')}
+l['s02_l03'] = {'toma': T('s02_l03', ('', 'e2a_permiso', {'v': 'estado'}), ('plus a five', 'e2a_permiso', {'v': 'insp'})),
+                'sub': S('State permit $876 + inspection $500', 'Permiso estatal $876 + inspección $500'),
+                'hud': [rl('eight hundred seventy-six', 'permits', S('Vendor permit', 'Permiso de venta'), -876), rl('five-hundred-dollar', 'check', S('Inspection', 'Inspección'), -500)],
+                'caja': [{'v': 25124, 'palabra': 'eight hundred seventy-six'}, {'v': 24624, 'palabra': 'five-hundred-dollar'}],
+                'sfx': [{'s': 'sello', 'palabra': 'eight hundred seventy-six', 'gan': -6}] + imp('eight hundred seventy-six', False) + imp('five-hundred-dollar')}
 l['s02_l04'] = {'toma': T('s02_l04', 'e2a_propano', ('the fire department', 'e2a_bomberos')), 'sub': S('Fire inspection: $222', 'Inspección de bomberos: $222'),
-                'hud': [rl('Two hundred twenty-two', 'fire', S('Fire inspection', 'Bomberos'), -222)], 'caja': [{'v': 24760, 'palabra': 'Two hundred twenty-two'}],
+                'hud': [rl('Two hundred twenty-two', 'fire', S('Fire inspection', 'Bomberos'), -222)], 'caja': [{'v': 24402, 'palabra': 'Two hundred twenty-two'}],
                 'sfx': imp('Two hundred twenty-two')}
 l['s02_l05'] = {'toma': T('s02_l05', 'e2a_insp_adentro', ('She points', 'e2a_linterna')), 'sub': S('Inspection day · 4 minutes', 'Día de inspección · 4 minutos'),
                 'sfx': [{'s': 'tic_tac', 'en': 0, 'gan': -14, 'hasta': 3}, {'s': 'click_luz', 'palabra': 'She points', 'gan': -8}]}
@@ -98,17 +98,17 @@ l['s02_l06'] = {'toma': T('s02_l06', 'e2a_insp_habla', ("And it's not rated", 'e
 l['s02_l07'] = {'toma': T('s02_l07', 'e2a_sistema_nuevo', ('The second', 'e2a_tu_shock')),
                 'sub': S('New system $3,500 · re-inspection $296', 'Sistema nuevo $3,500 · reinspección $296'),
                 'hud': [rl('three thousand five hundred', 'fire', S('Fire suppression', 'Sistema antiincendio'), -3500), rl('two hundred ninety-six', 'check', S('Re-inspection', 'Reinspección'), -296)],
-                'caja': [{'v': 21260, 'palabra': 'three thousand five hundred'}, {'v': 20964, 'palabra': 'two hundred ninety-six'}],
+                'caja': [{'v': 20902, 'palabra': 'three thousand five hundred'}, {'v': 20606, 'palabra': 'two hundred ninety-six'}],
                 'sfx': imp('three thousand five hundred') + imp('two hundred ninety-six', False)}
 l['s02_l08'] = {'toma': 'e2a_cerrado', 'sub': S("9 days you can't sell", '9 días sin poder vender'),
                 'hud': [{'c': 'calendario', 'palabra': 'nine days', 'dur': 2.0, 'n': 9, 'unit': 'days', 'x': 960, 'y': 470}], 'sfx': [{'s': 'tic_tac', 'palabra': 'nine days', 'gan': -12, 'hasta': 2}]}
 l['s02_l09'] = {'toma': T('s02_l09', 'e2a_papeles', ('A card reader', 'e2a_posnet'), ('Your first load', 'e2a_inventario'), ('And two thousand', 'e2a_commissary_puerta'), ("We'll get to that", 'e2a_teaser_commissary')),
-                'sub': S('Paperwork $1,800 · card reader $800 · food $3,000 · commissary $2,000', 'Papeles $1,800 · posnet $800 · mercadería $3,000 · commissary $2,000'),
-                'hud': [CO('eighteen hundred', {'x': 960, 'y': 300}, 300, -60, 'permits', S('$1,800 total', '$1,800 en total'), ORO, hasta=HS('s02_l09', 'eighteen hundred', 'A card reader')),
-                        rl('eighteen hundred', 'staff', S('Food handler +', 'Carnet y otros'), -264), rl('eight hundred', 'receipt', S('Card reader', 'Posnet'), -800),
-                        rl('three thousand', 'supplies', 'supplies', -3000), rl('two thousand up front', 'key', S('Commissary', 'Commissary'), -2000)],
-                'caja': [{'v': 20700, 'palabra': 'eighteen hundred'}, {'v': 19900, 'palabra': 'eight hundred'}, {'v': 16900, 'palabra': 'three thousand'}, {'v': 14900, 'palabra': 'two thousand up front'}],
-                'sfx': imp('eighteen hundred', False) + imp('eight hundred', False) + imp('three thousand') + imp('two thousand up front') + [{'s': 'golpe_grave', 'palabra': 'get to that', 'gan': -12}]}
+                'sub': S('Paperwork $2,000 · card reader $800 · food $2,800 · commissary $2,000', 'Papeles $2,000 · posnet $800 · mercadería $2,800 · commissary $2,000'),
+                'hud': [CO('add up to two thousand', {'x': 960, 'y': 300}, 300, -60, 'permits', S('$2,000 total', '$2,000 en total'), ORO, hasta=HS('s02_l09', 'add up to two thousand', 'A card reader')),
+                        rl('add up to two thousand', 'staff', S('Food handler +', 'Carnet y otros'), -106), rl('eight hundred', 'receipt', S('Card reader', 'Posnet'), -800),
+                        rl('twenty-eight hundred', 'supplies', 'supplies', -2800), rl('two thousand up front', 'key', S('Commissary', 'Commissary'), -2000)],
+                'caja': [{'v': 20500, 'palabra': 'add up to two thousand'}, {'v': 19700, 'palabra': 'eight hundred'}, {'v': 16900, 'palabra': 'twenty-eight hundred'}, {'v': 14900, 'palabra': 'two thousand up front'}],
+                'sfx': imp('add up to two thousand', False) + imp('eight hundred', False) + imp('twenty-eight hundred') + imp('two thousand up front') + [{'s': 'golpe_grave', 'palabra': 'get to that', 'gan': -12}]}
 l['s02_l10'] = {'toma': 'e2a_total', 'sub': S('$60,100 spent · $14,900 left', '$60,100 gastados · quedan $14,900'),
                 'hud': [CO('Sixty thousand', {'x': 520, 'y': 300}, -120, -120, 'receipt', '−$60,100', ROJO), CO('fourteen thousand', {'x': 520, 'y': 520}, -120, 100, 'piggy', '$14,900', AZUL)],
                 'sfx': [{'s': 'drain', 'palabra': 'Sixty thousand', 'gan': -8}, POP('fourteen thousand')]}
@@ -168,7 +168,7 @@ for k, v in l.items():
 faltan = [k for k in L if k[:3] in ('s00', 's01', 's02', 's03') and k not in l]
 assert not faltan, faltan
 # chequeo de montos contra ep02_numeros.py
-assert 75000 - 45000 - 4000 - 618 - 400 - 222 - 3500 - 296 - 264 - 800 - 3000 - 2000 == 14900
+assert 75000 - 45000 - 4000 - 876 - 500 - 222 - 3500 - 296 - 106 - 800 - 2800 - 2000 == 14900
 assert sum(a for *_, a in MES) == -5959 and 14900 + 3821 == 18721 and round(13 - 4.16 - .8 * .49, 2) == 8.45   # 8 de cada 10 pagan con tarjeta
 json.dump({'secciones': secciones, 'lineas': l}, open(f'{AQ}/guiones/ep02_plan_n1.json', 'w'), ensure_ascii=False, indent=1)
 n = sum(len(v['toma']) if isinstance(v['toma'], list) else 1 for v in l.values()) + 2
