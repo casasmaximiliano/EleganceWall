@@ -10,11 +10,14 @@ EP = sys.argv[1]
 SOLO = int(sys.argv[sys.argv.index('--solo') + 1]) if '--solo' in sys.argv else None
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), EP)
 NARRADOR = 'Charon'
-VOCES = {'RUTH': 'Gacrux', 'DANI': 'Leda', 'LA INSPECTORA': 'Kore', 'WALT': 'Algenib', 'EL HOMBRE DE LA OFERTA': 'Sadaltager'}
-NOMBRE = {'RUTH': 'Ruth', 'DANI': 'Dani', 'LA INSPECTORA': 'Inspector', 'WALT': 'Walt', 'EL HOMBRE DE LA OFERTA': 'Buyer'}
+VOCES = {'RUTH': 'Gacrux', 'DANI': 'Leda', 'LA INSPECTORA': 'Kore', 'WALT': 'Algenib', 'EL HOMBRE DE LA OFERTA': 'Sadaltager',
+         'ROSA': 'Leda', 'LA INSPECTORA DE BOMBEROS': 'Kore', 'GRANT': 'Sadaltager'}
+NOMBRE = {'RUTH': 'Ruth', 'DANI': 'Dani', 'LA INSPECTORA': 'Inspector', 'WALT': 'Walt', 'EL HOMBRE DE LA OFERTA': 'Buyer',
+          'ROSA': 'Rosa', 'LA INSPECTORA DE BOMBEROS': 'Inspector', 'GRANT': 'Grant'}
 # tandas del narrador: índices de secciones
 TANDAS_NARR = [[0, 1, 2], [3, 4], [5, 6], [7], [8, 9, 10]]
-PARES = [['RUTH', 'DANI'], ['LA INSPECTORA', 'WALT'], ['EL HOMBRE DE LA OFERTA']]
+PARES = {'ep01': [['RUTH', 'DANI'], ['LA INSPECTORA', 'WALT'], ['EL HOMBRE DE LA OFERTA']],
+         'ep02': [['ROSA', 'LA INSPECTORA DE BOMBEROS'], ['GRANT']]}[EP]
 MODELOS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']
 
 secs = json.load(open(f'{D}/bloques.json'))
