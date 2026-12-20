@@ -1,6 +1,6 @@
 """Miniatura de la recopilación semanal (6/12): la plantilla del canal (fondo 3D, sin texto, sello «N MIN»)
 con varios protagonistas de la semana juntos, para que se lea «muchas aventuras».
-Uso: python3 mini_recop.py SALIDA.jpg FONDO.png MINUTOS [SEMANA]  (SEMANA 2 = días 12 a 17)"""
+Uso: python3 mini_recop.py SALIDA.jpg FONDO.png MINUTOS [SEMANA]  (SEMANA 2 = días 12 a 17, 3 = días 19 a 23)"""
 import os
 import sys
 
@@ -44,6 +44,13 @@ def main():
         T.place_prop(im, "vase_fixed", W * 0.69, H * 0.80, 300, tilt=-4)
         T.place_char(im, "PIPO", W * 0.50, H * 0.45, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
         T.place_prop(im, "ball", W * 0.32, H * 0.82, 250, tilt=6)
+    elif len(sys.argv) > 4 and sys.argv[4] == "3":  # semana 3 (días 19 a 23): Navidad
+        T.place_prop(im, "snowman", W * 0.10, H * 0.55, 440, tilt=-3)
+        T.place_prop(im, "guest:Reno", W * 0.27, H * 0.34, 330, tilt=-6)
+        T.place_char(im, "TOTO", W * 0.81, H * 0.60, T.FACE_H["TOTO"] * H * 0.62, tilt=8)
+        T.place_prop(im, "gift", W * 0.67, H * 0.84, 230, tilt=6)
+        T.place_char(im, "PIPO", W * 0.50, H * 0.46, T.FACE_H["PIPO"] * H * 0.95, tilt=-5)
+        T.place_prop(im, "guest:Jengibrito", W * 0.31, H * 0.78, 290, tilt=8)
     else:
         T.place_prop(im, "🦌", W * 0.17, H * 0.58, 520, tilt=-4)      # Ramito
         T.place_char(im, "TOTO", W * 0.84, H * 0.62, T.FACE_H["TOTO"] * H * 0.62, tilt=8)

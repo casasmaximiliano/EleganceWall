@@ -365,6 +365,15 @@ def prop(name, size):
     """Objeto de la historia, de ancho/alto máximo `size`: PNG 3D, dibujo propio o emoji ampliado."""
     if name.startswith("draw:"):
         return {"egg": draw_egg}[name[5:]](size)
+    if name.startswith("guest:"):  # invitado por nombre (Jengibrito, Copito…)
+        gd = os.environ.get("BOMBOLIN_GUESTS3D")
+        p = os.path.join(gd or "", name[6:] + "_0.png")
+        if not os.path.exists(p):
+            return None
+        im = Image.open(p).convert("RGBA")
+        im = im.crop(im.getbbox())
+        k = size / max(im.width, im.height)
+        return _sharp(im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS))
     d = _obj_dir()
     p = os.path.join(d, name + ".png") if d else None
     if p and os.path.exists(p):
