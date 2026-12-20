@@ -418,8 +418,8 @@ TEMA = dict(
         "izq": dict(loc=(3.6, -8.2, 2.6), target=(-7.2, 4.6, 1.5), lens=32),
         # el horno y la heladera
         "der": dict(loc=(-2.4, -6.4, 2.4), target=(7.8, 5.2, 1.3), lens=32),
-        # la mesa de cerca (amasar, moldes, decorar)
-        "detalle": dict(loc=(0.0, -3.6, 2.7), target=(0.0, 4.6, 0.95), lens=30),
+        # la mesa de cerca y desde arriba (amasar, recortar, pintar: se ve lo que hay sobre la mesa)
+        "detalle": dict(loc=(0.0, 0.0, 2.45), target=(0.0, 4.2, 1.25), lens=26),
         # la puerta-ventana al jardín nevado (Copito, la magia que entra)
         "ventana": dict(loc=(-0.6, 4.3, 1.5), target=(2.6, 8.6, 1.85), lens=18),
         # cámara baja a la altura de Jengibrito (la persecución)

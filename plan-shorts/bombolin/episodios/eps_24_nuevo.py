@@ -35,9 +35,9 @@ NOCHE = dict(mode="luz", nivel="bajita", frm=0, at="inicio")
 
 # la mesa de Abu (cocina_navidad): rect x −2,05..2,05, y 1,45..3,75, alto 0,94. Trabajan DETRÁS de la mesa, de frente
 # a la cámara (vista «detalle»), cada uno con su estrella delante.
-DET = {"ZUMBI": (-2.9, 4.35), "PIPO": (-1.45, 4.5), "TOTO": (0.0, 4.35), "LULA": (1.45, 4.5), "ABU": (2.9, 4.35)}
-OBJX = {"ZUMBI": -1.75, "PIPO": -0.95, "TOTO": 0.0, "LULA": 0.95, "ABU": 1.75}
-FY = 3.05            # fila de las estrellas sobre la mesa
+DET = {"ZUMBI": (-2.35, 4.3), "PIPO": (-1.2, 4.5), "TOTO": (0.0, 4.35), "LULA": (1.2, 4.5), "ABU": (2.45, 4.35)}
+OBJX = {"ZUMBI": -1.6, "PIPO": -0.8, "TOTO": 0.0, "LULA": 0.8, "ABU": 1.6}
+FY = 2.45            # fila de las estrellas sobre la mesa
 ARBOL = (-5.6, 6.0)  # el árbol grande del pueblo (punta a 5,15 de alto)
 
 
@@ -72,7 +72,7 @@ def G(sp, at, alto, frm=0, hasta=None, **kw):
     return d
 
 
-def EST(who, sp, frm=0, hasta=None, alto=0.36, **kw):
+def EST(who, sp, frm=0, hasta=None, alto=0.5, **kw):
     """La estrella de who sobre la mesa, delante de su lugar."""
     return G(sp, (OBJX[who], FY), alto, frm, hasta, sobre="mesa", **kw)
 
@@ -332,8 +332,8 @@ _STAGE24_VIEJO = {
         A("PIPO", "senalar", 4, hacia="paint24_r"), A("ABU", "mirar_camara", 5)],
     # 9 · las cinco estrellas paradas, secas, con su cintita: Toto se compara
     9: [MU, CO, CAM("detalle"), *MESA_DETRAS("ZUMBI", "PIPO", "TOTO", "LULA", "ABU"),
-        EST("ZUMBI", "up24_z", 0, alto=0.42), EST("PIPO", "up24_y", 0, alto=0.42), EST("LULA", "up24_l", 0, alto=0.42),
-        EST("ABU", "star24_abu", 0), EST("TOTO", "top24_toto", 0, 5, alto=0.45, mostrar=True),
+        EST("ZUMBI", "up24_z", 0, alto=0.56), EST("PIPO", "up24_y", 0, alto=0.56), EST("LULA", "up24_l", 0, alto=0.56),
+        EST("ABU", "star24_abu", 0), EST("TOTO", "top24_toto", 0, 5, alto=0.6, mostrar=True),
         A("LULA", "brazos_arriba", 0), A("TOTO", "senalar", 1, hacia="up24_y"), CARA("TOTO", "triste", 2, 3),
         A("TOTO", "agacharse", 3), A("PIPO", "abrazar", 4, hacia="TOTO"), A("TOTO", "temblar", 5)],
     # 10 · la estrella pegada en la panza; se va (cocina, plano general)
@@ -412,7 +412,7 @@ STAGE24.update({
         A("ZUMBI", "temblar", 1), A("PIPO", "girar", 2), A("LULA", "girar", 3), A("ABU", "brazos_arriba", 4)],
     # 10b · cuentan las estrellas de la mesa (falta la de Toto: su lugar está vacío)
     12: [MU, CO, CAM("detalle"), *MESA_DETRAS("ZUMBI", "PIPO", "LULA", "ABU"),
-         EST("ZUMBI", "up24_z", 0, alto=0.42), EST("PIPO", "up24_y", 0, alto=0.42), EST("LULA", "up24_l", 0, alto=0.42),
+         EST("ZUMBI", "up24_z", 0, alto=0.56), EST("PIPO", "up24_y", 0, alto=0.56), EST("LULA", "up24_l", 0, alto=0.56),
          EST("ABU", "star24_abu", 0),
          A("ABU", "mirar_camara", 0), A("PIPO", "senalar", 1, hacia="up24_z"), A("PIPO", "senalar", 2, hacia="up24_l"),
          SFX("clic", 2), A("LULA", "temblar", 3), A("ZUMBI", "saltar_alto", 4), SFX("whoosh", 4)],

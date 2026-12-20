@@ -3097,7 +3097,9 @@ class Painter:
             self._caras = [it for it in stage if it.get("mode") == "cara"]
             self._si, self._acc_cam = si, None
             stage = [it for it in stage if it.get("mode") not in ("accion", "cara")]
-            items = [it for it in stage if li >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
+            # antes de la primera frase (la intro instrumental de un estribillo) ya se ven los objetos de la frase 0:
+            # el primer cuadro del programa tiene que ser la miniatura (personaje + objeto)
+            items = [it for it in stage if max(li, 0) >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
             self.variant = {it["who"]: f'{it["who"]}-{it["name"]}' for it in items if it["mode"] == "variant"}
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")
                          and not self.variant.get(it["who"])}
