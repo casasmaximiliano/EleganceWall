@@ -1,0 +1,2144 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "[música alegre] Hecho con amor, con amor. No es perfecto, es mejor. Mi estrella brilla así porque la hice yo, ¡sííí! Recorto, recorto, tris, tras, una puntita y otra más. Pinto, pinto, chiqui, chi, un lunar aquí, allííí. Hecho con amor, con amor. No es perfecto, es mejor. Mi estrella brilla así porque la hice yo, ¡sííí! Pego, pego, plaf, plaf, plaf, que no se despegue jamás. Brillantina, piu, piu, piu, brilla, brilla como túúú. Hecho con amor, con amor. No es perfecto, es mejor. Mi estrella brilla así porque la hice yo, ¡sííí! Tris, tras, chiqui, chi, plaf, plaf, piu, pi, sí. ¿Quién la hizo? La hice yo. ¿Quién la quiere? Yo, yo, yo. Está chueca, sí, señor. ¿Y qué importa? Tiene amor. Es la tuya, es mía, sí. ¿Y te gusta? Me encanta, sí. No es con amor, es mejor. Y es que es fea, brilla así porque la hice yo, ¡sííí!",
+ "words": [
+  {
+   "text": "[música alegre]",
+   "start": 1.84,
+   "end": 2.34,
+   "type": "audio_event",
+   "logprob": -0.16
+  },
+  {
+   "text": " ",
+   "start": 2.34,
+   "end": 2.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Hecho",
+   "start": 2.42,
+   "end": 2.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.84,
+   "end": 3.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 3.0,
+   "end": 3.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.32,
+   "end": 3.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor,",
+   "start": 3.38,
+   "end": 3.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.82,
+   "end": 3.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 3.9,
+   "end": 4.059,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.059,
+   "end": 4.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor.",
+   "start": 4.1,
+   "end": 4.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.58,
+   "end": 4.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "No",
+   "start": 4.8,
+   "end": 4.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.86,
+   "end": 4.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 4.9,
+   "end": 5.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.02,
+   "end": 5.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "perfecto,",
+   "start": 5.1,
+   "end": 5.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.88,
+   "end": 6.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 6.06,
+   "end": 6.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.24,
+   "end": 6.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mejor.",
+   "start": 6.3,
+   "end": 6.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.86,
+   "end": 6.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Mi",
+   "start": 6.92,
+   "end": 6.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.96,
+   "end": 7.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "estrella",
+   "start": 7.0,
+   "end": 7.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.7,
+   "end": 7.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brilla",
+   "start": 7.8,
+   "end": 8.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.2,
+   "end": 8.24,
+   "type": "spacing",
+   "logprob": -0.04
+  },
+  {
+   "text": "así",
+   "start": 8.24,
+   "end": 8.7,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 8.7,
+   "end": 9.34,
+   "type": "spacing",
+   "logprob": -0.48
+  },
+  {
+   "text": "porque",
+   "start": 9.34,
+   "end": 9.82,
+   "type": "word",
+   "logprob": -0.48
+  },
+  {
+   "text": " ",
+   "start": 9.82,
+   "end": 9.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 9.92,
+   "end": 10.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.1,
+   "end": 10.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hice",
+   "start": 10.24,
+   "end": 10.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.74,
+   "end": 10.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo,",
+   "start": 10.82,
+   "end": 11.08,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 11.08,
+   "end": 11.32,
+   "type": "spacing",
+   "logprob": -0.11
+  },
+  {
+   "text": "¡sííí!",
+   "start": 11.32,
+   "end": 12.3,
+   "type": "word",
+   "logprob": -0.18
+  },
+  {
+   "text": " ",
+   "start": 12.3,
+   "end": 12.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Recorto,",
+   "start": 14.14,
+   "end": 14.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.76,
+   "end": 14.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "recorto,",
+   "start": 14.86,
+   "end": 15.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.42,
+   "end": 15.6,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "tris,",
+   "start": 15.6,
+   "end": 16.079,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 16.079,
+   "end": 16.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tras,",
+   "start": 16.2,
+   "end": 16.48,
+   "type": "word",
+   "logprob": -0.13
+  },
+  {
+   "text": " ",
+   "start": 16.48,
+   "end": 16.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 16.64,
+   "end": 16.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.94,
+   "end": 17.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "puntita",
+   "start": 17.08,
+   "end": 17.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.84,
+   "end": 17.98,
+   "type": "spacing",
+   "logprob": -0.34
+  },
+  {
+   "text": "y",
+   "start": 17.98,
+   "end": 18.04,
+   "type": "word",
+   "logprob": -0.34
+  },
+  {
+   "text": " ",
+   "start": 18.04,
+   "end": 18.12,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "otra",
+   "start": 18.12,
+   "end": 18.4,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 18.4,
+   "end": 18.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más.",
+   "start": 18.48,
+   "end": 18.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.88,
+   "end": 19.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pinto,",
+   "start": 19.22,
+   "end": 19.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.64,
+   "end": 19.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pinto,",
+   "start": 19.82,
+   "end": 20.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 20.24,
+   "end": 20.38,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "chiqui,",
+   "start": 20.38,
+   "end": 20.84,
+   "type": "word",
+   "logprob": -0.09
+  },
+  {
+   "text": " ",
+   "start": 20.84,
+   "end": 20.98,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "chi,",
+   "start": 20.98,
+   "end": 21.2,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 21.2,
+   "end": 21.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 21.66,
+   "end": 21.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 21.84,
+   "end": 21.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lunar",
+   "start": 21.94,
+   "end": 22.54,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.54,
+   "end": 22.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "aquí,",
+   "start": 22.58,
+   "end": 23.06,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 23.06,
+   "end": 23.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "allííí.",
+   "start": 23.2,
+   "end": 24.86,
+   "type": "word",
+   "logprob": -0.14
+  },
+  {
+   "text": " ",
+   "start": 24.86,
+   "end": 24.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Hecho",
+   "start": 26.42,
+   "end": 26.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 26.86,
+   "end": 27.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 27.02,
+   "end": 27.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 27.32,
+   "end": 27.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor,",
+   "start": 27.4,
+   "end": 27.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 27.82,
+   "end": 27.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 27.92,
+   "end": 28.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.06,
+   "end": 28.12,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor.",
+   "start": 28.12,
+   "end": 28.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.68,
+   "end": 28.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "No",
+   "start": 28.8,
+   "end": 28.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.88,
+   "end": 28.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 28.92,
+   "end": 29.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.04,
+   "end": 29.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "perfecto,",
+   "start": 29.12,
+   "end": 29.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.9,
+   "end": 30.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 30.08,
+   "end": 30.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.26,
+   "end": 30.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mejor.",
+   "start": 30.32,
+   "end": 30.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.86,
+   "end": 30.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Mi",
+   "start": 30.92,
+   "end": 30.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.98,
+   "end": 31.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "estrella",
+   "start": 31.02,
+   "end": 31.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 31.76,
+   "end": 31.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brilla",
+   "start": 31.82,
+   "end": 32.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.2,
+   "end": 32.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así",
+   "start": 32.259,
+   "end": 32.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 32.7,
+   "end": 33.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "porque",
+   "start": 33.34,
+   "end": 33.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 33.8,
+   "end": 33.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 33.94,
+   "end": 34.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.08,
+   "end": 34.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hice",
+   "start": 34.26,
+   "end": 34.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.74,
+   "end": 34.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo,",
+   "start": 34.84,
+   "end": 35.08,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.08,
+   "end": 35.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¡sííí!",
+   "start": 35.34,
+   "end": 38.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.4,
+   "end": 38.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Pego,",
+   "start": 38.44,
+   "end": 38.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.84,
+   "end": 39.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pego,",
+   "start": 39.04,
+   "end": 39.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.44,
+   "end": 39.58,
+   "type": "spacing",
+   "logprob": -0.12
+  },
+  {
+   "text": "plaf,",
+   "start": 39.58,
+   "end": 39.82,
+   "type": "word",
+   "logprob": -0.1
+  },
+  {
+   "text": " ",
+   "start": 39.82,
+   "end": 39.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plaf,",
+   "start": 39.9,
+   "end": 40.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.12,
+   "end": 40.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plaf,",
+   "start": 40.2,
+   "end": 40.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.44,
+   "end": 40.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "que",
+   "start": 40.54,
+   "end": 40.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.68,
+   "end": 40.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no",
+   "start": 40.82,
+   "end": 41.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 41.0,
+   "end": 41.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 41.14,
+   "end": 41.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 41.34,
+   "end": 41.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "despegue",
+   "start": 41.44,
+   "end": 42.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 42.2,
+   "end": 42.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "jamás.",
+   "start": 42.3,
+   "end": 42.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 42.9,
+   "end": 43.2,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "Brillantina,",
+   "start": 43.2,
+   "end": 44.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 44.24,
+   "end": 44.42,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "piu,",
+   "start": 44.42,
+   "end": 44.62,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 44.62,
+   "end": 44.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "piu,",
+   "start": 44.74,
+   "end": 44.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 44.9,
+   "end": 45.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "piu,",
+   "start": 45.04,
+   "end": 45.24,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 45.24,
+   "end": 45.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brilla,",
+   "start": 45.62,
+   "end": 46.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 46.12,
+   "end": 46.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brilla",
+   "start": 46.24,
+   "end": 46.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 46.68,
+   "end": 46.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "como",
+   "start": 46.84,
+   "end": 47.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.28,
+   "end": 47.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "túúú.",
+   "start": 47.44,
+   "end": 48.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 48.3,
+   "end": 48.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Hecho",
+   "start": 50.42,
+   "end": 50.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.86,
+   "end": 51.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 51.04,
+   "end": 51.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.34,
+   "end": 51.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor,",
+   "start": 51.46,
+   "end": 51.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.84,
+   "end": 51.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 51.94,
+   "end": 52.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.06,
+   "end": 52.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor.",
+   "start": 52.14,
+   "end": 52.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.74,
+   "end": 52.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "No",
+   "start": 52.8,
+   "end": 52.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.88,
+   "end": 52.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 52.92,
+   "end": 53.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.04,
+   "end": 53.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "perfecto,",
+   "start": 53.1,
+   "end": 53.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.9,
+   "end": 54.1,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 54.1,
+   "end": 54.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.26,
+   "end": 54.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mejor.",
+   "start": 54.32,
+   "end": 54.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.88,
+   "end": 54.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Mi",
+   "start": 54.94,
+   "end": 54.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.96,
+   "end": 55.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "estrella",
+   "start": 55.02,
+   "end": 55.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 55.76,
+   "end": 55.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brilla",
+   "start": 55.84,
+   "end": 56.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 56.3,
+   "end": 56.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "así",
+   "start": 56.38,
+   "end": 56.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 56.7,
+   "end": 57.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "porque",
+   "start": 57.36,
+   "end": 57.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 57.8,
+   "end": 57.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 57.94,
+   "end": 58.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.18,
+   "end": 58.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hice",
+   "start": 58.26,
+   "end": 58.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 58.74,
+   "end": 58.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo,",
+   "start": 58.84,
+   "end": 59.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.1,
+   "end": 59.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¡sííí!",
+   "start": 59.34,
+   "end": 62.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.38,
+   "end": 62.42,
+   "type": "spacing",
+   "logprob": -0.17
+  },
+  {
+   "text": "Tris,",
+   "start": 62.42,
+   "end": 62.9,
+   "type": "word",
+   "logprob": -0.14
+  },
+  {
+   "text": " ",
+   "start": 62.9,
+   "end": 63.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tras,",
+   "start": 63.02,
+   "end": 63.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.4,
+   "end": 63.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "chiqui,",
+   "start": 63.6,
+   "end": 63.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.98,
+   "end": 64.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "chi,",
+   "start": 64.06,
+   "end": 64.319,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 64.319,
+   "end": 64.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plaf,",
+   "start": 64.8,
+   "end": 65.099,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 65.099,
+   "end": 65.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plaf,",
+   "start": 65.42,
+   "end": 65.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 65.7,
+   "end": 66.02,
+   "type": "spacing",
+   "logprob": -0.33
+  },
+  {
+   "text": "piu,",
+   "start": 66.02,
+   "end": 66.18,
+   "type": "word",
+   "logprob": -0.25
+  },
+  {
+   "text": " ",
+   "start": 66.18,
+   "end": 66.3,
+   "type": "spacing",
+   "logprob": -0.22
+  },
+  {
+   "text": "pi,",
+   "start": 66.3,
+   "end": 66.4,
+   "type": "word",
+   "logprob": -0.15
+  },
+  {
+   "text": " ",
+   "start": 66.4,
+   "end": 66.52,
+   "type": "spacing",
+   "logprob": -0.23
+  },
+  {
+   "text": "sí.",
+   "start": 66.52,
+   "end": 66.74,
+   "type": "word",
+   "logprob": -0.16
+  },
+  {
+   "text": " ",
+   "start": 66.74,
+   "end": 67.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Quién",
+   "start": 67.2,
+   "end": 67.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 67.44,
+   "end": 67.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 67.54,
+   "end": 67.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 67.74,
+   "end": 67.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hizo?",
+   "start": 67.8,
+   "end": 68.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 68.3,
+   "end": 68.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "La",
+   "start": 68.42,
+   "end": 68.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 68.5,
+   "end": 68.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hice",
+   "start": 68.54,
+   "end": 68.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 68.82,
+   "end": 68.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo.",
+   "start": 68.9,
+   "end": 69.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 69.1,
+   "end": 69.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Quién",
+   "start": 69.3,
+   "end": 69.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 69.42,
+   "end": 69.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 69.48,
+   "end": 69.54,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 69.54,
+   "end": 69.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "quiere?",
+   "start": 69.64,
+   "end": 70.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 70.12,
+   "end": 70.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Yo,",
+   "start": 70.26,
+   "end": 70.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 70.38,
+   "end": 70.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo,",
+   "start": 70.54,
+   "end": 70.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 70.7,
+   "end": 70.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo.",
+   "start": 70.84,
+   "end": 71.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.1,
+   "end": 72.1,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "Está",
+   "start": 72.14,
+   "end": 72.46,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 72.46,
+   "end": 72.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "chueca,",
+   "start": 72.58,
+   "end": 73.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.04,
+   "end": 73.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí,",
+   "start": 73.24,
+   "end": 73.36,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 73.36,
+   "end": 73.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "señor.",
+   "start": 73.5,
+   "end": 73.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.98,
+   "end": 74.42,
+   "type": "spacing",
+   "logprob": -0.06
+  },
+  {
+   "text": "¿Y",
+   "start": 74.42,
+   "end": 74.54,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 74.54,
+   "end": 74.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "qué",
+   "start": 74.68,
+   "end": 74.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.78,
+   "end": 74.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "importa?",
+   "start": 74.82,
+   "end": 75.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 75.44,
+   "end": 75.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Tiene",
+   "start": 75.64,
+   "end": 75.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 75.92,
+   "end": 75.96,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor.",
+   "start": 75.96,
+   "end": 76.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 76.4,
+   "end": 76.88,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "Es",
+   "start": 76.88,
+   "end": 77.06,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 77.06,
+   "end": 77.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 77.14,
+   "end": 77.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.26,
+   "end": 77.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tuya,",
+   "start": 77.42,
+   "end": 77.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 77.82,
+   "end": 77.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 77.84,
+   "end": 78.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.0,
+   "end": 78.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mía,",
+   "start": 78.08,
+   "end": 78.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.38,
+   "end": 78.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sí.",
+   "start": 78.5,
+   "end": 78.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.76,
+   "end": 79.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Y",
+   "start": 79.2,
+   "end": 79.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.36,
+   "end": 79.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "te",
+   "start": 79.5,
+   "end": 79.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.72,
+   "end": 79.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "gusta?",
+   "start": 79.8,
+   "end": 80.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 80.16,
+   "end": 80.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Me",
+   "start": 80.24,
+   "end": 80.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 80.28,
+   "end": 80.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "encanta,",
+   "start": 80.3,
+   "end": 80.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 80.74,
+   "end": 80.9,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "sí.",
+   "start": 80.9,
+   "end": 81.16,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 81.16,
+   "end": 81.16,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "No",
+   "start": 84.02,
+   "end": 84.1,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 84.1,
+   "end": 84.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 84.14,
+   "end": 84.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.26,
+   "end": 84.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "con",
+   "start": 84.32,
+   "end": 84.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.46,
+   "end": 84.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amor,",
+   "start": 84.54,
+   "end": 84.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.84,
+   "end": 85.28,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "es",
+   "start": 85.28,
+   "end": 85.46,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 85.46,
+   "end": 85.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mejor.",
+   "start": 85.52,
+   "end": 86.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 86.1,
+   "end": 86.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Y",
+   "start": 86.44,
+   "end": 86.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 86.48,
+   "end": 86.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "es",
+   "start": 86.52,
+   "end": 86.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 86.68,
+   "end": 86.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "que",
+   "start": 86.72,
+   "end": 86.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 86.78,
+   "end": 86.82,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "es",
+   "start": 86.82,
+   "end": 86.96,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 86.96,
+   "end": 87.06,
+   "type": "spacing",
+   "logprob": -0.51
+  },
+  {
+   "text": "fea,",
+   "start": 87.06,
+   "end": 87.46,
+   "type": "word",
+   "logprob": -0.38
+  },
+  {
+   "text": " ",
+   "start": 87.46,
+   "end": 87.64,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "brilla",
+   "start": 87.64,
+   "end": 87.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 87.98,
+   "end": 88.02,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "así",
+   "start": 88.02,
+   "end": 88.22,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 88.22,
+   "end": 88.8,
+   "type": "spacing",
+   "logprob": -0.45
+  },
+  {
+   "text": "porque",
+   "start": 88.8,
+   "end": 89.32,
+   "type": "word",
+   "logprob": -0.45
+  },
+  {
+   "text": " ",
+   "start": 89.32,
+   "end": 89.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 89.44,
+   "end": 89.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 89.56,
+   "end": 89.7,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "hice",
+   "start": 89.7,
+   "end": 90.42,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 90.42,
+   "end": 90.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "yo,",
+   "start": 90.48,
+   "end": 90.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 90.6,
+   "end": 90.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¡sííí!",
+   "start": 90.86,
+   "end": 92.54,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "a5D4w0frvtbyysjmbSyx",
+ "audio_duration_secs": 94.955125
+}

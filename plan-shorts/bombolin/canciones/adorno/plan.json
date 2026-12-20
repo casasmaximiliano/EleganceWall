@@ -1,0 +1,163 @@
+{
+ "mecanica": "acumulativa con gestos de manualidades: cada estrofa suma un gesto con las manos y su sonido (recorto ¡tris, tras! con los dedos como tijera, pinto ¡chiqui, chí! en el aire, pego ¡plaf, plaf! aplaudiendo, brillantina ¡fiu, fiu! soplando con las manos abiertas); la tercera estrofa repite todos los gestos seguidos y más rápido; el puente es pregunta y respuesta (¿está chueca? ¡sí, señor!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "soft reggae",
+   "offbeat ukulele-free skank on bright electric piano",
+   "steel drums",
+   "sleigh bells",
+   "warm bass",
+   "light reggae drums",
+   "handclaps",
+   "bright cheerful female lead vocal",
+   "playful kids-style backing vocals shouting the sounds",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "100 bpm",
+   "major key",
+   "sunny",
+   "crafts and glitter"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "swing",
+   "rock",
+   "big band"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Hecho con amor, con amor!",
+     "¡No es perfecto, es mejor!",
+     "¡Mi estrella brilla así",
+     "porque la hice yo, sí!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Recorto, recorto: ¡tris, tras!,",
+     "¡una puntita y otra más!",
+     "Pinto, pinto: ¡chiqui, chí!,",
+     "¡un lunar aquí y allí!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Hecho con amor, con amor!",
+     "¡No es perfecto, es mejor!",
+     "¡Mi estrella brilla así",
+     "porque la hice yo, sí!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "handclaps on plaf"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Pego, pego: ¡plaf, plaf, plaf!,",
+     "¡que no se despegue jamás!",
+     "Brillantina: ¡fiu, fiu, fiu!,",
+     "¡brilla, brilla como tú!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Hecho con amor, con amor!",
+     "¡No es perfecto, es mejor!",
+     "¡Mi estrella brilla así",
+     "porque la hice yo, sí!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "faster feeling",
+     "kids shouting the sounds"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¡Tris, tras! ¡Chiqui, chí!",
+     "¡Plaf, plaf! ¡Fiu, fiu, sí!",
+     "¿Quién la hizo? ¡La hice yo!",
+     "¿Quién la quiere? ¡Yo, yo, yo!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "kids answer"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "¿Está chueca? ¡Sí, señor!",
+     "¿Y qué importa? ¡Tiene amor!",
+     "¿Es la tuya? ¡Es mía, sí!",
+     "¿Y te gusta? ¡Me encanta así!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "everyone sings",
+     "ends on a clear final note"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Hecho con amor, con amor!",
+     "¡No es perfecto, es mejor!",
+     "¡Mi estrella brilla así",
+     "porque la hice yo, sí!"
+    ]
+   }
+  ]
+ }
+}

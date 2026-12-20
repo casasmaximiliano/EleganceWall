@@ -124,7 +124,7 @@ S24 = [
         L("ZUMBI", "Zzzí… ¡tiene una punta más larga que otra!"),
         L("TOTO", "¿Chueca? ¡Uy, uy, uy! No importa… ¡a pintar!")]),
     # 4 · el estribillo vuelve (antes del minuto y medio)
-    ("SONGCLIP", "adorno", 12.0, 24.0),
+    ("SONGCLIP", "adorno", 24.2, 36.2),
     # 5 · pintar: Lula con su lluvia de colores, Zumbi con el pincel, Bombolín lunares
     ("room", ["🎨"], "LULA:happy ZUMBI PIPO ABU", [
         L("LULA", "¡Yo pinto con mi lluvia de colores! ¡Plic, plic, plic!"),
@@ -133,6 +133,13 @@ S24 = [
         L("PIPO", "¡Y yo pinto lunares azules! ¡Chiqui, chiqui!"),
         L("PIPO", "¿Qué color te gusta a ti? ¡A mí, el azul!"),
         L("ABU", "¡Qué estrellas tan alegres!")]),
+    # 5b · gag: la lluvia de colores de Lula moja a todos
+    ("room", ["🌧️"], "LULA:happy ZUMBI PIPO ABU", [
+        L("LULA", "¡Más lluvia de colores! ¡Plic, plic, plic, plic!"),
+        L("ZUMBI", "¡Zzzí! ¡Lula, me mojas las alas!"),
+        L("PIPO", "¡Y a mí también! ¡Ja, ja! ¡Estoy de colores!"),
+        L("LULA", "¡Uy, perdón! ¡Ya paro la lluvia!"),
+        L("ABU", "¡Qué estrellas tan mojaditas… y tan alegres!")]),
     # 6 · Toto pinta… con la panza (gag): la pintura se sale de la estrella
     ("room", ["🟢"], "TOTO LULA:happy ABU PIPO", [
         L("TOTO", "¡Yo también pinto! ¡De verde! ¡Plaf, plaf!"),
@@ -166,15 +173,36 @@ S24 = [
         L("ABU", "Toto, ven, dame la patita…"),
         L("TOTO", "¡No! ¡Me voy a esconder con mi estrella fea!"),
         L("ZUMBI", "¡Zzzí! ¡Toto, espera!")]),
+    # 10b · cuentan las estrellas de la mesa con el niño: ¡falta la de Toto!
+    ("room", ["⭐"], "ABU PIPO LULA:sad ZUMBI", [
+        L("ABU", "Toto se fue… y se llevó su estrella."),
+        L("PIPO", "¡Contemos las estrellas de la mesa! ¡Cuenta conmigo!"),
+        L("PIPO", "Una, dos, tres, cuatro…"),
+        L("LULA", "¡Falta una! ¡Falta la estrella de Toto!"),
+        L("ZUMBI", "¡Zzzí! ¡Vamos a buscarlo! ¡Rápido!")]),
+    # 10c · Toto solo en la plaza, al atardecer: quiere esconder la estrella y no se le despega
+    ("snow", ["🙈"], "TOTO", [
+        L("TOTO", "Aquí nadie me ve. ¡Escondo mi estrella en la nieve!"),
+        L("TOTO", "¡Uy! ¡No sale! ¡Sigue pegada en mi panza!"),
+        L("TOTO", "¡Me escondo debajo del árbol grande!"),
+        L("TOTO", "Mi estrella chueca… nadie la quiere."),
+        L("TOTO", "¡Uy, uy, uy! Hace frío… ¡Brrr!")]),
+    # 10d · los amigos buscan a Toto en la plaza (Zumbi mira desde arriba)
+    ("snow", ["🔎"], "PIPO LULA:sad ZUMBI ABU", [
+        L("PIPO", "¡Toto! ¡Totooo! ¿Dónde estás?"),
+        L("ZUMBI", "¡Zzzí! ¡Yo miro desde arriba, volando!"),
+        L("LULA", "¿Detrás de la casita? ¡No, no está!"),
+        L("ABU", "Toto no contesta… debe estar muy triste."),
+        L("ZUMBI", "¡Desde aquí arriba veo algo que brilla!")]),
     # 11 · el caminito de brillantina (al atardecer, en la plaza del pueblo)
     ("snow", ["✨"], "PIPO LULA:sad ZUMBI ABU", [
-        L("ZUMBI", "¡Zzzí! ¡Toto no está por ningún lado!"),
+        L("ZUMBI", "¡Zzzí! ¡Ya bajé! ¿Qué será eso?"),
         L("LULA", "¡Miren el piso! ¡Brillitos en la nieve!"),
         L("PIPO", "¡Es la brillantina de Toto! ¡Sigamos el caminito!"),
         L("PIPO", "¿Tú lo ves? ¡Ahí! ¡Debajo del árbol grande!"),
         L("ABU", "Vamos despacito. Toto está triste.")]),
     # 12 · el estribillo (suave, mientras se acercan)
-    ("SONGCLIP", "adorno", 24.0, 36.0),
+    ("SONGCLIP", "adorno", 48.4, 60.4),
     # 13 · debajo del árbol: la primera estrella de Abu
     ("snow", ["🐢"], "TOTO ABU PIPO LULA:sad", [
         L("TOTO", "Mi estrella es fea. No va en ningún árbol."),
@@ -192,6 +220,20 @@ S24 = [
         L("PIPO", "¡Levanta la mano si votas por Toto! ¡Así!"),
         L("PIPO", "¡Ganó Toto! ¡Su estrella va en la punta!"),
         L("TOTO", "¡Uy, uy, uy! ¡Mi estrella chueca en la punta!")]),
+    # 14b · despegar la estrella de la panza: todos tiran (gag y cuenta con el niño)
+    ("snow", ["⭐"], "TOTO:happy PIPO LULA:happy ZUMBI ABU", [
+        L("ABU", "Pero primero… ¡hay que despegar la estrella de tu panza!"),
+        L("PIPO", "¡Yo tiro! ¡Fuerza, fuerza!"),
+        L("TOTO", "¡Ja, ja! ¡No sale! ¡Me hace cosquillas!"),
+        L("PIPO", "¡Tiremos todos juntos! ¡Uno, dos, tres!"),
+        L("ALL", "¡PLOP!"),
+        L("TOTO", "¡Salió! ¡Gracias, amigos!")]),
+    # 14c · Abu le limpia la nieve a la estrella frotando: vuelve a brillar
+    ("snow", ["✨"], "TOTO:happy ABU PIPO LULA:happy", [
+        L("TOTO", "¡Ay! ¡Mi estrella está llena de nieve!"),
+        L("ABU", "Yo te ayudo. Le froto la nieve… ¡suavecito!"),
+        L("PIPO", "¡Mira! ¡Brilla otra vez!"),
+        L("TOTO", "¡Gracias, Abu Tortu! ¡Mi estrella chueca brilla!")]),
     # 15 · se hace de noche: cada uno cuelga su estrella en el árbol
     ("snow", ["⭐"], "PIPO LULA:happy ABU ZUMBI TOTO:happy", [
         L("ABU", "Ya es de noche. ¡A colgar las estrellas!"),
@@ -199,16 +241,23 @@ S24 = [
         L("LULA", "¡Y yo la cuelgo al ladito! ¡Arcoíris!"),
         L("ABU", "Y mi estrella vieja, en el medio, como siempre."),
         L("ZUMBI", "¡Zzzí! ¡La mía la cuelgo bien alto, volando!")]),
+    # 15b · la estrella de Toto pesa por la brillantina: Lula ayuda con su viento (mini-peligro antes del final)
+    ("snow", ["🐝"], "ZUMBI PIPO TOTO:happy LULA:happy", [
+        L("ZUMBI", "¡Zzzí! ¡Yo la subo! ¡Arriba!"),
+        L("ZUMBI", "¡Uf! ¡Pesa mucho! ¡Es la brillantina!"),
+        L("LULA", "¡Te ayudo con mi viento! ¡Fuuuu!"),
+        L("ZUMBI", "¡Zzzí! ¡Ahora sí puedo volar!"),
+        L("TOTO", "¡Vuela, Zumbi! ¡Vuela con mi estrella!")]),
     # 16 · ¡LA ESTRELLA DE LA PUNTA! (cuenta con los chicos)
     ("snow", ["🌟"], "ZUMBI PIPO TOTO:happy LULA:happy ABU", [
-        L("ZUMBI", "¡Ahora la de Toto! ¡Yo la llevo volando hasta la punta!"),
+        L("ZUMBI", "¡Ya llego! ¡La pongo en la punta!"),
         L("PIPO", "¡Cuenta con nosotros! ¡Tres, dos, uno…!"),
         L("ALL", "¡ESTRELLA!"),
         L("TOTO", "¡Brilla! ¡Mi estrella chueca brilla!"),
         L("ABU", "¡Es la estrella más especial del pueblo!"),
         L("LULA", "¡No es perfecta… es mejor! ¡Es de Toto!")]),
     # 17 · el estribillo final, bailando bajo el árbol
-    ("SONGCLIP", "adorno", 84.0, 97.0),
+    ("SONGCLIP", "adorno", 81.35, 94.9),
     # 18 · cierre
     ("snow", ["⭐"], "PIPO TOTO:happy LULA:happy ZUMBI ABU", [
         L("PIPO", "¿Y tú? ¿Qué hiciste tú con cariño?"),
@@ -235,7 +284,7 @@ COLGADAS = {"PIPO": "up24_y", "LULA": "up24_l", "ABU": "old24_abu", "ZUMBI": "up
 # caminito de brillantina en la nieve (de la entrada de la plaza hasta debajo del árbol)
 CAMINITO = [(2.6, -1.8), (1.4, -0.9), (0.2, 0.0), (-1.0, 0.9), (-2.2, 1.7)]
 
-STAGE24 = {
+_STAGE24_VIEJO = {
     # 1 · la promesa (cocina, plano general; Abu con la estrella de muestra)
     1: [MU, CO, CAM("general"),
         *_cast(("ABU", (2.4, 1.4)), ("PIPO", (-0.4, -0.4)), ("TOTO", (1.0, 0.2)), ("ZUMBI", (-2.0, 0.4)),
@@ -347,3 +396,65 @@ STAGE24 = {
          A("PIPO", "mirar_camara", 0), A("TOTO", "saltar_alto", 1), A("LULA", "abrazar", 2, hacia="TOTO"),
          A("PIPO", "brazos_arriba", 3)],
 }
+
+# índices nuevos (20/12: se sumaron 5 escenas para llegar a los 10 min sin estirar las que había)
+_NUEVO = {i: (i if i <= 5 else i + 1 if i <= 10 else i + 3 if i <= 14 else i + 4 if i == 15 else i + 5) for i in range(19)}
+STAGE24 = {_NUEVO[k]: v for k, v in _STAGE24_VIEJO.items()}
+
+_l5b = EST("LULA", "star24_l", 0)
+_EN_PANZA = dict(at=(0.0, 0.62), w=0.42, mano=False, detras=False)
+STAGE24.update({
+    # 5b · la lluvia de colores moja a Zumbi y a Bombolín
+    6: [MU, CO, CAM("detalle"), *MESA_DETRAS("ZUMBI", "PIPO", "LULA", "ABU"),
+        _l5b, EST("ZUMBI", "star24_z", 0), EST("PIPO", "star24_y_paint", 0), EST("ABU", "star24_abu", 0),
+        *TRABAJO("LULA", "pintar", _l5b, 0, 2, herramienta=None, fx="arcoiris", desde=2.2),
+        dict(mode="rain", n=18, frm=0, hasta=2),
+        A("ZUMBI", "temblar", 1), A("PIPO", "girar", 2), A("LULA", "girar", 3), A("ABU", "brazos_arriba", 4)],
+    # 10b · cuentan las estrellas de la mesa (falta la de Toto: su lugar está vacío)
+    12: [MU, CO, CAM("detalle"), *MESA_DETRAS("ZUMBI", "PIPO", "LULA", "ABU"),
+         EST("ZUMBI", "up24_z", 0, alto=0.42), EST("PIPO", "up24_y", 0, alto=0.42), EST("LULA", "up24_l", 0, alto=0.42),
+         EST("ABU", "star24_abu", 0),
+         A("ABU", "mirar_camara", 0), A("PIPO", "senalar", 1, hacia="up24_z"), A("PIPO", "senalar", 2, hacia="up24_l"),
+         SFX("clic", 2), A("LULA", "temblar", 3), A("ZUMBI", "saltar_alto", 4), SFX("whoosh", 4)],
+    # 10c · Toto solo en la plaza (atardecer): la estrella sigue pegada en la panza; se esconde debajo del árbol
+    13: [MU, PS, TARDE, CAM("general"), *_cast(("TOTO", (1.6, -0.6))),
+         ON("top24_toto", "TOTO", 0, 4, **_EN_PANZA),
+         A("TOTO", "agacharse", 0), CARA("TOTO", "sorpresa", 1), A("TOTO", "temblar", 1), SFX("pegote", 1),
+         WALK("TOTO", (-2.6, 2.4), 2), A("TOTO", "esconderse", 2), CARA("TOTO", "triste", 3),
+         A("TOTO", "agacharse", 3), A("TOTO", "temblar", 4)],
+    # 14b · todos tiran de la estrella hasta que sale: ¡PLOP!
+    18: [MU, PS, TARDE, CAM("general"),
+         *_cast(("TOTO", (-0.6, 0.8)), ("PIPO", (0.8, 0.2)), ("LULA", (-2.2, 1.4)), ("ZUMBI", (2.0, -0.2)),
+                ("ABU", (-3.0, 0.4))),
+         ON("top24_toto", "TOTO", 0, 3, **_EN_PANZA), ON("top24_toto", "PIPO", 4, 5, w=0.38),
+         A("ABU", "senalar", 0, hacia="TOTO"), A("PIPO", "estirarse", 1, hacia="TOTO"), A("TOTO", "temblar", 2),
+         A("PIPO", "estirarse", 3, hacia="TOTO"), A("ZUMBI", "estirarse", 3, hacia="TOTO"),
+         A("PIPO", "caer", 4), SFX("plop", 4), A("LULA", "saltar_alto", 4), A("TOTO", "saltar_alto", 5),
+         dict(mode="sparkle", who="TOTO", frm=5)],
+    # 15b · la estrella pesa: Zumbi sube, baja, y con el viento de Lula vuela
+    20: [MU, PS, NOCHE, CAM("izq"),
+         *_cast(("ZUMBI", (-3.0, 2.4)), ("PIPO", (-1.6, 1.2)), ("TOTO", (-0.4, 0.8)), ("LULA", (0.8, 1.6))),
+         ON("top24_toto", "ZUMBI", 0, 4, at=(0.45, 0.85), w=0.6),
+         WALK("ZUMBI", (-3.2, 2.6), 0, alto=1.3, libre=True), WALK("ZUMBI", (-3.0, 2.4), 1, alto=0.3, libre=True),
+         A("ZUMBI", "temblar", 1), CARA("ZUMBI", "sorpresa", 1), A("LULA", "estirarse", 2, hacia="ZUMBI"),
+         dict(mode="sparkle", who="LULA", frm=2), SFX("whoosh", 2),
+         WALK("ZUMBI", (-3.4, 2.8), 3, alto=2.0, libre=True), A("TOTO", "saltar_alto", 4)],
+})
+
+# 20/12 (2): otras 2 escenas (la búsqueda en la plaza y Abu frotando la estrella): corren los índices otra vez
+STAGE24 = {(k if k <= 13 else k + 1 if k <= 18 else k + 2): v for k, v in STAGE24.items()}
+_top20 = G("top24_toto", (-0.4, 0.2), 0.45, 0)
+STAGE24.update({
+    # 10d · buscan a Toto: Zumbi sube a mirar desde arriba y ve el brillo; Lula mira detrás de una casita
+    14: [MU, PS, TARDE, CAM("general"),
+         *_cast(("PIPO", (3.4, -1.4)), ("LULA", (4.6, -0.4)), ("ZUMBI", (2.0, -2.0)), ("ABU", (5.4, -1.6))),
+         A("PIPO", "mirar_camara", 0), WALK("ZUMBI", (2.0, -1.6), 1, alto=2.0, libre=True),
+         WALK("LULA", (5.0, 1.6), 2), A("LULA", "senalar", 2, hacia="cielo"), A("ABU", "agacharse", 3),
+         A("ZUMBI", "senalar", 4, hacia="arbol"), dict(mode="sparkle", who="ZUMBI", frm=4)],
+    # 14c · Abu frota la estrella para sacarle la nieve (brillitos), Toto salta contento
+    20: [MU, PS, TARDE, CAM("general"),
+         *_cast(("ABU", (-1.6, 0.8)), ("TOTO", (0.8, 0.6)), ("PIPO", (1.8, 0.0)), ("LULA", (-3.0, 1.4))),
+         _top20, A("TOTO", "temblar", 0), CARA("TOTO", "sorpresa", 0),
+         *TRABAJO("ABU", "frotar", _top20, 1, 1, fx="brillo"),
+         A("PIPO", "senalar", 2, hacia="top24_toto"), dict(mode="sparkle", who="TOTO", frm=3), A("TOTO", "saltar_alto", 3)],
+})
