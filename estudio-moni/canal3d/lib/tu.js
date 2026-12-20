@@ -25,6 +25,8 @@ export const LOOKS = {
   foodtruck: {delantal: P.verde, gorro: 'gorra', gorroColor: P.manteca},
   kiosco: {delantal: P.lila, gorro: 'visera', gorroColor: P.lila},
   oficina: {saco: '#3b4a6b'},
+  // EP03: dueña de laundromat. Buzo con capucha abierto (deja ver la remera amarilla), llavero del local en la cadera
+  laundromat: {buzo: '#2f6fd0', llavero: true},
 };
 
 // pega accesorios a un personaje mini_* ya cargado (sirve también para el elenco)
@@ -35,6 +37,15 @@ export function vestir(M, o, look = {}) {
   if (look.delantal) { K.rb(.21, .17, .014, look.delantal, 0, .04, .112, {...t, rad: .005}); K.rb(.14, .09, .014, look.delantal, 0, .15, .108, {...t, rad: .005});
     K.rb(.08, .04, .008, '#ffffff', 0, .05, .121, {...t, rad: .003}); for (const s of [-1, 1]) K.bx(.014, .1, .012, look.delantal, s * .06, .19, .06, {...t, rx: -.35}) }
   if (look.saco) { for (const s of [-1, 1]) K.rb(.085, .18, .014, look.saco, s * .06, .07, .092, {...t, rad: .005}); K.bx(.04, .1, .008, P.rojo, 0, .1, .1, t) }
+  if (look.buzo) { const b = look.buzo, bo = new K.THREE.Color(b).offsetHSL(0, 0, -.1).getStyle();
+    for (const s of [-1, 1]) { K.rb(.075, .21, .02, b, s * .082, .062, .113, {...t, rad: .007}); K.bx(.008, .2, .006, bo, s * .046, .062, .125, t) }   // delanteros abiertos + cierre
+    for (const s of [-1, 1]) K.rb(.03, .21, .2, b, s * .122, .062, .015, {...t, rad: .008});                                              // costados
+    K.rb(.26, .21, .03, b, 0, .062, -.1, {...t, rad: .01});                                                                               // espalda
+    K.to(.075, .03, b, 0, .2, -.07, {...t, rx: Math.PI / 2 + .5, s: [1.2, 1, 1]}); K.sp(.075, bo, 0, .19, -.12, {...t, s: [1.25, .7, .8], seg: 14});   // capucha caída
+    for (const s of [-1, 1]) K.cy(.005, .07, '#ffffff', s * .03, .13, .118, {...t, seg: 6});                                             // cordones
+    K.rb(.13, .045, .014, bo, 0, -.005, .119, {...t, rad: .006}) }                                                                            // bolsillo canguro
+  if (look.llavero) { const k = K.grupo(.142, -.02, .05, t); K.to(.022, .004, P.acero, 0, 0, 0, {parent: k, m: .8, r: .25});
+    for (let i = 0; i < 4; i++) K.rb(.008, .04, .003, [P.dorado, P.acero, P.rosaFuerte, P.cielo][i], -.015 + i * .01, -.035, 0, {parent: k, rz: (i - 1.5) * .25, rad: .0015}) }
   const g = look.gorro, gc = look.gorroColor ?? P.rojo;
   if (g === 'gorra') { K.sp(.2, gc, 0, .31, -.01, {...c, s: [1.06, .42, 1.03], seg: 20}); K.rb(.3, .025, .2, gc, 0, .3, .24, {...c, rad: .012}); K.rb(.36, .05, .2, '#ffffff', 0, .31, -.12, {...c, rad: .02}); K.sp(.022, P.blanco, 0, .395, -.01, c) }
   if (g === 'visera') { K.rb(.42, .06, .4, gc, 0, .25, 0, {...c, rad: .02}); K.rb(.3, .02, .16, gc, 0, .24, .26, {...c, rad: .008}) }
