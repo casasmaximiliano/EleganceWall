@@ -5,8 +5,8 @@
   "quien": "NARRADOR",
   "texto": "You have seventy-five thousand dollars. And a used food truck costs forty-five.",
   "wav": "lineas/s00_l00.wav",
-  "dur": 3.957,
-  "oido": "you have seventy-five thousand dollars and the used food truck cost forty-five.",
+  "dur": 4.186,
+  "oido": "You have seventy-five thousand dollars. and the used food truck cost forty-five",
   "sim": 0.97
  },
  {
@@ -15,9 +15,9 @@
   "quien": "NARRADOR",
   "texto": "No landlord. No five-year lease. Just you, a grill and a window.",
   "wav": "lineas/s00_l01.wav",
-  "dur": 3.816,
-  "oido": "No landlord. No five-year lease. Just you. a grill and a window",
-  "sim": 1.0
+  "dur": 5.449,
+  "oido": "No landlord a five-year lease just you a grill in a window",
+  "sim": 0.95
  },
  {
   "sec": 0,
@@ -25,8 +25,8 @@
   "quien": "NARRADOR",
   "texto": "So you do it. You open a food truck in Austin, Texas.",
   "wav": "lineas/s00_l02.wav",
-  "dur": 3.16,
-  "oido": "So you do it? You open a food truck in Austin, Texas.",
+  "dur": 3.464,
+  "oido": "So you do it. You open a food truck in Austin, Texas.",
   "sim": 1.0
  },
  {
@@ -35,8 +35,8 @@
   "quien": "NARRADOR",
   "texto": "And the truck turns out to be the cheap part.",
   "wav": "lineas/s00_l03.wav",
-  "dur": 2.37,
-  "oido": "and the truck turns out to be the cheap part",
+  "dur": 2.184,
+  "oido": "And the truck turns out to be the cheap part.",
   "sim": 1.0
  },
  {
@@ -45,9 +45,9 @@
   "quien": "NARRADOR",
   "texto": "Three costs nobody puts in the business plan are coming for you. One of them, every single night.",
   "wav": "lineas/s00_l04.wav",
-  "dur": 4.636,
-  "oido": "Three costs nobody puts in the business plan are coming for you. one of them every single night.",
-  "sim": 1.0
+  "dur": 5.373,
+  "oido": "three calls nobody puts in the business plan are coming for you one of them every single night",
+  "sim": 0.97
  },
  {
   "sec": 0,
@@ -55,9 +55,9 @@
   "quien": "NARRADOR",
   "texto": "This is every real dollar of your first year.",
   "wav": "lineas/s00_l05.wav",
-  "dur": 1.857,
-  "oido": "zero zero colon zero zero",
-  "sim": 0.32
+  "dur": 2.197,
+  "oido": "this is every real dollar of your first year.",
+  "sim": 1.0
  },
  {
   "sec": 1,
@@ -65,9 +65,9 @@
   "quien": "NARRADOR",
   "texto": "It's a Sunday night in January. You're on a used-truck listing with your savings account open in the other tab.",
   "wav": "lineas/s01_l00.wav",
-  "dur": 4.657,
-  "oido": "It's a Sunday night in January. you're only a used truck listing with your savings account open in the other tab",
-  "sim": 0.99
+  "dur": 5.418,
+  "oido": "It's a Sunday night in January. thrown a used truck listing Was your savings account open in the other tab?",
+  "sim": 0.94
  },
  {
   "sec": 1,
@@ -75,9 +75,9 @@
   "quien": "NARRADOR",
   "texto": "Here's why you picked a food truck. Two brisket tacos and a drink sell for thirteen dollars. The food costs you four dollars and sixteen cents.",
   "wav": "lineas/s01_l01.wav",
-  "dur": 6.765,
-  "oido": "Here is why you picked a food truck. two brisket tacos and a drink sell for thirteen dollars The food cost you four dollars and sixteen cents.",
-  "sim": 0.99
+  "dur": 7.248,
+  "oido": "Here's why you picked the food truck. Two brisket tacos and a drink sell for thirteen dollars. the food costs four dollars and sixteen cents",
+  "sim": 0.97
  },
  {
   "sec": 1,
@@ -85,9 +85,9 @@
   "quien": "NARRADOR",
   "texto": "A brick-and-mortar restaurant can cost hundreds of thousands. A fitted used truck, forty-five. A new one, about a hundred.",
   "wav": "lineas/s01_l02.wav",
-  "dur": 6.467,
-  "oido": "a brick and mortar restaurant can cost hundreds of thousands I fed it to use truck. forty-five a new one about a hundred",
-  "sim": 0.95
+  "dur": 7.112,
+  "oido": "a brick and mortar restaurant can cost hundreds of thousands Affiliate usage forty-five a new one about a hundred",
+  "sim": 0.93
  },
  {
   "sec": 1,
@@ -95,9 +95,9 @@
   "quien": "NARRADOR",
   "texto": "You don't borrow a dollar. It's all your money.",
   "wav": "lineas/s01_l03.wav",
-  "dur": 2.019,
-  "oido": "You don't borrow a dollar, it's all your money.",
-  "sim": 1.0
+  "dur": 2.514,
+  "oido": "You don't borrow a dollar. is all your money.",
+  "sim": 0.99
  },
  {
   "sec": 1,
@@ -105,9 +105,9 @@
   "quien": "NARRADOR",
   "texto": "And Austin loves food trucks. If a spot is slow, you just drive somewhere else.",
   "wav": "lineas/s01_l04.wav",
-  "dur": 4.269,
-  "oido": "and Austin loves food trucks. Did you spot a slow? You just drive somewhere else.",
-  "sim": 0.94
+  "dur": 4.489,
+  "oido": "And Austin loves food trucks. If a spot is slow You just drive somewhere else.",
+  "sim": 1.0
  },
  {
   "sec": 1,
@@ -115,9 +115,9 @@
   "quien": "NARRADOR",
   "texto": "That's the plan. A restaurant on wheels.",
   "wav": "lineas/s01_l05.wav",
-  "dur": 2.142,
-  "oido": "That's the plan. a restaurant on wheels",
-  "sim": 1.0
+  "dur": 2.432,
+  "oido": "That's the plan. restaurant on wheels",
+  "sim": 0.97
  },
  {
   "sec": 1,
@@ -125,9 +125,9 @@
   "quien": "NARRADOR",
   "texto": "You won't see the three hidden costs until they hit. But I'll number them for you as they arrive.",
   "wav": "lineas/s01_l06.wav",
-  "dur": 4.161,
-  "oido": "You won't see the three hidden costs until they hit. But I'll number them for you as they arrive.",
-  "sim": 1.0
+  "dur": 5.327,
+  "oido": "you won't see the three hidden costs until they hit What All numbered in Ford USA right.",
+  "sim": 0.82
  },
  {
   "sec": 2,
@@ -135,9 +135,9 @@
   "quien": "NARRADOR",
   "texto": "It's February. You find a twelve-year-old step van with a full kitchen inside. Grill, fryer, fridge, hood.",
   "wav": "lineas/s02_l00.wav",
-  "dur": 6.344,
-  "oido": "It's February. You find a twelve year old step van with a full kitchen inside. grill fryer fridge hood",
-  "sim": 1.0
+  "dur": 7.318,
+  "oido": "is February You find a twelve year old step van with a four kitchen inside. real frier free h hood",
+  "sim": 0.91
  },
  {
   "sec": 2,
@@ -145,9 +145,9 @@
   "quien": "NARRADOR",
   "texto": "Forty-five thousand dollars. The biggest check you've ever written.",
   "wav": "lineas/s02_l01.wav",
-  "dur": 2.853,
-  "oido": "forty five thousand dollars the biggest check you've ever written.",
-  "sim": 1.0
+  "dur": 3.337,
+  "oido": "twenty five thousand dollars the biggest check you've ever written",
+  "sim": 0.95
  },
  {
   "sec": 2,
@@ -155,9 +155,9 @@
   "quien": "NARRADOR",
   "texto": "A wrap, so people can read your name from across the parking lot: four thousand.",
   "wav": "lineas/s02_l02.wav",
-  "dur": 3.963,
-  "oido": "rap so people can read your name from across the parking lot. four thousand",
-  "sim": 0.98
+  "dur": 3.829,
+  "oido": "alright so people can read your name from across the parking lot. four thousand",
+  "sim": 0.94
  },
  {
   "sec": 2,
@@ -165,8 +165,8 @@
   "quien": "NARRADOR",
   "texto": "Your state mobile vendor permit is eight hundred seventy-six dollars, plus a five-hundred-dollar inspection before they'll even issue it.",
   "wav": "lineas/s02_l03.wav",
-  "dur": 7.55,
-  "oido": "Your state mobile vendor permit is six hundred eighteen dollars. plus a four hundred dollar inspection before they'll even issue it.",
+  "dur": 6.349,
+  "oido": "Your state mobile vendor permit is eight hundred seventy-six dollars. plus a five hundred dollar inspection before they'll even issue it",
   "sim": 1.0
  },
  {
@@ -175,9 +175,9 @@
   "quien": "NARRADOR",
   "texto": "And because you cook with propane, the fire department has to inspect you too. Two hundred twenty-two.",
   "wav": "lineas/s02_l04.wav",
-  "dur": 4.077,
-  "oido": "And because you cook with propane, the fire department has to inspect you too. two twenty-two",
-  "sim": 0.96
+  "dur": 5.077,
+  "oido": "because you cook with propane The fire department has to inspect you too. two hundred twenty two",
+  "sim": 0.98
  },
  {
   "sec": 2,
@@ -185,9 +185,9 @@
   "quien": "NARRADOR",
   "texto": "On inspection day, she spends four minutes inside. She points her flashlight at the hood above your grill.",
   "wav": "lineas/s02_l05.wav",
-  "dur": 5.119,
-  "oido": "on inspection day She spent four minutes inside. She points her flashlight at the hood above your grill.",
-  "sim": 0.99
+  "dur": 5.577,
+  "oido": "On inspection day, she spends four minutes inside. three points of flashlight at the hood above your grill.",
+  "sim": 0.96
  },
  {
   "sec": 2,
@@ -195,9 +195,9 @@
   "quien": "LA INSPECTORA DE BOMBEROS",
   "texto": "This suppression system hasn't been serviced in years. And it's not rated for a fryer. You fail.",
   "wav": "lineas/s02_l06.wav",
-  "dur": 7.315,
-  "oido": "This suppression system hasn't been serviced in years, and it's not rated for a fryer. You fail.",
-  "sim": 1.0
+  "dur": 6.588,
+  "oido": "This suppression system hasn't been serviced in years, and it's not rated for a fryer. You failed.",
+  "sim": 0.99
  },
  {
   "sec": 2,
@@ -205,9 +205,9 @@
   "quien": "NARRADOR",
   "texto": "A new fire suppression system: three thousand five hundred dollars. The second inspection: two hundred ninety-six.",
   "wav": "lineas/s02_l07.wav",
-  "dur": 5.208,
-  "oido": "a new fire suppression system thirty five hundred dollars The second inspection? two ninety six",
-  "sim": 0.9
+  "dur": 6.985,
+  "oido": "a new fire suppression system three thousand five hundred dollars the second inspection two hundred ninety-six",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -215,9 +215,9 @@
   "quien": "NARRADOR",
   "texto": "And nine days where your truck can't sell a single taco.",
   "wav": "lineas/s02_l08.wav",
-  "dur": 2.645,
-  "oido": "in nine days where your truck can't sell a single taco.",
-  "sim": 0.97
+  "dur": 2.842,
+  "oido": "and nine days where your truck can't sell a single taco.",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -225,9 +225,9 @@
   "quien": "NARRADOR",
   "texto": "With your food handler papers, permits and inspections add up to two thousand. A card reader: eight hundred. Your first load of food and supplies: twenty-eight hundred. And two thousand up front for something called a commissary. We'll get to that.",
   "wav": "lineas/s02_l09.wav",
-  "dur": 15.112,
-  "oido": "with your food handler papers permits and inspections add up to eighteen hundred a card reader eight hundred Your first load of food and supplies. three thousand",
-  "sim": 1.0
+  "dur": 15.93,
+  "oido": "Put your food handler papers, permits, and inspections add up to two thousand a card reader eight hundred your first load of food and supplies. twenty-eight hundred and two thousand upfront for something called a commissary. We'll get to that. zero point zero zero",
+  "sim": 0.95
  },
  {
   "sec": 2,
@@ -235,8 +235,8 @@
   "quien": "NARRADOR",
   "texto": "Sixty thousand one hundred dollars. You have fourteen thousand nine hundred left.",
   "wav": "lineas/s02_l10.wav",
-  "dur": 4.8,
-  "oido": "You're in business. in two thousand up front for something called a commissary we'll get to that. zero zero sixty thousand one hundred dollars you have fourteen thousand nine hundred left",
+  "dur": 4.37,
+  "oido": "sixty thousand one hundred dollars You have fourteen thousand nine hundred left.",
   "sim": 1.0
  },
  {
@@ -245,9 +245,9 @@
   "quien": "NARRADOR",
   "texto": "The truck was forty-five. Everything else to open it was fifteen thousand one hundred. And you haven't sold anything yet.",
   "wav": "lineas/s02_l11.wav",
-  "dur": 6.779,
-  "oido": "the truck was forty-five Everything else to open it was fifteen thousand one hundred. And you haven't sold anything yet.",
-  "sim": 1.0
+  "dur": 6.856,
+  "oido": "the truck was forty everything else to open it was fifteen thousand one hundred zero zero You haven't sold anything yet.",
+  "sim": 0.93
  },
  {
   "sec": 2,
@@ -255,9 +255,9 @@
   "quien": "NARRADOR",
   "texto": "You need a cook. You hire Rosa, twenty-four, who ran the line at a barbecue joint.",
   "wav": "lineas/s02_l12.wav",
-  "dur": 4.94,
-  "oido": "You need a cook. You hired Rosa? twenty four ran the line at a barbecue joint",
-  "sim": 0.97
+  "dur": 4.403,
+  "oido": "You need a cook. you hire Rosa twenty-four who ran the line at a barbecue joint",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -265,8 +265,8 @@
   "quien": "ROSA",
   "texto": "I can work a flat-top in any heat. Just promise me the AC works.",
   "wav": "lineas/s02_l13.wav",
-  "dur": 4.548,
-  "oido": "I can work a flat top in any heat. Just promise me the AC works.",
+  "dur": 4.498,
+  "oido": "I can work a flat top in any heat, just promise me the AC works.",
   "sim": 1.0
  },
  {
@@ -275,8 +275,8 @@
   "quien": "NARRADOR",
   "texto": "You promise. Eighteen dollars an hour, forty hours a week.",
   "wav": "lineas/s02_l14.wav",
-  "dur": 3.483,
-  "oido": "you promise eighteen dollars an hour forty hours a week",
+  "dur": 2.523,
+  "oido": "You promise eighteen dollars an hour, forty hours a week.",
   "sim": 1.0
  },
  {
@@ -285,8 +285,8 @@
   "quien": "NARRADOR",
   "texto": "You planned to open in March. You open on April first. Seventy-eight degrees, perfect taco weather.",
   "wav": "lineas/s03_l00.wav",
-  "dur": 5.084,
-  "oido": "You plan to open in March? You open on April first. seventy-eight degrees, perfect taco weather.",
+  "dur": 5.473,
+  "oido": "You plan to open in March? You open on April first. seventy-eight degrees perfect taco weather",
   "sim": 0.98
  },
  {
@@ -295,8 +295,8 @@
   "quien": "NARRADOR",
   "texto": "Day one: forty-one customers. Five hundred thirty-three dollars.",
   "wav": "lineas/s03_l01.wav",
-  "dur": 3.571,
-  "oido": "day one forty one customers five hundred thirty three dollars",
+  "dur": 3.343,
+  "oido": "day one forty one customers five hundred thirty-three dollars",
   "sim": 1.0
  },
  {
@@ -305,8 +305,8 @@
   "quien": "NARRADOR",
   "texto": "Just being open costs you three hundred sixteen dollars a day. So day one, you're above water. Barely.",
   "wav": "lineas/s03_l02.wav",
-  "dur": 5.877,
-  "oido": "just being open costs you three hundred sixteen dollars a day So, day one. You're above water. barely",
+  "dur": 6.027,
+  "oido": "just being open costs you three hundred sixteen dollars a day So, day one You're above water. barely",
   "sim": 1.0
  },
  {
@@ -315,9 +315,9 @@
   "quien": "NARRADOR",
   "texto": "Every ticket is thirteen dollars. The food is four sixteen. When they pay by card, the reader takes forty-nine cents.",
   "wav": "lineas/s03_l03.wav",
-  "dur": 6.48,
-  "oido": "Every ticket is thirteen dollars. the food is four sixteen the card reader takes forty nine cents",
-  "sim": 1.0
+  "dur": 5.83,
+  "oido": "Every ticket is thirteen dollars. The food is four sixteen. When you pay by card, the reader takes forty-nine cents.",
+  "sim": 0.98
  },
  {
   "sec": 3,
@@ -325,9 +325,9 @@
   "quien": "NARRADOR",
   "texto": "Eight out of ten do. So on average, that leaves you eight dollars and forty-five cents on every order.",
   "wav": "lineas/s03_l04.wav",
-  "dur": 5.11,
-  "oido": "it leaves you eight dollars and forty five cents on every order",
-  "sim": 1.0
+  "dur": 4.83,
+  "oido": "eight out of ten So on average, that leaves you eight dollars and forty-five cents on every order.",
+  "sim": 0.98
  },
  {
   "sec": 3,
@@ -335,9 +335,9 @@
   "quien": "NARRADOR",
   "texto": "But the truck has bills before it sells anything.",
   "wav": "lineas/s03_l05.wav",
-  "dur": 2.228,
-  "oido": "but the truck has bills before it sells anything.",
-  "sim": 1.0
+  "dur": 2.047,
+  "oido": "what the truck has bills before it sells anything",
+  "sim": 0.95
  },
  {
   "sec": 3,
@@ -345,9 +345,9 @@
   "quien": "NARRADOR",
   "texto": "Your spot at a food truck park: a thousand a month. Rosa, with payroll taxes: three thousand three hundred fifty-nine. Fuel, propane and the generator: seven hundred. Insurance: four hundred. Maintenance: three hundred. Software, phone and the rest: two hundred.",
   "wav": "lineas/s03_l06.wav",
-  "dur": 14.88,
-  "oido": "your spot at a food truck park. a thousand a month Rosa with payroll taxes, three thousand three hundred fifty-nine fuel propane in the generator seven hundred insurance four hundred maintenance three hundred software phone and the rest two hundred",
-  "sim": 0.99
+  "dur": 14.38,
+  "oido": "Your spot at a food truck park a thousand a month Rosa with payroll taxes three thousand three hundred fifty-nine fueled propane in the generator, seven hundred insurance four hundred minutes three hundred software, phone, and the rest two hundred",
+  "sim": 0.92
  },
  {
   "sec": 3,
@@ -355,8 +355,8 @@
   "quien": "NARRADOR",
   "texto": "Five thousand nine hundred fifty-nine dollars a month. You think that's the whole list.",
   "wav": "lineas/s03_l07.wav",
-  "dur": 3.526,
-  "oido": "five thousand nine hundred fifty-nine dollars a month You think that's the whole list?",
+  "dur": 3.792,
+  "oido": "five thousand nine hundred fifty-nine dollars a month You think that's the whole list.",
   "sim": 1.0
  },
  {
@@ -365,8 +365,8 @@
   "quien": "NARRADOR",
   "texto": "By the end of April, you're averaging fifty-eight customers a day.",
   "wav": "lineas/s03_l08.wav",
-  "dur": 2.677,
-  "oido": "by the end of April, you're averaging fifty-eight customers a day.",
+  "dur": 2.518,
+  "oido": "By the end of April, you're averaging fifty-eight customers a day.",
   "sim": 1.0
  },
  {
@@ -375,9 +375,9 @@
   "quien": "NARRADOR",
   "texto": "April ends. You made three thousand eight hundred twenty-one dollars.",
   "wav": "lineas/s03_l09.wav",
-  "dur": 3.165,
-  "oido": "April ends. You made $3,821.",
-  "sim": 0.44
+  "dur": 3.113,
+  "oido": "April ends. three thousand eight hundred twenty-one dollars",
+  "sim": 0.93
  },
  {
   "sec": 3,
@@ -385,9 +385,9 @@
   "quien": "NARRADOR",
   "texto": "You're a business owner. With wheels.",
   "wav": "lineas/s03_l10.wav",
-  "dur": 1.974,
-  "oido": "your a business owner with wheels",
-  "sim": 0.99
+  "dur": 1.923,
+  "oido": "You're a business owner. with wheels",
+  "sim": 1.0
  },
  {
   "sec": 4,
@@ -395,9 +395,9 @@
   "quien": "NARRADOR",
   "texto": "It's eleven at night. You've been working since nine in the morning. And you're not going home.",
   "wav": "lineas/s04_l00.wav",
-  "dur": 4.032,
-  "oido": "It's eleven at night. You've been working since nine in the morning. and you're not going home.",
-  "sim": 1.0
+  "dur": 4.07,
+  "oido": "It is eleven at night. You've been working since nine in the morning. and you're not going home.",
+  "sim": 0.99
  },
  {
   "sec": 4,
@@ -405,8 +405,8 @@
   "quien": "NARRADOR",
   "texto": "Your truck can't handle its own waste, so in Austin it has to be tied to a commissary. A licensed kitchen where you prep, dump your gray water, fill fresh water and park overnight.",
   "wav": "lineas/s04_l01.wav",
-  "dur": 10.172,
-  "oido": "in Texas every food truck without exception, has to be tied to a commissary. a licensed kitchen where you prepped pump your grey water fill fresh water and park overnight",
+  "dur": 9.458,
+  "oido": "your truck can't handle its own weight So in Austin it has to be tied to a commissar. a licensed kitchen where you prep, dump your gray water, fill fresh water and park overnight.",
   "sim": 0.98
  },
  {
@@ -415,9 +415,9 @@
   "quien": "NARRADOR",
   "texto": "Your truck can't just sleep in your driveway.",
   "wav": "lineas/s04_l02.wav",
-  "dur": 2.612,
-  "oido": "Your truck can't legally sleep in your driveway.",
-  "sim": 1.0
+  "dur": 1.695,
+  "oido": "zero zero zero zero your truck can't just sleep in your driveway",
+  "sim": 0.81
  },
  {
   "sec": 4,
@@ -425,9 +425,9 @@
   "quien": "NARRADOR",
   "texto": "You knew you needed one. You paid two thousand up front. What nobody told you is what it costs after that.",
   "wav": "lineas/s04_l03.wav",
-  "dur": 4.943,
-  "oido": "You knew you needed one. You paid two thousand up front. Well, nobody told you is what it costs after that.",
-  "sim": 0.97
+  "dur": 4.898,
+  "oido": "You knew you needed one. you pay two thousand up front when nobody told you is what it cost after that.",
+  "sim": 0.96
  },
  {
   "sec": 4,
@@ -435,9 +435,9 @@
   "quien": "NARRADOR",
   "texto": "Yours costs a thousand dollars a month. That's the line that was missing.",
   "wav": "lineas/s04_l04.wav",
-  "dur": 3.046,
-  "oido": "Yours cost one thousand dollars a month. That's the line that was missing.",
-  "sim": 0.96
+  "dur": 3.255,
+  "oido": "yours costs one thousand dollars a month That's the line that was missing.",
+  "sim": 0.97
  },
  {
   "sec": 4,
@@ -445,8 +445,8 @@
   "quien": "NARRADOR",
   "texto": "Your real bills are six thousand nine hundred fifty-nine a month. To cover them, you need thirty-seven customers every day you're open.",
   "wav": "lineas/s04_l05.wav",
-  "dur": 6.197,
-  "oido": "Your real bills are six thousand nine hundred fifty-nine a month. To cover them. You need thirty-seven customers every day, you're open.",
+  "dur": 6.132,
+  "oido": "Your real bills are six thousand nine hundred fifty-nine a month. To cover them, you need thirty-seven customers every day you're open.",
   "sim": 1.0
  },
  {
@@ -455,9 +455,9 @@
   "quien": "NARRADOR",
   "texto": "A thousand a month is twelve thousand a year. More than a quarter of the price of your truck, every single year, so it has somewhere to sleep.",
   "wav": "lineas/s04_l06.wav",
-  "dur": 5.88,
-  "oido": "thousand a month is twelve thousand a year more than a quarter of the price of your truck every single year so we'd have somewhere to sleep.",
-  "sim": 0.96
+  "dur": 6.287,
+  "oido": "one thousand a month is twelve thousand a year more than a quarter of the price of your truck every single year, so it has somewhere to sleep.",
+  "sim": 0.99
  },
  {
   "sec": 4,
@@ -465,9 +465,9 @@
   "quien": "NARRADOR",
   "texto": "And it costs you time. Ninety minutes every night, driving, dumping, filling, scrubbing. In this story, that's three hundred ninety-six hours a year. Nobody pays you for any of them.",
   "wav": "lineas/s04_l07.wav",
-  "dur": 10.633,
-  "oido": "and it costs you time ninety minutes every night driving, dumping, filling, scrubbing In this story That's three hundred ninety six hours a year. nobody pays you for any of them.",
-  "sim": 1.0
+  "dur": 9.829,
+  "oido": "anticipates you time ninety minutes every night driving dumping filling scrubbing In this story, That's three hundred ninety six hours a year. nobody pays you for any of them.",
+  "sim": 0.97
  },
  {
   "sec": 4,
@@ -475,8 +475,8 @@
   "quien": "NARRADOR",
   "texto": "May is your best month yet. Four thousand five hundred sixty-four dollars.",
   "wav": "lineas/s04_l08.wav",
-  "dur": 3.755,
-  "oido": "May is your best month yet four thousand five hundred sixty-four dollars",
+  "dur": 3.991,
+  "oido": "May is your best month yet? four thousand five hundred sixty-four dollars",
   "sim": 1.0
  },
  {
@@ -485,8 +485,8 @@
   "quien": "NARRADOR",
   "texto": "In June, an event organizer walks up to your window.",
   "wav": "lineas/s04_l09.wav",
-  "dur": 2.739,
-  "oido": "in June An event organizer walks up to your window",
+  "dur": 2.351,
+  "oido": "In June, an event organizer walks up to your window.",
   "sim": 1.0
  },
  {
@@ -495,9 +495,9 @@
   "quien": "GRANT",
   "texto": "Food truck rally, Saturday. Two hundred fifty to get in, ten percent of sales. Thousands of people.",
   "wav": "lineas/s04_l10.wav",
-  "dur": 4.817,
-  "oido": "food truck rally Saturday two fifty to get in ten percent of sales thousands of people",
-  "sim": 0.96
+  "dur": 5.765,
+  "oido": "food truck rally Saturday two hundred fifty to get in ten percent of sales thousands of people",
+  "sim": 1.0
  },
  {
   "sec": 4,
@@ -505,8 +505,8 @@
   "quien": "NARRADOR",
   "texto": "It storms. You sell seventy orders. Nine hundred ten dollars.",
   "wav": "lineas/s04_l11.wav",
-  "dur": 4.454,
-  "oido": "storms You sell seventy orders. nine hundred ten dollars",
+  "dur": 4.519,
+  "oido": "It storms. You sell seventy orders. nine hundred and ten dollars",
   "sim": 0.97
  },
  {
@@ -515,8 +515,8 @@
   "quien": "NARRADOR",
   "texto": "Grant takes three hundred forty-one. After food and card fees, you keep two hundred fifty.",
   "wav": "lineas/s04_l12.wav",
-  "dur": 5.197,
-  "oido": "grant takes three hundred forty one after food and card fees you keep two hundred fifty",
+  "dur": 4.561,
+  "oido": "Grant takes three hundred forty-one after food and card fees you keep two hundred fifty",
   "sim": 1.0
  },
  {
@@ -525,9 +525,9 @@
   "quien": "NARRADOR",
   "texto": "A normal Saturday at your spot leaves you four hundred seventy-three. You paid to make less.",
   "wav": "lineas/s04_l13.wav",
-  "dur": 5.443,
-  "oido": "a normal Saturday at your spot leaves you four hundred seventy-three you paid to make less",
-  "sim": 1.0
+  "dur": 4.996,
+  "oido": "a normal Saturday at your spot leaves you four hundred seventy-three You pay to make less.",
+  "sim": 0.98
  },
  {
   "sec": 4,
@@ -535,7 +535,7 @@
   "quien": "NARRADOR",
   "texto": "June ends at three thousand two hundred twenty-six.",
   "wav": "lineas/s04_l14.wav",
-  "dur": 2.317,
+  "dur": 2.366,
   "oido": "June ends at 3,226.",
   "sim": 0.39
  },
@@ -545,9 +545,9 @@
   "quien": "NARRADOR",
   "texto": "July. A hundred and four degrees.",
   "wav": "lineas/s05_l00.wav",
-  "dur": 3.35,
-  "oido": "July one hundred and four degrees",
-  "sim": 0.94
+  "dur": 2.304,
+  "oido": "July one hundred four degrees",
+  "sim": 0.87
  },
  {
   "sec": 5,
@@ -555,8 +555,8 @@
   "quien": "NARRADOR",
   "texto": "The official normal in Austin is twenty-nine days a year at a hundred degrees or more. Since 2020, it's been closer to forty-four.",
   "wav": "lineas/s05_l01.wav",
-  "dur": 8.15,
-  "oido": "The official normal in Austin is twenty-nine days a year at one hundred degrees or more. Since twenty twenty It's been closer to forty four.",
+  "dur": 6.941,
+  "oido": "The official normal in Austin is twenty nine days a year at one hundred degrees or more. since twenty twenty it's been closer to forty four",
   "sim": 0.92
  },
  {
@@ -565,9 +565,9 @@
   "quien": "NARRADOR",
   "texto": "Inside a food truck, owners report it runs ten to twenty degrees hotter than outside. Your grill is a few feet from Rosa's face.",
   "wav": "lineas/s05_l02.wav",
-  "dur": 7.719,
-  "oido": "inside a food truck owners reported runs ten to twenty degrees hotter than outside your grill is a few feet from Rosa's face.",
-  "sim": 0.98
+  "dur": 7.617,
+  "oido": "Inside a food truck, owners report it runs ten to twenty degrees hotter than outside. your grill is a few feet from Rose's face.",
+  "sim": 0.99
  },
  {
   "sec": 5,
@@ -575,9 +575,9 @@
   "quien": "ROSA",
   "texto": "It's a hundred and twenty in here. I'm not joking. I need a break every hour or I'm going down.",
   "wav": "lineas/s05_l03.wav",
-  "dur": 6.556,
-  "oido": "It's one hundred and twenty in here. I'm not joking. I need a break every hour or I'm going down.",
-  "sim": 0.98
+  "dur": 5.4,
+  "oido": "It is one hundred and twenty in here. I am not joking. I need a break every hour or I am going down.",
+  "sim": 0.95
  },
  {
   "sec": 5,
@@ -585,8 +585,8 @@
   "quien": "NARRADOR",
   "texto": "And nobody wants to stand in a line on hot asphalt for tacos.",
   "wav": "lineas/s05_l04.wav",
-  "dur": 3.56,
-  "oido": "Nobody wants to stand in a line on hot asphalt for tacos.",
+  "dur": 3.13,
+  "oido": "And nobody wants to stand in the line on hot asphalt for tacos.",
   "sim": 0.97
  },
  {
@@ -595,8 +595,8 @@
   "quien": "NARRADOR",
   "texto": "Your crowd drops from fifty-six a day to forty-five. Twenty percent. That's about what real Austin trucks reported in the heat.",
   "wav": "lineas/s05_l05.wav",
-  "dur": 7.856,
-  "oido": "your crowd drops from fifty six a day to forty five twenty percent That's about what real Austin trucks reported in the heat",
+  "dur": 7.806,
+  "oido": "your crowd drops from fifty-six a day to forty-five twenty percent That's about what real Austin trucks reported in the heat.",
   "sim": 1.0
  },
  {
@@ -605,9 +605,9 @@
   "quien": "NARRADOR",
   "texto": "Then, the one Saturday with a real line,",
   "wav": "lineas/s05_l06.wav",
-  "dur": 2.764,
-  "oido": "then one Saturday with a real line",
-  "sim": 0.94
+  "dur": 2.341,
+  "oido": "then the one Saturday with a real line.",
+  "sim": 1.0
  },
  {
   "sec": 5,
@@ -615,7 +615,7 @@
   "quien": "NARRADOR",
   "texto": "the rooftop AC dies.",
   "wav": "lineas/s05_l07.wav",
-  "dur": 1.489,
+  "dur": 1.44,
   "oido": "The rooftop AC dies.",
   "sim": 1.0
  },
@@ -625,9 +625,9 @@
   "quien": "NARRADOR",
   "texto": "You can't cook in a hundred and thirty degrees. You close the window.",
   "wav": "lineas/s05_l08.wav",
-  "dur": 3.677,
-  "oido": "You can't cook in one hundred and thirty degrees. You closed the window.",
-  "sim": 0.96
+  "dur": 3.29,
+  "oido": "You can't cook in a hundred and thirty degrees. He closed the window.",
+  "sim": 0.95
  },
  {
   "sec": 5,
@@ -635,9 +635,9 @@
   "quien": "NARRADOR",
   "texto": "The repair is seven hundred dollars. You're closed for two days. And all summer, the generator burns two hundred dollars more a month keeping the AC alive.",
   "wav": "lineas/s05_l09.wav",
-  "dur": 9.23,
-  "oido": "Your repair is seven hundred dollars. were closed for two days. and all summer the generator burns two hundred dollars more a month keeping the a c l r",
-  "sim": 0.94
+  "dur": 8.25,
+  "oido": "The repair is seven hundred dollars. your clothes for two days. In all summer, the generator burns $200 more a month keeping the AC alive.",
+  "sim": 0.89
  },
  {
   "sec": 5,
@@ -645,9 +645,9 @@
   "quien": "NARRADOR",
   "texto": "For the first time, a month ends in the red. July: minus two hundred fifty-six dollars.",
   "wav": "lineas/s05_l10.wav",
-  "dur": 6.641,
-  "oido": "for the first time a madman's in the red. July minus two hundred fifty six dollars",
-  "sim": 0.93
+  "dur": 5.558,
+  "oido": "for the first time a month ends in the red. July minus two hundred fifty-six dollars",
+  "sim": 1.0
  },
  {
   "sec": 5,
@@ -655,8 +655,8 @@
   "quien": "NARRADOR",
   "texto": "August: forty-two customers a day. Plus six hundred forty-seven.",
   "wav": "lineas/s05_l11.wav",
-  "dur": 4.929,
-  "oido": "August forty-two customers a day plus six hundred forty-seven",
+  "dur": 4.431,
+  "oido": "August forty-two customers a day plus six hundred forty seven",
   "sim": 1.0
  },
  {
@@ -665,9 +665,9 @@
   "quien": "NARRADOR",
   "texto": "Compared with a normal month, two months of heat cost you six thousand five hundred eleven dollars.",
   "wav": "lineas/s05_l12.wav",
-  "dur": 5.312,
-  "oido": "Compare with the normal month, two months of heat cost you six thousand five hundred eleven dollars.",
-  "sim": 0.97
+  "dur": 4.964,
+  "oido": "compare it with a normal month two months of heat cost you six thousand five hundred eleven dollars",
+  "sim": 0.98
  },
  {
   "sec": 6,
@@ -675,8 +675,8 @@
   "quien": "NARRADOR",
   "texto": "September. The heat breaks. Fifty-two customers a day.",
   "wav": "lineas/s06_l00.wav",
-  "dur": 3.838,
-  "oido": "September the heat breaks fifty-two customers a day.",
+  "dur": 4.561,
+  "oido": "September The heat breaks. fifty-two customers a day",
   "sim": 1.0
  },
  {
@@ -685,9 +685,9 @@
   "quien": "NARRADOR",
   "texto": "You make two thousand seven hundred six. Your account says twenty-nine thousand six hundred eight.",
   "wav": "lineas/s06_l01.wav",
-  "dur": 6.584,
-  "oido": "you make two thousand seven hundred six your account says twenty-nine thousand six hundred eight",
-  "sim": 1.0
+  "dur": 5.66,
+  "oido": "He make two thousand seven hundred six. Your count is twenty-nine thousand six hundred eight.",
+  "sim": 0.94
  },
  {
   "sec": 6,
@@ -695,9 +695,9 @@
   "quien": "NARRADOR",
   "texto": "That night, you add up the first year the way you should have done it in January.",
   "wav": "lineas/s06_l02.wav",
-  "dur": 4.818,
-  "oido": "zero zero zero zero You add up the first year. the way you should have done it in January",
-  "sim": 0.84
+  "dur": 3.703,
+  "oido": "That night You add up the first year the way you should have done it in January.",
+  "sim": 1.0
  },
  {
   "sec": 6,
@@ -705,8 +705,8 @@
   "quien": "NARRADOR",
   "texto": "Not the truck. Everything around the truck.",
   "wav": "lineas/s06_l03.wav",
-  "dur": 2.905,
-  "oido": "not the truck everything around the truck.",
+  "dur": 2.702,
+  "oido": "not the truck everything around the truck",
   "sim": 1.0
  },
  {
@@ -715,8 +715,8 @@
   "quien": "NARRADOR",
   "texto": "Your spot: twelve thousand a year. The commissary: twelve thousand.",
   "wav": "lineas/s06_l04.wav",
-  "dur": 4.919,
-  "oido": "your spot twelve thousand a year The commissary twelve thousand",
+  "dur": 4.061,
+  "oido": "Your spot twelve thousand a year the commissary twelve thousand",
   "sim": 1.0
  },
  {
@@ -725,9 +725,9 @@
   "quien": "NARRADOR",
   "texto": "Fuel, propane and the generator: eight thousand eight hundred. Insurance: four thousand eight hundred. Maintenance and the AC: four thousand three hundred.",
   "wav": "lineas/s06_l05.wav",
-  "dur": 11.538,
-  "oido": "fuel propane and the generator eight thousand eight hundred insurance four thousand eight hundred maintenance N. A. C. 4,300",
-  "sim": 0.86
+  "dur": 9.208,
+  "oido": "fuel propane in the generator 8,800 insurance four thousand eight hundred maintenance and the AC four thousand three hundred",
+  "sim": 0.87
  },
  {
   "sec": 6,
@@ -735,9 +735,9 @@
   "quien": "NARRADOR",
   "texto": "Card fees, event cuts, permits, the wrap and the fire system.",
   "wav": "lineas/s06_l06.wav",
-  "dur": 4.143,
-  "oido": "card fees event cuts permits the rap and the fire system.",
-  "sim": 0.99
+  "dur": 3.953,
+  "oido": "card fees, event cuts, permits, The wrap and the fire system",
+  "sim": 1.0
  },
  {
   "sec": 6,
@@ -745,8 +745,8 @@
   "quien": "NARRADOR",
   "texto": "Sixty-three thousand five hundred thirty-nine dollars. In one year. Eighteen thousand more than the truck itself.",
   "wav": "lineas/s06_l07.wav",
-  "dur": 7.269,
-  "oido": "sixty three thousand three hundred thirty nine dollars in one year eighteen thousand more than the truck itself",
+  "dur": 7.16,
+  "oido": "sixty-three thousand five hundred thirty-nine dollars in one year eighteen thousand more than the truck itself",
   "sim": 1.0
  },
  {
@@ -755,9 +755,9 @@
   "quien": "NARRADOR",
   "texto": "If you'd bought a new truck for a hundred thousand, every one of these bills would still be here. The shiny truck doesn't make the commissary cheaper.",
   "wav": "lineas/s06_l08.wav",
-  "dur": 8.007,
-  "oido": "If you bought a new truck for one hundred thousand every one of these bills would still be here The shiny truck doesn't make the commissary cheaper.",
-  "sim": 0.98
+  "dur": 6.951,
+  "oido": "If you bought a new truck for one hundred thousand, every one of these bills would still be here The Shining truck doesn't make the commissary cheaper.",
+  "sim": 0.97
  },
  {
   "sec": 6,
@@ -765,8 +765,8 @@
   "quien": "NARRADOR",
   "texto": "The truck doesn't decide if you make money. Thirty-seven customers a day does.",
   "wav": "lineas/s06_l09.wav",
-  "dur": 4.611,
-  "oido": "the truck doesn't decide if you make money thirty seven customers a day does",
+  "dur": 4.372,
+  "oido": "The truck doesn't decide if you make money. thirty-seven customers a day does",
   "sim": 1.0
  },
  {
@@ -775,9 +775,9 @@
   "quien": "NARRADOR",
   "texto": "And that's before food. Before Rosa. Before you.",
   "wav": "lineas/s06_l10.wav",
-  "dur": 3.831,
-  "oido": "And that's before food. before rosa before you",
-  "sim": 1.0
+  "dur": 2.976,
+  "oido": "and that's before food four rolls of before you",
+  "sim": 0.89
  },
  {
   "sec": 6,
@@ -785,9 +785,9 @@
   "quien": "NARRADOR",
   "texto": "The truck you pay for once. Everything that keeps it legal, parked, fueled and full, you pay for every month.",
   "wav": "lineas/s06_l11.wav",
-  "dur": 6.846,
-  "oido": "the truck you pay for once. Everything that keeps it legal, part fjord and four you pay for every month.",
-  "sim": 0.93
+  "dur": 7.129,
+  "oido": "The truck you pay for once. everything that keeps it legal zero zero field and form You pay for every month.",
+  "sim": 0.9
  },
  {
   "sec": 7,
@@ -795,8 +795,8 @@
   "quien": "NARRADOR",
   "texto": "Grant comes back in September. This time it's the big one.",
   "wav": "lineas/s07_l00.wav",
-  "dur": 3.526,
-  "oido": "Grant comes back in September. This time it's the big one.",
+  "dur": 2.901,
+  "oido": "Grant comes back in September. This time, it's the big one.",
   "sim": 1.0
  },
  {
@@ -805,7 +805,7 @@
   "quien": "GRANT",
   "texto": "Music festival, two weekends in October. A hundred thousand people. I take twenty percent of your gross. That's the deal for everyone.",
   "wav": "lineas/s07_l01.wav",
-  "dur": 7.278,
+  "dur": 7.116,
   "oido": "music festival two weekends in October one hundred thousand people I take twenty percent of your gross that's the deal for everyone",
   "sim": 0.98
  },
@@ -815,8 +815,8 @@
   "quien": "NARRADOR",
   "texto": "In this story, you work six festival days and serve three hundred sixty orders a day.",
   "wav": "lineas/s07_l02.wav",
-  "dur": 4.501,
-  "oido": "In this story you work six festival days and serve three hundred sixty orders a day.",
+  "dur": 4.397,
+  "oido": "In this story, you work six festival days and serve three hundred sixty orders a day.",
   "sim": 1.0
  },
  {
@@ -825,8 +825,8 @@
   "quien": "NARRADOR",
   "texto": "Twenty-eight thousand eighty dollars in sales. The biggest number your truck will ever see.",
   "wav": "lineas/s07_l03.wav",
-  "dur": 5.45,
-  "oido": "twenty-eight thousand eighty dollars in sales. The biggest number your truck will ever see.",
+  "dur": 5.37,
+  "oido": "twenty-eight thousand eighty dollars in sales The biggest number your truck will ever see",
   "sim": 1.0
  },
  {
@@ -835,9 +835,9 @@
   "quien": "NARRADOR",
   "texto": "Grant takes five thousand six hundred sixteen. Off the top, before you pay for a single tortilla.",
   "wav": "lineas/s07_l04.wav",
-  "dur": 5.443,
-  "oido": "Grant takes five thousand six hundred sixteen. off the top ",
-  "sim": 0.76
+  "dur": 6.216,
+  "oido": "three Grand takes 5,616. off the top before you pay for a single tortilla",
+  "sim": 0.95
  },
  {
   "sec": 7,
@@ -845,9 +845,9 @@
   "quien": "NARRADOR",
   "texto": "On a thirteen-dollar order, he takes two sixty. Your eight forty-five becomes five eighty-five.",
   "wav": "lineas/s07_l05.wav",
-  "dur": 5.722,
-  "oido": "on a thirteen dollar order he takes two dollars and sixty cents your eight forty five becomes five eighty five",
-  "sim": 0.91
+  "dur": 5.443,
+  "oido": "on a thirteen dollar order he takes two sixty. your eight forty five becomes five eighty five",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -855,9 +855,9 @@
   "quien": "NARRADOR",
   "texto": "You need two extra helpers for those days: two thousand seven hundred ninety. And four weekend days away from your spot cost you about two thousand twenty-eight more.",
   "wav": "lineas/s07_l06.wav",
-  "dur": 8.04,
-  "oido": "You need two extra helpers for those days. two thousand seven hundred ninety and four weekend days away from your spot cost you about two thousand twenty-eight more.",
-  "sim": 1.0
+  "dur": 8.705,
+  "oido": "We need two extra helpers for those days. two thousand seven hundred ninety and four weekend days away from your spot cost you about two thousand twenty-eight more.",
+  "sim": 0.98
  },
  {
   "sec": 7,
@@ -865,8 +865,8 @@
   "quien": "NARRADOR",
   "texto": "The festival still leaves you nine thousand eight hundred forty-two. It's the best week of your year.",
   "wav": "lineas/s07_l07.wav",
-  "dur": 5.31,
-  "oido": "the festival still leaves you nine thousand eight hundred forty-two dollars. It's the best week of your year",
+  "dur": 4.807,
+  "oido": "The festival still leaves you nine thousand eight hundred forty two. It's the best week of the year.",
   "sim": 0.96
  },
  {
@@ -875,9 +875,9 @@
   "quien": "NARRADOR",
   "texto": "October ends at twelve thousand and seven dollars. Your best month ever.",
   "wav": "lineas/s07_l08.wav",
-  "dur": 4.814,
-  "oido": "October ends at twelve thousand and seven dollars. your best month ever zero zero zero zero",
-  "sim": 0.88
+  "dur": 3.936,
+  "oido": "October ends at twelve thousand and seven dollars. Your best month ever.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -885,7 +885,7 @@
   "quien": "NARRADOR",
   "texto": "And Grant made more on your truck than your fire system cost, without touching a grill.",
   "wav": "lineas/s07_l09.wav",
-  "dur": 4.286,
+  "dur": 4.555,
   "oido": "And Grant made more on your truck than your fire system cost. without touching a grill",
   "sim": 1.0
  },
@@ -895,8 +895,8 @@
   "quien": "NARRADOR",
   "texto": "Then the season ends. November: three thousand eight hundred twenty-one. December, with the holidays and the rain: one thousand nine hundred sixty-two.",
   "wav": "lineas/s07_l10.wav",
-  "dur": 8.136,
-  "oido": "Then the season ends. November three thousand eight hundred twenty one December, with the holidays and the rain one thousand nine hundred sixty-two",
+  "dur": 8.71,
+  "oido": "Then the season ends. November three thousand eight hundred twenty-one December with the holidays and the rain one thousand nine hundred sixty-two",
   "sim": 1.0
  },
  {
@@ -905,9 +905,9 @@
   "quien": "NARRADOR",
   "texto": "Austin winters are mild. But mild doesn't fill a line.",
   "wav": "lineas/s07_l11.wav",
-  "dur": 2.72,
-  "oido": "Austin winters are mild. mile doesn't feel alive",
-  "sim": 0.87
+  "dur": 3.151,
+  "oido": "Austin winters are mild. but mile doesn't fill a line.",
+  "sim": 0.98
  },
  {
   "sec": 7,
@@ -915,8 +915,8 @@
   "quien": "NARRADOR",
   "texto": "January: forty customers a day. Four hundred seventy-five dollars, for a whole month of work.",
   "wav": "lineas/s07_l12.wav",
-  "dur": 5.666,
-  "oido": "January forty customers a day four hundred seventy-five dollars for a whole month of work",
+  "dur": 5.685,
+  "oido": "January forty customers a day four hundred seventy five dollars for a whole month of work",
   "sim": 1.0
  },
  {
@@ -925,9 +925,9 @@
   "quien": "NARRADOR",
   "texto": "February: two thousand three hundred thirty-four.",
   "wav": "lineas/s07_l13.wav",
-  "dur": 2.776,
-  "oido": "zero zero February two thousand three hundred thirty four",
-  "sim": 0.9
+  "dur": 2.509,
+  "oido": "February 2,334",
+  "sim": 0.3
  },
  {
   "sec": 7,
@@ -935,9 +935,9 @@
   "quien": "NARRADOR",
   "texto": "Every night, you still drive to the commissary. Every month, the thousand dollars still leaves.",
   "wav": "lineas/s07_l14.wav",
-  "dur": 4.184,
-  "oido": "every night you still drive to the commissariat zero zero colon zero zero $1,000 still leaves.",
-  "sim": 0.75
+  "dur": 4.952,
+  "oido": "every night you still drive to the commissary every month a thousand dollars Stellies",
+  "sim": 0.93
  },
  {
   "sec": 8,
@@ -945,9 +945,9 @@
   "quien": "NARRADOR",
   "texto": "In March, Grant shows up one more time. He's not here to book you.",
   "wav": "lineas/s08_l00.wav",
-  "dur": 4.035,
-  "oido": "in March credentials up one more time he is not here to book you. zero zero",
-  "sim": 0.81
+  "dur": 3.413,
+  "oido": "in March Grand show is up one more time. He is not here to book you.",
+  "sim": 0.95
  },
  {
   "sec": 8,
@@ -955,8 +955,8 @@
   "quien": "GRANT",
   "texto": "I need one more truck for spring. Yours, with the wrap. Forty thousand. Cash.",
   "wav": "lineas/s08_l01.wav",
-  "dur": 4.852,
-  "oido": "I need one more truck for spring, yours with the wrap, forty thousand cash.",
+  "dur": 4.612,
+  "oido": "I need one more truck for spring, yours with the wrap. forty thousand cash.",
   "sim": 1.0
  },
  {
@@ -965,8 +965,8 @@
   "quien": "NARRADOR",
   "texto": "You paid forty-five. After a year of heat, festivals and nightly trips, the truck lost five thousand dollars of value.",
   "wav": "lineas/s08_l02.wav",
-  "dur": 5.637,
-  "oido": "You paid forty-five. after a year of heat festivals and nightly trips the truck lost five thousand dollars of value",
+  "dur": 6.604,
+  "oido": "You paid forty-five. after a year of heat festivals and nightly trips The truck lost five thousand dollars of value.",
   "sim": 1.0
  },
  {
@@ -975,8 +975,8 @@
   "quien": "NARRADOR",
   "texto": "The truck was never the expensive part.",
   "wav": "lineas/s08_l03.wav",
-  "dur": 1.845,
-  "oido": "the truck was never the expensive part.",
+  "dur": 1.39,
+  "oido": "The truck was never the expensive part.",
   "sim": 1.0
  },
  {
@@ -985,8 +985,8 @@
   "quien": "NARRADOR",
   "texto": "Do the math. You have fifty thousand two hundred seven in the bank. Take his forty thousand and you walk away with ninety thousand two hundred seven.",
   "wav": "lineas/s08_l04.wav",
-  "dur": 8.468,
-  "oido": "two to the math You have fifty thousand, two hundred seven in the bank. take his forty thousand and you walk away with ninety thousand two hundred seven",
+  "dur": 6.94,
+  "oido": "do the math You have fifty thousand two hundred seven in the bank. tickets forty thousand and you walk away with ninety thousand two hundred seven",
   "sim": 0.98
  },
  {
@@ -995,7 +995,7 @@
   "quien": "NARRADOR",
   "texto": "That's fifteen thousand two hundred seven more than you started with.",
   "wav": "lineas/s08_l05.wav",
-  "dur": 2.755,
+  "dur": 2.766,
   "oido": "That's fifteen thousand two hundred seven more than you started with.",
   "sim": 1.0
  },
@@ -1005,9 +1005,9 @@
   "quien": "NARRADOR",
   "texto": "But you think about the festival line. About Rosa. About the regulars who know your order.",
   "wav": "lineas/s08_l06.wav",
-  "dur": 3.968,
-  "oido": "You think about the festival line. about Rosa. about the regulators who know your order.",
-  "sim": 0.97
+  "dur": 4.399,
+  "oido": "You think about the festival line barbosa about the regulars who know your order.",
+  "sim": 0.93
  },
  {
   "sec": 8,
@@ -1015,9 +1015,9 @@
   "quien": "NARRADOR",
   "texto": "You say no.",
   "wav": "lineas/s08_l07.wav",
-  "dur": 0.475,
-  "oido": "zero zero",
-  "sim": 0.32
+  "dur": 0.569,
+  "oido": "You say no.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -1025,7 +1025,7 @@
   "quien": "NARRADOR",
   "texto": "March: four thousand five hundred sixty-four. Spring is back.",
   "wav": "lineas/s08_l08.wav",
-  "dur": 2.905,
+  "dur": 3.8,
   "oido": "March four thousand five hundred sixty-four Spring is back.",
   "sim": 1.0
  },
@@ -1035,7 +1035,7 @@
   "quien": "NARRADOR",
   "texto": "One year. Fifteen thousand seven hundred seventy orders. Two hundred five thousand and ten dollars in sales.",
   "wav": "lineas/s09_l00.wav",
-  "dur": 5.511,
+  "dur": 6.193,
   "oido": "one year fifteen thousand seven hundred seventy orders two hundred five thousand and ten dollars in sales",
   "sim": 1.0
  },
@@ -1045,9 +1045,9 @@
   "quien": "NARRADOR",
   "texto": "Then take out the food, Rosa, the spot, the commissary, the fuel, the cuts, the card fees and a dead air conditioner.",
   "wav": "lineas/s09_l01.wav",
-  "dur": 7.942,
-  "oido": "Then take out the food. rosa spark the commissary fuel the cuts the cart fees and a dead air conditioner",
-  "sim": 0.93
+  "dur": 6.792,
+  "oido": "Then take out the food. rosa Spot the commissary, the fuel, the cuts the card fees and a dead air conditioner.",
+  "sim": 0.98
  },
  {
   "sec": 9,
@@ -1055,9 +1055,9 @@
   "quien": "NARRADOR",
   "texto": "The truck made thirty-nine thousand eight hundred seventy-one dollars.",
   "wav": "lineas/s09_l02.wav",
-  "dur": 3.692,
-  "oido": "the truck made thirty-nine thousand eight hundred seventy-one dollars",
-  "sim": 1.0
+  "dur": 2.854,
+  "oido": "The truck made $39,871.",
+  "sim": 0.34
  },
  {
   "sec": 9,
@@ -1065,9 +1065,9 @@
   "quien": "NARRADOR",
   "texto": "That's nineteen cents of every dollar. Industry guides say a typical truck keeps six to nine, after paying everyone. You kept nineteen because you never paid yourself.",
   "wav": "lineas/s09_l03.wav",
-  "dur": 7.944,
-  "oido": "that's nineteen cents of every dollar Industry guides say a typical truck keeps six to nine after paying everyone You keptin because you never paid yourself.",
-  "sim": 0.98
+  "dur": 8.691,
+  "oido": "That's nineteen cents of every dollar. industry guides say a typical truck keeps six to nine after paying everyone You kept nineteen because you never paid yourself.",
+  "sim": 1.0
  },
  {
   "sec": 9,
@@ -1075,8 +1075,8 @@
   "quien": "NARRADOR",
   "texto": "You still haven't earned back the sixty thousand one hundred you spent to open. You're twenty thousand two hundred twenty-nine dollars short.",
   "wav": "lineas/s09_l04.wav",
-  "dur": 5.618,
-  "oido": "You still haven't earned back the sixty thousand one hundred you spent to open. twenty thousand two hundred twenty-nine dollars short",
+  "dur": 5.86,
+  "oido": "You still haven't earned back the sixty thousand one hundred you spent to open. twenty thousand two hundred twenty nine dollars short",
   "sim": 0.98
  },
  {
@@ -1085,9 +1085,9 @@
   "quien": "NARRADOR",
   "texto": "And you worked sixty hours a week, including those nights at the commissary. That's twelve dollars and seventy-eight cents an hour. Rosa makes eighteen.",
   "wav": "lineas/s09_l05.wav",
-  "dur": 7.359,
-  "oido": "zero zero He worked sixty hours a week. including those knights of the commissary. that's twelve dollars and seventy-eight cents an hour Rosa makes eighteen.",
-  "sim": 0.93
+  "dur": 7.019,
+  "oido": "And you work sixty hours a week, including those nights at the commissary. twelve dollars and seventy-eight cents an hour Rossa MX eighteen",
+  "sim": 0.95
  },
  {
   "sec": 9,
@@ -1095,9 +1095,9 @@
   "quien": "NARRADOR",
   "texto": "You bought a truck so you could drive anywhere. You spent the year driving between the same two places.",
   "wav": "lineas/s09_l06.wav",
-  "dur": 5.39,
-  "oido": "You bought You spent a year driving between the same two places.",
-  "sim": 1.0
+  "dur": 4.308,
+  "oido": "You bought a truck so you could drive anywhere. You spent a year driving between the same two places.",
+  "sim": 0.98
  },
  {
   "sec": 10,
@@ -1105,9 +1105,9 @@
   "quien": "NARRADOR",
   "texto": "It's April again. You open the window. The line is back.",
   "wav": "lineas/s10_l00.wav",
-  "dur": 3.072,
-  "oido": "It's April again. You open the window? The line is busy.",
-  "sim": 0.94
+  "dur": 3.553,
+  "oido": "It's April again. You open the window. The line is back.",
+  "sim": 1.0
  },
  {
   "sec": 10,
@@ -1115,9 +1115,9 @@
   "quien": "NARRADOR",
   "texto": "And this time, you know the truck was the cheap part.",
   "wav": "lineas/s10_l01.wav",
-  "dur": 2.257,
-  "oido": "one zero zero You know the truck was the cheap part.",
-  "sim": 0.78
+  "dur": 1.827,
+  "oido": "And this time, you know the truck was the cheap part.",
+  "sim": 1.0
  },
  {
   "sec": 10,
@@ -1125,9 +1125,9 @@
   "quien": "NARRADOR",
   "texto": "So, Grant's offer. Forty thousand dollars, cash, for the truck. Would you have sold? One for yes, two for no. Tell me in the comments.",
   "wav": "lineas/s10_l02.wav",
-  "dur": 6.784,
-  "oido": "zero grand sofa forty thousand dollars cash for the truck Would you have sold one for yes, two for no. Tell me in the comments.",
-  "sim": 0.95
+  "dur": 8.342,
+  "oido": "zero zero zero zero Grand Sofer forty thousand dollars cash for the truck How do you pronounce that? One for yes. two for now Tell me in the comments.",
+  "sim": 0.81
  },
  {
   "sec": 10,
@@ -1135,8 +1135,8 @@
   "quien": "NARRADOR",
   "texto": "Next time, you open a laundromat, the business everyone calls passive income, and find out what passive really means.",
   "wav": "lineas/s10_l03.wav",
-  "dur": 6.214,
-  "oido": "Next time, you'll open a laundromat. the business everyone calls passive income and find out what passive really means.",
-  "sim": 0.99
+  "dur": 5.917,
+  "oido": "Next time, you open a laundromat. the business everyone calls passive income and find out what passive really means.",
+  "sim": 1.0
  }
 ]
