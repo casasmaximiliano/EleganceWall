@@ -29,6 +29,7 @@ import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, gua
 import unicodedata  # noqa: E402
 import escena3d as E3  # noqa: E402  (objetos renderizados dentro del escenario, con su luz y su sombra)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
+import trabajos as TJ  # noqa: E402  (trabajos con las manos: amasar, recortar, pintar... y el objeto que cambia)
 from eps_1_5 import EPS_A  # noqa: E402
 from eps_6_9 import EPS_B  # noqa: E402
 from eps_10_13 import EPS_C  # noqa: E402
@@ -269,6 +270,42 @@ def prop_img(name, h=None, w=None):
         _PROPS[(name, None, None)] = base
     _PROPS[key] = out
     return out
+
+
+_ETAPAS = {}
+
+
+def prop_img_etapas(name, etapas, h):
+    """Etapa de un objeto que cambia (trabajos.py): todas las etapas se recortan con la MISMA caja (la unión de sus
+    contornos en el lienzo de Blender, renderizadas con la misma cámara), así el objeto no salta de tamaño ni de
+    lugar al pasar de una etapa a la otra; h = alto en px de esa caja."""
+    key = tuple(etapas)
+    if key not in _ETAPAS:
+        from PIL import ImageEnhance
+        ims, box = {}, None
+        for sp in etapas:
+            pth = os.path.join(OBJ3D_DIR or "", sp + ".png")
+            if not os.path.exists(pth):
+                continue
+            im = Image.open(pth).convert("RGBA")
+            a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)
+            im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
+            im.putalpha(a)
+            bb = a.point(lambda v: 255 if v > 40 else 0).getbbox()
+            if bb:
+                box = bb if box is None else (min(box[0], bb[0]), min(box[1], bb[1]), max(box[2], bb[2]), max(box[3], bb[3]))
+            ims[sp] = im
+        _ETAPAS[key] = {sp: outline(im.crop(box), px=5) for sp, im in ims.items()} if box else {}
+    base = _ETAPAS[key].get(name)
+    if base is None:
+        return prop_img(name, h=h)
+    k2 = (key, name, int(h))
+    if k2 not in _ETAPAS:
+        if len(_ETAPAS) > 300:
+            _ETAPAS.clear()
+            return prop_img_etapas(name, etapas, h)
+        _ETAPAS[k2] = base.resize((max(1, int(base.width * h / base.height)), int(h)), Image.LANCZOS)
+    return _ETAPAS[k2]
 
 
 GUEST3D_DIR = os.environ.get("BOMBOLIN_GUESTS3D")
@@ -1846,6 +1883,37 @@ class Painter:
                     return u, v, "lugar"
         return None
 
+    def _obj_box(self, it, sp=None):
+        """(u centro, y de arriba, ancho, alto, z) de un objeto del piso en la capa (None si no se ve)."""
+        W, H = self.W, self.H
+        sp = sp or it.get("sp")
+        if self.mcur is not None:
+            V, ox = self.mcur["V"], self.mcur["ox"]
+            fx, fy, hw = self._ground_world(it)
+            zb = self.mcur["esc"].terreno(fx, fy) + it.get("_zb", 0.0)
+            u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
+            if z < 0.6:
+                return None
+            h = hw * V.ppu(z, W, H)
+        else:
+            h = it.get("size", 0.15) * H
+            u, v, z = it.get("x", 0.5) * W + self.world_dx(it), self._base_y() - 0.025 * H, None
+        e = prop_img(sp, h=max(8, int(h))) if sp and has_prop(dict(it, sp=sp)) else None
+        w = e.width if e is not None else h
+        return float(u), float(v - h * 0.92), float(w), float(h), z
+
+    def _trab_tool_pt(self, spec, obj, tt):
+        """Dónde está la herramienta del trabajo ahora (x, y) en la capa, o el objeto si el trabajo no tiene."""
+        evs = self._evs_de(self._si)
+        w = TJ.ventana(spec, evs)
+        b = self._obj_box(obj)
+        if w is None or b is None:
+            return None
+        ta, tb = w
+        prog = min(1.0, max(0.0, (tt - ta) / max(0.3, tb - ta)))
+        x, y, _ = TJ.punto_herramienta(spec["que"], b[:4], max(0.0, tt - ta), prog)
+        return x, y
+
     def acc_pose(self, who, px, hy, hh, pl, con_brazos):
         """Pose de las acciones de who (None si no hace ninguna). px = x en la capa, hy = y de su cabeza, hh = alto."""
         est = self.acc_estados(who, self.now)
@@ -1874,6 +1942,16 @@ class Painter:
                 else:  # detrás del otro: casi en su mismo lugar (lo tapa el de adelante)
                     tdx[id(it)] = d * 0.85
                     detras[id(it)] = it.get("hacia")
+        for e in est:  # trabajos con herramienta: la mano va donde está la herramienta (no al centro del objeto)
+            it = e["it"]
+            if it.get("_trab") is not None:
+                tp = self._trab_tool_pt(it["_trab"], it["_obj"], self.now)
+                if tp is not None:
+                    puntos[id(it)] = (tp[0], tp[1], "lugar")
+                    if abs(tp[0] - px) > 2:
+                        dirx[id(it)] = max(-1.0, min(1.0, (tp[0] - px) / (0.15 * W)))
+                    mira[id(it)] = (max(-1.0, min(1.0, (tp[0] - px) / (0.2 * W))),
+                                    max(-1.0, min(1.0, (tp[1] - hy) / (0.2 * H))))
         m = AC.pose(est, dict(hh=hh, tt=self.now, dirx=dirx, tdx=tdx, mira=mira, detras=detras,
                               con_brazos=con_brazos))
         m["puntos"] = puntos
@@ -2253,6 +2331,31 @@ class Painter:
         u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return  # detrás de la cámara en esta vista
+        trab = it.get("_trab")
+        if trab is not None:  # trabajo con las manos: la etapa de ahora, aplastada en cada golpe (trabajos.py)
+            sp_, sx_, sy_, rot_, pop_ = TJ.estado_obj(trab, self._evs_de(self._si), tt)
+            sz = max(8, int(hw * V.ppu(z, W, H)))
+            e = (prop_img_etapas(sp_, trab["etapas"], sz) if sp_ and len(trab["etapas"]) > 1
+                 else prop_img(sp_ or it["sp"], h=sz))
+            e = e.resize((max(1, int(e.width * sx_)), max(1, int(e.height * sy_))), Image.LANCZOS)
+            if rot_:
+                e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
+            eps = MW.EPS_OCL + 0.6 * e.width / max(1e-6, V.ppu(z, W, H))
+            shd = soft_shadow(int(e.width * 0.50), 0.6)
+            self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+            self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z), eps=eps)
+            if pop_ > 0:  # nubecita del cambio de etapa (tapa el cambio: nunca de golpe)
+                pf = Image.new("RGBA", (int(e.width * 1.8) + 4, int(e.height * 1.4) + 4), (0, 0, 0, 0))
+                dpf = ImageDraw.Draw(pf)
+                for j in range(7):
+                    a_ = j * 2 * math.pi / 7
+                    rr = e.width * (0.16 + 0.25 * (1 - pop_))
+                    cx_ = pf.width / 2 + math.cos(a_) * e.width * (0.35 + 0.3 * (1 - pop_))
+                    cy_ = pf.height / 2 + math.sin(a_) * e.height * (0.25 + 0.2 * (1 - pop_))
+                    dpf.ellipse([cx_ - rr, cy_ - rr, cx_ + rr, cy_ + rr], fill=(255, 255, 255, int(200 * pop_)))
+                self._put(layer, pf, (int(u - pf.width / 2), int(v - e.height * 0.5 - pf.height / 2)), float(z) - 0.05,
+                          eps=eps)
+            return
         if has_prop(it) and not it.get("plano"):  # render dentro del escenario (escena3d.py), si ya está hecho
             dd = E3.dibujables(self, V, ox, it["sp"], fx, fy, zb, hw, it.get("giro", 0.0))
             if dd:
@@ -2393,6 +2496,53 @@ class Painter:
                     self._put(layer, e, (int(px + dx * ww - e.width / 2), max(0, int(y))), zw)
                 else:
                     layer.alpha_composite(e, (int(px + dx * ww - e.width / 2), max(0, int(y))))
+            elif m in ("herramienta", "particulas"):  # trabajos con las manos (trabajos.py)
+                if fase == "antes":
+                    continue
+                spec, obj = it["_trab"], it["_obj"]
+                evs = self._evs_de(getattr(self, "_si", -1))
+                w_ = TJ.ventana(spec, evs)
+                b_ = self._obj_box(obj, TJ.estado_obj(spec, evs, tt)[0])
+                if w_ is None or b_ is None:
+                    continue
+                ta, tb = w_
+                u_, top_, ow_, oh_, zo_ = b_
+                if m == "herramienta":
+                    if not (ta <= tt <= tb + 0.25):
+                        continue
+                    prog = min(1.0, max(0.0, (tt - ta) / max(0.3, tb - ta)))
+                    x_, y_, rot_ = TJ.punto_herramienta(spec["que"], (u_, top_, ow_, oh_), tt - ta, prog)
+                    fw = dict(rodillo=0.95, mezclar=0.45, cortar=0.5, recortar=0.45, pintar=0.45, escribir=0.4,
+                              pegar=0.35, brillantina=0.35).get(spec["que"], 0.4)
+                    e = prop_img(it["sp"], w=max(12, int(fw * max(ow_, 0.6 * oh_))))
+                    if rot_:
+                        e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
+                    xy_ = (int(x_ - e.width / 2), int(y_ - e.height / 2))
+                    if zo_ is not None:
+                        self._put(layer, e, xy_, float(zo_) - 0.08)
+                    else:
+                        layer.alpha_composite(e, (max(0, xy_[0]), max(0, xy_[1])))
+                else:
+                    f_ = TJ.RITMO[spec["que"]][0]
+                    t0s = [ta + (n_ + 0.4) / f_ for n_ in range(int((tb - ta) * f_) + 1) if ta + (n_ + 0.4) / f_ <= tb]
+                    if spec["que"] in ("pintar", "pegar", "brillantina") and ta <= tt <= tb + 1.5:
+                        prog = min(1.0, max(0.0, (tt - ta) / max(0.3, tb - ta)))
+                        ox_, oy_, _ = TJ.punto_herramienta(spec["que"], (u_, top_, ow_, oh_), min(tt, tb) - ta, prog)
+                        org = (ox_, oy_ + 0.1 * oh_)
+                    else:
+                        org = (u_, top_ + 0.3 * oh_)
+                    if it.get("desde"):  # las gotas caen desde más arriba (la lluvia de colores de Lula)
+                        org = (org[0], org[1] - it["desde"] * oh_)
+                    pl_ = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+                    TJ.Particulas.dibujar(pl_, it["tipo"], org, oh_, t0s, tt, color=it.get("color"),
+                                          seed=zlib.crc32(str(spec["frm"]).encode() + it["tipo"].encode()))
+                    bb_ = pl_.getbbox()
+                    if bb_:
+                        crop_ = pl_.crop(bb_)
+                        if zo_ is not None:
+                            self._put(layer, crop_, (bb_[0], bb_[1]), float(zo_) - 0.1)
+                        else:
+                            layer.alpha_composite(crop_, (bb_[0], bb_[1]))
             elif m == "vuela":  # objeto que cruza la pantalla por un camino (la figurita que se lleva el viento)
                 if fase == "antes":
                     continue

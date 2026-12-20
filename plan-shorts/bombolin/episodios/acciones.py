@@ -66,6 +66,12 @@ TIPOS = {
     "aplaudir": (None, 0.1, 0.2),
     "balancearse": (None, 0.3, 0.4),
 }
+# trabajos con las manos (20/12, trabajos.py): se sostienen mientras dura la ventana, al ritmo de su golpe
+for _q in ("amasar", "rodillo", "cortar", "recortar", "morder", "pintar", "pegar", "brillantina", "mezclar", "escribir",
+           "frotar", "colgar", "atar"):
+    TIPOS[_q] = (None, 0.25, 0.3)
+TRABAJOS = ("amasar", "rodillo", "cortar", "recortar", "morder", "pintar", "pegar", "brillantina", "mezclar",
+            "escribir", "frotar", "colgar", "atar")
 # brazos de Bombolín (grados; 0 = colgando, 90 = de costado, 120 = arriba; más de 140 se meten detrás del cuerpo)
 ARRIBA = 120.0
 
@@ -319,6 +325,51 @@ def pose(estados, ctx):
             else:
                 m["rot"] += 7.0 * math.sin(math.pi * t / beat) * k
                 m["dx"] += 0.02 * hh * math.sin(math.pi * t / beat) * k
+        elif q in TRABAJOS:
+            import trabajos as TJ
+            p_, _ = TJ.pulso(q, t)
+            s_ = math.sin(2 * math.pi * TJ.RITMO[q][0] * t)
+            cb = ctx.get("con_brazos")
+            # se inclina hacia el objeto y mira lo que hace (no a la cámara)
+            m["rot"] += -5.0 * side * k
+            m["dx"] += 0.03 * hh * side * k
+            tgt = ctx.get("mira", {}).get(key)
+            if tgt:
+                mirar(tgt[0], max(0.3, tgt[1]), 0.9 * k)
+            m["head"] += 7.0 * k
+            m["quieto"] = max(m["quieto"], 0.6 * k)
+            if q in ("amasar", "cortar", "pegar"):  # aprieta con las dos manos (o con la panza) y el cuerpo baja
+                brazos(70.0 - 35.0 * p_, 70.0 - 35.0 * p_, k)
+                m["sy"] *= 1 - (0.05 if cb else 0.12) * p_ * k
+                m["sx"] *= 1 + (0.03 if cb else 0.08) * p_ * k
+                m["dy"] -= (0.0 if cb else 0.03) * hh * p_ * k
+            elif q == "rodillo":  # las dos manos adelante y el cuerpo va y viene con el rodillo
+                brazos(62.0, 62.0, k)
+                m["dx"] += 0.025 * hh * s_ * k
+                m["rot"] += 2.5 * s_ * k
+            elif q in ("recortar", "pintar", "escribir", "brillantina", "mezclar"):
+                a_ = 58.0 + 12.0 * s_
+                brazos(a_ if side < 0 else 25.0, a_ if side > 0 else 25.0, k)
+                if not cb:  # sin brazos: la colita, el ala o el cuerpo hacen el trazo
+                    m["rot"] += 6.0 * s_ * k
+                    m["dx"] += 0.02 * hh * s_ * k
+                    m["dy"] += 0.02 * hh * abs(s_) * k
+            elif q == "morder":  # Toto recorta mordiendo: ñam, ñam (la boca se abre y cierra)
+                m["boca"] = 1 if p_ > 0.4 else 0
+                m["sy"] *= 1 + 0.05 * p_ * k
+                m["dy"] -= 0.02 * hh * p_ * k
+            elif q == "frotar":  # se frota las manos (lavarse)
+                a_ = 45.0 + 12.0 * s_
+                brazos(a_, 90.0 - a_, k)
+                m["dx"] += 0.006 * hh * s_ * k
+            elif q == "atar":
+                brazos(55.0 + 20.0 * s_, 55.0 - 20.0 * s_, k)
+            elif q == "colgar":  # se estira hacia arriba con el adorno
+                brazos(ARRIBA * (1 if side < 0 else 0.3), ARRIBA * (1 if side > 0 else 0.3), k)
+                m["sy"] *= 1 + 0.08 * k
+                m["dy"] += 0.04 * hh * k
+            if it.get("_trab") is not None and q not in ("amasar", "frotar", "atar", "colgar", "morder") and cb:
+                m["apunta"] = (key, k)  # el brazo de Bombolín / Abu agarra la herramienta (va donde va ella)
         elif q == "mirar_camara":
             mirar(0.0, 0.0, 1.0 * k)
             m["head"] *= 1 - k

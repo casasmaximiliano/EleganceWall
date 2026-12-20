@@ -51,6 +51,26 @@ REGLAS = [
     (_W + r"(corro|corre|corren|corremos|corrió|corrí|corriendo)" + _E, "?", {"correr"}, "corre"),
     (_W + r"(camino|camina|caminan|caminamos|caminó|caminé|caminando)" + _E, "?", {"caminar", "correr"},
      "camina"),
+    # trabajos con las manos (20/12, trabajos.py): lo que se hace sobre un objeto se tiene que VER
+    (_W + r"(amaso|amasa|amasan|amasamos|amasando|amasó|amasé)" + _E, "?", {"amasar"}, "amasa"),
+    (_W + r"(estiro la masa|estira la masa|ruedo el rodillo|paso el rodillo|pasa el rodillo|con el rodillo)" + _E,
+     "?", {"rodillo"}, "estira con el rodillo"),
+    (_W + r"(recorto|recorta|recortan|recortamos|recortando|recortó|recorté|corto|corta|cortamos|cortando|tris,? tras)"
+     + _E, "?", {"recortar", "cortar", "morder"}, "recorta"),
+    (_W + r"(muerdo|muerde|mordiendo|ñam,? ñam)" + _E, "?", {"morder"}, "muerde"),
+    (_W + r"(pinto|pinta|pintan|pintamos|pintando|pintó|pinté)" + _E, "?", {"pintar"}, "pinta"),
+    (_W + r"(pego|pega|pegan|pegamos|pegando|pegó|pegué)" + _E, "?", {"pegar"}, "pega"),
+    (_W + r"(echo brillantina|echa brillantina|brillantina por todos lados)" + _E, "?", {"brillantina"},
+     "echa brillantina"),
+    (_W + r"(mezclo|mezcla|mezclan|mezclamos|mezclando|revuelvo|revuelve|revolvemos|revolviendo)" + _E, "?",
+     {"mezclar"}, "mezcla"),
+    (_W + r"(escribo|escribe|escriben|escribimos|escribiendo)" + _E, "?", {"escribir"}, "escribe"),
+    (_W + r"(me lavo|se lava|nos lavamos|lavándo(me|se|nos)|me froto|se frota|frotamos)" + _E, "?", {"frotar"},
+     "se lava / se frota"),
+    (_W + r"(lo cuelgo|la cuelgo|lo colgamos|la colgamos|lo cuelga|la cuelga|cuelgo el|cuelgo la)" + _E, "?",
+     {"colgar"}, "cuelga un adorno"),
+    (_W + r"(ato|ata|atamos|atando|amarro|amarra|envuelvo|envuelve|envolvemos|envolviendo)" + _E, "?",
+     {"atar"}, "ata / envuelve"),
 ]
 _RE = [(re.compile(rx, re.I), per, ok, txt) for rx, per, ok, txt in REGLAS]
 PRIMERA = re.compile(_W + r"(me|yo|nos|nosotros|estoy|estamos)" + _E, re.I)

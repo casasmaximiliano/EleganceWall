@@ -1100,6 +1100,9 @@ def light_string(p1, p2, sag, n, cols, r=0.07):
         nomix(sph(p, (r, r, r * 1.35), mat(f"bulb{c}", c, 0.3, emis=4.0), seg=12))
 
 
+XMAS_SIN_ESTRELLA = False  # día 24: el árbol del pueblo sin la estrella de la punta (la pone Zumbi al final)
+
+
 def xmas_tree(x, y, s=1.0):
     G = mat("xtree", (40, 150, 85), 0.75)
     cyl((x, y, 0.35 * s), 0.3 * s, 0.7 * s, mat("trunk", (140, 95, 55)))
@@ -1133,7 +1136,10 @@ def xmas_tree(x, y, s=1.0):
             c = BC[k % 5]
             sph(p, (0.17 * s,) * 3, mat(f"bauble{c}", c, 0.15, emis=0.6), seg=16)
     # estrella dorada arriba
-    star((x, y - 0.1, 5.15 * s), 0.6 * s, mat("tstar", (255, 215, 70), 0.3, emis=3.0), 0.18 * s)
+    if not XMAS_SIN_ESTRELLA:
+        star((x, y - 0.1, 5.15 * s), 0.6 * s, mat("tstar", (255, 215, 70), 0.3, emis=3.0), 0.18 * s)
+    else:  # la punta sola, con un brillito (ahí va la estrella de Toto)
+        sph((x, y, 4.95 * s), (0.12 * s,) * 3, mat("tstartip", (255, 240, 200), 0.3, emis=1.5), seg=12)
     point((x, y - 1.2, 5.1 * s), 150, (255, 220, 120), 0.5, shadow=False)
     point((x, y - 2.0, 2.4 * s), 260, (255, 200, 140), 1.0, shadow=False)
 

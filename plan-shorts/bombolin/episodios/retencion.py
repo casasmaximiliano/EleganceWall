@@ -42,7 +42,8 @@ MUSICA = {11: dict(base="cuna", accion="cuna_accion"), 12: dict(base="juego", ac
           19: dict(base="navidad", accion="navidad_accion"),
           20: dict(base="navidad", accion="navidad_accion"), 21: dict(base="navidad", accion="navidad_accion"),
           22: dict(base="navidad", accion="navidad_accion"),
-          23: dict(base="navidad", accion="navidad_accion")}
+          23: dict(base="navidad", accion="navidad_accion"),
+          24: dict(base="navidad", accion="navidad_accion")}
 MODOS = ("sfx", "mision", "musica", "luz")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
 
 DB_LIBRE = -16.0   # música sin voz encima, respecto del nivel de la voz

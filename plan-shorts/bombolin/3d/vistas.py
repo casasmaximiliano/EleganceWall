@@ -1071,6 +1071,17 @@ TEMAS["pueblo_navidad"] = dict(
              "arbol": (-3.4, 2.4), "regalos": (-4.6, 2.6), "muneco": (5.6, 5.8), "farol": (7.4, 5.4),
              "camino": (0.0, 6.0), "fondo": (0.0, 7.6), "junto_baston": (-1.8, 3.4), "plaza": (1.2, 3.8)},
 )
+# ---- Día 24 (20/12): la plaza del pueblo con el árbol SIN estrella (se llama «pueblo_sinestrella» y no
+# «pueblo_navidad_…» para que mundo.temas_disponibles no mezcle sus vistas con las del pueblo de siempre) ----
+def _pueblo_sin():
+    S.XMAS_SIN_ESTRELLA = True
+    try:
+        return S.xmas(False), pueblo_extra()
+    finally:
+        S.XMAS_SIN_ESTRELLA = False
+
+
+TEMAS["pueblo_sinestrella"] = dict(TEMAS["pueblo_navidad"], build=_pueblo_sin)
 # ---- Día 22 (16/12): la cocina navideña de Abu Tortu (3d/cocina.py) ----
 import cocina as _cocina  # noqa: E402
 TEMAS["cocina_navidad"] = _cocina.TEMA

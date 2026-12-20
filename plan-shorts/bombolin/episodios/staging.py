@@ -423,3 +423,9 @@ from eps_23_nuevo import STAGE23 as _S23  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 23]:
     del STAGE[_k]
 STAGE.update({(23, i): v for i, v in _S23.items()})
+
+# Día 24 (21/12): «¡La estrella de Toto quedó chueca!» (eps_24_nuevo.py) — primer episodio con trabajos con las manos
+from eps_24_nuevo import STAGE24 as _S24  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 24]:
+    del STAGE[_k]
+STAGE.update({(24, i): v for i, v in _S24.items()})

@@ -308,3 +308,19 @@ EPS_C.append(dict(
     sum_en="It's Christmas Eve and Santa needs all his reindeer! But Ramito has never flown and he is scared. Can his friends help him in time?",
     thumb=dict(em="🦌", t1_es="¡A VOLAR!", t1_en="LET'S FLY!", t2_es="¿PODRÁ?", t2_en="CAN HE?", chars=["PIPO", "TOTO"]),
     shorts=[], s=S23))
+
+from eps_24_nuevo import S24  # noqa: E402
+
+EPS_C.append(dict(
+    n=24, slug="la-estrella-de-toto-quedo-chueca", tes="¡La estrella de Toto quedó chueca!",
+    ten="Toto's Star Is Crooked!",
+    sticker="⭐", ces="¿Irá en la punta del árbol?", cen="Will it go on top of the tree?",
+    les="lo que hago con cariño es único: no tiene que ser perfecto ni igual al de los demás",
+    len="what I make with love is unique: it doesn't have to be perfect or the same as everyone else's",
+    dato_es="La costumbre de poner una estrella en la punta del árbol recuerda a la estrella que, según la historia de la Navidad, guio a los Reyes Magos.",
+    dato_en="The star on top of the Christmas tree recalls the star that, in the Christmas story, guided the Three Wise Men.",
+    fuente="",
+    sum_es="¡Es Nochebuena! Cada amigo hace una estrella para la punta del árbol del pueblo. Pero la de Toto queda chueca, mordida y llena de brillantina… ¿Irá en la punta del árbol?",
+    sum_en="It's Christmas Eve! Each friend makes a star for the town tree. But Toto's star is crooked, bitten and full of glitter… Will it go on top?",
+    thumb=dict(em="⭐", t1_es="¡CHUECA!", t1_en="CROOKED!", t2_es="¿IRÁ ARRIBA?", t2_en="ON TOP?", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S24))

@@ -28,6 +28,9 @@ EFECTOS = {  # nombre: (descripción para la API, duración en s)
     "crash": ("Cartoon ceramic vase falling and breaking into a few pieces, funny clinky crash, kids animation, not scary, no music", 1.2),
     "pegote": ("Cartoon sticky gooey squelch, funny stretchy glue sound, kids animation, clean, no music", 0.8),
     "tada": ("Cheerful cartoon ta-da fanfare, short brass and glockenspiel, kids show reveal, happy", 1.4),
+    # día 24 (manualidades)
+    "tijera": ("Small kids safety scissors cutting paper, two quick snip snip sounds, close, clean, no music", 0.9),
+    "nam": ("Cartoon munching chomp chomp, a funny little monster biting cardboard, two bites, kids animation, no music", 1.0),
 }
 
 
