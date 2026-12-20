@@ -18,8 +18,8 @@ function ocultos(hud, {t0, t1, ts = [], revela = [], y = 120}) {
       c.style.opacity = Math.min(u * 3, 1) * (1 - e.o); c.style.transform = `translateY(${(1 - u) * -60}px) scale(${.6 + .4 * u + .12 * pulse(t - tc - .3, .35)})`;
       if (rv) { const on = t >= r.t; qq.style.display = on ? 'none' : ''; rv.style.display = on ? '' : 'none'; if (on) rv.style.transform = `scale(${1 + .25 * pulse(t - r.t, .4)})` } } });
 }
-function fuentes(hud, {t0, t1, text}) {
-  const p = div('', hud.root, `position:absolute;left:50%;bottom:110px;font:800 44px HudText;color:${COL.tinta};background:${COL.oro};border-radius:999px;padding:16px 40px;box-shadow:0 10px 0 rgba(0,0,0,.25);white-space:nowrap;`);
+function fuentes(hud, {t0, t1, text, bottom = 110}) {   // bottom: px desde abajo (por defecto 110; 170 la deja arriba de los subtítulos)
+  const p = div('', hud.root, `position:absolute;left:50%;bottom:${bottom}px;font:800 44px HudText;color:${COL.tinta};background:${COL.oro};border-radius:999px;padding:16px 40px;box-shadow:0 10px 0 rgba(0,0,0,.25);white-space:nowrap;`);
   p.textContent = text ? (text[hud.lang] || text.en) : (hud.lang === 'es' ? 'Cada número es real · Fuentes ↓' : 'Every number is real · Sources ↓');
   hud.add(t => { const e = env(t, t0, t1, .45, .35); p.style.display = e.on ? 'block' : 'none'; const u = E.outBack(e.i);
     p.style.opacity = Math.min(1, e.i * 3) * (1 - e.o); p.style.transform = `translateX(-50%) translateY(${(1 - u) * 80}px)` });

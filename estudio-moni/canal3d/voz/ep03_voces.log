@@ -1,0 +1,9 @@
+0 narrador    27 líneas  449 palabras →  158.1 s (170 ppm) gemini-3.8-flash-tts 29s
+1 narrador    21 líneas  302 palabras →  104.0 s (174 ppm) gemini-3.8-flash-tts 23s
+2 narrador    19 líneas  316 palabras →  119.7 s (158 ppm) gemini-3.8-flash-tts 28s
+3 narrador    11 líneas  219 palabras →   82.1 s (160 ppm) gemini-3.8-flash-tts 19s
+4 narrador    18 líneas  352 palabras →  126.5 s (167 ppm) gemini-3.8-flash-tts 27s
+  falló gemini-3.8-flash-tts 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,'
+5 personajes   5 líneas   75 palabras →   27.0 s (166 ppm) gemini-3.1-flash-tts-preview 16s
+  falló gemini-3.8-flash-tts 400 b'{\n  "error": {\n    "code": 400,\n    "message": "Multi-speaker generation requests must specify speech_metadata.speaker for each text part in the contents.",\n   '
+6 personajes   2 líneas   42 palabras →   14.1 s (178 ppm) gemini-3.1-flash-tts-preview 6s

@@ -13,11 +13,15 @@ CM = N.caja_mes
 def usd(v, dec=False): return ('−' if v < 0 else '') + '$' + (f'{abs(v):,.2f}' if dec else f'{abs(round(v)):,}')
 def sub(en, es): return {"en": en, "es": es}
 def mes(en, es, v, **kw): return {"c": "etiqueta", "mode": "lower", "name": {"en": en, "es": es}, "icon": "calendar", "color": AZ, "sub": v, "at": {"x": 1330, "y": 40}, "hasta": "fin", **kw}
-def quien(en, es, icon, hasta="fin"): return {"c": "etiqueta", "mode": "lower", "name": {"en": en, "es": es}, "icon": icon, "en": 0, "hasta": hasta, "at": {"x": 90, "y": 830}}
+def quien(en, es, icon, hasta="fin", y=830): return {"c": "etiqueta", "mode": "lower", "name": {"en": en, "es": es}, "icon": icon, "en": 0, "hasta": hasta, "at": {"x": 90, "y": y}}
+Y_LAB_SUB = 690   # zócalo cuando hay subtítulo (y = 930) en pantalla: con 830 lo tapaba (QA v2, toma 153)
 def pos(k, w):
     r = LIN[k]; i = r['texto'].lower().find(w.lower())
     if i < 0: raise SystemExit(f'{k}: no encuentro «{w}»')
     return r['dur'] * i / len(r['texto'])
+def tarde(k, e, mas=.85):
+    """QA v2: montos que entraban ~0,7–1,06 s antes de la voz. 'palabra' no admite 'mas' en episodio.py; 'en' sí"""
+    e = dict(e); w = e.pop("palabra"); return {**e, "en": round(pos(k, w) / LIN[k]['dur'], 3), "mas": mas}
 def ev(k, w, en=0):
     """segundos desde el inicio de la toma (que corta en la fracción en de la línea) hasta la palabra w"""
     ini = LIN[k]['dur'] * en - (.12 if not en else 0)
@@ -38,9 +42,9 @@ OCU = [{"n": 1, "t": 0, "icon": "store"}, {"n": 2, "t": 0, "icon": "sun"}]   # #
 L = {}
 # ===== 7 · HIDDEN COST #3: THE CUT
 L["s07_l00"] = {"toma": {"k": "e2c_grant", "p": {"vista": "llega"}}, "sub": sub("September: Grant is back.", "Septiembre: vuelve Grant."),
-               "hud": [quien("GRANT · EVENT ORGANIZER", "GRANT · ORGANIZADOR DE EVENTOS", "party", hasta=3.2)]}
+               "hud": [quien("GRANT · EVENT ORGANIZER", "GRANT · ORGANIZADOR DE EVENTOS", "party", hasta=3.2, y=Y_LAB_SUB)]}
 L["s07_l01"] = {"toma": [{"k": "e2c_grant", "p": {"vista": "habla"}, "en": 0}, {"k": "e2c_grant", "p": {"vista": "pulsera", "ev": .3}, "en": .78}],
-               "hud": [quien("GRANT", "GRANT", "party", hasta="fin"),
+               "hud": [quien("GRANT", "GRANT", "party", hasta=round(LIN["s07_l01"]['dur'] - .3, 2)),   # sale antes del subtítulo de s07_l02
                        {"c": "callout", "palabra": "twenty percent", "hasta": "fin", "at": {"x": 960, "y": 560}, "dx": 300, "dy": -260, "icon": "percent", "text": sub("20% of your gross", "20% de tus ventas"), "color": NARANJA}],
                "sfx": [{"s": "ding", "palabra": "twenty percent", "gan": -10}]}
 L["s07_l02"] = {"toma": [{"k": "e2c_festival", "p": {"vista": "aerea"}, "en": 0}, {"k": "e2c_festival", "p": {"vista": "fila"}, "en": .48}],
@@ -82,14 +86,14 @@ L["s07_l09"] = {"toma": [{"k": "e2c_carpa", "p": {"vista": "ancho"}, "en": 0}, {
 lin12 = [gan[k] for k in MESES]
 L["s07_l10"] = {"toma": [{"k": "e2c_festival", "p": {"vista": "desarme"}, "en": 0}, {"k": "e2c_parque", "p": {"est": "nov"}, "en": .3}, {"k": "e2c_parque", "p": {"est": "dic"}, "en": .58}],
                "caja": [{"v": CM['Nov'], "palabra": "three thousand eight"}, {"v": CM['Dec'], "palabra": "one thousand nine"}],
-               "hud": [{"c": "linea", "en": 0, "hasta": "linea:s07_l11", "data": lin12[:8], "start": 4, "letters": True, "icon": "up", "total": False, "w": 900, "h": 520, "y": 480, "x": 760},
-                       mes("NOVEMBER", "NOVIEMBRE", gan['Nov'], palabra="November", hasta=3.0, color=ORO, icon="leaf"), mes("DECEMBER", "DICIEMBRE", gan['Dec'], palabra="December", icon="rain")],
+               "hud": [{"c": "linea", "en": 0, "hasta": "linea:s07_l11", "data": lin12[:9], "start": 4, "letters": True, "icon": "up", "total": False, "w": 900, "h": 520, "y": 480, "x": 760},
+                       mes("NOVEMBER", "NOVIEMBRE", gan['Nov'], palabra="November", hasta=round(pos("s07_l10", "December") - pos("s07_l10", "November") - .45, 2), color=ORO, icon="leaf"), mes("DECEMBER", "DICIEMBRE", gan['Dec'], palabra="December", icon="rain")],
                "sfx": [{"s": "whoosh", "en": 0, "gan": -12}, {"s": "ding", "palabra": "three thousand eight", "gan": -12}, {"s": "ding", "palabra": "one thousand nine", "gan": -12}]}
 L["s07_l11"] = {"toma": {"k": "e2c_parque", "p": {"est": "ene"}}, "sfx": [{"s": "whoosh", "en": .1, "gan": -16}]}
 L["s07_l12"] = {"toma": [{"k": "e2c_parque", "p": {"est": "ene", "vista": "parabrisas"}, "en": 0}, {"k": "e2c_tu_ventana", "p": {"expr": "cansada", "est": "ene"}, "en": .42}],
                "sub": sub("January: 40 customers a day", "Enero: 40 clientes por día"),
-               "caja": [{"v": CM['Jan'], "palabra": "Four hundred"}], "hud": [mes("JANUARY", "ENERO", gan['Jan'], palabra="Four hundred", icon="cold")],
-               "sfx": [{"s": "ding", "palabra": "Four hundred", "gan": -12}]}
+               "caja": [tarde("s07_l12", {"v": CM['Jan'], "palabra": "Four hundred"})], "hud": [tarde("s07_l12", mes("JANUARY", "ENERO", gan['Jan'], palabra="Four hundred", icon="cold"))],
+               "sfx": [tarde("s07_l12", {"s": "ding", "palabra": "Four hundred", "gan": -12})]}
 L["s07_l13"] = {"toma": {"k": "e2c_parque", "p": {"est": "feb"}}, "caja": [{"v": CM['Feb'], "palabra": "two thousand"}],
                "hud": [mes("FEBRUARY", "FEBRERO", gan['Feb'], palabra="two thousand", icon="cold")], "sfx": [{"s": "ka_ching", "palabra": "two thousand", "gan": -11}]}
 L["s07_l14"] = {"toma": [{"k": "e2c_commissary", "p": {"vista": "llega"}, "en": 0}, {"k": "e2c_commissary", "p": {"vista": "manguera"}, "en": .45}],
@@ -107,7 +111,7 @@ L["s08_l01"] = {"toma": {"k": "e2c_grant", "p": {"vista": "habla", "mes": "mar"}
 L["s08_l02"] = {"toma": [{"k": "e2c_camion_valor", "p": {"vista": "precio", "ev": 99}, "en": 0}, {"k": "e2c_camion_valor", "p": {"vista": "gira"}, "en": .3},
                          {"k": "e2c_camion_valor", "p": {"vista": "precio", "ev": ev("s08_l02", "five thousand", .6)}, "en": .6}],
                "hud": [{"c": "callout", "palabra": "forty-five", "hasta": "fin", "at": {"x": 1180, "y": 520}, "dx": -300, "dy": -280, "icon": "truck", "text": sub(f"Paid {usd(N.camion)}", f"Pagaste {usd(N.camion)}"), "color": VERDE},
-                       {"c": "callout", "palabra": "five thousand", "hasta": "fin", "at": {"x": 1300, "y": 600}, "dx": 220, "dy": -120, "icon": "down", "text": f"{usd(N.oferta)} ({usd(-N.perdida_camion)})", "color": ROJO}],
+                       {"c": "callout", "palabra": "five thousand", "hasta": "fin", "at": {"x": 1300, "y": 600}, "dx": -240, "dy": 150, "icon": "down", "text": f"{usd(N.oferta)} ({usd(-N.perdida_camion)})", "color": ROJO}],
                "sfx": [{"s": "drain", "palabra": "five thousand", "gan": -13}]}
 L["s08_l03"] = {"toma": {"k": "e2c_camion_valor", "p": {"vista": "pila"}}, "sub": sub("The truck was never the expensive part.", "El camión nunca fue la parte cara."),
                "sfx": [{"s": "golpe_grave", "en": .1, "gan": -10}]}
@@ -147,8 +151,9 @@ rec = [("income", "sales", pl['Sales'], {"en": .02}),
        ("repair", {"en": "Insurance, repairs & other", "es": "Seguro, arreglos y otros"}, pl['Insurance'] + pl['Maintenance & repairs'] + pl['Software, phone & other'], {"palabra": "a dead air"})]
 assert sum(x[2] for x in rec) == N.anual
 L["s09_l01"] = {"toma": [{"k": "e2c_pyl", "p": {"vista": "alta"}, "en": 0}, {"k": "e2c_commissary", "p": {"vista": "llega"}, "en": .38}, {"k": "e2c_aire", "en": .78}],
-               "hud": [{"c": "recibo", "id": "pyl", "en": 0, "hasta": "linea:s09_l03", "icon": "receipt", "no": "0365", "max": 9, "width": 660, "title": {"en": "YEAR ONE", "es": "AÑO UNO"},
-                        "states": [{"linea": "s09_l01", "en": 0, "mode": "big", "x": 1440, "y": 60}]}]
+               "hud": [{"c": "recibo", "id": "pyl", "en": 0, "hasta": "linea:s09_l03", "icon": "receipt", "no": "0365", "max": 9, "width": 760, "title": {"en": "YEAR ONE", "es": "AÑO UNO"},
+                        # QA v2: 760 de ancho para que entren −$8,800 / −$11,500; s .8 para que no baje a los subtítulos; en s09_l02 se achica arriba a la derecha
+                        "states": [{"linea": "s09_l01", "en": 0, "mode": "big", "x": 1460, "y": 40, "s": .8}, {"linea": "s09_l02", "en": 0, "mode": "small", "s": .5, "y": 30}]}]
                       + [dict({"c": "recibo_linea", "id": "pyl", "icon": i, "label": l, "amount": a}, **w) for i, l, a, w in rec],
                "sfx": [{"s": "impresora", "en": .02, "gan": -10}, {"s": "impresora", "palabra": "the spot", "gan": -12}, {"s": "impresora", "palabra": "the cuts", "gan": -12}]}
 L["s09_l02"] = {"toma": {"k": "e2c_cuenta", "p": {"vista": "laptop"}}, "sub": sub(f"Year-one profit: {usd(N.anual)}", f"Ganancia del primer año: {usd(N.anual)}"),
@@ -156,9 +161,9 @@ L["s09_l02"] = {"toma": {"k": "e2c_cuenta", "p": {"vista": "laptop"}}, "sub": su
 L["s09_l03"] = {"toma": [{"k": "e2c_dolar", "p": {"vista": "centavos", "ev": ev("s09_l03", "nineteen cents") + .3}, "en": 0}, {"k": "e2c_dolar", "p": {"vista": "industria", "ev": .4}, "en": .4},
                          {"k": "e2c_tu_ventana", "p": {"expr": "cansada", "est": "noche"}, "en": .72}],
                "sub": sub("You kept 19¢ because your pay was $0.", "Te quedaron 19¢ porque tu sueldo fue $0."),
-               "hud": [{"c": "callout", "palabra": "nineteen cents", "hasta": "linea:s09_l04", "at": {"x": 960, "y": 330}, "dx": -300, "dy": -150, "icon": "coins", "text": sub(f"{N.centavos_por_dolar}¢ of every $1", f"{N.centavos_por_dolar}¢ de cada $1"), "color": VERDE},
+               "hud": [{"c": "callout", "palabra": "nineteen cents", "hasta": "linea:s09_l04", "at": {"x": 960, "y": 330}, "dx": -300, "dy": -60, "icon": "coins", "text": sub(f"{N.centavos_por_dolar}¢ of every $1", f"{N.centavos_por_dolar}¢ de cada $1"), "color": VERDE},
                        {"c": "callout", "palabra": "six to nine", "hasta": "linea:s09_l04", "at": {"x": 1100, "y": 420}, "dx": 280, "dy": -180, "icon": "business", "text": sub("Industry: 6–9¢", "Industria: 6–9¢"), "color": ORO},
-                       {"c": "fuentes", "palabra": "Industry guides", "hasta": 3.5, "text": {"en": "Source: Toast · average food truck margin 6–9%", "es": "Fuente: Toast · margen promedio de un food truck 6–9%"}}],
+                       {"c": "fuentes", "palabra": "Industry guides", "hasta": 3.5, "bottom": 170, "text": {"en": "Source: Toast · average food truck margin 6–9%", "es": "Fuente: Toast · margen promedio de un food truck 6–9%"}}],
                "sfx": [{"s": "monedas", "palabra": "nineteen cents", "gan": -11}]}
 L["s09_l04"] = {"toma": [{"k": "e2c_parque", "p": {"est": "noche", "vista": "solo"}, "en": 0}, {"k": "e2c_camion_valor", "p": {"vista": "pila"}, "en": .55}],
                "sub": sub(f"Opening cost {usd(N.gasto_apertura)} · still {usd(-N.resultado_vs_inversion)} short", f"Abrir costó {usd(N.gasto_apertura)} · faltan {usd(-N.resultado_vs_inversion)}"),

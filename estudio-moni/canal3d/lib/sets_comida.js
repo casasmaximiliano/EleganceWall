@@ -165,7 +165,7 @@ export function plancha(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?
   const r = rnd(o.seed ?? 3); for (let i = 0; i < (o.carnes ?? 6); i++) { const x = -w / 2 + .18 + (i % 4) * (w - .3) / 3, z = -.15 + Math.floor(i / 4) * .26; K.cy(.085, .03, '#6b3a26', x, .905, z, {...p, r: .9}); if (i % 2) K.bx(.15, .01, .15, P.manteca, x, .925, z, {...p, ry: .4}) }
   return g }
 export function freidora(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {ry: o.ry, parent: o.parent}), p = {parent: g}; const cr = {...p, m: .75, r: .3};
-  K.rb(.6, .9, .65, P.acero, 0, .45, 0, cr); K.rb(.5, .04, .5, '#c98d2a', 0, .88, 0, {...p, r: .2, e: '#7a4a10', ei: .2});
+  K.rb(.6, .9, .65, P.acero, 0, .45, 0, cr); K.rb(.5, .04, .5, '#c98d2a', 0, .885, 0, {...p, r: .2, e: '#7a4a10', ei: .2});
   for (const x of [-.12, .12]) { K.rb(.2, .12, .3, P.grisOsc, x, .97, .05, {...p, m: .5}); K.rb(.03, .03, .25, P.tinta, x, 1.05, .3, p); for (let k = 0; k < 5; k++) K.rb(.02, .04, .2, P.manteca, x - .06 + k * .03, 1.04, .05, {...p, rz: k * .3}) } return g }
 export function campana(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {parent: o.parent}), p = {parent: g}; const w = o.w ?? 2.4, cr = {...p, m: .75, r: .3};
   K.rb(w, .5, .9, P.acero, 0, 0, 0, cr); K.rb(w * .3, 1, .4, P.acero, 0, .7, -.2, cr); K.bx(w - .2, .02, .7, '#5b6475', 0, -.26, 0, {...p, m: .6}); return g }
@@ -247,8 +247,8 @@ export function foodTruck(K, o = {}) {
   const cb = K.grupo(L / 2 + .75, 0, 0, {parent: g}); K.rb(1.5, 1.4, D - .1, c, 0, y0 + .75, 0, {parent: cb, rad: .15}); K.rb(1.2, 1, D - .2, c, -.15, y0 + 1.85, 0, {parent: cb, rad: .2});
   K.bx(.02, .7, D - .5, K.mat('#9fd3f5', {r: .1, m: .2, e: '#bfe6ff', ei: .2}), .46, y0 + 1.85, 0, {parent: cb}); K.bx(.8, .55, .02, K.mat('#9fd3f5', {r: .1, e: '#bfe6ff', ei: .2}), -.15, y0 + 1.9, D / 2 - .09, {parent: cb});
   K.rb(.2, .25, D - .2, P.acero, .77, y0 + .45, 0, {parent: cb, m: .6}); for (const z of [-.8, .8]) K.sp(.1, P.manteca, .76, y0 + .9, z, {parent: cb, e: '#fff1b0', ei: .6});
-  // ruedas
-  for (const [x, z] of [[-1.6, 1], [-1.6, -1], [1.3, 1], [1.3, -1], [3.25, 1], [3.25, -1]]) { K.cy(.42, .3, P.tinta, x, .42, z, {...p, rx: Math.PI / 2, r: .9}); K.cy(.2, .32, P.acero, x, .42, z, {...p, rx: Math.PI / 2, m: .6}) }
+  // ruedas (z = ±1.03: la cara exterior queda en ±1.18 y no es coplanar con la carrocería, D/2 = 1.15 → sin z-fighting)
+  for (const [x, z] of [[-1.6, 1.03], [-1.6, -1.03], [1.3, 1.03], [1.3, -1.03], [3.25, 1.03], [3.25, -1.03]]) { K.cy(.42, .3, P.tinta, x, .42, z, {...p, rx: Math.PI / 2, r: .9}); K.cy(.2, .32, P.acero, x, .42, z, {...p, rx: Math.PI / 2, m: .6}) }
   // interior: plancha, heladera, estantes con frascos y luz
   const inn = K.grupo(vx, y0 + .25, -.2, {parent: g}); K.rb(3, .85, .6, P.acero, 0, .425, -.5, {parent: inn, m: .7, r: .3}); K.rb(1, .03, .5, '#2b2d33', -.6, .86, -.5, {parent: inn});
   for (let i = 0; i < 4; i++) K.cy(.022, .26, '#c8553d', -.9 + i * .16, .89, -.5, {parent: inn, rz: Math.PI / 2});

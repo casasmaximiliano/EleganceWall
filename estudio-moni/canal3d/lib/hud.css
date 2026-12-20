@@ -34,8 +34,8 @@
 .hud .rc-rule2 { height: 10px; border-top: 4px solid var(--tinta); border-bottom: 4px solid var(--tinta); margin: 12px 0 12px; }
 .hud .rc-line { overflow: hidden; height: 0; }
 .hud .rc-row { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 10px; margin: 0 -10px; border-radius: 14px; }
-.hud .rc-lab { font-weight: 800; font-size: 28px; color: var(--gris); white-space: nowrap; }
-.hud .rc-amt { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 44px; letter-spacing: -.02em; white-space: pre; }
+.hud .rc-lab { font-weight: 800; font-size: 28px; color: var(--gris); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }   /* si no entra, se recorta la etiqueta, nunca el monto */
+.hud .rc-amt { flex-shrink: 0; margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 44px; letter-spacing: -.02em; white-space: pre; }
 .hud .rc-ghost { color: transparent; }
 .hud .rc-total { display: flex; align-items: center; justify-content: space-between; height: 84px; transform-origin: 100% 50%; }
 .hud .rc-tl { font-weight: 900; font-size: 34px; letter-spacing: .14em; }

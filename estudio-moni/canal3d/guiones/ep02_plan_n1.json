@@ -1124,7 +1124,8 @@
      "icon": "supplies",
      "label": "supplies",
      "amount": -2800,
-     "palabra": "twenty-eight hundred"
+     "en": 0.593,
+     "mas": 0.85
     },
     {
      "c": "recibo_linea",
@@ -1135,7 +1136,8 @@
       "es": "Commissary"
      },
      "amount": -2000,
-     "palabra": "two thousand up front"
+     "en": 0.698,
+     "mas": 0.85
     }
    ],
    "caja": [
@@ -1149,11 +1151,13 @@
     },
     {
      "v": 16900,
-     "palabra": "twenty-eight hundred"
+     "en": 0.593,
+     "mas": 0.85
     },
     {
      "v": 14900,
-     "palabra": "two thousand up front"
+     "en": 0.698,
+     "mas": 0.85
     }
    ],
    "sfx": [
@@ -1169,23 +1173,27 @@
     },
     {
      "s": "impresora",
-     "palabra": "twenty-eight hundred",
-     "gan": -9
+     "gan": -9,
+     "en": 0.593,
+     "mas": 0.85
     },
     {
      "s": "drain",
-     "palabra": "twenty-eight hundred",
-     "gan": -13
+     "gan": -13,
+     "en": 0.593,
+     "mas": 0.85
     },
     {
      "s": "impresora",
-     "palabra": "two thousand up front",
-     "gan": -9
+     "gan": -9,
+     "en": 0.698,
+     "mas": 0.85
     },
     {
      "s": "drain",
-     "palabra": "two thousand up front",
-     "gan": -13
+     "gan": -13,
+     "en": 0.698,
+     "mas": 0.85
     },
     {
      "s": "golpe_grave",
@@ -1519,7 +1527,6 @@
     },
     {
      "c": "callout",
-     "palabra": "Five hundred",
      "hasta": "fin",
      "at": {
       "x": 1350,
@@ -1529,7 +1536,9 @@
      "dy": 60,
      "icon": "cash",
      "text": "$533",
-     "color": "#2FAE74"
+     "color": "#2FAE74",
+     "en": 0.469,
+     "mas": 0.85
     }
    ],
    "sfx": [
@@ -1545,8 +1554,9 @@
     },
     {
      "s": "ka_ching",
-     "palabra": "Five hundred",
-     "gan": -8
+     "gan": -8,
+     "en": 0.469,
+     "mas": 0.85
     }
    ]
   },

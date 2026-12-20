@@ -15,6 +15,8 @@ def rl(w, icon, label, amount, rid='e2a1'): return {'c': 'recibo_linea', 'id': r
 CO = lambda w, at, dx, dy, icon, text, color, hasta='fin': {'c': 'callout', 'palabra': w, 'hasta': hasta, 'at': at, 'dx': dx, 'dy': dy, 'icon': icon, 'text': text, 'color': color}
 HS = lambda k, w0, w1: round((frac(k, w1) - (frac(k, w0) if w0 else 0)) * L[k]['dur'], 2)   # 'hasta' en segundos: de w0 a w1
 POP = lambda w, g=-8: {'s': 'pop', 'palabra': w, 'gan': g}
+def TARDE(k, ev, mas=.85):   # QA v2: el tiempo proporcional al texto adelanta algunos montos ~0,7–1,06 s → 'en' + 'mas' en lugar de 'palabra'
+    ev = dict(ev); w = ev.pop('palabra'); ev['en'] = frac(k, w); ev['mas'] = mas; return ev
 def T(k, *cortes):   # toma con cortes: T('s02_l05', 'e2a_a', ('Palabra', 'e2a_b', {p}), ...)
     out = []
     for c in cortes:
@@ -109,6 +111,9 @@ l['s02_l09'] = {'toma': T('s02_l09', 'e2a_papeles', ('A card reader', 'e2a_posne
                         rl('twenty-eight hundred', 'supplies', 'supplies', -2800), rl('two thousand up front', 'key', S('Commissary', 'Commissary'), -2000)],
                 'caja': [{'v': 20500, 'palabra': 'add up to two thousand'}, {'v': 19700, 'palabra': 'eight hundred'}, {'v': 16900, 'palabra': 'twenty-eight hundred'}, {'v': 14900, 'palabra': 'two thousand up front'}],
                 'sfx': imp('add up to two thousand', False) + imp('eight hundred', False) + imp('twenty-eight hundred') + imp('two thousand up front') + [{'s': 'golpe_grave', 'palabra': 'get to that', 'gan': -12}]}
+# $2,800 y −$2,000 (commissary) entraban ~1 s antes de la voz
+for _k in ('hud', 'caja', 'sfx'):
+    l['s02_l09'][_k] = [TARDE('s02_l09', e) if e.get('palabra') in ('twenty-eight hundred', 'two thousand up front') else e for e in l['s02_l09'][_k]]
 l['s02_l10'] = {'toma': 'e2a_total', 'sub': S('$60,100 spent · $14,900 left', '$60,100 gastados · quedan $14,900'),
                 'hud': [CO('Sixty thousand', {'x': 520, 'y': 300}, -120, -120, 'receipt', '−$60,100', ROJO), CO('fourteen thousand', {'x': 520, 'y': 520}, -120, 100, 'piggy', '$14,900', AZUL)],
                 'sfx': [{'s': 'drain', 'palabra': 'Sixty thousand', 'gan': -8}, POP('fourteen thousand')]}
@@ -131,6 +136,8 @@ l['s03_l00'] = {'toma': T('s03_l00', 'e2a_calendario', ('Seventy-eight', 'e2a_ve
 l['s03_l01'] = {'toma': T('s03_l01', 'e2a_primera_clienta', ('Five hundred', 'e2a_parque_dia')), 'sub': S('Day one: 41 customers · $533', 'Día uno: 41 clientes · $533'),
                 'hud': [CO('forty-one', {'x': 1350, 'y': 320}, 180, -80, 'staff', S('41 customers', '41 clientes'), AZUL), CO('Five hundred', {'x': 1350, 'y': 520}, 180, 60, 'cash', '$533', VERDE)],
                 'sfx': [{'s': 'puerta_campanita', 'en': .05, 'gan': -12}, POP('forty-one'), {'s': 'ka_ching', 'palabra': 'Five hundred', 'gan': -8}]}
+for _k in ('hud', 'sfx'):   # $533 entraba ~0,9 s antes de la voz
+    l['s03_l01'][_k] = [TARDE('s03_l01', e) if e.get('palabra') == 'Five hundred' else e for e in l['s03_l01'][_k]]
 l['s03_l02'] = {'toma': T('s03_l02', 'e2a_generador', ('So day one', 'e2a_tu_alivio')),
                 'sub': S('$533 in · $316 a day out', 'Entran $533 · salen $316 por día'),
                 'hud': [{'c': 'barras', 'palabra': 'three hundred sixteen', 'hasta': 'fin', 'x': 1440, 'y': 470, 'w': 640, 'h': 560, 'title': S('DAY ONE', 'DÍA UNO'),

@@ -1,0 +1,21 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "LA OFICIAL DEL BANCO",
+  "MARCUS"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 8,
+   "quien": "LA OFICIAL DEL BANCO",
+   "texto": "Ten percent down. And for this loan, your lease has to run at least as long as the loan. Ten years."
+  },
+  {
+   "sec": 8,
+   "n": 1,
+   "quien": "MARCUS",
+   "texto": "I own five of these. I like what you did with the wash and fold. Four hundred fifty thousand."
+  }
+ ]
+}

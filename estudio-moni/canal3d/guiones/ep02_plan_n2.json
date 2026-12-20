@@ -160,8 +160,8 @@
     }
    ],
    "sub": {
-    "en": "Texas: every food truck needs a commissary",
-    "es": "Texas: todo food truck necesita un commissary"
+    "en": "Austin: your truck must be tied to a commissary",
+    "es": "Austin: tu camión tiene que estar ligado a un commissary"
    },
    "hud": [
     {
@@ -196,7 +196,7 @@
      "icon": "store",
      "at": {
       "x": 90,
-      "y": 830
+      "y": 690
      },
      "en": 0.3,
      "hasta": "fin"
@@ -505,7 +505,7 @@
     },
     {
      "k": "e2b_tu_cu",
-     "en": 0.72,
+     "en": 0.8,
      "p": {
       "set": "commissary",
       "expr": "triste",
@@ -537,12 +537,21 @@
     {
      "c": "calendario",
      "palabra": "three hundred ninety-six",
-     "dur": 2.4,
+     "dur": 1.6,
      "n": 396,
      "unit": "hours",
      "dim": false,
      "x": 1380,
-     "y": 520
+     "y": 520,
+     "plus": false,
+     "word": {
+      "en": "HOURS A YEAR",
+      "es": "HORAS POR AÑO"
+     },
+     "word2": {
+      "en": "UNPAID",
+      "es": "SIN COBRAR"
+     }
     }
    ],
    "sfx": [
@@ -639,7 +648,7 @@
      "icon": "party",
      "at": {
       "x": 90,
-      "y": 830
+      "y": 690
      },
      "en": 0.05,
      "hasta": "fin"
@@ -997,6 +1006,7 @@
      "c": "fuentes",
      "en": 0.05,
      "hasta": "fin",
+     "bottom": 170,
      "text": {
       "en": "NWS Austin: 29 days/yr ≥100° (1991–2020) · ~44 since 2020",
       "es": "NWS Austin: 29 días/año ≥100° (1991–2020) · ~44 desde 2020"
@@ -1080,7 +1090,7 @@
       "y": 830
      },
      "en": 0.05,
-     "hasta": "fin"
+     "hasta": 5.93
     }
    ]
   },
@@ -1191,7 +1201,7 @@
     {
      "s": "golpe_grave",
      "palabra": "ac dies",
-     "gan": -4
+     "gan": -8
     },
     {
      "s": "drain",
@@ -1370,14 +1380,16 @@
    "caja": [
     {
      "v": 26255,
-     "palabra": "minus two hundred"
+     "en": 0.586,
+     "mas": 0.85
     }
    ],
    "sfx": [
     {
      "s": "drain",
-     "palabra": "minus two hundred",
-     "gan": -6
+     "gan": -12,
+     "en": 0.586,
+     "mas": 0.85
     },
     {
      "s": "monedas",

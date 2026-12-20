@@ -128,8 +128,8 @@ export function camionEP2(K, o = {}) {
   K.bx(.02, .7, Dd - .5, K.vidrio(.16), .46, y0 + 1.85, 0, {parent: cb, cast: false}); for (const z of [-1, 1]) K.bx(1.0, .6, .02, K.vidrio(.16), -.15, y0 + 1.85, z * (Dd / 2 - .1), {parent: cb, cast: false});
   K.rb(.2, .25, Dd - .2, P.acero, .77, y0 + .45, 0, {parent: cb, m: .6}); for (const z of [-.8, .8]) K.sp(.1, P.manteca, .76, y0 + .9, z, {parent: cb, e: '#fff1b0', ei: .6});
   K.cy(.17, .03, P.tinta, .12, y0 + 1.6, -.45, {parent: cb, rz: Math.PI / 2 - .5, seg: 20}); K.rb(.4, .12, Dd - .4, P.grisOsc, .3, y0 + 1.45, 0, {parent: cb});   // volante y tablero
-  // ruedas
-  for (const [x, z] of [[-1.6, 1], [-1.6, -1], [1.3, 1], [1.3, -1], [3.25, 1], [3.25, -1]]) { K.cy(.42, .3, P.tinta, x, .42, z, {...p, rx: Math.PI / 2, r: .9}); K.cy(.2, .32, P.acero, x, .42, z, {...p, rx: Math.PI / 2, m: .6}) }
+  // ruedas (z = ±1.03: la cara exterior queda en ±1.18 y no es coplanar con la carrocería, Dd/2 = 1.15 → sin z-fighting)
+  for (const [x, z] of [[-1.6, 1.03], [-1.6, -1.03], [1.3, 1.03], [1.3, -1.03], [3.25, 1.03], [3.25, -1.03]]) { K.cy(.42, .3, P.tinta, x, .42, z, {...p, rx: Math.PI / 2, r: .9}); K.cy(.2, .32, P.acero, x, .42, z, {...p, rx: Math.PI / 2, m: .6}) }
   // propano en la cola + calco de inflamable
   const prop = K.grupo(-L / 2 - .3, .42, .45, {parent: g}); K.rb(.45, .05, 1.1, P.grisOsc, 0, 0, 0, {parent: prop});
   for (const z of [-.25, .25]) { K.cy(.17, .55, '#f2f2ee', 0, .31, z, {parent: prop, seg: 24}); K.sp(.17, '#f2f2ee', 0, .58, z, {parent: prop, s: [1, .4, 1]}); K.cy(.05, .08, P.acero, 0, .66, z, {parent: prop, m: .7}); K.to(.06, .012, P.grisOsc, 0, .72, z, {parent: prop, rx: Math.PI / 2}) }
@@ -516,11 +516,12 @@ Object.assign(TOMAS, {
     return {dur, camara: junto(cae, viaje(M, p, [.9, 1.75, 3.6], [.5, 1.7, 3.1], [-.55, 1.4, 1.2], [-.6, 1.42, 1.2], {foco: [m.x + .45, m.y, m.z]}))} },
   // primera carga de mercadería: cajas que caen dentro del camión; TÚ carga una
   async e2a_inventario(M, p) { const dur = D(p); const {K} = cocinaCamionEP2(M, {sistema: 'nuevo'}); const r = rnd(8), cajas = [];
-    for (const [x, z] of [[1.0, .25], [1.55, .3], [2.0, .2], [1.25, .75], [1.8, .8]]) { let y = 0; for (let n = 0; n < 2; n++) { const h = .3 + r() * .08; cajas.push(PR.cajaCarton(K, {x: x + (r() - .5) * .05, y, z, w: .46, h, d: .4, ry: (r() - .5) * .3, icono: ['caja', 'jugo', 'manzana'][(n + cajas.length) % 3]})); y += h + .005 } }
+    // QA v2 (toma 41): TÚ a la izquierda-centro mirando a cámara (el recibo del HUD queda arriba a la derecha y no le tapa la cara) y las cajas a su derecha, a ≥ .8 de los brazos
+    for (const [x, z] of [[1.5, .2], [2.0, .15], [1.15, .8], [1.65, .75], [2.15, .8]]) { let y = 0; for (let n = 0; n < 2; n++) { const h = .3 + r() * .08; cajas.push(PR.cajaCarton(K, {x: x + (r() - .5) * .05, y, z, w: .46, h, d: .4, ry: (r() - .5) * .3, icono: ['caja', 'jugo', 'manzana'][(n + cajas.length) % 3]})); y += h + .005 } }
     cajas.sort((a, b) => a.position.y - b.position.y); const cae = caida(cajas, {t0: dur * .05, en: dur * .5, alto: .7, dur: .75});
-    const yo = await tu(M, {x: 2.35, y: 0, z: .95, ry: -2.3, look: 'foodtruck', tramos: [[0, 'holding-both']]}); caraDibujada(M, yo, 'feliz');
+    const yo = await tu(M, {x: .7, y: 0, z: -.1, ry: -.49, look: 'foodtruck', tramos: [[0, 'holding-both']]}); caraDibujada(M, yo, 'feliz');
     enMano(M, yo, g => PR.cajaCarton(K, {parent: g, w: .28, h: .2, d: .2, x: .25, y: -.12, z: .12, icono: 'caja'}), {lado: 'right', x: .02, y: 0, z: .05});
-    return {dur, camara: junto(cae, viaje(M, p, [-.7, 1.95, 2.7], [-.3, 1.85, 2.35], [1.4, .7, .4], [1.45, .75, .4], {foco: [.8, .8, .4]}))} },
+    return {dur, camara: junto(cae, viaje(M, p, [-1.6, 2.2, 4.4], [-1.2, 2.1, 4.0], [1.25, .95, .25], [1.3, .95, .25], {foco: [.8, 1, 0]}))} },
   // la puerta del commissary, cerrada, de noche, con un signo de pregunta
   async e2a_commissary_puerta(M, p) { const dur = D(p); const {K, Dg} = await galponEP2(M, {cerrado: true}); signoPregunta(K, -2, 3.7, Dg / 2 + .12, .9);
     return {dur, camara: viaje(M, p, [4.5, 1.6, 16], [1.5, 1.8, 11.5], [-1.5, 2.3, 4.5], [-2, 2.4, 4.5], {foco: [-2, 2, 4.6]})} },

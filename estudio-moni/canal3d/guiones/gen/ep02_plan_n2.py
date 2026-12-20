@@ -3,9 +3,14 @@
 # Caja (mes a mes): abril 18,721 → mayo 23,285 → junio 26,511 → julio 26,255 → agosto 26,902 → septiembre 29,608.
 # Ocultos: #1 commissary = 'store' (se destapa con las luces de sodio que se encienden), #2 el calor = 'sun' (el termómetro sube a 104°F).
 import json, os
+LIN = {f"s{r['sec']:02d}_l{r['n']:02d}": r for r in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "voz/ep02/lineas.json")))}
 def S(en, es): return {"en": en, "es": es}
 def co(at, dx=170, dy=-150, **k): return {"c": "callout", "at": {"x": at[0], "y": at[1]}, "dx": dx, "dy": dy, **k}
-def lab(n_en, n_es, sub_en, sub_es, icon, **k): return {"c": "etiqueta", "mode": "lower", "name": S(n_en, n_es), "sub": S(sub_en, sub_es), "icon": icon, "at": {"x": 90, "y": 830}, **{"en": .05, "hasta": "fin", **k}}
+def lab(n_en, n_es, sub_en, sub_es, icon, y=830, **k): return {"c": "etiqueta", "mode": "lower", "name": S(n_en, n_es), "sub": S(sub_en, sub_es), "icon": icon, "at": {"x": 90, "y": y}, **{"en": .05, "hasta": "fin", **k}}
+Y_LAB_SUB = 690   # zócalo cuando la línea tiene subtítulo (y = 930): con 830 lo tapaba (QA v2, tomas 78–79 y 94–95)
+def tarde(ev, mas=.85):   # QA v2: montos que entraban ~0,7–1,06 s antes de la voz. 'palabra' no admite 'mas' en episodio.py; 'en' sí
+    k, w = ev.pop("_linea"), ev.pop("palabra"); t = LIN[k]["texto"].lower(); i = t.find(w.lower()); assert i >= 0, (k, w)
+    return {**ev, "en": round(i / len(t), 3), "mas": mas}
 def tk(k, **p): return {"k": k, "p": p} if p else k
 def multi(*xs): return [{"k": k, "en": en, **({"p": p} if p else {})} for k, en, p in xs]
 def nivel(n, icon, en, es, toma, p): return {"dur": 2.4, "toma": toma, "p": p,
@@ -24,9 +29,9 @@ L["s04_l00"] = {"toma": multi(("e2b_commissary", 0, {"v": "entra"}), ("e2b_tu_cu
   "sub": S("11 p.m. Working since 9 a.m.", "11 de la noche. Trabajando desde las 9."),
   "sfx": [{"s": "golpe_grave", "en": .02, "gan": -14}, {"s": "tic_tac", "en": .55, "gan": -14, "hasta": 2.0}]}
 L["s04_l01"] = {"toma": multi(("e2b_commissary", 0, {"v": "luces", "ev": .32}), ("e2b_commissary", .5, {"v": "manguera"}), ("e2b_commissary", .78, {"v": "piletas"})),
-  "sub": S("Texas: every food truck needs a commissary", "Texas: todo food truck necesita un commissary"),
+  "sub": S("Austin: your truck must be tied to a commissary", "Austin: tu camión tiene que estar ligado a un commissary"),
   "hud": [ocultos({"n": 1, "icon": "store", "linea": "s04_l01", "palabra": "commissary"}),
-          lab("COMMISSARY", "COMMISSARY", "required for your truck", "obligatorio para tu camión", "store", en=.3, hasta="fin")],
+          lab("COMMISSARY", "COMMISSARY", "required for your truck", "obligatorio para tu camión", "store", y=Y_LAB_SUB, en=.3, hasta="fin")],
   "sfx": [{"s": "click_luz", "palabra": "commissary", "gan": -8}, {"s": "stinger_costo", "palabra": "commissary", "gan": -4}, {"s": "golpe_grave", "palabra": "commissary", "mas": .1, "gan": -10}]}
 L["s04_l02"] = {"toma": tk("e2b_entrada_casa", ev=.35), "sub": S("Not in your driveway.", "No en la entrada de tu casa."),
   "sfx": [{"s": "sello", "en": .35, "gan": -9}]}
@@ -49,10 +54,11 @@ L["s04_l06"] = {"toma": multi(("e2b_diorama", 0, {"modo": "cuarto"}), ("e2b_comm
   "hud": [{"c": "barras", "palabra": "twelve thousand", "hasta": "fin", "x": 1440, "y": 430, "w": 640, "h": 520, "badge": "27%",
            "items": [{"v": -12000, "icon": "store", "label": S("Commissary / yr", "Commissary / año")}, {"v": 45000, "icon": "truck", "color": "#F5B83D", "label": S("Truck", "Camión")}]}],
   "sfx": [{"s": "drain", "palabra": "twelve thousand", "gan": -12}, {"s": "golpe_grave", "palabra": "a quarter", "gan": -10}]}
-L["s04_l07"] = {"toma": multi(("e2b_commissary", 0, {"v": "reloj"}), ("e2b_ruta", .2, None), ("e2b_commissary", .45, {"v": "piletas"}), ("e2b_tu_cu", .72, {"set": "commissary", "expr": "triste", "anim": "emote-no"})),
+L["s04_l07"] = {"toma": multi(("e2b_commissary", 0, {"v": "reloj"}), ("e2b_ruta", .2, None), ("e2b_commissary", .45, {"v": "piletas"}), ("e2b_tu_cu", .8, {"set": "commissary", "expr": "triste", "anim": "emote-no"})),   # corte justo antes de "Nobody" (QA v2: la cartela 396 h no queda fantasma sobre la toma siguiente)
   "sub": S("90 min every night = 396 hours a year, unpaid", "90 min cada noche = 396 horas por año, sin cobrar"),
   "hud": [co((960, 300), 230, -40, icon="clock", text=S("90 min/night", "90 min/noche"), palabra="ninety minutes", hasta=3.2),
-          {"c": "calendario", "palabra": "three hundred ninety-six", "dur": 2.4, "n": 396, "unit": "hours", "dim": False, "x": 1380, "y": 520}],
+          {"c": "calendario", "palabra": "three hundred ninety-six", "dur": 1.6, "n": 396, "unit": "hours", "dim": False, "x": 1380, "y": 520,
+           "plus": False, "word": S("HOURS A YEAR", "HORAS POR AÑO"), "word2": S("UNPAID", "SIN COBRAR")}],   # QA v2: no es "+396 HOURS LATER"
   "sfx": [{"s": "tic_tac", "palabra": "ninety minutes", "gan": -13, "hasta": 3.0}, {"s": "golpe_grave", "palabra": "three hundred ninety-six", "gan": -10}]}
 L["s04_l08"] = {"toma": tk("e2b_parque", v="mayo"), "sub": S("May: +$4,564 · best month yet", "Mayo: +$4,564 · el mejor mes hasta ahora"),
   "caja": [{"v": 23285, "palabra": "four thousand"}],
@@ -61,7 +67,7 @@ L["s04_l09"] = {"toma": tk("e2b_parque", v="grant_llega"), "sub": S("June: an ev
   "sfx": [{"s": "whoosh", "en": .1, "gan": -14}]}
 L["s04_l10"] = {"toma": multi(("e2b_parque", 0, {"v": "grant_habla"}), ("e2b_rally", .6, {"v": "grant_carpa"})),
   "sub": S("Rally: $250 entry + 10% of sales", "Rally: $250 de entrada + 10% de las ventas"),
-  "hud": [lab("GRANT", "GRANT", "event organizer", "organizador de eventos", "party")],
+  "hud": [lab("GRANT", "GRANT", "event organizer", "organizador de eventos", "party", y=Y_LAB_SUB)],
   "sfx": [{"s": "pop", "palabra": "two hundred fifty", "gan": -10}, {"s": "pop", "palabra": "ten percent", "gan": -10}]}
 L["s04_l11"] = {"toma": multi(("e2b_rally", 0, {"v": "ancho", "rayo": .12}), ("e2b_rally", .5, {"v": "toldo"})),
   "sub": S("It storms: 70 orders = $910", "Tormenta: 70 pedidos = $910"),
@@ -91,13 +97,13 @@ L["s05_l00"] = {"toma": multi(("e2b_calor", 0, {"v": "asfalto"}), ("e2b_calor", 
   "sfx": [{"s": "stinger_costo", "palabra": "a hundred and four", "gan": -4}, {"s": "golpe_grave", "palabra": "a hundred and four", "mas": .1, "gan": -10}]}
 L["s05_l01"] = {"toma": multi(("e2b_calor", 0, {"v": "calendario", "hasta": 29}), ("e2b_calor", .55, {"v": "calendario", "desde": 29, "hasta": 44})),
   "sub": S("Days ≥ 100°F in Austin: 29 a year (normal) · ~44 since 2020", "Días ≥ 100 °F en Austin: 29 por año (normal) · ~44 desde 2020"),
-  "hud": [{"c": "fuentes", "en": .05, "hasta": "fin", "text": S("NWS Austin: 29 days/yr ≥100° (1991–2020) · ~44 since 2020", "NWS Austin: 29 días/año ≥100° (1991–2020) · ~44 desde 2020")}],
+  "hud": [{"c": "fuentes", "en": .05, "hasta": "fin", "bottom": 170, "text": S("NWS Austin: 29 days/yr ≥100° (1991–2020) · ~44 since 2020", "NWS Austin: 29 días/año ≥100° (1991–2020) · ~44 desde 2020")}],
   "sfx": [{"s": "pop", "palabra": "twenty-nine", "gan": -10}, {"s": "pop", "palabra": "forty-four", "gan": -9}]}
 L["s05_l02"] = {"toma": multi(("e2b_interior", 0, {"v": "plancha"}), ("e2b_interior", .5, {"v": "rosa_toalla"})),
   "sub": S("Inside the truck: 10–20° hotter than outside", "Adentro del camión: 10–20° más que afuera"),
   "sfx": [{"s": "whoosh", "en": .5, "gan": -14}]}
 L["s05_l03"] = {"toma": multi(("e2b_interior", 0, {"v": "rosa_habla"}), ("e2b_interior", .5, {"v": "rosa_habla2"})),
-  "hud": [lab("ROSA", "ROSA", "your cook", "tu cocinera", "staff")]}
+  "hud": [lab("ROSA", "ROSA", "your cook", "tu cocinera", "staff", hasta=round(LIN["s05_l03"]["dur"] * .95 - .3, 2))]}   # sale antes del subtítulo de la línea siguiente
 L["s05_l04"] = {"toma": tk("e2b_calor", v="vacia"), "sub": S("Nobody lines up on hot asphalt", "Nadie hace fila sobre el asfalto caliente")}
 L["s05_l05"] = {"toma": multi(("e2b_calor", 0, {"v": "plaza"}), ("e2b_diorama", .4, {"modo": "clientes56", "ev": .15})),
   "sub": S("56 → 45 customers a day: −20%", "56 → 45 clientes por día: −20%"),
@@ -107,7 +113,7 @@ L["s05_l05"] = {"toma": multi(("e2b_calor", 0, {"v": "plaza"}), ("e2b_diorama", 
 L["s05_l06"] = {"toma": tk("e2b_parque", v="fila_calor"), "pausa": 1.0, "sub": S("Saturday, 3 p.m.: a real line", "Sábado, 3 de la tarde: fila de verdad"),
   "sfx": [{"s": "ka_ching", "en": .3, "gan": -13}]}
 L["s05_l07"] = {"toma": tk("e2b_ac", v="muere", ev=.25), "pausa": .6,
-  "sfx": [{"s": "golpe_grave", "palabra": "ac dies", "gan": -4}, {"s": "drain", "palabra": "dies", "gan": -9}]}
+  "sfx": [{"s": "golpe_grave", "palabra": "ac dies", "gan": -8}, {"s": "drain", "palabra": "dies", "gan": -9}]}
 L["s05_l08"] = {"toma": multi(("e2b_interior", 0, {"v": "tu_shock"}), ("e2b_parque", .5, {"v": "cierra", "ev": .1})),
   "sub": S("130°F inside. You close the window.", "130 °F adentro. Cerrás la ventanilla."),
   "sfx": [{"s": "click_luz", "palabra": "close the window", "gan": -8}]}
@@ -121,8 +127,8 @@ L["s05_l09"] = {"toma": multi(("e2b_ac", 0, {"v": "tecnico"}), ("e2b_parque", .3
   "sfx": [{"s": "impresora", "palabra": "seven hundred", "mas": -.2, "gan": -10}, {"s": "drain", "palabra": "seven hundred", "mas": .2, "gan": -13}, {"s": "monedas", "palabra": "burns", "gan": -13}]}
 L["s05_l10"] = {"toma": multi(("e2b_parque", 0, {"v": "rojo"}), ("e2b_tu_cu", .55, {"set": "parque", "clima": "atardecer", "expr": "triste", "prop": "telefono", "saldo": "−$256", "rojo": True})),
   "sub": S("July: −$256. First month in the red.", "Julio: −$256. Primer mes en rojo."),
-  "caja": [{"v": 26255, "palabra": "minus two hundred"}],
-  "sfx": [{"s": "drain", "palabra": "minus two hundred", "gan": -6}, {"s": "monedas", "palabra": "in the red", "gan": -14}]}
+  "caja": [tarde({"v": 26255, "_linea": "s05_l10", "palabra": "minus two hundred"})],
+  "sfx": [tarde({"s": "drain", "_linea": "s05_l10", "palabra": "minus two hundred", "gan": -12}), {"s": "monedas", "palabra": "in the red", "gan": -14}]}
 L["s05_l11"] = {"toma": tk("e2b_calor", v="agosto"), "sub": S("August: 42 a day · +$647", "Agosto: 42 por día · +$647"),
   "caja": [{"v": 26902, "palabra": "six hundred forty-seven"}],
   "hud": [co((640, 560), -200, -150, icon="staff", text="42", unit=S("/day", "/día"), palabra="forty-two", hasta="fin")],

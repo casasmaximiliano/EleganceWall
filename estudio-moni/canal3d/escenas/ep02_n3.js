@@ -424,7 +424,7 @@ export const TOMAS = {
     const tambores = [];
     local(M, {color: '#bfe3f5', toldo: [P.azul, '#fff8f0'], interior(M2, {zf, vx, vw, o}) {
       const g = K.grupo(vx, 0, zf + .55, {parent: o.parent}); for (let i = 0; i < 5; i++) { const x = -vw / 2 + .6 + i * (vw - 1.2) / 4;
-        K.rb(.85, .95, .7, '#f4f6f9', x, 1.27, 0, {parent: g}); K.cy(.3, .04, P.grisOsc, x, 1.27, .36, {parent: g, rx: Math.PI / 2, seg: 28}); const tb = K.grupo(x, 1.27, .37, {parent: g});
+        K.rb(.85, .95, .7, '#f4f6f9', x, 1.27, 0, {parent: g}); K.cy(.3, .04, P.grisOsc, x, 1.27, .36, {parent: g, rx: Math.PI / 2, seg: 28}); const tb = K.grupo(x, 1.27, .375, {parent: g});   /* .375: vidrio 5 mm delante del aro (antes coplanares en .38) */
         K.cy(.24, .02, '#9fd3f5', 0, 0, 0, {parent: tb, rx: Math.PI / 2, seg: 28}); for (let k = 0; k < 3; k++) K.rb(.16, .05, .01, [P.rosaFuerte, P.manteca, P.cielo][k], Math.sin(k * 2.1) * .1, Math.cos(k * 2.1) * .1, .015, {parent: tb, rz: k * 2.1, rad: .01}); tambores.push(tb) }
       }, cartel(M2, g) { K.cy(.9, .12, '#ffffff', 0, .3, 0, {parent: g, rx: Math.PI / 2, seg: 32}); K.to(.9, .07, P.azul, 0, .3, .07, {parent: g}); K.cy(.55, .05, '#9fd3f5', 0, .3, .08, {parent: g, rx: Math.PI / 2, seg: 32}); K.to(.55, .05, P.grisOsc, 0, .3, .1, {parent: g}) }});
     camionEP2(K, {x: -6, z: 8.2});

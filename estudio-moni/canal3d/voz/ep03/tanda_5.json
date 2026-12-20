@@ -1,0 +1,39 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "FRANK",
+  "DENISE"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 1,
+   "quien": "FRANK",
+   "texto": "Machines are paid off. Denise opens. I come by for the quarters. That's it."
+  },
+  {
+   "sec": 3,
+   "n": 1,
+   "quien": "DENISE",
+   "texto": "Number nine eats quarters. Seventeen leaks if you overload it. Frank knew all their names."
+  },
+  {
+   "sec": 4,
+   "n": 5,
+   "quien": "FRANK",
+   "texto": "Oh, I fixed those myself. Every Sunday night. Never wrote it down."
+  },
+  {
+   "sec": 5,
+   "n": 5,
+   "quien": "DENISE",
+   "texto": "They'll be back. They always know when the machine's full."
+  },
+  {
+   "sec": 7,
+   "n": 4,
+   "quien": "DENISE",
+   "texto": "I can't do nights anymore. And people keep asking if we do wash and fold. I keep saying no."
+  }
+ ]
+}

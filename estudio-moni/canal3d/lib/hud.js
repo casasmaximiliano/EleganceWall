@@ -343,14 +343,14 @@ function linea(hud, p) {
 //    unit: 'hours'|'days'|'weeks'|'months'|'years'; from/to: ícono de estación ('sun','snow','leaf','flower','rain') o null
 const SEASON = {sun: [COL.oro, COL.tinta], snow: [COL.azul, COL.crema], leaf: ['#E88A3C', COL.crema], flower: ['#F4B9C6', COL.tinta], rain: ['#7C8AA8', COL.crema]};
 function calendario(hud, p) {
-  const {t0 = 0, dur = 2.8, n = 6, unit = 'months', from = null, to = null, x = 960, y = 540, dim = true} = p;
+  const {t0 = 0, dur = 2.8, n = 6, unit = 'months', from = null, to = null, x = 960, y = 540, dim = true, plus = true, word = null, word2 = 'later'} = p;   // plus/word/word2 opcionales (por defecto: "+N MONTHS LATER")
   const w = el('div', 'full', hud.root);
   const bg = dim ? el('div', 'full dim', w) : null;
   const cx = x - 280 - (to ? 70 : 0), cy = y - 250;
   const card = el('div', 'card cal-card', w); card.style.left = cx + 'px'; card.style.top = cy + 'px';
   const ico = unit === 'hours' ? 'clock' : 'calendar';
   el('div', 'cal-top', card, `<div class="cal-ring" style="left:120px"></div><div class="cal-ring" style="right:120px"></div><div style="position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center;color:${COL.crema}">${icon(ico, 54, 2.6)}</div>`);
-  const body = el('div', 'cal-body', card, `<div class="num cal-n"><small>+</small><span></span></div><div class="cal-w">${tr(unit, n)}<br><span style="color:${COL.gris}">${tr('later')}</span></div>`);
+  const body = el('div', 'cal-body', card, `<div class="num cal-n">${plus ? '<small>+</small>' : ''}<span></span></div><div class="cal-w">${word != null ? tr(word) : tr(unit, n)}<br><span style="color:${COL.gris}">${tr(word2)}</span></div>`);
   const nN = body.querySelector('.cal-n span');
   const flip = el('div', 'cal-sheet', card, `<div class="cal-body">${body.innerHTML}</div>`); flip.style.background = COL.crema; flip.style.zIndex = 5;
   const fN = flip.querySelector('.cal-n span');

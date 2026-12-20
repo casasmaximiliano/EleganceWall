@@ -266,7 +266,8 @@ export const TOMAS = {
       M.foco.set(.5, 1.5, 2); return viaje(M, p, [3.4, 1.9, 10.5], [2.2, 1.9, 9.6], {mA: [.8, 1.4, 1.8], mB: [-.2, 1.5, 1.6]}) }
     if (v === 'grant_habla') { await grant(M, {x: .3, y: 0, z: 2.3, ry: -.55 + Math.PI * 0 + .25, tramos: [[0, 'interact-left'], [d * .45, 'emote-yes'], [d * .8, 'idle']]});
       M.foco.set(.3, 1.3, 2.3); return viaje(M, p, [1.65, 1.3, 5.7], [1.5, 1.28, 5.4], {mA: [.25, .8, 2.3], mB: [.28, .82, 2.3]}) }
-    if (v === 'fila_calor') { await fila(8); M.foco.set(-2, 1.6, 2); return viaje(M, p, [-10, 1.3, 11], [-8.5, 1.8, 12.5], {mA: [-2.5, 1.4, 2.5], mB: [-2, 1.6, 2]}) }
+    // QA v2 (toma 115): la cámara miraba a lo largo de la fila y las cabezas se fundían; ahora la ve de costado (perpendicular a la fila)
+    if (v === 'fila_calor') { await fila(8); M.foco.set(-3.4, 1.4, 4); return viaje(M, p, [.2, 1.4, 11.6], [1.0, 1.7, 11.0], {mA: [-3.8, 1.3, 4.2], mB: [-3.2, 1.45, 3.8]}) }
     if (v === 'cierra') { await fila(4, 'emote-no'); const tg = d * (p.ev ?? .3); K.tick(t => { const u = u01(t, tg, tg + 1.1); persiana.abrir(1 - ease(u)); toldo.abrir(1 - ease(u01(t, tg + .6, tg + 1.6))) });
       M.foco.set(-1, 1.7, 1); return viaje(M, p, [2.6, 2.0, 7.8], [2.1, 2.0, 7.0], {mA: [-1, 1.8, 1], mB: [-1, 1.75, 1]}) }
     if (v === 'cerrado') { persiana.abrir(0); toldo.abrir(0); K.rb(.9, .5, .04, P.rojo, -1.0, 1.25, 1.62, {rx: .05}); K.panel(.84, .44, cartelTex(K, 384, 200, (c, w, h) => { c.fillStyle = '#e4513f'; c.fillRect(0, 0, w, h); texto(c, 'CLOSED', w / 2, h / 2 + 4, 96, '#fff6ef') }), -1.0, 1.25, 1.645, {ei: .5});
@@ -393,8 +394,9 @@ export const TOMAS = {
     const cam = p.cam || 'frente', ultimo = Math.max(n0, ...Object.keys(caen).map(Number).map(i => i + 1)); const yTop = top(Math.min(ultimo, 9));
     if (cam === 'lado') { M.foco.set(.5, yTop - .5, 0); return viaje(M, p, [-7.5, yTop - .4, 9.5], [-6.4, yTop + .2, 9.0], {mA: [.6, yTop - 1, 0], mB: [.8, yTop - .8, 0]}) }
     if (cam === 'alto') { M.foco.set(x1, yTop - .3, 0); return viaje(M, p, [6.8, yTop + 1.3, 9.8], [6.0, yTop + 1.1, 9.0], {mA: [x1 - .2, yTop - .5, 0], mB: [x1 - .2, yTop - .4, 0]}) }
-    if (cam === 'grua') { M.foco.set(0, 3.5, 0); return viaje(M, p, [5.2, .9, 8.5], [3.6, 7.2, 13.5], {mA: [.6, 1.0, 0], mB: [0, 4.4, 0]}) }
-    if (cam === 'comparar') { M.foco.set(0, 3.5, 0); return viaje(M, p, [0, 3.6, 13.5], [.4, 3.8, 15.5], {mA: [0, 3.5, 0], mB: [0, 3.6, 0]}) }
+    // QA v2 (tomas 141–142): el cartel $63,539 (arriba de la pila, y ≈ 7.2) quedaba cortado arriba → encuadres un poco más altos y abiertos
+    if (cam === 'grua') { M.foco.set(0, 3.8, 0); return viaje(M, p, [5.2, 3.4, 12], [3.6, 7.8, 16], {mA: [.6, 4.3, 0], mB: [0, 5.0, 0]}) }
+    if (cam === 'comparar') { M.foco.set(0, 3.9, 0); return viaje(M, p, [0, 4.0, 15], [.4, 4.2, 17], {mA: [0, 3.95, 0], mB: [0, 4.05, 0]}) }
     M.foco.set(0, 3, 0); return viaje(M, p, [-1.2, 3.4, 15], [.6, 3.6, 14], {mA: [0, 3.3, 0], mB: [.2, 3.4, 0]}) },
 
   // el camión nuevo de concesionaria. v: concesionaria | etiqueta ($100,000) | facturas (las mismas facturas le caen igual)
@@ -407,7 +409,7 @@ export const TOMAS = {
     for (const [x, z] of [[-5, 3], [5, 3], [0, -4]]) { const s = new K.THREE.SpotLight('#ffffff', 80, 20, .5, .5, 1.2); s.position.set(x, 8, z); s.target.position.set(0, 1, 0); K.S.add(s); K.S.add(s.target) }
     const r = rnd(7), brillos = []; for (let i = 0; i < 14; i++) { const b = K.grupo((r() - .5) * 6, .8 + r() * 3, (r() - .5) * 3 + 1.4); K.co(.05, .3, K.mat('#ffffff', {e: '#fff3c0', ei: 2}), 0, 0, 0, {parent: b, cast: false}); K.co(.05, .3, K.mat('#ffffff', {e: '#fff3c0', ei: 2}), 0, 0, 0, {parent: b, rz: Math.PI / 2, cast: false}); brillos.push([b, r() * 6]) }
     K.tick(t => { giro.rotation.y = -.75 + t * .18; brillos.forEach(([b, f]) => b.scale.setScalar(.4 + .6 * Math.abs(Math.sin(t * 1.4 + f)))) });
-    const et = K.grupo(4.2, 0, 2.6, {ry: -.5}); K.cy(.04, 1.5, P.acero, 0, .75, 0, {parent: et, m: .7}); K.cy(.3, .04, P.acero, 0, .02, 0, {parent: et}); K.panel(1.5, .75, T.precio(K, '$100,000', {w: 512, h: 256}), 0, 1.75, 0, {parent: et, ei: .5});
+    const et = K.grupo(4.2, 0, 2.6, {ry: -.5}); K.cy(.04, 1.5, P.acero, 0, .75, 0, {parent: et, m: .7}); K.cy(.3, .04, P.acero, 0, .02, 0, {parent: et}); K.panel(2.0, .72, T.precio(K, '$100,000', {w: 800, h: 288}), 0, 1.75, 0, {parent: et, ei: .5});   /* QA v2: con 512×256 el texto ($100,000) no entraba y se cortaba a la derecha */
     if (v === 'facturas') { const montos = ['$1,000', '$1,000', '$700', '$400', '$300', '$200', '$1,000', '$700'], ps = [];
       montos.forEach((mo, i) => { const g = K.grupo(-2.6 + (i % 4) * 1.6 + (r() - .5) * .3, 0, 2.3 + Math.floor(i / 4) * .9); K.panel(.5, .66, T.factura(K, mo), 0, 0, 0, {parent: g, rx: -Math.PI / 2 + .1, ei: .25}); ps.push([g, d * (.08 + i * .09), .2 + (i % 3) * .01]) });
       K.tick(t => ps.forEach(([g, t0, y0]) => { g.visible = t >= t0; g.position.y = y0 + cae(t, t0, {alto: .8, dur: .9}); g.rotation.y = (1 - u01(t, t0, t0 + .9)) * .6 }));

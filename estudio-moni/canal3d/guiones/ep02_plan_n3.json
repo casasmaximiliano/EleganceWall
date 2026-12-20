@@ -116,7 +116,7 @@
      "hasta": 3.2,
      "at": {
       "x": 90,
-      "y": 830
+      "y": 690
      }
     }
    ]
@@ -149,7 +149,7 @@
      },
      "icon": "party",
      "en": 0,
-     "hasta": "fin",
+     "hasta": 6.98,
      "at": {
       "x": 90,
       "y": 830
@@ -703,7 +703,8 @@
       647,
       2706,
       12007,
-      3821
+      3821,
+      1962
      ],
      "start": 4,
      "letters": true,
@@ -728,7 +729,7 @@
       "x": 1330,
       "y": 40
      },
-     "hasta": 3.0,
+     "hasta": 2.3,
      "palabra": "November"
     },
     {
@@ -808,7 +809,8 @@
    "caja": [
     {
      "v": 47873,
-     "palabra": "Four hundred"
+     "en": 0.344,
+     "mas": 0.85
     }
    ],
    "hud": [
@@ -827,14 +829,16 @@
       "y": 40
      },
      "hasta": "fin",
-     "palabra": "Four hundred"
+     "en": 0.344,
+     "mas": 0.85
     }
    ],
    "sfx": [
     {
      "s": "ding",
-     "palabra": "Four hundred",
-     "gan": -12
+     "gan": -12,
+     "en": 0.344,
+     "mas": 0.85
     }
    ],
    "sub_en": 0.077
@@ -1066,8 +1070,8 @@
       "x": 1300,
       "y": 600
      },
-     "dx": 220,
-     "dy": -120,
+     "dx": -240,
+     "dy": 150,
      "icon": "down",
      "text": "$40,000 (−$5,000)",
      "color": "#E4513F"
@@ -1405,7 +1409,7 @@
      "icon": "receipt",
      "no": "0365",
      "max": 9,
-     "width": 660,
+     "width": 760,
      "title": {
       "en": "YEAR ONE",
       "es": "AÑO UNO"
@@ -1415,8 +1419,16 @@
        "linea": "s09_l01",
        "en": 0,
        "mode": "big",
-       "x": 1440,
-       "y": 60
+       "x": 1460,
+       "y": 40,
+       "s": 0.8
+      },
+      {
+       "linea": "s09_l02",
+       "en": 0,
+       "mode": "small",
+       "s": 0.5,
+       "y": 30
       }
      ]
     },
@@ -1596,7 +1608,7 @@
       "y": 330
      },
      "dx": -300,
-     "dy": -150,
+     "dy": -60,
      "icon": "coins",
      "text": {
       "en": "19¢ of every $1",
@@ -1625,6 +1637,7 @@
      "c": "fuentes",
      "palabra": "Industry guides",
      "hasta": 3.5,
+     "bottom": 170,
      "text": {
       "en": "Source: Toast · average food truck margin 6–9%",
       "es": "Fuente: Toast · margen promedio de un food truck 6–9%"
