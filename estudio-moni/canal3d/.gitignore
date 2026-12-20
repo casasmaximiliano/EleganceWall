@@ -4,8 +4,6 @@ musica/*.wav
 voz/ep01/*.wav
 voz/ep01/lineas/
 voz/ep01/trans_*.json
-voz/ep02/*.wav
-voz/ep02/lineas/
 voz/ep02/trans_*.json
 voz/ep02_voces.log
 voz/ep02_alinear.log
