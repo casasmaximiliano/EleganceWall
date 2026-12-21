@@ -1322,8 +1322,8 @@
       "x": 560,
       "y": 420
      },
-     "dx": 200,
-     "dy": -150,
+     "dx": 140,
+     "dy": 260,
      "icon": "calendar",
      "text": {
       "en": "2 days closed",

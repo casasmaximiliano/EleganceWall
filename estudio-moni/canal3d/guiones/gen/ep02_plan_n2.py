@@ -123,7 +123,7 @@ L["s05_l09"] = {"toma": multi(("e2b_ac", 0, {"v": "tecnico"}), ("e2b_parque", .3
            "title": S("AC repair", "Arreglo del aire"), "states": [{"t": 0, "mode": "big", "x": 1390, "y": 140, "s": .8}]},
           {"c": "recibo_linea", "id": "e2b_ac", "icon": "repair", "label": S("Repair", "Arreglo"), "amount": -700, "palabra": "seven hundred"},
           {"c": "recibo_linea", "id": "e2b_ac", "icon": "power", "label": S("Generator / month", "Generador / mes"), "amount": -200, "palabra": "two hundred dollars"},
-          co((560, 420), 200, -150, icon="calendar", text=S("2 days closed", "2 días cerrado"), palabra="closed for two", hasta="fin")],
+          co((560, 420), 140, 260, icon="calendar", text=S("2 days closed", "2 días cerrado"), palabra="closed for two", hasta="fin")],
   "sfx": [{"s": "impresora", "palabra": "seven hundred", "mas": -.2, "gan": -10}, {"s": "drain", "palabra": "seven hundred", "mas": .2, "gan": -13}, {"s": "monedas", "palabra": "burns", "gan": -13}]}
 L["s05_l10"] = {"toma": multi(("e2b_parque", 0, {"v": "rojo"}), ("e2b_tu_cu", .55, {"set": "parque", "clima": "atardecer", "expr": "triste", "prop": "telefono", "saldo": "−$256", "rojo": True})),
   "sub": S("July: −$256. First month in the red.", "Julio: −$256. Primer mes en rojo."),
