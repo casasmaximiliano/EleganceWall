@@ -51,7 +51,7 @@ L["s04_l05"] = {"toma": multi(("e2b_diorama", 0, {"modo": "fijos", "ev": .15}), 
   "sfx": [{"s": "golpe_grave", "palabra": "six thousand", "gan": -10}, {"s": "pop", "palabra": "thirty-seven", "gan": -9}]}
 L["s04_l06"] = {"toma": multi(("e2b_diorama", 0, {"modo": "cuarto"}), ("e2b_commissary", .62, {"v": "duerme"})),
   "sub": S("$12,000 a year = 27% of the truck", "$12,000 por año = 27% del camión"),
-  "hud": [{"c": "barras", "palabra": "twelve thousand", "hasta": "fin", "x": 1440, "y": 430, "w": 640, "h": 520, "badge": "27%",
+  "hud": [{"c": "barras", "palabra": "twelve thousand", "hasta": "fin", "x": 460, "y": 430, "w": 640, "h": 520, "badge": "27%",
            "items": [{"v": -12000, "icon": "store", "label": S("Commissary / yr", "Commissary / año")}, {"v": 45000, "icon": "truck", "color": "#F5B83D", "label": S("Truck", "Camión")}]}],
   "sfx": [{"s": "drain", "palabra": "twelve thousand", "gan": -12}, {"s": "golpe_grave", "palabra": "a quarter", "gan": -10}]}
 L["s04_l07"] = {"toma": multi(("e2b_commissary", 0, {"v": "reloj"}), ("e2b_ruta", .2, None), ("e2b_commissary", .45, {"v": "piletas"}), ("e2b_tu_cu", .8, {"set": "commissary", "expr": "triste", "anim": "emote-no"})),   # corte justo antes de "Nobody" (QA v2: la cartela 396 h no queda fantasma sobre la toma siguiente)
@@ -108,7 +108,7 @@ L["s05_l04"] = {"toma": tk("e2b_calor", v="vacia"), "sub": S("Nobody lines up on
 L["s05_l05"] = {"toma": multi(("e2b_calor", 0, {"v": "plaza"}), ("e2b_diorama", .4, {"modo": "clientes56", "ev": .15})),
   "sub": S("56 → 45 customers a day: −20%", "56 → 45 clientes por día: −20%"),
   "hud": [{"c": "barras", "palabra": "fifty-six", "hasta": "fin", "x": 1440, "y": 420, "w": 600, "h": 520, "badge": "−20%",
-           "items": [{"v": 56, "icon": "flower", "color": "#2FAE74", "label": S("June / day", "Junio / día")}, {"v": 45, "icon": "sun", "color": "#E4513F", "label": S("July / day", "Julio / día")}]}],
+           "items": [{"v": 56, "num": True, "icon": "flower", "color": "#2FAE74", "label": S("June / day", "Junio / día")}, {"v": 45, "num": True, "icon": "sun", "color": "#E4513F", "label": S("July / day", "Julio / día")}]}],
   "sfx": [{"s": "drain", "palabra": "forty-five", "gan": -12}]}
 L["s05_l06"] = {"toma": tk("e2b_parque", v="fila_calor"), "pausa": 1.0, "sub": S("Saturday, 3 p.m.: a real line", "Sábado, 3 de la tarde: fila de verdad"),
   "sfx": [{"s": "ka_ching", "en": .3, "gan": -13}]}
@@ -123,7 +123,7 @@ L["s05_l09"] = {"toma": multi(("e2b_ac", 0, {"v": "tecnico"}), ("e2b_parque", .3
            "title": S("AC repair", "Arreglo del aire"), "states": [{"t": 0, "mode": "big", "x": 1390, "y": 140, "s": .8}]},
           {"c": "recibo_linea", "id": "e2b_ac", "icon": "repair", "label": S("Repair", "Arreglo"), "amount": -700, "palabra": "seven hundred"},
           {"c": "recibo_linea", "id": "e2b_ac", "icon": "power", "label": S("Generator / month", "Generador / mes"), "amount": -200, "palabra": "two hundred dollars"},
-          co((560, 420), -200, -150, icon="calendar", text=S("2 days closed", "2 días cerrado"), palabra="closed for two", hasta="fin")],
+          co((560, 420), 200, -150, icon="calendar", text=S("2 days closed", "2 días cerrado"), palabra="closed for two", hasta="fin")],
   "sfx": [{"s": "impresora", "palabra": "seven hundred", "mas": -.2, "gan": -10}, {"s": "drain", "palabra": "seven hundred", "mas": .2, "gan": -13}, {"s": "monedas", "palabra": "burns", "gan": -13}]}
 L["s05_l10"] = {"toma": multi(("e2b_parque", 0, {"v": "rojo"}), ("e2b_tu_cu", .55, {"set": "parque", "clima": "atardecer", "expr": "triste", "prop": "telefono", "saldo": "−$256", "rojo": True})),
   "sub": S("July: −$256. First month in the red.", "Julio: −$256. Primer mes en rojo."),
@@ -161,7 +161,7 @@ L["s06_l06"] = {"toma": multi(("e2b_pila", 0, {"n0": 5, "caen": [[5, .1], [6, .2
   "sfx": [{"s": "pop", "en": .12, "gan": -10}, {"s": "pop", "en": .3, "gan": -10}, {"s": "pop", "en": .45, "gan": -10}]}
 L["s06_l07"] = {"toma": multi(("e2b_pila", 0, {"n0": 9, "cam": "grua", "total": True, "tTotal": .25}), ("e2b_pila", .5, {"n0": 9, "cam": "comparar", "total": True, "tTotal": 0, "extra": True, "tExtra": .25})),
   "sub": S("Around the truck: $63,539 in a year · +$18,539 vs the truck", "Alrededor del camión: $63,539 en un año · +$18,539 vs. el camión"),
-  "hud": [{"c": "barras", "palabra": "eighteen thousand", "hasta": "fin", "x": 1500, "y": 420, "w": 560, "h": 520, "badge": "+$18,539",
+  "hud": [{"c": "barras", "palabra": "eighteen thousand", "hasta": "fin", "x": 460, "y": 420, "w": 560, "h": 520, "badge": "+$18,539",
            "items": [{"v": 45000, "icon": "truck", "color": "#F5B83D", "label": S("Truck", "Camión")}, {"v": -63539, "icon": "receipt", "label": S("Around it", "Alrededor")}]}],
   "sfx": [{"s": "golpe_grave", "palabra": "sixty-three", "gan": -5}, {"s": "drain", "palabra": "eighteen thousand", "gan": -12}]}
 L["s06_l08"] = {"toma": multi(("e2b_nuevo", 0, {"v": "concesionaria"}), ("e2b_nuevo", .3, {"v": "etiqueta"}), ("e2b_nuevo", .6, {"v": "facturas"})),

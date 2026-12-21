@@ -321,7 +321,7 @@
     {
      "c": "callout",
      "palabra": "thirteen dollars",
-     "hasta": 0.85,
+     "hasta": 0.91,
      "at": {
       "x": 760,
       "y": 420
@@ -386,7 +386,7 @@
     {
      "c": "callout",
      "palabra": "hundreds of thousands",
-     "hasta": 1.22,
+     "hasta": 1.34,
      "at": {
       "x": 1200,
       "y": 380
@@ -400,7 +400,7 @@
     {
      "c": "callout",
      "palabra": "forty-five",
-     "hasta": 0.64,
+     "hasta": 0.7,
      "at": {
       "x": 1200,
       "y": 420
@@ -625,7 +625,7 @@
      "c": "recibo",
      "id": "e2a1",
      "palabra": "Grill",
-     "hasta": "linea:s02_l12",
+     "hasta": "linea:s02_l11",
      "icon": "truck",
      "no": "0001",
      "max": 7,
@@ -923,7 +923,7 @@
     {
      "c": "etiqueta",
      "en": 0,
-     "hasta": 4.19,
+     "hasta": 3.77,
      "mode": "lower",
      "name": {
       "en": "FIRE INSPECTOR",
@@ -1082,7 +1082,7 @@
     {
      "c": "callout",
      "palabra": "add up to two thousand",
-     "hasta": 1.47,
+     "hasta": 1.55,
      "at": {
       "x": 960,
       "y": 300
@@ -1373,7 +1373,7 @@
     {
      "c": "etiqueta",
      "en": 0,
-     "hasta": 2.49,
+     "hasta": 2.46,
      "mode": "lower",
      "name": {
       "en": "ROSA",

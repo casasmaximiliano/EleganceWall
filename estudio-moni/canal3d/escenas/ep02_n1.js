@@ -88,8 +88,8 @@ export function camionEP2(K, o = {}) {
   const wrap = o.wrap ?? true, L = 5.2, H = 2.6, Dd = 2.3, y0 = .55, vw = 2.4, vh = 1.1, vy = y0 + 1.1, vx = -.5, zf = Dd / 2 - .06;
   const mBody = new THREE.MeshStandardMaterial({color: o.color ?? '#eef0f2', roughness: .6}), blanco = P.blanco;
   const mCab = new THREE.MeshStandardMaterial({color: wrap ? TURQUESA : (o.color ?? '#eef0f2'), roughness: .55});
-  K.rb(L, .25, Dd, P.grisOsc, 0, y0 + .12, 0, p); K.rb(L, H, .12, mBody, 0, y0 + H / 2, -Dd / 2 + .06, p); K.rb(.12, H, Dd, mBody, -L / 2 + .06, y0 + H / 2, 0, p); K.rb(.12, H, Dd, mBody, L / 2 - .06, y0 + H / 2, 0, p);
-  K.rb(L, .2, Dd, blanco, 0, y0 + H, 0, p);
+  K.rb(L - .04, .25, Dd - .04, P.grisOsc, 0, y0 + .12, 0, p); K.rb(L, H, .12, mBody, 0, y0 + H / 2, -Dd / 2 + .06, p); K.rb(.12, H, Dd, mBody, -L / 2 + .06, y0 + H / 2, 0, p); K.rb(.12, H, Dd, mBody, L / 2 - .06, y0 + H / 2, 0, p);
+  K.rb(L + .04, .2, Dd + .04, blanco, 0, y0 + H, 0, p);   // QA v3: techo un poco más grande que las paredes (sin z-fighting)
   K.rb(L, vy - y0 - vh / 2 + .02, .12, mBody, 0, (y0 + vy - vh / 2) / 2 + .01, zf, p); K.rb(L, y0 + H - (vy + vh / 2), .12, mBody, 0, (vy + vh / 2 + y0 + H) / 2, zf, p);
   K.rb((L / 2 + vx - vw / 2), vh, .12, mBody, (-L / 2 + vx - vw / 2) / 2, vy, zf, p); K.rb((L / 2 - vx - vw / 2), vh, .12, mBody, (L / 2 + vx + vw / 2) / 2, vy, zf, p);
   // stickers del wrap (cada uno en un grupo anclado en su borde izquierdo, para desenrollarlo con scale.x)

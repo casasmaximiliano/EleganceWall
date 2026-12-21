@@ -275,7 +275,7 @@ function barras(hud, p) {
     cols.forEach((c, i) => {
       const u = E.outCubic(k01(t, t0 + .35 + i * .22, t0 + 1.25 + i * .22));
       c.bar.style.height = (plotH * Math.abs(c.it.v) / vmax * u).toFixed(1) + 'px';
-      setText(c.v, money(Math.round(c.it.v * u), {short: c.it.short})); c.v.style.opacity = k01(u, 0, .2);
+      setText(c.v, c.it.num ? String(Math.round(c.it.v * u)) : money(Math.round(c.it.v * u), {short: c.it.short})); c.v.style.opacity = k01(u, 0, .2);
       const s = E.outBack(k01(t, t0 + .2 + i * .22, t0 + .6 + i * .22)); c.icn.style.transform = `scale(${s.toFixed(3)})`;
     });
     if (bd) {

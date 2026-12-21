@@ -444,7 +444,7 @@
      "c": "barras",
      "palabra": "twelve thousand",
      "hasta": "fin",
-     "x": 1440,
+     "x": 460,
      "y": 430,
      "w": 640,
      "h": 520,
@@ -1090,7 +1090,7 @@
       "y": 830
      },
      "en": 0.05,
-     "hasta": 5.93
+     "hasta": 4.83
     }
    ]
   },
@@ -1141,6 +1141,7 @@
      "items": [
       {
        "v": 56,
+       "num": true,
        "icon": "flower",
        "color": "#2FAE74",
        "label": {
@@ -1150,6 +1151,7 @@
       },
       {
        "v": 45,
+       "num": true,
        "icon": "sun",
        "color": "#E4513F",
        "label": {
@@ -1320,7 +1322,7 @@
       "x": 560,
       "y": 420
      },
-     "dx": -200,
+     "dx": 200,
      "dy": -150,
      "icon": "calendar",
      "text": {
@@ -1830,7 +1832,7 @@
      "c": "barras",
      "palabra": "eighteen thousand",
      "hasta": "fin",
-     "x": 1500,
+     "x": 460,
      "y": 420,
      "w": 560,
      "h": 520,

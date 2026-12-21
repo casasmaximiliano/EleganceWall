@@ -76,7 +76,7 @@ l['s01_l06'] = {'toma': T('s01_l06', ('', 'e2a_parque_orbita', {'clima': 'atarde
                 'sfx': [{'s': 'tic_tac', 'en': 0, 'gan': -14, 'hasta': 4}, {'s': 'pop', 'en': .05, 'gan': -8}, {'s': 'pop', 'en': .35, 'gan': -8}, {'s': 'pop', 'en': .65, 'gan': -8}]}
 # ---------------- 2 · LEVEL 1 · THE SETUP
 l['s02_l00'] = {'toma': T('s02_l00', ('', 'e2a_lote', {'v': 'orbita'}), ('You find', 'e2a_camion_gira'), ('Grill', 'e2a_interior_pan')), 'sub': S('February · a 12-year-old step van', 'Febrero · una camioneta de 12 años'),
-                'hud': [{'c': 'recibo', 'id': 'e2a1', 'palabra': 'Grill', 'hasta': 'linea:s02_l12', 'icon': 'truck', 'no': '0001', 'max': 7,
+                'hud': [{'c': 'recibo', 'id': 'e2a1', 'palabra': 'Grill', 'hasta': 'linea:s02_l11', 'icon': 'truck', 'no': '0001', 'max': 7,
                          'states': [{'t': {'linea': 's02_l00', 'palabra': 'Grill'}, 'mode': 'big', 'x': 1600, 'y': 40, 's': .58}]}]}
 l['s02_l01'] = {'toma': 'e2a_cheque', 'sub': S('The biggest check of your life: $45,000', 'El cheque más grande de tu vida: $45,000'),
                 'hud': [rl('Forty-five thousand', 'truck', S('Used truck', 'Camión usado'), -45000)],
