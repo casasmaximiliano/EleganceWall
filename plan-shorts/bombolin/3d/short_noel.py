@@ -17,10 +17,12 @@ import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
+sys_argv0 = list(sys.argv)
 OUT = sys.argv[1]
 A0, B0 = int(sys.argv[2]), int(sys.argv[3])
 SAMPLES = int(sys.argv[sys.argv.index("--samples") + 1]) if "--samples" in sys.argv else 12
 PRUEBA = "--prueba" in sys.argv
+FONDO = "--fondo" in sys.argv   # renderiza UNA vez el pueblo (sin personajes) con la cámara fija y lente muy abierto
 LISTA = [int(x) for x in sys.argv[sys.argv.index("--lista") + 1].split(",")] if "--lista" in sys.argv else None
 sys.argv = [sys.argv[0], os.path.join(OUT, "_tmp"), "__ninguno__"]
 import bpy  # noqa: E402
@@ -79,6 +81,10 @@ def alto_de(objs):
     return max(zs) - min(zs), min(zs)
 
 
+LUCES = [("key", (-3, -4, 5), 260, 4, (1, 0.96, 0.9)), ("fill", (4, -3, 2.5), 90, 5, (0.85, 0.9, 1)),
+         ("rim", (0, 4, 4), 220, 3, (1, 1, 1))]   # las de modelos.camera_and_lights
+
+
 def armar():
     sc = S.reset(W, H)
     sc.eevee.taa_render_samples = SAMPLES
@@ -89,13 +95,23 @@ def armar():
     cfg = VI.TEMAS["pueblo_navidad"]
     e, c = S.SUN[cfg["sun"]]
     S.sun(sc, e, c)
-    cfg["build"]()
-    # luz suave de relleno para los personajes (el sol del pueblo es de noche azulada)
-    L = bpy.data.lights.new("relleno", "SUN")
-    L.energy, L.color, L.angle = 1.6, (1.0, 0.95, 0.88), 0.6
-    lo = bpy.data.objects.new("relleno", L)
-    sc.collection.objects.link(lo)
-    lo.rotation_euler = (math.radians(55), 0, math.radians(-20))
+    if FONDO:
+        cfg["build"]()
+        return sc, None, None, None, [], [], []
+    # personajes con LA MISMA luz y exposición con que se hicieron sus sprites de los episodios (modelos.py):
+    # tres luces de área (principal, relleno y contraluz) que acompañan a quien está en foco; sin el sol azulado
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    sc.view_settings.exposure = 0.35
+    bg_ = sc.world.node_tree.nodes["Background"]
+    bg_.inputs[0].default_value = (0.85, 0.9, 1.0, 1)
+    bg_.inputs[1].default_value = 0.35
+    for name, loc, energy, size, color in LUCES:
+        L = bpy.data.lights.new(name, "AREA")
+        L.energy, L.size, L.color = energy * 2.2, size * 1.8, color
+        o = bpy.data.objects.new("luz_" + name, L)
+        sc.collection.objects.link(o)
+        o["rel"] = loc
     # los modelos de personajes arman su geometría en la escena actual (sin borrar nada ni poner cámara)
     M.reset = lambda: bpy.context.scene
     M.camera_and_lights = lambda *a, **k: None
@@ -146,11 +162,12 @@ def armar():
     # --- la nube de nieve del aterrizaje
     Sn = M.mat("puff", (250, 252, 255), 0.9)
     puff = []
-    for j in range(11):
-        ang = j * 2 * math.pi / 11
-        o = M.sphere((0, 0, 0), (1, 1, 0.8), Sn, seg=20, name="puff")
+    for j in range(22):
+        ang = j * 2 * math.pi / 22 + 0.4 * (j % 2)
+        o = M.sphere((0, 0, 0), (1, 1, 0.8), Sn, seg=16, name="puff")
         o["ang"] = ang
-        o["r"] = 1.0 + 0.35 * (j % 3)
+        o["r"] = 0.9 + 0.3 * (j % 4)
+        o["zz"] = 0.2 + 0.25 * (j % 3)
         puff.append(o)
     return sc, pipo, noel, trineo, cerrada, abierta, puff
 
@@ -158,15 +175,15 @@ def armar():
 # ------------------------------------------------------------------ animación (función pura del tiempo)
 def vuelo(t):
     """Posición, rumbo (yaw) y alabeo del trineo. Baja en espiral (una vuelta entera) y planea hasta aterrizar."""
-    C = Vector((2.0, 9.0, 0.0))
+    C = Vector((2.5, 15.0, 0.0))
     t0, t1 = 0.0, T_ATERRIZA
     u = min(1.0, max(0.0, (t - t0) / (t1 - t0)))
     th = lerp(math.radians(-30), math.radians(-30 - 400), u)     # da más de una vuelta
-    r = lerp(7.5, 2.5, u)
-    z = lerp(15.0, 0.0, smooth(u) ** 0.9)
+    r = lerp(6.0, 3.0, u)
+    z = 17.0 * (1.0 - u ** 2.4)
     p = C + Vector((r * math.cos(th), r * math.sin(th), 0.0))
     # el último tramo se funde con la recta de aterrizaje
-    w = smooth((u - 0.72) / 0.28)
+    w = smooth((u - 0.62) / 0.38)
     p = p.lerp(TRINEO_EN, w)
     p.z = z
     # rumbo = tangente de la espiral (sentido horario)
@@ -178,23 +195,40 @@ def vuelo(t):
     return p, yaw, roll, pitch
 
 
+CENTRO = (PIPO_EN + NOEL_EN) / 2 + Vector((0, 0, 1.05))
+CAM_LOC = CENTRO + Vector((0.0, -6.3, 0.55))
+F_FONDO = 10.0                      # lente del fondo (muy abierto: tiene todo el cielo por donde baja el trineo)
+FONDO_RES = (4320, 7680) if not PRUEBA else (1080, 1920)
+
+
+def cam_rot():
+    return (CENTRO - CAM_LOC).normalized().to_track_quat("-Z", "Y").to_euler()
+
+
+def a_camara(P):
+    """Punto del mundo en coordenadas de la cámara fija (x derecha, y arriba, z hacia atrás)."""
+    R = cam_rot().to_matrix()
+    return R.transposed() @ (P - CAM_LOC)
+
+
 def cam_at(t):
-    """Cámara: mira al cielo y sigue al trineo; baja y muestra a Bombolín; después el baile con vuelta lenta."""
+    """Lente y desplazamiento (shift) de la cámara fija: mira al cielo siguiendo al trineo, baja hasta Bombolín y
+    después acompaña el baile con un zoom y un vaivén suaves."""
     p, *_ = vuelo(min(t, T_ATERRIZA))
-    centro = (PIPO_EN + NOEL_EN) / 2 + Vector((0, 0, 1.05))
     u_baile = smooth((t - 4.3) / 1.6)
-    ang = math.radians(10) * math.sin(max(0.0, t - 7.0) * 2 * math.pi / 14.0)  # vaivén lento alrededor de los dos
-    dist = lerp(6.6, 6.0, smooth((t - 20) / 10))
-    cb = centro + Vector((math.sin(ang) * dist, -math.cos(ang) * dist, 0.55))
-    ca = Vector((1.6, -3.2, 1.1))
-    loc = ca.lerp(cb, u_baile)
-    tgt = (p + Vector((0, 0, 1.2))).lerp(centro, u_baile)
-    lens = lerp(40.0, 24.0, u_baile)
-    # golpe del aterrizaje
+    tgt = (p + Vector((0, 0, 1.6))).lerp(CENTRO + Vector((0, 0, 0.1)), u_baile)
+    lens = lerp(40.0, 33.0, u_baile)
+    if t > 7.0:
+        lens += 2.5 * smooth((t - 7.0) / 20.0) + 0.6 * math.sin((t - 7.0) * 2 * math.pi / 8.0)
+    q = a_camara(tgt)
+    sx = lens * q.x / -q.z / 36.0
+    sy = lens * q.y / -q.z / 36.0
+    if t > 7.0:
+        sx += 0.012 * math.sin((t - 7.0) * 2 * math.pi / 11.0)
     s = t - T_ATERRIZA
-    if 0 <= s < 0.35:
-        loc += Vector((0, 0, 0.06 * math.sin(s * 70) * (1 - s / 0.35)))
-    return loc, tgt, lens
+    if 0 <= s < 0.35:  # golpe del aterrizaje
+        sy += 0.006 * math.sin(s * 70) * (1 - s / 0.35)
+    return lens, sx, sy
 
 
 def paso(t, lado):
@@ -221,6 +255,17 @@ def paso(t, lado):
     return dz, rx, ry, yaw, sz
 
 
+def poner_camara(cam, lens, sx, sy):
+    cam.location = CAM_LOC
+    cam.rotation_euler = cam_rot()
+    cam.data.lens = lens
+    cam.data.sensor_fit = "VERTICAL"
+    cam.data.sensor_height = 36.0
+    cam.data.sensor_width = 36.0
+    cam.data.shift_x, cam.data.shift_y = sx, sy
+    cam.data.clip_start, cam.data.clip_end = 0.1, 400.0
+
+
 def cantando(t):
     return any(a - 0.03 <= t < b + 0.05 for a, b in PALABRAS)
 
@@ -233,13 +278,16 @@ def poner(o, loc, rot, k, sz=1.0):
 
 def aplicar(t, sc, pipo, noel, trineo, cerrada, abierta, puff):
     cam = sc.camera
-    loc, tgt, lens = cam_at(t)
-    cam.location = loc
-    cam.data.lens = lens
-    cam.data.sensor_fit = "VERTICAL"
-    cam.data.sensor_height = 36.0
-    d = (tgt - loc).normalized()
-    cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    lens, sx, sy = cam_at(t)
+    poner_camara(cam, lens, sx, sy)
+    # las luces acompañan al foco (el trineo en el cielo, después los dos que bailan); a la escala de los personajes
+    pv, *_ = vuelo(min(t, T_ATERRIZA))
+    foco = (pv + Vector((0, 0, 1.0))).lerp(CENTRO, smooth((t - 4.3) / 1.6))
+    for o in bpy.data.objects:
+        if o.name.startswith("luz_"):
+            rel = Vector(o["rel"]) * 1.4
+            o.location = foco + rel
+            o.rotation_euler = (foco - o.location).normalized().to_track_quat("-Z", "Y").to_euler()
     # trineo
     p, yaw, roll, pitch = vuelo(t)
     kt = trineo["k"]
@@ -260,7 +308,7 @@ def aplicar(t, sc, pipo, noel, trineo, cerrada, abierta, puff):
     elif t < T_SALTO1:
         u = (t - T_SALTO0) / (T_SALTO1 - T_SALTO0)
         q = seat.lerp(NOEL_EN, smooth(u))
-        q.z = lerp(seat.z, 0.0, u) + 2.6 * 4 * u * (1 - u)
+        q.z = lerp(seat.z, 0.0, u) + 1.5 * 4 * u * (1 - u)
         y_fin = 2 * math.pi * 1 + 0.0
         poner(noel, q, (0, 0, lerp(yaw_seat, y_fin, smooth(u))), kn)
     else:
@@ -283,16 +331,36 @@ def aplicar(t, sc, pipo, noel, trineo, cerrada, abierta, puff):
         o.hide_render = not abre
     # nube de nieve
     for o in puff:
-        if 0 <= s < 1.1:
-            g = smooth(s / 0.18)
-            fade = 1.0 - smooth((s - 0.4) / 0.7)
-            rr = o["r"] * (0.6 + 1.6 * g + 0.4 * s)
-            o.location = TRINEO_EN + Vector((math.cos(o["ang"]) * rr, math.sin(o["ang"]) * rr * 0.7, 0.35 + 0.5 * s))
-            k = (0.45 + 0.55 * g) * fade * (0.9 + 0.2 * (o["r"] > 1.2))
+        if 0 <= s < 0.9:
+            g = smooth(s / 0.15)
+            fade = 1.0 - smooth((s - 0.25) / 0.6)
+            rr = o["r"] * (0.5 + 1.2 * g + 0.8 * s)
+            o.location = TRINEO_EN + Vector((math.cos(o["ang"]) * rr * 1.3, math.sin(o["ang"]) * rr * 0.6,
+                                             o["zz"] + 0.9 * s))
+            k = (0.2 + 0.3 * g) * fade
             o.scale = (k, k, k * 0.8)
             o.hide_render = k < 0.02
         else:
             o.hide_render = True
+
+
+def sombras(sc, objs, t):
+    """Dónde van las sombras de contacto (las dibuja el armado final): pie de cada uno en píxeles y su ancho."""
+    from bpy_extras.object_utils import world_to_camera_view
+    cam = sc.camera
+    bpy.context.view_layer.update()
+    out = []
+    pipo, noel, trineo = objs[0], objs[1], objs[2]
+    for o, ancho, alto_max in ((pipo, 1.0, 1.2), (noel, 1.3, 1.6), (trineo, 3.4, 4.0)):
+        P = o.matrix_world.translation
+        if P.z > alto_max:
+            continue
+        a = world_to_camera_view(sc, cam, Vector((P.x, P.y, 0.0)))
+        b = world_to_camera_view(sc, cam, Vector((P.x + ancho / 2, P.y, 0.0)))
+        if a.z <= 0:
+            continue
+        out.append(dict(u=a.x, v=1 - a.y, r=abs(b.x - a.x), k=max(0.0, 1 - P.z / alto_max)))
+    return out
 
 
 def main():
@@ -300,15 +368,27 @@ def main():
     escena = armar()
     sc = escena[0]
     objs = escena[1:]
+    if FONDO:
+        sc.render.resolution_x, sc.render.resolution_y = FONDO_RES
+        sc.eevee.taa_render_samples = max(SAMPLES, 24)
+        poner_camara(sc.camera, F_FONDO, 0.0, 0.0)
+        sc.render.filepath = os.path.join(OUT, "fondo.png")
+        bpy.ops.render.render(write_still=True)
+        json.dump(dict(f=F_FONDO, res=FONDO_RES), open(os.path.join(OUT, "fondo.json"), "w"))
+        print("LISTO fondo", flush=True)
+        return
     a = A0
-    sc.frame_start, sc.frame_end = A0, B0 - 1
-    for f in (LISTA or range(A0, B0)):
+    paso_ = int(sys_argv0[sys_argv0.index("--paso") + 1]) if "--paso" in sys_argv0 else 1
+    for f in (LISTA or range(A0, B0, paso_)):
         if os.path.exists(os.path.join(OUT, f"f_{f:04d}.png")):
             continue
         sc.frame_set(f)
         aplicar(f / FPS, sc, *objs)
         sc.render.filepath = os.path.join(OUT, f"f_{f:04d}.png")
         bpy.ops.render.render(write_still=True)
+        lens, sx, sy = cam_at(f / FPS)
+        json.dump(dict(lens=lens, sx=sx, sy=sy, sombras=sombras(sc, objs, f / FPS)),
+                  open(os.path.join(OUT, f"f_{f:04d}.json"), "w"))
         print("CUADRO", f, flush=True)
         a = f
     print("LISTO", A0, B0, a, flush=True)

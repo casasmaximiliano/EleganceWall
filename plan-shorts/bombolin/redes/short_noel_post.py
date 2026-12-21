@@ -20,6 +20,7 @@ FONT = os.path.join(BASE, "branding", "fonts", "fredoka-latin-700-normal.woff")
 FPS = 60
 W, H = 1080, 1920
 CIELO = ((92, 150, 232), (205, 228, 255))
+PAD = 0.32   # franja de cielo agregada arriba del fondo (el trineo empieza muy alto)
 
 
 def lineas():
@@ -38,6 +39,48 @@ def lineas():
     return out
 
 
+def con_cielo(fondo):
+    """El fondo de Blender tiene el cielo transparente: degradé de arriba (más azul) hacia el horizonte."""
+    bw, bh = fondo.size
+    pad = int(PAD * bh)
+    g = (np.arange(bh + pad, dtype=np.float32)[:, None] - pad) / bh
+    c = np.zeros((bh + pad, bw, 3), np.float32)
+    top, hor = (60, 110, 215), (205, 228, 255)
+    for k in range(3):
+        c[..., k] = top[k] + (hor[k] - top[k]) * np.clip(g / 0.55, 0, 1)
+    im = Image.fromarray(c.astype(np.uint8)).convert("RGBA")
+    im.alpha_composite(fondo, (0, pad))
+    return im
+
+
+def recorte(fondo, fj, cj):
+    """Parte del fondo que ve la cámara en este cuadro (misma cámara fija: solo cambian lente y desplazamiento)."""
+    bw, bh = fondo.size
+    bh0 = bh / (1 + PAD)
+    pad = bh - bh0
+    f0, f, sx, sy = fj["f"], cj["lens"], cj["sx"], cj["sy"]
+    sw, sh = 36.0 * W / H, 36.0     # sensor (alto 36 mm, vertical)
+
+    def a_fondo(u, v):  # u, v del cuadro (0..1, v hacia abajo) -> píxel del fondo
+        tx = ((u - 0.5) * sw + sx * 36.0) / f
+        ty = ((0.5 - v) * sh + sy * 36.0) / f
+        return (0.5 + tx * f0 / sw) * bw, pad + (0.5 - ty * f0 / sh) * bh0
+    l, t = a_fondo(0, 0)
+    r, b = a_fondo(1, 1)
+    return fondo.resize((W, H), Image.LANCZOS, box=(l, t, r, b))
+
+
+def sombras(im, cj):
+    from PIL import ImageFilter
+    ly = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(ly)
+    for s_ in cj.get("sombras", []):
+        cx, cy, r = s_["u"] * W, s_["v"] * H, s_["r"] * W
+        d.ellipse([cx - r, cy - r * 0.28, cx + r, cy + r * 0.28], fill=int(120 * s_["k"]))
+    ly = ly.filter(ImageFilter.GaussianBlur(12))
+    im.paste((30, 40, 80), (0, 0), ly)
+
+
 def main():
     src, salida = sys.argv[1], sys.argv[2]
     hasta = float(sys.argv[sys.argv.index("--hasta") + 1]) if "--hasta" in sys.argv else 36.3
@@ -54,6 +97,9 @@ def main():
     rnd = np.random.RandomState(3)
     copos = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(3, 9), rnd.uniform(40, 110), rnd.uniform(0, 6.28))
              for _ in range(70)]
+    fondo = Image.open(os.path.join(src, "fondo.png")).convert("RGBA")
+    fj = json.load(open(os.path.join(src, "fondo.json")))
+    fondo = con_cielo(fondo)
     mp3 = os.path.join(CANC, "cancion.mp3")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-t", str(hasta), "-i", mp3, "-af", f"afade=t=out:st={hasta - 0.5}:d=0.5",
@@ -69,7 +115,9 @@ def main():
         fr = Image.open(ultimo).convert("RGBA")
         if fr.size != (W, H):
             fr = fr.resize((W, H), Image.LANCZOS)
-        im = cielo.copy()
+        cj = json.load(open(ultimo[:-4] + ".json"))
+        im = recorte(fondo, fj, cj)
+        sombras(im, cj)
         im.alpha_composite(fr)
         d = ImageDraw.Draw(im, "RGBA")
         for (x, y, r, v, ph) in copos:  # nieve que cae (delante de todo, suave)
