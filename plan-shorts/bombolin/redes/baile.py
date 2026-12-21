@@ -23,7 +23,7 @@ def _escena(tema, who, pasos, pos="centro", vista="general", extra=()):
     """Una escena con uno o varios personajes (who = "TOTO" o "PIPO TOTO ZUMBI"), de frente y con la cámara general
     quieta en cuerpo entero. pos: un lugar o (x, y) para uno solo, o {personaje: lugar} para el grupo. Todos hacen
     el mismo paso a la vez (como en los Reels de baile de referencia)."""
-    nombres = [w.split(":")[0] for w in who.split()]
+    nombres = [w.replace("_", " ") if w.startswith("G:") else w.split(":")[0] for w in who.split()]
     if not isinstance(pos, dict):
         if len(nombres) == 1:
             pos = {nombres[0]: pos}
@@ -31,6 +31,9 @@ def _escena(tema, who, pasos, pos="centro", vista="general", extra=()):
             x0, y0 = pos if isinstance(pos, tuple) else (0.0, 1.5)
             n = len(nombres)
             pos = {w: (x0 + (i - (n - 1) / 2) * 1.9, y0 + (0.3 if i % 2 else 0.0)) for i, w in enumerate(nombres)}
+    if "ESTRELLA25" in extra:  # la estrella de Toto en la punta del árbol de la plaza (como en el día 25)
+        import eps_25_nuevo as E25
+        extra = [E25.ESTRELLA if x == "ESTRELLA25" else x for x in extra]
     st = [dict(mode="mundo", tema=tema), *[dict(mode="pos", who=w, at=at) for w, at in pos.items()],
           dict(mode="cam", vista=vista, frm=0, solo=True, cuerpo=True), *extra]
     for j, q in enumerate((pasos * 12)[:48]):
@@ -62,6 +65,18 @@ BAILES = {
                            pos=dict(TOTO=(-0.9, -0.4), ZUMBI=(0.9, -0.6))),
     "luces_grupo": dict(cancion="luces", tema="cuarto_navidad", who="LULA:happy TOTO", hasta=24.0,
                         pos=dict(LULA=(-2.9, 1.2), TOTO=(-1.2, 1.4))),
+    # short de Navidad (21/12): el trineo baja del cielo en la intro de «¡Jo, jo, jo! ¿Quién llegó?», aterriza con
+    # una nube de nieve justo en «¿Quién llegó?» y de la nube sale Papá Noel a bailar con Bombolín
+    "noel_trineo": dict(cancion="noel", tema="pueblo_sinestrella", who="PIPO G:Papá_Noel", hasta=36.3,
+                        pos={"PIPO": (1.2, 1.1), "G:Papá Noel": (3.0, 1.5)}, extra=[
+                            dict(sp="sleigh25_vuelo", em="•", mode="vuela", frm=0, size=0.17, t0=0.15, t1=5.55,
+                                 t_fin=5.75, quieta=True,
+                                 pts=[(1.15, 0.02), (0.75, 0.08), (0.45, 0.13), (0.97, 0.30),
+                                      dict(obj=(2.9, 3.4, 0.6))]),
+                            dict(sp="sleigh25", em="•", mode="ground", at=(2.9, 3.4), alto=1.15, frm=0, magia=True,
+                                 aparece_t=5.6),
+                            dict(mode="rompe", obj=(3.0, 2.4, 2.6), frm=0, t=5.55, dur=1.1, sp="snowball19", n=6),
+                            dict(mode="aparece", who="G:Papá Noel", t=5.6), "ESTRELLA25"]),
 }
 
 
@@ -101,7 +116,8 @@ def main():
     pasos = a.pasos.split(",") if a.pasos else PASOS
     plan, song, align = C.load_song(b["cancion"])
     nombres = {s["section_name"] for s in plan["composition_plan"]["sections"]}
-    esc = {n: [_escena(b["tema"], b["who"], pasos, b.get("pos", "centro"), b.get("vista", "general"))] for n in nombres | {"Chorus"}}
+    esc = {n: [_escena(b["tema"], b["who"], pasos, b.get("pos", "centro"), b.get("vista", "general"), b.get("extra", ()))]
+           for n in nombres | {"Chorus"}}
     segs, events, total = C.build(plan, song, align, esc, cfg["bpm"], False, cfg.get("letra"), gestos=False)
     segs, events = una_escena(segs, events, b["hasta"])
     W, H = 1080, 1920

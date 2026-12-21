@@ -1307,6 +1307,9 @@ class Painter:
     def draw_cast(self, frame, sg, fi, tt, speaking):
         W, H = self.W, self.H
         items = sg["chars"] + ["G:" + g for g in sg["guests"]]
+        for ap_ in sg.get("stage") or []:  # dict(mode="aparece", who=..., t=segundos): no se ve antes de ese momento
+            if ap_.get("mode") == "aparece" and tt < float(ap_.get("t", 0.0)):
+                items = [x_ for x_ in items if x_ != ap_["who"]]
         k = max(1, len(items))
         land = W > H
         sc = {1: 1.0, 2: 1.0, 3: 0.92, 4: 0.82, 5: 0.74}.get(k, 0.66) if land else {1: 1, 2: 0.95, 3: 0.8}.get(k, 0.62)
@@ -2289,6 +2292,8 @@ class Painter:
         """Objetos que aparecen o se van en una palabra (para cambiar algo justo cuando se canta): «desde_palabra»
         = índice de la palabra de su frase «frm» desde la que se ve; «hasta» = (frase, palabra) desde la que ya no.
         Sin esas claves (lo de siempre) siempre es True."""
+        if it.get("aparece_t") is not None and tt < float(it["aparece_t"]):  # tiempo absoluto (shorts de canciones)
+            return False
         if "desde_palabra" not in it and "hasta" not in it:
             return True
         evs = [e for e in self.events if e["seg"] == si]
@@ -2553,6 +2558,10 @@ class Painter:
                     continue
                 t0 = evs[a0]["t"] + it.get("demora", 0.0)
                 t1 = evs[b0 + 1]["t"] if b0 + 1 < len(evs) else evs[-1]["t"] + len(evs[-1]["a"]) / SR
+                if it.get("t0") is not None:  # tiempos absolutos (shorts de canciones: el trineo baja en la intro)
+                    t0, t1 = float(it["t0"]), float(it.get("t1", t1))
+                if it.get("t_fin") is not None and tt > float(it["t_fin"]):
+                    continue
                 u = min(1.0, max(0.0, (tt - t0) / max(0.4, t1 - t0)))
                 pts = [self._pt_vuela(p_) for p_ in it["pts"]]
                 q = u * (len(pts) - 1)
@@ -2576,6 +2585,8 @@ class Painter:
                     continue
                 at = it.get("at", 0.0)
                 t0 = evs[k0]["t"] + (len(evs[k0]["a"]) / SR if at == "fin" else float(at if at != "inicio" else 0.0))
+                if it.get("t") is not None:  # tiempo absoluto
+                    t0 = float(it["t"])
                 s = tt - t0
                 dur = it.get("dur", 1.0)
                 if s < 0 or s > dur:
