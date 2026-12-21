@@ -1703,6 +1703,110 @@ ESCENAS_ADORNO = {
 }
 
 
+# ---- día 25: «¡Jo, jo, jo! ¿Quién llegó?» (canciones/noel, mariachi navideño 120 bpm, eco con gestos para acercarse
+# de a poquito: mirar de lejos, saludar, tap tap, plas plas; fuerte y bajito con la risa). De noche en la plaza, con la
+# estrella chueca de Toto en la punta del árbol. El primer estribillo = Lula con miedo mirando a Papá Noel; los demás,
+# todos bailando con Papá Noel. (El puente salió mal cantado y se sacó del archivo.)
+def _mu25(parado=True):
+    import eps_25_nuevo as X
+    return [dict(mode="mundo", tema="pueblo_sinestrella"), dict(mode="luz", nivel="bajita", frm=0, at="inicio"),
+            X.ESTRELLA, *([X.PARADO] if parado else [])]
+
+
+_N25 = "G:Papá Noel"
+
+
+def _coro_noel(miedo=False):
+    todos = "PIPO TOTO LULA:happy ZUMBI ABU G:Papá_Noel"
+    pos = dict(PIPO=(-0.6, -0.2), TOTO=(0.6, 0.2), LULA=(-1.8, 0.6), ZUMBI=(-2.8, 0.2), ABU=(-3.6, 1.2))
+    lula = "LULA:sad" if miedo else "LULA:happy"
+    return [
+        # «¡Jo, jo, jo! ¿Quién llegó?»
+        ("snow", f"{lula} G:Papá_Noel", [*_mu25(), *_pos(LULA=(-0.8, -1.0)), dict(mode="pos", who=_N25, at=(2.0, 1.6)),
+                                         _cam("general"), _ac("LULA", "mirar_camara"),
+                                         _ac("LULA", "temblar") if miedo else _ac("LULA", "girar"),
+                                         _ac(_N25, "brazos_arriba")]),
+        # «¡Jo, jo, jo! ¡Ya llegó!»
+        ("snow", "G:Papá_Noel TOTO PIPO", [*_mu25(), dict(mode="pos", who=_N25, at=(1.2, 1.2)),
+                                          *_pos(TOTO=(-0.4, 0.2), PIPO=(-1.6, -0.2)), _cam("general"),
+                                          _ac(_N25, "mirar_camara"), _ac("TOTO", "saltar_alto"),
+                                          _ac("PIPO", "brazos_arriba")]),
+        # «Si algo nuevo me da miedo,»
+        ("snow", f"{lula} ABU", [*_mu25(), *_pos(LULA=(-0.6, -0.4), ABU=(-2.0, 0.4)), _cam("general"),
+                                 _ac("LULA", "esconderse") if miedo else _ac("LULA", "temblar"),
+                                 _ac("ABU", "abrazar", hacia="LULA")]),
+        # «de a poquito yo me acerco.»
+        ("snow", todos, [*_mu25(), *_pos(**pos), dict(mode="pos", who=_N25, at=(2.2, 1.6)), _cam("general"),
+                         *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ZUMBI", "ABU")],
+                         _ac("LULA", "brazos_arriba"), _ac(_N25, "brazos_arriba")]),
+    ]
+
+
+def _verso1_noel():
+    return [
+        # «Lo miro desde lejitos,»
+        ("snow", "LULA:shy G:Papá_Noel", [*_mu25(), *_pos(LULA=(-3.0, 2.6)), dict(mode="pos", who=_N25, at=(2.2, 1.6)),
+                                         _cam("general"), _ac("LULA", "esconderse"), _ac("LULA", "senalar", hacia=_N25)]),
+        # «con mis ojos redonditos.»
+        ("snow", "LULA:shy", [*_mu25(), *_pos(LULA=(-0.4, -0.6)), _cam("general"), _ac("LULA", "mirar_camara")]),
+        # «Saludo con la manito:»
+        ("snow", "PIPO LULA:calm", [*_mu25(), *_pos(PIPO=(-0.6, -0.4), LULA=(0.8, -0.2)), _cam("general"),
+                                    _ac("PIPO", "brazos_arriba"), _ac("LULA", "brazos_arriba")]),
+        # «¡hola, hola, despacito!»
+        ("snow", "G:Papá_Noel", [*_mu25(), dict(mode="pos", who=_N25, at=(0.6, 0.0)), _cam("general"),
+                                 _ac(_N25, "mirar_camara"), _ac(_N25, "brazos_arriba")]),
+    ]
+
+
+def _verso2_noel():
+    return [
+        # «Doy un paso: ¡tap, tap, tap!»
+        ("snow", "LULA:calm G:Papá_Noel", [*_mu25(), *_pos(LULA=(-2.4, 1.2)), dict(mode="pos", who=_N25, at=(1.6, 1.4)),
+                                          _cam("general"), dict(mode="walk", who="LULA", to=(-1.4, 1.2), frm=0)]),
+        # «Otro paso: ¡tap, tap, tap!»
+        ("snow", "TOTO PIPO", [*_mu25(), *_pos(TOTO=(-0.6, 0.0), PIPO=(0.8, -0.2)), _cam("general"),
+                               _ac("TOTO", "saltitos"), _ac("PIPO", "saltitos")]),
+        # «¿Me das la mano? ¡Plas, plas!»
+        ("snow", "LULA:happy G:Papá_Noel", [*_mu25(), *_pos(LULA=(-0.2, 1.0)), dict(mode="pos", who=_N25, at=(1.2, 1.4)),
+                                           _cam("general"), _ac("LULA", "aplaudir"), _ac(_N25, "aplaudir")]),
+        # «¡Ya no tengo miedo, ya!»
+        ("snow", "LULA:happy ZUMBI", [*_mu25(), *_pos(LULA=(-0.2, -0.4), ZUMBI=(1.2, -0.2)), _cam("general"),
+                                     _ac("LULA", "saltar_alto"), dict(mode="sparkle", who="LULA"), _ac("ZUMBI", "girar")]),
+    ]
+
+
+def _verso3_noel():
+    return [
+        # «Tiene barba de algodón»
+        ("snow", "G:Papá_Noel LULA:happy", [*_mu25(), dict(mode="pos", who=_N25, at=(0.8, 0.6)),
+                                           *_pos(LULA=(-0.6, 0.2)), _cam("general"), _ac("LULA", "senalar", hacia=_N25),
+                                           _ac(_N25, "mirar_camara")]),
+        # «y una panza de tambor.»
+        ("snow", "G:Papá_Noel TOTO", [*_mu25(), dict(mode="pos", who=_N25, at=(0.8, 0.6)), *_pos(TOTO=(-0.6, 0.0)),
+                                     _cam("general"), _ac("TOTO", "senalar", hacia=_N25), _ac(_N25, "balancearse")]),
+        # «Se ríe fuerte: ¡JO, JO, JO!»
+        ("snow", "PIPO TOTO LULA:happy ZUMBI ABU G:Papá_Noel",
+         [*_mu25(), *_pos(PIPO=(-0.6, -0.2), TOTO=(0.6, 0.2), LULA=(-1.8, 0.6), ZUMBI=(-2.8, 0.2), ABU=(-3.6, 1.2)),
+          dict(mode="pos", who=_N25, at=(2.2, 1.6)), _cam("general"),
+          *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU", _N25)]]),
+        # «Y bajito: jo, jo, jo.»
+        ("snow", "G:Papá_Noel LULA:happy", [*_mu25(), dict(mode="pos", who=_N25, at=(0.8, 0.6)),
+                                           *_pos(LULA=(-0.6, 0.2)), _cam("general"), _ac(_N25, "agacharse"),
+                                           _ac("LULA", "agacharse")]),
+    ]
+
+
+ESCENAS_NOEL = {
+    "Chorus": _coro_noel(miedo=True),
+    "Chorus 2": _coro_noel(),
+    "Chorus 3": _coro_noel(),
+    "Final Chorus": _coro_noel(),
+    "Verse 1": _verso1_noel(),
+    "Verse 2": _verso2_noel(),
+    "Verse 3": _verso3_noel(),
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1756,6 +1860,9 @@ SONGS = {
     "navidad": dict(escenas={}, bpm=120, titulo="¡NAVIDAD, NAVIDAD!", nombre="¡Navidad, Navidad!", rotar=False),
     # día 24: reggae navideño suave, manualidades que se ven (trabajos.py); arranca con el estribillo
     "adorno": dict(escenas=ESCENAS_ADORNO, bpm=100, titulo="¡HECHO CON AMOR!", nombre="¡Hecho con amor!", rotar=False),
+    # día 25: mariachi navideño (eco con gestos, fuerte y bajito); el archivo tiene 4 s de intro instrumental
+    "noel": dict(escenas=ESCENAS_NOEL, bpm=120, titulo="¡JO, JO, JO! ¿QUIÉN LLEGÓ?", nombre="¡Jo, jo, jo! ¿Quién llegó?",
+                 rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
                     rotar=False),
 }

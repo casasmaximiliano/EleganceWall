@@ -47,7 +47,7 @@ VISTAS = (_op("--vistas") or ",".join(VI.TEMAS[TEMA]["vistas"])).split(",")
 
 MODULOS = ["objetos", "objetos2", "objetos3", "objetos4", "objetos5", "objetos6", "objetos7", "objetos8", "objetos9",
            "objetos11", "objetos13", "objetos14", "objetos15", "objetos16", "objetos17", "objetos19", "objetos20", "objetos21",
-           "objetos22", "objetos24"]
+           "objetos22", "objetos24", "objetos25"]
 
 
 def constructor(sp):

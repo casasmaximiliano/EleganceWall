@@ -1,0 +1,154 @@
+{
+ "mecanica": "eco y repite conmigo con gestos para acercarse a algo nuevo de a poquito: miro de lejos con las manos como binoculares, saludo con la manito, doy pasitos ¡tap, tap, tap! y doy la mano ¡plas, plas!; el niño repite cada sonido (eco de los coros); la tercera estrofa juega a fuerte y bajito con la risa ¡JO, JO, JO! / jo, jo, jo; el puente es pregunta y respuesta con sonidos (¿cómo ríe Papá Noel? ¡jo, jo, jo!)",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's Christmas song",
+   "festive Mexican mariachi",
+   "bright trumpets",
+   "violins",
+   "vihuela and guitarrón",
+   "sleigh bells",
+   "handclaps",
+   "upbeat ranchera polka feel in 2/4",
+   "warm cheerful female lead vocal",
+   "playful kids-style backing vocals echoing each sound",
+   "call and response",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "joyful"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "swing",
+   "rock",
+   "reggae",
+   "pop",
+   "big band",
+   "sad bolero"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "trumpet stabs on jo jo jo"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Jo, jo, jo! ¿Quién llegó?",
+     "¡Jo, jo, jo! ¡Ya llegó!",
+     "Si algo nuevo me da miedo,",
+     "de a poquito yo me acerco."
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter",
+     "kids echo hola hola"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Lo miro desde lejitos,",
+     "con mis ojos redonditos.",
+     "Saludo con la manito:",
+     "¡hola, hola, despacito!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Jo, jo, jo! ¿Quién llegó?",
+     "¡Jo, jo, jo! ¡Ya llegó!",
+     "Si algo nuevo me da miedo,",
+     "de a poquito yo me acerco."
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "stomps on tap tap tap",
+     "handclaps on plas plas"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Doy un paso: ¡tap, tap, tap!",
+     "Otro paso: ¡tap, tap, tap!",
+     "¿Me das la mano? ¡Plas, plas!",
+     "¡Ya no tengo miedo, ya!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Jo, jo, jo! ¿Quién llegó?",
+     "¡Jo, jo, jo! ¡Ya llegó!",
+     "Si algo nuevo me da miedo,",
+     "de a poquito yo me acerco."
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "loud then very soft whisper on the last line",
+     "kids shouting then whispering"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Tiene barba de algodón",
+     "y una panza de tambor.",
+     "Se ríe fuerte: ¡JO, JO, JO!",
+     "Y bajito: jo, jo, jo."
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "everyone sings",
+     "mariachi grito-free ending on a clear final note"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Jo, jo, jo! ¿Quién llegó?",
+     "¡Jo, jo, jo! ¡Ya llegó!",
+     "Si algo nuevo me da miedo,",
+     "de a poquito yo me acerco."
+    ]
+   }
+  ]
+ }
+}

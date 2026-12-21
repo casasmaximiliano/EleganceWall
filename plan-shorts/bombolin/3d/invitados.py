@@ -1591,6 +1591,13 @@ def tiburon(o):
 def reno(o):
     """Reno bebé: marrón con panza clara, hocico grande con nariz roja brillante, astas y bufanda verde."""
     sc = setup()
+    _reno_geo(o)
+    frame(sc)
+    return sc
+
+
+def _reno_geo(o):
+    """Geometría de Ramito sin escena ni cámara (también la usa el trineo volando de objetos25.py)."""
     Br = mat("reno", (165, 110, 70), 0.6)
     Cl = mat("renow", (245, 225, 195), 0.6)
     Dk = mat("renohoof", (90, 60, 40), 0.6)
@@ -1610,8 +1617,6 @@ def reno(o):
         tube((s * 0.22, 0.05, 1.95), (s * 0.08, 0.05, 2.2), 0.035, 0.03, An, name="antler")
     torus((0, 0, 1.0), 0.36, 0.06, mat("renoscarf", (40, 160, 80), 0.6), name="scarf")
     sphere((0, 0.38, 0.62), (0.1, 0.08, 0.1), Cl, name="tail")
-    frame(sc)
-    return sc
 
 
 
@@ -1744,6 +1749,91 @@ def jengibrito(o):
     frame(sc)
     return sc
 
+
+def _noel_geo(o, saluda=True):
+    """Geometría de Papá Noel (día 25), sin escena ni cámara (la usa también objetos25.py para el trineo).
+    Gordito y bonachón: traje rojo con piel blanca, cinturón negro con hebilla dorada, botas negras, guantes blancos,
+    barba de algodón enorme con bigote, nariz y mejillas rosadas, ojos celestes grandes y amables (sin cejas, como
+    todos los personajes del canal) y gorro rojo caído hacia un costado con pompón. La boca se abre debajo del
+    bigote (o=1)."""
+    Rd = mat("noelred", (205, 30, 40), 0.55)
+    Wh = mat("noelfur", (250, 248, 242), 0.85)
+    Sk = mat("noelskin", (255, 212, 186), 0.55, sss=0.15)
+    Bk = mat("noelblack", (35, 30, 35), 0.4)
+    Go = mat("noelgold", (240, 190, 60), 0.3, metal=0.6)
+    # botas y piernitas
+    for s_ in (-1, 1):
+        sphere((s_ * 0.24, -0.1, 0.11), (0.19, 0.27, 0.12), Bk, name="foot")
+        sphere((s_ * 0.24, 0.0, 0.25), (0.16, 0.16, 0.14), Bk, name="foot")
+    # panza grande
+    bc, br = (0, 0, 0.78), (0.64, 0.56, 0.6)
+    sphere(bc, br, Rd, name="body")
+    # borde de piel abajo y franja del medio
+    t = torus((0, 0, 0.34), 0.47, 0.085, Wh, name="fur")
+    t.scale = (1.0, 0.9, 1.0)
+    chain(lambda u: (0, surf_y(bc, br, 0, 0.36 + u * 0.74) + 0.03, 0.36 + u * 0.74), lambda u: 0.075, Wh, name="fur")
+    # cinturón con hebilla
+    b = torus((0, 0, 0.72), 0.63, 0.06, Bk, name="belt")
+    b.scale = (1.0, 0.88, 1.0)
+    yb = surf_y(bc, br, 0, 0.72) - 0.05
+    sphere((0, yb, 0.72), (0.15, 0.05, 0.12), Go, name="buckle")
+    sphere((0, yb - 0.02, 0.72), (0.08, 0.04, 0.06), Bk, name="buckle")
+    # brazos (el derecho saludando)
+    for s_ in (-1, 1):
+        up = saluda and s_ == 1
+        sh = (s_ * 0.56, -0.02, 1.02)
+        hand = (s_ * 0.92, -0.12, 1.5) if up else (s_ * 0.8, -0.14, 0.62)
+        el = (s_ * 0.86, -0.08, 1.05) if up else (s_ * 0.78, -0.08, 0.86)
+        chain(bez(sh, el, hand), lambda u: 0.15 - 0.03 * u, Rd, name="arm")
+        cuff = sphere(hand, (0.12, 0.12, 0.12), Wh, name="arm")
+        sphere((hand[0] + s_ * 0.02, hand[1] - 0.02, hand[2] + (0.1 if up else -0.1)), (0.13, 0.12, 0.13),
+               mat("noelglove", (255, 255, 255), 0.6), name="arm")
+    # cabeza
+    hc, hr = (0, 0, 1.52), (0.42, 0.4, 0.4)
+    sphere(hc, hr, Sk, seg=64, name="head")
+    # barba de algodón: base + bolitas alrededor (esponjosa)
+    gc, gr = (0, -0.16, 1.27), (0.44, 0.3, 0.4)
+    sphere(gc, gr, Wh, seg=64, name="beard")
+    random.seed(25)
+    for k in range(34):
+        a = math.radians(-150 + k * 300 / 33)
+        x, z = math.sin(a) * gr[0] * 0.92, gc[2] - math.cos(a) * gr[2] * 0.9
+        r_ = 0.09 + random.random() * 0.03
+        sphere((x, surf_y(gc, gr, x, z) + 0.12, z), (r_, r_ * 0.7, r_), Wh, seg=24, name="beard")
+    # pelo blanco a los costados
+    for s_ in (-1, 1):
+        sphere((s_ * 0.4, 0.06, 1.55), (0.12, 0.16, 0.16), Wh, name="hair")
+    # cara
+    eyes(hc, hr, 0.15, 1.65, 0.1, (70, 130, 210), Sk)
+    cheeks(hc, hr, 0.27, 1.5, size=0.09)
+    nz = 1.53
+    sphere((0, surf_y(hc, hr, 0, nz) - 0.02, nz), (0.085, 0.07, 0.075), mat("noelnose", (240, 150, 150), 0.35),
+           name="nose")
+    sphere((-0.025, surf_y(hc, hr, 0, nz) - 0.08, nz + 0.03), (0.02, 0.01, 0.015), mat("glint", (255, 255, 255),
+           0.1, emis=1.0), name="nglint")
+    # boca debajo del bigote, sobre la barba
+    put_mouth(gc, gr, 1.33, 0.2 if o else 0.16, o, tooth=False)
+    # bigote: dos rollitos que suben hacia los costados
+    ym = surf_y(gc, gr, 0, 1.43) - 0.02
+    for s_ in (-1, 1):
+        m_ = sphere((s_ * 0.13, ym, 1.44), (0.15, 0.07, 0.065), Wh, name="moustache")
+        m_.rotation_euler = (0, s_ * math.radians(-14), 0)
+    # gorro: copa roja que se cae hacia un costado, borde de piel y pompón
+    chain(bez((0, 0.05, 1.98), (0.05, 0.06, 2.38), (0.45, 0.1, 2.36), (0.62, 0.1, 2.02)),
+          lambda u: 0.33 * (1 - u) + 0.05, Rd, name="hat")
+    br_ = torus((0, 0.02, 1.88), 0.37, 0.1, Wh, rot=(math.radians(-6), 0, 0), name="hat")
+    sphere((0.64, 0.1, 1.97), (0.13, 0.13, 0.13), Wh, name="hat")
+    return hc, hr
+
+
+def papa_noel(o):
+    """Papá Noel (día 25): grande y bonachón (a Lula le da miedo al principio), saludando con la mano."""
+    sc = setup()
+    _noel_geo(o)
+    frame(sc)
+    return sc
+
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1755,7 +1845,7 @@ ANIMALS = {
     "Abeja": abeja, "Mariposa": mariposa,
     "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
     "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
-    "Jengibrito": jengibrito,
+    "Jengibrito": jengibrito, "Papá Noel": papa_noel,
 }
 
 

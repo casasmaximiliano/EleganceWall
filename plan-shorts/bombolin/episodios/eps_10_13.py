@@ -324,3 +324,19 @@ EPS_C.append(dict(
     sum_en="It's Christmas Eve! Each friend makes a star for the town tree. But Toto's star is crooked, bitten and full of glitter… Will it go on top?",
     thumb=dict(em="⭐", t1_es="¡CHUECA!", t1_en="CROOKED!", t2_es="¿IRÁ ARRIBA?", t2_en="ON TOP?", chars=["TOTO", "PIPO"]),
     shorts=[], s=S24))
+
+from eps_25_nuevo import S25  # noqa: E402
+
+EPS_C.append(dict(
+    n=25, slug="lula-le-tiene-miedo-a-papa-noel", tes="¡Lula le tiene miedo a Papá Noel!",
+    ten="Lula Is Scared of Santa!",
+    sticker="🎅", ces="¿Quién guiará el trineo?", cen="Who will guide the sleigh?",
+    les="lo nuevo puede dar miedo, y se conoce de a poquito: lo miro de lejos, saludo, doy un pasito y le doy la mano",
+    len="new things can be scary, and we get to know them little by little: look from afar, wave, take a small step and hold hands",
+    dato_es="En cada país Papá Noel tiene otro nombre: Santa Claus, San Nicolás o Viejito Pascuero, ¡y en todos trae regalos en Navidad!",
+    dato_en="Santa has many names around the world: Santa Claus, Saint Nicholas or Father Christmas, and everywhere he brings presents!",
+    fuente="",
+    sum_es="¡Un trineo cae del cielo en la plaza! Es Papá Noel, y está todo tan oscuro que no puede volar. Lula brilla… pero Papá Noel le da mucho miedo. ¿Quién guiará el trineo?",
+    sum_en="A sleigh falls from the sky! It's Santa, and it's too dark to fly. Lula can glow… but she is scared of Santa. Who will guide the sleigh?",
+    thumb=dict(em="🎅", t1_es="¡QUÉ MIEDO!", t1_en="SO SCARY!", t2_es="¿QUIÉN GUÍA?", t2_en="WHO GUIDES?", chars=["LULA", "PIPO"]),
+    shorts=[], s=S25))
