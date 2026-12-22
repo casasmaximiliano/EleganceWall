@@ -1399,7 +1399,7 @@ def _coro_galletas(primero=False, final=False):
                             *[_ac(w, "girar") for w in ("PIPO", "LULA", "ZUMBI")]]),
         # «Mezclo, amaso: ¡plas, plas, plas!,»
         ("room", "PIPO TOTO", [_MU22, *_pos(PIPO=(-1.0, 0.6), TOTO=(1.0, 0.6)), dict(_cam("detalle"), grupo=True),
-                               _mesa22("dough22_man", 0.3), _ac("PIPO", "saltar_alto"), _ac("TOTO", "saltar_alto")]),
+                               _mesa22("dough22_man", 0.3), _ac("PIPO", "aplaudir"), _ac("TOTO", "saltitos")]),
         # «¡y al horno… a esperar!»
         ("room", _TODOS_G, [_MU22, *_pos(**_TPOS_G), _cam("general"),
                             *([dict(mode="sparkle", who="TOTO")] if final else []),
@@ -1745,8 +1745,8 @@ def _coro_noel(miedo=False):
                                          _ac("LULA", "temblar") if miedo else _ac("LULA", "girar"),
                                          _ac(_N25, "brazos_arriba")]),
         # «¡Jo, jo, jo! ¡Ya llegó!»
-        ("snow", "G:Papá_Noel TOTO PIPO", [*_mu25(), dict(mode="pos", who=_N25, at=(1.2, 1.2)),
-                                          *_pos(TOTO=(-0.4, 0.2), PIPO=(-1.6, -0.2)), _cam("general"),
+        ("snow", "G:Papá_Noel TOTO PIPO", [*_mu25(), dict(mode="pos", who=_N25, at=(1.3, 0.9)),
+                                          *_pos(TOTO=(-0.9, 0.0), PIPO=(-2.5, -0.2)), _cam("general"),
                                           _ac(_N25, "mirar_camara"), _ac("TOTO", "saltar_alto"),
                                           _ac("PIPO", "brazos_arriba")]),
         # «Si algo nuevo me da miedo,»
@@ -2489,7 +2489,7 @@ def main():
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", a.out]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for fi in range(f0, f1):
-        pr.stdin.write(Pn.frame(fi, a.titulo if fi - f0 < 3 * E.FPS else None).convert("RGB").tobytes())
+        pr.stdin.write(Pn.frame(fi, a.titulo if fi < 3 * E.FPS else None).convert("RGB").tobytes())
     pr.stdin.close()
     pr.wait()
     print("OK", a.out, round((f1 - f0) / E.FPS, 1))
