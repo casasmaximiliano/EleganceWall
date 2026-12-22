@@ -1117,7 +1117,7 @@ ESCENAS_PEDACITO = {
 _SM19 = (2.2, 0.4)  # dónde se arma el muñeco en el mundo de nieve (cerca de la cámara, a la derecha)
 _ALTO19 = {1: 0.8, 2: 1.26, 3: 1.64, 4: 1.64, 5: 1.64, 6: 1.9}
 _TODOS_N = "PIPO TOTO LULA:happy ZUMBI ABU"
-_TPOS_N = dict(PIPO=(-1.2, -1.5), TOTO=(-0.3, -0.5), LULA=(3.8, 0.5), ZUMBI=(4.4, -0.2), ABU=(3.6, -0.8))  # a los costados del muñeco
+_TPOS_N = dict(PIPO=(-1.7, -1.4), TOTO=(0.3, -0.7), LULA=(3.8, 0.5), ZUMBI=(4.4, -0.2), ABU=(3.6, -0.8))  # a los costados del muñeco
 
 
 def _mun19(k):
@@ -1131,11 +1131,13 @@ def _coro_muneco(k, copito=False):
     return [
         # «¡Bola, bola, bolita,»
         ("snow", todos, [_MU, *_pos(**pos), _cam("general"), *m,
-                         _ac("PIPO", "agacharse"), _ac("TOTO", "agacharse")]),
+                         _ac("PIPO", "balancearse"), _ac("TOTO", "balancearse")]),
         # «ruedo la nieve blanquita!»
-        ("snow", "PIPO TOTO", [_MU, *_pos(PIPO=(-0.6, -2.2), TOTO=(-1.8, -1.4)), dict(_cam("izq"), grupo=True),
-                               dict(sp="snowball19", em="•", mode="ground", at=(0.4, -1.9), alto=0.46),
-                               _ac("PIPO", "agacharse"), _ac("TOTO", "girar")]),
+        ("snow", "PIPO TOTO", [_MU, *_pos(PIPO=(-1.4, -1.2), TOTO=(2.4, -0.6)), dict(_cam("general"), grupo=True, fija=True),
+                               dict(mode="walk", who="PIPO", to=(0.0, -1.2), frm=0),
+                               dict(sp="snowball19", em="•", mode="vuela", rueda=True, size=0.2, crece=(0.55, 1.05), frm=0,
+                                    pts=[dict(obj=(-0.6, -1.35, 0.0)), dict(obj=(1.05, -1.35, 0.0))]),
+                               _ac("TOTO", "saltitos")]),
         # «¡Brrr, qué frío, qué frío!»
         ("snow", "TOTO LULA:happy ZUMBI", [_MU, *_pos(TOTO=(-0.6, -1.6), LULA=(-2.6, -0.6), ZUMBI=(1.0, -1.2)),
                                            dict(_cam("general"), grupo=True),
@@ -1153,7 +1155,7 @@ ESCENAS_MUNECO = {
     "Verse 1": [
         # «Empujo la bola grande,»
         ("snow", "PIPO TOTO", [_MU, *_pos(PIPO=(0.7, 0.4), TOTO=(3.6, -0.8)), dict(_cam("der"), grupo=True), _mun19(1),
-                               _ac("PIPO", "agacharse"), _ac("TOTO", "agacharse")]),
+                               _ac("PIPO", "balancearse"), _ac("TOTO", "balancearse")]),
         # «¡empuja tú también, dale!»
         ("snow", "PIPO", [_MU, *_pos(PIPO="frente"), _mun19(1), _ac("PIPO", "mirar_camara")]),
         # «Encima va la mediana,»

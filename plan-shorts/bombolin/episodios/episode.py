@@ -17,6 +17,7 @@ from multiprocessing import Pool
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import ImageFilter as _IF
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -2757,6 +2758,19 @@ class Painter:
                 x = (pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f) * W
                 y = (pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f) * H
                 mov = 1.0 if u < 1.0 else (0.0 if it.get("quieta") else 0.25)  # al llegar: temblor suave (o quieta)
+                if it.get("rueda"):  # va por el piso (la bola de nieve que empujan): sin vaivén, con sombra y creciendo
+                    f_ = u * u * (3 - 2 * u)
+                    c0, c1 = it.get("crece", (1.0, 1.0))
+                    e = prop_img(it["sp"], h=max(16, int(it.get("size", 0.12) * H * (c0 + (c1 - c0) * f_))))
+                    x = (pts[0][0] + (pts[-1][0] - pts[0][0]) * f_) * W
+                    yp = (pts[0][1] + (pts[-1][1] - pts[0][1]) * f_) * H  # el punto es donde apoya en el piso
+                    sh = Image.new("RGBA", (int(e.width * 1.3), max(6, int(e.width * 0.3))), (0, 0, 0, 0))
+                    ImageDraw.Draw(sh).ellipse([sh.width * 0.12, sh.height * 0.2, sh.width * 0.88, sh.height * 0.8],
+                                               fill=(40, 60, 110, 110))
+                    sh = sh.filter(_IF.GaussianBlur(max(1.0, sh.height * 0.12)))
+                    layer.alpha_composite(sh, (max(0, int(x - sh.width / 2)), max(0, int(yp - sh.height * 0.55))))
+                    layer.alpha_composite(e, (max(0, int(x - e.width / 2)), max(0, int(yp - e.height * 0.96))))
+                    continue
                 x += mov * 0.012 * W * math.sin(tt * 6.3)
                 y += mov * 0.018 * H * math.sin(tt * 4.7)
                 e = prop_img(prop_lado(it["sp"], self._rumbo_vuela(it, min(1.0, u), tt)),
