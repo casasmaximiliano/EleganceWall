@@ -13,7 +13,57 @@ from collections import OrderedDict
 
 from PIL import Image, ImageChops
 
-WS = 0.7  # resolución de trabajo (0.7 x 900 = 630 px de lienzo)
+# resolución de trabajo: con las capas en alta (<rig>/hd, 1440 px) se arma a 900 px o más; sin ellas, 630 px
+_HD = os.path.isdir(os.path.join(os.environ.get("BOMBOLIN_RIG") or ".", "PIPO", "hd"))
+WS = float(os.environ.get("BOMBOLIN_WS") or (1.0 if _HD else 0.7))
+
+
+class _Memoria:
+    """Las imágenes de todos los personajes comparten un tope de memoria (con 10 lados por personaje no entran todas):
+    se sueltan las que hace más que no se usan y se vuelven a leer del disco si hacen falta."""
+    TOPE = int(float(os.environ.get("BOMBOLIN_RIG_MB") or 650) * 1e6)
+
+    def __init__(self):
+        self.d, self.total = OrderedDict(), 0
+
+    def get(self, key, fn):
+        if key in self.d:
+            self.d.move_to_end(key)
+            return self.d[key]
+        v = fn()
+        self.d[key] = v
+        self.total += v.width * v.height * 4 if v is not None else 0
+        while self.total > self.TOPE and len(self.d) > 40:
+            _, o = self.d.popitem(last=False)
+            self.total -= o.width * o.height * 4 if o is not None else 0
+        return v
+
+
+MEM = _Memoria()
+
+
+def _cajas(carpeta, files):
+    """Caja (bbox) de cada capa, guardada en _cajas.json para no abrir cientos de imágenes en cada arranque."""
+    f = os.path.join(carpeta, "_cajas.json")
+    try:
+        d = json.load(open(f))
+    except Exception:
+        d = {}
+    nuevo = False
+    for n in files:
+        p = os.path.join(carpeta, n)
+        mt = int(os.path.getmtime(p))
+        if n not in d or d[n][0] != mt:
+            b = Image.open(p).getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+            d[n], nuevo = [mt, list(b) if b else None], True
+    if nuevo:
+        try:
+            tmp = f"{f}.{os.getpid()}"
+            json.dump(d, open(tmp, "w"))
+            os.replace(tmp, f)
+        except OSError:
+            pass
+    return {n: d[n][1] for n in files}
 
 
 class Rig:
@@ -21,8 +71,6 @@ class Rig:
         self.dir = os.path.join(folder, name)
         self.cfg = json.load(open(os.path.join(self.dir, "rig.json")))
         self.N = int(900 * WS)
-        self.cache = {}
-        self.lru = OrderedDict()
         # recorte: el cuadro del sprite normal (box, en px de 900) con margen arriba y a los costados para brazos y cabeza
         x0, y0, x1, y1 = box
         mx, my = (x1 - x0) * 0.18, (y1 - y0) * 0.14
@@ -38,28 +86,23 @@ class Rig:
         self.box = box  # cuadro del cuerpo en px de 900 (los pies en box[3])
 
     def img(self, fname):
-        if fname not in self.cache:
-            p = os.path.join(self.dir, fname)
-            if not os.path.exists(p):
-                self.cache[fname] = None
-            else:
-                im = Image.open(p).convert("RGBA")
-                if fname != "pupil.png":
-                    im = im.resize((self.N, self.N), Image.LANCZOS)
-                else:
-                    im = im.resize((max(1, int(im.width * WS)), max(1, int(im.height * WS))), Image.LANCZOS)
-                self.cache[fname] = im
-        return self.cache[fname]
+        return MEM.get((self.dir, fname), lambda: self._leer(fname))
+
+    def _leer(self, fname):
+        p = os.path.join(self.dir, fname)
+        if not os.path.exists(p):
+            return None
+        hd = os.path.join(self.dir, "hd", fname)
+        k = 1.0
+        if WS > 0.7 and os.path.exists(hd):  # la capa en alta (1440 px)
+            p, k = hd, 1.6
+        im = Image.open(p).convert("RGBA")
+        if fname != "pupil.png":
+            return im if im.width == self.N else im.resize((self.N, self.N), Image.LANCZOS)
+        return im.resize((max(1, int(im.width * WS / k)), max(1, int(im.height * WS / k))), Image.LANCZOS)
 
     def _memo(self, key, fn):
-        if key in self.lru:
-            self.lru.move_to_end(key)
-            return self.lru[key]
-        v = fn()
-        self.lru[key] = v
-        if len(self.lru) > 260:
-            self.lru.popitem(last=False)
-        return v
+        return MEM.get((self.dir,) + tuple(key), fn)
 
     def _rot(self, fname, ang, pivot):
         ang = round(ang)
@@ -232,7 +275,8 @@ class Rig:
         return out.crop(self.crop)
 
 
-ORIENTS = ("perfil", "tres4", "espalda")
+ORIENTS = ("leve", "tres4", "perfil", "atras4", "espalda")  # 24, 45, 90, 135 y 180 grados; a la izquierda, espejadas
+GRADOS = {"frente": 0, "leve": 24, "tres4": 45, "perfil": 90, "atras4": 135, "espalda": 180}
 # zancada por defecto (avance del cuerpo en un ciclo completo de piernas, en fracciones del alto del cuerpo) si el
 # rig.json de la orientación no la trae en "ciclos"
 ZANCADA_DEF = {"caminar": 0.62, "correr": 1.15}
@@ -254,17 +298,18 @@ class Orient(Rig):
         self.dir = os.path.join(folder, name, orient)
         self.cfg = json.load(open(os.path.join(self.dir, "rig.json")))
         self.N = int(900 * WS)
-        self.cache, self.lru = {}, OrderedDict()
         self.front = front
         self.name, self.orient = name, orient
         files = [f for f in os.listdir(self.dir) if f.endswith(".png") and f not in NO_RECORTE]
         if not any(f.startswith("body") for f in files):
             raise ValueError("orientación sin cuerpo")
 
+        cajas = _cajas(self.dir, files)
+
         def bbox(fs):
             bb = None
             for f in fs:
-                b = Image.open(os.path.join(self.dir, f)).getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+                b = cajas[f]
                 if b:
                     bb = b if bb is None else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
             return bb
@@ -354,7 +399,13 @@ class Orient(Rig):
                 grupo = "arms" if name.startswith("arm_") else "wings"
                 side = name.split("_", 1)[1].replace("_front", "")
                 piv = cfg.get(grupo, {}).get(side, {}).get("pivot")
-                ang = (brazos if side in ("adelante", "R") else -brazos) if grupo == "arms" else wings
+                if isinstance(brazos, tuple):  # quieto: cada brazo con su gesto (adelante, atrás)
+                    ab = abs(brazos[0] if side in ("adelante", "R") else brazos[1])
+                    if piv and piv[0] < cfg.get("centro_x", 450) - 20:
+                        ab = -ab  # el brazo del lado izquierdo de la pantalla se levanta para el otro lado
+                else:
+                    ab = brazos if side in ("adelante", "R") else -brazos
+                ang = ab if grupo == "arms" else wings
                 lay = self._rot(name + ".png", ang, piv) if piv else self.img(name + ".png")
             elif name.startswith("tail"):
                 piv = cfg.get("tail", {}).get("pivot")

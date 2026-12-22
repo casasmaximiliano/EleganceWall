@@ -340,3 +340,19 @@ EPS_C.append(dict(
     sum_en="A sleigh falls from the sky! It's Santa, and it's too dark to fly. Lula can glow… but she is scared of Santa. Who will guide the sleigh?",
     thumb=dict(em="🎅", t1_es="¡QUÉ MIEDO!", t1_en="SO SCARY!", t2_es="¿QUIÉN GUÍA?", t2_en="WHO GUIDES?", chars=["LULA", "PIPO"]),
     shorts=[], s=S25))
+
+from eps_26_nuevo import S26  # noqa: E402
+
+EPS_C.append(dict(
+    n=26, slug="papa-noel-se-enfermo", tes="¡Papá Noel se enfermó!",
+    ten="Santa Is Sick!",
+    sticker="🩺", ces="¿Quién salvará la Navidad?", cen="Who will save Christmas?",
+    les="cuando me enfermo, me dejo cuidar: estornudo en el codo, me lavo las manos, tomo sopita y descanso",
+    len="when I'm sick I let others take care of me: sneeze into my elbow, wash my hands, have soup and rest",
+    dato_es="Un estornudo sale tan rápido como un auto en la ciudad. ¡Por eso nos tapamos con el codo!",
+    dato_en="A sneeze comes out as fast as a car in the city. That's why we cover it with our elbow!",
+    fuente="",
+    sum_es="¡Achís! Papá Noel se enfermó justo antes de Nochebuena y el trineo quedó atorado en la nieve. El doctor Bombolín y el enfermero Toto lo cuidan… pero ¿quién salvará la Navidad?",
+    sum_en="Achoo! Santa is sick right before Christmas Eve and the sleigh is stuck in the snow. Who will save Christmas?",
+    thumb=dict(em="🤧", t1_es="¡ACHÍS!", t1_en="ACHOO!", t2_es="¿QUIÉN AYUDA?", t2_en="WHO HELPS?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S26))

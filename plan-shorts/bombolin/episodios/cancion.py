@@ -1807,6 +1807,98 @@ ESCENAS_NOEL = {
 }
 
 
+# ---- día 26: «¡Achís, achís!» (canciones/achis, ska de 120 bpm, acumulativa con gestos: el codo, lavarse las manos,
+# soplar la sopa y dormir bajito). El primer cuadro del programa = la miniatura: Papá Noel estornudando en la plaza.
+def _coro_achis(plaza=True, sano=False):
+    import eps_26_nuevo as X
+    base = [dict(mode="mundo", tema="pueblo_sinestrella"), X.ESTRELLA] if plaza else \
+        [dict(mode="mundo", tema="cuarto_navidad")]
+    f = "snow" if plaza else "room"
+    n_, nc = (X.S, X.SC) if sano else (X.N, X.NC)
+    P = lambda **k: [*base, *_pos(**k)]  # noqa: E731
+    noel = lambda at: dict(mode="pos", who=n_, at=at)  # noqa: E731
+    est = [] if sano else X.ACHIS(X.N, 0, codo=False, lado=-1)
+    return [
+        # «¡Achís, achís, achís!»
+        (f, f"{nc} TOTO", [*P(TOTO=(-1.4, 0.4)), noel((0.6, 0.0)), _cam("general"), *est, _ac(n_, "mirar_camara"),
+                           _ac("TOTO", "saltar_alto")]),
+        # «¡Cosquillitas en la nariz!»
+        (f, "TOTO ZUMBI LULA:happy", [*P(TOTO=(0.0, -0.2), ZUMBI=(-1.4, 0.2), LULA=(1.7, 0.4)), _cam("general"),
+                                      _ac("TOTO", "temblar"), _ac("TOTO", "mirar_camara"), _ac("ZUMBI", "girar"),
+                                      _ac("LULA", "balancearse")]),
+        # «Con el codo tapo así:»
+        (f, "PIPO", [*P(PIPO=(0.0, -0.4)), _cam("general"), _ac("PIPO", "mirar_camara"),
+                     dict(sp="codo", em="•", mode="variant", who="PIPO", name="codo", frm=0)]),
+        # «¡achís, achís, achís!»
+        (f, f"PIPO {nc} TOTO LULA:happy ZUMBI ABU",
+         [*P(PIPO=(-0.7, -0.4), TOTO=(-2.1, 0.0), LULA=(2.6, 0.2), ZUMBI=(-3.4, 0.4), ABU=(4.4, 0.6)), noel((0.9, 0.6)),
+          _cam("general"), *([] if sano else [X.POSE(n_, "Papá Noel codo", 0)]),
+          dict(sp="codo", em="•", mode="variant", who="PIPO", name="codo", frm=0), _ac("PIPO", "saltitos"),
+          *[_ac(w, "saltitos") for w in ("TOTO", "LULA", "ZUMBI", "ABU")], _ac(n_, "saltitos")]),
+    ]
+
+
+def _verso1_achis():
+    import eps_26_nuevo as X
+    from trabajos import TRABAJO
+    k = [dict(mode="mundo", tema="cocina_navidad"), _cam("general")]
+    j = lambda x: X.G("soap", (x, -1.7), 0.3, 0)  # noqa: E731
+    b = dict(sp="bubble", em="🫧", mode="rise", n=8, frm=0)
+    return [
+        ("room", "PIPO ABU", [*k, *_pos(PIPO=(-0.4, -0.8), ABU=(1.4, -0.4)),
+                              *TRABAJO("PIPO", "frotar", j(0.4), 0, 0, fx="espuma"), _ac("ABU", "aplaudir")]),
+        ("room", "PIPO", [*k, *_pos(PIPO=(0.0, -0.9)), *TRABAJO("PIPO", "frotar", j(0.8), 0, 0, fx="espuma"),
+                          _ac("PIPO", "mirar_camara"), b]),
+        ("room", "TOTO ZUMBI", [*k, *_pos(TOTO=(-0.6, -0.8), ZUMBI=(0.9, -0.6)), b, _ac("TOTO", "saltitos"),
+                                _ac("ZUMBI", "girar")]),
+        ("room", "PIPO TOTO LULA:happy", [*k, *_pos(PIPO=(0.0, -0.8), TOTO=(-1.6, -0.4), LULA=(1.8, -0.4)), b,
+                                          X._vuela("germ26", 0, [(0.45, 0.35), (0.25, 0.2), (-0.1, 0.1)], 1, 0.12),
+                                          _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltar_alto"),
+                                          _ac("LULA", "girar")]),
+    ]
+
+
+def _verso2_achis():
+    import eps_26_nuevo as X
+    k = [dict(mode="mundo", tema="cocina_navidad"), _cam("general")]
+    olla = X.G("pot26_sopa", (0.0, -0.5), 1.0, 0, mostrar=True)
+    return [
+        ("room", "ABU PIPO", [*k, olla, *_pos(ABU=(-1.8, -0.6), PIPO=(1.5, -0.6)), _ac("PIPO", "brazos_arriba"),
+                              _ac("ABU", "balancearse")]),
+        ("room", "TOTO", [*k, *_pos(TOTO=(0.0, -0.8)), X.ON("soup26", "TOTO", 0, w=0.6), _ac("TOTO", "mirar_camara"),
+                          _ac("TOTO", "balancearse")]),
+        ("room", "PIPO", [*k, *_pos(PIPO=(0.0, -0.8)), X.ON("soup26", "PIPO", 0, w=0.6), _ac("PIPO", "mirar_camara"),
+                          _ac("PIPO", "estirarse")]),
+        ("room", "PIPO TOTO ZUMBI LULA:happy", [*k, *_pos(PIPO=(0.6, -0.8), TOTO=(-0.8, -0.6), ZUMBI=(-2.0, -0.4),
+                                                         LULA=(2.4, -0.4)), _ac("PIPO", "senalar", hacia="frente"),
+                                                _ac("PIPO", "mirar_camara"), _ac("TOTO", "saltitos"),
+                                                _ac("ZUMBI", "girar"), _ac("LULA", "saltitos")]),
+    ]
+
+
+def _verso3_achis():
+    import eps_26_nuevo as X
+    k = [dict(mode="mundo", tema="cuarto_navidad"), dict(mode="luz", nivel="bajita", frm=0, at="inicio"), _cam("der")]
+    cama = [dict(mode="pos", who=X.N, at=X.CAMA), X.COBIJA(0)]
+    dor = [X.POSE(X.N, "Papá Noel dormido", 0), _ac(X.N, "dormir")]
+    return [
+        ("room", f"{X.NC} LULA:calm", [*k, *cama, *_pos(LULA=(5.4, 0.8)), _ac("LULA", "alcanzar"),
+                                       _ac(X.N, "balancearse")]),
+        ("room", f"{X.NC} PIPO", [*k, *cama, *dor, *_pos(PIPO=(5.0, 0.8)), _ac("PIPO", "balancearse")]),
+        ("room", "PIPO TOTO LULA:calm", [*k, *_pos(PIPO=(2.0, 0.0), TOTO=(0.6, 0.2), LULA=(3.9, 0.4)),
+                                         _ac("PIPO", "mirar_camara"), _ac("PIPO", "balancearse"),
+                                         _ac("TOTO", "balancearse"), _ac("LULA", "balancearse")]),
+        ("room", f"{X.NC} TOTO", [*k, *cama, *dor, *_pos(TOTO=(4.8, 0.8)), _ac("TOTO", "dormir")]),
+    ]
+
+
+ESCENAS_ACHIS = {
+    "Chorus": _coro_achis(), "Chorus 2": _coro_achis(plaza=False), "Chorus 3": _coro_achis(plaza=False),
+    "Final Chorus": _coro_achis(sano=True), "Verse 1": _verso1_achis(), "Verse 2": _verso2_achis(),
+    "Verse 3": _verso3_achis(), "Outro": [_coro_achis(sano=True)[3]],
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1861,6 +1953,8 @@ SONGS = {
     # día 24: reggae navideño suave, manualidades que se ven (trabajos.py); arranca con el estribillo
     "adorno": dict(escenas=ESCENAS_ADORNO, bpm=100, titulo="¡HECHO CON AMOR!", nombre="¡Hecho con amor!", rotar=False),
     # día 25: mariachi navideño (eco con gestos, fuerte y bajito); el archivo tiene 4 s de intro instrumental
+    # día 26: ska navideño; el puente salió sin voz y se cortó (cancion_original.mp3)
+    "achis": dict(escenas=ESCENAS_ACHIS, bpm=120, titulo="¡ACHÍS, ACHÍS!", nombre="¡Achís, achís!", rotar=False),
     "noel": dict(escenas=ESCENAS_NOEL, bpm=120, titulo="¡JO, JO, JO! ¿QUIÉN LLEGÓ?", nombre="¡Jo, jo, jo! ¿Quién llegó?",
                  rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",

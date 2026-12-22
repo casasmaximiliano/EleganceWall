@@ -61,6 +61,7 @@ TIPOS = {
     "caer": (1.7, 0.0, 0.0),
     "saltar_alto": (1.0, 0.0, 0.0),
     "mirar_camara": (None, 0.2, 0.25),
+    "estornudar": (1.5, 0.0, 0.0),  # se echa para atrás y ¡achís!: se sacude hacia adelante y queda temblequeando
     # para las canciones (11/12): se sostienen mientras dura la frase, al compás (it["bpm"], por defecto 112)
     "saltitos": (None, 0.1, 0.2),
     "aplaudir": (None, 0.1, 0.2),
@@ -291,6 +292,28 @@ def pose(estados, ctx):
                     m["sx"] *= 1 + 0.08 * s
             m["quieto"] = 1.0
             brazos(90.0, 90.0, 1.0 if 0.12 < T < 1.3 else 0.0)
+        elif q == "estornudar":
+            T = p * TIPOS["estornudar"][0]
+            if T < 0.22:  # junta aire: para atrás y se estira
+                u = suave(T / 0.22)
+                m["rot"] += 6.0 * u
+                m["sy"] *= 1 + 0.10 * u
+                m["sx"] *= 1 - 0.05 * u
+            elif T < 0.34:  # ¡ACHÍS!: se sacude, se aplasta y despega del piso
+                u = (T - 0.22) / 0.12
+                m["rot"] += 6.0 - 17.0 * u
+                m["sy"] *= 1.10 - 0.28 * u
+                m["sx"] *= 0.95 + 0.20 * u
+            else:  # vuelve con un temblequeo que se apaga
+                u = (T - 0.34) / 1.16
+                k_ = math.exp(-4.0 * u) * math.cos(u * 26)
+                m["rot"] += -11.0 * k_
+                m["sy"] *= 1 - 0.18 * k_
+                m["sx"] *= 1 + 0.15 * k_
+                m["dy"] += max(0.0, math.sin(math.pi * u / 0.2)) * 0.06 * hh if u < 0.2 else 0.0
+            m["ojos"] = m["ojos"] or T < 0.9
+            m["boca"] = 1 if T < 0.6 else m["boca"]
+            m["quieto"] = 1.0
         elif q == "saltar_alto":
             T = p * TIPOS["saltar_alto"][0]
             if T < 0.15:

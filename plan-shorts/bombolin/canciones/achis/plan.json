@@ -1,0 +1,167 @@
+{
+ "mecanica": "acumulativa con gestos: en el estribillo el niño se tapa con el codo en cada ¡achís!; cada estrofa suma un cuidado con su gesto y su sonido (lavarse las manos ¡chiqui, chiqui, cha!; soplar la sopa ¡fuuu!; dormir bajito ¡shhh!); el puente es pregunta y respuesta y termina en un estornudo gigante con la música congelada",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "upbeat happy ska",
+   "bouncy offbeat guitar skank",
+   "bright trombone and trumpet section",
+   "walking bass",
+   "punchy drums",
+   "handclaps",
+   "sleigh bells",
+   "warm cheerful female lead vocal",
+   "playful kids-style backing vocals",
+   "comic sneeze sounds",
+   "call and response",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "funny"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "swing",
+   "mariachi",
+   "reggae",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "brass hits on achís"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Achís, achís, achís!",
+     "¡Cosquillitas en la nariz!",
+     "Con el codo tapo así:",
+     "¡achís, achís, achís!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "lighter",
+     "kids echo chiqui chiqui"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Lavo, lavo mis manitos,",
+     "entre todos mis deditos.",
+     "¡Chiqui, chiqui, chiqui, cha!",
+     "¡El bichito ya se va!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "brass hits on achís"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Achís, achís, achís!",
+     "¡Cosquillitas en la nariz!",
+     "Con el codo tapo así:",
+     "¡achís, achís, achís!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful",
+     "blowing sounds"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Una sopa calentita,",
+     "cucharada chiquitita.",
+     "Soplo, soplo: ¡fuuu, fuuu, fuuu!",
+     "¡Ahora sopla, sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "brass hits on achís"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Achís, achís, achís!",
+     "¡Cosquillitas en la nariz!",
+     "Con el codo tapo así:",
+     "¡achís, achís, achís!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "very soft",
+     "whispered",
+     "sparse music"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Me abrigo con mi mantita,",
+     "descansa mi naricita.",
+     "¡Shhh, shhh, shhh!, muy despacito,",
+     "duermo, duermo un buen ratito."
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "everyone sings",
+     "ending on a clear final note",
+     "catchy",
+     "sing-along",
+     "brass hits on achís"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Achís, achís, achís!",
+     "¡Cosquillitas en la nariz!",
+     "Con el codo tapo así:",
+     "¡achís, achís, achís!"
+    ]
+   },
+   {
+    "section_name": "Outro",
+    "positive_local_styles": [],
+    "negative_local_styles": [],
+    "duration_ms": 4000,
+    "lines": [
+     "¡Achís, achís, achís!"
+    ]
+   }
+  ]
+ }
+}

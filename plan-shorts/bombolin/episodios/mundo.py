@@ -1763,6 +1763,22 @@ class Escena:
                 return s.get("correr", False)
         return False
 
+    def rumbo(self, who, V, tt):
+        """Hacia dónde camina respecto de la cámara, en grados con signo (0 = hacia la cámara, + = a la derecha de la
+        pantalla, 180 = se aleja); None si está quieto."""
+        x, y, spd, (dx, dy), _ = self.track(who, tt)
+        if spd < 0.12 or not (dx or dy):
+            return None
+        lat = dx * V.right[0] + dy * V.right[1]
+        prof = dx * V.fwd[0] + dy * V.fwd[1]
+        return math.degrees(math.atan2(lat, -prof))
+
+    def hacia_deg(self, who, p, V, tt):
+        """El mismo ángulo para mirar desde donde está who al punto p del piso."""
+        x, y = self.track(who, tt)[:2]
+        dx, dy = p[0] - x, p[1] - y
+        return math.degrees(math.atan2(dx * V.right[0] + dy * V.right[1], -(dx * V.fwd[0] + dy * V.fwd[1])))
+
     def orientacion(self, who, V, tt):
         """Hacia dónde se lo ve según cómo se mueve respecto de la cámara de la vista V:
         ("frente" | "tres4" | "perfil", mira_a_la_derecha). De frente si está quieto o viene hacia la cámara; de

@@ -1750,7 +1750,7 @@ def jengibrito(o):
     return sc
 
 
-def _noel_geo(o, saluda=True, resfriado=False):
+def _noel_geo(o, saluda=True, resfriado=False, cerrados=False, codo=False):
     """Geometría de Papá Noel (día 25), sin escena ni cámara (la usa también objetos25.py para el trineo).
     Gordito y bonachón: traje rojo con piel blanca, cinturón negro con hebilla dorada, botas negras, guantes blancos,
     barba de algodón enorme con bigote, nariz y mejillas rosadas, ojos celestes grandes y amables (sin cejas, como
@@ -1782,6 +1782,13 @@ def _noel_geo(o, saluda=True, resfriado=False):
     for s_ in (-1, 1):
         up = saluda and s_ == 1
         sh = (s_ * 0.56, -0.02, 1.02)
+        if codo and s_ == 1:  # se tapa la nariz y la boca con el codo (así se estornuda)
+            chain(bez((0.6, -0.1, 1.05), (0.78, -0.75, 1.1), (0.28, -0.98, 1.42)), lambda u: 0.17, Rd, name="arm")
+            chain(bez((0.28, -0.98, 1.42), (-0.1, -1.0, 1.46), (-0.42, -0.86, 1.5)), lambda u: 0.17 - 0.02 * u, Rd,
+                  name="arm")
+            sphere((-0.46, -0.84, 1.5), (0.14, 0.14, 0.15), Wh, name="arm")
+            sphere((-0.58, -0.78, 1.52), (0.13, 0.13, 0.13), mat("noelglove", (255, 255, 255), 0.6), name="arm")
+            continue
         hand = (s_ * 0.92, -0.12, 1.5) if up else (s_ * 0.8, -0.14, 0.62)
         el = (s_ * 0.86, -0.08, 1.05) if up else (s_ * 0.78, -0.08, 0.86)
         chain(bez(sh, el, hand), lambda u: 0.15 - 0.03 * u, Rd, name="arm")
@@ -1804,7 +1811,7 @@ def _noel_geo(o, saluda=True, resfriado=False):
     for s_ in (-1, 1):
         sphere((s_ * 0.4, 0.06, 1.55), (0.12, 0.16, 0.16), Wh, name="hair")
     # cara
-    eyes(hc, hr, 0.15, 1.65, 0.1, (70, 130, 210), Sk)
+    eyes(hc, hr, 0.15, 1.65, 0.1, (70, 130, 210), Sk, closed=cerrados)
     cheeks(hc, hr, 0.27, 1.5, size=0.09)
     nz = 1.53
     kn = 1.45 if resfriado else 1.0  # resfriado: la nariz bien roja e hinchada
@@ -1853,10 +1860,10 @@ def _manta():
         d.rotation_quaternion = n.to_track_quat("Z", "Y")
 
 
-def papa_noel_resfriado(o, saluda=False):
+def papa_noel_resfriado(o, saluda=False, cerrados=False, codo=False):
     """Papá Noel resfriado (día 26): la nariz roja e hinchada y una mantita sobre los hombros."""
     sc = setup()
-    _noel_geo(o, saluda, resfriado=True)
+    _noel_geo(o, saluda, resfriado=True, cerrados=cerrados, codo=codo)
     _manta()
     frame(sc)
     return sc
@@ -1882,6 +1889,8 @@ ANIMALS = {
     "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
     "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
     "Jengibrito": jengibrito, "Papá Noel": papa_noel, "Papá Noel resfriado": papa_noel_resfriado,
+    "Papá Noel dormido": lambda o: papa_noel_resfriado(o, cerrados=True),
+    "Papá Noel codo": lambda o: papa_noel_resfriado(o, cerrados=True, codo=True),
 }
 
 

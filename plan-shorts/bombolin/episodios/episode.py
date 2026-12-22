@@ -243,6 +243,21 @@ def _realzar(im):
     return im
 
 
+_LADOS_OBJ = {}
+
+
+def prop_lado(sp, grados):
+    """Objetos en 360 (3d/girar.py): el nombre del render que muestra ese lado (0 = de frente, 90 = su derecha hacia
+    la cámara…), o sp si el objeto no tiene sus vueltas."""
+    n = _LADOS_OBJ.get(sp)
+    if n is None:
+        n = 0
+        while os.path.exists(os.path.join(OBJ3D_DIR or "", f"{sp}_g{n:02d}.png")):
+            n += 1
+        _LADOS_OBJ[sp] = n
+    return sp if n < 8 or grados is None else f"{sp}_g{int(round(grados / (360 / n))) % n:02d}"
+
+
 def prop_img(name, h=None, w=None):
     """Objeto 3D (cama, bañera, fideos…) recortado, con el mismo color y contorno que los personajes."""
     key = (name, h, w)
@@ -319,7 +334,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Papá Noel": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -653,13 +668,13 @@ def background2d(theme, W, H, seed):
     return im
 
 
-def cam_crop(img, cx, cy, z, W, H):
+def cam_crop(img, cx, cy, z, W, H, modo=Image.BILINEAR):
     if z <= 1.001:
         return img
     cw, ch = W / z, H / z
     x0 = min(max(cx - cw / 2, 0), W - cw)
     y0 = min(max(cy - ch / 2, 0), H - ch)
-    return img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+    return img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), modo)
 
 
 def board_box(W, H):
@@ -869,6 +884,8 @@ class Painter:
         self.vivos, self._vivo_peg, self._zd_prev = {}, {}, {}
         self.zd, self.foot, self._flip = {}, {}, {}
         self.manos = {}
+        self._lado_prev = {}
+        self._yaw_obj = {}  # hacia dónde mira cada uno (para lo que lleva en la mano)
         self._sv = {}  # valores suavizados en el tiempo (ver _suave)
         self._fi = -9
         self._cam_st = None
@@ -1387,20 +1404,39 @@ class Painter:
                     if acc and acc["ojos"] and gm == 0:
                         gm = "c1"  # ojos cerrados si el modelo los tiene (Koala_c1.png); si no, el de siempre
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
+                    ps = self._pose_de(it)
+                    if ps:  # una pose modelada aparte (Papá Noel tapándose con el codo, dormido)
+                        g3 = guest_img(ps, 0, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t))) or g3
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
                 gr = self.grigs.get(unicodedata.normalize("NFC", GUEST_ALIAS.get(g, (g, 1.0))[0]))
-                if acc:
+                if self._pose_de(it) or acc and self._girando(it, tt) is None and not self._giro_de(it, tt):
                     gr = None  # con una acción va de frente (el sprite quieto, que se puede girar y escalar)
                 if g3 is not None and gr is not None:
                     # invitado con capas de costado (pingüino, guepardo, canguro): al caminar o correr va de perfil
                     # o de 3/4 con su ciclo de piernas; quieto, el sprite de frente de siempre
                     ori, der, ciclo, dist = self._orient(it, sg, pl, run, tt, i, e.height)
+                    yw = self._yaw(it, gr.orients, sg, pl, tt, speaking, self._girando(it, tt) if acc else None)
+                    quieto_g = False
+                    if yw is not None:
+                        ori, der, quieto_g = yw
                     O = self._capa_orient(gr.orients, ori)
                     if O is not None:
                         talking_m = 1 if (talking and int(tt * 8) % 2 == 0) else 0
                         alto_g = pl[it]["alto"] if mc else e.height
                         s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, None, ciclo, dist, alto_g,
-                                                                         e.height, der, tt, i, contorno=True)
+                                                                         e.height, der, tt, i, contorno=True,
+                                                                         quieto=(8 + 10 * w_t * math.sin(tt * 5),
+                                                                                 8 + 8 * w_t * math.sin(tt * 4.2),
+                                                                                 5 * w_t * math.sin(tt * 3.2),
+                                                                                 0.3, -0.1) if quieto_g else None)
+                        if quieto_g and (talking or acc) and not (acc and acc["quieto"] > 0.5):
+                            s2h = s2.height
+                            s2 = s2.resize((s2.width, max(1, int(s2.height * (1 + 0.03 * abs(math.sin(tt * 7)) * w_t)))),
+                                           Image.BILINEAR)
+                            anc[1] *= s2.height / s2h
+                        if acc:
+                            px = int(px + acc["dx"])
+                            sube = (sube or 0) + acc["dy"]
                         if osh is not None:
                             im_s, (sax, say) = osh
                             if mc:
@@ -1629,7 +1665,18 @@ class Painter:
                     rb = 35 * abs(math.sin(math.pi * beat + math.pi / 2))
                     head = 8 * math.sin(math.pi * beat / 2 + i)
                 ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
-                O = self._capa_orient(getattr(rg, "orients", {}), ori) if not acc else None
+                orients = getattr(rg, "orients", {})
+                gir = self._girando(c, tt) if acc else None
+                yw = self._yaw(c, orients, sg, pl, tt, speaking, gir)
+                quieto = None
+                if yw is None:
+                    O = self._capa_orient(orients, ori) if not acc else None
+                else:
+                    ori, der, q_ = yw
+                    O = self._capa_orient(orients, ori) if (not acc or gir is not None or self._giro_de(c, tt)) else None
+                    if O is not None and gir is not None and "espalda" in orients:
+                        self._sin_aplastar(acc, gir)  # la vuelta se ve con sus lados de verdad, no aplastándose
+                    quieto = q_ and O is not None
                 if acc:  # la acción manda sobre brazos, cabeza y mirada (fundido con lo de siempre)
                     if acc["brazos"] is not None:
                         w_ = acc["w_brazos"]
@@ -1646,7 +1693,7 @@ class Painter:
                     # hacia adelante; a la izquierda se espeja
                     s2, o_anc, o_sombra, kk, sube, ww = self._dibujo_orient(
                         O, mouth, bl, self._mood_de(c, sg), ciclo, dist, (pl[c]["alto"] if mc else bh * sc_), hh,
-                        der, tt, i)
+                        der, tt, i, quieto=(ra, rb, head, abs(gx) * 0.6 + 0.1, gy) if quieto else None)
                     self._flip[c] = der  # la cabeza de Abu (corrida en x) queda del lado hacia el que mira
                     if sube is not None:  # las piernas dan el paso: el rebote es el del ciclo y se inclina hacia adelante
                         bounce = sube
@@ -1850,6 +1897,36 @@ class Painter:
         evs = self._evs_de(self._si)
         return [e for e in (AC.estado(it, evs, tt) for it in its) if e is not None]
 
+    @staticmethod
+    def _rumbo_vuela(it, u, tt):
+        """Lado de un objeto que vuela: rumbo=(a, b, …) dobla de un ángulo a otro durante el camino; sin rumbo, da
+        vueltas en el aire (gira=grados por segundo; 0 = no gira)."""
+        r_ = it.get("rumbo")
+        if isinstance(r_, (tuple, list)):
+            k = max(0.0, min(1.0, u)) * (len(r_) - 1)
+            j = min(int(k), len(r_) - 2)
+            return r_[j] + (r_[j + 1] - r_[j]) * (k - j)
+        return (r_ or 0) + it.get("gira", 200 if r_ is None else 0) * tt
+
+    def _pose_de(self, who):
+        """Nombre del modelo de la pose pedida con dict(mode="pose", who, name, frm, hasta) en este cuadro, o None."""
+        for it in getattr(self, "_poses", []):
+            if it.get("who") == who:
+                w = AC.ventana(it, self._evs_de(self._si))
+                if w and w[0] <= self.now <= w[1] + 0.25:
+                    return it["name"]
+        return None
+
+    def _girando(self, who, tt):
+        """Avance (0..1) de la acción «girar» de who, o None."""
+        return next((e["p"] for e in self.acc_estados(who, tt) if e["que"] == "girar"), None)
+
+    @staticmethod
+    def _sin_aplastar(acc, p):
+        c = math.cos(2 * math.pi * AC.suave(p))
+        acc["sx"] /= max(0.06, abs(c))
+        acc["flip"] = acc["flip"] ^ (c < 0)
+
     def _hacia(self, who, hacia, pl):
         """Punto en la capa de personajes hacia donde apunta / mira / va who: un personaje (su cabeza), un lugar del
         mundo 3D (a media altura), «cielo», o un objeto de la escena (su punto del piso, o el que lleva pegado).
@@ -2042,7 +2119,88 @@ class Painter:
         return im, (x, y), (y, im.height, im.width)
 
     # ------------------------------------------------------------ orientación, traspasos y bordes
-    RESPALDO = {"espalda": ("espalda", "perfil", "tres4"), "tres4": ("tres4", "perfil"), "perfil": ("perfil", "tres4")}
+    RESPALDO = {"espalda": ("espalda", "atras4", "perfil", "tres4"), "atras4": ("atras4", "espalda", "perfil", "tres4"),
+                "tres4": ("tres4", "perfil"), "perfil": ("perfil", "tres4")}
+    LADOS = (("frente", 0), ("leve", 24), ("tres4", 45), ("perfil", 90), ("atras4", 135), ("espalda", 180))
+
+    def _giro_de(self, c, tt):
+        """dict(mode="giro", who, ang=grados | hacia=personaje/lugar, frm, hasta): lado que pide la puesta en escena
+        (ang: 0 de frente, 90 de costado a la derecha, -90 a la izquierda, 180 de espaldas)."""
+        evs = self._evs_de(self._si) if getattr(self, "_si", None) is not None else []
+        for it in getattr(self, "_giros", []):
+            if it.get("who") == c:
+                w = AC.ventana(it, evs)
+                if w and w[0] <= tt <= w[1] + 0.2:
+                    return it
+        return None
+
+    def _yaw(self, c, orients, sg, pl, tt, speaking, girar=None):
+        """Personajes en 360 grados (22/12): hacia qué lado mira c en este cuadro (nombre del lado, a la derecha,
+        ¿quieto?). Caminando, hacia donde va (si se aleja se le ve la espalda); quieto, gira hacia el que habla, y el
+        que habla, un poco hacia los que lo escuchan (la boca siempre se ve). Los giros pasan por los lados
+        intermedios en vez de saltar. None = sin mundo 3D o sin capas: como siempre."""
+        mc = self.mcur
+        if mc is None or not orients:
+            return None
+        esc, V = mc["esc"], mc["V"]
+        tag = (sg.get("t0"), mc["vn"])
+        anda = esc.rumbo(c, V, tt)
+        if girar is not None and "espalda" in orients and "perfil" in orients:
+            y = 360 * AC.suave(girar)
+            y = y if y <= 180 else y - 360
+            quieto = True
+        else:
+            quieto = anda is None
+            gi = self._giro_de(c, tt)
+            if gi is not None and quieto:
+                y = float(gi.get("ang", 0))
+                if gi.get("hacia"):
+                    p = esc.track(gi["hacia"], tt)[:2] if gi["hacia"] in pl else esc._pt(gi["hacia"], True)
+                    y = esc.hacia_deg(c, p, V, tt)
+            elif not quieto:
+                y = anda
+            elif tt < 1.0 or sg.get("dance") or sg.get("clip") or "leve" not in orients or \
+                    self.acc_estados(c, tt) or self.acc_estados(c, tt + 0.25):
+                y = 0.0
+            else:
+                y = self._yaw_charla(c, esc, V, pl, tt, speaking)
+            y = self._suave(("yaw", c), y, 0.07 if not quieto else 0.11, tag)
+        a = abs(y)
+        lados = [(n, g) for n, g in self.LADOS if n == "frente" or n in orients or not quieto]
+        n, g = min(lados, key=lambda e: abs(e[1] - a))
+        prev = self._lado_prev.get(c)
+        if prev and prev[0] == self._fi - 1 and prev[2] == tag and girar is None:
+            gp = dict(self.LADOS)[prev[1]]
+            if prev[1] in dict(lados) and abs(gp - a) < abs(g - a) + 5:  # sin titubear entre dos lados
+                n = prev[1]
+        self._lado_prev[c] = (self._fi, n, tag)
+        self._yaw_obj[c] = dict(self.LADOS).get(n, 0) * (1 if y >= 0 else -1)
+        return n, y >= 0, quieto
+
+    def _yaw_charla(self, c, esc, V, pl, tt, speaking):
+        otros = [w for w in pl if w != c and pl[w]["vis"]]
+        if not otros:
+            return 0.0
+        if speaking == c or speaking == "ALL":
+            tx = (self.cur_ev or {}).get("text", "").lower()
+            if speaking == "ALL" or any(k in tx for k in ("contigo", "conmigo", "ayúda", "¿y tú", "tú también", "amiguit",
+                                                         "¿la ves", "¿lo ves", "¿los ves", "¿las ves")):
+                return 0.0  # le habla al niño
+            ps = [esc.track(w, tt)[:2] for w in otros]
+            p, tope = (sum(q[0] for q in ps) / len(ps), sum(q[1] for q in ps) / len(ps)), 26.0
+        elif speaking in otros:
+            p, tope = esc.track(speaking, tt)[:2], 45.0
+        else:
+            st = self._sv.get(("yaw", c))  # nadie habla: se queda como estaba
+            return float(st[1]) if st is not None and st[0] >= self._fi - 1 else 0.0
+        a = esc.hacia_deg(c, p, V, tt)
+        lleva = c in self._vivo_peg or any(it.get("who") == c and it["mode"] in self.PEGADOS
+                                           for it in getattr(self, "_stage_items", []))
+        if lleva:
+            tope = min(tope, 26.0)  # lo que lleva puesto o en la mano está pensado para verse de frente
+        if abs(a) < 14:
+            return 0.0
+        return math.copysign(min(tope, max(24.0, 0.6 * min(abs(a), 180 - abs(a) + 30))), a)
 
     def _capa_orient(self, orients, ori):
         """La orientación pedida o la más parecida que exista (sin espalda: perfil; sin 3/4: perfil); None = frente."""
@@ -2053,9 +2211,14 @@ class Painter:
                 return orients[o]
         return None
 
-    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i, contorno=False):
+    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i, contorno=False, quieto=None):
         """Arma el personaje de costado: (imagen, ancla de los pies, (sombra, ancla), escala, rebote en px o None si
         no tiene piernas, ancho del cuerpo)."""
+        if quieto is not None:  # parado mirando hacia un lado: gestos de siempre (brazos, cabeza, mirada) sin caminar
+            ra, rb, head, gx, gy = quieto
+            comp = O.compose_o(mouth, bl, mood, "parado", 0, head=head * 0.6, brazos=(ra, rb),
+                               wings=22 * math.sin(tt * 42), gx=gx, gy=gy, cola=3 * math.sin(tt * 1.7 + i))
+            return self._orient_final(O, comp, hh, der, O.sombra("parado", 0), None, contorno)
         if not O.tiene_piernas(ciclo):
             ciclo = "caminar" if O.tiene_piernas("caminar") else ciclo  # el pingüino solo camina
         n_, zf = O.ciclo(ciclo)
@@ -2066,13 +2229,18 @@ class Painter:
         comp = O.compose_o(mouth, bl, mood, ciclo, kf, head=1.5 * math.sin(tt * 3.0 + i),
                            brazos=amp_b * math.sin(2 * math.pi * fase), wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1,
                            cola=6 * math.sin(2 * math.pi * fase))
+        con = O.tiene_piernas(ciclo)
+        return self._orient_final(O, comp, hh, der, O.sombra(ciclo, kf) if con else None,
+                                  O.rebote(ciclo, kf) if con else None, contorno)
+
+    def _orient_final(self, O, comp, hh, der, sh, sube, contorno):
+        """Contorno (invitados), tamaño, espejado y sombra del personaje visto de un lado."""
         if contorno:  # invitados: el mismo contorno fino que su sprite de frente (a la resolución del lienzo)
-            comp = outline(comp, px=5)
+            comp = outline(comp, px=max(5, int(round(5 * O.N / 630))))
         kk = hh / O.core_h
         size = (max(1, int(comp.width * kk)), max(1, int(comp.height * kk)))
         s2 = comp.resize(size, Image.LANCZOS if contorno else Image.BILINEAR)
         anc = [O.ancla[0] * kk, O.ancla[1] * kk]
-        sh = O.sombra(ciclo, kf) if O.tiene_piernas(ciclo) else None
         if sh is not None:
             sh = sh.resize(size, Image.BILINEAR)
         if not der:
@@ -2080,8 +2248,9 @@ class Painter:
             anc[0] = s2.width - anc[0]
             if sh is not None:
                 sh = sh.transpose(Image.FLIP_LEFT_RIGHT)
-        sube = O.rebote(ciclo, kf) * kk if O.tiene_piernas(ciclo) else None
-        return s2, anc, ((sh, tuple(anc)) if sh is not None else None), kk, sube, int(O.core_w * kk)
+        return s2, anc, ((sh, tuple(anc)) if sh is not None else None), kk, (sube * kk if sube is not None else None), \
+            int(O.core_w * kk)
+
     def _orient(self, c, sg, pl, run, tt, i, hpx):
         """(orientación, mira a la derecha, ciclo, distancia recorrida) para elegir las capas de costado.
         Mundo 3D: según la dirección de la caminata respecto de la cámara (mundo.orientacion). Carrera: de perfil
@@ -2344,7 +2513,7 @@ class Painter:
             sp_, sx_, sy_, rot_, pop_ = TJ.estado_obj(trab, self._evs_de(self._si), tt)
             sz = max(8, int(hw * V.ppu(z, W, H)))
             e = (prop_img_etapas(sp_, trab["etapas"], sz) if sp_ and len(trab["etapas"]) > 1
-                 else prop_img(sp_ or it["sp"], h=sz))
+                 else prop_img(prop_lado(sp_ or it["sp"], it.get("rumbo")), h=sz))
             e = e.resize((max(1, int(e.width * sx_)), max(1, int(e.height * sy_))), Image.LANCZOS)
             if rot_:
                 e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
@@ -2371,7 +2540,7 @@ class Painter:
                     fn(layer)
                 return
         sz = max(8, int(hw * V.ppu(z, W, H)))
-        e = prop_img(it["sp"], h=sz) if has_prop(it) else emoji(it["em"], sz)
+        e = prop_img(prop_lado(it["sp"], it.get("rumbo")), h=sz) if has_prop(it) else emoji(it["em"], sz)
         if u < -e.width or u > W + e.width:
             return
         # el piso que está delante de su base (la alfombra) no lo tapa: margen = lo que mide su base en el mundo
@@ -2445,7 +2614,7 @@ class Painter:
             elif m == "on":
                 px, top, ww, hh = self.box[who]
                 if has_prop(it):
-                    e = prop_img(it["sp"], w=max(16, int(it.get("w", 0.4) * ww)))
+                    e = prop_img(prop_lado(it["sp"], self._yaw_obj.get(who, 0)), w=max(16, int(it.get("w", 0.4) * ww)))
                 else:  # sin modelo 3D todavía: el emoji de respaldo, del ancho pedido
                     e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
                 dx, dy = it["at"]
@@ -2576,9 +2745,41 @@ class Painter:
                 mov = 1.0 if u < 1.0 else (0.0 if it.get("quieta") else 0.25)  # al llegar: temblor suave (o quieta)
                 x += mov * 0.012 * W * math.sin(tt * 6.3)
                 y += mov * 0.018 * H * math.sin(tt * 4.7)
-                e = prop_img(it["sp"], h=max(16, int(it.get("size", 0.12) * H)))
+                e = prop_img(prop_lado(it["sp"], self._rumbo_vuela(it, min(1.0, u), tt)),
+                             h=max(16, int(it.get("size", 0.12) * H)))
                 e = e.rotate(mov * 22 * math.sin(tt * 3.9), Image.BICUBIC, expand=True)
                 layer.alpha_composite(e, (int(x - e.width / 2), max(0, int(y - e.height / 2))))
+            elif m == "rafaga":  # el viento de un estornudo: rayas curvas y gotitas que salen de la cara de who
+                evs = [e for e in self.events if e["seg"] == getattr(self, "_si", -1)]
+                k0 = min(it.get("frm", 0), len(evs) - 1)
+                hd = self.heads.get(who)
+                if fase == "antes" or k0 < 0 or not hd:
+                    continue
+                s = tt - evs[k0]["t"] - 0.25
+                dur = 0.7 if it.get("chico") else 1.1
+                if s < 0 or s > dur:
+                    continue
+                k_, lado = s / dur, it.get("lado", 1)
+                R0 = self.box[who][3] * (0.7 if it.get("chico") else 2.0)
+                lay = Image.new("RGBA", (W // 2, H // 2), (0, 0, 0, 0))
+                d = ImageDraw.Draw(lay)
+                rnd = np.random.RandomState(5)
+                al = int(235 * math.sin(math.pi * min(1.0, k_ * 1.15 + 0.12)))
+                for j in range(5 if it.get("chico") else 11):
+                    a0 = rnd.uniform(-0.55, 0.55)
+                    r1 = R0 * (0.25 + 1.0 * (1 - (1 - k_) ** 2) * rnd.uniform(0.75, 1.1))
+                    r0 = max(0.18 * self.box[who][3], r1 - R0 * 0.38)
+                    pts = []
+                    for q in range(9):
+                        r_ = r0 + (r1 - r0) * q / 8
+                        w_ = 0.045 * R0 * math.sin(q * 0.8 + j + s * 9)
+                        pts.append(((hd[0] + lado * r_ * math.cos(a0)) / 2, (hd[1] + r_ * math.sin(a0) * 0.8 + w_) / 2))
+                    d.line(pts, fill=(255, 255, 255, max(0, al)), width=max(3, int(0.0045 * H)), joint="curve")
+                    if not it.get("chico"):
+                        x_, y_ = pts[-1]
+                        g = 0.006 * H
+                        d.ellipse([x_ - g, y_ - g, x_ + g, y_ + g], fill=(190, 230, 255, max(0, al)))
+                layer.alpha_composite(lay.resize((W // 2 * 2, H // 2 * 2), Image.BILINEAR), (0, 0))
             elif m == "rompe":  # algo que se rompe: nube de polvo que tapa el cambio + pedacitos que salen volando
                 if fase == "antes":
                     continue
@@ -3109,8 +3310,10 @@ class Painter:
             # acciones (acciones.py): van aparte, cada personaje las aplica a su pose
             self._acc = [it for it in stage if it.get("mode") == "accion"] if STYLE2 else []
             self._caras = [it for it in stage if it.get("mode") == "cara"]
+            self._poses = [it for it in stage if it.get("mode") == "pose"]
+            self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
-            stage = [it for it in stage if it.get("mode") not in ("accion", "cara")]
+            stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose")]
             # antes de la primera frase (la intro instrumental de un estribillo) ya se ven los objetos de la frase 0:
             # el primer cuadro del programa tiene que ser la miniatura (personaje + objeto)
             items = [it for it in stage if max(li, 0) >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
@@ -3169,7 +3372,7 @@ class Painter:
                 fr = fr.convert("RGBA")
             else:
                 fr = cam_crop(bgl, bx, by, zb, W, H).convert("RGBA")
-            fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H))
+            fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H, Image.BICUBIC))  # más nítido en los acercamientos
             fr = fr.convert("RGB")
         d = ImageDraw.Draw(fr, "RGBA")
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
