@@ -56,8 +56,17 @@ def main():
             T.place_prop(im, "wind", W * 0.12, H * 0.50, 330, tilt=0)
         tilt = float(os.environ.get("MINI_OBJ_TILT", "-4"))
         T.place_prop(im, obj, W * 0.27 if words else W * 0.26, H * 0.62 if words else H * 0.55, 430 if not words else 360, tilt=tilt)
-    spec = tuple(who.split(":")) if ":" in who else who  # «LULA:angry» = Lula enojada
-    T.place_char(im, spec, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
+    if who.startswith("guest:"):  # invitado en primer plano («guest:Papá Noel achis»): cabeza y hombros enormes
+        g = Image.open(os.path.join(os.environ["BOMBOLIN_GUESTS3D"], who[6:] + "_1.png")).convert("RGBA")
+        g = g.crop(g.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
+        k = float(os.environ.get("MINI_INVITADO_ALTO", "1.6")) * H / g.height
+        g = T.sticker(g.resize((int(g.width * k), int(g.height * k)), Image.LANCZOS))[0]
+        capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        capa.paste(g, (int(cx - g.width / 2), int(0.03 * H)))
+        im.alpha_composite(capa)
+    else:
+        spec = tuple(who.split(":")) if ":" in who else who  # «LULA:angry» = Lula enojada
+        T.place_char(im, spec, cx, cy, T.FACE_H[who.split(":")[0]] * H * 1.02, tilt=-6)
     if words:
         T.words(im, words, W * 0.27, H * 0.17, 140, maxw=W * 0.48)
     logo = Image.open(os.path.join(os.path.dirname(__file__), "..", "branding", "logo_1080.png")).convert("RGBA")
