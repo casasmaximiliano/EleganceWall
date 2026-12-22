@@ -1750,7 +1750,7 @@ def jengibrito(o):
     return sc
 
 
-def _noel_geo(o, saluda=True, resfriado=False, cerrados=False, codo=False):
+def _noel_geo(o, saluda=True, resfriado=False, cerrados=False, codo=False, achis=False):
     """Geometría de Papá Noel (día 25), sin escena ni cámara (la usa también objetos25.py para el trineo).
     Gordito y bonachón: traje rojo con piel blanca, cinturón negro con hebilla dorada, botas negras, guantes blancos,
     barba de algodón enorme con bigote, nariz y mejillas rosadas, ojos celestes grandes y amables (sin cejas, como
@@ -1820,7 +1820,10 @@ def _noel_geo(o, saluda=True, resfriado=False, cerrados=False, codo=False):
     sphere((-0.025, surf_y(hc, hr, 0, nz) - 0.08, nz + 0.03), (0.02, 0.01, 0.015), mat("glint", (255, 255, 255),
            0.1, emis=1.0), name="nglint")
     # boca debajo del bigote, sobre la barba
-    put_mouth(gc, gr, 1.33, 0.2 if o else 0.16, o, tooth=False)
+    if achis:  # ¡ACHÍS!: la boca enorme, bien abierta (miniatura y estornudos sin taparse)
+        put_mouth(gc, gr, 1.27, 0.36, 1, tooth=False)
+    else:
+        put_mouth(gc, gr, 1.33, 0.2 if o else 0.16, o, tooth=False)
     # bigote: dos rollitos que suben hacia los costados
     ym = surf_y(gc, gr, 0, 1.43) - 0.02
     for s_ in (-1, 1):
@@ -1860,10 +1863,10 @@ def _manta():
         d.rotation_quaternion = n.to_track_quat("Z", "Y")
 
 
-def papa_noel_resfriado(o, saluda=False, cerrados=False, codo=False):
+def papa_noel_resfriado(o, saluda=False, cerrados=False, codo=False, achis=False):
     """Papá Noel resfriado (día 26): la nariz roja e hinchada y una mantita sobre los hombros."""
     sc = setup()
-    _noel_geo(o, saluda, resfriado=True, cerrados=cerrados, codo=codo)
+    _noel_geo(o, saluda, resfriado=True, cerrados=cerrados, codo=codo, achis=achis)
     _manta()
     frame(sc)
     return sc
@@ -1890,6 +1893,7 @@ ANIMALS = {
     "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
     "Jengibrito": jengibrito, "Papá Noel": papa_noel, "Papá Noel resfriado": papa_noel_resfriado,
     "Papá Noel dormido": lambda o: papa_noel_resfriado(o, cerrados=True),
+    "Papá Noel achis": lambda o: papa_noel_resfriado(o, cerrados=True, achis=True),
     "Papá Noel codo": lambda o: papa_noel_resfriado(o, cerrados=True, codo=True),
 }
 

@@ -30,7 +30,7 @@ VERBOS = [
     (_W + r"(pateo|patea|pateé|pateó|tiro|tira|tiré|tiró|lanzo|lanza|lancé|lanzó)" + _E, {"tira", "patea"}, "tira"),
     (_W + r"(te doy|le doy|te lo doy|se lo doy|te la doy|se la doy|te paso|le paso|le da|te da|le dio|te di|le di)"
           + _E, {"da"}, "da"),
-    (_W + r"(dejo|deja|dejé|dejó|suelto|suelta|solté|soltó)" + _E, {"suelta", "guarda"}, "deja"),
+    (_W + r"(dejo|deja|dejé|dejó|suelto|suelta|solté|soltó)" + _E, {"suelta", "guarda", "da"}, "deja"),
     (_W + r"(rompo|rompe|rompí|rompió|rompiste|rompieron|se rompe|se rompió|se cae|se cayó|crash)" + _E,
      {"momento", "rompe"}, "rompe"),
 ]
@@ -55,7 +55,7 @@ def revisar(segs, dia):
         key = sg.get("key", "?")
         st = sg.get("stage") or []
         for it in st:
-            if it.get("mode") not in ("ground", "on") or it.get("magia") or it.get("sp") in EFECTOS:
+            if it.get("mode") not in ("ground", "on") or it.get("magia") or it.get("_trab") or it.get("sp") in EFECTOS:
                 continue
             nombre = it.get("sp") or it.get("em", "?")
             if it.get("hasta") is not None:

@@ -1406,6 +1406,28 @@ class Escena:
                 # está más cerca corrido al borde o afuera (así no parece que habla el otro)
                 kind, tercio = 1, True
             sh = conj or self._encuadrar(kind, chosen, sp, lis, ts, tm, tercio=tercio)
+            if not sh["bordes"] and W >= H:
+                # una cara cortada por el borde: otra vista u otro tamaño de plano donde queden todas enteras (o afuera),
+                # lo más parecido posible a lo pedido y sin que el que habla quede chiquito
+                mejor = None
+                for i_, vn in enumerate([chosen] + [v_ for v_ in cand if v_ != chosen]):
+                    if sp and min(self.face_vis(sp, vn, t, boca=True) for t in ts) < VIS_MIN:
+                        continue
+                    for kd in ([kind] + [q for q in (1, 2, 0) if q != kind] if sp and kind != 3 else [kind, 0]):
+                        for l_ in ((lis, None) if lis else (None,)):
+                            if conj is not None:
+                                s2 = self._conjunto(vn, sp, objs, ts)
+                            else:
+                                s2 = self._encuadrar(kd, vn, sp, l_, ts, tm)
+                            if not s2 or not s2["bordes"]:
+                                continue
+                            nota = min(s2["alto"] / H, 0.6) - 0.03 * i_ - 0.05 * (kd != kind) - 0.02 * (l_ is not lis)
+                            if mejor is None or nota > mejor[0]:
+                                mejor = (nota, vn, s2)
+                if mejor:
+                    if mejor[1] != chosen:
+                        chosen, corte = mejor[1], True
+                    sh = mejor[2]
             pedido = 2 if tercio else sh["kind"]
             if pedido and sh["alto"] < META[pedido] * H:
                 msg = (f"AVISO mundo: escena {self.label}, frase {k} ({e['sp']}): el {NOMBRE_PLANO[pedido]} no llega "

@@ -1820,7 +1820,7 @@ def _coro_achis(plaza=True, sano=False):
     est = [] if sano else X.ACHIS(X.N, 0, codo=False, lado=-1)
     return [
         # «¡Achís, achís, achís!»
-        (f, f"{nc} TOTO", [*P(TOTO=(-1.4, 0.4)), noel((0.6, 0.0)), _cam("general"), *est, _ac(n_, "mirar_camara"),
+        (f, f"{nc} TOTO", [*P(TOTO=(-1.3, -0.7)), noel((0.5, -1.3)), dict(mode="cam", vista="general", frm=0, solo=True), *est, _ac(n_, "mirar_camara"),
                            _ac("TOTO", "saltar_alto")]),
         # «¡Cosquillitas en la nariz!»
         (f, "TOTO ZUMBI LULA:happy", [*P(TOTO=(0.0, -0.2), ZUMBI=(-1.4, 0.2), LULA=(1.7, 0.4)), _cam("general"),

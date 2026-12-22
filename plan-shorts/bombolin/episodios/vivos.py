@@ -24,6 +24,9 @@ Verbos (verbo, argumento, frase[, opciones]):
                             toma impulso y patea; la pelota sale cuando el pie la toca y sigue la física de
                             fisica.py (pica, choca con paredes y muebles, rueda girando y frena). Después de una
                             patada nadie camina solo hasta la pelota (no se sabe dónde queda hasta simularla).
+    echa    (x, y, alto)    lo echa adentro de algo sin capas (la olla): sube en un arco hasta esa altura y se hunde ahí
+Un objeto puede empezar en la mano de alguien: en=("mano", QUIÉN). Si tiene sus vueltas (3d/girar.py), muestra el
+lado hacia el que mira quien lo lleva y da vueltas de verdad en el aire.
 Opciones: en=segundos desde que empieza la frase; arco=alto del arco en metros del mundo; giro=grados que gira.
 Un objeto puede empezar dentro de una caja: en="caja:ID".
 
@@ -43,7 +46,7 @@ import os
 
 from PIL import Image
 
-DUR = dict(agarra=0.45, saca=0.55, guarda=0.85, suelta=0.5, da=0.6, tira=1.0)
+DUR = dict(agarra=0.45, saca=0.55, guarda=0.85, suelta=0.5, da=0.6, tira=1.0, echa=0.9)
 RECOGER = 1.0  # lo que dura la acción «recoger» (se agacha y vuelve); el objeto sube entre 0.35 y 0.8
 CAJA_D = 1.0 / 0.9  # fondo de la caja de juguetes por unidad de alto (para ubicar la pared de adelante)
 
@@ -71,7 +74,7 @@ def _info_momento(nombre):
 def OBJ(id, sp, en, alto, pasa=(), frm=0, em="•", mostrar=True, sobre=None, giro=0.0):
     """Objeto con vida propia (ver arriba). sobre="mesita": empieza arriba de ese mueble (en=(x, y) es el punto del
     mueble donde está apoyado; se agarra estirando los brazos, sin agacharse)."""
-    dentro = isinstance(en, str) and en.startswith("caja:")
+    dentro = isinstance(en, str) and en.startswith("caja:") or isinstance(en, tuple) and en[0] == "mano"
     return dict(mode="vivo", id=id, sp=sp, en=en, at=None if dentro else en, alto=alto, pasa=list(pasa), frm=frm,
                 em=em, mostrar=mostrar and not dentro, sobre=sobre, giro=giro)
 
@@ -129,6 +132,8 @@ def expandir(stage):
     for fr, _, it, e in sorted(eventos, key=lambda x: (x[0], x[1])):
         v, arg, fr, op = _ev(e)
         quien, lugar = estado[it["id"]]
+        if quien is None and isinstance(lugar, tuple) and lugar and lugar[0] == "mano":
+            quien = lugar[1]
         alto = it["alto"]
         if v in ("agarra", "saca"):
             if isinstance(lugar, str) and lugar.startswith("caja:"):
@@ -180,7 +185,7 @@ def expandir(stage):
             estado[it["id"]] = (None, None)
         elif v == "da":
             estado[it["id"]] = (arg, ("mano", arg))
-        elif v == "tira":
+        elif v in ("tira", "echa"):
             estado[it["id"]] = (None, arg)
     return out
 
@@ -240,6 +245,8 @@ class Vivos:
                     t0, dest, quien = te + 0.3, self._lugar(arg, op.get("sobre")), None
                 elif v == "da":
                     t0, dest, quien = te, ("mano", arg), arg
+                elif v == "echa":
+                    t0, dest, quien = te + 0.1, ("fin", *arg), None
                 elif v == "tira":
                     t0, dest, quien = te + 0.1, self._lugar(arg), None
                 elif v == "patea":  # la pelota sale cuando el pie la toca (0,3 s después de empezar la patada)
@@ -388,6 +395,9 @@ class Dibujo:
         if lug[0] == "mano":
             m = self.mano(lug[1], alto)
             return None if m is None else m[:4]
+        if lug[0] == "fin":  # adentro de la olla: ya no se ve
+            u, v, z, ppu = self.proy(*lug[1:4])
+            return u, v, z - 0.1, alto * ppu
         if lug[0] == "dentro":
             c = self.vv.cajas[lug[1]]
             k = c["alto"] / 0.9
@@ -529,6 +539,9 @@ class Dibujo:
                 sp = fz
             else:  # sin las vueltas renderizadas: se gira la imagen
                 rot += -360.0 * fase
+        if fase is None and o.get("_lado"):
+            from episode import prop_lado
+            sp = prop_lado(sp, o["_lado"])
         im = prop_img(sp, h=max(8, int(h * sq)))
         if sq != 1.0:
             im = im.resize((max(1, int(im.width / max(0.6, sq) ** 0.5)), im.height), Image.LANCZOS)
@@ -541,6 +554,9 @@ class Dibujo:
         st, k = self.vv.estado(o, tt)
         if k is None:  # quieto
             lug = st
+            if lug[0] == "fin":
+                return None
+            o["_lado"] = self.P._yaw_obj.get(lug[1], 0) if lug[0] == "mano" else 0
             pt = self.punto(lug, o)  # adentro de una caja también se dibuja: asoma si es más alto que la pared
             if pt is None:
                 return None
@@ -580,6 +596,7 @@ class Dibujo:
             return z, None, self._f(o, u, v, z, hpx, sq=sq, sombra=True, sombra_uv=(ug, vg),
                                     fase=(vueltas * sentido) % 1.0)
         A, B = self.punto(s["a"], o), self.punto(s["b"], o)
+        o["_lado"] = 360 * k if s["v"] in ("tira", "echa", "da") else 0  # da una vuelta en el aire (3d/girar.py)
         if A is None or B is None:
             return None
         ke = _ease(k)
@@ -601,7 +618,7 @@ class Dibujo:
             return z, peg, self._f(o, u, v, z, h, rot=rot, ocl=peg is None)
         arco = s["arco"]
         if arco is None:
-            arco = {"agarra": 0.15, "saca": 0.35, "suelta": 0.12, "da": 0.3, "tira": 1.2}.get(s["v"], 0.2)
+            arco = {"agarra": 0.15, "saca": 0.35, "suelta": 0.12, "da": 0.3, "tira": 1.2, "echa": 0.9}.get(s["v"], 0.2)
         pp = self.V.ppu(0.5 * (A[2] + B[2]), self.W, self.H)
         if s["v"] == "tira":  # vuelo alto y dos rebotes que pierden fuerza
             k1 = min(1.0, k / 0.62)

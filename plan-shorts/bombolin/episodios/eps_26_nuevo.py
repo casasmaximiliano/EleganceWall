@@ -84,6 +84,8 @@ def ACHIS(who, frm, codo=True, lado=-1, caen=()):
     """El estornudo: el cuerpo se sacude, sale el viento y tiemblan (o caen) los que están cerca."""
     out = [A(who, "estornudar", frm), dict(mode="rafaga", who=who, frm=frm, lado=lado, chico=codo),
            SFX("whoosh", frm), SFX("boing", frm)]
+    if who == N and not codo:
+        out.append(POSE(N, "Papá Noel achis", frm))
     if codo:
         out.append(POSE(who, "Papá Noel codo", frm) if who == N else
                    dict(sp="codo", em="•", mode="variant", who=who, name="codo", frm=frm, hasta=frm))
@@ -137,7 +139,7 @@ S26 = [
         L("ZUMBI", "¡Zzzí! ¿Este-qué-copio?"),
         L("PIPO", "Date la vuelta, Papá Noel. Voy a escuchar tu espalda."),
         L(NC, "¿Así está bien?"),
-        L("PIPO", "¡Perfecto! Respira hondo… y suelta: ¡fuuu!"),
+        L("PIPO", "¡Perfecto! Respira hondo… y sopla: ¡fuuu!"),
         L("PIPO", "¡Suena como un trencito! ¡Chucu, chucu, chu!"),
         L("TOTO", "¡Uy, uy, uy! ¿Se tragó un tren?"),
         L("PIPO", "¡No, Toto! Son mocos. ¡Ja, ja, ja!")]),
@@ -218,7 +220,7 @@ S26 = [
         L("TOTO", "¡Yo abro camino! ¡Permiso, permiso!"),
         L("TOTO", "¡Uy, uy, uy! ¡Me tropecé!"),
         L("PIPO", "¡La sopaaa!"),
-        L("LULA", "¡La tengo! ¡Y no se cayó ni una gota!"),
+        L("LULA", "¡La tengo! ¡Ni una gotita afuera!"),
         L("ZUMBI", "¡Zzzí! ¡Bravo, Lula!")]),
     # 16 · la sopa y a dormir
     ("room", ["🍜"], f"{NC} LULA:calm PIPO ABU", [
@@ -240,7 +242,7 @@ S26 = [
         L("TOTO", "¡Un regalo adentro!"),
         L("PIPO", "¡Y dos! ¡Ya están todos!"),
         L("LULA", "Pero miren… ¡el trineo está atorado en la nieve!"),
-        L(R_, "Yo tiro de adelante. ¡Mmmf! ¡No puedo!"),
+        L(R_, "Yo jalo de adelante. ¡Mmmf! ¡No puedo!"),
         L("PIPO", "¡Empujamos todos juntos! ¡Uno, dos, tres!"),
         L("TOTO", "¡Uf! ¡No se mueve ni un poquito!")]),
     # 19 · la lengua congelada y descansar también es ayudar
@@ -293,8 +295,7 @@ _C = [MU, CU]                    # el cuarto navideño
 _K = [MU, CO]                    # la cocina
 CAMA = "en_cama"
 COBIJA = lambda frm=0: dict(sp="cobija26", em="•", mode="front", who=N, w=1.55, frm=frm)  # noqa: E731
-_papa = lambda who, fr: OBJ("papa", "potato26", en=(1.5, 0.3), alto=0.34, pasa=[("agarra", who, 0), ("guarda", "olla", fr)])  # noqa: E731
-_rev = G("pot26_sopa", (0.1, -0.3), 1.0, 6)
+_olla = G("pot26", (0.1, -0.3), 0.95, 0, mostrar=True)
 _nieve = G("snowball19", (0.1, -0.5), 0.4, 0, solido=False)
 
 
@@ -312,8 +313,8 @@ STAGE26 = {
         A("PIPO", "senalar", 0, hacia="cielo"), SFX("whoosh", 1), A("TOTO", "temblar", 1),
         CARA("PIPO", "sorpresa", 1, 2), A("ZUMBI", "girar", 2), SFX("whoosh", 2), SFX("crash", 3),
         dict(mode="rompe", obj=(*TRINEO, 1.3), frm=3, at="inicio", dur=1.2, sp="snowflake", n=8),
-        G("sleigh25_crash", TRINEO, 1.3, 3), *[A(w, "saltar_alto", 3) for w in ("PIPO", "TOTO", "LULA")]],
-    2: [*_P, CAM("general"), CHOCADO,
+        G("sleigh25_crash", TRINEO, 1.3, 3, magia=True), *[A(w, "saltar_alto", 3) for w in ("PIPO", "TOTO", "LULA")]],
+    2: [*_P, CAM("general", solo=True), CHOCADO,
         *_cast((N, (0.6, 0.6)), ("PIPO", (-1.4, 0.0)), ("LULA", (-3.2, 0.8)), ("ZUMBI", (-2.4, -0.8)),
                ("TOTO", (3.4, -0.4))),
         A(N, "mirar_camara", 0), WALK("PIPO", (-1.0, 0.2), 1), A(N, "temblar", 2), CARA("LULA", "triste", 3),
@@ -331,7 +332,7 @@ STAGE26 = {
         *_cast(("ABU", (-3.2, 0.4)), (N, (0.8, 1.0)), ("PIPO", (-1.0, -0.4)), ("TOTO", (2.8, 0.0)),
                ("LULA", (4.6, 1.2))),
         WALK("ABU", (-2.0, 0.8), 0), A(N, "agacharse", 1), A("ABU", "mirar_camara", 2),
-        A("PIPO", "saltar_alto", 3), A("PIPO", "mirar_camara", 3), dict(ESTETO, frm=3), A("TOTO", "saltar_alto", 4),
+        A("PIPO", "saltar_alto", 3), A("PIPO", "mirar_camara", 3), dict(ESTETO, frm=3, magia=True), A("TOTO", "saltar_alto", 4),
         A(N, "temblar", 5), A("ABU", "mirar_camara", 6), SFX("ding", 3)],
     5: [*_C, CAM("general"), ESTETO,
         *_cast(("PIPO", (-0.9, -0.2)), (N, (1.0, 0.4)), ("TOTO", (3.0, -0.2)), ("ZUMBI", (-2.4, 0.0))),
@@ -342,7 +343,7 @@ STAGE26 = {
     7: [*_C, CAM("general"), ESTETO,
         *_cast(("TOTO", (-3.6, 0.0)), ("ZUMBI", (-2.2, -1.0)), ("PIPO", (3.2, -0.2)), (N, (1.4, 1.0)),
                ("LULA", (-3.6, 2.0)), ("ABU", (5.0, 0.8))),
-        G("thermo26", (-0.6, -0.2), 1.75, 1, mostrar=True), ON("thermo26", "TOTO", 0, 0, at=(0.0, -0.25), w=0.5),
+        OBJ("termo", "thermo26", en=("mano", "TOTO"), alto=1.75, pasa=[("suelta", (-0.6, -0.2), 0, dict(en=1.8))]),
         WALK("TOTO", (-1.7, -0.3), 0, correr=True), A("ZUMBI", "senalar", 1, hacia="thermo26"),
         A("PIPO", "senalar", 2, hacia="thermo26"), SFX("suspenso", 2), WALK("LULA", (-3.0, 0.8), 2),
         A("LULA", "brazos_arriba", 3), SFX("ding", 3), A("ABU", "mirar_camara", 4), A("TOTO", "girar", 5),
@@ -350,7 +351,7 @@ STAGE26 = {
     8: [*_C, CAM("general"), ESTETO,
         *_cast((N, (1.8, 0.8)), ("PIPO", (-0.2, -0.4)), ("ZUMBI", (-1.6, 0.6)), ("LULA", (3.9, 0.4)),
                ("ABU", (-3.6, 0.8)), ("TOTO", (-2.4, -0.8))),
-        G("trash26", (-4.4, -0.8), 0.6, 7, mostrar=True), G("tissuebox26", (-3.4, -1.4), 0.32, 7, mostrar=True),
+        G("trash26", (-4.4, -0.8), 0.6, 0, mostrar=True), G("tissuebox26", (-3.4, -1.4), 0.32, 0),
         A(N, "mirar_camara", 0), *ACHIS(N, 1, codo=False, lado=-1), A("PIPO", "temblar", 1),
         _vuela("germ26", 1, [dict(who=N, dx=-0.03), (0.42, 0.2), (0.2, 0.3)], 2, 0.13, 3, demora=0.35),
         _vuela("germ26b", 1, [dict(who=N, dx=-0.03), (0.55, 0.12), (0.35, 0.12), (0.12, 0.18)], 2, 0.11, 3, demora=0.45),
@@ -359,7 +360,7 @@ STAGE26 = {
         A("ABU", "mirar_camara", 4), *ACHIS("PIPO", 5, codo=True, lado=1), A("PIPO", "mirar_camara", 5, hasta=6),
         dict(sp="codo", em="•", mode="variant", who="PIPO", name="codo", frm=6, hasta=6),
         A("TOTO", "agacharse", 7), A("ABU", "senalar", 8, hacia="tissuebox26"),
-        OBJ("pan", "tissue26", en=(-3.1, -1.6), alto=0.24, frm=7,
+        OBJ("pan", "tissue26", en=(-3.1, -1.6), alto=0.24, frm=0,
             pasa=[("agarra", "TOTO", 8, dict(va=False)), ("tira", (-4.4, -0.9), 9, dict(en=0.9))]),
         A("TOTO", "saltar_alto", 9, delay=1.6), SFX("tada", 9, at="fin")],
     10: [*_C, CAM("der"), ESTETO,
@@ -383,33 +384,32 @@ STAGE26 = {
          A("LULA", "brazos_arriba", 7), A("PIPO", "mirar_camara", 6)],
     13: [*_K, CAM("general"),
          *_cast(("ABU", (-3.0, -0.2)), ("PIPO", (1.9, -0.4)), ("TOTO", (-1.7, -0.8)), ("ZUMBI", (3.6, -0.2))),
-         G("pot26", (0.1, -0.3), 0.8, 0, 5, mostrar=True), _rev,
-         ON("potato26", "PIPO", 0, 0, w=0.34),
-         _vuela("potato26", 1, [dict(who="PIPO", dx=-0.02), dict(obj=(0.1, -0.3, 1.5)), dict(obj=(0.1, -0.3, 0.75))], 1, 0.09),
-         ON("carrot", "TOTO", 2, 2, w=0.34),
-         _vuela("carrot", 3, [dict(who="TOTO", dx=0.02), dict(obj=(0.1, -0.3, 1.5)), dict(obj=(0.1, -0.3, 0.75))], 1, 0.1),
-         SFX("plop", 1, at="mitad"), SFX("plop", 3), ON("sock", "TOTO", 4, 5, w=0.36),
+         _olla,
+         OBJ("papa", "potato26", en=("mano", "PIPO"), alto=0.36, pasa=[("echa", (0.1, -0.3, 0.6), 1, dict(en=1.0))]),
+         OBJ("zana", "carrot", en=(-1.1, -1.3), alto=0.4,
+             pasa=[("agarra", "TOTO", 2, dict(va=False)), ("echa", (0.1, -0.3, 0.6), 3)]),
+         OBJ("calce", "sock", en=(-2.4, -1.5), alto=0.4, pasa=[("agarra", "TOTO", 3, dict(va=False, en=1.6))]),
+         SFX("plop", 1, at="mitad"), SFX("plop", 3),
          A("ABU", "senalar", 0, hacia="potato26"), A("ABU", "senalar", 2, hacia="TOTO"), A("PIPO", "brazos_arriba", 4),
-         A("TOTO", "mirar_camara", 5), WALK("ZUMBI", (1.4, 0.3), 6), *TRABAJO("ZUMBI", "mezclar", _rev, 6)],
+         A("TOTO", "mirar_camara", 5), WALK("ZUMBI", (1.4, 0.3), 6), *TRABAJO("ZUMBI", "mezclar", _olla, 6, etapas=["pot26", "pot26_sopa"])],
     14: [*_K, CAM("general"),
          *_cast(("TOTO", (1.6, -0.6)), ("PIPO", (-1.6, -0.6)), ("ZUMBI", (3.2, 0.0)), ("LULA", (-3.6, 0.4)),
                 ("ABU", (4.9, -0.4))),
-         G("pot26_sopa", (0.0, -0.2), 1.0, 0, mostrar=True), ON("pepper26", "TOTO", 0, 1, w=0.36),
+         G("pot26_sopa", (0.0, -0.2), 1.0, 0, mostrar=True), OBJ("pim", "pepper26", en=("mano", "TOTO"), alto=0.42, pasa=[("tira", (1.5, -1.5), 2)]),
          A("TOTO", "mirar_camara", 0), A("PIPO", "senalar", 1, hacia="TOTO"), CARA("PIPO", "sorpresa", 2),
-         G("pepperpile26", (0.9, -1.3), 0.8, 2, 3, solido=False, mostrar=True), SFX("plop", 2), CARA("TOTO", "sorpresa", 2),
+         G("pepperpile26", (0.9, -1.3), 0.45, 2, solido=False, magia=True, delay=0.7), SFX("plop", 2), CARA("TOTO", "sorpresa", 2),
          *ACHIS("TOTO", 3, codo=False, lado=1), SFX("boing", 4), A("ZUMBI", "estornudar", 4),
          dict(mode="rafaga", who="ZUMBI", frm=4, lado=1, chico=True),
          CARA("LULA", "triste", 5), A("LULA", "temblar", 5), A("ABU", "mirar_camara", 6), A("TOTO", "saltitos", 7)],
     15: [*_C, CAM("general"),
          *_cast(("PIPO", (-3.4, -0.2)), ("TOTO", (-1.7, -0.6)), ("LULA", (2.8, 0.6)), ("ZUMBI", (0.6, 0.8))),
-         ON("soup26", "PIPO", 0, 2, w=0.6), WALK("PIPO", (-2.4, -0.2), 0), WALK("TOTO", (-0.4, -0.6), 1, correr=True),
+         OBJ("sopa", "soup26", en=("mano", "PIPO"), alto=0.42, pasa=[("da", "LULA", 3, dict(dur=1.5, arco=1.3))]), WALK("PIPO", (-2.4, -0.2), 0), WALK("TOTO", (-0.4, -0.6), 1, correr=True),
          A("TOTO", "caer", 2), CARA("PIPO", "sorpresa", 2, 3),
-         _vuela("soup26", 3, [dict(who="PIPO", dy=0.1), (0.42, 0.1), (0.58, 0.14), dict(who="LULA", dy=0.05)], 1, 0.13),
-         SFX("whoosh", 3), WALK("LULA", (1.8, 0.2), 3, correr=True), ON("soup26", "LULA", 4, w=0.55),
+         SFX("whoosh", 3), WALK("LULA", (1.8, 0.2), 3, correr=True),
          A("LULA", "mirar_camara", 4), SFX("ding", 4), A("ZUMBI", "girar", 5)],
     16: [*_C, CAM("der"), COBIJA(0), ESTETO,
          *_cast((N, CAMA), ("LULA", (5.6, 1.0)), ("PIPO", (3.6, 0.2)), ("ABU", (1.8, 0.8))),
-         ON("soup26", N, 0, 2, at=(0.0, 0.5), w=0.5), A(N, "balancearse", 2),
+         OBJ("sopa", "soup26", en=("mano", N), alto=0.42, pasa=[("da", "LULA", 3)]), A(N, "balancearse", 2),
          CARA(N, "sorpresa", 3), A("PIPO", "brazos_arriba", 4), A("ABU", "mirar_camara", 5),
          POSE(N, "Papá Noel dormido", 5), dict(mode="luz", nivel="bajita", frm=5, at="inicio")],
     17: [*_C, CAM("der"), NOCHE, COBIJA(0), ESTETO,
@@ -434,7 +434,7 @@ STAGE26 = {
          COBIJA(0), G("thermo26_ok", (2.9, 0.4), 1.7, 0, mostrar=True), A("PIPO", "saltar_alto", 0),
          A(N, "estirarse", 1), A("TOTO", "senalar", 2, hacia="thermo26_ok"), SFX("ding", 2),
          A("ABU", "brazos_arriba", 3), A(N, "brazos_arriba", 4), A("ZUMBI", "girar", 5)],
-    21: [*_P, CAM("general"), G("sleigh25_crash", TRINEO, 1.3, 0, 5),
+    21: [*_P, CAM("general", solo=True), G("sleigh25_crash", TRINEO, 1.3, 0, 5, magia=True),
          *_cast(("PIPO", (0.9, 2.2)), ("TOTO", (1.4, 1.3)), (N, (-0.9, 0.2)), ("ZUMBI", (-2.6, -0.2)),
                 ("LULA", (-3.4, 1.4))),
          A("PIPO", "alcanzar", 0), A("TOTO", "caer", 1), WALK("PIPO", (-2.0, -0.7), 2), WALK("TOTO", (-3.6, -0.6), 3),
@@ -444,11 +444,11 @@ STAGE26 = {
          SFX("crash", 5, at="fin"), _vuela("sleigh25", 6, [dict(obj=(*TRINEO, 0.9)), (0.8, 0.12), (0.5, 0.08), (0.75, 0.2)], 2, 0.24, gira=260),
          SFX("whoosh", 6), A("LULA", "senalar", 6, hacia="cielo"), A("TOTO", "saltar_alto", 7), A("PIPO", "brazos_arriba", 7),
          SFX("tada", 7)],
-    22: [*_P, CAM("general"), G("sleigh25", TRINEO, 1.15, 0),
+    22: [*_P, CAM("general", solo=True), G("sleigh25", TRINEO, 1.15, 0),
          *_cast(("PIPO", (-0.8, -0.2)), (S, (1.0, 0.4)), (R_, (4.6, 1.8)), ("TOTO", (-2.3, 0.0)),
                 ("LULA", (-3.8, 0.8)), ("ABU", (3.0, -0.4))),
          A(S, "saltar_alto", 0), dict(mode="sparkle", who=S, frm=0), A("PIPO", "brazos_arriba", 1),
-         ON("medal", "PIPO", 3, at=(0.0, 0.62), w=0.34), ON("medal", S, 2, 2, w=0.24), SFX("brillito", 3),
+         OBJ("meda", "medal", en=("mano", S), alto=0.42, pasa=[("da", "PIPO", 2, dict(en=2.6, dur=0.9))]), SFX("brillito", 3),
          A("PIPO", "saltar_alto", 3), A("PIPO", "mirar_camara", 3), A(R_, "saltar_alto", 4), A(S, "mirar_camara", 5),
          A(S, "brazos_arriba", 5)],
     23: [*_P, CAM("general"),
