@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="lib/hud.css">
+<style>
+html,body{margin:0;background:transparent;width:1080px;height:1920px;overflow:hidden}
+.z{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center}
+#cap{top:1190px;height:260px;flex-wrap:wrap;align-content:center;column-gap:24px;row-gap:0;box-sizing:border-box;padding:0 110px 0 90px;font-family:HudDisplay;font-weight:700;font-size:92px;line-height:1.12;text-align:center}
+#cap span,#big div{paint-order:stroke fill;-webkit-text-stroke:20px #1F2433;stroke-linejoin:round;display:inline-block;color:#fff;white-space:nowrap}
+#big{top:300px;height:260px;font-family:HudDisplay;font-weight:700;font-size:190px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#big div{-webkit-text-stroke:28px #1F2433}
+#gan{top:250px;height:330px}#gan div,#fin div{background:#FFF6EF;color:#1F2433;border-radius:44px;padding:30px 54px 36px;font-family:HudDisplay;font-weight:700;font-size:100px;line-height:1.05;text-align:center;max-width:800px;box-shadow:0 8px 0 rgba(31,36,51,.18),0 26px 60px rgba(31,36,51,.4);text-wrap:balance}
+#fin{top:300px;height:240px}#fin div{background:#F5B83D;font-size:76px}
+</style>
+<div class="z" id="big"></div><div class="z" id="gan"><div></div></div><div class="z" id="fin"><div>The full year<br>is on the channel ▶</div></div><div class="z" id="cap"></div>
+<script type="module">
+const q = new URLSearchParams(location.search), P = await (await fetch('out/shorts/' + q.get('id') + '/plan.json')).json();
+await Promise.all(['HudDisplay'].map(f => document.fonts.load(`700 90px ${f}`)));
+const $ = i => document.getElementById(i), k = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), back = u => 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2;
+const COL = {rojo: '#FF6B57', verde: '#4FD694', oro: '#FFC94A'}; $('gan').firstChild.textContent = P.gancho; let act = -1, actB = -1; const T = P.n / P.fps;
+window.renderAt = t => {
+  const i = P.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (i !== act) { act = i; $('cap').innerHTML = ''; if (i >= 0) for (const w of P.caps[i].w) { const s = document.createElement('span'); s.textContent = w.d; $('cap').append(s) } }
+  if (i >= 0) { const c = P.caps[i], u = back(k(t, c.t0, c.t0 + .14)); $('cap').style.transform = `scale(${.86 + .14 * u})`;
+    c.w.forEach((w, j) => { const s = $('cap').children[j], sig = c.w[j + 1], on = t >= w.t0 && (!sig || t < sig.t0); s.style.color = w.r ? COL.rojo : on ? COL.oro : '#fff'; s.style.transform = on ? `scale(${1 + .06 * Math.sin(Math.PI * k(t, w.t0, w.t0 + .2))})` : '' }) }
+  const g = 1 - k(t, 2.3, 2.55); $('gan').style.opacity = g; $('gan').style.transform = `translateY(${-60 * (1 - g)}px) rotate(-2deg)`;
+  const b = P.bigs.findIndex(c => t >= c.t && t < c.t1);
+  if (b !== actB) { actB = b; $('big').innerHTML = ''; if (b >= 0) { const d = document.createElement('div'); d.textContent = P.bigs[b].txt; d.style.color = COL[P.bigs[b].col]; $('big').append(d); const w = d.offsetWidth; if (w > 880) d.style.fontSize = 190 * 880 / w + 'px' } }
+  if (b >= 0) { const c = P.bigs[b]; $('big').style.transform = `scale(${.5 + .5 * back(k(t, c.t, c.t + .25))})`; $('big').style.opacity = Math.min(k(t, c.t, c.t + .08), 1 - k(t, c.t1 - .2, c.t1)) * (g > 0 ? 0 : 1) }
+  const f0 = P.fin - .25, f = back(k(t, f0, f0 + .3)); $('fin').style.opacity = k(t, f0, f0 + .1); $('fin').style.transform = `scale(${.6 + .4 * f}) rotate(-2deg)`; if (t >= f0) $('big').style.opacity = 0;
+};
+window.listo = true;
+</script>

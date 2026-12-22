@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Igual que plano.html pero 1080x1920. f = fracción del ancho original que se ve (0.316 = recorte puro; más = plano más abierto); px,py = corrimiento del encuadre en fracción del alto.
+import {crearMotor} from './motor.js';
+const q = new URLSearchParams(location.search);
+const mod = await import('./escenas/' + q.get('esc') + '.js');
+const M = await crearMotor({calidad: q.get('q') || 'media', ...(mod.opciones || {}), W: 1080, H: 1920});
+const esc = await mod.default(M), F = +(q.get('f') || .5), px = +(q.get('px') || 0), py = +(q.get('py') || 0), r = Math.PI / 180;
+window.renderAt = t => { esc.camara(t); const f0 = M.cam.fov;
+  M.cam.fov = 2 * Math.atan(Math.tan(f0 * r / 2) * F * (16 / 9) / (9 / 16)) / r; M.cam.aspect = 9 / 16;
+  M.cam.setViewOffset(1080, 1920, px * 1920, py * 1920, 1080, 1920); M.cam.updateProjectionMatrix(); M.render(t); M.cam.fov = f0 };
+window.listo = true;
+</script>
