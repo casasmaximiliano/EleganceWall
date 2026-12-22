@@ -114,6 +114,8 @@ for sid, S in SHORTS.items():
     caps[-1]['t1'] += .3
     for t in tomas:
         t['aj'] = {**{'f': .5, 'px': 0, 'py': 0}, **AJ.get(ep + ':' + t['k'], {}), **AJ.get(f"{ep}:{t['i']}", {})}
+    for t in tomas:
+        if 'p' in t['aj']: t['p'] = {**(t['p'] or {}), **t['aj'].pop('p')}
     lar = []
     for t in tomas:   # más de 4 s: a mitad, en el comienzo de un trozo de subtítulo, salto a un plano más cerrado
         cs = [round(c['t0'] * FPS) - t['g'] for c in caps]; cs = [c for c in cs if 36 <= c <= t['n'] - 36]

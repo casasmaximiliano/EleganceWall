@@ -6,7 +6,7 @@ SHORTS = {
    ('s02_l06', "You find a used / {12-flavor=twelve-flavor} dipping cabinet / for {$4,500=four thousand five hundred}. / New, it would be / {$8,500=eight thousand five hundred}.", {}),
    ('s02_l07', "You save {$4,000=four thousand dollars}. / Remember that number.", {0: ('+$4,000', 'verde')}),
    ('s05_l09', "August. / Heat wave. / {98°F=Ninety-eight degrees} outside.", {}),
-   ('s05_l10', "It's Saturday, / {3 p.m.=three in the afternoon}. / The busiest hour / of the busiest day / of the year.", {}),
+   ('s05_l10', "It's Saturday, / {3 p.m.=three in the afternoon} / The busiest hour / of the busiest day / of the year.", {}),
    ('s05_l11', "And the compressor / in your used / dipping cabinet / *dies.*", {}),
    ('s05_l12', "{12=Twelve} flavors / start to melt / in front of / {20=twenty} customers.", {}),
    ('s05_l13', "The emergency visit / on a weekend, / the new compressor / and the ice cream / you throw away: / *{$3,200=three thousand two hundred dollars}.*", {5: ('−$3,200', 'rojo')}),

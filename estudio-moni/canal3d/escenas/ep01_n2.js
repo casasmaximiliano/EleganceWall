@@ -344,7 +344,7 @@ export const TOMAS = {
 
   // el técnico de urgencia: panel abierto, compresor viejo en el piso, tacho con helado perdido
   async n2_tecnico(M, p) { const K = kit(M); await setHeladeria(M, {estacion: 'verano'}); luz(M, 'interior', {radio: 10});
-    K.bx(1.3, .55, .04, '#1d2030', -2.2, .42, -.93, {cast: false}); K.rb(1.3, .55, .05, P.rosa, -3.25, .35, -.4, {ry: -.6, rad: .02});
+    K.bx(1.3, .55, .04, '#1d2030', -2.2, .42, -.86, {cast: false}); K.rb(1.3, .55, .05, P.rosa, -3.25, .35, -.4, {ry: -.6, rad: .02});
     const cp = K.grupo(-1.5, 0, -.25); K.rb(.45, .38, .35, '#2b2f3d', 0, .19, 0, {parent: cp}); K.cy(.12, .3, '#3a3f4b', 0, .5, 0, {parent: cp}); K.to(.12, .02, '#c77b3a', .12, .45, .1, {parent: cp, arc: Math.PI}); vapor(K, {x: -1.5, y: .55, z: -.25, n: 6, alto: .8, tam: .08});
     const caja = K.grupo(-3.0, 0, .3, {ry: .4}); K.rb(.5, .22, .26, P.rojo, 0, .11, 0, {parent: caja}); K.rb(.3, .04, .04, P.tinta, 0, .26, 0, {parent: caja});
     PR.tacho(K, {x: -.4, z: -.3, color: P.grisOsc}); for (const [x, c] of [[-.45, P.rosa], [-.32, '#8a5a44'], [-.4, P.menta]]) K.sp(.09, c, x, .6, -.3 + (x + .4) * 1.5, {s: [1, .6, 1]});

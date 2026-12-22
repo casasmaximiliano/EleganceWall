@@ -66,7 +66,7 @@ function texPrecio(K, s, {fondo = P.manteca, col = P.tinta, tachado = false} = {
   rrect(c, 6, 6, w - 12, h - 12, 34, fondo); rrect(c, 22, 22, w - 44, h - 44, 24, 'rgba(255,255,255,.18)'); txt(c, s, w / 2, h / 2 + 6, 120, col, {peso: 900});
   if (tachado) { c.strokeStyle = P.rojo; c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.moveTo(40, h * .72); c.lineTo(w - 40, h * .3); c.stroke() } }) }
 function etiquetaPrecio(K, s, x, y, z, o = {}) { const g = K.grupo(x, y, z, {ry: o.ry, parent: o.parent}); const w = o.w ?? .6;
-  K.cy(.012, y - (o.base ?? 0), P.grisOsc, 0, -(y - (o.base ?? 0)) / 2, -.01, {parent: g}); K.rb(w + .04, w * .43 + .04, .03, P.blanco, 0, 0, -.02, {parent: g, rad: .01});
+  K.cy(.012, y - (o.base ?? 0), P.grisOsc, 0, -(y - (o.base ?? 0)) / 2, -.045, {parent: g}); K.rb(w + .04, w * .43 + .04, .03, P.blanco, 0, 0, -.02, {parent: g, rad: .01});
   K.panel(w, w * .43, texPrecio(K, s, o), 0, 0, .0, {parent: g, ei: .35}); return g }
 // factura mensual con ícono y monto
 function texFactura(K, ic, monto, col) { return lienzo(K, 300, 400, (c, w, h) => {
@@ -263,7 +263,7 @@ export const TOMAS = {
     const carro = K.rb(2.7, .1, 1.0, P.grisOsc, 0, .05, 0, {parent: G}); G.children.forEach(c => { if (c !== carro) c.position.y += .1 });
     const t1 = etiquetaPrecio(K, '$4,500', .78, 1.75, -.62, {w: .55, base: 1.08, fondo: P.verde, col: '#ffffff'});
     const t2 = etiquetaPrecio(K, '$8,500', -.78, 1.75, -.62, {w: .55, base: 1.08, fondo: P.blanco, col: P.grisOsc, tachado: true});
-    K.tick(t => { const u = ease(u01(t, 0, dur * .3)); G.position.x = lerp(-6, 0, u);
+    K.tick(t => { const u = ease(u01(t, 0, p.rapida ? .4 : dur * .3)); G.position.x = lerp(p.rapida ? -1.5 : -6, 0, u);
       for (const [g, a] of [[t1, .4], [t2, .62]]) { const s = E2(u01(t, dur * a, dur * a + .35)); g.scale.setScalar(Math.max(.001, s)); g.visible = s > 0 } });
     return {dur, camara: viaje(M, p, [-2.4, 1.45, 2.9], [.9, 1.6, 2.7], [-.1, 1.3, -1.2], [.55, 1.38, -1.3], {foco: [0, 1.2, -1.3]})} },
   // "te ahorrás $4,000": TÚ guiña al lado de la vitrina
