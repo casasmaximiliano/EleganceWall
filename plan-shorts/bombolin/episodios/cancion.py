@@ -1270,11 +1270,11 @@ ESCENAS_REGALOS = {
     ],
     "Verse 3": [
         # «Tres regalos bajo el árbol,»
-        ("room", "PIPO TOTO ABU", [_MU20, *_pos(PIPO=(-1.6, 1.6), TOTO=(1.8, 1.8), ABU=(0.4, 0.6)), _cam("general"),
-                                   _ac("ABU", "senalar", hacia="arbol")]),
+        ("room", "PIPO TOTO ABU", [_MU20, *_pos(PIPO=(-2.0, -0.4), TOTO=(1.5, -0.4), ABU=(3.3, 0.0)), _cam("general"),
+                                   _ac("PIPO", "senalar", hacia="arbol")]),
         # «tic, tac, tic, tac, ¡no los abras!»
-        ("room", "ABU TOTO", [_MU20, *_pos(ABU=(-0.6, -1.0), TOTO=(1.2, -1.2)), dict(_cam("general"), grupo=True),
-                              _ac("ABU", "mirar_camara"), _ac("TOTO", "agacharse")]),
+        ("room", "ABU TOTO", [_MU20, *_pos(ABU=(-1.1, -1.0), TOTO=(1.4, -1.1)), dict(_cam("general"), grupo=True),
+                              _ac("ABU", "mirar_camara"), _ac("TOTO", "saltitos")]),
         # «Espero, espero, ¡sí, señor!,»
         ("room", "TOTO", [_MU20, *_pos(TOTO="frente"), _ac("TOTO", "brazos_arriba")]),
         # «¡esperar juntos es mejor!»
