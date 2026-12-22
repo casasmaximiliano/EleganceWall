@@ -1265,10 +1265,11 @@ class Escena:
             ts = [ta + 0.15, (ta + tb) / 2, tb]
             sp = e["sp"] if e["sp"] in self.tracks else None
             # vista pedida (y si es un plano de uno solo a propósito)
-            req, solo, trans, grupo = self.cams[0][1], False, "corte", False
+            req, solo, trans, grupo, fija = self.cams[0][1], False, "corte", False, False
             for c in self.cam_items:
                 if c.get("frm", 0) <= k and c["vista"] in self.vistas:
                     req, solo, trans = c["vista"], c.get("solo", False), c.get("trans", "circulo")
+                    fija = c.get("fija", False)  # esa vista sí o sí (por ejemplo, para que se vea un objeto)
                     grupo = c.get("grupo", False)  # frase de todos: encuadrar al grupo también en horizontal
             # el que escucha: el nombrado en la frase o el que habló antes
             txt = e.get("text", "").lower()
@@ -1292,7 +1293,7 @@ class Escena:
             if solo:
                 lis = None
             cand = []
-            for vn in [req, prev_v, "general"] + sorted(self.vistas):
+            for vn in [req] if fija else [req, prev_v, "general"] + sorted(self.vistas):
                 if vn in self.vistas and vn not in cand:
                     cand.append(vn)
             best, bsc, chosen, sin_bordes = None, -1.0, None, None
@@ -1379,7 +1380,7 @@ class Escena:
 
                 def zneed(vn):
                     return need / max(1.0, self._alto_px(sp, vn, tm))
-                if zneed(chosen) > Z_MAX * 1.1:
+                if zneed(chosen) > Z_MAX * 1.1 and not fija:
                     alt = [vn for vn in self.vistas if vn != chosen and zneed(vn) < zneed(chosen) * 0.8 and
                            min(self.face_vis(sp, vn, t, boca=True) for t in ts) >= VIS_MIN and
                            (kind != 1 or not lis or min(self.face_vis(lis, vn, t) for t in ts) >= VIS_MIN)]
