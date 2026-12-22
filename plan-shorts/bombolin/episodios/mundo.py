@@ -92,6 +92,9 @@ def visible_frac(box, z, D, win, n=10):
     return float(ok.mean())
 
 
+PASO_CORR = 0.05  # s entre muestras de la corrección de lugar (se promedia en ±0,2 s)
+
+
 def separar(out, W):
     """Nunca uno tapando la cara de otro: entre las caras a la misma altura queda al menos 15 % del ancho de la más
     chica, y el cuerpo del de adelante o de los que vuelan (con el arcoíris de Lula) no cruza la cara de nadie. Se
@@ -1725,6 +1728,28 @@ class Escena:
         return RADIO * ASPECT.get(key, 0.9) * alto
 
     def track(self, who, tt):
+        """El lugar de cada uno sin pisarse (_track_firme), con el empujón de las correcciones suavizado en el
+        tiempo: decidido cuadro a cuadro podía cambiar de lado de golpe y el personaje saltaba un solo cuadro."""
+        r = self._track_raw(who, tt)
+        if who not in self.tracks or (self.carrera and who in self.carrera["quien"]):
+            return self._track_firme(who, tt)
+        if not hasattr(self, "_corr"):
+            self._corr = {}
+
+        def corr(i):
+            if (who, i) not in self._corr:
+                t = i * PASO_CORR
+                a, b = self._track_firme(who, t), self._track_raw(who, t)
+                self._corr[who, i] = (a[0] - b[0], a[1] - b[1])
+            return self._corr[who, i]
+        u, sx, sy, sw = tt / PASO_CORR, 0.0, 0.0, 0.0
+        for i in range(int(math.floor(u)) - 3, int(math.floor(u)) + 5):
+            w = max(0.0, 1.0 - abs(i - u) / 4.0)
+            c = corr(i)
+            sx, sy, sw = sx + w * c[0], sy + w * c[1], sw + w
+        return (r[0] + sx / sw, r[1] + sy / sw, *r[2:])
+
+    def _track_firme(self, who, tt):
         """Como _track_raw, pero nadie se pisa con nadie: si dos quedan más cerca que la suma de sus radios, se
         separan (el que camina rodea al que está quieto, corriéndose de costado; el quieto apenas se hace a un
         lado). Los escondidos a propósito y los corredores entre sí (cada uno en su carril) no cuentan."""

@@ -142,6 +142,9 @@ def hoja(n, vdir, cache, salida, jobs=4, tiempos_fijos=None):
 # ---------------------------------------------------------------- render en tramos
 def _parte_job(args):
     n, vdir, cache, a, b, ruta, W, H = args
+    if os.path.exists(ruta):  # ya hecho antes de un reinicio (si cambió el guion, usar otra carpeta de salida)
+        return ruta, 0
+    final, ruta = ruta, ruta[:-4] + ".tmp.mp4"
     segs, events, total = _armar(n, vdir, cache)
     cuadro, nf = _painter(n, segs, events, total, W, H)
     b = min(b, nf)
@@ -157,7 +160,9 @@ def _parte_job(args):
             print(f"  tramo {os.path.basename(ruta)}: cuadro {fi}/{b}", flush=True)
     pr.stdin.close()
     pr.wait()
-    return ruta, pr.returncode
+    if not pr.returncode:
+        os.replace(ruta, final)
+    return final, pr.returncode
 
 
 def partes(n, vdir, cache, out, k=4):
@@ -180,8 +185,8 @@ def partes(n, vdir, cache, out, k=4):
     cortes = [round(nf * i / k) for i in range(k + 1)]
     trabajos = [(n, vdir, cache, cortes[i], cortes[i + 1], os.path.join(out, f"{name}_parte{i}.mp4"), W, H)
                 for i in range(k)]
-    with Pool(k) as p:
-        res = p.map(_parte_job, trabajos)
+    with Pool(min(4, k)) as p:  # como mucho 4 a la vez; con más tramos se puede retomar después de un reinicio
+        res = p.map(_parte_job, trabajos, chunksize=1)
     if any(rc for _, rc in res):
         raise SystemExit(f"falló un tramo: {res}")
     lista = os.path.join(out, name + "_partes.txt")

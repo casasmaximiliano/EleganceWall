@@ -1883,7 +1883,7 @@ def _verso3_achis():
     cama = [dict(mode="pos", who=X.N, at=X.CAMA), X.COBIJA(0)]
     dor = [X.POSE(X.N, "Papá Noel dormido", 0), _ac(X.N, "dormir")]
     return [
-        ("room", f"{X.NC} LULA:calm", [*k, *cama, *_pos(LULA=(5.4, 0.8)), _ac("LULA", "alcanzar"),
+        ("room", f"{X.NC} LULA:calm", [*k, *cama, *_pos(LULA=(7.6, -0.7)), _ac("LULA", "alcanzar"),
                                        _ac(X.N, "balancearse")]),
         ("room", f"{X.NC} PIPO", [*k, *cama, *dor, *_pos(PIPO=(5.0, 0.8)), _ac("PIPO", "balancearse")]),
         ("room", "PIPO TOTO LULA:calm", [*k, *_pos(PIPO=(2.0, 0.0), TOTO=(0.6, 0.2), LULA=(3.9, 0.4)),
