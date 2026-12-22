@@ -116,6 +116,8 @@ def separar(out, W):
                     mv, st = (a, b) if fly_a else (b, a)
                 else:
                     mv, st = (a, b) if out[a]["z"] < out[b]["z"] else (b, a)
+                if out[mv].get("fijo") and not out[st].get("fijo"):
+                    mv, st = st, mv
                 fm, bm = (fa, ba) if mv == a else (fb, bb)
                 fs, bs = (fb, bb) if mv == a else (fa, ba)
                 need = 0.0
@@ -129,7 +131,7 @@ def separar(out, W):
                 if need > 0.5:
                     sgn = 1 if out[mv]["px"] >= out[st]["px"] else -1
                     nb = (fm[0] + sgn * need, fm[2] + sgn * need)
-                    if nb[0] < 0.06 * W or nb[1] > 0.94 * W:  # se saldría del cuadro: se corre el otro
+                    if (nb[0] < 0.06 * W or nb[1] > 0.94 * W) and not out[st].get("fijo"):  # se saldría del cuadro: se corre el otro
                         out[st]["px"] -= sgn * need
                     else:
                         out[mv]["px"] += sgn * need
@@ -144,7 +146,7 @@ def separar_cuerpos(out, W):
     dentro del otro: Koki en la panza de Bombolín, Bombolín tapando entero a Toto). Se acomoda la fila entera: de
     izquierda a derecha, cada uno queda a la distancia justa de los anteriores con los que comparte altura, y
     después todo el grupo se corre para quedar centrado donde estaba (nadie queda trabado entre dos)."""
-    ks = [k for k in out if out[k]["vis"] and out[k]["vuelo"] <= 0]
+    ks = [k for k in out if out[k]["vis"] and out[k]["vuelo"] <= 0 and not out[k].get("fijo")]
     if len(ks) < 2:
         return
     info = {}
@@ -1058,7 +1060,8 @@ class Escena:
                 ppu = float(V.ppu(z, W, H))
                 hpx = 1.3 * (alto + vu) * ppu
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
-                out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis)
+                out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis,
+                                fijo=self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
             px0 = {w: o["px"] for w, o in out.items()}
             separar(out, W)
             postes(out, V.depth(W, H), W)

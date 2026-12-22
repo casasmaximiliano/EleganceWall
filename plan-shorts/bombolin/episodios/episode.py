@@ -1288,7 +1288,8 @@ class Painter:
             out[it] = dict(px=float(u), by=float(v), z=float(z), ppu=float(ppu), u=float(ppu * ref), vis=vis,
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
-                           walked=walked)
+                           walked=walked,
+                           fijo=esc._elev_base(it, tt) > 0.05)
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
         esc.limitar(out, px0, V, tt)  # las correcciones en pantalla no lo meten en una pared ni en un mueble
