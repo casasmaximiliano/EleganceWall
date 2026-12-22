@@ -18,6 +18,8 @@ import os
 import numpy as np
 from PIL import Image
 
+import solidos as SO
+
 # carpeta de vistas: BOMBOLIN_VISTAS o $SCRATCH/vistas
 VISTAS_DIR = os.environ.get("BOMBOLIN_VISTAS") or (os.path.join(os.environ["SCRATCH"], "vistas")
                                                     if os.environ.get("SCRATCH") else None)
@@ -641,7 +643,10 @@ class Escena:
             for k, zz in v.cfg.get("lugares_z", {}).items():
                 self.lugares_z.setdefault(k, float(zz))
         self.poly = g.caminable_mundo
+        self.alto, self.vuelo = g.alto, g.vuelo
         self.muebles = muebles(g.cfg, self.poly)
+        self.sol = SO.Solidos(g.cfg, self.poly, self._objetos_solidos(cfg.get("stage", [])))
+        self._exento = {}  # quién puede estar «adentro» de algo a propósito (escondido, en la cama): [[t0, t1]]
         self.relieve = next((v for v in self.vistas.values() if v.relieve), None)
         self.alto, self.vuelo = g.alto, g.vuelo
         # --- vistas por frase: (t desde, vista, transición)
@@ -683,14 +688,18 @@ class Escena:
             ez = self._zof(p.get("at"))
             pos[p["who"]] = self._pt(p.get("at"), p.get("libre", False) or p.get("escondido", False) or ez > 0)
             elev0[p["who"]] = ez
+            if p.get("libre") or p.get("escondido") or ez > 0 or self._lugar_en_mueble(p.get("at")):
+                self._exento.setdefault(p["who"], []).append([t0 - 9, 1e9])
             if p.get("escondido"):
                 self.hidden.setdefault(p["who"], []).append([t0, 1e9])
-        pos = {w: self._sin_objetos(p, w) for w, p in pos.items()}
+        pos = {w: self._firme(self._sin_objetos(p, w), w, t0) for w, p in pos.items()}
         if self.carrera:  # los corredores arrancan en su carril
             for w in self.carrera["quien"]:
                 pos[w] = self._en_carril(w, 0.0)
         auto = [w for w in items if w not in pos]
         self._auto_layout(items, pos, auto)
+        for w in auto:
+            pos[w] = self._firme(pos[w], w, t0)
         self.tracks = {}
         # acciones (acciones.py): «esconderse» hacia un lugar = ir caminando a esconderse ahí;
         # «mirar_camara» = primer plano de ese personaje en esas frases (ver _plan)
@@ -738,10 +747,22 @@ class Escena:
                         tgt = self._al_lado(tgt, q, who, o)
                 if not wk.get("dentro"):  # dentro=True: se mete en un objeto (en la caja de juguetes)
                     tgt = self._sin_objetos(tgt, who)
-                if libre:  # fuera del piso caminable (asomarse detrás de un mueble): camina por adentro y sale al final
-                    path = camino(cur, _closest_inside(tgt, self.poly), self.poly, obst=self.muebles) + [tgt]
-                else:
-                    path = camino(cur, tgt, self.poly, obst=self.muebles)
+                adentro = libre or self._lugar_en_mueble(wk.get("to")) or (wk.get("dentro") and not wk.get("_vivo"))
+                r_, vu_ = self.radio(who), self._vuela(who)
+                if not adentro:
+                    tgt = self.sol.fuera(tgt, r_, vu_)
+                medio = self.sol.fuera(tgt, r_, vu_) if adentro else tgt
+                path = self.sol.camino(cur, medio, r_, vu_)
+                if path is None:
+                    self.avisos.append(f"AVISO mundo {self.label}: {who} no tiene por dónde caminar hasta {wk.get('to')} "
+                                       f"sin atravesar algo")
+                    path = camino(cur, medio, self.poly, obst=self.muebles)
+                if adentro:  # asomarse detrás de un mueble, meterse en la cama: camina por afuera y entra al final
+                    path = list(path) + [tgt]
+                if len(path) < 2:
+                    path = [path[0], path[0]]
+                for iv in self._exento.get(who, []):  # al salir del escondite vuelve a chocar con todo (0,8 s después)
+                    iv[1] = min(iv[1], t + 0.8)
                 L = [0.0]
                 for a, b in zip(path, path[1:]):
                     L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
@@ -762,12 +783,86 @@ class Escena:
                 segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto,
                                  correr=bool(wk.get("correr")), wk=wk, vuela=vuela))
                 ecur = ez
+                if adentro:
+                    self._exento.setdefault(who, []).append([t, 1e9])
                 if wk.get("escondido"):  # desde que sale a esconderse
                     self.hidden.setdefault(who, []).append([t, 1e9])
                 cur = path[-1]
                 finales[who] = cur
             self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
         self._plan(evs, t0)
+
+    def _objetos_solidos(self, stage):
+        """Los objetos de la historia apoyados en el piso (G, CAJA, trineo...) también son sólidos: nadie los pisa."""
+        out = []
+        for it in stage or []:
+            m = it.get("mode")
+            if m not in ("ground", "caja") or it.get("solido") is False or it.get("sobre") or it.get("world"):
+                continue
+            at = it.get("at") if m == "ground" else it.get("en")
+            alto = it.get("alto") or 0.0
+            if at is None or alto < 0.3 and not it.get("solido"):
+                continue
+            x, y = self._pt(at, True)
+            asp = ASPECTO_OBJETO(it.get("sp")) if m == "ground" else 1.3
+            out.append(dict(c=[x, y], r=it.get("radio", 0.40 * min(2.2, asp) * alto), alto=alto,
+                            nombre=str(it.get("sp") or it.get("id") or "objeto")))
+        return out
+
+    def _vuela(self, who):
+        return self.vuelo.get(who[2:] if who.startswith("G:") else who, 0.0)
+
+    def _lugar_en_mueble(self, at):
+        """¿Es un lugar con nombre que queda a propósito dentro de un mueble (debajo de la mesa, en la cama)?"""
+        if not isinstance(at, str) or at not in self.lugares:
+            return False
+        return any(SO.hueco(self.lugares[at], o)[0] < 0 for o in self.sol.obs)
+
+    def exento(self, who, tt):
+        return any(a <= tt < b for a, b in self._exento.get(who, ()))
+
+    def _firme(self, p, who, tt):
+        """El lugar p, corrido lo justo para que el cuerpo entero no se meta en una pared, un mueble o un objeto."""
+        if self.exento(who, tt):
+            return p
+        return self.sol.fuera(p, self.radio(who), self._vuela(who))
+
+    def limitar(self, out, px0, V, tt):
+        """Las correcciones en pantalla (separar caras, postes) también respetan paredes y muebles: si el lugar al
+        que lo corren está ocupado, se lo corre solo hasta donde entra."""
+        donde = {}  # dónde queda cada uno en el piso con su corrección
+        for w, o in out.items():
+            if o["vis"]:
+                x, y = self.track(w, tt)[:2]
+                k = (o["px"] - px0[w]) / o["ppu"]
+                donde[w] = [x, y, k]
+        for w, o in out.items():
+            dx = o["px"] - px0[w]
+            if abs(dx) < 1 or not o["vis"] or self.exento(w, tt) or self._elev_base(w, tt) > 0.05:
+                continue
+            x, y, _ = donde[w]
+            r, vu = 0.9 * self.radio(w), self._vuela(w)
+            otros = []
+            for q, (xq, yq, kq) in donde.items():
+                if q != w and (self._vuela(q) > 0) == (vu > 0) and not self.exento(q, tt):
+                    p_ = (xq + V.right[0] * kq, yq + V.right[1] * kq)
+                    R_ = 0.78 * (self.radio(q) + self.radio(w))
+                    otros.append((p_, min(R_, math.hypot(p_[0] - x, p_[1] - y))))
+            mete0 = self.sol.choque((x, y), r, vu)[0]
+
+            def ok(f):
+                k = dx * f / o["ppu"]
+                c = (x + V.right[0] * k, y + V.right[1] * k)
+                return self.sol.choque(c, r, vu)[0] <= mete0 + 0.02 and all(
+                    math.hypot(c[0] - p_[0], c[1] - p_[1]) >= R_ - 0.02 for p_, R_ in otros)
+            if ok(1.0):
+                continue
+            lo, hi = 0.0, 1.0
+            for _ in range(8):
+                m = (lo + hi) / 2
+                lo, hi = (m, hi) if ok(m) else (lo, m)
+            o["px"] = px0[w] + dx * lo
+            donde[w][2] = dx * lo / o["ppu"]
 
     def _sin_objetos(self, p, who):
         """Nadie se para encima (ni delante) de un objeto que hay que mostrar: si el lugar cae sobre uno, se corre
@@ -825,13 +920,16 @@ class Escena:
         return n
 
     def _ancho(self, a, b):
-        return 0.5 * (self.alto.get(a, 1.3) + self.alto.get(b, 1.3)) * 0.9
+        return 1.02 * (self.radio(a) + self.radio(b))
 
     def _al_lado(self, tgt, q, who, o):
         d = self._ancho(who, o)
-        for dx in (-d, d, -2 * d, 2 * d):
-            c = (q[0] + dx, q[1])
-            if _inside(c, self.poly):
+        r, vu = self.radio(who), self._vuela(who)
+        # primero al costado, del lado del que viene; si ahí hay un mueble, en diagonal o más lejos
+        cand = [(q[0] + dx, q[1] + dy) for dx, dy in ((-d, 0), (d, 0), (-d, -0.6 * d), (d, -0.6 * d), (-2 * d, 0),
+                                                      (2 * d, 0), (-0.7 * d, -0.9 * d), (0.7 * d, -0.9 * d))]
+        for c in cand:
+            if _inside(c, self.poly) and self.sol.choque(c, r, vu)[0] < 0.02:
                 return c
         return tgt
 
@@ -961,8 +1059,10 @@ class Escena:
                 hpx = 1.3 * (alto + vu) * ppu
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
                 out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis)
+            px0 = {w: o["px"] for w, o in out.items()}
             separar(out, W)
             postes(out, V.depth(W, H), W)
+            self.limitar(out, px0, V, t)
             if len(self._pc) > 4000:
                 self._pc.clear()
             self._pc[k] = out
@@ -1643,6 +1743,9 @@ class Escena:
                                 q2 = P[o] - mv
                                 if not self.poly or _inside(tuple(q2), self.poly):
                                     P[o] = q2
+                for w in act:  # y nadie termina metido en una pared, un mueble o un objeto
+                    if w not in run and not self.exento(w, tt):
+                        P[w] = np.array(self.sol.fuera(P[w], 0.92 * self.radio(w), self._vuela(w)))
             for w in raw:
                 raw[w][0], raw[w][1] = float(P[w][0]), float(P[w][1])
             if len(self._tc) > 6000:

@@ -15,6 +15,7 @@ from collections import Counter
 import episode as E
 import programa as P
 import revisar_acciones as RA
+import revisar_choques as RC
 import revisar_objetos as RO
 from props3d import EMOJI3D
 
@@ -45,7 +46,8 @@ def mundo_avisos(segs, events, W=1920, H=1080):
         if sg.get("kind") != "scene" or not sg.get("mundo") or sg.get("race") or W <= H:
             continue
         evs = [dict(t=e["t"], dur=len(e["a"]) / E.SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
-        cfg = dict(sg["mundo"], accion=[it for it in (sg.get("stage") or []) if it.get("mode") == "accion"])
+        cfg = dict(sg["mundo"], accion=[it for it in (sg.get("stage") or []) if it.get("mode") == "accion"],
+                   stage=sg.get("stage") or [])
         esc = E.MW.Escena(sg["theme"], cfg, sg["chars"] + ["G:" + g for g in sg["guests"]], evs, sg["t0"],
                           W, H, label=str(sg.get("key", si)))
         out += esc.avisos if esc.ok else []
@@ -64,6 +66,9 @@ def audit(n, vdir, cache):
         falta[a] += 1
         where.setdefault(a, set()).add("programa")
     for a in RO.revisar(segs, n):  # nada aparece ni desaparece por arte de magia (desde el día 20)
+        falta[a] += 1
+        where.setdefault(a, set()).add("programa")
+    for a in (RC.revisar(segs, events) if n >= 26 else []):  # nadie se mete en paredes, muebles, objetos ni otros
         falta[a] += 1
         where.setdefault(a, set()).add("programa")
     for tag, ss in [("programa", segs)] + [(f"short{k + 1}", s[0]) for k, s in enumerate(shorts)]:
@@ -100,7 +105,7 @@ if __name__ == "__main__":
         print(f"== Día {d}: {len(falta)} cosas todavía sin modelo 3D, mal encuadradas en el mundo 3D o acciones que "
               f"no se ven")
         for ch, c in falta.most_common():
-            if ch.startswith(("AVISO mundo", "ACCION", "OBJETO")):
+            if ch.startswith(("AVISO mundo", "ACCION", "OBJETO", "CHOQUE")):
                 print(f"  {ch}")
             else:
                 print(f"  {ch}  x{c}  ({', '.join(sorted(where[ch]))})  -> {EMOJI3D.get(ch, 'SIN MAPEO')}")

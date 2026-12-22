@@ -55,6 +55,45 @@ def geo():
     return [o for o in bpy.context.scene.objects if o.type in ("MESH", "META", "CURVE")]
 
 
+HD = int(os.environ.get("BOMBOLIN_HD", "0"))  # % del lienzo de 900 (160 = 1440 px): capas en alta en CARPETA/.../hd/
+HD_MUESTRAS = 16  # a 1440 px, 16 muestras se ven igual de limpias que 96 a 900 y tardan la mitad
+
+
+def _render_hd(sc, path):
+    """Renderiza en alta (hd/ARCHIVO, para el video) y deja la copia de 900 px donde siempre (para armar y verificar)."""
+    d, f = os.path.split(path)
+    ref = os.path.basename(d) == "_ref" and "iris" not in f  # los renders de control no hacen falta en alta
+    if ref:
+        sc.eevee.taa_render_samples = HD_MUESTRAS
+        M.render(sc, path)
+        return
+    os.makedirs(os.path.join(d, "hd"), exist_ok=True)
+    hp = os.path.join(d, "hd", f)
+    pct, mu = sc.render.resolution_percentage, sc.eevee.taa_render_samples
+    sc.render.resolution_percentage, sc.eevee.taa_render_samples = HD, HD_MUESTRAS
+    M.render(sc, hp)
+    sc.render.resolution_percentage, sc.eevee.taa_render_samples = pct, mu
+    im = Image.open(hp).convert("RGBA")
+    im.resize((W, H), Image.LANCZOS).save(path + ".tmp.png")
+    os.replace(path + ".tmp.png", path)
+
+
+def pupila_hd(ref_png, centro, hw, hh, dst, corte=None):
+    """La pupila en alta, con el mismo encuadre (centro y medio ancho en px de 900) que la de 900."""
+    d, f = os.path.split(ref_png)
+    hp = os.path.join(d, "hd", f)
+    if not os.path.exists(hp):
+        return
+    im = Image.open(hp).convert("RGBA")
+    k = im.width / W
+    if corte is not None:
+        im.paste((0, 0, 0, 0), (0, 0, int(corte * k), im.height))
+    cx, cy = centro
+    im = im.crop(tuple(int(round(v * k)) for v in (cx - hw, cy - hh, cx + hw + 1, cy + hh + 1)))
+    os.makedirs(os.path.join(os.path.dirname(dst), "hd"), exist_ok=True)
+    im.save(os.path.join(os.path.dirname(dst), "hd", os.path.basename(dst)))
+
+
 def render_pass(sc, path, visible, shadow=lambda o: False, holdout=lambda o: False):
     """Renderiza solo los objetos con visible(o). holdout(o): tapan como «agujero» transparente.
     shadow(o): no se ven en cámara pero siguen dando sombra (partes quietas respecto de la capa).
@@ -66,7 +105,7 @@ def render_pass(sc, path, visible, shadow=lambda o: False, holdout=lambda o: Fal
         o.hide_render = not (v or h or s)
         o.is_holdout = bool(h and not v)
         o.visible_camera = bool(v or h)
-    M.render(sc, path)
+    (_render_hd if HD else M.render)(sc, path)
     for o in geo():
         o.hide_render = False
         o.is_holdout = False
@@ -268,6 +307,7 @@ def pupil_sprite(who, rig):
     crop[..., 3] = np.where(np.arange(crop.shape[1])[None, :] + cx - hw < mid, 0, crop[..., 3])
     img = Image.fromarray(crop)
     img.save(os.path.join(d, "pupil.png"))
+    pupila_hd(os.path.join(d, "_ref", "irises.png"), (cx, cy), hw, hh, os.path.join(d, "pupil.png"), corte=mid)
     rig["pupil_size"] = [img.width, img.height]
     rig["pupil_anchor"] = "center"
     return img

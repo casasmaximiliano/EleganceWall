@@ -879,7 +879,8 @@ class Painter:
                 continue
             items = s["chars"] + ["G:" + g for g in s["guests"]]
             evs = [dict(t=e["t"], dur=len(e["a"]) / SR, sp=e["sp"], text=e["text"]) for e in events if e["seg"] == si]
-            cfg = dict(s["mundo"], accion=[it for it in (s.get("stage") or []) if it.get("mode") == "accion"])
+            cfg = dict(s["mundo"], accion=[it for it in (s.get("stage") or []) if it.get("mode") == "accion"],
+                       stage=s.get("stage") or [])
             esc = MW.Escena(s["theme"], cfg, items, evs, s["t0"], W, H, label=str(s.get("key", si)))
             esc.desde_inicio = bool(s.get("plano_desde_inicio"))  # el plano de la 1.ª frase rige desde el cuadro 0
             if esc.ok:
@@ -1268,6 +1269,7 @@ class Painter:
                            walked=walked)
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
+        esc.limitar(out, px0, V, tt)  # las correcciones en pantalla no lo meten en una pared ni en un mueble
         # las correcciones (no taparse caras, ningún poste «saliendo» de una cabeza) se deciden con umbrales en cada
         # cuadro y a veces valen un solo cuadro (el poste entra y sale de la grilla de muestreo): se suavizan en el
         # tiempo, si no el personaje (y la cámara que lo sigue) salta 1/60 s y vuelve
@@ -1517,7 +1519,8 @@ class Painter:
                 if st_ < 0.55 and not sg.get("closing") and not sg.get("sin_entrada"):
                     e_ = 1 - (1 - st_ / 0.55) ** 3
                     side = -1 if px < W / 2 else 1
-                    px = int(px + side * (1 - e_) * 0.35 * W)
+                    if not mc:  # (en el mundo 3D llegaba atravesando los muebles: salta en su lugar)
+                        px = int(px + side * (1 - e_) * 0.35 * W)
                     bounce += abs(math.sin(st_ * 11)) * 0.05 * uH * (1 - e_)
                 ev_ = self.cur_ev
                 if ev_ is not None and is_sp:

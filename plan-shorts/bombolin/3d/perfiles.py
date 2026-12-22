@@ -51,7 +51,10 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 W = H = 900
-ANG = {"perfil": (90.0, 72.0), "tres4": (45.0, 35.0), "espalda": (180.0, 180.0)}  # (cuerpo, cara) respecto de la cámara
+# (cuerpo, cara) respecto de la cámara. Con el espejo son diez direcciones: 0, ±24, ±45, ±90, ±135 y 180 (vuelta 360°)
+ANG = {"leve": (24.0, 18.0), "tres4": (45.0, 35.0), "perfil": (90.0, 72.0), "atras4": (135.0, 135.0),
+       "espalda": (180.0, 180.0)}
+ATRAS = ("atras4", "espalda")  # no se ve la cara: un solo cuerpo, sin bocas ni pupilas
 CAM_AZ = 18.0  # modelos.camera_and_lights pone la cámara 18° hacia +X
 TO_CAM = -90.0 + CAM_AZ  # ángulo (en planta) de la dirección «hacia la cámara»: -72°
 
@@ -75,7 +78,7 @@ CHAR = {
     # Lula es una nube plana: girada quedaba finita y con la cara flotando. No se gira el cuerpo; la cara se desliza
     # hacia el costado sobre la superficie de la nube (cara_sobre="cloud")
     "LULA": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH, face_c=(0, 0), feet=set(), mov={},
-                 cara_sobre="cloud", desliz={"perfil": (0.36, 40.0), "tres4": (0.2, 22.0)}),
+                 cara_sobre="cloud", desliz={"perfil": (0.36, 40.0), "tres4": (0.2, 22.0), "leve": (0.1, 11.0)}),
     "ZUMBI": dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"face", "ant", "heart", "heartc"},
                   face_c=(0, 0), feet=set(), mov={"wing": "wing"}, hundir_parpados=True),
     # invitados (3d/invitados.py): cuerpo chibi, pies «foot»
@@ -96,10 +99,23 @@ CHAR = {
                        feet={"foot"}, hip=0.46, mov={"arm": "arm"}, guest=True, cara={"perfil": 36.0, "tres4": 30.0}, drop_lejos={"perfil": {"cheek"}},
                        incl={"correr": 12.0},
                        amp={"caminar": (0.2, 0.12, 24), "correr": (0.34, 0.22, 40)}),
+    # Ramito y Papá Noel (día 26): vuelta completa
+    "Reno": dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"},
+                 guest=True, amp={"caminar": (0.13, 0.12, 20), "correr": (0.22, 0.24, 36)}),
 }
+for _n in ("Papá Noel", "Papá Noel resfriado"):
+    CHAR[_n] = dict(pivot=(0, 0), front=-90, face=FACE_EYES | FACE_MOUTH | {"nose", "nglint", "moustache"},
+                    face_c=(0, 0), cara={"perfil": 70.0}, feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
+                    hombro=(0.56, -0.02, 1.02), kw=dict(saluda=False), incl={"correr": 7.0},
+                    amp={"caminar": (0.13, 0.1, 18), "correr": (0.2, 0.18, 28)})
 DUTY = {"caminar": 0.5, "correr": 0.375}  # fracción del ciclo con el pie apoyado
 NK = 8
 XF = {}  # matrices del último armado: giro del cuerpo y de la cara
+
+
+def ciclos_de(who, orient):
+    """Ciclos que se renderizan: correr solo de costado (perfil y 3/4); en el resto alcanza con caminar."""
+    return [cy for cy in CHAR[who].get("amp", {}) if cy == "caminar" or orient in ("perfil", "tres4")]
 
 
 def base(o):
@@ -125,7 +141,7 @@ def apply(objs, Mx):
 def guest_build(name, m):
     import invitados as I
     M._mats.clear()
-    sc = I.ANIMALS[name](m)
+    sc = I.ANIMALS[name](m, **CHAR[name].get("kw", {}))
     cf = CHAR[name]
     if cf.get("mate"):
         for mt in bpy.data.materials:
@@ -465,13 +481,18 @@ def ojo_cercano(sc):
     return [near], {near.name: eg[near.name]}
 
 
+HOMBRO = None
+
+
 def passes(who, orient):
+    global HOMBRO
     cf = CHAR[who]
+    HOMBRO = cf.get("hombro")
     d = os.path.join(OUT, who, orient)
     ref = os.path.join(d, "_ref")
     os.makedirs(ref, exist_ok=True)
     guest = cf.get("guest")
-    esp = orient == "espalda"  # de espalda no se ve la cara: un solo body.png, sin bocas ni pupilas
+    esp = orient in ATRAS  # de espalda no se ve la cara: un solo body.png, sin bocas ni pupilas
     head = cf.get("sep_head") and not guest and not esp
     hset = P.HEAD.get(who, set())
     moods = [None]
@@ -480,7 +501,7 @@ def passes(who, orient):
     mcs = [(m, 0) for m in (0, 1)] if guest else [(m, c) for m in (0, 1) for c in (0, 1)]
     if esp:
         moods, mcs = (["calm"] if who == "LULA" else [None]), [(0, 0)]
-    iris = lambda o: base(o) in P.IRIS and not guest and o.name not in FIJO  # noqa: E731
+    iris = lambda o: base(o) in P.IRIS and not guest and not esp and o.name not in FIJO  # noqa: E731
     mov = lambda o: mov_kind(who, o) is not None  # noqa: E731
     foot = lambda o: is_foot(who, o)  # noqa: E731
     rig = {"canvas": [W, H], "orient": orient}
@@ -560,7 +581,7 @@ def passes(who, orient):
                                     for i, w in enumerate(whites)]
             rig.update(geometry(sc, who, orient))
     # pies: parado + ciclos
-    cycles = ["parado"] + [f"{cy}_{k}" for cy in cf.get("amp", {}) for k in range(NK)]
+    cycles = ["parado"] + [f"{cy}_{k}" for cy in ciclos_de(who, orient) for k in range(NK)]
     if cf["feet"]:
         for cyk in cycles:
             lp = os.path.join(d, f"legs_{cyk}_entera.png")  # pies enteros (detrás del cuerpo, opcional)
@@ -577,7 +598,7 @@ def passes(who, orient):
             render_pass(sc, lf, foot, holdout=lambda o: not foot(o) and not iris(o), samples=32)
             shadow_layer(sc, who, os.path.join(d, f"shadow_{cyk}.png"))
         # renders completos con los pies en movimiento, para verificar el armado
-        for cyk in [f"{cy}_2" for cy in cf.get("amp", {})]:
+        for cyk in [f"{cy}_2" for cy in ciclos_de(who, orient)]:
             p = os.path.join(ref, f"full_{cyk}.png")
             if not os.path.exists(p) and os.path.exists(os.path.join(d, "legs_parado_entera.png")):
                 cy, k = cyk.split("_")
@@ -599,6 +620,9 @@ def _iris_center(names):
 
 def pivot_of(sc, kind, objs):
     o = max(objs, key=lambda o: o.dimensions.length)
+    if kind == "arm" and HOMBRO:  # brazos en cadena (Papá Noel): el hombro va anotado a mano
+        x, y, z = HOMBRO
+        return px(sc, XF["cuerpo"] @ Vector((o["lado"] * x, y, z)))
     if kind == "arm":  # hombro: punta de arriba del brazo, hacia adentro
         return px(sc, o.matrix_world @ Vector((-o["lado"] * 0.4, 0, 0.6)))
     if kind == "wing":  # raíz del ala, pegada al cuerpo
@@ -687,6 +711,7 @@ def pupil_sprite(d, rig):
     crop = a[cy - hh: cy + hh + 1, cx - hw: cx + hw + 1].copy()
     img = Image.fromarray(crop)
     img.save(os.path.join(d, "pupil.png"))
+    P.pupila_hd(os.path.join(d, "_ref", best["ref"]), (cx, cy), hw, hh, os.path.join(d, "pupil.png"))
     rig["pupil_size"] = [img.width, img.height]
     rig["pupil_anchor"] = "center"
     return img
@@ -748,7 +773,7 @@ def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(
         cv = P.paste(cv, load(os.path.join(d, f"shadow_{legs}.png")))
     for lay in order:
         if lay == "body":
-            f = "body.png" if ((cf.get("sep_head") and not guest) or rig.get("orient") == "espalda") \
+            f = "body.png" if ((cf.get("sep_head") and not guest) or rig.get("orient") in ATRAS) \
                 else f"body_{tag}.png"
             cv = P.paste(cv, load(os.path.join(d, f)))
             if rig["eyes_on"] == "body" and not closed and not guest and "eyes" in rig:
@@ -773,7 +798,7 @@ def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(
 def choose_order(who, rig, d, tag):
     ref = load(os.path.join(d, "_ref", f"full_{tag}.png"))
     cf = CHAR[who]
-    order = ["body"] + (["head"] if cf.get("sep_head") and not cf.get("guest") and rig.get("orient") != "espalda"
+    order = ["body"] + (["head"] if cf.get("sep_head") and not cf.get("guest") and rig.get("orient") not in ATRAS
                         else [])
     if cf["feet"]:  # pies enteros detrás de todo y la parte visible justo delante del cuerpo
         order = ["legs_entera"] + order[:1] + ["legs"] + order[1:]
@@ -803,7 +828,7 @@ def contact(who, rig, d, tags):
         dimg = Image.fromarray(np.clip(dif * 4, 0, 255).astype(np.uint8)).convert("RGBA")
         tiles += [(f"ref {tag}", ref), ("capas", comp), (f"dif x4 ({e[0]:.2f})", dimg)]
     t0 = tags[0]
-    for cy in cf.get("amp", {}):
+    for cy in ciclos_de(who, rig["orient"]):
         p = os.path.join(d, "_ref", f"full_{cy}_2.png")
         if os.path.exists(p):
             ref = load(p)
@@ -857,10 +882,10 @@ def review_sheets(who, rig, d):
     os.makedirs(rev, exist_ok=True)
     cf = CHAR[who]
     tag = "calm_m0_c0" if who == "LULA" else ("m0" if cf.get("guest") else "m0_c0")
-    if rig["orient"] == "espalda":
+    if rig["orient"] in ATRAS:
         tag = "m0_c0"
     tiles = [("parado", compose(who, rig, d, tag, rig["order"]))]
-    if rig["orient"] == "espalda":
+    if rig["orient"] in ATRAS:
         pass
     elif not cf.get("guest"):
         tiles.append(("habla, ojos cerr.", compose(who, rig, d, tag.replace("m0_c0", "m1_c1"), rig["order"])))
@@ -868,7 +893,7 @@ def review_sheets(who, rig, d):
         tiles.append(("mira adelante", compose(who, rig, d, tag, rig["order"], look=(r["x"], 0))))
     else:
         tiles.append(("habla", compose(who, rig, d, "m1", rig["order"])))
-    for cy in cf.get("amp", {}):
+    for cy in ciclos_de(who, rig["orient"]):
         fr = cycle_frames(who, rig, d, tag, cy)
         tiles += [(f"{cy} {k}", fr[k]) for k in range(NK)]
     paths = []
@@ -888,7 +913,7 @@ def review_sheets(who, rig, d):
             sheet.save(p)
             paths.append(p)
     # tira animada (GIF) de cada ciclo, para mirarla en el navegador
-    for cy in cf.get("amp", {}):
+    for cy in ciclos_de(who, rig["orient"]):
         fr = [Image.alpha_composite(Image.new("RGBA", (W, H), SHEET_BG["verde"] + (255,)), f).resize((300, 300))
               for f in cycle_frames(who, rig, d, tag, cy)]
         fr[0].save(os.path.join(rev, f"{who}_{rig['orient']}_{cy}.gif"), save_all=True, append_images=fr[1:],
@@ -901,6 +926,8 @@ def cycle_info(who, rig):
     info = {}
     ppu = rig["px_por_unidad"]
     for cy, (A, Hl, Pd) in cf.get("amp", {}).items():
+        if cy not in ciclos_de(who, rig["orient"]):
+            continue
         duty = DUTY[cy]
         adv = 2 * A / duty  # el pie apoyado recorre 2A en «duty» del ciclo: el cuerpo avanza 2A/duty por ciclo
         b = (0.035 if cy == "caminar" else 0.07) * rig["px_por_unidad_vertical"]
@@ -925,7 +952,7 @@ def finish(who, orient, rig):
     cf = CHAR[who]
     d = os.path.join(OUT, who, orient)
     guest = cf.get("guest")
-    esp = orient == "espalda"
+    esp = orient in ATRAS
     if not guest and not esp:
         pup = pupil_sprite(d, rig)
         pupil_range(d, rig, pup)

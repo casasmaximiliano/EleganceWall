@@ -1750,7 +1750,7 @@ def jengibrito(o):
     return sc
 
 
-def _noel_geo(o, saluda=True):
+def _noel_geo(o, saluda=True, resfriado=False):
     """Geometría de Papá Noel (día 25), sin escena ni cámara (la usa también objetos25.py para el trineo).
     Gordito y bonachón: traje rojo con piel blanca, cinturón negro con hebilla dorada, botas negras, guantes blancos,
     barba de algodón enorme con bigote, nariz y mejillas rosadas, ojos celestes grandes y amables (sin cejas, como
@@ -1807,8 +1807,9 @@ def _noel_geo(o, saluda=True):
     eyes(hc, hr, 0.15, 1.65, 0.1, (70, 130, 210), Sk)
     cheeks(hc, hr, 0.27, 1.5, size=0.09)
     nz = 1.53
-    sphere((0, surf_y(hc, hr, 0, nz) - 0.02, nz), (0.085, 0.07, 0.075), mat("noelnose", (240, 150, 150), 0.35),
-           name="nose")
+    kn = 1.45 if resfriado else 1.0  # resfriado: la nariz bien roja e hinchada
+    sphere((0, surf_y(hc, hr, 0, nz) - 0.02, nz), (0.085 * kn, 0.07 * kn, 0.075 * kn),
+           mat("noelnoser", (235, 25, 35), 0.25) if resfriado else mat("noelnose", (240, 150, 150), 0.35), name="nose")
     sphere((-0.025, surf_y(hc, hr, 0, nz) - 0.08, nz + 0.03), (0.02, 0.01, 0.015), mat("glint", (255, 255, 255),
            0.1, emis=1.0), name="nglint")
     # boca debajo del bigote, sobre la barba
@@ -1826,10 +1827,45 @@ def _noel_geo(o, saluda=True):
     return hc, hr
 
 
-def papa_noel(o):
+def _manta():
+    """Mantita celeste con lunares sobre los hombros y la espalda (abierta adelante): se lee «enfermo» de cualquier lado."""
+    Mt = mat("mantita", (90, 175, 235), 0.8)
+    Lu = mat("mantita2", (255, 250, 235), 0.8)
+    c, r = (0, 0.06, 0.86), (0.76, 0.64, 0.6)
+    m = sphere(c, r, Mt, seg=64, name="manta")
+    bpy.context.view_layer.objects.active = m
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.bisect(plane_co=(0, -0.16, 0.86), plane_no=(0, 1, 0.12), clear_inner=True)
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.bisect(plane_co=(0, 0, 0.5), plane_no=(0, 0, 1), clear_inner=True)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    so = m.modifiers.new("g", "SOLIDIFY")
+    so.thickness = 0.05
+    for az, z in [(25, 0.72), (62, 0.95), (62, 0.66), (100, 0.75), (100, 1.05), (138, 0.95), (138, 0.66), (165, 0.74),
+                  (80, 1.24), (120, 1.24)]:
+        a = math.radians(az)
+        k = math.sqrt(max(0.0, 1 - ((z - c[2]) / r[2]) ** 2))
+        n = Vector((math.cos(a) * k / r[0], math.sin(a) * k / r[1], (z - c[2]) / r[2] ** 2)).normalized()
+        d = sphere((c[0] + math.cos(a) * r[0] * k, c[1] + math.sin(a) * r[1] * k, z), (0.075, 0.075, 0.018), Lu, seg=24,
+                   name="manta")
+        d.rotation_mode = "QUATERNION"
+        d.rotation_quaternion = n.to_track_quat("Z", "Y")
+
+
+def papa_noel_resfriado(o, saluda=False):
+    """Papá Noel resfriado (día 26): la nariz roja e hinchada y una mantita sobre los hombros."""
+    sc = setup()
+    _noel_geo(o, saluda, resfriado=True)
+    _manta()
+    frame(sc)
+    return sc
+
+
+def papa_noel(o, saluda=True):
     """Papá Noel (día 25): grande y bonachón (a Lula le da miedo al principio), saludando con la mano."""
     sc = setup()
-    _noel_geo(o)
+    _noel_geo(o, saluda)
     frame(sc)
     return sc
 
@@ -1845,7 +1881,7 @@ ANIMALS = {
     "Abeja": abeja, "Mariposa": mariposa,
     "Koala dormido": lambda o: koala(o, ojos="cerrados"), "Koala bostezo": lambda o: koala(o, bostezo=True),
     "Reno": reno, "Copito": copito, "Nutria": nutria, "Cebra": cebra, "Hipopótamo": hipopotamo, "Tiburón": tiburon,
-    "Jengibrito": jengibrito, "Papá Noel": papa_noel,
+    "Jengibrito": jengibrito, "Papá Noel": papa_noel, "Papá Noel resfriado": papa_noel_resfriado,
 }
 
 
