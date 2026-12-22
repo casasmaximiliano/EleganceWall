@@ -1009,7 +1009,8 @@ def cuarto_navidad_build():
         S.light_string(a, b, 0.55, 12, LC)
     for zz in (6.3, 3.0):  # guirnaldas también en las paredes de los costados
         S.light_string((-10.8, -2.0, zz), (-10.8, 7.5, zz), 0.5, 14, LC)
-    S.point((x, y - 2.5, 2.2), 180, (255, 210, 150), 1.2, shadow=False)
+    S.point((x, y - 2.5, 2.2), 45, (255, 210, 150), 1.2, shadow=False)
+    bpy.context.scene.view_settings.exposure = -0.22  # la pared amarilla y la estrella salían quemadas
 
 
 def pueblo_extra():
@@ -1042,7 +1043,8 @@ TEMAS["cuarto_navidad"] = dict(
     obstaculos=TEMAS["room"]["obstaculos"] + [dict(c=[ARBOL_CUARTO[0], ARBOL_CUARTO[1]], r=1.95, nombre="árbol de Navidad"),
                                              dict(rect=[-1.6, 4.2, 2.3, 5.8], nombre="regalos", alto=0.55)],
     lugares=dict(TEMAS["room"]["lugares"], arbol=(0.3, 3.5), regalos=(0.3, 3.5), junto_arbol_izq=(-2.0, 4.6),
-                 junto_arbol_der=(3.0, 5.0), fondo=(0.3, 3.5), ventana=(3.6, 7.6)),
+                 junto_arbol_der=(3.0, 5.0), fondo=(0.3, 3.5), ventana=(3.6, 7.6), en_cama=(8.6, 5.0)),
+    lugares_z={"en_cama": 1.2},
 )
 TEMAS["pueblo_navidad"] = dict(
     build=lambda: (S.xmas(False), pueblo_extra()), sun="xmas", near=0.1, far=120.0, armar_una_vez=True,

@@ -274,7 +274,12 @@ def prop_img(name, h=None, w=None):
         im = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox())
         base = outline(im, px=5)
         _PROPS[(name, None, None)] = base
-    if h:
+    if (h or w) and re.search(r"_g\d\d$", name) and not name.endswith("_g00"):
+        # objeto en 360: todos los lados a la misma escala que el de frente (que no crezca ni se achique al girar)
+        r0 = prop_img(name[:-2] + "00")
+        k_ = h / r0.height if h else w / r0.width
+        out = base.resize((max(1, int(base.width * k_)), max(1, int(base.height * k_))), Image.LANCZOS)
+    elif h:
         out = base.resize((max(1, int(base.width * h / base.height)), int(h)), Image.LANCZOS)
     elif w:
         out = base.resize((int(w), max(1, int(base.height * w / base.width))), Image.LANCZOS)
@@ -2692,6 +2697,14 @@ class Painter:
                     fw = dict(rodillo=0.95, mezclar=0.45, cortar=0.5, recortar=0.45, pintar=0.45, escribir=0.4,
                               pegar=0.35, brillantina=0.35).get(spec["que"], 0.4)
                     e = prop_img(it["sp"], w=max(12, int(fw * max(ow_, 0.6 * oh_))))
+                    if spec["que"] == "mezclar":  # la cuchara está metida en la olla: se ve el mango y el resto queda
+                        hq = max(20, int(1.15 * oh_))  # adentro (antes era gigante y pasaba por delante de la olla)
+                        e = e.resize((max(6, int(e.width * hq / e.height)), hq), Image.LANCZOS)
+                        cnv = Image.new("RGBA", (e.width, 2 * e.height), (0, 0, 0, 0))
+                        cnv.alpha_composite(e.crop((0, 0, e.width, int(0.72 * e.height))), (0, int(0.28 * e.height)))
+                        e = cnv  # el centro del lienzo = donde el mango entra en la sopa: gira desde ahí
+                        rot_ = 0.8 * rot_
+                        y_ = top_ + (0.36 if it["_obj"].get("etapas_vapor", True) else 0.12) * oh_
                     if rot_:
                         e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
                     xy_ = (int(x_ - e.width / 2), int(y_ - e.height / 2))

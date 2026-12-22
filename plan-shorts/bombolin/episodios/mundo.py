@@ -679,7 +679,7 @@ class Escena:
         for it in cfg.get("mostrar", []):
             fx, fy = self._pt(it["at"], True)
             self.mostrar.append(dict(x=fx, y=fy, alto=it.get("alto", 0.6), frm=it.get("frm_mostrar", it.get("frm", 0)),
-                                     asp=ASPECTO_OBJETO(it.get("sp")), nombre=it.get("sp") or it.get("em", "?")))
+                                     asp=ASPECTO_OBJETO(it.get("sp")), pasar=it.get("solido") is False, nombre=it.get("sp") or it.get("em", "?")))
         # --- lugares iniciales y caminatas
         pos = {}
         self.hidden = {}  # quién está escondido (a propósito) y desde/hasta cuándo: [(t0, t1)]
@@ -868,7 +868,7 @@ class Escena:
         """Nadie se para encima (ni delante) de un objeto que hay que mostrar: si el lugar cae sobre uno, se corre
         al costado que quede más lejos de todos los objetos y cerca del lugar pedido."""
         a = self.alto.get(who, 1.3)
-        if not any(math.hypot(p[0] - o["x"], p[1] - o["y"]) < 0.45 * a + 0.4 for o in self.mostrar):
+        if not any(math.hypot(p[0] - o["x"], p[1] - o["y"]) < 0.45 * a + 0.4 for o in self.mostrar if not o["pasar"]):
             return p
         best, bs = p, -1e9
         for ang in range(0, 360, 30):

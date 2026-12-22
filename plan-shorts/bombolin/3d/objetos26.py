@@ -168,20 +168,18 @@ def pepper26():
 
 
 def pepperpile26():
+    """Montoncito de pimienta en el piso: loma baja de granitos oscuros y granitos sueltos alrededor."""
     sc = setup()
     random.seed(7)
-    N = mat("nubep", (150, 135, 125), 0.95, alpha=0.75)
-    for k in range(16):
-        a = random.random() * 6.28
-        q = random.random() * 0.7
-        r = 0.2 + random.random() * 0.16
-        sphere((q * math.cos(a) * 1.3, q * math.sin(a) * 0.4, 0.45 + random.random() * 0.55), (r, r, r), N, seg=24)
-    P = mat("pim", (60, 45, 42), 0.9)
-    for k in range(60):
-        a, q = random.random() * 6.28, random.random()
-        sphere((q * math.cos(a) * 1.2, -0.5 - random.random() * 0.2, 0.7 + q * math.sin(a) * 0.55),
-               (0.03, 0.03, 0.03), P, seg=10)
-    cam(sc, (0, 0, 0.7), 2.4, height=1.0)
+    N = mat("pimlom", (96, 74, 62), 0.95)
+    P, P2 = mat("pim", (48, 36, 34), 0.9), mat("pim2", (150, 118, 92), 0.9)
+    sphere((0, 0, 0.0), (0.7, 0.5, 0.26), N, seg=48)
+    for k in range(190):
+        a, q = random.random() * 6.28, random.random() ** 0.5 * (1.0 if k < 140 else 1.55)
+        z = 0.26 * math.sqrt(max(0.0, 1 - q * q))
+        r = 0.022 + random.random() * 0.016
+        sphere((0.7 * q * math.cos(a), 0.5 * q * math.sin(a), z + 0.01), (r, r, r), P if k % 4 else P2, seg=8)
+    cam(sc, (0, 0, 0.2), 2.4, height=1.3)
     return sc
 
 
@@ -213,16 +211,22 @@ def tissuebox26():
 
 
 def trash26():
+    """Papelera: cesto derecho con paredes que se abren un poquito, tres aros en relieve, borde grueso y un papel."""
     sc = setup()
-    B = mat("bote", (70, 185, 120), 0.4)
-    cone((0, 0, 0.55), 0.42, 0.56, 1.1, B)
-    torus((0, 0, 1.1), 0.56, 0.06, mat("bote2", (50, 150, 95), 0.4))
-    cyl((0, 0, 1.07), 0.51, 0.04, mat("bote3", (30, 80, 55), 0.9))
-    W = mat("bl", (255, 255, 255), 0.5)
-    for a in range(3):  # tres flechitas en ronda
-        t = math.radians(90 + a * 120)
-        o = cone((0.17 * math.cos(t), -0.53, 0.6 + 0.17 * math.sin(t)), 0.09, 0.0, 0.17, W)
-        o.rotation_euler = (0, R(90) - t + R(180), 0)
+    B, B2 = mat("bote", (70, 185, 120), 0.4), mat("bote2", (45, 145, 92), 0.4)
+    for k in range(23):  # pared: aros apretados (sin cono con subdivisión, que terminaba en punta)
+        z = 0.05 + k * 0.05
+        cyl((0, 0, z), 0.42 + 0.13 * k / 22, 0.056, B)
+    torus((0, 0, 0.05), 0.40, 0.05, B2)
+    for z, r in ((0.42, 0.468), (0.78, 0.51)):
+        torus((0, 0, z), r, 0.028, B2)
+    torus((0, 0, 1.18), 0.56, 0.065, B2)
+    cyl((0, 0, 1.15), 0.51, 0.04, mat("bote3", (30, 80, 55), 0.9))
+    W = mat("bl", (252, 252, 255), 0.8)
+    random.seed(4)
+    for k in range(9):  # bollito de papel que asoma
+        sphere((-0.14 + random.random() * 0.24, -0.08 + random.random() * 0.12, 1.2 + random.random() * 0.12),
+               (0.12, 0.11, 0.1), W, seg=16)
     cam(sc, (0, 0, 0.6), 1.9, height=1.8)
     return sc
 
@@ -267,7 +271,45 @@ def cobija26():
     return sc
 
 
-OBJS = dict(thermo26=thermo26, thermo26_ok=thermo26_ok, steto26=steto26, pot26=lambda: _olla(False),
+def spoon22():
+    """Cuchara de madera para revolver la olla (la pide trabajos.py: «mezclar»)."""
+    sc = setup()
+    Wd = mat("sp_wood", (222, 160, 92), 0.55)
+    Dk = mat("sp_wood2", (190, 122, 62), 0.6)
+    tube([(0, 0, 0.75), (0, -0.02, 1.6), (0, 0, 2.6)], 0.085, Wd)
+    sphere((0, 0, 2.62), (0.11, 0.1, 0.11), Wd)
+    sphere((0, 0, 0.42), (0.34, 0.15, 0.46), Wd)
+    sphere((0, -0.1, 0.42), (0.25, 0.08, 0.36), Dk)
+    cam(sc, (0, 0, 1.35), 3.2, height=1.6)
+    return sc
+
+
+def lavabo26():
+    """Palangana con agua, espuma y un jabón rosa sobre un banquito de madera (lavarse las manos)."""
+    sc = setup()
+    Wd, Wd2 = mat("ban", (225, 165, 100), 0.55), mat("ban2", (195, 130, 72), 0.6)
+    for x in (-0.36, 0.36):
+        for y in (-0.22, 0.22):
+            cyl((x, y, 0.24), 0.07, 0.48, Wd2)
+    box((0, 0, 0.52), (1.0, 0.72, 0.12), Wd, 0.05)
+    Az, Wh = mat("pal", (70, 160, 240), 0.35), mat("pal2", (250, 250, 252), 0.35)
+    for k in range(15):
+        z = 0.6 + k * 0.03
+        cyl((0, 0, z), 0.44 + 0.2 * (k / 14) ** 0.7, 0.036, Az)
+    torus((0, 0, 1.03), 0.64, 0.05, Wh)
+    cyl((0, 0, 1.0), 0.61, 0.03, mat("agua", (150, 215, 250), 0.1))
+    Es = mat("espu", (252, 253, 255), 0.5)
+    random.seed(3)
+    for k in range(34):
+        a, q = random.random() * 6.28, 0.52 * random.random() ** 0.5
+        r = 0.07 + random.random() * 0.09
+        sphere((q * math.cos(a), q * math.sin(a), 1.03 + r * 0.45), (r, r, r), Es, seg=20)
+    box((0.3, -0.36, 1.13), (0.32, 0.18, 0.13), mat("jab", (255, 130, 175), 0.35), 0.06)
+    cam(sc, (0, 0, 0.6), 1.9, height=2.0)
+    return sc
+
+
+OBJS = dict(lavabo26=lavabo26, spoon22=spoon22, thermo26=thermo26, thermo26_ok=thermo26_ok, steto26=steto26, pot26=lambda: _olla(False),
             pot26_sopa=lambda: _olla(True), soup26=soup26, potato26=potato26, pepper26=pepper26,
             pepperpile26=pepperpile26, tissue26=tissue26, tissuebox26=tissuebox26, trash26=trash26,
             germ26=lambda: _germen((120, 215, 70), (120, 40, 150)),
@@ -281,8 +323,18 @@ if __name__ == "__main__":
         p = os.path.join(M.OUT, name + ".png")
         if os.path.exists(p):
             continue
-        sc = fn()
-        fit(sc, 0.05)
+        if name == "pot26":  # la misma cámara que pot26_sopa (si no, la olla salta al aparecer la sopa)
+            sc = _olla(True)
+            fit(sc, 0.05)
+            c_ = sc.camera
+            guarda = (c_.matrix_world.copy(), c_.data.ortho_scale, c_.data.shift_x, c_.data.shift_y)
+            M._mats.clear()
+            sc = fn()
+            c_ = sc.camera
+            c_.matrix_world, c_.data.ortho_scale, c_.data.shift_x, c_.data.shift_y = guarda
+        else:
+            sc = fn()
+            fit(sc, 0.05)
         if prueba:
             sc.render.resolution_x = sc.render.resolution_y = 360
             sc.eevee.taa_render_samples = 8

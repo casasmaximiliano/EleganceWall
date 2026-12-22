@@ -1842,12 +1842,13 @@ def _verso1_achis():
     import eps_26_nuevo as X
     from trabajos import TRABAJO
     k = [dict(mode="mundo", tema="cocina_navidad"), _cam("general")]
-    j = lambda x: X.G("soap", (x, -1.7), 0.3, 0)  # noqa: E731
+    j = lambda x: X.G("lavabo26", (x, -1.7), 0.86, 0, solido=False, mostrar=True)  # noqa: E731
+    q1, q2 = j(-0.4), j(0.0)
     b = dict(sp="bubble", em="🫧", mode="rise", n=8, frm=0)
     return [
-        ("room", "PIPO ABU", [*k, *_pos(PIPO=(-0.4, -0.8), ABU=(1.4, -0.4)),
-                              *TRABAJO("PIPO", "frotar", j(0.4), 0, 0, fx="espuma"), _ac("ABU", "aplaudir")]),
-        ("room", "PIPO", [*k, *_pos(PIPO=(0.0, -0.9)), *TRABAJO("PIPO", "frotar", j(0.8), 0, 0, fx="espuma"),
+        ("room", "PIPO ABU", [*k, *_pos(PIPO=(-0.4, -0.8), ABU=(1.9, -0.4)),
+                              q1, *TRABAJO("PIPO", "frotar", q1, 0, 0, fx="espuma"), _ac("ABU", "aplaudir")]),
+        ("room", "PIPO", [*k, *_pos(PIPO=(0.0, -0.9)), q2, *TRABAJO("PIPO", "frotar", q2, 0, 0, fx="espuma"),
                           _ac("PIPO", "mirar_camara"), b]),
         ("room", "TOTO ZUMBI", [*k, *_pos(TOTO=(-0.6, -0.8), ZUMBI=(0.9, -0.6)), b, _ac("TOTO", "saltitos"),
                                 _ac("ZUMBI", "girar")]),
@@ -1865,7 +1866,7 @@ def _verso2_achis():
     return [
         ("room", "ABU PIPO", [*k, olla, *_pos(ABU=(-1.8, -0.6), PIPO=(1.5, -0.6)), _ac("PIPO", "brazos_arriba"),
                               _ac("ABU", "balancearse")]),
-        ("room", "TOTO", [*k, *_pos(TOTO=(0.0, -0.8)), X.ON("soup26", "TOTO", 0, w=0.6), _ac("TOTO", "mirar_camara"),
+        ("room", "TOTO", [*k, *_pos(TOTO=(0.0, -0.8)), X.ON("soup26", "TOTO", 0, at=(0.42, 0.52), w=0.55), _ac("TOTO", "mirar_camara"),
                           _ac("TOTO", "balancearse")]),
         ("room", "PIPO", [*k, *_pos(PIPO=(0.0, -0.8)), X.ON("soup26", "PIPO", 0, w=0.6), _ac("PIPO", "mirar_camara"),
                           _ac("PIPO", "estirarse")]),
