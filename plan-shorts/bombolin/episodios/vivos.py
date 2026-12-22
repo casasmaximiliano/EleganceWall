@@ -153,7 +153,7 @@ def expandir(stage):
         elif v == "guarda":
             c = cajas[arg]
             if op.get("va", True) and quien:
-                camina(quien, c["en"], 0.7 * c["alto"] / 0.9 + 0.75, fr, it["id"], e, 0.5 * CAJA_D * c["alto"] + 0.2)
+                camina(quien, c["en"], op.get("lado_ancho", 0.7 * c["alto"] / 0.9 + 1.25), fr, it["id"], e, 0.5 * CAJA_D * c["alto"] + 0.2)
             out.append(dict(mode="accion", who=quien, que="recoger", frm=fr, _vivo=(it["id"], e)))
             agacho[quien] = fr
             estado[it["id"]] = (None, "caja:" + arg)
