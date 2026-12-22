@@ -1405,41 +1405,68 @@ def _coro_galletas(primero=False, final=False):
     ]
 
 
+def _e24():
+    import eps_24_nuevo as X
+    return X
+
+
+def _mesa24(quienes, estrellas):
+    X = _e24()
+    return [dict(mode="mundo", tema="cocina_navidad"), *X.MESA_DETRAS(*quienes),
+            *[X.EST(w, sp, 0) for w, sp in estrellas.items()]]
+
+
+def _cd():
+    """Siempre la mesa vista de cerca (si no, la escena caía en la vista general y la estrella tapaba la cara)."""
+    return dict(_cam("detalle"), fija=True)
+
+
+def _lavado_galletas():
+    import eps_26_nuevo as X
+    from trabajos import TRABAJO
+    q1, q2 = (X.G("lavabo26", (x, -1.7), 0.86, 0, solido=False, mostrar=True) for x in (0.4, -0.5))
+    return [
+        # «Primero lavo mis manitas,»
+        ("room", "PIPO ABU", [_MU22, *_pos(PIPO=(0.4, -0.8), ABU=(-1.9, -0.4)), _cam("general"), q1,
+                              *TRABAJO("PIPO", "frotar", q1, 0, 0, fx="espuma"), _ac("ABU", "aplaudir")]),
+        # «¡chas, chas, chas!, con burbujitas.»
+        ("room", "PIPO TOTO", [_MU22, *_pos(PIPO=(-0.5, -0.9), TOTO=(1.3, -0.6)), _cam("general"), q2,
+                               *TRABAJO("PIPO", "frotar", q2, 0, 0, fx="espuma"),
+                               dict(sp="bubble", em="•", mode="rise", n=10), _ac("TOTO", "saltar_alto")]),
+    ]
+
+
 ESCENAS_GALLETAS = {
     "Chorus": _coro_galletas(primero=True),
     "Chorus 2": _coro_galletas(),
     "Chorus 3": _coro_galletas(),
     "Chorus 4": _coro_galletas(),
     "Verse 1": [
-        # «Primero lavo mis manitas,»
-        ("room", "PIPO ABU", [_MU22, *_pos(PIPO=(-4.2, 5.0), ABU=(-2.6, 4.6)), dict(_cam("izq"), grupo=True),
-                              _ac("ABU", "senalar", hacia="fregadero"), _ac("PIPO", "mirar_camara")]),
-        # «¡chas, chas, chas!, con burbujitas.»
-        ("room", "PIPO TOTO", [_MU22, *_pos(PIPO=(-4.2, 5.0), TOTO=(-5.6, 4.6)), dict(_cam("izq"), grupo=True),
-                               dict(sp="bubble", em="•", mode="rise", n=10), _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltar_alto")]),
+        *_lavado_galletas(),
         # «Harina blanca: ¡puf, puf, puf!,»
-        ("room", "TOTO LULA:happy", [_MU22, *_pos(TOTO=(-0.6, 0.6), LULA=(1.6, 0.4)), dict(_cam("detalle"), grupo=True),
-                                     _mesa22("flour22", 0.6, -0.6), _ac("TOTO", "brazos_arriba")]),
+        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), {}), _cd(), _e24().G("flour22", (0.75, 2.45), 0.75, 0, sobre="mesa"),
+                                     _ac("TOTO", "brazos_arriba")]),
         # «¡me hace cosquillas: achú!»
         ("room", "TOTO", [_MU22, *_pos(TOTO="frente"), _ac("TOTO", "temblar"),
                           dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0)]),
     ],
     "Verse 2": [
         # «Rompo un huevo: ¡crac, crac, crac!,»
-        ("room", "ZUMBI LULA:happy", [_MU22, *_pos(ZUMBI=(-0.8, 0.6), LULA=(1.4, 0.4)), dict(_cam("detalle"), grupo=True),
-                                      _mesa22("bowl22", 0.55), _on22("egg22", "ZUMBI", 0.22), _ac("ZUMBI", "saltar_alto")]),
+        ("room", "ZUMBI LULA:happy", [*_mesa24(("ZUMBI", "LULA"), {}), _cd(),
+                                      _e24().G("bowl22", (-0.3, 2.45), 0.5, 0, sobre="mesa"), _on22("egg22", "ZUMBI", 0.22), _ac("ZUMBI", "saltar_alto")]),
         # «lo bato rápido: ¡tac, tac, tac!»
         ("room", "ZUMBI", [_MU22, *_pos(ZUMBI="frente"), _on22("bowl22", "ZUMBI", 0.3), _ac("ZUMBI", "girar")]),
         # «Con el rodillo, ruedo, ruedo,»
-        ("room", "ABU PIPO", [_MU22, *_pos(ABU=(-0.8, 0.6), PIPO=(1.4, 0.6)), dict(_cam("detalle"), grupo=True),
-                              _mesa22("dough22", 0.3, 0.3), _on22("rollpin22", "ABU", 0.36), _ac("ABU", "senalar", hacia="PIPO")]),
+        ("room", "ABU PIPO", [*_mesa24(("ABU", "PIPO"), {}), _cd(),
+                              _e24().G("dough22", (-0.2, 2.45), 0.3, 0, sobre="mesa"),
+                              _e24().G("rollpin22", (0.75, 2.45), 0.32, 0, sobre="mesa"), _ac("ABU", "senalar", hacia="PIPO")]),
         # «y hago estrellas con mis dedos.»
-        ("room", "PIPO", [_MU22, *_pos(PIPO="frente"), _on22("cutter22", "PIPO", 0.26), _ac("PIPO", "mirar_camara"),
+        ("room", "PIPO", [_MU22, *_pos(PIPO=(0.0, -1.0)), dict(_cam("general"), fija=True), _on22("cutter22", "PIPO", 0.26), _ac("PIPO", "mirar_camara"),
                           dict(mode="sparkle", who="PIPO")]),
     ],
     "Bridge": [
         # «¿El horno quema? ¡Sí, señor!»
-        ("room", "ABU TOTO", [_MU22, *_pos(ABU=(5.0, 5.0), TOTO=(3.4, 4.0)), dict(_cam("der"), grupo=True),
+        ("room", "ABU TOTO", [_MU22, *_pos(ABU=(2.3, 7.0), TOTO=(3.9, 7.0)), dict(_cam("ventana"), grupo=True, fija=True),
                               _ac("ABU", "senalar", hacia="horno"), _ac("TOTO", "temblar")]),
         # «¿Lo tocamos? ¡No, mejor no!»
         ("room", "TOTO", [_MU22, *_pos(TOTO="frente"), _ac("TOTO", "mirar_camara"),
@@ -1550,17 +1577,6 @@ ESCENAS_VOLAR = {
 # recorta, el pincel pinta, el pegamento gotea y la brillantina cae. El PRIMER renglón del primer estribillo es el
 # primer cuadro del programa = la miniatura: Toto en primer plano con la boca muy abierta y su estrella chueca.
 # El estribillo 3 (pedacito al atardecer) y el final (de noche) van en la plaza del pueblo, bailando bajo el árbol.
-def _e24():
-    import eps_24_nuevo as X
-    return X
-
-
-def _mesa24(quienes, estrellas):
-    X = _e24()
-    return [dict(mode="mundo", tema="cocina_navidad"), *X.MESA_DETRAS(*quienes),
-            *[X.EST(w, sp, 0) for w, sp in estrellas.items()]]
-
-
 def _coro_adorno(primero=False):
     X = _e24()
     mu = dict(mode="mundo", tema="cocina_navidad")
@@ -1570,11 +1586,11 @@ def _coro_adorno(primero=False):
         # «¡Hecho con amor, con amor!»
         ("room", "TOTO PIPO LULA:happy", [*_mesa24(("PIPO", "TOTO", "LULA"),
                                                    dict(TOTO="glue24_r", PIPO="up24_y", LULA="up24_l")),
-                                          _cam("detalle"), _ac("TOTO", "mirar_camara"),
+                                          _cd(), _ac("TOTO", "mirar_camara"),
                                           dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0),
                                           _ac("PIPO", "brazos_arriba"), _ac("LULA", "girar")]),
         # «¡No es perfecto, es mejor!»
-        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cam("detalle"), _ac("TOTO", "saltar_alto"),
+        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cd(), _ac("TOTO", "saltar_alto"),
                           dict(mode="sparkle", who="TOTO")]),
         # «¡Mi estrella brilla así»
         ("room", todos, [mu, *_pos(**pos), _cam("general"), *[_ac(w, "girar") for w in ("PIPO", "LULA", "ZUMBI")],
@@ -1615,19 +1631,19 @@ def _verso1_adorno():
     y3 = X.EST("PIPO", "star24_y", 0)
     return [
         # «Recorto, recorto: ¡tris, tras!,»
-        ("room", "PIPO ABU", [*_mesa24(("PIPO", "ABU"), {}), y, _cam("detalle"),
+        ("room", "PIPO ABU", [*_mesa24(("PIPO", "ABU"), {}), y, _cd(),
                               *TRABAJO("PIPO", "recortar", y, 0, 0, etapas=["sheet24_y", "cut24_y", "star24_y"],
                                        color=(255, 205, 40)), _ac("ABU", "senalar", hacia="PIPO")]),
         # «¡una puntita y otra más!»
-        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), {}), r, _cam("detalle"),
+        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), {}), r, _cd(),
                                      *TRABAJO("TOTO", "morder", r, 0, 0, etapas=["sheet24_r", "bite24_r"],
                                               color=(225, 45, 55)), _ac("LULA", "saltar_alto")]),
         # «Pinto, pinto: ¡chiqui, chí!,»
-        ("room", "PIPO ZUMBI", [*_mesa24(("PIPO", "ZUMBI"), {}), y2, _cam("detalle"),
+        ("room", "PIPO ZUMBI", [*_mesa24(("PIPO", "ZUMBI"), {}), y2, _cd(),
                                 *TRABAJO("PIPO", "pintar", y2, 0, 0, etapas=["star24_y", "star24_y_paint"],
                                          color=(60, 120, 240)), _ac("ZUMBI", "girar")]),
         # «¡un lunar aquí y allí!»
-        ("room", "PIPO", [*_mesa24(("PIPO",), dict(PIPO="star24_y_paint")), _cam("detalle"),
+        ("room", "PIPO", [*_mesa24(("PIPO",), dict(PIPO="star24_y_paint")), _cd(),
                           _ac("PIPO", "senalar", hacia="star24_y_paint"), dict(mode="sparkle", who="PIPO")]),
     ]
 
@@ -1639,17 +1655,17 @@ def _verso2_adorno():
     t = X.EST("TOTO", "paint24_r", 0)
     return [
         # «Pego, pego: ¡plaf, plaf, plaf!,»
-        ("room", "ABU TOTO", [*_mesa24(("ABU", "TOTO"), dict(TOTO="paint24_r")), a, _cam("detalle"),
+        ("room", "ABU TOTO", [*_mesa24(("ABU", "TOTO"), dict(TOTO="paint24_r")), a, _cd(),
                               *TRABAJO("ABU", "pegar", a, 0, 0), _ac("TOTO", "saltar_alto")]),
         # «¡que no se despegue jamás!»
-        ("room", "ABU", [*_mesa24(("ABU",), dict(ABU="star24_abu")), _cam("detalle"), _ac("ABU", "mirar_camara"),
+        ("room", "ABU", [*_mesa24(("ABU",), dict(ABU="star24_abu")), _cd(), _ac("ABU", "mirar_camara"),
                          _ac("ABU", "brazos_arriba")]),
         # «Brillantina: ¡fiu, fiu, fiu!,»
-        ("room", "TOTO ZUMBI", [*_mesa24(("TOTO", "ZUMBI"), {}), t, _cam("detalle"),
+        ("room", "TOTO ZUMBI", [*_mesa24(("TOTO", "ZUMBI"), {}), t, _cd(),
                                 *TRABAJO("TOTO", "brillantina", t, 0, 0, etapas=["paint24_r", "glue24_r"]),
                                 _ac("ZUMBI", "temblar")]),
         # «¡brilla, brilla como tú!»
-        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cam("detalle"), _ac("TOTO", "mirar_camara"),
+        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cd(), _ac("TOTO", "mirar_camara"),
                           dict(mode="sparkle", who="TOTO")]),
     ]
 
@@ -1660,15 +1676,15 @@ def _verso3_adorno():
     todos = "ZUMBI PIPO TOTO LULA:happy ABU"
     return [
         # «¡Tris, tras! ¡Chiqui, chí!»
-        ("room", todos, [*_mesa24(quienes, est), _cam("detalle"), _ac("PIPO", "girar"), _ac("ZUMBI", "girar")]),
+        ("room", todos, [*_mesa24(quienes, est), _cd(), _ac("PIPO", "girar"), _ac("ZUMBI", "girar")]),
         # «¡Plaf, plaf! ¡Fiu, fiu, sí!»
-        ("room", todos, [*_mesa24(quienes, est), _cam("detalle"), _ac("ABU", "brazos_arriba"),
+        ("room", todos, [*_mesa24(quienes, est), _cd(), _ac("ABU", "brazos_arriba"),
                          _ac("TOTO", "saltar_alto")]),
         # «¿Quién la hizo? ¡La hice yo!»
-        ("room", "TOTO PIPO", [*_mesa24(("TOTO", "PIPO"), dict(TOTO="glue24_r", PIPO="up24_y")), _cam("detalle"),
+        ("room", "TOTO PIPO", [*_mesa24(("TOTO", "PIPO"), dict(TOTO="glue24_r", PIPO="up24_y")), _cd(),
                                _ac("PIPO", "senalar", hacia="TOTO"), _ac("TOTO", "mirar_camara")]),
         # «¿Quién la quiere? ¡Yo, yo, yo!»
-        ("room", todos, [*_mesa24(quienes, est), _cam("detalle"),
+        ("room", todos, [*_mesa24(quienes, est), _cd(),
                          *[_ac(w, "brazos_arriba") for w in quienes]]),
     ]
 
@@ -1676,17 +1692,17 @@ def _verso3_adorno():
 def _puente_adorno():
     return [
         # «¿Está chueca? ¡Sí, señor!»
-        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), dict(TOTO="glue24_r")), _cam("detalle"),
+        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), dict(TOTO="glue24_r")), _cd(),
                                      _ac("LULA", "senalar", hacia="glue24_r"),
                                      dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0)]),
         # «¿Y qué importa? ¡Tiene amor!»
-        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), dict(TOTO="glue24_r")), _cam("detalle"),
+        ("room", "TOTO LULA:happy", [*_mesa24(("TOTO", "LULA"), dict(TOTO="glue24_r")), _cd(),
                                      _ac("LULA", "abrazar", hacia="TOTO")]),
         # «¿Es la tuya? ¡Es mía, sí!»
-        ("room", "TOTO PIPO", [*_mesa24(("TOTO", "PIPO"), dict(TOTO="glue24_r")), _cam("detalle"),
+        ("room", "TOTO PIPO", [*_mesa24(("TOTO", "PIPO"), dict(TOTO="glue24_r")), _cd(),
                                _ac("PIPO", "senalar", hacia="TOTO"), _ac("TOTO", "brazos_arriba")]),
         # «¿Y te gusta? ¡Me encanta así!»
-        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cam("detalle"), _ac("TOTO", "saltar_alto"),
+        ("room", "TOTO", [*_mesa24(("TOTO",), dict(TOTO="glue24_r")), _cd(), _ac("TOTO", "saltar_alto"),
                           dict(mode="sparkle", who="TOTO")]),
     ]
 
@@ -1900,6 +1916,100 @@ ESCENAS_ACHIS = {
 }
 
 
+# ---- 24/12: «¡Navidad, Navidad!» (canciones/navidad, marcha navideña 120 bpm, acumulativa de instrumentos) en la
+# plaza del pueblo: Lula toca la campana, Toto el tambor y Bombolín la trompeta; al final, Papá Noel y la banda entera.
+_NN = "G:Papá Noel"
+
+
+def _banda(campana=False, tambor=False, trompeta=False):
+    out = []
+    if campana:
+        out.append(dict(sp="bell25", em="•", mode="on", who="LULA", at=(0.45, 0.6), w=0.34))
+    if tambor:
+        out.append(dict(sp="drum27", em="•", mode="on", who="TOTO", at=(0.5, 0.8), w=0.5))
+    if trompeta:
+        out.append(dict(sp="trumpet27", em="•", mode="on", who="PIPO", at=(0.5, 0.6), w=0.95))
+    return out
+
+
+def _coro_navidad(n=0, final=False):
+    todos = "PIPO TOTO LULA:happy ZUMBI ABU"
+    pos = dict(PIPO=(-0.7, -0.8), TOTO=(1.0, -0.6), LULA=(-2.6, 0.0), ZUMBI=(2.8, -0.2), ABU=(4.2, 0.4))
+    b = _banda(n >= 1, n >= 2, n >= 3)
+    if final:
+        todos += " G:Papá_Noel"
+        pos = dict(PIPO=(-1.6, -0.8), TOTO=(1.9, -0.6), LULA=(-3.2, 0.2), ZUMBI=(3.6, -0.2), ABU=(4.8, 0.6))
+        pos[_NN] = (0.2, 0.4)
+    duo = ("G:Papá_Noel PIPO", {_NN: (0.9, 0.2), "PIPO": (-0.9, -0.6)}) if final or not n else \
+        ("TOTO ZUMBI", dict(TOTO=(0.8, -0.8), ZUMBI=(-0.9, -0.8)))
+    return [
+        # «¡Navidad, Navidad,»
+        ("snow", todos, [_MUP, *_pos(**pos), _vc("general"), *b,
+                         *[_ac(w, "saltar_alto") for w in pos]]),
+        # «hoy es la Navidad!»
+        ("snow", duo[0], [_MUP, *_pos(**duo[1]), _vc("general", True), *[_ac(w, "brazos_arriba") for w in duo[1]],
+                          *[x for x in b if x["who"] in duo[1]]]),
+        # «Con campanas este día»
+        ("snow", "LULA:happy ABU", [_MUP, *_pos(LULA=(-0.8, -0.8), ABU=(1.0, -0.6)), _vc("general", True), *_banda(True),
+                                    _ac("LULA", "girar"), _ac("ABU", "senalar", hacia="LULA")]),
+        # «¡vamos a festejar!»
+        ("snow", todos, [_MUP, *_pos(**pos), _vc("general"), *b, dict(mode="sparkle", who="PIPO"),
+                         *([dict(mode="sparkle", who=_NN)] if final else []),
+                         *[_ac(w, "brazos_arriba") for w in pos]]),
+    ]
+
+
+ESCENAS_NAVIDAD = {
+    "Chorus": _coro_navidad(0), "Chorus 2": _coro_navidad(1), "Chorus 3": _coro_navidad(2),
+    "Final Chorus": _coro_navidad(3, final=True),
+    "Verse 1": [
+        # «La campana va a sonar:»
+        ("snow", "LULA:happy PIPO", [_MUP, *_pos(LULA=(0.8, -0.8), PIPO=(-1.0, -0.8)), _vc("general", True), *_banda(True),
+                                     _ac("PIPO", "senalar", hacia="LULA")]),
+        # «¡tilín, tilín, tilán!»
+        ("snow", "LULA:happy", [_MUP, *_pos(LULA=(0.2, -1.0)), _vc("general", True), *_banda(True), _ac("LULA", "balancearse"),
+                          _ac("LULA", "mirar_camara")]),
+        # «Mueve la mano de aquí a allá:»
+        ("snow", "PIPO ZUMBI", [_MUP, *_pos(PIPO=(-0.7, -1.0), ZUMBI=(1.1, -0.8)), _vc("general", True),
+                                _ac("PIPO", "mirar_camara"), _ac("PIPO", "aplaudir"), _ac("ZUMBI", "balancearse")]),
+        # «¡tilín, tilín, tilán!»
+        ("snow", "PIPO TOTO LULA:happy ZUMBI", [
+            _MUP, *_pos(PIPO=(-0.7, -0.8), TOTO=(1.0, -0.6), LULA=(-2.6, 0.0), ZUMBI=(2.8, -0.2)), _vc("general"),
+            *_banda(True), *[_ac(w, "balancearse") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
+    ],
+    "Verse 2": [
+        # «El tambor ya llegó:»
+        ("snow", "TOTO PIPO", [_MUP, *_pos(TOTO=(0.8, -0.8), PIPO=(-1.1, -0.8)), _vc("general", True), *_banda(tambor=True),
+                               _ac("PIPO", "senalar", hacia="TOTO")]),
+        # «¡pom, pom, pom, pom!»
+        ("snow", "TOTO", [_MUP, *_pos(TOTO=(0.2, -1.0)), _vc("general", True), *_banda(tambor=True), _ac("TOTO", "saltitos"),
+                          _ac("TOTO", "mirar_camara")]),
+        # «La campana lo siguió:»
+        ("snow", "LULA:happy TOTO", [_MUP, *_pos(LULA=(-1.0, -0.6), TOTO=(1.0, -0.8)), _vc("general", True),
+                                     *_banda(True, True), _ac("LULA", "girar")]),
+        # «¡tilín, tilín, pom, pom!»
+        ("snow", "LULA:happy TOTO ABU", [_MUP, *_pos(LULA=(-1.8, -0.4), TOTO=(0.2, -0.8), ABU=(2.4, -0.2)), _vc("general"),
+                                         *_banda(True, True), _ac("LULA", "balancearse"), _ac("ABU", "saltitos")]),
+    ],
+    "Verse 3": [
+        # «La trompeta va a cantar:»
+        ("snow", "PIPO ZUMBI", [_MUP, *_pos(PIPO=(-0.7, -0.8), ZUMBI=(1.3, -0.6)), _vc("general", True),
+                                *_banda(trompeta=True), _ac("ZUMBI", "senalar", hacia="PIPO")]),
+        # «¡tu-tú, tu-tú, tu-tú!»
+        ("snow", "PIPO", [_MUP, *_pos(PIPO=(0.2, -1.0)), _vc("general", True), *_banda(trompeta=True), _ac("PIPO", "saltitos"),
+                          _ac("PIPO", "mirar_camara")]),
+        # «Todos juntos a la par:»
+        ("snow", "PIPO TOTO LULA:happy", [_MUP, *_pos(PIPO=(0.0, -1.0), TOTO=(1.9, -0.6), LULA=(-1.9, -0.4)),
+                                          _vc("general", True), *_banda(True, True, True),
+                                          *[_ac(w, "balancearse") for w in ("PIPO", "TOTO", "LULA")]]),
+        # «¡tilín, pom, pom, tu-tú!»
+        ("snow", "PIPO TOTO LULA:happy ZUMBI ABU", [
+            _MUP, *_pos(PIPO=(-0.7, -0.8), TOTO=(1.0, -0.6), LULA=(-2.6, 0.0), ZUMBI=(2.8, -0.2), ABU=(4.2, 0.4)),
+            _vc("general"), *_banda(True, True, True), *[_ac(w, "saltitos") for w in ("PIPO", "TOTO", "LULA", "ABU")]]),
+    ],
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -1949,8 +2059,8 @@ SONGS = {
     "galletas": dict(escenas=ESCENAS_GALLETAS, bpm=112, titulo="¡GALLETITA, GALLETITA!", nombre="¡Galletita, galletita!",
                      rotar=False),
     # villancico «Navidad, Navidad» (estribillo tradicional, estrofas nuestras), marcha navideña, acumulativa de
-    # instrumentos; por ahora solo para los Reels de baile (redes/baile.py), sin escenas propias
-    "navidad": dict(escenas={}, bpm=120, titulo="¡NAVIDAD, NAVIDAD!", nombre="¡Navidad, Navidad!", rotar=False),
+    # instrumentos; el villancico de los Reels de baile, con escenas propias desde la recopilación del 24/12
+    "navidad": dict(escenas=ESCENAS_NAVIDAD, bpm=120, titulo="¡NAVIDAD, NAVIDAD!", nombre="¡Navidad, Navidad!", rotar=False),
     # día 24: reggae navideño suave, manualidades que se ven (trabajos.py); arranca con el estribillo
     "adorno": dict(escenas=ESCENAS_ADORNO, bpm=100, titulo="¡HECHO CON AMOR!", nombre="¡Hecho con amor!", rotar=False),
     # día 25: mariachi navideño (eco con gestos, fuerte y bajito); el archivo tiene 4 s de intro instrumental
