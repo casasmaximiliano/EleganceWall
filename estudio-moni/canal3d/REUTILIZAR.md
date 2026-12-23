@@ -9,7 +9,9 @@ Objetivo: del EP02 en adelante, menos trabajo SIN bajar la cantidad de tomas (~1
 - Locales ya modelados: `escenas/set_*.js` (heladería, café, barbería, food truck, dark kitchen,
   gimnasio, kiosco, lavadero).
 
-## Sistema a construir (próxima sesión)
+Buscador de piezas: `python3 herramientas/biblioteca.py palabra` (índice generado en `BIBLIOTECA.md`).
+
+## Ideas pendientes (sin construir)
 1. `escenas/comunes.js`: tomas genéricas parametrizadas por local, `TOMAS_COMUNES[clave](M, p)` con
    `p.set` (qué `set_*.js` cargar), `p.look` (ropa del dueño), `p.dur`. Candidatas a extraer de
    ep01_n1/n2/n3: fachada día/noche, dueño en la caja, cliente entra (campanita), mostrador lleno/vacío,

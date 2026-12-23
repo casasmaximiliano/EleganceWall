@@ -1,5 +1,13 @@
 # EleganceWall · Estudio Moni Finanzas
 
+## Dos canales en este repo
+- **You Open a Business** (@youopenabusiness, en inglés): `estudio-moni/canal3d/` y `estudio-moni/youopen/`. Antes de cualquier tarea cargá la skill `yoab-reglas` (reglamento e índice); para producir, `yoab-produccion`. Estado: `estudio-moni/youopen/ESTADO.md`. Maxi autorizó usar el equipo de agentes `yoab-*` de `.claude/agents/`.
+- **Moni Finanzas** (@moni.finanzas, en español): todo lo que sigue abajo vale solo para ese canal.
+
+Siempre: hablarle a Maxi en español rioplatense, nunca pedir claves por el chat y no leer archivos enteros si alcanza con buscar.
+
+## Moni Finanzas
+
 Este repo contiene la producción del canal animado de finanzas **Moni Finanzas** (@moni.finanzas), en `estudio-moni/`.
 El resto del repo (`src/`, `public/`) es una app de Create React App sin relación con el canal.
 

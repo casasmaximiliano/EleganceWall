@@ -1,0 +1,538 @@
+# Biblioteca de piezas (generada: no editar a mano)
+
+Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py palabra [palabra]`. Para regenerarla: el mismo comando sin palabras.
+
+## Calle y locales
+
+- `calle` · lib/calle.js:2 · Calle de barrio: suelo, vereda, cordón, calle con líneas y senda peatonal, faroles, árboles y edificios de fondo.
+- `local` · lib/locales.js:2 · Generador de locales a la calle (fachada, vidriera con interior, puerta, toldo, cartel-ícono). Sin texto.
+- `carteles` · lib/locales.js:25 · Carteles-ícono
+- `interiores` · lib/locales.js:30 · Interiores vistos por la vidriera
+- `boxUV` · lib/sala.js:8 · caja con UV en metros (la textura se repite cada `tile` m, sin estirarse) · opciones: cast, r, tile
+- `sala` · lib/sala.js:25 · opciones: base, baseColor, d, h, pared, paredTex, piso, pisoColor, pisoR, pisoTile, puertas, ventanas, w
+
+## HUD
+
+- `COL` · lib/hud.js:7
+- `DIC` · lib/hud.js:10 · Diccionario bilingüe (los gráficos usan números e íconos; estas son las únicas palabras)
+- `setLang` · lib/hud.js:31
+- `tr` · lib/hud.js:33 · tr('level') | tr({en, es}) | tr('months', 6) → texto en el idioma actual. Un string que no es clave se devuelve tal cual.
+- `clamp` · lib/hud.js:43 · Tiempo y curvas
+- `k01` · lib/hud.js:44
+- `lerp` · lib/hud.js:45
+- `E` · lib/hud.js:46
+- `env` · lib/hud.js:54 · env: i = entrada 0→1 en [t0, t0+din]; o = salida 0→1 en [t1, t1+dout]; on = visible
+- `pulse` · lib/hud.js:55
+- `shake` · lib/hud.js:56
+- `animVal` · lib/hud.js:58 · valor que salta entre keyframes [{t, v}] con count-up de duración d
+- `money` · lib/hud.js:66 · Formato ---------- money(-1200) → "−$1,200"; money(840, {sign: true}) → "+$840"; money(18000, {short: true}) → "$18K"
+- `mix` · lib/hud.js:73
+- `icon` · lib/hud.js:80 · DOM
+- `chip` · lib/hud.js:83
+- `proyectar` · lib/hud.js:101 · proyecta un THREE.Vector3 (mundo) a píxeles de pantalla con la cámara dada
+- `crearHud` · lib/hud.js:483
+
+## Primitivas
+
+- `ICONOS` · lib/iconos.js:15 · Cada ícono se dibuja en un cuadrado unitario [-.5, .5]
+- `icono` · lib/iconos.js:85
+- `num` · lib/iconos.js:87 · números y precios (solo cifras y símbolos)
+- `T` · lib/iconos.js:91 · Texturas compuestas (todas devuelven CanvasTexture)
+- `SUP` · lib/iconos.js:160 · Texturas de superficies (repetibles)
+- `P` · lib/kit.js:7 · Paleta de sets: pastel pero saturada
+- `kit` · lib/kit.js:15 · opciones: e, ei, flat, m, map, op, phys, r, side
+- `rnd` · lib/kit.js:81 · generador pseudoaleatorio determinista
+
+## Luces
+
+- `PRESETS` · lib/luces.js:6
+- `luz` · lib/luces.js:20 · centro/radio: dónde apuntar el sol y el tamaño de la caja de sombras (más chico = sombras más nítidas)
+- `encenderNoche` · lib/luces.js:39 · De noche: vidrieras y faroles brillan más, y los faroles de calle.js suman una luz real
+- `luzVidriera` · lib/luces.js:51 · ventana de local a la calle encendida (para exteriores de noche): luz cálida frente a una vidriera
+- `contraluz` · lib/luces.js:53 · luz de relleno/contraluz para separar personajes del fondo
+
+## Clima y partículas
+
+- `nieve` · lib/particulas.js:10 · nieve: copos que caen con vaivén · opciones: matrix, position, scale, updateMatrix
+- `lluvia` · lib/particulas.js:19 · lluvia: gotas alargadas inclinadas · opciones: matrix, position, rotation, updateMatrix
+- `salpicaduras` · lib/particulas.js:28 · salpicaduras en el piso con lluvia (anillos que se expanden) · opciones: matrix, position, scale, updateMatrix
+- `charco` · lib/particulas.js:34 · charco reflejante (estático)
+- `confeti` · lib/particulas.js:38 · confeti: estalla en t0 desde centro y cae girando · opciones: matrix, position, rotation, scale, updateMatrix
+- `lluviaBilletes` · lib/particulas.js:47 · lluvia de billetes (cae en loop, con flameo) · opciones: matrix, position, rotation, updateMatrix
+- `espuma` · lib/particulas.js:55 · espuma: racimo de esferas blancas que "respiran"
+- `burbujas` · lib/particulas.js:60 · burbujas que suben (lavadero, bebidas) · opciones: matrix, position, scale, updateMatrix
+- `vapor` · lib/particulas.js:66 · vapor (café, plancha): bocanadas que suben y se desvanecen
+- `chorro` · lib/particulas.js:71 · chorro de agua (manguera/hidrolavadora): de a hacia b con gotas · opciones: matrix, position, scale, updateMatrix
+
+## Utilería
+
+- `registradora` · lib/props.js:9 · Dinero · opciones: color, monto
+- `posnet` · lib/props.js:20
+- `pilaBilletes` · lib/props.js:27 · pila de billetes: alto en metros (≈ .01 por fajo). banda = faja de papel · opciones: alto, banda, bandaColor, d, valor, w
+- `monton` · lib/props.js:34 · montón de fajos (n fajos en desorden prolijo) · opciones: n, seed
+- `monedas` · lib/props.js:37 · opciones: n, r, seed
+- `alcancia` · lib/props.js:40 · opciones: color, color2
+- `calculadora` · lib/props.js:47 · opciones: cifra, color
+- `laptop` · lib/props.js:54 · Pantallas y papeles · opciones: angulo, color, grafico, tex
+- `celular` · lib/props.js:61 · opciones: acostado, grafico, tex
+- `tablet` · lib/props.js:66 · opciones: tex
+- `monitor` · lib/props.js:70 · opciones: h, tex, w
+- `pantallaPared` · lib/props.js:75 · TV/pantalla de pared (y = centro) · opciones: h, tex, w
+- `calendarioPared` · lib/props.js:77 · opciones: tam
+- `relojPared` · lib/props.js:81 · reloj de pared con agujas reales; g.hora(h, m) las mueve · opciones: h, m, marco, r
+- `despertador` · lib/props.js:88 · opciones: color, hora
+- `despertadorClasico` · lib/props.js:90 · opciones: color, h, m
+- `papel` · lib/props.js:95 · opciones: h, monto, tex, w
+- `contrato` · lib/props.js:96 · opciones: firmado, hojas
+- `boligrafo` · lib/props.js:100 · opciones: color
+- `rolloRecibo` · lib/props.js:101 · opciones: total
+- `cajaCarton` · lib/props.js:105 · Cajas, bolsas, cajones · opciones: abierta, color, d, h, icono, w
+- `pilaCajas` · lib/props.js:111 · pila de cajas (seed para variar) · opciones: icono, n, seed
+- `cajon` · lib/props.js:114 · opciones: color, d, h, relleno, w
+- `bolsa` · lib/props.js:120 · opciones: asa, color, h, icono, w
+- `bolsaDelivery` · lib/props.js:126 · bolsa de delivery térmica (cubo con tapa) · opciones: color, icono
+- `bolsaPapel` · lib/props.js:129 · opciones: icono, sello
+- `tacho` · lib/props.js:131 · opciones: color
+- `silla` · lib/props.js:134 · Muebles · opciones: asiento, color, patas
+- `banqueta` · lib/props.js:137 · opciones: color, h
+- `sillaOficina` · lib/props.js:140 · opciones: color
+- `sillon` · lib/props.js:143 · opciones: cojin, color, w
+- `bancoEspera` · lib/props.js:149 · opciones: color, w
+- `mesaRedonda` · lib/props.js:152 · opciones: color, h, pata, r
+- `mesa` · lib/props.js:154 · opciones: color, d, h, pata, w
+- `escritorio` · lib/props.js:156 · opciones: cajones, color, d, w
+- `estante` · lib/props.js:160 · opciones: color, d, fondo, h, niveles, w
+- `repisa` · lib/props.js:165 · repisa de pared con frascos/latas de colores · opciones: color, colores, seed, w
+- `perchero` · lib/props.js:171 · opciones: color, ropa
+- `alfombra` · lib/props.js:174 · opciones: borde, color, d, w
+- `planta` · lib/props.js:178 · Plantas y luz · opciones: h, maceta, seed, tipo
+- `lampColgante` · lib/props.js:191 · lámpara colgante: luz = intensidad del PointLight (0 = sin luz) · opciones: alcance, cable, color, forma, luz, luzColor
+- `lampPie` · lib/props.js:197 · opciones: color, luz
+- `lampEscritorio` · lib/props.js:200 · opciones: color, luz
+- `tuboLuz` · lib/props.js:205 · tubo/fluorescente de techo (y = altura del techo) · opciones: luz, luzColor, w
+- `letrero` · lib/props.js:211 · Carteles con íconos ---------- caja de luz (y = centro). forma: 'circulo' | 'cuadrado' · opciones: args, brillo, fondo, forma, icono, marco, tam
+- `cartelBandera` · lib/props.js:216 · cartel bandera perpendicular a la pared (y = centro) · opciones: fondo, icono, marco, tam
+- `cartelAlquiler` · lib/props.js:220 · cartel "SE ALQUILA" sin texto: llave + casa + número de teléfono · opciones: poste, tel
+- `cuadro` · lib/props.js:224 · cuadro/póster enmarcado (y = centro) · opciones: fondo, h, icono, marco, tex, w
+- `banderines` · lib/props.js:228 · banderines colgantes entre dos puntos (guirnalda de fiesta)
+- `taza` · lib/props.js:238 · Comida y vajilla · opciones: color, plato
+- `vaso` · lib/props.js:241 · opciones: color, faja, h, sorbete, tapa
+- `botella` · lib/props.js:244 · opciones: color, tapa
+- `cucurucho` · lib/props.js:247 · cucurucho de helado hecho a mano (para manos y mostrador) · opciones: gustos
+- `servilletero` · lib/props.js:250
+
+## Sets y equipos: comida
+
+- `vitrinaHelados` · lib/sets_comida.js:12 · piezas propias de comida ---------- vitrina de helados: base, cubetas con montañitas de colores bajo vidrio inclinado. y = alto de la mesada · opciones: gustos, seed, w
+- `mostrador` · lib/sets_comida.js:25 · mostrador con frente de listones y mesada · opciones: color, d, h, liston, mesada, w, zocalo
+- `pilaConos` · lib/sets_comida.js:32 · pila de cucuruchos (dispensador) · opciones: n
+- `licuadora` · lib/sets_comida.js:35 · licuadora / máquina de batidos · opciones: batido, color
+- `heladeraVidrio` · lib/sets_comida.js:39 · heladera vertical con puertas de vidrio y productos (vitrina refrigerada) · opciones: color, colores, franja, h, icono, seed, w
+- `setHeladeria` · lib/sets_comida.js:51 · HELADERÍA (interior) ================= estacion: 'verano' | 'invierno' (invierno = vacía, gustos tapados, cartel de oferta, abrigo en perchero) · opciones: estacion, techo
+- `cafetera` · lib/sets_comida.js:100 · piezas de café · opciones: color
+- `molinillo` · lib/sets_comida.js:107
+- `vitrinaPasteles` · lib/sets_comida.js:110 · vitrina de pastelería con 2 estantes de facturas · opciones: w
+- `croissant` · lib/sets_comida.js:122
+- `setCafe` · lib/sets_comida.js:126 · CAFÉ
+- `plancha` · lib/sets_comida.js:162 · piezas de cocina · opciones: carnes, seed, w
+- `freidora` · lib/sets_comida.js:167
+- `campana` · lib/sets_comida.js:170 · opciones: w
+- `rielComandas` · lib/sets_comida.js:173 · riel de comandas con tickets colgando · opciones: n, w
+- `cubeteras` · lib/sets_comida.js:175 · opciones: colores
+- `panes` · lib/sets_comida.js:177 · opciones: n, pedidos
+- `setDarkKitchen` · lib/sets_comida.js:182 · DARK KITCHEN DE HAMBURGUESAS ================= Isla de cocción al centro (TÚ detrás, mirando a cámara), estantes y pantallas de pedidos al fondo, mesa · opciones: pedidos
+- `foodTruck` · lib/sets_comida.js:228 · FOOD TRUCK (exterior + ventanilla + interior) ================= camión armado en código: carrocería, cabina, ventanilla con toldo, mostrador rebatible · opciones: color, color2
+- `setFoodTruck` · lib/sets_comida.js:260 · opciones: color, icono
+- `kiosco` · lib/sets_comida.js:277 · KIOSCO ESCOLAR · opciones: color, toldo, w
+- `setKiosco` · lib/sets_comida.js:294
+
+## Sets y equipos: lavandería
+
+- `LAV` · lib/sets_lavanderia.js:62 · colores del local (marca "WASH & GO": azul + amarillo)
+- `cargarFuentes` · lib/sets_lavanderia.js:67
+- `texCartel` · lib/sets_lavanderia.js:71 · lineas: ['WASH & GO', {t: 'LAUNDROMAT', px: 60, col: '#fff'}]. o: {w, h, fondo, col, borde: [color, ancho], radio, espejo, sombra, rot} · opciones: borde, dy, espejo, fondo, h, margen, radio, rot, w
+- `lectorApp` · lib/sets_lavanderia.js:95 · lector de pago por app (genérico, sin marca): cajita negra con LED azul y ícono de teléfono. Se apoya con la espalda en z=0
+- `lavarropasFrontal` · lib/sets_lavanderia.js:101 · lavarropas frontal comercial. Origen = piso bajo el cuerpo, puerta hacia +z. o: {n, rota, app, abierta (0..1), panel, cuerpo} · opciones: app, cuerpo, n, panel, precio, rota
+- `secarropasDoble` · lib/sets_lavanderia.js:129 · dos secarropas apilados (abajo/arriba) con panel al medio. Origen = piso. o: {app, cuerpo, panel} · opciones: app, cuerpo, panel
+- `maquinaCambio` · lib/sets_lavanderia.js:147 · máquina de cambio (billetes → monedas). o.forzada: frente arrancado, rayones, interior vacío · opciones: forzada
+- `mesaDoblar` · lib/sets_lavanderia.js:174 · mesa de doblar (laminado) con estante abajo y ropa doblada. o: {w, d, h, ropa: true} · opciones: color, d, h, ropa, seed, w
+- `canasto` · lib/sets_lavanderia.js:184 · canasto plástico con ropa. o: {color, lleno: true} · opciones: color, lleno, seed
+- `carroRopa` · lib/sets_lavanderia.js:191 · carro de lavandería con barra para perchas. o: {lleno: true, perchas: true} · opciones: color, lleno, perchas, seed
+- `bolsaWDF` · lib/sets_lavanderia.js:199 · bolsa de wash-dry-fold (bolsa grande cerrada con etiqueta de nombre). y = base · opciones: color, nombre, tam
+- `mostradorWDF` · lib/sets_lavanderia.js:204 · mostrador de wash-dry-fold con balanza y tablet; frente hacia +z · opciones: w
+- `calentador` · lib/sets_lavanderia.js:220 · calentador de agua comercial (tanque alto con caño de humos y válvulas). Origen = piso · opciones: color, h, techo
+- `trapeador` · lib/sets_lavanderia.js:230
+- `baldeTrapeador` · lib/sets_lavanderia.js:232
+- `llaveInglesa` · lib/sets_lavanderia.js:234 · opciones: tam
+- `llaveroGigante` · lib/sets_lavanderia.js:238 · llavero gigante (TÚ con las llaves del local): aro + 7 llaves de colores · opciones: tam
+- `linterna` · lib/sets_lavanderia.js:243 · opciones: int, luz
+- `cartelPisoMojado` · lib/sets_lavanderia.js:247 · cartel amarillo de piso mojado (caballete)
+- `setLaundromat` · lib/sets_lavanderia.js:258 · INTERIOR · opciones: hora, noche, techo
+- `fachadaLaundromat` · lib/sets_lavanderia.js:443 · FACHADA (strip mall) · opciones: hora, invierno
+
+## Sets y equipos: servicios
+
+- `cepillo` · lib/sets_servicios.js:11 · piezas de lavadero ---------- cepillo giratorio vertical (rodillo con cerdas de colores); gira con t · opciones: color, color2, h, vel
+- `portico` · lib/sets_servicios.js:16 · arco de lavado (pórtico con rodillo horizontal y luces) · opciones: color, h, w
+- `manguera` · lib/sets_servicios.js:22 · manguera: curva en el piso desde (x0,z0) hasta la pistola en la mano · opciones: color, r
+- `balde` · lib/sets_servicios.js:24 · opciones: color, espuma
+- `bidones` · lib/sets_servicios.js:26 · opciones: colores
+- `setLavadero` · lib/sets_servicios.js:30 · LAVADERO (box de lavado)
+- `sillaBarbero` · lib/sets_servicios.js:73 · piezas de barbería · opciones: color
+- `espejo` · lib/sets_servicios.js:76 · opciones: h, marco, w
+- `posteBarbero` · lib/sets_servicios.js:80 · poste de barbero con espiral que gira (y = centro)
+- `carrito` · lib/sets_servicios.js:84
+- `setBarberia` · lib/sets_servicios.js:89 · BARBERÍA
+- `mancuerna` · lib/sets_servicios.js:118 · piezas de gimnasio · opciones: color
+- `rackMancuernas` · lib/sets_servicios.js:120 · opciones: w
+- `cinta` · lib/sets_servicios.js:122 · opciones: color
+- `bancoPesas` · lib/sets_servicios.js:127 · opciones: color, discos
+- `bolsaBoxeo` · lib/sets_servicios.js:131 · opciones: color, h
+- `colchonetas` · lib/sets_servicios.js:134 · opciones: colores
+- `setGimnasio` · lib/sets_servicios.js:137 · GIMNASIO
+
+## Personajes
+
+- `MODELO_TU` · lib/tu.js:7
+- `PANUELO` · lib/tu.js:8
+- `ELENCO` · lib/tu.js:10 · Elenco secundario fijo (para continuidad entre episodios)
+- `LOOKS` · lib/tu.js:17 · Looks por negocio. Unidades nativas del modelo Kenney (alto total ≈ .62). Colores en paleta.
+- `vestir` · lib/tu.js:33 · pega accesorios a un personaje mini_* ya cargado (sirve también para el elenco) · opciones: getObjectByName
+- `ySentado` · lib/tu.js:59 · alto del asiento → y para la animación 'sit' (calibrado con silla de .48)
+- `tu` · lib/tu.js:62 · TÚ con el look de un negocio. look: nombre de LOOKS o un objeto propio. Devuelve el Object3D (con .userData.ent)
+- `extra` · lib/tu.js:67 · cualquier otro personaje del elenco con accesorios opcionales
+- `Q` · escenas/mini_comun.js:7 · Base común de las escenas de marca y miniaturas (escenas/marca_*.js, escenas/mini_*.js). - Tamaño del lienzo por URL: plano.html?esc=mini_heladeria&W=
+- `opciones` · escenas/mini_comun.js:8
+- `qn` · escenas/mini_comun.js:9
+- `camaraMini` · escenas/mini_comun.js:12 · pos/mira: [x,y,z]. foco: [x,y,z] (punto nítido). apertura: .002 suave · .005 diorama marcado · .008 extremo
+- `enMano` · escenas/mini_comun.js:20 · prop en la mano (sigue la animación). El brazo de los mini_* va por -x del hueso (derecho) / +x (izquierdo); el puño está en |x|≈.25. f(g) arma el obj · opciones: getObjectByName
+- `caraDibujada` · escenas/mini_comun.js:28 · opciones: getObjectByName, updateMatrixWorld
+
+## Armadores de escena (internos de cada episodio)
+
+- `viaje` · escenas/ep01_n1.js:26 · cámara de A a B mirando de MA a MB, a lo largo de p.dur
+- `orbita` · escenas/ep01_n1.js:30 · órbita alrededor de c (radio r, alto y) de a0 a a1 (radianes)
+- `lienzo` · escenas/ep01_n1.js:47 · textura con canvas propio (no cacheada)
+- `texPlanilla` · escenas/ep01_n1.js:53 · piezas propias planilla en la laptop: solo íconos y números
+- `llave` · escenas/ep01_n1.js:61
+- `texPrecio` · escenas/ep01_n1.js:65 · precio de góndola; tachado = precio nuevo descartado
+- `etiquetaPrecio` · escenas/ep01_n1.js:68
+- `texFactura` · escenas/ep01_n1.js:72 · factura mensual con ícono y monto
+- `texCartel` · escenas/ep01_n1.js:77 · cartel colgante CLOSED / OPEN
+- `calendarioMes` · escenas/ep01_n1.js:79 · hoja de calendario (sin letras): sol arriba y 31 días que se tachan
+- `planchaWaffle` · escenas/ep01_n1.js:89 · plancha de barquillos y cucharas de helado
+- `cuchara` · escenas/ep01_n1.js:91
+- `calleBase` · escenas/ep01_n1.js:96 · sets base calle con el local (vacío con FOR RENT, o heladería abierta)
+- `forRent` · escenas/ep01_n1.js:106
+- `hojas` · escenas/ep01_n1.js:109 · hojas que vuelan con el viento
+- `cocina` · escenas/ep01_n1.js:114 · cocina de tu departamento, de noche: mesa, laptop, lámpara. TÚ sentada a la izquierda de la mesa mirando +x
+- `estudio` · escenas/ep01_n1.js:138 · mesa de estudio para insertos: tablero de madera y fondo liso
+- `localVacio` · escenas/ep01_n1.js:143 · local vacío (ex casa de celulares). pintado = ya con la obra hecha
+- `heladeria` · escenas/ep01_n1.js:157 · la heladería (verano) sin tocar
+- `viaje` · escenas/ep01_n2.js:20 · cámara: de A a B (posición y mira) a lo largo de p.dur; foco opcional (DOF)
+- `gente` · escenas/ep01_n2.js:33 · fila / grupo de gente quieta (idle desfasado para que no respiren todos juntos)
+- `peaton` · escenas/ep01_n2.js:35
+- `hojas` · escenas/ep01_n2.js:39 · partículas y efectos propios (deterministas)
+- `humo` · escenas/ep01_n2.js:49 · humo que sale de un punto desde t0 (bocanadas que suben, crecen y se desvanecen)
+- `chispas` · escenas/ep01_n2.js:56 · chispas: estallido en t0
+- `monedasVuelan` · escenas/ep01_n2.js:61 · monedas que saltan de un punto en ts[] y se van volando en arco
+- `chorroMonedas` · escenas/ep01_n2.js:67 · chorro continuo de monedas de A a B
+- `mezclaLuz` · escenas/ep01_n2.js:73 · mezcla de dos presets de luz (time-lapse)
+- `relampagos` · escenas/ep01_n2.js:82 · relámpagos: picos de hemisférica en los tiempos dados
+- `textoCanvas` · escenas/ep01_n2.js:86 · props propios
+- `texBanco` · escenas/ep01_n2.js:88 · pantalla de app del banco (sin palabras: íconos y montos). filas: [[signo, monto]]
+- `telefono` · escenas/ep01_n2.js:96
+- `lavamanos` · escenas/ep01_n2.js:99 · lavamanos de pared lleno de cajas de cucuruchos
+- `tablaClip` · escenas/ep01_n2.js:107
+- `termometro` · escenas/ep01_n2.js:108
+- `buzon` · escenas/ep01_n2.js:113
+- `globos` · escenas/ep01_n2.js:118 · globos de inauguración
+- `cartelYogur` · escenas/ep01_n2.js:121
+- `cartelDescuento` · escenas/ep01_n2.js:123
+- `pilaProveedor` · escenas/ep01_n2.js:126 · alero de lona con pila de cajas (proveedor)
+- `barrio` · escenas/ep01_n2.js:133 · calle con la heladería
+- `diorama` · escenas/ep01_n2.js:159 · dioramas flotantes (split screen)
+- `cara` · escenas/ep01_n3.js:27 · caras propias (sobre la base de caraDibujada: mismo parche de piel, rasgos redibujados) 'preocupada' (cejas en V invertida, boca ondulada) · 'cansada'
+- `tortaHelada` · escenas/ep01_n3.js:47 · utilería propia torta helada: base de galleta, 2 capas, glaseado, chorreado y frutillas
+- `cajaTorta` · escenas/ep01_n3.js:54 · caja de torta con cinta y moño (y = base)
+- `valija` · escenas/ep01_n3.js:58 · valija con fajos (abierta = tapa levantada)
+- `cartelTexto` · escenas/ep01_n3.js:65 · cartel de vidriera con texto (FOR LEASE / OPEN / CLOSED)
+- `medidor` · escenas/ep01_n3.js:74 · medidor de luz con disco que gira y contador; devuelve f(t) que lo anima
+- `calleN3` · escenas/ep01_n3.js:87 · calle de la heladería (como calleBase del piloto) con estaciones
+- `oscuro` · escenas/ep01_n3.js:99 · interior de noche de verdad: baja la luz ambiente y las lámparas (encenderNoche las sube) (las paredes y pisos texturizados son emisivos: también se b
+- `armarCaida` · escenas/ep01_piloto.js:18 · "piezas que caen en su lugar": todo lo agregado al escenario después de 'desde' (salvo piso/paredes grandes) cae con rebote escalonado
+- `calleBase` · escenas/ep01_piloto.js:30
+- `forRent` · escenas/ep01_piloto.js:43 · cartel FOR RENT en la vidriera vacía
+- `viaje` · escenas/ep02_n1.js:36
+- `orbita` · escenas/ep02_n1.js:39
+- `texWrap` · escenas/ep02_n1.js:64 · wrap del camión: amarillo con ola turquesa, lunares y el logo del taco
+- `texMenu` · escenas/ep02_n1.js:71 · menú: 2 tacos de brisket + bebida = $13
+- `texPersiana` · escenas/ep02_n1.js:74
+- `texCartel` · escenas/ep02_n1.js:75
+- `texPrecio` · escenas/ep02_n1.js:76
+- `etiquetaPrecio` · escenas/ep02_n1.js:79
+- `camionEP2` · escenas/ep02_n1.js:86 · EL CAMIÓN (mismas medidas que foodTruck de lib/sets_comida.js) o.wrap: amarillo y turquesa con logo (false = camión usado blanco, sin toldo ni cartel)
+- `parqueEP2` · escenas/ep02_n1.js:151 · PLAZA (food truck park en Austin) o.clima: preset de luz · o.camion: opciones de camionEP2 · o.otros: otros dos camiones al fondo · o.estacionamiento:
+- `gente` · escenas/ep02_n1.js:175
+- `hojas` · escenas/ep02_n1.js:180 · hojas/papelitos que vuela el viento (movimiento lento)
+- `cocinaCamionEP2` · escenas/ep02_n1.js:186 · INTERIOR DEL CAMIÓN (línea de cocina contra el fondo; la cámara mira desde la ventanilla) o.sistema: 'viejo' | 'nuevo' | null (sin) · devuelve piezas 
+- `texAviso` · escenas/ep02_n1.js:211 · COCINA DE TU DEPARTAMENTO (copia de EP01 con la laptop mostrando el aviso del camión)
+- `cocinaDepto` · escenas/ep02_n1.js:216
+- `estudio` · escenas/ep02_n1.js:232 · MESA DE ESTUDIO (insertos)
+- `giratorio` · escenas/ep02_n1.js:236 · plato giratorio
+- `galponEP2` · escenas/ep02_n1.js:239 · GALPÓN DEL COMMISSARY (de noche, luces de sodio)
+- `signoPregunta` · escenas/ep02_n1.js:260 · texto/ícono sobre la puerta: signo de pregunta
+- `viaje` · escenas/ep02_n2.js:24 · cámara: de A a B (posición y mira) a lo largo de p.dur
+- `gente` · escenas/ep02_n2.js:36
+- `lentesSol` · escenas/ep02_n2.js:40
+- `casco` · escenas/ep02_n2.js:42
+- `toalla` · escenas/ep02_n2.js:46
+- `portapapeles` · escenas/ep02_n2.js:52
+- `humo` · escenas/ep02_n2.js:56 · efectos (deterministas) ---------- humo que sale de un punto desde t0 (bocanadas que suben, crecen y se desvanecen)
+- `chispas` · escenas/ep02_n2.js:62
+- `calima` · escenas/ep02_n2.js:67 · aire que tiembla (calima): planos con líneas onduladas que suben despacio
+- `monedasVuelan` · escenas/ep02_n2.js:75 · monedas que salen de un punto en ts[] y se van en arco
+- `relampago` · escenas/ep02_n2.js:81 · relámpago: un solo destello suave (sube y baja en .45 s, sin parpadeo)
+- `cartelTex` · escenas/ep02_n2.js:84 · texto en canvas
+- `aireTecho` · escenas/ep02_n2.js:89 · el camión de EP02 (menú de tacos + aire acondicionado en el techo) ---------- AC en el techo, cerca de la cola: coordenadas locales del camión (x -1.6
+- `camionEP2c` · escenas/ep02_n2.js:95 · el camión del EP02 (camionEP2) con un AC con ventilador que gira, en el mismo lugar que el de ep02_n1 (local x 1.05, z -.25)
+- `plaza` · escenas/ep02_n2.js:97 · plaza del food truck park (parqueEP2) con el camión de EP02
+- `calorAustin` · escenas/ep02_n2.js:102 · luz de mediodía de Austin en julio: blanca, quemada, niebla cálida
+- `commissary` · escenas/ep02_n2.js:106 · COMMISSARY: el galpón de ep02_n1 (galponEP2: 14 × 9, frente abierto en z = +4.5, piletas al fondo, tanques a la derecha, camión lila a la izquierda) +
+- `estudio` · escenas/ep02_n2.js:119 · mesa de estudio para insertos
+- `pedestal` · escenas/ep02_n2.js:123 · diorama: pedestal redondo sobre fondo liso
+- `camionMini` · escenas/ep02_n2.js:126
+- `ficha` · escenas/ep02_n2.js:129
+- `vestirGrant` · escenas/ep02_n3.js:25
+- `ROSA` · escenas/ep02_n3.js:39
+- `cara` · escenas/ep02_n3.js:43 · caras: las de mini_comun + 'preocupada' y 'cansada' (mismo dibujo que ep01_n3)
+- `cartelTexto` · escenas/ep02_n3.js:63 · utilería propia cartel con texto (precio, SOLD, RESERVED, 20%)
+- `pulsera` · escenas/ep02_n3.js:72 · pulsera de festival: cinta de tela (toro achatado) con chapita
+- `tortilla` · escenas/ep02_n3.js:75 · tortilla / taco simple
+- `moneda` · escenas/ep02_n3.js:77 · monedas de $1 (doradas) y una fracción de moneda
+- `monedaParcial` · escenas/ep02_n3.js:78
+- `humo` · escenas/ep02_n3.js:81 · humo: bolitas grises que suben y se agrandan (determinista)
+- `plaza` · escenas/ep02_n3.js:90
+- `festival` · escenas/ep02_n3.js:110 · festival: la plaza + escenario, más camiones, carpa del organizador, banderines y multitud
+- `commissary` · escenas/ep02_n3.js:148 · commissary nocturno: galpón con luces de sodio, piletas de acero, tanques, manguera
+
+## Tomas ep01
+
+- `n1_cocina_noche` · escenas/ep01_n1.js:163 · 1 · THE PREMISE martes de noche en marzo: cocina, laptop, lámpara. Dolly-in lento desde la puerta · usada en ep01, ep02
+- `n1_laptop` · escenas/ep01_n1.js:166 · inserto: la planilla en la laptop por encima del hombro · usada en ep01
+- `n1_alcancia` · escenas/ep01_n1.js:169 · la alcancía y los ahorros sobre la mesa; TÚ desenfocada atrás · usada en ep01
+- `n1_tu_sonrie` · escenas/ep01_n1.js:173 · primer plano: TÚ sonriendo, la cámara deriva · usada en ep01, ep02
+- `n1_cono_gira` · escenas/ep01_n1.js:176 · cucurucho que gira sobre un pedestal, con precio de góndola · usada en ep01
+- `n1_mapa_playa` · escenas/ep01_n1.js:183 · mapa: el barrio en miniatura, la playa a dos cuadras y el pin en la esquina · p: clima, vacia · usada en ep01
+- `n1_orbita` · escenas/ep01_n1.js:204 · órbita del local (vacío con FOR RENT o abierto). p.clima: atardecer|lluvia|manana ; p.vacia · p: clima, vacia · usada en ep01
+- `n1_abril_calle` · escenas/ep01_n1.js:210 · 2 · LEVEL 1 · THE SETUP abril, nublado y con viento: grúa que baja a la vereda; llegás caminando hasta la dueña · usada en ep01
+- `n1_ruth_vereda` · escenas/ep01_n1.js:218 · RUTH habla: por encima del hombro de TÚ · usada en ep01
+- `n1_garantia` · escenas/ep01_n1.js:225 · primer plano de TÚ en shock: "si el local no paga, pagás vos" · usada en ep01
+- `n1_llave` · escenas/ep01_n1.js:231 · inserto: contrato y la llave que cae sobre la firma (depósito + primer mes) · usada en ep01
+- `n1_techo_vacio` · escenas/ep01_n1.js:238 · corte de techo: el ex local de celulares, vacío, cables colgando · usada en ep01
+- `n1_obra` · escenas/ep01_n1.js:243 · obra: caños y cables que caen en su lugar y después el piso nuevo los tapa · usada en ep01
+- `n1_vitrina` · escenas/ep01_n1.js:261 · vitrina usada de 12 gustos: entra en un carrito, etiquetas $4,500 y $8,500 tachado · usada en ep01
+- `n1_tu_guino` · escenas/ep01_n1.js:270 · "te ahorrás $4,000": TÚ guiña al lado de la vitrina · usada en ep01
+- `n1_permisos` · escenas/ep01_n1.js:276 · inserto: permiso con sello que baja (APROBADO sin letras: tilde verde) · usada en ep01
+- `n1_pos` · escenas/ep01_n1.js:286 · la registradora y el posnet caen en el mostrador; órbita · usada en ep01
+- `n1_utensilios` · escenas/ep01_n1.js:292 · utensilios: licuadoras, conos, plancha de barquillos y cucharas caen sobre la mesada de atrás · usada en ep01
+- `n1_inventario` · escenas/ep01_n1.js:299 · primera carga de mercadería: cajas que caen en pila; TÚ carga una · usada en ep01
+- `n1_muebles_cartel` · escenas/ep01_n1.js:310 · exterior: mesas y sillas caen en la vereda y el cartel del cucurucho se enciende · usada en ep01
+- `n1_total` · escenas/ep01_n1.js:322 · total: la heladería terminada (sin clientes), TÚ en el medio; órbita lenta · usada en ep01
+- `n1_dani_entrevista` · escenas/ep01_n1.js:326 · entrevista a DANI en una mesa del local · usada en ep01
+- `n1_dani_habla` · escenas/ep01_n1.js:332 · DANI habla: detrás del mostrador, ya armando un cucurucho de barquillo · usada en ep01
+- `n1_staff` · escenas/ep01_n1.js:339 · el equipo: DANI y el segundo empleado detrás del mostrador; dolly lateral · usada en ep01
+- `n1_cartel_open` · escenas/ep01_n1.js:347 · 1 de mayo: das vuelta el cartel CLOSED → OPEN en la puerta · usada en ep01
+- `n1_dia_apertura` · escenas/ep01_n1.js:356 · 3 · LEVEL 2 · OPENING MONTH día de apertura: nublado, el local vacío; time-lapse con el reloj de pared · usada en ep01
+- `n1_reloj_mira` · escenas/ep01_n1.js:365 · primer plano: TÚ mirando el reloj, haciendo cuentas · usada en ep01
+- `n1_dani_limpia` · escenas/ep01_n1.js:369 · DANI limpia un mostrador que ya está limpio · usada en ep01
+- `n1_timelapse_sol` · escenas/ep01_n1.js:374 · time-lapse exterior: de nublado a sol (llega el fin de semana) · p: cam · usada en ep01
+- `n1_fila` · escenas/ep01_n1.js:384 · la fila: chicos, perros, la fila llega a la vereda. p.cam = 'grua' (sube) | 'baja' (a la altura de la gente) · p: cam · usada en ep01
+- `n1_cono_costo` · escenas/ep01_n1.js:397 · inserto: el cucurucho en el mostrador (cuánto vale y cuánto cuesta) · usada en ep01
+- `n1_cono_mano` · escenas/ep01_n1.js:401 · TÚ con un cucurucho en la mano, feliz · usada en ep01
+- `n1_noche_libreta` · escenas/ep01_n1.js:406 · de noche, el local cerrado: TÚ con la libreta en una mesa · usada en ep01
+- `n1_facturas` · escenas/ep01_n1.js:412 · inserto cenital: las facturas del mes caen sobre la mesa, una por monto · usada en ep01
+- `n1_breakeven` · escenas/ep01_n1.js:421 · punto de equilibrio: un tubo que se llena de helado hasta la meta de 85 por día · usada en ep01
+- `n1_mayo_cierra` · escenas/ep01_n1.js:432 · mayo se termina: los días se tachan en el calendario · usada en ep01
+- `n1_brindis` · escenas/ep01_n1.js:437 · TÚ y DANI chocan los cucuruchos como un brindis; confeti · usada en ep01
+- `n2_calle_nivel` · escenas/ep01_n2.js:175 · tarjeta de nivel: órbita lenta a la calle (clima: nubes | sol | otono) · p: clima · usada en ep01
+- `n2_extracto_banco` · escenas/ep01_n2.js:179 · "June. You open your bank statement": inserto del teléfono con la app del banco, filas de −$0.23 que pasan · usada en ep01
+- `n2_lector_tarjeta` · escenas/ep01_n2.js:190 · "every tap costs you 2.6% + 10¢": el lector de tarjetas; cada pago hace saltar una moneda que se va volando v: medio (clienta + lector + TÚ) | macro ( · p: v · usada en ep01
+- `n2_cono_margen` · escenas/ep01_n2.js:204 · "$4.10 is really $3.92": un cucurucho girando en primer plano; una moneda se le escapa · usada en ep01
+- `n2_fuga_monedas` · escenas/ep01_n2.js:212 · "over the whole year... $7,428": corte sin techo; un chorro de monedas sale del lector y se va por el techo · usada en ep01
+- `n2_buzon` · escenas/ep01_n2.js:219 · "Nobody sends you an invoice. It just never arrives": el buzón vacío frente al local, del día a la tarde · usada en ep01
+- `n2_lluvia_calle` · escenas/ep01_n2.js:224 · "the last weekend of June, it rains": la calle vacía bajo la lluvia (v: dolly | charco) · p: v · usada en ep01
+- `n2_tu_puerta_lluvia` · escenas/ep01_n2.js:230 · TÚ en la puerta mirando la lluvia (primer plano, cara arriba) · usada en ep01
+- `n2_timelapse_sol` · escenas/ep01_n2.js:236 · fin de junio: time-lapse de la lluvia al sol, la gente vuelve · usada en ep01
+- `n2_split` · escenas/ep01_n2.js:243 · split screen de dos dioramas: modo lluvia (sábado de sol vs sábado de lluvia) | yogur (su fila con globos vs tu local a medias) | estaciones (verano v · p: modo, viga · usada en ep01
+- `n2_julio_fila_esquina` · escenas/ep01_n2.js:256 · julio: la fila da la vuelta a la esquina (v: esquina = grúa alta | grua = sube al cielo de la tarde) · p: v · usada en ep01
+- `n2_dani_agotada` · escenas/ep01_n2.js:263 · Dani en el mostrador sin parar (v: medio | cu = primer plano mientras habla) · p: v · usada en ep01
+- `n2_ayudante` · escenas/ep01_n2.js:276 · "you hire a summer helper": el ayudante entra por la puerta; Dani respira · usada en ep01
+- `n2_inspectora` · escenas/ep01_n2.js:285 · la inspectora (v: entra | heladera | lavamanos | habla | sello) · p: v · usada en ep01
+- `n2_ola_calor` · escenas/ep01_n2.js:309 · agosto, ola de calor (v: termometro | fila | atardecer) · p: v · usada en ep01
+- `n2_compresor_humo` · escenas/ep01_n2.js:317 · el compresor muere en el sábado más lleno. fase: muere (evento) | derrite (después). v: frente | tu | clientes | vitrina · p: ev, fase, v · usada en ep01
+- `n2_tecnico` · escenas/ep01_n2.js:346 · el técnico de urgencia: panel abierto, compresor viejo en el piso, tacho con helado perdido · usada en ep01
+- `n2_tu_celebra` · escenas/ep01_n2.js:357 · "It feels like you're winning": de noche, TÚ mira el saldo en el teléfono y festeja · usada en ep01
+- `n2_septiembre_calle` · escenas/ep01_n2.js:364 · septiembre: chicos con mochila vuelven a la escuela, otoño en la calle · usada en ep01
+- `n2_septiembre_playa_vacia` · escenas/ep01_n2.js:370 · la playa vacía en un día de semana · usada en ep01
+- `n2_proveedor_camion` · escenas/ep01_n2.js:381 · Walt y su camión de reparto (v: llega | habla) · p: v · usada en ep01
+- `n2_hoja_precios` · escenas/ep01_n2.js:392 · la hoja de precios nueva: $0.90 tachado → $0.97 · usada en ep01
+- `n2_cajas_proveedor` · escenas/ep01_n2.js:405 · "from September to April, those seven cents...": las cajas del proveedor con +8%, dolly · usada en ep01
+- `n2_yogur_competidor` · escenas/ep01_n2.js:410 · la competencia: mapa del barrio a tres cuadras (v: mapa) | la fachada del yogur con globos y −50% (v: fachada) · p: v · usada en ep01
+- `n2_pasan_de_largo` · escenas/ep01_n2.js:432 · gente que pasa de largo con vasos de yogur; TÚ en la puerta · usada en ep01
+- `n2_columnas_caja` · escenas/ep01_n2.js:439 · el pico de la caja: columnas de billetes mayo → septiembre, la última con estrella · usada en ep01
+- `n2_octubre_roja` · escenas/ep01_n2.js:448 · octubre (v: interior = local medio vacío, Dani con el teléfono | exterior = atardecer, se apagan las luces) · p: v · usada en ep01
+- `n3_noviembre_vacio` · escenas/ep01_n3.js:107 · LEVEL 6 · WINTER ===== "November. Sixty-seven cones a day.": interior de invierno, vitrina tapada, 1 cliente; TÚ detrás del mostrador. p.mes: 'nov' |  · p: mes, vista · usada en ep01
+- `n3_mesa_dani` · escenas/ep01_n3.js:117 · "Dani asks you the question": TÚ y Dani en una mesa vacía, afuera oscurece. p.vista: 'ancho' | 'tu' (empuje hacia TÚ) · p: modo, vista · usada en ep01
+- `n3_dani_pregunta` · escenas/ep01_n3.js:128 · primer plano de Dani. p.modo: 'invierno' (sentada, preocupada: "Are you letting us go?") | 'verano' (detrás del mostrador, se ata el delantal y guiña) · p: anim, expr, modo, set · usada en ep01
+- `n3_tu_primer_plano` · escenas/ep01_n3.js:141 · primer plano de TÚ. p.expr: cara ('cansada','preocupada','shock','canchera','feliz', 'ninguna'); p.anim; p.set: 'invierno' | 'verano' | 'marzo' · p: anim, expr, fase, set · usada en ep01
+- `n3_tortas` · escenas/ep01_n3.js:148 · tortas heladas. p.fase: 'molde' (inserto de la torta con cinta) | 'cajas' (cajas que caen y se apilan en el mostrador) | 'salida' (afuera, nieve: clie · p: clima, fase, vista · usada en ep01
+- `n3_calle_invierno` · escenas/ep01_n3.js:172 · exterior de la heladería con estación: p.clima 'nieve' | 'noche' | 'marzo' ; p.vista 'grua' (sube) | 'alta' (órbita alta) | 'frente' (dolly lateral) · p: clima, vista · usada en ep01
+- `n3_freezers_noche` · escenas/ep01_n3.js:183 · freezers de noche en el local vacío. p.vista: 'sala' (dolly hacia la vitrina que brilla) | 'medidor' (el medidor de luz gira) · p: vista · usada en ep01
+- `n3_ruth_nieve` · escenas/ep01_n3.js:196 · RUTH (la dueña del local) en la puerta, con nieve. p.vista: 'llega' (camina hacia la puerta) | 'habla' (dos planos) | 'sale' (se va, grúa) · p: vista · usada en ep01
+- `n3_yogur_cerrado` · escenas/ep01_n3.js:209 · la heladería de frozen yogurt, apagada, con cartel FOR LEASE. p.vista: 'pasa' (noche, TÚ camina frente al local) | 'cartel' (empuje al cartel) | 'dia' · p: vista · usada en ep01
+- `n3_tu_libros_medianoche` · escenas/ep01_n3.js:225 · TÚ sola haciendo cuentas a medianoche (laptop, calculadora, papeles, despertador 12:04), la cámara deriva · p: vista · usada en ep01
+- `n3_hombre_oferta` · escenas/ep01_n3.js:236 · LEVEL 7 · THE OFFER ===== el hombre del saco bueno. p.vista: 'entra' (entra por la puerta) | 'mesa' (sentado, pistacho intacto) | 'habla' (primer plan · p: lado, vista · usada en ep01
+- `n3_decision` · escenas/ep01_n3.js:262 · la decisión: dos dioramas en pantalla partida. A (izq., frío): TÚ con la valija y la plata. B (der., verano): TÚ detrás del mostrador con conos. p.lad · p: lado · usada en ep01
+- `n3_abril_sol` · escenas/ep01_n3.js:285 · "April: plus three thousand seventy-six. The sun is back.": calle de mañana, sin nieve, clientes que vuelven; TÚ en la puerta · p: vista · usada en ep01
+- `n3_pyl` · escenas/ep01_n3.js:294 · YEAR ONE · P&L ===== órbita lenta sobre la heladería mientras el HUD muestra el año. p.vista: 'orbita' | 'interior' (órbita del interior de verano) |  · p: vista · usada en ep01
+- `n3_tu_y_dani` · escenas/ep01_n3.js:306 · TÚ y Dani detrás del mostrador en verano (para "$10.03/h vs $15/h") · p: flash, vista · usada en ep01
+- `n3_mayo_fila_vuelve` · escenas/ep01_n3.js:315 · CLOSE ===== primer día de mayo: TÚ da vuelta el cartel, la fila vuelve; atardecer cálido. p.vista: 'cartel' | 'fila' | 'alta' ; p.flash: true = recuer · p: flash, vista · usada en ep01
+- `n3_food_truck_teaser` · escenas/ep01_n3.js:331 · avance del próximo episodio: un food truck cruza la calle, grúa hacia arriba · usada en ep01
+- `A` · escenas/ep01_piloto.js:52 · 0:00 "You have sixty thousand dollars": de noche, la calle; TÚ sola en la vereda con la alcancía de ahorros; se encienden las luces · usada en ep01
+- `B` · escenas/ep01_piloto.js:57 · "empty corner shop for rent": dolly-in al local vacío · usada en ep01
+- `C` · escenas/ep01_piloto.js:60 · "So you do it": el interior se arma pieza por pieza (vista sin techo, desde arriba en diagonal) · usada en ep01
+- `D` · escenas/ep01_piloto.js:65 · "forty-five thousand five hundred dollars are gone": plano general del interior terminado, leve órbita · usada en ep01
+- `E` · escenas/ep01_piloto.js:69 · "And that's not the scary part": primer plano de TÚ (empuje lento) · usada en ep01
+- `F1` · escenas/ep01_piloto.js:73 · montaje de 3 insertos de 2 s: #1 lector de tarjetas, #2 vitrina, #3 vidriera con nieve (invierno) · usada en ep01
+- `F2` · escenas/ep01_piloto.js:76 ·  · usada en ep01
+- `F3` · escenas/ep01_piloto.js:78 ·  · usada en ep01
+- `G` · escenas/ep01_piloto.js:81 · "every real dollar of your first year": grúa que sube sobre el barrio · usada en ep01
+- `H` · escenas/ep01_piloto.js:84 · tarjeta de nivel: la calle nublada de abril, órbita lenta (el HUD tapa casi todo) · sin usar
+- `I` · escenas/ep01_piloto.js:87 · "It's April. You sign a lease": TÚ y la dueña frente al local vacío · sin usar
+- `J` · escenas/ep01_piloto.js:93 · depósito + primer mes: interior vacío, frío, paneo lateral · sin usar
+- `K` · escenas/ep01_piloto.js:97 · build-out $18,000: corte sin techo, desde arriba, la obra cae en su lugar · sin usar
+- `L` · escenas/ep01_piloto.js:102 · vitrina usada de 12 gustos: inserto con dolly · usada en ep01
+
+## Tomas ep02
+
+- `e2a_luz_camion` · escenas/ep02_n1.js:269 · negro → se enciende un reflector sobre el camión usado (sin wrap, persiana baja); órbita de ~85° · usada en ep02
+- `e2a_ventanilla_dolly` · escenas/ep02_n1.js:274 · dolly-in a la ventanilla cerrada (camión todavía sin wrap) · usada en ep02
+- `e2a_tu_plancha` · escenas/ep02_n1.js:277 · "Just you, a grill and a window": TÚ en la plancha, adentro del camión · p: cam · usada en ep02
+- `e2a_montaje_wrap` · escenas/ep02_n1.js:281 · montaje: el wrap se desenrolla panel por panel, la cabina se pinta, baja el toldo, se enciende el menú, aparece el cartel. p.cam: 'frente' | 'lado' · p: cam · usada en ep02
+- `e2a_tu_volante` · escenas/ep02_n1.js:290 · primer plano: TÚ al volante, sonriendo (cabina armada aparte, cámara del otro lado del parabrisas) · usada en ep02
+- `e2a_teaser_commissary` · escenas/ep02_n1.js:303 · teaser #1: el commissary de noche, el camión entra con las luces prendidas · usada en ep02
+- `e2a_teaser_calor` · escenas/ep02_n1.js:309 · teaser #2: termómetro a 104° en la plaza vacía, mediodía · usada en ep02
+- `e2a_teaser_pulsera` · escenas/ep02_n1.js:319 · teaser #3: la pulsera de festival sobre una mesa, luces de escenario detrás (desenfocadas) · usada en ep02
+- `e2a_grua_parque` · escenas/ep02_n1.js:328 · grúa que sube sobre el parque con gente · usada en ep02
+- `e2a_laptop` · escenas/ep02_n1.js:349 · por encima del hombro: el aviso del camión usado y la pestaña de ahorros · p: v · usada en ep02
+- `e2a_tacos` · escenas/ep02_n1.js:352 · dos tacos de brisket + bebida en un plato giratorio ($13) · p.v = 'costo': la tabla con lo que cuesta hacerlos ($4.16) · p: v · usada en ep02
+- `e2a_restaurante` · escenas/ep02_n1.js:366 · un restaurante de ladrillo en miniatura junto a una torre de billetes · p: nuevo · usada en ep02
+- `e2a_camion_gira` · escenas/ep02_n1.js:376 · el camión en miniatura girando: usado $45,000 · p.nuevo: nuevo y brillante, $100,000 tachado · p: nuevo · usada en ep02
+- `e2a_alcancia` · escenas/ep02_n1.js:383 · la alcancía con todos tus ahorros, sin préstamo · usada en ep02
+- `e2a_mapa_austin` · escenas/ep02_n1.js:388 · mapa de Austin: el río, el Capitolio y pines de food trucks que aparecen por toda la ciudad · usada en ep02
+- `e2a_camion_maneja` · escenas/ep02_n1.js:401 · el camión maneja por la ciudad (la cámara lo acompaña) · p: clima, gente · usada en ep02
+- `e2a_parque_orbita` · escenas/ep02_n1.js:405 · órbita del parque (p.clima, p.gente) · p: clima, gente · usada en ep02
+- `e2a_lote` · escenas/ep02_n1.js:423 ·  · p: v · usada en ep02
+- `e2a_interior_pan` · escenas/ep02_n1.js:428 · paneo por la cocina vieja del camión: plancha, freidora, heladera y la campana · usada en ep02
+- `e2a_cheque` · escenas/ep02_n1.js:431 · el cheque de $45,000: la firma se escribe · p: v · usada en ep02
+- `e2a_permiso` · escenas/ep02_n1.js:440 · permisos: p.v = 'estado' (permiso de Texas, sello con estrella, $876, tipo III) | 'insp' (planilla de inspección que se tilda, $500) · p: v · usada en ep02
+- `e2a_propano` · escenas/ep02_n1.js:455 · los tanques de propano en la cola del camión · usada en ep02
+- `e2a_bomberos` · escenas/ep02_n1.js:458 · llega la inspectora de bomberos (el camión de bomberos estacionado) · usada en ep02
+- `e2a_insp_adentro` · escenas/ep02_n1.js:465 · la inspectora adentro, linterna a la campana; TÚ atrás, preocupada · usada en ep02
+- `e2a_linterna` · escenas/ep02_n1.js:470 · la luz de la linterna recorre la campana: picos viejos y grasa · usada en ep02
+- `e2a_insp_habla` · escenas/ep02_n1.js:474 · la inspectora habla (de frente) · usada en ep02
+- `e2a_freidora_x` · escenas/ep02_n1.js:478 · la freidora sin sistema que la cubra: una X roja aparece arriba · usada en ep02
+- `e2a_sello_fail` · escenas/ep02_n1.js:483 · el formulario y el sello FAIL · usada en ep02
+- `e2a_sistema_nuevo` · escenas/ep02_n1.js:493 · el sistema nuevo cae en su lugar: tanque rojo, caño y picos · usada en ep02
+- `e2a_tu_shock` · escenas/ep02_n1.js:497 · primer plano: TÚ en shock (la segunda inspección) · usada en ep02
+- `e2a_cerrado` · escenas/ep02_n1.js:501 · nueve días cerrado: persiana baja con el cartel CLOSED, viento, la tarde cae · usada en ep02
+- `e2a_papeles` · escenas/ep02_n1.js:506 · papeles: carnet de manipulador, permisos e inspecciones ($2,000) · usada en ep02
+- `e2a_posnet` · escenas/ep02_n1.js:513 · el posnet cae en el mostrador de la ventanilla · usada en ep02
+- `e2a_inventario` · escenas/ep02_n1.js:518 · primera carga de mercadería: cajas que caen dentro del camión; TÚ carga una · usada en ep02
+- `e2a_commissary_puerta` · escenas/ep02_n1.js:526 · la puerta del commissary, cerrada, de noche, con un signo de pregunta · usada en ep02
+- `e2a_total` · escenas/ep02_n1.js:529 · el camión terminado, TÚ adelante con cara de asombro (órbita) · usada en ep02
+- `e2a_camion_solo` · escenas/ep02_n1.js:533 · el camión solo, encuadrado a la izquierda (deja lugar para las barras) · usada en ep02
+- `e2a_ventanilla_vacia` · escenas/ep02_n1.js:536 · la ventanilla abierta y nadie: TÚ esperando, el viento · p: cam · usada en ep02
+- `e2a_rosa_mesa` · escenas/ep02_n1.js:540 · entrevista a ROSA en la mesa de picnic. p.cam = 'rosa': más cerca de ella (por encima del hombro, abierto) · p: cam · usada en ep02
+- `e2a_rosa_habla` · escenas/ep02_n1.js:546 · ROSA habla junto al camión. p.cam = 'ac': contrapicado, ella y el aire acondicionado del techo · p: cam · usada en ep02
+- `e2a_trato` · escenas/ep02_n1.js:551 · el trato: TÚ y ROSA frente a frente, asienten · usada en ep02
+- `e2a_calendario` · escenas/ep02_n1.js:577 · calendario de pared. Por defecto: marzo se tacha entero y se da vuelta hacia arriba; abajo aparece abril con el 1 marcado. p.mes = 'abril_fin': abril  · p: mes · usada en ep02
+- `e2a_ventanilla_sube` · escenas/ep02_n1.js:585 · abre la persiana: TÚ adentro, el menú se enciende (mañana de abril) · usada en ep02
+- `e2a_primera_clienta` · escenas/ep02_n1.js:590 · la primera clienta en la ventanilla (por encima del hombro, abierto); dos más esperan · usada en ep02
+- `e2a_parque_dia` · escenas/ep02_n1.js:595 · el parque de día con gente: fila corta, mesas ocupadas · usada en ep02
+- `e2a_generador` · escenas/ep02_n1.js:599 · el generador que ronronea junto al camión (vibración chica y lenta) · usada en ep02
+- `e2a_tu_alivio` · escenas/ep02_n1.js:607 · primer plano de TÚ en la ventanilla: alivio (cara arriba, tercio superior) · p: cara · usada en ep02
+- `e2a_ticket` · escenas/ep02_n1.js:611 · el pedido en el mostrador: bandeja con dos tacos y bebida · p: v · usada en ep02
+- `e2a_posnet_tap` · escenas/ep02_n1.js:615 · el posnet: una tarjeta se apoya y aparece el check. p.v = 'tablet': la tablet del software de ventas · p: v · usada en ep02
+- `e2a_entrega` · escenas/ep02_n1.js:625 · la entrega: la bolsa pasa del mostrador a la mano del cliente · usada en ep02
+- `e2a_facturas` · escenas/ep02_n1.js:631 · facturas que caen sobre la mesa, una tras otra (caída ≤ .8, ≥ .75 s) · p: n · usada en ep02
+- `e2a_parque_lugar` · escenas/ep02_n1.js:636 · tu lugar en el parque: el camión estacionado sobre su lote numerado, grúa que baja · usada en ep02
+- `e2a_rosa_plancha` · escenas/ep02_n1.js:642 · ROSA en la plancha (cocina del camión) · usada en ep02
+- `e2a_mantenimiento` · escenas/ep02_n1.js:646 · mantenimiento: TÚ agachada junto a la rueda delantera con una llave · p: v · usada en ep02
+- `e2a_tu_libreta` · escenas/ep02_n1.js:652 · TÚ en la mesa de picnic con la libreta y la calculadora (5,959), cara canchera. p.v = 'calc': inserto de la calculadora · p: v · usada en ep02
+- `e2a_fila` · escenas/ep02_n1.js:659 · la fila de nueve hasta la vereda; grúa que sube · usada en ep02
+- `e2a_ganancia` · escenas/ep02_n1.js:663 · la ganancia de abril: billetes que se apilan + calculadora 3,821 · usada en ep02
+- `e2a_palmas` · escenas/ep02_n1.js:669 · festejo: TÚ en la ventanilla y ROSA afuera, confeti al atardecer · usada en ep02
+- `e2b_commissary` · escenas/ep02_n2.js:136 · 4 · HIDDEN COST #1: THE COMMISSARY el galpón de noche. v: exterior (tarjeta) | entra (el camión entra por el portón) | luces (EVENTO #1: se prenden la · p: ev, v · usada en ep02
+- `e2b_tu_cu` · escenas/ep02_n2.js:162 · primer plano de TÚ. set: commissary | parque | rally | casa. expr: triste | shock | feliz | wow | canchera. prop: telefono · p: anim, calor, clima, expr, prop, rojo, saldo, set · usada en ep02
+- `e2b_entrada_casa` · escenas/ep02_n2.js:174 · "Your truck can't legally sleep in your driveway": la casa de noche, el camión en la entrada y un cartel de prohibido que salta · p: ev · usada en ep02
+- `e2b_factura` · escenas/ep02_n2.js:188 · insertos de facturas. v: deposito ($2,000 up front, con tilde verde) | mensual (la factura del commissary −$1,000/mes cae sobre las demás) · p: ev, v · usada en ep02
+- `e2b_diorama` · escenas/ep02_n2.js:204 · dioramas sobre pedestal. modo: fijos (torre de gastos; cae el commissary) | clientes37 (37 fichas aparecen frente al camión) | cuarto ($12,000 llenan  · p: ev, modo · usada en ep02
+- `e2b_ruta` · escenas/ep02_n2.js:239 · "driving": el camión de noche por la ruta hasta el commissary (la cámara acompaña) · usada en ep02
+- `e2b_parque` · escenas/ep02_n2.js:252 · la plaza (set_foodtruck) con variantes v: mayo | grant_llega | grant_habla | sabado | junio | fila_calor | cierra (se baja el toldo sobre la ventanill · p: ev, v · usada en ep02
+- `e2b_rally` · escenas/ep02_n2.js:289 · el rally bajo tormenta v: ancho | toldo (agua que chorrea del toldo) | grant_carpa (Grant contando bajo su carpa) | tu (primer plano, mirando la lluvi · p: rayo, v · usada en ep02
+- `e2b_calor` · escenas/ep02_n2.js:304 · el calor de Austin (julio, mediodía) v: plaza | termometro (EVENTO #2: el termómetro sube a 104°F) | calendario (días ≥ 100°: 29 → 44) | asfalto | vac · p: desde, ev, hasta, v · usada en ep02
+- `e2b_interior` · escenas/ep02_n2.js:334 · adentro del camión (corte sin la pared de la ventanilla) v: plancha | rosa_toalla | rosa_habla | rosa_habla2 | tu_shock (TÚ con las manos en la cabeza · p: v · usada en ep02
+- `e2b_ac` · escenas/ep02_n2.js:347 · el aire acondicionado del techo v: muere (EVENTO: el ventilador se frena, humo y chispas, la luz baja una vez; la fila reacciona) | tecnico | generado · p: caen, cam, ev, extra, n0, total, v · usada en ep02
+- `e2b_pila` · escenas/ep02_n2.js:376 · 6 · THE MATH la pila de costos alrededor del camión. Izquierda: el camión sobre su barra de $45,000; derecha: bloques que se apilan. p.n0 = bloques ya · p: caen, cam, extra, n0, tExtra, tTotal, total · usada en ep02
+- `e2b_nuevo` · escenas/ep02_n2.js:403 · el camión nuevo de concesionaria. v: concesionaria | etiqueta ($100,000) | facturas (las mismas facturas le caen igual) · p: v · usada en ep02
+- `e2b_inspectora` · escenas/ep02_n2.js:422 · LA INSPECTORA DE BOMBEROS (casco rojo, chaqueta azul con franjas). v: extintor (revisa el sistema contra incendios con la linterna) | cu (primer plano · p: v · usada en ep02
+- `e2b_libreta` · escenas/ep02_n2.js:441 · la libreta de noche: la lista de todo lo que rodea al camión se va escribiendo · usada en ep02
+- `e2c_grant` · escenas/ep02_n3.js:161 · 7 · HIDDEN COST #3: THE CUT ===== GRANT en la plaza. p.mes: 'sep' (trae la pulsera) | 'mar' (viene a comprar el camión) p.vista: 'llega' (camina hasta · p: ev, flash, mes, vista · usada en ep02
+- `e2c_festival` · escenas/ep02_n3.js:181 · festival de octubre. p.vista: 'aerea' | 'fila' | 'ventanilla' (TÚ y Rosa despachando) | 'plancha' (tortillas en la plancha) | 'equipo' (4 adentro) 'no · p: ev, flash, vista · usada en ep02
+- `e2c_corte` · escenas/ep02_n3.js:201 · la tajada: un fajo alto de billetes en la mesa de la carpa; el 20 % de arriba se levanta y vuela hacia GRANT (en p.ev s, con humo) · p: ev · usada en ep02
+- `e2c_ticket` · escenas/ep02_n3.js:218 · el ticket de $13: bandeja con 2 tacos + bebida y 13 monedas; en p.ev, 2,6 monedas se deslizan hacia la pulsera de GRANT · p: ev, vista · usada en ep02
+- `e2c_parque_vacio` · escenas/ep02_n3.js:235 · lugar vacío en el parque: el camión está en el festival; dos habitués miran el hueco con conos · p: anim, caja, est, expr · usada en ep02
+- `e2c_tu_ventana` · escenas/ep02_n3.js:245 · TÚ en la ventanilla (primer plano, cara en el tercio superior). p.expr ; p.anim ; p.est (luz y estación de la plaza) ; p.caja: plata en el mostrador · p: anim, caja, est, expr, vista · usada en ep02
+- `e2c_cuenta` · escenas/ep02_n3.js:254 · TÚ cuenta la plata de octubre (noche, guirnalda prendida). p.vista: 'caja' | 'laptop' (cuentas del año, cansada) · p: vista · usada en ep02
+- `e2c_carpa` · escenas/ep02_n3.js:264 · carpa del organizador con aire acondicionado: GRANT cuenta billetes. p.vista: 'ancho' | 'cerca' · p: est, vista · usada en ep02
+- `e2c_parque` · escenas/ep02_n3.js:285 · la plaza por estación. p.est: 'nov' | 'dic' | 'ene' | 'feb' | 'mar' | 'abr' | 'noche' ; p.vista: 'ancho' | 'parabrisas' (escarcha) | 'regulares' (habi · p: est, m, vista · usada en ep02
+- `e2c_commissary` · escenas/ep02_n3.js:301 · commissary a las 11 p.m. otra vez: la cámara deriva. p.vista: 'llega' (ancho) | 'manguera' (TÚ con la manguera, cansada) | 'ancho' · p: ev, vista · usada en ep02
+- `e2c_camion_valor` · escenas/ep02_n3.js:308 · 8 · THE DECISION ===== el camión en un podio giratorio con cartel de precio. p.vista: 'precio' (el cartel gira de $45,000 a $40,000 en p.ev) | 'gira'  · p: ev, lado, vista · usada en ep02
+- `e2c_decision` · escenas/ep02_n3.js:328 · la decisión en pantalla partida. A (izq., fresco): vendés: TÚ con la plata, el camión con SOLD. B (der., primavera): seguís en la ventanilla con fila. · p: lado · usada en ep02
+- `e2c_rosa` · escenas/ep02_n3.js:350 · Rosa: 'rie' (festival, se ríe en la ventanilla) | 'guino' (abril: se ata el delantal y te guiña) · p: vista · usada en ep02
+- `e2c_pyl` · escenas/ep02_n3.js:359 · 9 · YEAR ONE ===== órbita sobre la plaza. p.vista: 'orbita' | 'alta' (grúa) · p: ev, vista · usada en ep02
+- `e2c_dolar` · escenas/ep02_n3.js:366 · 100 monedas: 19 doradas (lo que te queda) y 81 plateadas que se van (en p.ev). p.vista: 'centavos' | 'industria' (solo 6–9 doradas) · p: ev, vista · usada en ep02
+- `e2c_tu_rosa` · escenas/ep02_n3.js:376 · TÚ y Rosa en la ventanilla (para "$12.78/h vs $18/h"): TÚ a la izquierda de cuadro, Rosa a la derecha · usada en ep02
+- `e2c_aire` · escenas/ep02_n3.js:384 · aire acondicionado del techo, muerto y largando humo · p: vista · usada en ep02
+- `e2c_mapa` · escenas/ep02_n3.js:390 · mapa: el camión va y viene entre dos pines (el parque y el commissary). p.vista: 'arriba' | 'bajo' · p: vista · usada en ep02
+- `e2c_abril` · escenas/ep02_n3.js:411 · 10 · CLOSE ===== abril otra vez. p.vista: 'ventana' (la persiana de la ventanilla sube y aparecés vos) | 'fila' (la fila vuelve) | 'alta' (grúa) | 'fr · p: vista · usada en ep02
+- `e2c_teaser` · escenas/ep02_n3.js:422 · avance EP03: el food truck estacionado en la calle; grúa hacia arriba y paneo a un lavadero (laundromat) cruzando la calle. p.vista: 'grua' | 'vidrier · p: vista · usada en ep02
+
+## Sonido
+
+- `click_luz` · sfx/click_luz.wav
+- `ding` · sfx/ding.wav
+- `drain` · sfx/drain.wav
+- `golpe_grave` · sfx/golpe_grave.wav
+- `impresora` · sfx/impresora.wav
+- `ka_ching` · sfx/ka_ching.wav
+- `monedas` · sfx/monedas.wav
+- `pop` · sfx/pop.wav
+- `puerta_campanita` · sfx/puerta_campanita.wav
+- `sello` · sfx/sello.wav
+- `tic_tac` · sfx/tic_tac.wav
+- `whoosh` · sfx/whoosh.wav
+- `tema_apertura` · musica/tema_apertura.wav
+- `tema_cierre` · musica/tema_cierre.wav
+- `tema_construccion` · musica/tema_construccion.wav
+- `tema_invierno` · musica/tema_invierno.wav
+- `tema_tension` · musica/tema_tension.wav
+- `tema_verano` · musica/tema_verano.wav
+- `stinger_costo` · musica/stinger_costo.wav
+- `stinger_nivel` · musica/stinger_nivel.wav
+
+## Modelos CC0 (`modelos/*.glb`, se cargan con `M.put(nombre)`)
+
+adventurer, alien_big, ambulance, apple, armored_bee, astronaut, axe, banana, barrel, barrels, bat, bee, blaster_a, blaster_b, blaster_c, blaster_d, blaster_e, blaster_f, blaster_g, blaster_h, blaster_i, blaster_j, blaster_k, blaster_l, blaster_m, blaster_n, blaster_o, blaster_p, blaster_q, blaster_r, blob_alien, blob_bird, blob_ninja, blob_orc, blob_wizard, blob_yeti, blocky_a, blocky_b, blocky_c, blocky_d, blocky_e, blocky_f, blocky_g, blocky_h, blocky_i, blocky_j, blocky_k, blocky_l, blocky_m, blocky_n, blocky_o, blocky_p, blocky_q, blocky_r, building_a, building_b, building_c, building_d, building_e, building_f, building_g, building_h, burger, bush, bush_large, cactus, cake, campfire, cargo_ship, carrot, cat, cheese, chest, coin, column, column_broken, cookie, crab, crate, crystal, crystal_rock, cupcake, deer, delivery_flat, delivery_van, demon, demon_blue, digger, dino, donut, dragon, dragon_whelp, fence, firetruck, fish, flower_red, fluffy_flyer, fox, fries, frog, garbage_truck, gem_pink, generator, generator_large, ghost, ghost_skull, goblin, greatsword, grenade, hangar, hatchback_sports, hooded_adventurer, hot_dog, husky, ice_cream, imp, jelly_flyer, kart_a, kart_b, kart_c, kart_d, kart_e, log, mech, mech_heavy, meteor, miner_ship, mini_female_a, mini_female_b, mini_female_c, mini_female_d, mini_female_e, mini_female_f, mini_male_a, mini_male_b, mini_male_c, mini_male_d, mini_male_e, mini_male_f, monarch, mushroom_imp, mushroom_king, mushroom_red, ninja_brute, obelisk, orc_brute, pebble_flyer, pirate, pizza, police_car, pug, pumpkin, race_car, race_car_future, racer_ship, raptor, robot_flyer, robot_flyer_gun, robot_gunner, robot_large, robot_walker, rock_large, rock_small, rock_tall, rocket, rogue, rover, satellite_dish, sedan, sedan_sports, shiba, skeleton, skeleton_crew, skeleton_grunt, skull_hopper, skyscraper_a, skyscraper_b, skyscraper_c, slime_drop, slime_green, slime_horned, slime_pink, slime_spiky, soldier, speeder_a, speeder_b, speeder_c, stag, stump, sushi, suv, suv_luxury, sword, taco, tank, tank_heavy, target, taxi, tent, tractor, tree_autumn, tree_dark, tree_fat, tree_oak, tree_palm, tree_pine, tree_pine_tall, trex, triceratops, truck, truck_flat, turret, turret_double, van, watermelon, wolf, wolf_cartoon, worker, wyvern, yeti, zombie, zombie_grunt

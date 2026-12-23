@@ -4,7 +4,7 @@ Pipeline:
 1. Voz: `voz/voces_ep.py` + `voz/alinear_ep.py` generan `voz/EP/lineas.json`, con una entrada por línea del guion: `{sec, n, quien, texto, wav, dur}`. La clave de cada línea es `sSS_lLL`; la sección 0 es el COLD OPEN, la 1 THE PREMISE, la 2 LEVEL 1, y así.
 2. Plan: los archivos `guiones/EP_plan_*.json` se fusionan. Ver el docstring de `episodio.py`, que tiene el formato completo y los ejemplos de `guiones/ep01_plan_n0.json`. Cada archivo cubre solo sus secciones.
 3. Línea de tiempo: `python3 episodio.py ep01 [--audio]` genera `out/ep01/{timeline,edl}.json` y `hud_datos.js`, y la mezcla si se pasa `--audio`.
-4. Render: `node render_episodio.js ep01 alta 4` corre a 24 fps y se reanuda solo.
+4. Todo junto: `herramientas/producir.sh epNN`. Solo render: `node render_episodio.js ep01 media 4` corre a 24 fps y se reanuda solo.
 5. QA: `qa/qa_video.py` (ver `qa/README.md`).
 
 ## Tomas 3D

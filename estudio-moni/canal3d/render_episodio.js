@@ -28,10 +28,14 @@ const hecha = tm => fs.existsSync(tm.f) && fs.existsSync(tm.f + '.ok') && fs.rea
       console.log(`toma ${tm.i} ${tm.k} ${tm.n} cuadros · ${++hechas}/${total} · ${Math.round((Date.now() - t0) / 60000)} min`)
       } catch (e) { console.log(`FALLO toma ${tm.i} ${tm.k}: ${String(e.message).split('\n')[0]}`); await p.close().catch(() => {}); tm.intentos = (tm.intentos || 0) + 1; if (tm.intentos < 2) cola.push(tm) } } }));
     const faltan = tomas.filter(tm => tm.n > 0 && !hecha(tm)); if (faltan.length && !solo) { console.log('FALTAN', faltan.map(tm => tm.i + ' ' + tm.k).join(', ')); await b.close(); process.exit(2) } }
-  if (!process.env.SINHUD) { const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error('hud', e.message));
-    await p.goto('file://' + path.resolve(__dirname, 'hud.html') + `?hud=episodio_hud&ep=${EP}&lang=${LANG}`); await p.waitForFunction(() => window.listo, null, {timeout: 60000});
-    for (const f of fs.readdirSync(HUD)) fs.unlinkSync(HUD + '/' + f);
-    for (let i = 0; i < N; i++) { await p.evaluate(t => window.renderAt(t), i / FPS); await p.screenshot({path: `${HUD}/${String(i).padStart(6, '0')}.png`, omitBackground: true}) }
+  if (!process.env.SINHUD) { for (const f of fs.readdirSync(HUD)) fs.unlinkSync(HUD + '/' + f);
+    // el HUD es función pura de t: se reparte por bloques entre WK páginas
+    const B = 240, bl = Array.from({length: Math.ceil(N / B)}, (_, i) => i * B);
+    await Promise.all(Array.from({length: +WK}, async () => { const p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.error('hud', e.message));
+      await p.goto('file://' + path.resolve(__dirname, 'hud.html') + `?hud=episodio_hud&ep=${EP}&lang=${LANG}`); await p.waitForFunction(() => window.listo, null, {timeout: 60000});
+      for (let i0; (i0 = bl.shift()) !== undefined;) { for (let i = Math.max(0, i0 - 6); i < i0; i++) await p.evaluate(t => window.renderAt(t), i / FPS);   // precalienta: los callouts miden su ancho en el cuadro anterior
+        for (let i = i0; i < Math.min(N, i0 + B); i++) { await p.evaluate(t => window.renderAt(t), i / FPS); await p.screenshot({path: `${HUD}/${String(i).padStart(6, '0')}.png`, omitBackground: true}) } }
+      await p.close() }));
     console.log('hud', N, 'cuadros', Math.round((Date.now() - t0) / 60000), 'min') }
   await b.close();
   fs.writeFileSync(OUT + '/tomas.txt', tomas.filter(tm => tm.n > 0).map(tm => `file '${tm.f}'`).join('\n'));
