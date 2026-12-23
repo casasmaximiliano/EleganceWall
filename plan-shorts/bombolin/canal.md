@@ -39,19 +39,18 @@ Los usuarios no pueden llevar tilde, por eso van como «Bombolin». En el nombre
 ```
 ¡Bienvenidos a Bombolín y sus amigos! 🦕🥚
 
-Bombolín es un dinosaurio bebé que acaba de salir del huevo y quiere descubrirlo todo. Junto a sus amigos Toto, Lula, Zumbi y la Abu Tortu, vive aventuras llenas de canciones, juegos y datos sorprendentes sobre animales, dinosaurios y la naturaleza.
+Bombolín es un dinosaurio bebé curioso y valiente. Con sus amigos Toto, Lula, Zumbi y Abu Tortu vive aventuras en 3D para aprender a manejar las emociones y las rutinas de todos los días: el miedo, el enojo, la paciencia, compartir, bañarse, lavarse los dientes, ordenar y dormir.
 
 En el canal vas a encontrar:
-🎵 Canciones para cepillarse los dientes, lavarse las manos y bailar
-🎲 Juegos de «¿Mito o verdad?» con cuenta regresiva
-📺 Series cortas con un capítulo nuevo cada día
-🦒 Datos reales de animales y dinosaurios, explicados para niños
-💛 Emociones, hábitos y amistad
+📺 Un episodio nuevo cada día (de 10 a 20 minutos)
+🎵 Canciones infantiles para cantar y bailar con gestos
+💛 Emociones y rutinas explicadas de forma simple
+🎬 Recopilaciones largas todos los domingos
 
-Cada video dura menos de un minuto, tiene subtítulos grandes y termina con algo aprendido.
-Para niños de 3 a 8 años. ¡Ideal para ver en familia!
+Para niños y niñas de 2 a 6 años. ¡Ideal para ver en familia y en la tele!
 
-📅 ¡3 videos nuevos todos los días!
+🕔 Episodios nuevos de lunes a sábado a las 17:00 · Recopilación los domingos.
+
 ¡Un, dos, tres, a descubrir otra vez!
 ```
 

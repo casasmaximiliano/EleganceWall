@@ -4,7 +4,7 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/`, el proye
 
 > **IMPORTANTE: el usuario solo entiende español.** Todo lo que vea tiene que estar en español (también lo que Claude piensa o razona antes de responder, porque el usuario lo ve): los mensajes, los resúmenes, las descripciones cortas de cada comando o paso, los títulos de las tareas y los textos de los archivos que se le mandan. Nunca escribirle en inglés.
 
-> **REGLAS VIGENTES: `plan-shorts/bombolin/REGLAS.md`** (22/12/2026, en PDF para el usuario con `herramientas/reglas_pdf.py`). Si una nota vieja de este archivo la contradice, vale REGLAS.md. Tiene dudas A–E esperando la respuesta del usuario.
+> **REGLAS VIGENTES: `plan-shorts/bombolin/REGLAS.md`** (22/12/2026, en PDF para el usuario con `herramientas/reglas_pdf.py`). Si una nota vieja de este archivo la contradice, vale REGLAS.md. Dudas A–E respondidas el 23/12.
 
 ## Canal infantil: decisiones tomadas
 - **Nombre del canal:** **«Bombolín y sus amigos»** (español) y **«Bombolín & Friends»** (inglés). Son dos canales separados, uno por idioma, en YouTube, Instagram y TikTok.
@@ -301,3 +301,14 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/`, el proye
   - **Recopilación entrelazada:** tiene que sentirse como un solo capítulo largo, con una historia que une y escenas nuevas de unión. Idea para el 27/12 (días 24, 25, 26 y 27): el farol más grande de la plaza no prende; cada aventura termina con una lucecita y con las cuatro se enciende al final.
   - **Miniaturas en 3D de verdad y distintas entre sí:** `3d/mini3d.py SALIDA.png ESCENA [--prueba]` (una función por miniatura, con su cámara y sus poses) y después `episodios/mini3d_post.py ENTRADA SALIDA.jpg MIN --logo izq`. La primera carga de un escenario tarda ~2,5 min y queda en `_sets/*.blend`; después, una prueba tarda menos de 1 min. Una boca abierta redonda parece susto: usar `sonrisa()` para la alegría (`toto_feliz`, `pipo_feliz`). Nada cruza la cara (los palillos del tambor arruinaban a Toto). Toto puede aparecer, pero no en todas.
   - Canciones del 24/12 17:00: miniatura 3D nueva (la banda en la nieve), id de Metricool ahora 480768263.
+- **23/12 — decisiones del usuario (valen sobre todo lo anterior; detalle en REGLAS.md):**
+  - Cada capítulo diario es **individual**; solo la recopilación del domingo se entrelaza (lo que une se crea para la recopilación).
+  - Capítulos de **12 a 20 min** (ya no de 10): medir con `taller.py tiempos` antes de renderizar y sumar escenas si no llega. Álbum final de ~15 s.
+  - **Especial de Año Nuevo de 20 a 30 min** (31/12) con fuegos artificiales muy bien modelados y renderizados.
+  - Se mantiene el tema emociones y rutinas. Alternar comienzo con canción / con acción.
+  - **Miniaturas: las bocas de los capítulos** (`M.bombolin(True, False)`, `M.toto(False, False)`…; la sonrisa grande inventada se borró). «3D» = el mundo actual mejorado, no otro estilo. Nadie tapa a nadie. Mostrar una SITUACIÓN entre dos personajes en un lugar.
+  - Descripción real del canal en `canal.md`.
+- **23/12 — análisis de títulos y miniaturas** (`analisis/titulos_bajar.py`, `titulos_medir.py`, `minis_comparar.py`; i.ytimg.com ya está permitido): 351 canales infantiles en español, 17 506 videos, cada uno contra la mediana de sus vecinos del mismo canal. Nuestra fórmula «¡exclamación! + ¿pregunta?» rinde peor (mejor solo en 6/17 y 3/16 canales); «Capítulo completo» rinde mejor (11/13), miedo/monstruo 20/26, dormir 15/22, dinosaurio 14/22. Emociones con «canción» en el título: mediana 15 201 vistas en canales < 100 k; sin, 3 485. **Corrige el «602» del 22/12: las emociones sí funcionan.** Forma nueva de título: «Personaje + problema en 3–6 palabras + emoji | Capítulo completo… | Bombolín y sus amigos», sin pregunta.
+- **Datos del 23/12 (08:57):** día 25 (Lula y Papá Noel) a las 15 h 51 min: 558 vistas, 18 700 impresiones, 2,3 % de clics (bajo), 1:36 (sobre lo habitual), 16,3 h, +1 suscriptor. «50 MINUTOS» a 2 d 15 h: 728, 21 500 impresiones, 2,6 %, 3:05 (6,1 %), 41,9 h, 56 % a 0:30, 20 % a 1:32, 80,8 % TV, México 33 %, 73 % mujeres, 0 suscriptores. Día 24: 7 vistas; día 23: 25. Facebook: el Reel «¡SE VOLÓ!» (figurita) 5 271 visualizaciones, 1 249 de 3 s, 39 reacciones, 100 % no seguidores; otros 5 pasan de 1 000; el episodio largo, 291.
+- **Metricool 23/12:** día 26 ahora id 482264921, título «¡Papá Noel está ENFERMO! 🤧 Capítulo completo de Navidad | Bombolín y sus amigos»; canciones del 24/12 id 482264729 con `Bombolin_Canciones_Navidad_Miniatura_v3.jpg`. Miniatura nueva del día 25 (`mini3d.py … lula_noel`) enviada para que el usuario la cambie a mano.
+

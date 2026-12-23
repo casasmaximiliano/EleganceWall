@@ -53,65 +53,6 @@ def poner(e, loc, giro=0, inclina=(0, 0), k=1.0):
     return e
 
 
-def sonrisa(c, rad, z, ancho, alto, diente=False, borde=0.02):
-    """Boca abierta y FELIZ (labio de arriba curvado hacia arriba en las puntas, abajo redonda), pegada a la cara.
-    c, rad = centro y radios de la esfera de la cara; z = altura de las comisuras."""
-    def y_sup(x, zz, d):
-        q = max(0.0, 1 - ((x - c[0]) / rad[0]) ** 2 - ((zz - c[2]) / rad[2]) ** 2)
-        return c[1] - rad[1] * math.sqrt(q) - d
-
-    def capa(m, x0, w, sube, baja, d, n=48, k=14):
-        """Lámina entre dos curvas: arriba sube(u) y abajo baja(u), u de -1 a 1."""
-        vs, fs = [], []
-        for i in range(n + 1):
-            u = -1 + 2 * i / n
-            for j in range(k + 1):
-                zz = sube(u) + (baja(u) - sube(u)) * j / k
-                x = c[0] + x0 + u * w
-                vs.append((x, y_sup(x, zz, d), zz))
-        for i in range(n):
-            for j in range(k):
-                a = i * (k + 1) + j
-                fs.append((a, a + 1, a + k + 2, a + k + 1))
-        me = bpy.data.meshes.new("mouth")
-        me.from_pydata(vs, [], fs)
-        for q in me.polygons:
-            q.use_smooth = True
-        me.materials.append(m)
-        o = bpy.data.objects.new("mouth", me)
-        bpy.context.scene.collection.objects.link(o)
-    arr = lambda u: z - 0.16 * alto * (1 - u * u)  # noqa: E731
-    aba = lambda u: z - alto * max(0.0, 1 - abs(u) ** 2.3) ** 0.62  # noqa: E731
-    capa(M.mat("mouth", (95, 20, 40), 0.7), 0, ancho, arr, aba, borde)
-    t = 0.62   # la lengua: loma rosada apoyada en el labio de abajo
-    capa(M.mat("tongue", (240, 100, 125), 0.5), 0, ancho * t,
-         lambda u: aba(u * t) * (1 - 0.0) + 0.36 * alto * math.sqrt(max(0.0, 1 - u * u)), lambda u: aba(u * t) + 0.012,
-         borde + 0.012)
-    if diente:
-        capa(M.mat("tooth", (255, 255, 255), 0.3), 0, ancho * 0.15, lambda u: arr(u * 0.15),
-             lambda u: arr(u * 0.15) - 0.24 * alto * max(0.0, 1 - u ** 4) ** 0.5, borde + 0.02, 16)
-
-
-def sin_boca(fn):
-    """Corre un modelo sin su boca (la pone después sonrisa())."""
-    b = M.mouth
-    M.mouth = _nada
-    try:
-        fn()
-    finally:
-        M.mouth = b
-
-
-def toto_feliz():
-    sin_boca(lambda: M.toto(True, False))
-    sonrisa((0, 0, 0.8), (0.78, 0.72, 0.78), 0.86, 0.36, 0.42, diente=True, borde=0.035)
-
-
-def pipo_feliz():
-    sin_boca(lambda: M.bombolin(True, False))
-    sonrisa((0, -0.33, 1.3), (0.34, 0.26, 0.24), 1.3, 0.25, 0.2, borde=0.012)
-
-
 def tambor():
     """El tambor de Navidad sin los palillos (cruzaban la cara de quien está atrás)."""
     import objetos27 as O27
@@ -267,14 +208,14 @@ def banda_navidad():
     sc = escenario("pueblo_navidad")
     sc.view_settings.exposure = 0.45
     cielo((30, 60, 190), (120, 190, 255))
-    pipo, po = grupo(pipo_feliz)
+    pipo, po = grupo(lambda: M.bombolin(True, False))   # bocas de los capítulos (pedido del usuario, 23/12)
     poner(pipo, (-1.15, -1.35, 0.38), giro=8, inclina=(-3, -9), k=1.08)
     brazo(po, 1, (0.56, -0.42, 0.72), (70, 0, 10), 0.27)
     brazo(po, -1, (-0.68, -0.1, 1.05), (0, -50, 0), 0.32)
     mic, _ = grupo(O4.microphone)
     mic.parent = pipo
     poner(mic, (0.66, -0.78, 0.46), giro=0, inclina=(0, -22), k=0.42)
-    toto, _ = grupo(toto_feliz)
+    toto, _ = grupo(lambda: M.toto(False, False))
     poner(toto, (1.72, -0.75, 0.16), giro=-8, inclina=(8, 9), k=1.1)
     tam, _ = grupo(tambor)
     poner(tam, (0.42, -1.75, 0.12), giro=0, inclina=(6, -5), k=0.68)
@@ -289,7 +230,24 @@ def banda_navidad():
     return sc
 
 
-ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad",)}
+def lula_noel():
+    """Día 25: Papá Noel, grande, se agacha con un regalo; Lula, chiquita, se esconde a un costado del regalo gigante."""
+    import objetos25 as O25
+    sc = escenario("pueblo_navidad")
+    sc.view_settings.exposure = 0.45
+    cielo((40, 70, 200), (150, 205, 255))
+    noel, _ = grupo(lambda: I._noel_geo(1, saluda=True))
+    poner(noel, (1.05, -0.4, 0.05), giro=-24, inclina=(5, -6), k=1.2)
+    caja, _ = grupo(lambda: O25._regalo((0, 0, 0), 1.0, ((40, 170, 90), (255, 215, 60)), 0.2))
+    poner(caja, (-2.35, -0.9, 0.42), giro=14, k=0.95)
+    lula, _ = grupo(lambda: M.lula(True, False, "shy"))
+    poner(lula, (-1.0, -1.7, -0.02), giro=12, inclina=(0, 8), k=1.12)
+    luces((0, -0.8, 1.0))
+    camara((-0.4, -6.6, 1.9), (-0.1, 0, 1.4), lente=36, ladeo=2, foco=(0, -1.0, 1.2), f=4)
+    return sc
+
+
+ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel")}
 
 if __name__ == "__main__":
     sc = ESCENAS[ESC]()
