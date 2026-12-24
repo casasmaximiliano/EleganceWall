@@ -1,0 +1,174 @@
+{
+ "mecanica": "adivinanza con gestos: en el estribillo el niño gruñe y da uno, dos y tres pasitos; cada estrofa es un juego para animarse (respirar, puntitas y congelados, golpear la puerta); el puente es pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "playful cha-cha-chá",
+   "bright brass stabs",
+   "güiro and congas",
+   "pizzicato strings",
+   "piano montuno",
+   "walking bass",
+   "handclaps",
+   "warm cheerful female lead vocal",
+   "playful kids-style backing vocals",
+   "funny cartoon growls",
+   "call and response",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "118 bpm",
+   "major key",
+   "funny"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "horror",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "swing",
+   "mariachi",
+   "reggae",
+   "ska",
+   "rock",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy",
+     "sing-along",
+     "funny growl on grrr"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Grrr, grrr, grrr! ¿Quién será?",
+     "¿Será grande? ¡Ja, ja, ja!",
+     "Un pasito, dos y tres:",
+     "¡grrr! ¡Lo miro otra vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "playful",
+     "tiptoe pizzicato"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Suena, suena: ¡tac, tac, tac!",
+     "y mis pies hacen ¡clac, clac!",
+     "Tomo aire: ¡fuuu, fuuu, fuuu!",
+     "¡Yo me animo! ¿Y también tú?"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "funny growl on grrr"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Grrr, grrr, grrr! ¿Quién será?",
+     "¿Será grande? ¡Ja, ja, ja!",
+     "Un pasito, dos y tres:",
+     "¡grrr! ¡Lo miro otra vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "whispered then loud",
+     "music freezes on quietos"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Shhh, shhh, shhh! De puntitas,",
+     "mis patitas calladitas.",
+     "¡Quietos, quietos! ¡No me ves!",
+     "¡Y ahora salto con los pies!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy",
+     "sing-along",
+     "funny growl on grrr"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Grrr, grrr, grrr! ¿Quién será?",
+     "¿Será grande? ¡Ja, ja, ja!",
+     "Un pasito, dos y tres:",
+     "¡grrr! ¡Lo miro otra vez!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "warm",
+     "woodblock knocks on toc"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Dame, dame tu manito,",
+     "vamos juntos, despacito.",
+     "Toco, toco: ¡toc, toc, toc!",
+     "¡Y mi miedo ya voló!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response",
+     "music stops before the last answer"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Quién hace grrr? ¡Un león!",
+     "¿Y quién más? ¡Mi barrigón!",
+     "¿Tienes miedo? ¡Ya no, no!",
+     "¿Quién lo mira? ¡Lo miro yo!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "everyone sings",
+     "ending on a clear final note",
+     "catchy",
+     "sing-along",
+     "funny growl on grrr"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Grrr, grrr, grrr! ¿Quién será?",
+     "¿Será grande? ¡Ja, ja, ja!",
+     "Un pasito, dos y tres:",
+     "¡grrr! ¡Lo miro otra vez!"
+    ]
+   }
+  ]
+ }
+}
