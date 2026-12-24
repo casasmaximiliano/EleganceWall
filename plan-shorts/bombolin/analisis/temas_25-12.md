@@ -43,7 +43,7 @@ Cuarto con el árbol al fondo, de día. **A la izquierda, Bombolín** agachado d
 - Distinta de las últimas 5: nadie estornuda ni vuela, no es en la plaza ni en la nieve, el principal es Bombolín (no Toto, Lula, Zumbi ni Papá Noel) y el color que manda es el violeta sobre pared amarilla.
 - Los ojos y las garritas tienen que ser los de Rugi: la miniatura no promete algo que no está.
 
-## 5. Guion (28 escenas, unas 205 frases; el día 26 tuvo 184 y duró 10:58, así que con menos no llega a 12 min)
+## 5. Guion (30 escenas, unas 208 frases; el día 26 tuvo 184 y duró 10:58, así que con menos no llega a 12 min)
 Empieza con **acción** (el 26 empezó con canción). Todo en `cuarto_navidad`, con dos salidas a `cocina_navidad`. Estribillo antes del minuto y cada 2–3 minutos.
 
 | # | Lugar y vista | Qué pasa (lo que se ve) | Frases |
@@ -55,29 +55,31 @@ Empieza con **acción** (el 26 empezó con canción). Todo en `cuarto_navidad`, 
 | 5 | cuarto, general | Mañana de Navidad: papeles por todos lados. Un solo regalo sin abrir y sin nombre | 8 |
 | 6 | cuarto, der | Primer intento: se acercan caminando de puntitas. El niño hace «¡shhh!» | 8 |
 | 7 | cuarto, detalle | «¡GRRR!» Todos retroceden y caen sentados en fila | 6 |
-| 8 | cuarto, izq | Plan de Toto: un escudo (la bandeja). Se mira reflejado y se asusta de sí mismo | 9 |
-| 9 | cuarto, general | Segundo intento, detrás del escudo. Se oye «¡GRRR… asos!» | 7 |
-| 10 | cuarto, detalle | «¡Dijo PASOS! ¡Viene caminando!» El regalo avanza. Corren alrededor de la alfombra | 7 |
-| 11 | canción | Estribillo | — |
-| 12 | cocina, general | Se esconden en la cocina. Suena otro «¡grrr!»: es la barriga de Toto | 9 |
-| 13 | cocina, detalle | Galletita para la barriga. Abu Tortu entra: «¿Quién gruñe tanto?» | 8 |
-| 14 | cocina, ventana | Abu enseña: respiro, doy un pasito, miro con alguien. El niño sopla «¡fuuu!» | 9 |
-| 15 | canción entera | «¡Grrr, grrr! ¿Quién será?», bailada en el cuarto (~97 s) | — |
-| 16 | cuarto, general | Vuelven. El regalo ya no está donde estaba: hay marcas de brillitos en el piso | 8 |
-| 17 | cuarto, der | Siguen el rastro: detrás del ropero, detrás de la lámpara… el niño señala | 9 |
-| 18 | cuarto, detalle | Está al lado de la cama. Lula se pone violeta del susto y llueve sobre Toto | 8 |
-| 19 | cuarto, izq | Toto se ofende: «¡Yo también soy un monstruito!» Todos lo miran. Pausa graciosa sin silencio | 9 |
-| 20 | cuarto, general | Toto muestra cómo son los monstruitos: baila, se cae, da un beso | 8 |
-| 21 | cuarto, detalle | Tercer intento: Toto le gruñe al regalo y el regalo le contesta. ¡Conversan! | 8 |
-| 22 | cuarto, der | Se oye «¡…azos!». Zumbi: «¡ZARPAZOS!» Se tapan con la manta | 8 |
-| 23 | canción | Estribillo, bajito y de puntitas | — |
-| 24 | cuarto, general | Bombolín tiembla, respira y avanza un, dos, tres pasitos. Todos con él | 9 |
-| 25 | cuarto, detalle | Tira de la cinta; la tapa se levanta sola… dos ojos brillan | 7 |
-| 26 | cuarto, detalle | ¡Sale Rugi! «¡GRRR… andes abrazos!» Abraza a Toto y se caen los dos | 10 |
-| 27 | cuarto, general | «¡Decía ABRAZOS!» La etiqueta estaba abajo: «Para todos, de Papá Noel». Abrazo grupal con el niño | 10 |
-| 28 | cuarto, general | Estribillo final con Rugi y álbum de 15 s | 6 |
+| 8 | cuarto, detalle | Bombolín escucha la caja con el estetoscopio: «¡tac, tac, tac!» (es la cuerda de Rugi). «¡Tiene corazón!», y el regalo le hace un saltito en la nariz | 9 |
+| 9 | cuarto, izq | Plan de Toto: un escudo (la bandeja). Se mira reflejado y se asusta de sí mismo | 9 |
+| 10 | cuarto, general | Segundo intento, detrás del escudo. Se oye «¡GRRR… asos!» | 7 |
+| 11 | cuarto, detalle | «¡Dijo PASOS! ¡Viene caminando!» El regalo avanza. Corren alrededor de la alfombra | 7 |
+| 12 | canción | Estribillo | — |
+| 13 | cocina, general | Se esconden en la cocina. Suena otro «¡grrr!»: es la barriga de Toto | 9 |
+| 14 | cocina, detalle | Galletita para la barriga. Abu Tortu entra: «¿Quién gruñe tanto?» | 8 |
+| 15 | cocina, ventana | Abu enseña: respiro, doy un pasito, miro con alguien. El niño sopla «¡fuuu!» | 9 |
+| 16 | canción entera | «¡Grrr, grrr! ¿Quién será?», bailada en el cuarto (~97 s) | — |
+| 17 | cuarto, general | Vuelven. El regalo ya no está donde estaba: hay marcas de brillitos en el piso | 8 |
+| 18 | cuarto, der | Siguen el rastro: detrás del ropero, detrás de la lámpara… el niño señala | 9 |
+| 19 | cuarto, detalle | Está al lado de la cama. Lula se pone violeta del susto y llueve sobre Toto | 8 |
+| 20 | cuarto, izq | Toto se ofende: «¡Yo también soy un monstruito!» Todos lo miran. Nadie se queda callado: Lula le pide perdón enseguida | 9 |
+| 21 | cuarto, izq | Toto se envuelve en papel para hacerse pasar por regalo y espiar. Zumbi le pone el moño a él por error y rueda por la alfombra | 9 |
+| 22 | cuarto, general | Toto muestra cómo son los monstruitos: baila, se cae, da un beso | 8 |
+| 23 | cuarto, detalle | Tercer intento: Toto le gruñe al regalo y el regalo le contesta. ¡Conversan! | 8 |
+| 24 | cuarto, der | Se oye «¡…azos!». Zumbi: «¡ZARPAZOS!» Se tapan con la manta | 8 |
+| 25 | canción | Estribillo, bajito y de puntitas | — |
+| 26 | cuarto, general | Bombolín tiembla, respira y avanza un, dos, tres pasitos. Todos con él | 9 |
+| 27 | cuarto, detalle | Tira de la cinta; la tapa se levanta sola… dos ojos brillan | 7 |
+| 28 | cuarto, detalle | ¡Sale Rugi! «¡GRRR… andes abrazos!» Abraza a Toto y se caen los dos | 10 |
+| 29 | cuarto, general | «¡Decía ABRAZOS!» La etiqueta estaba abajo: «Para todos, de Papá Noel». Abrazo grupal con el niño | 10 |
+| 30 | cuarto, general | Estribillo final con Rugi y álbum de 15 s | 6 |
 
-Pasos pares y repetición de tres (tres intentos, cada vez más cerca). Nunca más de 40 s solo de diálogo. En la escena 26 una sola lección, vista y no explicada.
+Pasos pares y repetición de tres (tres intentos, cada vez más cerca). Nunca más de 40 s solo de diálogo. En la escena 28 una sola lección, vista y no explicada.
 
 **Canción:** `canciones/grr/_req.json` («¡Grrr, grrr! ¿Quién será?», chachachá de 118 bpm, 97 s, estribillo 4 veces). Todavía sin generar.
 
@@ -88,7 +90,7 @@ Pasos pares y repetición de tres (tres intentos, cada vez más cerca). Nunca m�
 1. `3d/objetos27.py`: sumar regalo gigante violeta (cerrado, entreabierto con ojos, abierto), cinta suelta, bandeja-escudo, papel arrugado, etiqueta, brillitos en el piso; vistas en 360 con `girar.py`. La manta (`cobija26`) ya está.
 2. **Rugi**, invitado nuevo en `3d/invitados.py`: dinosaurio de juguete turquesa oscuro con panza amarilla y llave a cuerda en la espalda (que no se confunda con Bombolín, verde menta). Con 360 grados y pose de abrazo.
 3. Voz nueva de Rugi en ElevenLabs, y las frases «encerradas» con filtro de caja (se hace con ffmpeg, sin gastar de más).
-4. Regalo que salta, avanza y se inclina: usar `vuela` con `rueda` o `tirado`; probarlo primero, es lo más delicado.
+4. Regalo que salta, avanza y se inclina: usar `vuela` con `rueda=True`; probarlo primero, es lo más delicado.
 5. La carpeta de voces guardadas `voces` se perdió y está vacía. No afecta (las frases son nuevas), pero hay que generarlas todas.
 6. Registrar el día 27 en `eps_10_13.py`, `staging.py`, `programa.py`, `retencion.py` y `MODULOS` de `en_escena.py`.
 
