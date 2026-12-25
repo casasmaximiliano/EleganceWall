@@ -81,3 +81,9 @@
   - `taller.py partes` se puede retomar: cada tramo terminado se guarda y no se repite. Para corregir una sola parte, copiar los tramos buenos a otra carpeta de salida y volver a correrlo (rehace solo los que faltan; los tramos se borran al unirlos, así que guardar copia). Revisar cada tramo apenas termina.
   - Los 360° (`rig_hd` y objetos `_g00.._g15`) están completos, pero viven en el scratchpad: si se pierde el contenedor hay que reconstruirlos.
   - El detector de saltos marca los temblores (`temblar`), los golpes de zoom de las canciones y las bocas: mirar los cuadros antes de decidir.
+
+## Agregado el 25/12 (día 28)
+- **Objetos lanzados (`tira`)**: desaparecían en la segunda mitad del vuelo (la mano de quien lanza todavía no se sabía en ese cuadro). Arreglado con `_box_prev` en `episode.py` y `vivos.py`.
+- **`CAM(vista, frase, fija=True, abierto=True)`**: plano general entero, sin acercamiento ni recortes, para momentos en que hay que ver a todos (el ojo del T-Rex que se abre).
+- **Vida del valle (`_vida_valle` en `episode.py`)**: humo del volcán, lava que late, mariposas 3D de flor en flor y luciérnagas de noche; vale para los temas `valle_dinos`, `valle_tarde` y `valle_noche` (los dos últimos son copias teñidas de las vistas de `valle_dinos`).
+- **Tirón de cámara**: la corrección de encuadre ahora mantiene la meta elegida (`meta` en `camara_estable`).

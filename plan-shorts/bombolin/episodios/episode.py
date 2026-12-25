@@ -1039,6 +1039,65 @@ class Painter:
                 r = 0.004 * H * (1 + k % 3)
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, 220))
 
+        if theme.startswith("valle_"):
+            self._vida_valle(fr, theme, (x0, y0, sx), tt)
+
+    def _vida_valle(self, fr, theme, win, tt):
+        """Vida del valle (25/12), en su lugar del mundo 3D (los muebles y las plantas la tapan): el volcán echa humito
+        que sube y se abre, la lava late, tres mariposas van de flor en flor y de noche hay luciérnagas."""
+        W, H = self.W, self.H
+        x0, y0, sx = win
+        V, ox, D = self.mcur["V"], self.mcur["ox"], self.mcur["D"]
+        noche, tarde = theme == "valle_noche", theme == "valle_tarde"
+
+        def punto(x, y, h):
+            u, v, z = V.project((x, y, h), W, H, ox)
+            ve = z > 0.5 and -0.3 * W < u < 1.3 * W and -0.5 * H < v < 1.3 * H
+            tap = ve and 0 <= u < W and 0 <= v < H and float(D[int(v), int(u)]) < z - 0.6
+            return (u - x0) * sx, (v - y0) * sx, V.ppu(max(z, 0.5), W, H) * sx, ve and not tap
+
+        def bola(px, py, r, col, a):
+            r = int(max(2, min(r, 0.6 * H)))
+            if a < 3 or px + r < 0 or px - r > W or py + r < 0 or py - r > H:
+                return
+            if getattr(self, "_bola", None) is None:
+                yy, xx = np.mgrid[-1:1:128j, -1:1:128j]
+                q = np.clip(1.0 - np.sqrt(xx ** 2 + yy ** 2), 0, 1)
+                self._bola = Image.fromarray((255 * np.clip(q * 2.2, 0, 1) ** 1.3).astype(np.uint8))
+            m = self._bola.resize((2 * r, 2 * r), Image.BILINEAR).point([int(k * a / 255) for k in range(256)])
+            fr.paste(Image.new("RGB", m.size, col), (int(px - r), int(py - r)), m)
+        # humito: siete bocanadas que nacen en el cráter, suben, se corren con el viento y se deshacen
+        base = (120, 122, 178) if noche else (255, 226, 208) if tarde else (255, 252, 252)
+        for k in range(7):
+            q = (tt / 9.0 + k / 7.0) % 1.0
+            px, py, u, ve = punto(-6.5 + 5.2 * q ** 1.4 + 0.5 * math.sin(tt * 0.5 + k * 2), 44, 13.2 + 6.5 * q)
+            if ve:
+                bola(px, py, (0.9 + 2.2 * q) * u, base, 190 * min(1.0, q * 6) * (1 - q) ** 0.8)
+        px, py, u, ve = punto(-6.5, 43, 13.3)
+        if ve:  # el resplandor de la lava
+            bola(px, py, 2.6 * u, (255, 150, 60), (70 if not noche else 130) * (0.7 + 0.3 * math.sin(tt * 1.7)))
+        if noche:
+            for k in range(22):
+                h = 0.5 + 1.6 * ((k * 0.377) % 1.0) + 0.25 * math.sin(tt * 0.7 + k)
+                px, py, u, ve = punto(-9 + 18 * ((k * 0.618) % 1.0) + 0.6 * math.sin(tt * 0.35 + k * 1.3), 3.5 + 4.5 * ((k * 0.271) % 1.0), h)
+                a = 0.5 + 0.5 * math.sin(tt * 2.2 + k * 1.7)
+                if ve:
+                    bola(px, py, 0.16 * u, (255, 236, 120), 120 * a)
+                    bola(px, py, 0.05 * u, (255, 252, 210), 255 * a)
+            return
+        for k, (mx, my) in enumerate([(-6.6, 5.2), (1.2, 7.2), (6.4, 6.4)]):  # mariposas 3D aleteando
+            f = tt * 0.42 + k * 2.1
+            px, py, u, ve = punto(mx + 1.5 * math.sin(f), my, 1.75 + 0.3 * k * 0.5 + 0.35 * math.sin(2 * f + k) + 0.05 * math.sin(tt * 9))
+            alto = int(0.42 * u)
+            if not ve or alto < 6:
+                continue
+            key = ("mariposa", alto // 4)
+            if key not in self._mbg:
+                self._mbg[key] = emoji("🦋", max(8, alto // 4 * 4))
+            e = self._mbg[key]
+            e = e.resize((max(4, int(e.width * (0.35 + 0.65 * abs(math.sin(tt * 8 + k))))), e.height))
+            fr.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
+
     def _apagon_item(self, sg, si, tt):
         """El apagón activo en este cuadro (o None): dict(mode="apagon", frm, hasta, luces=[...], alpha)."""
         if sg.get("kind") != "scene" or not sg.get("stage"):
@@ -3267,6 +3326,9 @@ class Painter:
         Ahora, dentro de un plano, se mantiene la corrección anterior mientras siga sirviendo, y cuando hace falta otra
         la cámara va hacia ella en ~0,12 s. Al cambiar de plano se usa la corrección nueva directo (es un corte)."""
         base = np.array(cam, dtype=np.float64)
+        if self.mcur is not None and (self.mcur["esc"].plan_at(tt) or {}).get("abierto"):
+            self._cam_st = None  # plano abierto pedido: entra todo el escenario, sin buscar recortes
+            return float(cam[0]), float(cam[1]), float(max(1.0, cam[2]))
         raw = np.array(self.sin_cortes(*cam, speaking), dtype=np.float64)
         key = self.plano_id(si, tt, speaking)
         st = self._cam_st

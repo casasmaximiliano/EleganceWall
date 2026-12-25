@@ -1382,7 +1382,8 @@ class Escena:
                 kind = 1  # nunca dos generales seguidos con el que habla chiquito
             if sp and min(self.face_vis(sp, chosen, t, boca=True) for t in ts) < VIS_MIN:
                 kind = 0  # no se le ve la boca: sin zoom (ya avisado)
-            if any(c.get("abierto") and c.get("frm", 0) == k for c in self.cam_items):
+            abierto = any(c.get("abierto") and c.get("frm", 0) == k for c in self.cam_items)
+            if abierto:
                 kind = 0  # frase con plano general pedido: tiene que verse todo (el ojo que se abre, el beso…)
             corte = False
             if kind:
@@ -1422,6 +1423,8 @@ class Escena:
                 # está más cerca corrido al borde o afuera (así no parece que habla el otro)
                 kind, tercio = 1, True
             sh = conj or self._encuadrar(kind, chosen, sp, lis, ts, tm, tercio=tercio)
+            if abierto:
+                sh = dict(sh, kind=0, z=1.0, cx=W / 2, cy=H * 0.5, dx=0.0, dy=0.0, bordes=True)
             if not sh["bordes"] and W >= H:
                 # una cara cortada por el borde: otra vista u otro tamaño de plano donde queden todas enteras (o afuera),
                 # lo más parecido posible a lo pedido y sin que el que habla quede chiquito
@@ -1465,7 +1468,7 @@ class Escena:
                 if g_:
                     sh = dict(sh, **g_)
             self.plan.append(dict(t=ta, vista=chosen, trans="corte" if corte else (trans if chosen == req else "circulo"),
-                                  sp=sp, tercio=tercio and sh["kind"] == 1,
+                                  sp=sp, abierto=abierto, tercio=tercio and sh["kind"] == 1,
                                   **{k_: sh[k_] for k_ in ("kind", "z", "lis", "dx", "dy", "cx", "cy")}))
             prev_v, prev_sp = chosen, (e["sp"] if e["sp"] != "ALL" else prev_sp)
             prev_kind = sh["kind"]
