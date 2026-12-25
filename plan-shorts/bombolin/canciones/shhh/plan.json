@@ -1,0 +1,171 @@
+{
+ "mecanica": "fuerte y bajito: el estribillo empieza susurrado y en puntitas y termina con un grito de dinosaurio; en las estrofas hay congelados (quietos como una piedra) y sonidos para imitar; el puente es pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "playful funky spy theme",
+   "sneaky funk bass line",
+   "pizzicato strings",
+   "finger snaps",
+   "wah guitar",
+   "bright brass hits",
+   "tight drum groove",
+   "warm cheerful female lead vocal",
+   "playful kids-style backing vocals",
+   "dynamic contrast whisper and loud",
+   "call and response",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "112 bpm",
+   "major key",
+   "funny"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "horror",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "cha-cha-chá",
+   "swing",
+   "mariachi",
+   "reggae",
+   "rock",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "first three lines whispered sneaky",
+     "last line suddenly loud with a funny roar",
+     "catchy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Shhh, shhh, shhh! ¡No hagas ruido!",
+     "¡que el T-Rex está dormido!",
+     "Tip, tip, tip, con los dos pies…",
+     "¡y ahora ruge! ¡Uno, dos, tres!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "tiptoe pizzicato",
+     "music freezes after quieto"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Si hago crac con una ramita,",
+     "¡quieto, quieto como piedrita!",
+     "No me muevo, no me ves,",
+     "¡soy de piedra hasta los pies!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "first three lines whispered sneaky",
+     "last line suddenly loud with a funny roar",
+     "catchy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Shhh, shhh, shhh! ¡No hagas ruido!",
+     "¡que el T-Rex está dormido!",
+     "Tip, tip, tip, con los dos pies…",
+     "¡y ahora ruge! ¡Uno, dos, tres!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "funny snore",
+     "trombone snore"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Ronca fuerte: ¡ron, ron, ron!",
+     "¡tiembla todo mi pantalón!",
+     "Sopla, sopla: ¡fiu, fiu, fiu!",
+     "¡casi vuelo y también tú!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "first three lines whispered sneaky",
+     "last line suddenly loud with a funny roar",
+     "catchy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Shhh, shhh, shhh! ¡No hagas ruido!",
+     "¡que el T-Rex está dormido!",
+     "Tip, tip, tip, con los dos pies…",
+     "¡y ahora ruge! ¡Uno, dos, tres!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "soft first half, big stomping second half"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Voy bajito como un ratón,",
+     "tic, tic, tic, mi corazón.",
+     "Voy gigante: ¡pum, pum, pum!",
+     "¡doy un salto y hago bum!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "call and response"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Cómo duerme el T-Rex? ¡Rooon!",
+     "¿Cómo pisa el T-Rex? ¡Pom, pom!",
+     "¿Cómo hablas tú? ¡Bajito, así!",
+     "¿Cómo ruges? ¡Roar! ¡Así!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "big finish",
+     "ending on a clear final note",
+     "first three lines whispered sneaky",
+     "last line suddenly loud with a funny roar",
+     "catchy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Shhh, shhh, shhh! ¡No hagas ruido!",
+     "¡que el T-Rex está dormido!",
+     "Tip, tip, tip, con los dos pies…",
+     "¡y ahora ruge! ¡Uno, dos, tres!"
+    ]
+   }
+  ]
+ }
+}

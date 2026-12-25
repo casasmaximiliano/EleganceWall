@@ -1087,6 +1087,8 @@ TEMAS["pueblo_sinestrella"] = dict(TEMAS["pueblo_navidad"], build=_pueblo_sin)
 # ---- Día 22 (16/12): la cocina navideña de Abu Tortu (3d/cocina.py) ----
 import cocina as _cocina  # noqa: E402
 TEMAS["cocina_navidad"] = _cocina.TEMA
+import valle as _valle  # noqa: E402
+TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).

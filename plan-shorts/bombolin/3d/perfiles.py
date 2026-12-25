@@ -113,6 +113,13 @@ CHAR["Rugi"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"fo
                     guest=True, hombro=(0.38, -0.04, 0.86), cara={"perfil": 55.0}, brazo_aparte=True,
                     drop_lejos={"perfil": {"cheek"}, "tres4": {"cheek"}},
                     amp={"caminar": (0.12, 0.11, 20), "correr": (0.2, 0.22, 34)})
+# Rosaura y Rorro (día 28): la cabeza está fundida con el cuerpo, así que la cara gira igual que el cuerpo
+_IGUAL = {"leve": 24.0, "tres4": 45.0, "perfil": 90.0}
+CHAR["Rosaura"] = dict(pivot=(0, 0.1), front=-90, face=None, face_c=(0, 0), feet=set(), hip=None, mov={}, guest=True,
+                       cara=_IGUAL, kw=dict(giro=False), drop_lejos={"perfil": {"cheek"}})
+CHAR["Rorro"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
+                     cara=_IGUAL, hombro=(0.24, -0.1, 0.62), brazo_aparte=True, drop_lejos={"perfil": {"cheek"}},
+                     amp={"caminar": (0.1, 0.09, 18), "correr": (0.16, 0.17, 30)})
 DUTY = {"caminar": 0.5, "correr": 0.375}  # fracción del ciclo con el pie apoyado
 NK = 8
 XF = {}  # matrices del último armado: giro del cuerpo y de la cara

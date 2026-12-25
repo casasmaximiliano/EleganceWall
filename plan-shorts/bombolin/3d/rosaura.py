@@ -297,10 +297,12 @@ def _luces(sc, rot, pad=1.04, res=1500):
     sc.render.resolution_x = sc.render.resolution_y = res
 
 
-def rosaura(o, pose="pie"):
+def rosaura(o, pose="pie", giro=True):
     import invitados as I
     sc = I.setup()
     rosaura_geo(o, pose)
+    if not giro:
+        return sc
     _luces(sc, -34 if pose in ("pie", "mimo", "rugido") else -26)
     return sc
 

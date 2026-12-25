@@ -372,3 +372,19 @@ EPS_C.append(dict(
     sum_en="One giant gift is still unopened. It moves and goes grrr! Is there a monster inside?",
     thumb=dict(em="🎁", t1_es="¡GRRR!", t1_en="GRRR!", t2_es="¿QUIÉN ES?", t2_en="WHO IS IT?", chars=["PIPO", "TOTO"]),
     shorts=[], s=S27))
+
+from eps_28_nuevo import S28  # noqa: E402
+
+EPS_C.append(dict(
+    n=28, slug="no-despiertes-al-t-rex", tes="¡No despiertes al T-REX!",
+    ten="Don't Wake the T-REX!",
+    sticker="🦖", ces="¿Quién duerme tanto?", cen="Who sleeps so much?",
+    les="a veces una vocecita suave llega más lejos que un grito",
+    len="sometimes a soft little voice goes further than a shout",
+    dato_es="Los dinosaurios cuidaban sus huevos en nidos, como los pájaros.",
+    dato_en="Dinosaurs took care of their eggs in nests, just like birds.",
+    fuente="",
+    sum_es="¡Shhh! Una T-Rex gigante duerme justo al lado de la pelota. Bombolín, Toto, Lula y Zumbi van en puntitas… pero Toto se lleva otra cosa roja con lunares. ¡Y ahora hay que despertar a la T-Rex!",
+    sum_en="Shhh! A giant T-Rex is sleeping right next to the ball.",
+    thumb=dict(em="🦖", t1_es="¡SHHH!", t1_en="SHHH!", t2_es="¡NO GRITES!", t2_en="DON'T SHOUT!", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S28))

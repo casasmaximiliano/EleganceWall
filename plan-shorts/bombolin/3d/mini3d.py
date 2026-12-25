@@ -178,7 +178,8 @@ def escenario(tema):
     I.setup = _escena
     import objetos4 as O4
     import objetos27 as O27
-    for m in (O4, O27):
+    import objetos28 as O28
+    for m in (O4, O27, O28):
         m.setup, m.cam = _escena, _nada
     return sc
 
@@ -268,7 +269,37 @@ def regalo_monstruo():
     return sc
 
 
-ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel", "regalo_monstruo")}
+def shhh_rex():
+    """Día 28: Rosaura, enorme, abre UN ojo; Toto, en puntitas y con el huevo a cuestas, se queda duro del susto."""
+    import objetos28 as O28
+    import rosaura as RO
+    sc = escenario("valle_dinos")
+    sc.view_settings.exposure = 0.25
+    cielo((40, 140, 255), (190, 235, 255))
+    rex, _ = grupo(lambda: RO.rosaura_geo(0, "ojo"))
+    poner(rex, (2.0, 1.0, 0.0), giro=-26, k=1.5)
+
+    def asustado():
+        M.EMO = "sorpresa"
+        M.toto(True, False)
+        M.EMO = None
+    toto, _ = grupo(asustado)
+    poner(toto, (-1.62, -1.2, 0.05), giro=30, inclina=(-4, -8), k=1.15)
+
+    def huevo():
+        O28.cascara()
+        O28.lunares()
+    hue, _ = grupo(huevo)
+    poner(hue, (-1.45, -1.1, 1.56), giro=10, inclina=(0, 10), k=0.78)
+    luces((0, -0.6, 1.2), 0.6)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.name.startswith("mini"):
+            o.data.specular_factor = 0.05
+    camara((-0.4, -6.4, 1.25), (0.1, 0.4, 1.42), lente=30, ladeo=-3, foco=(-0.8, -0.6, 1.2), f=5)
+    return sc
+
+
+ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel", "regalo_monstruo", "shhh_rex")}
 
 if __name__ == "__main__":
     sc = ESCENAS[ESC]()

@@ -341,7 +341,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.6, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -357,6 +357,10 @@ def _aspecto_objeto(sp):
 
 
 MW.ASPECTO_OBJETO = _aspecto_objeto
+
+
+# alto de cada pose respecto del modelo base (mismo tamaño del cuerpo)
+POSE_ALTO = {"Rosaura acostada": 1.234, "Rosaura lengua": 0.964}
 
 
 def guest_img(name, mouth, h):
@@ -383,7 +387,7 @@ def guest_img(name, mouth, h):
         return None
     hh = int(h * k)
     ww = max(1, int(im.width * hh / im.height))
-    if ww > hh * 1.6:  # ballena, murciélago, mariposa: que no ocupen media pantalla
+    if ww > hh * 1.6 and not name.startswith("Rosaura"):  # ballena, murciélago, mariposa: que no ocupen media pantalla
         hh = int(hh * hh * 1.6 / ww)
         ww = max(1, int(im.width * hh / im.height))
     return im.resize((ww, hh), Image.BILINEAR)
@@ -392,7 +396,7 @@ def guest_img(name, mouth, h):
 def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
-       "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)),
+       "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -1306,7 +1310,7 @@ class Painter:
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
                            walked=walked,
-                           fijo=esc._elev_base(it, tt) > 0.05)
+                           fijo=key in MW.FIJOS or esc._elev_base(it, tt) > 0.05)
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
         esc.limitar(out, px0, V, tt)  # las correcciones en pantalla no lo meten en una pared ni en un mueble
@@ -1428,7 +1432,16 @@ class Painter:
                         gm = "c1"  # ojos cerrados si el modelo los tiene (Koala_c1.png); si no, el de siempre
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
                     ps = self._pose_de(it)
-                    if ps:  # una pose modelada aparte (Papá Noel tapándose con el codo, dormido)
+                    giga = g in MW.FIJOS
+                    if giga:  # Rosaura: enorme y tranquila; dormida respira hondo (más hondo cuando ronca)
+                        w_r = self._suave(("ronca", it), 1.0 if talking else 0.0, 0.5, sg.get("t0"))
+                        resp = 1 + ((0.014 + 0.022 * w_r) * math.sin(2 * math.pi * tt / 3.4) if "dormida" in g else
+                                    0.006 * math.sin(tt * 2.2) + 0.012 * abs(math.sin(tt * 6)) * w_t)
+                        quien = ps or g
+                        g3 = guest_img(quien, gm if not ps else (1 if talking and int(tt * 8) % 2 == 0 else 0),
+                                       int(gh * POSE_ALTO.get(quien, 1.0)))
+                        g3 = g3.resize((g3.width, max(1, round(g3.height * resp))), Image.BILINEAR)
+                    elif ps:  # una pose modelada aparte (Papá Noel tapándose con el codo, dormido)
                         g3 = guest_img(ps, 0, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t))) or g3
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
                 gr = self.grigs.get(unicodedata.normalize("NFC", GUEST_ALIAS.get(g, (g, 1.0))[0]))
@@ -1489,7 +1502,7 @@ class Painter:
                         wk, ph_w = pl[it]["walk"], pl[it]["phase"]
                         e = e.rotate(-4 * pl[it]["dirx"] * wk + 3 * math.sin(math.pi * ph_w) * wk,
                                      resample=Image.BICUBIC, expand=True)
-                    elif (talking or (speaking and speaking != it)) and not (acc and acc["quieto"] > 0.5):
+                    elif (talking or (speaking and speaking != it)) and not giga and not (acc and acc["quieto"] > 0.5):
                         e = e.rotate(3 * math.sin(tt * 3 + i), resample=Image.BICUBIC, expand=True)
                     if acc and acc["sy"] != 1.0:
                         e = e.resize((e.width, max(1, int(e.height * acc["sy"]))), Image.BILINEAR)
@@ -1517,6 +1530,9 @@ class Painter:
                     else:
                         frame.alpha_composite(e, (px - e.width // 2, max(0, top)))
                     self.heads[it] = (px, top + e.height * (0.7 if it in self._inv else 0.3))
+                    if giga:  # la cabeza está a un costado del cuerpo (el viento del estornudo sale de la nariz)
+                        (f0_, f1_), _, xo_, _ = MW.FACE[g]
+                        self.heads[it] = (px + int(xo_ * e.height), top + e.height * 0.5 * (f0_ + f1_))
                     self.box[it] = (px, top, e.width, e.height)
                     pos[it] = px
                     self._pegados(frame, it, tt, None)
@@ -2357,6 +2373,8 @@ class Painter:
             win = (x0, y0, x0 + cw, y0 + ch)
         mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
         for w, f in caras.items():
+            if w[2:] in MW.FIJOS and w != speaking:
+                continue  # Rosaura es enorme: en un primer plano de otro se ve solo una parte de ella
             fuera = f[2] <= win[0] or f[0] >= win[2] or f[3] <= win[1] or f[1] >= win[3]
             dentro = f[0] >= win[0] + mx and f[2] <= win[2] - mx and f[1] >= win[1] + my and f[3] <= win[3] - my
             if w == speaking and not dentro:
@@ -3252,18 +3270,26 @@ class Painter:
         key = self.plano_id(si, tt, speaking)
         st = self._cam_st
         if st is None or st["key"] != key or st["fi"] != self._fi - 1:
-            off = raw - base
+            off = tgt = raw - base
             bs = base
         else:
             a = 1 - math.exp(-1 / (FPS * 0.12))
             bs = st["base"] + (base - st["base"]) * (1 - math.exp(-1 / (FPS * 0.06)))
             prev = st["off"]
-            tgt = prev if self._cam_ok(*(bs + prev), speaking) else raw - bs
+            # la meta elegida se mantiene mientras sirva: «raw» se busca de cero en cada cuadro y saltaba entre dos
+            # soluciones, así que la cámara iba y volvía (el tirón del 0:57 del día 27)
+            meta = st.get("meta")
+            if self._cam_ok(*(bs + prev), speaking):
+                tgt = prev
+            elif meta is not None and self._cam_ok(*(bs + meta), speaking):
+                tgt = meta
+            else:
+                tgt = raw - bs
             off = prev + (tgt - prev) * a
             # tope de velocidad dentro del plano: la corrección nunca da un tirón (máx. 0,25 % del ancho por cuadro)
             lim = np.array([0.0025 * self.W, 0.0025 * self.H, 0.003])
             off = prev + np.clip(off - prev, -lim, lim)
-        self._cam_st = dict(key=key, fi=self._fi, off=off, base=bs)
+        self._cam_st = dict(key=key, fi=self._fi, off=off, base=bs, meta=tgt)
         cx, cy, z = bs + off
         return float(cx), float(cy), float(max(1.0, z))
 

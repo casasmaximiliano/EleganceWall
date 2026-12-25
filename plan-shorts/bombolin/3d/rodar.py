@@ -17,7 +17,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 import modelos as M  # noqa: E402
 from objetos4 import fit  # noqa: E402
 
-MODULOS = ["objetos14", "objetos", "objetos2", "objetos3", "objetos4", "objetos5", "objetos6", "objetos7",
+MODULOS = ["objetos28", "objetos14", "objetos", "objetos2", "objetos3", "objetos4", "objetos5", "objetos6", "objetos7",
            "objetos8", "objetos9", "objetos11", "objetos13", "objetos15", "objetos16", "objetos17", "objetos19"]
 
 

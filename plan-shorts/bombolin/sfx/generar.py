@@ -35,6 +35,13 @@ EFECTOS = {  # nombre: (descripción para la API, duración en s)
     "grunido": ("Tiny cute wind-up toy dinosaur growl, short funny grrr muffled inside a cardboard box, kids cartoon, not scary, no music", 1.2),
     "caja": ("Empty cardboard box hopping once on a wooden floor, short cute hollow cardboard thump, kids cartoon, no music", 0.6),
     "barriga": ("Funny cartoon hungry stomach growl, gurgling tummy rumble, comic, kids animation, clean, no music", 1.3),
+    # día 28 (la T-Rex dormida)
+    "crac": ("Single dry twig snapping, crisp short crack, close, clean, no music", 0.6),
+    "hojas": ("Footsteps crunching on a pile of dry autumn leaves, playful, three crunches, clean, no music", 1.3),
+    "pedito": ("Funny cartoon fart, long bouncy silly toot of a giant sleepy animal, kids comedy, clean, no music", 1.5),
+    "rugido": ("Big cartoon T-Rex dinosaur roar, powerful but friendly and joyful, kids animation, no music", 2.2),
+    "tambor": ("Toy drum, three cheerful hits pom pom pom, kids toy, clean, no melody", 1.2),
+    "trompeta": ("Toy trumpet, short silly happy toot tururu, kids toy instrument, clean", 1.3),
 }
 
 

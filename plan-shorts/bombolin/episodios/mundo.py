@@ -36,11 +36,16 @@ FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 # franja de la boca (fracciones del alto desde arriba): para hablar se le tiene que ver la boca
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
 MOUTH_G = (0.30, 0.50)
+MOUTH.update({"Rosaura dormida": (0.6, 0.86), "Rosaura": (0.24, 0.42), "Rorro": (0.4, 0.6)})
 MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
 META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
 NOMBRE_PLANO = {0: "general", 1: "plano medio", 2: "primer plano", 3: "seguimiento"}
 CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en un plano medio/primer plano: AVISO
-ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44}  # ancho / alto del cuerpo entero
+# invitados gigantes (Rosaura, día 28): nadie los empuja, y tienen su propia cara y su propio ancho
+FIJOS = {"Rosaura", "Rosaura dormida"}
+FACE.update({"Rosaura dormida": ((0.22, 0.86), 0.42, -0.72, (0.25, 0.5)), "Rosaura": ((0.0, 0.44), 0.26, -0.34, (0.02, 0.18)),
+             "Rorro": ((0.12, 0.62), 0.34, 0.0, (0.2, 0.4))})
+ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44, "Rosaura dormida": 2.14, "Rosaura": 1.09, "Rorro": 0.6}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
 ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)
@@ -104,7 +109,7 @@ def separar(out, W):
         o = out[k]
         hh = o["alto"] * o["ppu"]
         fb = face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
-        hw = 0.55 * ASPECT.get(k, 0.9) * hh
+        hw = 0.55 * ASPECT.get(k[2:] if k.startswith("G:") else k, 0.9) * hh
         top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
         return fb, (o["px"] - hw, top, o["px"] + hw, top + hh)
     vis = [k for k in out if out[k]["vis"]]
@@ -918,7 +923,7 @@ class Escena:
                 if oz < z + 0.2:
                     continue
                 oh = o["alto"] * V.ppu(oz, W, H)
-                if abs(ou - u) < (0.5 * ASPECT.get(who, 0.9) + 0.12) * hh + 0.5 * oh * o["asp"] and ov - oh < v \
+                if abs(ou - u) < (0.5 * ASPECT.get(who[2:] if who.startswith("G:") else who, 0.9) + 0.12) * hh + 0.5 * oh * o["asp"] and ov - oh < v \
                         and ov > v - hh:
                     n += 1
                     break
@@ -1064,7 +1069,7 @@ class Escena:
                 hpx = 1.3 * (alto + vu) * ppu
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
                 out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis,
-                                fijo=self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
+                                fijo=who[2:] in FIJOS or self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
             px0 = {w: o["px"] for w, o in out.items()}
             separar(out, W)
             postes(out, V.depth(W, H), W)
@@ -1220,6 +1225,8 @@ class Escena:
         V = self.vistas[vn]
         mx, my = MARGEN_BORDE * (win[2] - win[0]), MARGEN_BORDE * (win[3] - win[1])
         for w in self.tracks:
+            if w[2:] in FIJOS:
+                continue  # el gigante dormido puede verse en parte cuando el plano es de otro
             u, v, z, ppu, alto, vuelo = self._place(w, V, t)
             if z < 0.6:
                 continue
@@ -1548,7 +1555,7 @@ class Escena:
                     if not q["vis"] or q["z"] > zo - 0.2:
                         continue
                     hh = q["alto"] * q["ppu"]
-                    hw = 0.5 * ASPECT.get(w, 0.9) * hh
+                    hw = 0.5 * ASPECT.get(w[2:] if w.startswith("G:") else w, 0.9) * hh
                     top = q["by"] - (q["vuelo"] + q["alto"]) * q["ppu"]
                     tapado |= (X >= q["px"] - hw) & (X <= q["px"] + hw) & (Y >= top) & (Y <= top + hh)
                 if tapado.mean() > 0.15:  # el objeto tiene que verse casi entero
@@ -1778,6 +1785,8 @@ class Escena:
                         falta = R_ - d
                         wa, wb = raw[a][2], raw[b][2]
                         ka = 0.5 if abs(wa - wb) < 0.05 else (0.8 if wa > wb else 0.2)
+                        if a[2:] in FIJOS or b[2:] in FIJOS:  # al gigante no lo mueve nadie
+                            ka = 0.0 if a[2:] in FIJOS else 1.0
                         for w, sg, kw in ((a, 1, ka), (b, -1, 1 - ka)):
                             mv = sg * n * falta * kw
                             if raw[w][2] > 0.05:  # el que camina además se abre de costado (lo rodea)
@@ -1791,11 +1800,13 @@ class Escena:
                                 P[w] = q
                             else:  # contra el borde del piso: el otro se corre todo lo que falta
                                 o = b if w == a else a
+                                if o[2:] in FIJOS:
+                                    continue
                                 q2 = P[o] - mv
                                 if not self.poly or _inside(tuple(q2), self.poly):
                                     P[o] = q2
                 for w in act:  # y nadie termina metido en una pared, un mueble o un objeto
-                    if w not in run and not self.exento(w, tt):
+                    if w not in run and not self.exento(w, tt) and w[2:] not in FIJOS:
                         P[w] = np.array(self.sol.fuera(P[w], 0.92 * self.radio(w), self._vuela(w)))
             for w in raw:
                 raw[w][0], raw[w][1] = float(P[w][0]), float(P[w][1])

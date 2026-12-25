@@ -129,7 +129,7 @@ GUESTS = {  # nombre: (emoji, voz)
     "Pez": ("🐠", "GF"), "Braquiosaurio": ("🦕", "GM"), "Caracol": ("🐌", "GF"), "Canguro": ("🦘", "GM"),
     "Tricerátops": ("🦕", "GM"), "Eco": (None, "PIPO"),
     "Reno": ("🦌", "RENO"), "Mamá Reno": ("🦌", "MAMARENO"), "Búho": ("🦉", "BUHO"),
-    "Copito": ("⛄", "COPITO"), "Jengibrito": ("🍪", "JENGIBRITO"), "Papá Noel": ("🎅", "PAPANOEL"), "Rugi": ("🦖", "RUGI"), "Rugi caja": ("🦖", "RUGI_CAJA"), "Papá Noel resfriado": ("🎅", "PAPANOEL"), "Koala dormido": ("🐨", "KOALA"), "Koala bostezo": ("🐨", "KOALA"),  # variantes del koala (día 11): G:Koala_dormido
+    "Copito": ("⛄", "COPITO"), "Jengibrito": ("🍪", "JENGIBRITO"), "Papá Noel": ("🎅", "PAPANOEL"), "Rugi": ("🦖", "RUGI"), "Rosaura": ("🦖", "ROSAURA"), "Rosaura dormida": ("🦖", "ROSAURA"), "Rosaura acostada": ("🦖", "ROSAURA"), "Rorro": ("🦖", "RORRO"), "Rugi caja": ("🦖", "RUGI_CAJA"), "Papá Noel resfriado": ("🎅", "PAPANOEL"), "Koala dormido": ("🐨", "KOALA"), "Koala bostezo": ("🐨", "KOALA"),  # variantes del koala (día 11): G:Koala_dormido
 }
 EMOJI_KW = [
     ("huella de dinosaurio", "🐾"), ("pata", "🐾"),

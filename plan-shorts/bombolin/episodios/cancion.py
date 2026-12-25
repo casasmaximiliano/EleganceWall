@@ -2060,6 +2060,106 @@ ESCENAS_GRR = {
 }
 
 
+# ---- 26/12: «¡Shhh, shhh, shhh!» (canciones/shhh, espías de puntitas, 112 bpm) en el valle de los dinosaurios: el
+# estribillo se susurra en puntitas y termina con un rugido; Rosaura duerme de verdad detrás.
+_RSD = "G:Rosaura dormida"
+_ROS = (4.2, 2.6)
+
+
+def _va28(vista="general", tema="valle_dinos"):
+    return [dict(mode="mundo", tema=tema), _cam(vista)]
+
+
+def _w28(**kw):
+    return [dict(mode="walk", who=w, to=to, frm=0) for w, to in kw.items()]
+
+
+def _cara28(*quienes):
+    return [dict(mode="cara", who=w, emo="sorpresa", frm=0, hasta=0) for w in quienes]
+
+
+def _coro_shhh(n=0, final=False):
+    duo = [("PIPO", "TOTO"), ("ZUMBI", "PIPO"), ("TOTO", "LULA"), ("PIPO", "TOTO")][n]
+    par = " ".join(q + (":happy" if q == "LULA" else "") for q in duo)
+    p4 = dict(PIPO=(-0.6, -0.4), TOTO=(-2.4, 0.0), LULA=(-4.4, 0.6), ZUMBI=(0.9, -0.6))
+    con = " G:Rosaura_dormida"
+    r = {_RSD: _ROS}
+    return [
+        # «¡Shhh, shhh, shhh! ¡No hagas ruido!»
+        ("meadow", par + con, [*_va28(), *_pos(**{duo[0]: (-0.4, -0.6), duo[1]: (-2.3, -0.2), **r}), _ac(duo[0], "mirar_camara"),
+                               _ac(duo[0], "balancearse"), _ac(duo[1], "balancearse"),
+                               *([_ac("PIPO", "senalar", hacia=_RSD, palabra=3)] if duo[0] == "PIPO" else [])]),
+        # «¡que el T-Rex está dormido!»
+        ("meadow", "ZUMBI LULA:shy" + con if n % 2 == 0 else "TOTO LULA:shy" + con, [
+            *_va28(), *_pos(**{("ZUMBI" if n % 2 == 0 else "TOTO"): (0.2, 0.2), "LULA": (-1.9, 0.6), **r}),
+            _ac("LULA", "senalar", hacia=_RSD)]),
+        # «Tip, tip, tip, con los dos pies…» (todos en puntitas de perfil)
+        ("meadow", "PIPO TOTO ZUMBI", [*_va28(), *_pos(PIPO=(-0.6, -0.6), TOTO=(-2.6, -0.4), ZUMBI=(-4.4, 0.0)),
+                                       *_w28(PIPO=(1.6, -0.6), TOTO=(-0.4, -0.4), ZUMBI=(-2.0, 0.0))]),
+        # «¡y ahora ruge! ¡Uno, dos, tres!»
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [*_va28(), *_pos(**p4), _ac("PIPO", "mirar_camara"), *_cara28("PIPO", "TOTO"),
+                                                  *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO")],
+                                                  *[_ac(w, "saltar_alto", palabra=3) for w in p4],
+                                                  *([dict(mode="sparkle", who="PIPO")] if final else [])]),
+    ]
+
+
+ESCENAS_SHHH = {
+    "Chorus": _coro_shhh(0), "Chorus 2": _coro_shhh(1), "Chorus 3": _coro_shhh(2), "Final Chorus": _coro_shhh(3, True),
+    "Verse 1": [
+        # «Si hago crac con una ramita,»
+        ("meadow", "TOTO PIPO", [*_va28(), *_pos(TOTO=(-1.2, -0.5), PIPO=(-3.0, 0.0)), *_w28(TOTO=(0.2, -0.6)),
+                                 dict(sp="twig28", em="•", mode="ground", at=(1.2, -0.9), alto=0.26, solido=False, mostrar=True)]),
+        # «¡quieto, quieto como piedrita!»
+        ("meadow", "TOTO PIPO", [*_va28(), *_pos(TOTO=(0.6, -0.6), PIPO=(-1.4, -0.4)), *_cara28("TOTO", "PIPO"), _ac("TOTO", "mirar_camara"),
+                                 dict(sp="twig28_rota", em="•", mode="ground", at=(1.9, -0.9), alto=0.26, solido=False)]),
+        # «No me muevo, no me ves,»
+        ("meadow", "PIPO", [*_va28("izq"), *_pos(PIPO=(-2.4, 0.2)), _ac("PIPO", "mirar_camara"), *_cara28("PIPO")]),
+        # «¡soy de piedra hasta los pies!»
+        ("meadow", "TOTO ZUMBI", [*_va28("izq"), *_pos(TOTO=(-3.2, 0.2), ZUMBI=(-1.2, 0.4)), _ac("TOTO", "agacharse"),
+                                  _ac("TOTO", "mirar_camara"), _ac("ZUMBI", "senalar", hacia="TOTO")]),
+    ],
+    "Verse 2": [
+        # «Ronca fuerte: ¡ron, ron, ron!»
+        ("meadow", "ZUMBI G:Rosaura_dormida", [*_va28(), *_pos(**{"ZUMBI": (0.4, 1.2), _RSD: _ROS}), _ac("ZUMBI", "senalar", hacia=_RSD)]),
+        # «¡tiembla todo mi pantalón!»
+        ("meadow", "TOTO PIPO", [*_va28(), *_pos(TOTO=(0.2, -0.6), PIPO=(-1.8, -0.3)), _ac("TOTO", "temblar"), _ac("PIPO", "temblar"),
+                                 *_cara28("TOTO")]),
+        # «Sopla, sopla: ¡fiu, fiu, fiu!»
+        ("meadow", "PIPO LULA:happy", [*_va28("izq"), *_pos(PIPO=(-3.0, 0.2), LULA=(-1.0, 0.4)), _ac("PIPO", "estirarse"), *_cara28("PIPO"),
+                                       dict(mode="rafaga", who="PIPO", frm=0, lado=1, chico=False)]),
+        # «¡casi vuelo y también tú!»
+        ("meadow", "LULA:happy ZUMBI PIPO", [*_va28("izq"), *_pos(LULA=(-1.0, 0.4), ZUMBI=(-4.6, 0.6), PIPO=(-2.8, 0.2)), _ac("LULA", "girar"),
+                                              _ac("ZUMBI", "girar"), _ac("PIPO", "mirar_camara"), _ac("PIPO", "saltar_alto")]),
+    ],
+    "Verse 3": [
+        # «Voy bajito como un ratón,»
+        ("meadow", "PIPO TOTO", [*_va28("izq"), *_pos(PIPO=(-3.0, 0.2), TOTO=(-5.0, 0.2)), *_w28(PIPO=(-1.2, 0.2), TOTO=(-3.4, 0.2))]),
+        # «tic, tic, tic, mi corazón.»
+        ("meadow", "LULA:shy", [*_va28(), *_pos(LULA=(-0.6, -0.8)), _ac("LULA", "mirar_camara"), _ac("LULA", "balancearse"),
+                                dict(mode="sparkle", who="LULA")]),
+        # «Voy gigante: ¡pum, pum, pum!»
+        ("meadow", "PIPO TOTO ABU", [*_va28(), *_pos(PIPO=(0.0, -0.6), TOTO=(-2.0, -0.2), ABU=(2.4, -0.2)), _ac("PIPO", "mirar_camara"),
+                                     *[_ac(w, "saltitos") for w in ("PIPO", "TOTO", "ABU")]]),
+        # «¡doy un salto y hago bum!»
+        ("meadow", "PIPO TOTO ABU ZUMBI", [*_va28(), *_pos(PIPO=(0.0, -0.6), TOTO=(-2.0, -0.2), ABU=(2.4, -0.2), ZUMBI=(-3.8, 0.4)),
+                                           *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ABU", "ZUMBI")]]),
+    ],
+    "Bridge": [
+        # «¿Cómo duerme el T-Rex? ¡Rooon!»
+        ("meadow", "TOTO PIPO", [*_va28(), *_pos(TOTO=(0.2, -0.6), PIPO=(-1.8, -0.2)), _ac("TOTO", "dormir"), _ac("PIPO", "mirar_camara")]),
+        # «¿Cómo pisa el T-Rex? ¡Pom, pom!»
+        ("meadow", "PIPO ZUMBI", [*_va28(), *_pos(PIPO=(-0.4, -0.8), ZUMBI=(1.4, -0.4)), _ac("PIPO", "mirar_camara"), _ac("PIPO", "saltitos")]),
+        # «¿Cómo hablas tú? ¡Bajito, así!»
+        ("meadow", "ZUMBI LULA:calm", [*_va28("izq"), *_pos(ZUMBI=(-1.6, 0.0), LULA=(-3.6, 0.3)), _ac("ZUMBI", "mirar_camara"),
+                                       _ac("LULA", "balancearse")]),
+        # «¿Cómo ruges? ¡Roar! ¡Así!»
+        ("meadow", "PIPO TOTO", [*_va28(), *_pos(PIPO=(0.4, -0.8), TOTO=(-1.6, -0.4)), _ac("PIPO", "mirar_camara"), *_cara28("PIPO", "TOTO"),
+                                 _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltar_alto", palabra=3)]),
+    ],
+}
+
+
 # ---- 24/12: «¡Navidad, Navidad!» (canciones/navidad, marcha navideña 120 bpm, acumulativa de instrumentos) en la
 # plaza del pueblo: Lula toca la campana, Toto el tambor y Bombolín la trompeta; al final, Papá Noel y la banda entera.
 _NN = "G:Papá Noel"
@@ -2211,6 +2311,7 @@ SONGS = {
     # día 26: ska navideño; el puente salió sin voz y se cortó (cancion_original.mp3)
     "achis": dict(escenas=ESCENAS_ACHIS, bpm=120, titulo="¡ACHÍS, ACHÍS!", nombre="¡Achís, achís!", rotar=False),
     # día 27: chachachá; adivinanza con gestos; al puente se le cortó un compás (cancion_original.mp3)
+    "shhh": dict(escenas=ESCENAS_SHHH, bpm=112, titulo="¡SHHH, SHHH, SHHH!", nombre="¡Shhh! ¡No hagas ruido!", rotar=False),
     "grr": dict(escenas=ESCENAS_GRR, bpm=118, titulo="¡GRRR, GRRR! ¿QUIÉN SERÁ?", nombre="¡Grrr, grrr! ¿Quién será?",
                 rotar=False),
     "noel": dict(escenas=ESCENAS_NOEL, bpm=120, titulo="¡JO, JO, JO! ¿QUIÉN LLEGÓ?", nombre="¡Jo, jo, jo! ¿Quién llegó?",
