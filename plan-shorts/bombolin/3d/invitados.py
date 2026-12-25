@@ -1960,6 +1960,15 @@ ANIMALS = {
 }
 
 
+from rosaura import rosaura, rorro  # noqa: E402  (día 28)
+ANIMALS.update({
+    "Rosaura": rosaura, "Rosaura dormida": lambda o: rosaura(o, "dormida"), "Rosaura ojo": lambda o: rosaura(o, "ojo"),
+    "Rosaura lengua": lambda o: rosaura(o, "lengua"), "Rosaura mimo": lambda o: rosaura(o, "mimo"),
+    "Rosaura rugido": lambda o: rosaura(o, "rugido"), "Rosaura acostada": lambda o: rosaura(o, "acostada"),
+    "Rorro": rorro, "Rorro llora": lambda o: rorro(o, "cerrados", True), "Rorro dormido": lambda o: rorro(o, "cerrados"),
+})
+
+
 def main():
     for name in (ONLY or list(ANIMALS)):  # en el orden pedido
         fn = ANIMALS[name]
