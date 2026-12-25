@@ -1225,7 +1225,7 @@ class Escena:
         V = self.vistas[vn]
         mx, my = MARGEN_BORDE * (win[2] - win[0]), MARGEN_BORDE * (win[3] - win[1])
         for w in self.tracks:
-            if w[2:] in FIJOS:
+            if w[2:] == "Rosaura dormida":
                 continue  # el gigante dormido puede verse en parte cuando el plano es de otro
             u, v, z, ppu, alto, vuelo = self._place(w, V, t)
             if z < 0.6:
@@ -1382,6 +1382,8 @@ class Escena:
                 kind = 1  # nunca dos generales seguidos con el que habla chiquito
             if sp and min(self.face_vis(sp, chosen, t, boca=True) for t in ts) < VIS_MIN:
                 kind = 0  # no se le ve la boca: sin zoom (ya avisado)
+            if any(c.get("abierto") and c.get("frm", 0) == k for c in self.cam_items):
+                kind = 0  # frase con plano general pedido: tiene que verse todo (el ojo que se abre, el beso…)
             corte = False
             if kind:
                 # el que habla queda muy chico aun con el zoom máximo: si otra vista lo muestra más cerca (y se ven

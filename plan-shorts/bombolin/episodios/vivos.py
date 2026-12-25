@@ -369,7 +369,7 @@ class Dibujo:
     def mano(self, who, alto):
         """Punto de apoyo del objeto en who: (u, v_abajo del objeto, z, alto_px, cómo)."""
         P = self.P
-        b = P.box.get(who)
+        b = P.box.get(who) or getattr(P, "_box_prev", {}).get(who)
         z = P.zd.get(who, P._zd_prev.get(who))
         if b is None or z is None:
             return None

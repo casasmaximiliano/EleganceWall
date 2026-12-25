@@ -2139,8 +2139,8 @@ ESCENAS_SHHH = {
         ("meadow", "LULA:shy", [*_va28(), *_pos(LULA=(-0.6, -0.8)), _ac("LULA", "mirar_camara"), _ac("LULA", "balancearse"),
                                 dict(mode="sparkle", who="LULA")]),
         # «Voy gigante: ¡pum, pum, pum!»
-        ("meadow", "PIPO TOTO ABU", [*_va28(), *_pos(PIPO=(0.0, -0.6), TOTO=(-2.0, -0.2), ABU=(2.4, -0.2)), _ac("PIPO", "mirar_camara"),
-                                     *[_ac(w, "saltitos") for w in ("PIPO", "TOTO", "ABU")]]),
+        ("meadow", "PIPO TOTO", [*_va28(), *_pos(PIPO=(0.0, -0.6), TOTO=(-2.0, -0.2)), _ac("PIPO", "mirar_camara"),
+                                     *[_ac(w, "saltitos") for w in ("PIPO", "TOTO")]]),
         # «¡doy un salto y hago bum!»
         ("meadow", "PIPO TOTO ABU ZUMBI", [*_va28(), *_pos(PIPO=(0.0, -0.6), TOTO=(-2.0, -0.2), ABU=(2.4, -0.2), ZUMBI=(-3.8, 0.4)),
                                            *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "ABU", "ZUMBI")]]),
@@ -2151,7 +2151,7 @@ ESCENAS_SHHH = {
         # «¿Cómo pisa el T-Rex? ¡Pom, pom!»
         ("meadow", "PIPO ZUMBI", [*_va28(), *_pos(PIPO=(-0.4, -0.8), ZUMBI=(1.4, -0.4)), _ac("PIPO", "mirar_camara"), _ac("PIPO", "saltitos")]),
         # «¿Cómo hablas tú? ¡Bajito, así!»
-        ("meadow", "ZUMBI LULA:calm", [*_va28("izq"), *_pos(ZUMBI=(-1.6, 0.0), LULA=(-3.6, 0.3)), _ac("ZUMBI", "mirar_camara"),
+        ("meadow", "ZUMBI LULA:calm", [*_va28(), *_pos(ZUMBI=(0.6, -0.8), LULA=(-1.6, -0.5)), _ac("ZUMBI", "mirar_camara"),
                                        _ac("LULA", "balancearse")]),
         # «¿Cómo ruges? ¡Roar! ¡Así!»
         ("meadow", "PIPO TOTO", [*_va28(), *_pos(PIPO=(0.4, -0.8), TOTO=(-1.6, -0.4)), _ac("PIPO", "mirar_camara"), *_cara28("PIPO", "TOTO"),

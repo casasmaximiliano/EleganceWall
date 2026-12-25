@@ -245,7 +245,8 @@ class Rig:
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in cfg.get("order", ["body"]):
             if name == "body":
-                if not has_head and c == 0:
+                # (con un pie en el aire no hay capa de ojos cerrados: se ven abiertos, con sus pupilas, no en blanco)
+                if not has_head and (c == 0 or body_f.endswith("_c0.png")):
                     lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
                 else:
                     lay = self.img(body_f)

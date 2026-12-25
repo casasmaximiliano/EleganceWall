@@ -301,7 +301,8 @@ def rosaura(o, pose="pie", giro=True):
     import invitados as I
     sc = I.setup()
     rosaura_geo(o, pose)
-    if not giro:
+    if not giro:  # para los giros en 360° (perfiles.py la gira)
+        _luces(sc, 0)
         return sc
     _luces(sc, -34 if pose in ("pie", "mimo", "rugido") else -26)
     return sc

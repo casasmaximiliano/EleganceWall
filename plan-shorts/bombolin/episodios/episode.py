@@ -341,7 +341,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.6, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.82, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -397,6 +397,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
+       "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -1270,7 +1271,7 @@ class Painter:
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(theme, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
-            if theme in ("night", "xmas"):
+            if theme in ("night", "xmas", "valle_noche"):
                 rng = np.random.default_rng(7)
                 dd = ImageDraw.Draw(im)
                 for _ in range(int(W * H / 9000)):
@@ -2373,7 +2374,7 @@ class Painter:
             win = (x0, y0, x0 + cw, y0 + ch)
         mx, my = 0.025 * (win[2] - win[0]), 0.02 * (win[3] - win[1])
         for w, f in caras.items():
-            if w[2:] in MW.FIJOS and w != speaking:
+            if w[2:] == "Rosaura dormida" and w != speaking:
                 continue  # Rosaura es enorme: en un primer plano de otro se ve solo una parte de ella
             fuera = f[2] <= win[0] or f[0] >= win[2] or f[3] <= win[1] or f[1] >= win[3]
             dentro = f[0] >= win[0] + mx and f[2] <= win[2] - mx and f[1] >= win[1] + my and f[3] <= win[3] - my
@@ -3413,6 +3414,7 @@ class Painter:
                     self.ambient(bgl, theme, tt)
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             self.heads = {}
+            self._box_prev = self.box or getattr(self, "_box_prev", {})  # el objeto que vuela sale de donde estaba la mano
             self.box = {}
             self.cbox = {}
             self._zd_prev = dict(self.zd)  # (los objetos vivos usan la del cuadro anterior antes de dibujar)
