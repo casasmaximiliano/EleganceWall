@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "video"))
 sys.path.insert(0, HERE)
 import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
+import rapido  # noqa: E402  (giros, ampliaciones, viñeta y mezcla con OpenCV)
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
 import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
 import unicodedata  # noqa: E402
@@ -493,6 +494,8 @@ def vignette_fast(im, k=0.28):
         yy, xx = np.mgrid[0:H, 0:W]
         r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
         _VIG[(W, H, k)] = (1 - k * np.clip(r - 0.6, 0, 1) ** 1.6).astype(np.float32)[..., None]
+    if rapido.ON:
+        return rapido.vineta(im, _VIG[(W, H, k)])
     arr = (np.asarray(im.convert("RGB")).astype(np.float32) * _VIG[(W, H, k)]).clip(0, 255).astype(np.uint8)
     return Image.fromarray(arr)
 
@@ -978,6 +981,12 @@ class Painter:
         if bb is None:
             return layer
         x0, y0, x1, y1 = bb
+        if rapido.ON and t.size == 3:
+            lut = np.empty((1, 256, 4), np.uint8)
+            lut[0, :, :3] = np.clip(np.arange(256)[:, None] * t.reshape(1, 3), 0, 255)
+            lut[0, :, 3] = np.arange(256)
+            arr[y0:y1, x0:x1] = rapido.cv2.LUT(arr[y0:y1, x0:x1], lut)
+            return Image.fromarray(arr, "RGBA")
         sub = arr[y0:y1, x0:x1, :3].astype(np.float32) * t
         arr[y0:y1, x0:x1, :3] = sub.clip(0, 255).astype(np.uint8)
         return Image.fromarray(arr, "RGBA")
@@ -3459,11 +3468,15 @@ class Painter:
                 if STYLE2:
                     self.ambient(fr, theme, tt)
                     fr = vignette_fast(fr)
-                fr = fr.convert("RGBA")
+                if not rapido.ON:
+                    fr = fr.convert("RGBA")
             else:
                 fr = cam_crop(bgl, bx, by, zb, W, H).convert("RGBA")
-            fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H, Image.BICUBIC))  # más nítido en los acercamientos
-            fr = fr.convert("RGB")
+            if rapido.ON:
+                fr = rapido.mezclar(fr, layer, cx, cy, z, W, H)
+            else:
+                fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H, Image.BICUBIC))  # más nítido en los acercamientos
+                fr = fr.convert("RGB")
         d = ImageDraw.Draw(fr, "RGBA")
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
             import cancion

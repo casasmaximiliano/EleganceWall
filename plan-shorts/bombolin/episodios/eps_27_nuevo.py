@@ -18,7 +18,7 @@ RG = (2.6, 0.7)        # donde está el regalo al principio
 RG2 = (1.3, -0.4)      # después de caminar
 RG3 = (4.9, 1.6)       # al lado de la cama
 ALTO = 1.95
-ALTOS = {"gift27": 1.0, "gift27_ojos": 1.205, "gift27_open": 0.783}  # misma caja en los tres
+ALTOS = {"gift27": 1.0, "gift27_ojos": 1.175, "gift27_open": 0.759}  # misma caja en los tres
 
 
 def REG(at=RG, sp="gift27", brinca=(), frm=0, hasta=None, **kw):
@@ -351,7 +351,7 @@ STAGE27 = {
     12: [*_K, CAM("general"),
          *_cast(("ABU", (-2.6, -0.6)), ("TOTO", (0.8, -0.8)), ("PIPO", (2.8, -0.4)), ("LULA", (-0.9, 0.0))),
          GIRO("ABU", 0, 0, hacia="TOTO"), A("TOTO", "saltar_alto", 1),
-         OBJ("gal", "cookie", en=("mano", "ABU"), alto=0.42, pasa=[("da", "TOTO", 2, dict(en=1.0))]),
+         OBJ("gal", "cookie", en=("mano", "ABU"), alto=0.42, pasa=[("da", "TOTO", 2, dict(en=1.0)), ("come", "TOTO", 3)]) | dict(boca=-0.15),
          A("TOTO", "morder", 3), SFX("nam", 3), A("PIPO", "senalar", 4, hacia="TOTO"), A("LULA", "mirar_camara", 5),
          GIRO("ABU", 6, 6, hacia="TOTO")],
     13: [*_K, CAM("general"),

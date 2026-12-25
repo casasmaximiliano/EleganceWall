@@ -46,7 +46,7 @@ import os
 
 from PIL import Image
 
-DUR = dict(agarra=0.45, saca=0.55, guarda=0.85, suelta=0.5, da=0.6, tira=1.0, echa=0.9)
+DUR = dict(agarra=0.45, saca=0.55, guarda=0.85, suelta=0.5, da=0.6, tira=1.0, echa=0.9, come=1.7)
 RECOGER = 1.0  # lo que dura la acción «recoger» (se agacha y vuelve); el objeto sube entre 0.35 y 0.8
 CAJA_D = 1.0 / 0.9  # fondo de la caja de juguetes por unidad de alto (para ubicar la pared de adelante)
 
@@ -187,6 +187,8 @@ def expandir(stage):
             estado[it["id"]] = (arg, ("mano", arg))
         elif v in ("tira", "echa"):
             estado[it["id"]] = (None, arg)
+        elif v == "come":
+            estado[it["id"]] = (None, None)
     return out
 
 
@@ -245,6 +247,8 @@ class Vivos:
                     t0, dest, quien = te + 0.3, self._lugar(arg, op.get("sobre")), None
                 elif v == "da":
                     t0, dest, quien = te, ("mano", arg), arg
+                elif v == "come":  # va a la boca y se acaba en tres mordiscos
+                    t0, dest, quien = te, ("fin", 0, 0, 0), None
                 elif v == "echa":
                     t0, dest, quien = te + 0.1, ("fin", *arg), None
                 elif v == "tira":
@@ -441,6 +445,8 @@ class Dibujo:
         st, k = self.vv.estado(o, self.tt)
         if k is None:
             return st[1] if st[0] == "mano" else None
+        if st["v"] == "come":
+            return st["a"][1]
         if st["b"][0] == "dentro":
             return st["a"][1] if (st["a"][0] == "mano" and k < 0.35) else None
         if st["b"][0] == "mano" and k > 0.5:
@@ -595,6 +601,21 @@ class Dibujo:
             hpx = o["it"]["alto"] * ppu
             return z, None, self._f(o, u, v, z, hpx, sq=sq, sombra=True, sombra_uv=(ug, vg),
                                     fase=(vueltas * sentido) % 1.0)
+        if s["v"] == "come":
+            A, who = self.punto(s["a"], o), s["a"][1]
+            b = P.box.get(who)
+            if A is None or b is None:
+                return None
+            q = _ease(min(1.0, k / 0.25))
+            if k < 0.35:
+                kk = 1.0
+            else:  # cada mordisco le saca un pedazo
+                n = min(2, int((k - 0.35) / 0.22))
+                kk = (0.72, 0.45, 0.2)[n]
+            h = A[3] * kk
+            u = A[0] + (b[0] + o["it"].get("boca", 0.0) * b[2] - A[0]) * q
+            v = A[1] + (b[1] + 0.6 * b[3] + 0.5 * h - A[1]) * q
+            return A[2], who, self._f(o, u, v, A[2], h, rot=8 * math.sin(tt * 14) if k > 0.25 else 0, ocl=False)
         A, B = self.punto(s["a"], o), self.punto(s["b"], o)
         o["_lado"] = 360 * k if s["v"] in ("tira", "echa", "da") else 0  # da una vuelta en el aire (3d/girar.py)
         if A is None or B is None:
