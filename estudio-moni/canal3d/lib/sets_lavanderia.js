@@ -204,7 +204,7 @@ export function bolsaWDF(K, o = {}) { const g = G(K, o), p = {parent: g}, c = o.
 export function mostradorWDF(K, o = {}) { const g = G(K, o), p = {parent: g}, L = o.w ?? 3.4, D = .66, H = .9;
   K.rb(L, H, D, LAV.azul, 0, H / 2, 0, {...p, rad: .04});
   K.rb(L - .2, .46, .03, LAV.amarillo, 0, .48, D / 2 + .01, {...p, rad: .015});                              // frente .345
-  K.panel(L - .4, .36, texCartel(K, [{t: 'WASH · DRY · FOLD', col: LAV.azulOsc}], {w: 1536, h: 200, radio: 0}), 0, .48, D / 2 + .031, {...p, ei: .3});
+  K.panel(L - .4, .36, texCartel(K, [{t: 'WASH · DRY · FOLD', col: LAV.azulOsc}], {w: 1536, h: 200, radio: 0}), 0, .48, D / 2 + .031, {...p, alpha: true, ei: .3});
   K.rb(L + .08, .05, D + .1, '#fbf7ef', 0, H + .025, .02, {...p, rad: .015, r: .35});
   const top = H + .05;
   // balanza
