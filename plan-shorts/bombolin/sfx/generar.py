@@ -31,6 +31,10 @@ EFECTOS = {  # nombre: (descripción para la API, duración en s)
     # día 24 (manualidades)
     "tijera": ("Small kids safety scissors cutting paper, two quick snip snip sounds, close, clean, no music", 0.9),
     "nam": ("Cartoon munching chomp chomp, a funny little monster biting cardboard, two bites, kids animation, no music", 1.0),
+    # día 27 (el regalo que gruñe)
+    "grunido": ("Tiny cute wind-up toy dinosaur growl, short funny grrr muffled inside a cardboard box, kids cartoon, not scary, no music", 1.2),
+    "caja": ("Empty cardboard box hopping once on a wooden floor, short cute hollow cardboard thump, kids cartoon, no music", 0.6),
+    "barriga": ("Funny cartoon hungry stomach growl, gurgling tummy rumble, comic, kids animation, clean, no music", 1.3),
 }
 
 

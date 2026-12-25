@@ -108,6 +108,11 @@ for _n in ("Papá Noel", "Papá Noel resfriado"):
                     face_c=(0, 0), cara={"perfil": 70.0}, feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
                     hombro=(0.56, -0.02, 1.02), kw=dict(saluda=False), incl={"correr": 7.0},
                     amp={"caminar": (0.13, 0.1, 18), "correr": (0.2, 0.18, 28)})
+# Rugi (día 27): dinosaurio de juguete a cuerda, con los brazos abiertos
+CHAR["Rugi"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"},
+                    guest=True, hombro=(0.38, -0.04, 0.86), cara={"perfil": 55.0}, brazo_aparte=True,
+                    drop_lejos={"perfil": {"cheek"}, "tres4": {"cheek"}},
+                    amp={"caminar": (0.12, 0.11, 20), "correr": (0.2, 0.22, 34)})
 DUTY = {"caminar": 0.5, "correr": 0.375}  # fracción del ciclo con el pie apoyado
 NK = 8
 XF = {}  # matrices del último armado: giro del cuerpo y de la cara
@@ -166,6 +171,8 @@ def guest_face(sc, who):
     out = set()
     for o in geo():
         t = o.matrix_world.translation
+        if CHAR[who].get("brazo_aparte") and mov_kind(who, o):
+            continue  # manos levantadas (Rugi): no giran con la cara, si no se separan del brazo
         if base(o) in FACE_EYES | FACE_MOUTH or (t.z > 0.95 and t.y < -0.2 and base(o) not in ("head", "body")):
             out.add(o.name)
     return out

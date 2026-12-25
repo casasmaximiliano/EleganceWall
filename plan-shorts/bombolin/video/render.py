@@ -129,7 +129,7 @@ GUESTS = {  # nombre: (emoji, voz)
     "Pez": ("🐠", "GF"), "Braquiosaurio": ("🦕", "GM"), "Caracol": ("🐌", "GF"), "Canguro": ("🦘", "GM"),
     "Tricerátops": ("🦕", "GM"), "Eco": (None, "PIPO"),
     "Reno": ("🦌", "RENO"), "Mamá Reno": ("🦌", "MAMARENO"), "Búho": ("🦉", "BUHO"),
-    "Copito": ("⛄", "COPITO"), "Jengibrito": ("🍪", "JENGIBRITO"), "Papá Noel": ("🎅", "PAPANOEL"), "Papá Noel resfriado": ("🎅", "PAPANOEL"), "Koala dormido": ("🐨", "KOALA"), "Koala bostezo": ("🐨", "KOALA"),  # variantes del koala (día 11): G:Koala_dormido
+    "Copito": ("⛄", "COPITO"), "Jengibrito": ("🍪", "JENGIBRITO"), "Papá Noel": ("🎅", "PAPANOEL"), "Rugi": ("🦖", "RUGI"), "Rugi caja": ("🦖", "RUGI_CAJA"), "Papá Noel resfriado": ("🎅", "PAPANOEL"), "Koala dormido": ("🐨", "KOALA"), "Koala bostezo": ("🐨", "KOALA"),  # variantes del koala (día 11): G:Koala_dormido
 }
 EMOJI_KW = [
     ("huella de dinosaurio", "🐾"), ("pata", "🐾"),
@@ -235,6 +235,8 @@ def tts_kokoro(key, text, cache, echo=False):
         af = f"rubberband=pitch={pitch}:formant=preserved:pitchq=quality,aresample={SR}"
         if echo:
             af += ",aecho=0.8:0.7:350|700:0.45|0.25"
+        if caja:
+            af += ",highpass=f=130,lowpass=f=1300,aecho=0.8:0.6:22|41:0.4|0.25"
         af += ",silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", af, "-ac", "1", "-ar", str(SR), out], check=True)
         os.remove(raw)
@@ -277,11 +279,13 @@ def emo_v3(text):
 def tts_eleven(key, text, cache, echo=False):
     import json as _json
     cfg = _json.load(open(ELEVEN_VOICES_FILE))
+    caja = key.endswith("_CAJA")  # habla desde adentro de una caja: la misma voz, apagada (día 27)
+    key = key[:-5] if caja else key
     vid = cfg["voices"].get(key) or cfg["voices"]["GM"]
     model = cfg.get("model", "eleven_multilingual_v2")
     if model == "eleven_v3":
-        text = emo_v3(text)
-    h = hashlib.md5(f"ELEVEN|{vid}|{model}|{text}|{echo}|e1".encode()).hexdigest()
+        text = f"[playful growl] {text}" if key == "RUGI" and re.search(r"gr{2,}", text, re.I) else emo_v3(text)
+    h = hashlib.md5(f"ELEVEN|{vid}|{model}|{text}|{echo}|e1{'|caja' if caja else ''}".encode()).hexdigest()
     out = os.path.join(cache, h + ".wav")
     if not os.path.exists(out) and os.environ.get("BOMBOLIN_SOLO_CACHE"):
         # clips de redes: nunca gastar ElevenLabs; la frase sin voz guardada queda en silencio (se avisa)

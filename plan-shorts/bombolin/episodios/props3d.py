@@ -28,7 +28,7 @@ EMOJI3D = {
     "🐣": ("guest", "Pájaro"), "🐊": ("guest", "Cocodrilo"), "🦩": ("guest", "Flamenco"), "🐜": ("guest", "Hormiga"), "🐴": ("prop", "seahorse"),  # solo se usa para «caballito de mar»
     "🦥": ("guest", "Perezoso"), "🦕": ("guest", "Braquiosaurio"), "🦖": ("guest", "Tricerátops"),
     "🐢": ("guest", "Tortuga"), "🐌": ("guest", "Caracol"), "🦇": ("guest", "Murciélago"), "🐟": ("guest", "Pez"),
-    "🐠": ("guest", "Pez"), "🐨": ("guest", "Koala"), "🦫": ("guest", "Castor"), "🦎": ("guest", "Camaleón"),
+    "🐠": ("guest", "Pez"), "🐨": ("guest", "Koala"), "🦫": ("guest", "Castor"), "🦎": ("guest", "Camaleón"), "🐲": ("guest", "Rugi"),
     "🐝": ("guest", "Abeja"), "🦋": ("guest", "Mariposa"),
     # objetos4.py (todo lo demás que salía como emoji)
     "🐾": ("prop", "paws"), "💨": ("prop", "wind"), "🎈": ("prop", "balloon"), "🪶": ("prop", "feather"),

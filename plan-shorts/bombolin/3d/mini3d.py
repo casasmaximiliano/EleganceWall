@@ -247,7 +247,28 @@ def lula_noel():
     return sc
 
 
-ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel")}
+def regalo_monstruo():
+    """Día 27: en el cuarto, Bombolín se asusta: el regalo violeta gigante se abre solo y adentro hay dos ojos."""
+    import objetos27 as O27
+    sc = escenario("cuarto_navidad")
+    sc.view_settings.exposure = -0.12
+    reg, _ = grupo(lambda: O27._regalo27("ojos"))
+    poner(reg, (1.35, -0.1, 0.03), giro=-14, inclina=(0, 6), k=1.12)
+
+    def asustado():
+        M.EMO = "sorpresa"
+        M.bombolin(True, False)
+        M.EMO = None
+    pipo, po = grupo(asustado)
+    poner(pipo, (-1.6, -0.9, 0.03), giro=26, inclina=(-6, -9), k=1.12)
+    brazo(po, 1, (0.62, -0.3, 0.98), (0, 50, 0), 0.32)
+    brazo(po, -1, (-0.62, -0.3, 0.98), (0, -50, 0), 0.32)
+    luces((0, -0.6, 1.2), 0.55)
+    camara((-0.5, -6.2, 1.95), (0.12, 0.4, 1.46), lente=30, ladeo=3, foco=(0, -0.4, 1.2), f=4)
+    return sc
+
+
+ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel", "regalo_monstruo")}
 
 if __name__ == "__main__":
     sc = ESCENAS[ESC]()

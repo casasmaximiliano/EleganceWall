@@ -356,3 +356,19 @@ EPS_C.append(dict(
     sum_en="Achoo! Santa is sick right before Christmas Eve and the sleigh is stuck in the snow. Who will save Christmas?",
     thumb=dict(em="🤧", t1_es="¡ACHÍS!", t1_en="ACHOO!", t2_es="¿QUIÉN AYUDA?", t2_en="WHO HELPS?", chars=["PIPO", "TOTO"]),
     shorts=[], s=S26))
+
+from eps_27_nuevo import S27  # noqa: E402
+
+EPS_C.append(dict(
+    n=27, slug="monstruo-en-el-regalo", tes="¡Hay un monstruo en el regalo!",
+    ten="There's a Monster in the Gift!",
+    sticker="🐲", ces="¿Quién hace grrr?", cen="Who says grrr?",
+    les="si algo me asusta, respiro, doy un pasito y lo miro con un amigo",
+    len="when something scares me, I breathe, take one little step and look at it with a friend",
+    dato_es="Muchos dinosaurios tenían plumas, como los pájaros. ¡Qué cosquillas!",
+    dato_en="Many dinosaurs had feathers, just like birds. How ticklish!",
+    fuente="",
+    sum_es="Queda un regalo gigante sin abrir. ¡Se mueve solo y hace grrr! ¿Hay un monstruo adentro? Bombolín, Toto, Lula y Zumbi respiran, dan un pasito… y descubren la sorpresa.",
+    sum_en="One giant gift is still unopened. It moves and goes grrr! Is there a monster inside?",
+    thumb=dict(em="🎁", t1_es="¡GRRR!", t1_en="GRRR!", t2_es="¿QUIÉN ES?", t2_en="WHO IS IT?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S27))

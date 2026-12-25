@@ -1918,6 +1918,148 @@ ESCENAS_ACHIS = {
 }
 
 
+# ---- día 27: «¡Grrr, grrr! ¿Quién será?» (canciones/grr, chachachá de 118 bpm; al puente se le cortó un compás con
+# sílabas raras). El regalo violeta (gift27) nunca se abre: la sorpresa es del final del capítulo.
+def _cu27(vista="general", **kw):
+    return [dict(mode="mundo", tema="cuarto_navidad"), dict(_cam(vista), fija=True, **kw)]
+
+
+def _reg27(x=1.7, y=0.8, alto=1.5, saltos=0):
+    """saltos: cuántas veces brinca el regalo durante el renglón (solo cuando gruñe)."""
+    return dict(sp="gift27", em="•", mode="ground", at=(x, y), alto=alto, frm=0, mostrar=True,
+                **(dict(brinca=[(0, saltos)]) if saltos else {}))
+
+
+_QUIETOS = dict(mode="quietos")  # sin baile: todos congelados en su pose
+
+
+def _coro_grr(k=0, final=False):
+    w = lambda who, to: dict(mode="walk", who=who, to=to, frm=0)  # noqa: E731
+    otro, lado = (("TOTO", -1.4), ("ZUMBI", -1.5), ("LULA", -1.5), ("TOTO", -1.4))[k]
+    todos = "PIPO TOTO LULA:happy ZUMBI ABU"
+    tpos = dict(PIPO=(-0.7, -0.6), TOTO=(-2.2, -0.2), LULA=(3.7, 0.3), ZUMBI=(-3.7, 0.4), ABU=(4.9, 1.0))
+    return [
+        # «¡Grrr, grrr, grrr! ¿Quién será?»
+        ("room", f"PIPO {otro}", [*_cu27(), _reg27(1.8, 0.4, saltos=3), *_pos(PIPO=(0.0, -0.8), **{otro: (lado - 0.2, -0.4)}),
+                                  _ac("PIPO", "mirar_camara"), _ac("PIPO", "brazos_arriba"),
+                                  _ac(otro, "saltitos")]),
+        # «¿Será grande? ¡Ja, ja, ja!»
+        ("room", "TOTO LULA:happy", [*_cu27(), _reg27(0.0, 0.6), *_pos(TOTO=(-1.6, -0.6), LULA=(1.7, -0.4)),
+                                     _ac("TOTO", "mirar_camara"), _ac("TOTO", "saltar_alto"), _ac("LULA", "girar")]
+         if k % 2 == 0 else
+         [*_cu27(), _reg27(0.0, 0.6), *_pos(TOTO=(1.8, -0.6), LULA=(-1.6, -0.4)),
+          _ac("TOTO", "mirar_camara"), _ac("TOTO", "girar"), _ac("LULA", "saltar_alto")]),
+        # «Un pasito, dos y tres:» (caminan de verdad hacia el regalo)
+        ("room", "PIPO TOTO ZUMBI", [*_cu27("izq" if k % 2 else "general"),
+                                     *([_reg27(-1.0, 1.8), *_pos(PIPO=(-4.2, 1.0), TOTO=(-5.6, 0.6), ZUMBI=(-6.6, 1.6)),
+                                        w("PIPO", (-2.6, 1.0)), w("TOTO", (-4.0, 0.6)), w("ZUMBI", (-5.2, 1.6))]
+                                       if k % 2 else
+                                       [_reg27(2.4, 0.9), *_pos(PIPO=(-0.9, 0.0), TOTO=(-2.4, -0.2), ZUMBI=(-3.6, 0.4)),
+                                        w("PIPO", (0.7, 0.0)), w("TOTO", (-0.8, -0.2)), w("ZUMBI", (-2.1, 0.4))])]),
+        # «¡grrr! ¡Lo miro otra vez!»
+        ("room", todos, [*_cu27(), _reg27(1.5, 1.4, saltos=2), *_pos(**tpos), _ac("PIPO", "senalar", hacia="gift27"),
+                         *[_ac(q, a) for q, a in ((("TOTO", "saltar_alto"), ("LULA", "brazos_arriba"),
+                                                   ("ZUMBI", "girar"), ("ABU", "saltitos")) if not final else
+                                                  (("TOTO", "saltitos"), ("LULA", "saltar_alto"),
+                                                   ("ZUMBI", "saltar_alto"), ("ABU", "brazos_arriba")))],
+                         *([dict(mode="sparkle", who="PIPO")] if final else [])]),
+    ]
+
+
+def _golpes27(reg):
+    from trabajos import TRABAJO
+    return TRABAJO("PIPO", "pegar", reg, 0, 0, fx=None, sin_herramienta=True)
+
+
+def _verso1_grr():
+    return [
+        # «Suena, suena: ¡tac, tac, tac!» (la oreja cerca de la caja)
+        ("room", "PIPO ZUMBI", [*_cu27(), _reg27(0.8, 0.4), *_pos(PIPO=(-0.7, -0.1), ZUMBI=(2.5, -0.2)),
+                                _ac("PIPO", "agacharse"), dict(mode="cara", who="PIPO", emo="sorpresa", frm=0, hasta=0),
+                                _ac("ZUMBI", "senalar", hacia="gift27")]),
+        # «y mis pies hacen ¡clac, clac!»
+        ("room", "TOTO ABU", [*_cu27(), *_pos(TOTO=(-0.7, -0.8), ABU=(1.2, -0.5)), _ac("TOTO", "mirar_camara"),
+                              _ac("TOTO", "saltitos"), _ac("ABU", "saltitos")]),
+        # «Tomo aire: ¡fuuu, fuuu, fuuu!»
+        ("room", "PIPO", [*_cu27("der"), *_pos(PIPO=(3.8, 0.8)), _ac("PIPO", "mirar_camara"), _ac("PIPO", "estirarse"),
+                          dict(mode="cara", who="PIPO", emo="sorpresa", frm=0, hasta=0),
+                          dict(mode="rafaga", who="PIPO", frm=0, lado=1, chico=False)]),
+        # «¡Yo me animo! ¿Y también tú?»
+        ("room", "PIPO LULA:happy TOTO", [*_cu27(), *_pos(PIPO=(0.0, -0.8), LULA=(1.6, -0.4), TOTO=(-1.6, -0.4)),
+                                          _ac("PIPO", "mirar_camara"), _ac("PIPO", "senalar", hacia="frente", palabra=3),
+                                          _ac("LULA", "saltar_alto"), _ac("TOTO", "brazos_arriba")]),
+    ]
+
+
+def _verso2_grr():
+    w = lambda who, to: dict(mode="walk", who=who, to=to, frm=0)  # noqa: E731
+    est = dict(PIPO=(0.0, -0.8), TOTO=(-1.7, -0.4), LULA=(1.7, -0.3))
+    return [
+        # «¡Shhh, shhh, shhh! De puntitas,»
+        ("room", "PIPO TOTO", [*_cu27(), _reg27(2.6, 1.2), *_pos(PIPO=(-0.9, -0.4), TOTO=(-2.5, -0.2)),
+                               w("PIPO", (0.8, -0.4)), w("TOTO", (-0.8, -0.2)), _ac("PIPO", "estirarse"),
+                               _ac("TOTO", "agacharse")]),
+        # «mis patitas calladitas.»
+        ("room", "ABU ZUMBI", [*_cu27(), *_pos(ABU=(-0.9, -2.0), ZUMBI=(-2.4, -1.6)), w("ABU", (0.7, -2.0)),
+                               w("ZUMBI", (-1.0, -1.6)), _ac("ABU", "agacharse")]),
+        # «¡Quietos, quietos! ¡No me ves!»
+        ("room", "PIPO TOTO LULA:shy", [*_cu27(), _QUIETOS, *_pos(**est), _ac("PIPO", "mirar_camara"),
+                                        _ac("PIPO", "brazos_arriba"),
+                                        dict(mode="cara", who="TOTO", emo="sorpresa", frm=0, hasta=0),
+                                        _ac("TOTO", "mirar_camara"), _ac("LULA", "esconderse")]),
+        # «¡Y ahora salto con los pies!»
+        ("room", "PIPO TOTO LULA:happy", [*_cu27(), *_pos(**est), _ac("PIPO", "mirar_camara"),
+                                          *[_ac(q, "saltar_alto", palabra=2) for q in ("PIPO", "TOTO", "LULA")]]),
+    ]
+
+
+def _verso3_grr():
+    w = lambda who, to: dict(mode="walk", who=who, to=to, frm=0)  # noqa: E731
+    r = _reg27(1.0, 0.4)
+    return [
+        # «Dame, dame tu manito,»
+        ("room", "PIPO ABU", [*_cu27(), *_pos(PIPO=(-0.7, -0.6), ABU=(0.9, -0.6)), _ac("PIPO", "senalar", hacia="ABU"),
+                              _ac("ABU", "senalar", hacia="PIPO")]),
+        # «vamos juntos, despacito.»
+        ("room", "PIPO ABU", [*_cu27("der"), _reg27(5.3, -1.3), *_pos(PIPO=(1.6, -0.5), ABU=(0.0, -0.5)),
+                              w("PIPO", (3.4, -0.5)), w("ABU", (1.8, -0.5))]),
+        # «Toco, toco: ¡toc, toc, toc!»
+        ("room", "PIPO TOTO", [*_cu27(), r, *_pos(PIPO=(-0.5, -0.2), TOTO=(-2.2, -0.4)), *_golpes27(r),
+                               _ac("TOTO", "saltitos")]),
+        # «¡Y mi miedo ya voló!»
+        ("room", "PIPO ZUMBI LULA:happy", [*_cu27(), *_pos(PIPO=(0.0, -0.8), ZUMBI=(-1.6, -0.4), LULA=(1.7, -0.4)),
+                                           _ac("PIPO", "mirar_camara"), _ac("PIPO", "brazos_arriba"),
+                                           _ac("ZUMBI", "girar"), _ac("LULA", "saltar_alto"),
+                                           dict(mode="sparkle", who="PIPO")]),
+    ]
+
+
+def _puente_grr():
+    coc = [dict(mode="mundo", tema="cocina_navidad"), _cam("general")]
+    return [
+        # «¿Quién hace grrr? ¡Un león!» (Bombolín hace de león: garras arriba y boca abierta)
+        ("room", "PIPO ZUMBI", [*coc, *_pos(PIPO=(0.0, -0.9), ZUMBI=(1.6, -0.5)), _ac("PIPO", "mirar_camara"),
+                                _ac("PIPO", "brazos_arriba"), dict(mode="cara", who="PIPO", emo="sorpresa", frm=0, hasta=0),
+                                _ac("ZUMBI", "temblar", palabra=3)]),
+        # «¿Y quién más? ¡Mi barrigón!» (Toto no tiene brazos: menea la panza y Bombolín se la señala)
+        ("room", "TOTO PIPO", [*coc, *_pos(TOTO=(-0.6, -0.5), PIPO=(1.0, -0.4)), _ac("TOTO", "mirar_camara"),
+                               _ac("TOTO", "balancearse"), _ac("PIPO", "senalar", hacia="TOTO")]),
+        # «¿Tienes miedo? ¡No, no, no!»
+        ("room", "LULA:happy PIPO TOTO", [*_cu27(), *_pos(LULA=(0.0, -0.7), PIPO=(1.7, -0.4), TOTO=(-1.7, -0.4)),
+                                          _ac("LULA", "mirar_camara"),
+                                          *[_ac(q, "balancearse") for q in ("LULA", "PIPO", "TOTO")]]),
+        # «¡Lo miro yo!»
+        ("room", "PIPO", [*_cu27(), _reg27(1.2, 0.2), *_pos(PIPO=(-0.6, -0.8)), _ac("PIPO", "mirar_camara"),
+                          _ac("PIPO", "saltar_alto")]),
+    ]
+
+
+ESCENAS_GRR = {
+    "Chorus": _coro_grr(0), "Chorus 2": _coro_grr(1), "Chorus 3": _coro_grr(2), "Final Chorus": _coro_grr(3, True),
+    "Verse 1": _verso1_grr(), "Verse 2": _verso2_grr(), "Verse 3": _verso3_grr(), "Bridge": _puente_grr(),
+}
+
+
 # ---- 24/12: «¡Navidad, Navidad!» (canciones/navidad, marcha navideña 120 bpm, acumulativa de instrumentos) en la
 # plaza del pueblo: Lula toca la campana, Toto el tambor y Bombolín la trompeta; al final, Papá Noel y la banda entera.
 _NN = "G:Papá Noel"
@@ -2068,6 +2210,9 @@ SONGS = {
     # día 25: mariachi navideño (eco con gestos, fuerte y bajito); el archivo tiene 4 s de intro instrumental
     # día 26: ska navideño; el puente salió sin voz y se cortó (cancion_original.mp3)
     "achis": dict(escenas=ESCENAS_ACHIS, bpm=120, titulo="¡ACHÍS, ACHÍS!", nombre="¡Achís, achís!", rotar=False),
+    # día 27: chachachá; adivinanza con gestos; al puente se le cortó un compás (cancion_original.mp3)
+    "grr": dict(escenas=ESCENAS_GRR, bpm=118, titulo="¡GRRR, GRRR! ¿QUIÉN SERÁ?", nombre="¡Grrr, grrr! ¿Quién será?",
+                rotar=False),
     "noel": dict(escenas=ESCENAS_NOEL, bpm=120, titulo="¡JO, JO, JO! ¿QUIÉN LLEGÓ?", nombre="¡Jo, jo, jo! ¿Quién llegó?",
                  rotar=False),
     "regalos": dict(escenas=ESCENAS_REGALOS, bpm=104, titulo="¡UNO PARA TI, UNO PARA MÍ!", nombre="¡Uno para ti, uno para mí!",
@@ -2184,6 +2329,9 @@ def _escena(th, cast, stage, bpm):
     vert = next((it for it in stage if it["mode"] == "vertical"), None)
     if vert:  # elenco reducido para el short vertical (lo usa para_vertical)
         sg["vert_elenco"] = list(vert["elenco"])
+    if any(it["mode"] == "quietos" for it in stage):  # congelados: nadie baila en esta escena
+        sg["dance"] = 0
+        stage = [it for it in stage if it["mode"] != "quietos"]
     sg["stage"] = [it for it in stage if it["mode"] not in ("race", "vertical") + MUNDO_MODES
                    and not it.get("solo25d" if en_mundo else "solo3d")]
     if en_mundo:

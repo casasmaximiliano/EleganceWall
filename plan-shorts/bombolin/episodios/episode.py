@@ -273,7 +273,7 @@ def prop_img(name, h=None, w=None):
         im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
         im.putalpha(a)
         im = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox())
-        base = outline(im, px=5)
+        base = im if name.startswith("glitter") else outline(im, px=5)
         _PROPS[(name, None, None)] = base
     if (h or w) and re.search(r"_g\d\d$", name) and not name.endswith("_g00"):
         # objeto en 360: todos los lados a la misma escala que el de frente (que no crezca ni se achique al girar)
@@ -340,7 +340,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -663,7 +663,14 @@ def background2d(theme, W, H, seed):
         d.rounded_rectangle([wx, 0.12 * H, wx + 0.18 * W, 0.12 * H + 0.30 * H], 20, fill=(170, 220, 255),
                             outline=(255, 255, 255), width=12)
         d.line([wx + 0.09 * W, 0.12 * H, wx + 0.09 * W, 0.42 * H], fill=(255, 255, 255), width=8)
-        d.rounded_rectangle([0.08 * W, 0.18 * H, 0.22 * W, 0.40 * H], 14, fill=(255, 200, 120), outline=(200, 140, 90), width=8)
+        d.rounded_rectangle([0.08 * W, 0.18 * H, 0.22 * W, 0.40 * H], 14, fill=(170, 222, 255), outline=(200, 140, 90), width=8)
+        # el cuadro tiene un dibujo (antes era un rectángulo vacío): sol y colinas
+        cu = Image.new("RGBA", (int(0.14 * W) - 16, int(0.22 * H) - 16), (0, 0, 0, 0))
+        dc, cw_, ch_ = ImageDraw.Draw(cu), int(0.14 * W) - 16, int(0.22 * H) - 16
+        dc.ellipse([0.64 * cw_, 0.12 * ch_, 0.64 * cw_ + 0.3 * ch_, 0.42 * ch_], fill=(255, 205, 50, 255))
+        dc.ellipse([-0.35 * cw_, 0.62 * ch_, 0.75 * cw_, 1.7 * ch_], fill=(120, 205, 90, 255))
+        dc.ellipse([0.35 * cw_, 0.72 * ch_, 1.4 * cw_, 1.8 * ch_], fill=(90, 180, 80, 255))
+        d._image.paste(cu, (int(0.08 * W) + 8, int(0.18 * H) + 8), cu)
     if theme == "board":
         bx0, by0, bx1, by1 = (0.25 * W, 0.06 * H, 0.75 * W, 0.50 * H) if W > H else (0.06 * W, 0.20 * H, 0.94 * W, 0.52 * H)
         d.rounded_rectangle([bx0 - 18, by0 - 18, bx1 + 18, by1 + 18], 30, fill=(150, 100, 60))
@@ -2511,6 +2518,7 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
+        salto, incl, apl, (fx, fy) = self._brinco(it, tt, fx, fy)
         zb = self.mcur["esc"].terreno(fx, fy) + it.get("_zb", 0.0)
         u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
@@ -2540,7 +2548,7 @@ class Painter:
                 self._put(layer, pf, (int(u - pf.width / 2), int(v - e.height * 0.5 - pf.height / 2)), float(z) - 0.05,
                           eps=eps)
             return
-        if has_prop(it) and not it.get("plano"):  # render dentro del escenario (escena3d.py), si ya está hecho
+        if has_prop(it) and not it.get("plano") and not (it.get("brinca") or it.get("desliza")):  # render dentro del escenario (escena3d.py), si ya está hecho
             dd = E3.dibujables(self, V, ox, it["sp"], fx, fy, zb, hw, it.get("giro", 0.0))
             if dd:
                 for _, fn in dd:
@@ -2553,9 +2561,48 @@ class Painter:
         # el piso que está delante de su base (la alfombra) no lo tapa: margen = lo que mide su base en el mundo
         # (antes la alfombra le cortaba la base en línea recta y parecía hundido)
         eps = MW.EPS_OCL + 0.6 * e.width / max(1e-6, V.ppu(z, W, H))
-        shd = soft_shadow(int(e.width * 0.50), 0.6)
+        if it.get("plano"):  # dibujado sobre el piso (caminito de brillitos): sin sombra y centrado en su lugar
+            self._put(layer, e, (int(u - e.width / 2), int(v - e.height / 2)), float(z), eps=eps)
+            return
+        shd = soft_shadow(max(8, int(e.width * (0.50 - 0.14 * min(1.0, salto)))), 0.6)
         self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
-        self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z), eps=eps)
+        base = e.height * 0.92
+        if abs(apl) > 0.002:
+            e = e.resize((max(1, round(e.width * (1 + 0.7 * apl))), max(1, round(e.height * (1 - apl)))), Image.LANCZOS)
+            base = e.height * 0.92
+        if abs(incl) > 0.05:
+            h0 = e.height
+            e = e.rotate(incl, resample=Image.BICUBIC, expand=True)
+            base += (e.height - h0) / 2
+        self._put(layer, e, (int(u - e.width / 2), int(v - base - salto * 0.16 * sz)), float(z), eps=eps)
+
+    def _brinco(self, it, tt, fx, fy):
+        """Objeto del piso que salta solo (brinca=[(frase, saltos)]) y camina a los saltitos (desliza=[(frase, (x, y))]):
+        (altura del salto 0..1, inclinación en grados, aplastamiento, lugar en el piso)."""
+        salto = incl = apl = 0.0
+        if not (it.get("brinca") or it.get("desliza")):
+            return salto, incl, apl, (fx, fy)
+        evs = self._evs_de(self._si)
+        for k, a in it.get("desliza", []):
+            if k < len(evs):
+                q = min(1.0, max(0.0, (tt - evs[k]["t"]) / max(0.8, evs[k]["dur"])))
+                q = q * q * (3 - 2 * q)
+                fx, fy = fx + (a[0] - fx) * q, fy + (a[1] - fy) * q
+        for k, n in it.get("brinca", []):
+            if k >= len(evs):
+                continue
+            d = min(0.42, max(0.3, evs[k]["dur"] / n))
+            x = (tt - evs[k]["t"]) / d
+            if 0 <= x < n:
+                f, lado = x % 1.0, 1 if int(x) % 2 == 0 else -1
+                salto = math.sin(math.pi * f) ** 0.8
+                incl = 5.0 * lado * math.sin(math.pi * f)
+                apl = 0.07 * (max(0.0, 1 - f / 0.18) + max(0.0, (f - 0.82) / 0.18)) - 0.03 * salto
+                if x < 0.18:
+                    apl *= x / 0.18
+            elif 0 <= x - n < 0.5:
+                apl = 0.07 * (1 - (x - n) / 0.5)
+        return salto, incl, apl, (fx, fy)
 
     PEGADOS = ("on", "front")  # (lo que vuela alrededor va al final: tiene que conocer todas las caras)
 
@@ -2916,6 +2963,21 @@ class Painter:
             elif m == "rain":  # gotas que caen en diagonal
                 d = ImageDraw.Draw(layer, "RGBA")
                 n = it.get("n", 60)
+                if it.get("confeti"):  # papelitos de colores que caen girando, una sola vez (día 27)
+                    evs = self._evs_de(getattr(self, "_si", -1))
+                    t0 = evs[it.get("frm", 0)]["t"] if it.get("frm", 0) < len(evs) else 0.0
+                    for k in range(n):
+                        s_ = tt - t0 - 0.9 * ((k * 0.377) % 1.0)
+                        y = -0.05 * H + (0.24 + 0.05 * (k % 3)) * H * s_
+                        if s_ < 0 or y > 1.05 * H:
+                            continue
+                        x = W * ((k * 0.618) % 1.0) + 0.02 * W * math.sin(2.2 * s_ + k)
+                        a_, l_, g_ = 1.7 * s_ + k, 0.012 * H, 0.0075 * H * abs(math.cos(3.1 * s_ + 0.7 * k)) + 0.0015 * H
+                        ca, sa = math.cos(a_), math.sin(a_)
+                        d.polygon([(x + u_ * l_ * ca - v_ * g_ * sa, y + u_ * l_ * sa + v_ * g_ * ca)
+                                   for u_, v_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+                                  fill=[(255, 80, 120), (255, 205, 40), (70, 200, 255), (110, 220, 110), (180, 110, 255)][k % 5] + (255,))
+                    continue
                 for k in range(n):
                     x = (W * ((k * 0.618) % 1.0) + tt * 0.05 * W) % (W + 40) - 20
                     y = (H * ((k * 0.377) % 1.0) + tt * 0.9 * H * (1 + (k % 3) * 0.2)) % H

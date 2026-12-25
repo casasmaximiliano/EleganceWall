@@ -1880,6 +1880,67 @@ def papa_noel(o, saluda=True):
     return sc
 
 
+RUGI_AZUL, RUGI_MANO, RUGI_IRIS = (24, 96, 165), (40, 170, 190), (215, 120, 25)
+
+
+def _rugi_geo(o, abrazo=True):
+    """Geometría de Rugi (día 27), sin escena ni cámara: dinosaurio de juguete a cuerda. o = 1 boca abierta.
+    Pies en z = 0, mira a -Y, 1,95 de alto. Los objetos.py del regalo usan sus mismos colores (RUGI_*)."""
+    B = mat("rugi", RUGI_AZUL, 0.55)
+    T = mat("rugimano", RUGI_MANO, 0.5)
+    Y = mat("rugipanza", (255, 212, 70), 0.6)
+    Or = mat("rugicresta", (255, 135, 40), 0.55)
+    Go = mat("rugillave", (250, 188, 45), 0.35)
+    St = mat("rugihilo", (205, 140, 30), 0.7)
+    sphere((0, 0, 0.62), (0.46, 0.43, 0.5), B, name="body")
+    sphere((0, -0.24, 0.6), (0.33, 0.235, 0.39), Y, name="belly")
+    for k in range(4):  # costura de juguete en el medio de la panza
+        z = 0.4 + k * 0.12
+        s_ = sphere((0, surf_y((0, -0.24, 0.6), (0.33, 0.235, 0.39), 0, z) - 0.002, z), (0.035, 0.012, 0.012), St, name="hilo")
+        s_.rotation_euler = (0, 0, 0)
+    hc, hr = (0, -0.02, 1.4), (0.55, 0.5, 0.47)
+    sphere(hc, hr, B, name="head")
+    sphere((0, -0.32, 1.26), (0.37, 0.28, 0.23), B, name="snout")
+    for s in (-1, 1):
+        sphere((s * 0.1, -0.575, 1.36), (0.024, 0.015, 0.02), mat("rugihoyo", (14, 52, 100), 0.6), name="nostril")
+        eye(s * 0.23, -0.37, 1.52, 0.165, RUGI_IRIS, False, B)
+        sphere((s * 0.31, -0.5, 1.29), (0.075, 0.035, 0.05), mat("rugicachete", (255, 140, 130), 0.6), name="cheek")
+        # tornillo de juguete a cada lado de la cabeza
+        c = cyl((s * 0.54, 0.04, 1.36), 0.075, 0.05, Go, rot=(0, math.radians(90), 0), name="screw")
+        c = sphere((s * 0.568, 0.04, 1.36), (0.008, 0.055, 0.014), St, seg=16, name="screw")
+        # brazos cortitos abiertos, como para abrazar
+        mano = (s * 0.67, -0.32, 0.98) if abrazo else (s * 0.56, -0.24, 0.62)
+        chain(bez((s * 0.36, -0.04, 0.86), (s * 0.58, -0.12, 0.84), mano), lambda u: 0.115 - 0.015 * u, B, name="arm")
+        sphere(mano, (0.125, 0.115, 0.125), T, name="arm")
+        for a in (-38, 0, 38):
+            q = math.radians(a + (35 if abrazo else -60))
+            sphere((mano[0] + s * 0.11 * math.cos(q), mano[1] - 0.04, mano[2] + 0.11 * math.sin(q)), (0.052, 0.05, 0.052), T,
+                   name="arm")
+        sphere((s * 0.23, -0.12, 0.11), (0.19, 0.26, 0.12), T, name="foot")
+        for k in (-1, 0, 1):
+            sphere((s * 0.23 + k * 0.1, -0.33 + abs(k) * 0.03, 0.075), (0.05, 0.05, 0.05), Y, name="foot")
+    mouth(0, -0.585, 1.215, 0.27, o, tooth=bool(o))
+    # crestas redonditas: por la cabeza y la espalda hasta la cola
+    for y, z, r_ in ((-0.2, 1.87, 0.115), (0.05, 1.89, 0.15), (0.3, 1.77, 0.14), (0.47, 1.52, 0.125), (0.29, 1.02, 0.11)):
+        sphere((0, y, z), (r_ * 0.62, r_, r_), Or, name="crest")
+    chain(bez((0, 0.3, 0.36), (0, 0.7, 0.2), (0, 0.98, 0.42)), lambda u: 0.19 - 0.12 * u, B, name="tail")
+    for y, z in ((0.58, 0.41), (0.8, 0.42)):
+        sphere((0, y, z), (0.045, 0.07, 0.07), Or, name="crest")
+    # llave a cuerda: grande, para que asome por el costado también de frente
+    cyl((0, 0.55, 0.62), 0.05, 0.36, Go, rot=(math.radians(90), 0, 0), name="key")
+    sphere((0, 0.74, 0.62), (0.09, 0.07, 0.09), Go, name="key")
+    for s in (-1, 1):
+        torus((s * 0.26, 0.76, 0.62), 0.155, 0.08, Go, rot=(math.radians(90), 0, 0), name="key")
+
+
+def rugi(o, abrazo=True):
+    """Rugi (día 27): dinosaurio de juguete a cuerda que gruñe porque quiere dar «¡GRRR… andes abrazos!»."""
+    sc = setup()
+    _rugi_geo(o, abrazo)
+    frame(sc)
+    return sc
+
+
 ANIMALS = {
     "Guepardo": guepardo, "Canguro": canguro, "Mariquita": mariquita, "Pájaro": pajaro, "Gallina": gallina,
     "Cerdito": cerdito, "Elefante": elefante, "Pingüino": pinguino, "Perrito": perrito, "Gato": gato,
@@ -1894,6 +1955,7 @@ ANIMALS = {
     "Jengibrito": jengibrito, "Papá Noel": papa_noel, "Papá Noel resfriado": papa_noel_resfriado,
     "Papá Noel dormido": lambda o: papa_noel_resfriado(o, cerrados=True),
     "Papá Noel achis": lambda o: papa_noel_resfriado(o, cerrados=True, achis=True),
+    "Rugi": rugi,
     "Papá Noel codo": lambda o: papa_noel_resfriado(o, cerrados=True, codo=True),
 }
 
