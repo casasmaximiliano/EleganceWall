@@ -1,0 +1,1933 @@
+{
+ "secciones": {
+  "4": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e3b_inunda",
+    "p": {
+     "v": "tu"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 3,
+      "icon": "repair",
+      "sub": {
+       "en": "HIDDEN COST #1",
+       "es": "COSTO OCULTO #1"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "5": {
+   "musica": "tema_tension",
+   "musica_gan": -3,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e3b_robo",
+    "p": {
+     "v": "cerca"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 4,
+      "icon": "key",
+      "sub": {
+       "en": "HIDDEN COST #2",
+       "es": "COSTO OCULTO #2"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "6": {
+   "musica": "tema_invierno",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e3b_noche",
+    "p": {
+     "v": "tambores"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 5,
+      "icon": "scale",
+      "sub": {
+       "en": "THE MATH",
+       "es": "LA CUENTA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s04_l00": {
+   "toma": [
+    {
+     "k": "e3b_inunda",
+     "p": {
+      "v": "charco"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_moneda",
+     "en": 0.5082
+    },
+    {
+     "k": "e3b_rotas",
+     "p": {
+      "v": "cuatro"
+     },
+     "en": 0.8856
+    }
+   ],
+   "sub": {
+    "en": "April: #17 floods. #9 dies. Then four more.",
+    "es": "Abril: la 17 inunda. La 9 muere. Después, cuatro más."
+   },
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": 2.72,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "revela": [
+      {
+       "n": 1,
+       "icon": "repair",
+       "linea": "s04_l00",
+       "en": 0.2837,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "caja": [
+    {
+     "v": 32528,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "stinger_costo",
+     "en": 0.2837,
+     "mas": 0.0,
+     "gan": -4
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.2837,
+     "mas": 0.1,
+     "gan": -10
+    },
+    {
+     "s": "monedas",
+     "en": 0.6449,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.904,
+     "mas": 0.2,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.904,
+     "mas": 0.5,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s04_l01": {
+   "toma": [
+    {
+     "k": "e3b_vida",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Frank's washers: 14 years old",
+    "es": "Los lavarropas de Frank: 14 años"
+   },
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.05,
+     "hasta": "fin",
+     "bottom": 170,
+     "text": {
+      "en": "Commercial washer lifespan: ~10–15 years · trycents.com, lowes.com",
+      "es": "Vida útil de un lavarropas comercial: ~10–15 años · trycents.com, lowes.com"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2993,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8909,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s04_l02": {
+   "toma": [
+    {
+     "k": "e3b_tecnico",
+     "p": {
+      "v": "piso"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_visitas",
+     "en": 0.2426
+    },
+    {
+     "k": "e3b_tecnico",
+     "p": {
+      "v": "visita"
+     },
+     "en": 0.5902
+    }
+   ],
+   "sub": {
+    "en": "21 visits × $185, plus parts",
+    "es": "21 visitas × $185, más repuestos"
+   },
+   "sub_en": 0.2593,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2593,
+     "mas": 0.1,
+     "hasta": 1.83,
+     "at": {
+      "x": 1500,
+      "y": 260
+     },
+     "dx": 90,
+     "dy": -90,
+     "icon": "repair",
+     "text": "21",
+     "unit": {
+      "en": "visits",
+      "es": "visitas"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.6211,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 330,
+      "y": 790
+     },
+     "dx": -20,
+     "dy": -290,
+     "icon": "repair",
+     "value": -185
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.2149,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.8
+    },
+    {
+     "s": "impresora",
+     "en": 0.6069,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s04_l03": {
+   "toma": [
+    {
+     "k": "e3b_facturas",
+     "en": 0
+    },
+    {
+     "k": "e3b_libro",
+     "p": {
+      "v": "tres"
+     },
+     "en": 0.5095
+    }
+   ],
+   "sub": {
+    "en": "Technician + parts: −$8,385",
+    "es": "Técnico + repuestos: −$8,385"
+   },
+   "sub_en": 0.0,
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e3b_tec",
+     "en": 0,
+     "hasta": 2.34,
+     "icon": "repair",
+     "no": "0630",
+     "max": 2,
+     "width": 560,
+     "title": {
+      "en": "Technician",
+      "es": "Técnico"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1500,
+       "y": 130,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_tec",
+     "icon": "repair",
+     "label": {
+      "en": "21 visits + parts",
+      "es": "21 visitas + repuestos"
+     },
+     "amount": -8385,
+     "en": 0.0,
+     "mas": 0.05
+    },
+    {
+     "c": "callout",
+     "en": 0.6657,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1425,
+      "y": 500
+     },
+     "dx": 50,
+     "dy": -210,
+     "icon": "receipt",
+     "value": 3000,
+     "sign": false,
+     "unit": {
+      "en": "/year",
+      "es": "/año"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.0,
+     "mas": 0.5,
+     "gan": -13
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5295,
+     "mas": -0.1,
+     "gan": -14
+    }
+   ]
+  },
+  "s04_l04": {
+   "toma": [
+    {
+     "k": "e3b_llamada",
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.5
+  },
+  "s04_l05": {
+   "toma": [
+    {
+     "k": "e3b_frank",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_frank",
+     "p": {
+      "v": "domingo"
+     },
+     "en": 0.4364
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "FRANK",
+     "sub": {
+      "en": "the previous owner",
+      "es": "el dueño anterior"
+     },
+     "icon": "house",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.56
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0.4612,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s04_l06": {
+   "toma": [
+    {
+     "k": "e3b_libro",
+     "p": {
+      "v": "sinfrank"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Frank's free labor: not in the books",
+    "es": "El trabajo gratis de Frank: no estaba en los libros"
+   },
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.7301,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s04_l07": {
+   "toma": [
+    {
+     "k": "e3b_rotas",
+     "p": {
+      "v": "siete"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_competencia",
+     "en": 0.5098
+    }
+   ],
+   "sub": {
+    "en": "June: 7 machines dead",
+    "es": "Junio: 7 máquinas muertas"
+   },
+   "sub_en": 0.1828,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1828,
+     "mas": 0.1,
+     "hasta": 1.34,
+     "at": {
+      "x": 1250,
+      "y": 600
+     },
+     "dx": 60,
+     "dy": -270,
+     "icon": "repair",
+     "text": "7",
+     "unit": {
+      "en": "out of order",
+      "es": "fuera de servicio"
+     }
+    }
+   ],
+   "caja": [
+    {
+     "v": 29230,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1828,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.8168,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s04_l08": {
+   "toma": [
+    {
+     "k": "e3b_recambio",
+     "p": {
+      "v": "camion"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_recambio",
+     "p": {
+      "v": "fila"
+     },
+     "en": 0.3539
+    },
+    {
+     "k": "e3b_recambio",
+     "p": {
+      "v": "total"
+     },
+     "en": 0.5522
+    }
+   ],
+   "sub": {
+    "en": "7 refurbished washers: −$18,550",
+    "es": "7 lavarropas reacondicionados: −$18,550"
+   },
+   "sub_en": 0.7456,
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e3b_reemp",
+     "en": 0.5666,
+     "mas": -0.35,
+     "hasta": "fin",
+     "icon": "cart",
+     "no": "0611",
+     "max": 2,
+     "width": 560,
+     "title": {
+      "en": "Replacements",
+      "es": "Reemplazos"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1500,
+       "y": 190,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_reemp",
+     "icon": "cart",
+     "label": {
+      "en": "7 × $2,300",
+      "es": "7 × $2,300"
+     },
+     "amount": -16100,
+     "en": 0.5666,
+     "mas": 0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_reemp",
+     "icon": "repair",
+     "label": {
+      "en": "7 × $350 install",
+      "es": "7 × $350 instalación"
+     },
+     "amount": -2450,
+     "en": 0.5666,
+     "mas": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3682,
+     "mas": 0.4,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.3682,
+     "mas": 0.9,
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "en": 0.5666,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.7456,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s04_l09": {
+   "toma": [
+    {
+     "k": "e3b_estudiantes",
+     "p": {
+      "v": "se_van"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_verano",
+     "en": 0.4209
+    }
+   ],
+   "sub": {
+    "en": "June: −$23,004",
+    "es": "Junio: −$23,004"
+   },
+   "sub_en": 0.5928,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5928,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 330,
+      "y": 560
+     },
+     "dx": 60,
+     "dy": -230,
+     "icon": "calendar",
+     "value": -23004
+    }
+   ],
+   "caja": [
+    {
+     "v": 6226,
+     "en": 0.5928,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "drain",
+     "en": 0.5928,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.5928,
+     "mas": 0.1,
+     "gan": -8
+    }
+   ]
+  },
+  "s04_l10": {
+   "toma": [
+    {
+     "k": "e3b_banco",
+     "p": {
+      "v": "tel",
+      "de": 29230,
+      "a": 6226
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "In the bank: $6,226",
+    "es": "En el banco: $6,226"
+   },
+   "sub_en": 0.386,
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.2281,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s04_l11": {
+   "toma": [
+    {
+     "k": "e3b_rotas",
+     "p": {
+      "v": "pasillo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_perdidos",
+     "p": {
+      "v": "canastos"
+     },
+     "en": 0.373
+    },
+    {
+     "k": "e3b_perdidos",
+     "p": {
+      "v": "billetes"
+     },
+     "en": 0.6411
+    }
+   ],
+   "sub": {
+    "en": "3,400 washes, gone",
+    "es": "3,400 lavados, perdidos"
+   },
+   "sub_en": 0.3865,
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.3865,
+     "mas": -0.1,
+     "gan": -14
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.3865,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.4
+    },
+    {
+     "s": "drain",
+     "en": 0.6546,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.9062,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l00": {
+   "toma": [
+    {
+     "k": "e3b_robo",
+     "p": {
+      "v": "cctv"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_alarma",
+     "en": 0.5421
+    }
+   ],
+   "sub": {
+    "en": "August · 3:12 a.m.",
+    "es": "Agosto · 3:12 de la mañana"
+   },
+   "caja": [
+    {
+     "v": 6936,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.2264,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.5
+    },
+    {
+     "s": "ding",
+     "en": 0.6195,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.9362,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s05_l01": {
+   "toma": [
+    {
+     "k": "e3b_pijama",
+     "p": {
+      "v": "maneja"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_pijama",
+     "p": {
+      "v": "policia"
+     },
+     "en": 0.3239
+    },
+    {
+     "k": "e3b_pijama",
+     "p": {
+      "v": "agente"
+     },
+     "en": 0.6126
+    }
+   ],
+   "sub": {
+    "en": "A police report. Nobody is ever caught.",
+    "es": "Una denuncia. Nunca agarran a nadie."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8373,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s05_l02": {
+   "toma": [
+    {
+     "k": "e3b_cambio",
+     "p": {
+      "v": "llena"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_cambio",
+     "p": {
+      "v": "cede"
+     },
+     "en": 0.8312
+    }
+   ],
+   "sub": {
+    "en": "Up to $800 in quarters. Yours was full.",
+    "es": "Hasta $800 en monedas. La tuya estaba llena."
+   },
+   "sub_en": 0.3537,
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.8557,
+     "hasta": 1.45,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "repair"
+      },
+      {
+       "n": 2,
+       "icon": "key",
+       "linea": "s05_l02",
+       "en": 0.9176,
+       "mas": 0.0
+      }
+     ],
+     "mas": -0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.3537,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.9176,
+     "mas": 0.0,
+     "gan": -4
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9176,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "monedas",
+     "en": 0.9176,
+     "mas": 0.3,
+     "gan": -6
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s05_l03": {
+   "toma": [
+    {
+     "k": "e3b_manana",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_manana",
+     "p": {
+      "v": "barre"
+     },
+     "en": 0.2452
+    },
+    {
+     "k": "e3b_manana",
+     "p": {
+      "v": "camaras"
+     },
+     "en": 0.4703
+    },
+    {
+     "k": "e3b_manana",
+     "p": {
+      "v": "cerrado"
+     },
+     "en": 0.7303
+    }
+   ],
+   "sub": {
+    "en": "Break-in: −$4,700 and a day closed",
+    "es": "El robo: −$4,700 y un día cerrado"
+   },
+   "sub_en": 0.7392,
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e3b_robo",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "alert",
+     "no": "0819",
+     "max": 3,
+     "width": 560,
+     "title": {
+      "en": "Break-in",
+      "es": "Robo"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1500,
+       "y": 240,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_robo",
+     "icon": "coins",
+     "label": {
+      "en": "Quarters",
+      "es": "Monedas"
+     },
+     "amount": -800,
+     "en": 0.1242,
+     "mas": 0.1
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_robo",
+     "icon": "receipt",
+     "label": {
+      "en": "Deductible",
+      "es": "Franquicia"
+     },
+     "amount": -2500,
+     "en": 0.2891,
+     "mas": 0.1
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3b_robo",
+     "icon": "key",
+     "label": {
+      "en": "Door + cameras",
+      "es": "Puerta + cámaras"
+     },
+     "amount": -1400,
+     "en": 0.6046,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.1242,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.2891,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "impresora",
+     "en": 0.6046,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.7392,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "sello",
+     "en": 0.951,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s05_l04": {
+   "toma": [
+    {
+     "k": "e3b_colorado",
+     "p": {
+      "v": "mapa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_colorado",
+     "p": {
+      "v": "golpe"
+     },
+     "en": 0.4223
+    },
+    {
+     "k": "e3b_colorado",
+     "p": {
+      "v": "danos"
+     },
+     "en": 0.6984
+    }
+   ],
+   "sub": {
+    "en": "Colorado: $18,000 in damages",
+    "es": "Colorado: $18,000 en daños"
+   },
+   "sub_en": 0.7127,
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.05,
+     "hasta": "fin",
+     "bottom": 170,
+     "text": {
+      "en": "Source: CBS News Colorado",
+      "es": "Fuente: CBS News Colorado"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.7127,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 640
+     },
+     "dx": 60,
+     "dy": -330,
+     "icon": "alert",
+     "value": -18000,
+     "unit": {
+      "en": "damages",
+      "es": "en daños"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1901,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.4366,
+     "mas": 0.2,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.4366,
+     "mas": 0.8,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.7127,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s05_l05": {
+   "toma": [
+    {
+     "k": "e3b_denise",
+     "en": 0
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DENISE",
+     "sub": {
+      "en": "runs your store",
+      "es": "atiende tu local"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ]
+  },
+  "s05_l06": {
+   "toma": [
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "instala"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "ola"
+     },
+     "en": 0.5919
+    }
+   ],
+   "sub": {
+    "en": "App readers on all 60 machines",
+    "es": "Lectores de app en las 60 máquinas"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1112,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.6133,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.6133,
+     "mas": 0.35,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.6133,
+     "mas": 0.7,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.6133,
+     "mas": 1.0499999999999998,
+     "gan": -13
+    }
+   ]
+  },
+  "s05_l07": {
+   "toma": [
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "precio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "sesenta"
+     },
+     "en": 0.4627
+    }
+   ],
+   "sub": {
+    "en": "60 × $79.95 = −$4,797",
+    "es": "60 × $79.95 = −$4,797"
+   },
+   "sub_en": 0.4847,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4847,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 190
+     },
+     "dx": 90,
+     "dy": 60,
+     "icon": "receipt",
+     "value": -4797
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.4847,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s05_l08": {
+   "toma": [
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "paga"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_app",
+     "p": {
+      "v": "paga",
+      "cerca": 1
+     },
+     "en": 0.337
+    },
+    {
+     "k": "e3b_seis",
+     "en": 0.5503
+    }
+   ],
+   "sub": {
+    "en": "The app takes 3.95% + 2¢ a tap",
+    "es": "La app se lleva 3.95% + 2¢ por pago"
+   },
+   "sub_en": 0.1478,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1478,
+     "mas": 0.1,
+     "hasta": 1.4,
+     "at": {
+      "x": 800,
+      "y": 510
+     },
+     "dx": -130,
+     "dy": -190,
+     "icon": "percent",
+     "text": "3.95%"
+    },
+    {
+     "c": "callout",
+     "en": 0.3829,
+     "mas": 0.1,
+     "hasta": 1.22,
+     "at": {
+      "x": 1010,
+      "y": 470
+     },
+     "dx": -230,
+     "dy": -210,
+     "icon": "percent",
+     "text": "3.95% + 2¢"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.1478,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.3829,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.6006,
+     "mas": 0.4,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l09": {
+   "toma": [
+    {
+     "k": "e3b_comisiones",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "App fees, Sep–Feb: −$2,853",
+    "es": "Comisiones de la app, sep–feb: −$2,853"
+   },
+   "sub_en": 0.3631,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3631,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1090,
+      "y": 330
+     },
+     "dx": 130,
+     "dy": -130,
+     "icon": "percent",
+     "value": -2853
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.3631,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l10": {
+   "toma": [
+    {
+     "k": "e3b_ladrones",
+     "p": {
+      "v": "encapuchado"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_ladrones",
+     "p": {
+      "v": "app"
+     },
+     "en": 0.434
+    }
+   ],
+   "sub": {
+    "en": "One thief a year → one every day, politely",
+    "es": "Un ladrón por año → uno todos los días, con modales"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3226,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "monedas",
+     "en": 0.6562,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s05_l11": {
+   "toma": [
+    {
+     "k": "e3b_agosto",
+     "en": 0
+    },
+    {
+     "k": "e3b_banco",
+     "p": {
+      "v": "tu",
+      "hora": "tarde"
+     },
+     "en": 0.466
+    },
+    {
+     "k": "e3b_banco",
+     "p": {
+      "v": "tel",
+      "de": 6936,
+      "a": 5406
+     },
+     "en": 0.7749
+    }
+   ],
+   "sub": {
+    "en": "August: −$1,530",
+    "es": "Agosto: −$1,530"
+   },
+   "sub_en": 0.1482,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1482,
+     "mas": 0.1,
+     "hasta": 2.19,
+     "at": {
+      "x": 1330,
+      "y": 560
+     },
+     "dx": 60,
+     "dy": -190,
+     "icon": "calendar",
+     "value": -1530
+    }
+   ],
+   "caja": [
+    {
+     "v": 5406,
+     "en": 0.7888,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.1482,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.7888,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s06_l00": {
+   "toma": [
+    {
+     "k": "e3b_estudiantes",
+     "p": {
+      "v": "vuelven"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_estudiantes",
+     "p": {
+      "v": "tambores"
+     },
+     "en": 0.483
+    }
+   ],
+   "sub": {
+    "en": "September: 4.8 washes per machine, per day",
+    "es": "Septiembre: 4.8 lavados por máquina, por día"
+   },
+   "sub_en": 0.5036,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5036,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1250,
+      "y": 480
+     },
+     "dx": 110,
+     "dy": 170,
+     "icon": "up",
+     "text": "4.8",
+     "unit": {
+      "en": "per machine/day",
+      "es": "por máquina/día"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.2264,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5036,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s06_l01": {
+   "toma": [
+    {
+     "k": "e3b_ciento_doce",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "September: +$112",
+    "es": "Septiembre: +$112"
+   },
+   "sub_en": 0.3514,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3514,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1110,
+      "y": 560
+     },
+     "dx": 130,
+     "dy": -270,
+     "icon": "cash",
+     "value": 112
+    }
+   ],
+   "caja": [
+    {
+     "v": 5518,
+     "en": 0.3514,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.3514,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l02": {
+   "toma": [
+    {
+     "k": "e3b_noche",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_noche",
+     "p": {
+      "v": "libreta"
+     },
+     "en": 0.6035
+    }
+   ],
+   "sub": {
+    "en": "That night: seven months, on paper",
+    "es": "Esa noche: siete meses, en papel"
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s06_l03": {
+   "toma": [
+    {
+     "k": "e3b_prometido",
+     "en": 0
+    },
+    {
+     "k": "e3b_noche",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.505
+    },
+    {
+     "k": "e3b_prometido",
+     "p": {
+      "v": "tuyo"
+     },
+     "en": 0.6769
+    }
+   ],
+   "sub": {
+    "en": "Promised by now: $72,830 (before the loan)",
+    "es": "Prometido a esta altura: $72,830 (antes del préstamo)"
+   },
+   "sub_en": 0.1813,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1813,
+     "mas": 0.1,
+     "hasta": 2.36,
+     "at": {
+      "x": 930,
+      "y": 200
+     },
+     "dx": 170,
+     "dy": -40,
+     "icon": "receipt",
+     "value": 72830,
+     "sign": false
+    },
+    {
+     "c": "callout",
+     "en": 0.7445,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1110,
+      "y": 560
+     },
+     "dx": 20,
+     "dy": -300,
+     "icon": "you",
+     "value": 15735,
+     "sign": false
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1813,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "en": 0.7445,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s06_l04": {
+   "toma": [
+    {
+     "k": "e3b_cuota",
+     "p": {
+      "v": "calendario"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_cuota",
+     "p": {
+      "v": "secarropas"
+     },
+     "en": 0.7621
+    }
+   ],
+   "sub": {
+    "en": "Loan payment: −$5,531 on the 1st, every month",
+    "es": "Cuota: −$5,531 el día 1, todos los meses"
+   },
+   "sub_en": 0.2934,
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.2934,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "sello",
+     "en": 0.5587,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "sello",
+     "en": 0.6703,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9557,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s06_l05": {
+   "toma": [
+    {
+     "k": "e3b_banco_anio",
+     "en": 0
+    },
+    {
+     "k": "e3b_banco_anio",
+     "p": {
+      "v": "parte"
+     },
+     "en": 0.5886
+    }
+   ],
+   "sub": {
+    "en": "Year 1: −$66,372 to the bank",
+    "es": "Año 1: −$66,372 al banco"
+   },
+   "sub_en": 0.1959,
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1959,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "en": 0.6034,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s06_l06": {
+   "toma": [
+    {
+     "k": "e3b_diez_anios",
+     "p": {
+      "v": "torres"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_diez_anios",
+     "p": {
+      "v": "local"
+     },
+     "en": 0.7155
+    }
+   ],
+   "sub": {
+    "en": "10 years of interest: $245,220",
+    "es": "10 años de intereses: $245,220"
+   },
+   "sub_en": 0.1892,
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.7905,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 400
+     },
+     "dx": -90,
+     "dy": -170,
+     "icon": "percent",
+     "text": "56%"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 2.0
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.1892,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.7905,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l07": {
+   "toma": [
+    {
+     "k": "e3b_noche",
+     "p": {
+      "v": "vacio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3b_carrera",
+     "en": 0.5614
+    }
+   ],
+   "sub": {
+    "en": "It isn't passive. It's leveraged.",
+    "es": "No es pasivo. Es apalancado."
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.3499,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.745,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 2.4
+    }
+   ],
+   "pausa": 0.9
+  }
+ }
+}
