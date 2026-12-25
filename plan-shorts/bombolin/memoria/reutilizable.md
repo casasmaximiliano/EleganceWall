@@ -1,0 +1,134 @@
+# Biblioteca de piezas reutilizables
+
+> Lo que ya está hecho y se puede usar sin gastar de nuevo: canciones, escenarios, objetos 3D, invitados, voces, poses, sonidos y material para redes.
+> Rutas relativas a `plan-shorts/bombolin/`. Generado el 25/12 mirando las carpetas: si agregas algo, anótalo aquí.
+
+## 1. Canciones (`canciones/<id>/`: cancion.mp3, cancion_align.json, plan.json)
+
+Uso en guion: `("SONG", id)` entera o `("SONGCLIP", id, a, b)` un pedacito (cortar en estribillos enteros). Escenas en `episodios/cancion.py` (`SONGS`, `ESCENAS_*`). Video suelto: `python3 cancion.py ID SALIDA.mp4 [--vertical]`. Tiempos de estribillo = los del plan (s), salvo nota; antes de cortar, comprobar en el _align. `bpm` «—» = no leído del código.
+
+| id | Usada en | Dura | bpm | Estilo | Estribillo | Estribillos (s) |
+|---|---|---|---|---|---|---|
+| `achis` | d26 | 88 s | 120 | upbeat happy ska | ¡Achís, achís, achís! / ¡Cosquillitas en la nariz! | 0–12, 24–36, 48–60, 72–84 |
+| `adorno` | d24 | 95 s | 100 | soft reggae | ¡Hecho con amor, con amor! / ¡No es perfecto, es mejor! | 0–12, 24,2–36,2, 48,4–60,4, 81,35–94,9 (arreglada) |
+| `cepillo` | d5 | 103 s | 116 | children's song | Arriba, abajo, chiki-chiki-brilla, / dos minutos, ¡sí!, mañana y noche, ¡sí! | 22–38, 54–70, 80–96 |
+| `correr` | carrera | 105 s | 124 | children's song | ¡A correr, a correr, un pasito y otro más! / ¡A correr, a correr, nadie se queda atrás! | 22–38, 54–70, 82–98 |
+| `cumple` | d7 | 105 s | 116 | children's birthday party song | ¡Feliz, feliz, feliz cumple, Abu Tortu! / ¡Sopla las velitas, uno, dos, tres! | 22–38, 54–70, 82–98 |
+| `esperar` | d13 | 108 s | 100 | children's song | ¡Espera, espera, un poquito más! / La semillita crece, ¡ya lo verás! | 0–15, 30–45, 73–88, 88–103 |
+| `estrella` | d11 (jingle) | 9 s | 108 | children's song | ¡Una estrella de sueño, tilín, tilín, tilín! / ¡Brilla, brilla, brilla para ti! | 0–9 |
+| `galletas` | d22 | 96 s | 112 | kids pop with hand claps | ¡Galletita, galletita, / redondita y calentita! | 0–12, 24–36, 48–60, 71–83, 83–96 |
+| `grr` | d27 | 93 s | 118 | playful cha-cha-chá | ¡Grrr, grrr, grrr! ¿Quién será? / ¿Será grande? ¡Ja, ja, ja! | 0–12, 24–36, 48–60, 84–97 |
+| `guardar` | d12 | 107 s | 112 | children's song | ¡A guardar, a guardar, cada cosa en su lugar! / El autito y el osito al baúl se van. | 0–15, 30–45, 72–87, 87–102 |
+| `luces` | d21 | 96 s | 118 | soft kids rock | ¡Cinco, cuatro, tres, dos, uno, / no hay miedo ninguno! | 0–12, 24–36, 48–60, 71–83, 83–96 |
+| `muneco` | d19 | 100 s | 124 | Latin merengue for kids | ¡Bola, bola, bolita, / ruedo la nieve blanquita! | 0–13,5, 27–40,5, 54–67,5, 91–105,5 |
+| `navidad` | villancico (recopilación) | 85 s | 120 | traditional children's Christmas carol, festive Christmas march | ¡Navidad, Navidad, / hoy es la Navidad! | cortada en 72,75 y pegado el estribillo 3; revisar con el _align |
+| `noel` | d25 | 84 s | 120 | festive Mexican mariachi | ¡Jo, jo, jo! ¿Quién llegó? / ¡Jo, jo, jo! ¡Ya llegó! | cantados 4–12, 28–36, 52–60, 72–80 (puente cortado) |
+| `otravez` | d16 | 100 s | 110 | children's song | ¡Otra vez, otra vez, lo intento otra vez! / ¡Si me caigo, me levanto: uno, dos y tres! | 0–15, 30–45, 70–85, 85–100 |
+| `pedacito` | d17 | 100 s | 112 | children's song | ¡Pedacito a pedacito, lo vamos a arreglar! / ¡Pegamento y una mano: clic, clic, clac! | 0–15, 30–45, 70–85, 85–100 |
+| `pinguino` | d6 | 105 s | 108 | children's song | ¡Abrazo de pingüino, abrazo de verdad! / ¡Uno afuera, otro adentro, nos vamos a turnar! | 22–38, 54–70, 82–98 |
+| `plic` | lluvia | 117 s | 112 | children's song | ¡Plic, plic, ploc! ¡Canta la lluvia! / ¡Plic, plic, ploc! ¡Salto en el charco! | 25–43, 61–79, 91–109 |
+| `regalos` | d20 | 107 s | 104 | Latin cumbia for kids | ¡Uno para ti, uno para mí, / compartir es lindo, ¡sí, sí, sí! | 0–13,5, 27–40,5, 54–67,5, 92–106,5 |
+| `reno` | d10 | 100 s | 104 | children's song | ¡Respira, respira, como un globito! / ¡Inflo la pancita y suelto despacito! | 20–36, 52–68, 78–94 |
+| `shhh` | d28 | 97 s | 112 | playful funky spy theme | ¡Shhh, shhh, shhh! ¡No hagas ruido! / ¡que el T-Rex está dormido! | 0–12, 24–36, 48–60, 84–97 |
+| `sueno` | d11 | 108 s | 108 | children's song | ¡A dormir, a dormir, ya la luna está aquí! / Un bostezo grande, ¡aaah!, y me estiro así. | 0–15, 30–45, 72–87, 87–102 |
+| `tortuga` | d15 | 100 s | 110 | children's song | ¡Me escondo, me escondo, como la tortuga! / ¡Uno, dos, tres, respiro despacito! | 0–15, 30–45, 70–85, 85–100 |
+| `turno` | d14 | 108 s | 112 | children's song | ¡Uno, dos, tres, te toca a ti! / La pelota rueda y vuelve a mí, | 0–15, 30–45, 73–88, 88–103 |
+| `verdad` | d17 | 100 s | 108 | children's song | ¡Digo la verdad, la verdad, la verdad! / ¡Fue sin querer y lo voy a contar! | 0–15, 30–45, 70–85, 85–100 |
+| `volar` | d23 | 96 s | 116 | playful Christmas swing | ¡Arriba, arriba, a volar! / ¡Con miedo puedo empezar! | 0–12, 24–36, 48–60, 71–83, 83–96 |
+
+`canciones/REGLAS.md` = reglas de letra; `revisar_letra.py ID` (≥ 80); `generar_cancion.py ID musica|stt|alinear`; `_ejemplo/` = plantilla.
+
+## 2. Escenarios y vistas (`3d/vistas.py` → `BOMBOLIN_VISTAS`)
+
+| Tema | Vistas | Nota |
+|---|---|---|
+| `room` | general, izq, der, detalle, ventana | cuarto de día |
+| `bath` | general, izq, der, detalle | baño |
+| `meadow` | general, izq, der, detalle | jardín |
+| `night` | las del meadow | noche con farol |
+| `show` | general, izq, der, detalle | escenario con telón |
+| `snow` | general, izq, der, detalle, lago | nieve y lago |
+| `pueblo_navidad` | general, izq, der, detalle, aldea | en aldea solo camino y fondo |
+| `pueblo_sinestrella` | las de pueblo_navidad | árbol sin estrella |
+| `cuarto_navidad` | ver `3d/vistas.py` (faltaban detalle y ventana) | cuarto navideño |
+| `cuarto_noche` | general y otras (lugar `en_cama`) | cuarto de noche |
+| `cocina_navidad` (`3d/cocina.py`) | general, izq, der, detalle, ventana, piso | horno desde ventana |
+| `valle_dinos` (`3d/valle.py`) | general, izq, der, detalle, abajo, nido | volcán y Rosaura (día 28) |
+| `pista` (`3d/pista.py`) | general, largada, llegada, lateral_cerca, izq, der, seguimiento | carrera |
+
+Todo tema nuevo necesita `$BOMBOLIN_BG3D/<tema>_h.png`. Fondos 2.5D viejos: `3d/escenarios.py` (meadow room bath night snow xmas cave sea show); carreras planas: `3d/carrera.py`.
+
+## 3. Objetos 3D (`3d/objetos*.py` → `BOMBOLIN_OBJ3D`; mapa en `episodios/props3d.py`)
+
+| Archivo | Qué trae |
+|---|---|
+| `objetos.py` | cama, bañera, fideos, media, patito, esponja, jabón, peine, burbuja, barro |
+| `objetos2.py` | cometa, nube de lluvia, linterna, peluche, libro, arcoíris, paraguas |
+| `objetos3.py` | carrera: meta, bandera, zapatillas, banana, botella, medalla, trofeo, podio, conos |
+| `objetos4.py`, `objetos5.py` | objetos de la biblioteca: globo, fresa, delfín, araña, guitarra, casa, sol, auto, hojas, árbol, huesos, reloj, estrella, cepillo, micrófono, huevo, foco, luna, corazón, frutas, hongo, copo; caballito de mar, ventana, huellas, lupa, sombrero |
+| `objetos6.py` | muñeco de nieve, trineo, taza, bufanda, miel, planeta, edificio, autobús |
+| `objetos7.py` | pastel (y mojado, de frutas), lista, teclado, notas, piedra pintada, pinturas, cohete, nube, guirnalda, regalo, uvas, globo azul |
+| `objetos8.py`, `objetos9.py` | cristal, cuchara; árbol de Navidad, adorno, helado, tijeras, tobogán, plato, leche |
+| `objetos11.py`, `objetos13.py` | pijama, pantuflas; semilla, tierra, brote, capullo, flor, regadera |
+| `objetos14.py`–`objetos16.py` | pelota roja; cuadro arcoíris limpio y embarrado; figurita |
+| `objetos17.py` | jarrón entero, roto, pedazo, mitad, con agujero, arreglado, pegamento, girasoles |
+| `objetos19.py` | muñeco de nieve por etapas (snow_b1..b6), bola, bufanda, gorro, carbones |
+| `objetos20.py`, `objetos21.py` | cartas, buzón, regalos de colores y torre; lucecitas, tira de luces, caja de adornos |
+| `objetos22.py` | cocina: harina, huevo, bol, masa, palote, cortantes, bandeja, guante, reloj, glaseado, plato, leche, receta |
+| `objetos24.py` | manualidades: estrellas por etapas, tijera, pincel, pegamento, brillantina, pinturas |
+| `objetos25.py`, `objetos26.py` | trineos, bolsa, campana; termómetro, estetoscopio, olla, sopa, papa, pimentero, pañuelos, tachito, lavabo, cobija |
+| `objetos27.py`, `objetos28.py` | tambor, trompeta, regalo monstruo; huevo de Rosaura, ramita, hojas, arbusto |
+| `contenedores.py` | caja de juguetes en dos capas (`CAJA`) |
+| `girar.py`, `rodar.py`, `momentos.py`, `en_escena.py` | 16 lados (`_gNN`), pelota rodando (`_rNN`), física (jarron_mesita, jarron_piso), objetos renderizados en el escenario (lista `MODULOS`: sumar cada objetosNN nuevo) |
+
+## 4. Invitados 3D (`3d/invitados.py`; en el reparto «G:Nombre», con espacio: «G:Papá_Noel»)
+
+Guepardo, Canguro, Mariquita, Pájaro, Gallina, Cerdito, Elefante, Pingüino, Perrito, Gato, Pato, Vaca, Oveja, Rana, Mono, León, Jirafa, Pulpo, Ballena, Búho, Ardilla, Conejo, Avestruz, Cocodrilo, Colibrí, Koala (dormido, bostezo), Castor, Camaleón, Caracol, Murciélago, Pez, Braquiosaurio, Tricerátops, Flamenco, Hormiga, Perezoso, Tortuga, Abeja, Mariposa, Reno, Copito, Nutria, Cebra, Hipopótamo, Tiburón, Jengibrito, Papá Noel (resfriado, dormido, achis, codo), Rugi.
+
+Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
+
+## 5. Voces ElevenLabs (`video/voces_elevenlabs.json`, modelo eleven_v3; asignación en `GUESTS` de `video/render.py`)
+
+| Clave | voice_id |
+|---|---|
+| PIPO | `AlJMiRp5YocIFYRlSinB` |
+| TOTO | `hTOt5Hm31k0p8nP1orye` |
+| LULA | `jeVhe3AGbBSHgk1AlQYu` |
+| ZUMBI | `rWOQDZ25hfLE07xg1RTY` |
+| ABU | `2VNnRd0H1pfxQrQxVVu8` |
+| GM | `La4XaBglgfNWyEmsEipU` |
+| GF | `jeVhe3AGbBSHgk1AlQYu` |
+| RENO | `pZ5HXXhySYtroJs9dkiX` |
+| MAMARENO | `kWQAB5GqY0ySrVzVfnLd` |
+| BUHO | `owrwDALWvl0op6Z9XaEk` |
+| PINGUINO | `8flKyDrSHimYQh3ZWzfT` |
+| KOALA | `sGn5eWBtCYv95mTE0BZ2` |
+| COPITO | `dGniBjCHQMUbNNArjDCf` |
+| JENGIBRITO | `njlpk51GbxRLKjKqAOVH` |
+| PAPANOEL | `5F4tRuyzeXcQcvvR2Hic` |
+| RUGI | `p1Ir6cRJVQVj57GZweAV` |
+| ROSAURA | `5z2DWokEpXHRav6zt773` |
+| RORRO | `njlpk51GbxRLKjKqAOVH` |
+
+## 6. Poses, acciones y modos
+
+- Personajes: `3d/modelos.py` (sprites), `3d/partes.py` (capas del rig y emociones sorpresa/triste), `3d/perfiles.py` (leve, tres4, perfil, atras4, espalda), `3d/pies.py` (patear).
+- Variantes: Toto sucio/banera/cama/limpio (`3d/variantes.py`); Bombolín estornudando «codo» (`3d/poses26.py`); poses de invitados con `dict(mode="pose")`.
+- Acciones (`episodios/acciones.py`): cabeza_abajo (queda patas arriba), girar, senalar, brazos_arriba, estirarse, bostezar, dormir, abrazar, agacharse, esconderse, temblar, caer, saltar_alto, mirar_camara, recoger, patear, estornudar, aplaudir y las de trabajo con las manos (`trabajos.py`).
+- Modos de puesta en escena: ver `motor-y-herramientas.md`.
+
+## 7. Música y efectos
+
+- Música de fondo (`musica/<id>/loop.wav`; `musica/generar.py`): cuna, cuna_accion, juego, juego_accion, navidad, navidad_accion.
+- Efectos (`sfx/<nombre>.wav`; `sfx/generar.py`; `mode="sfx"`): barriga, barro, boing, brillito, caja, clic, crac, crash, ding, grunido, hojas, nam, pasos, pedito, pegote, plop, ronquido, rugido, suspenso, tada, tambor, tijera, trompeta, trueno, whoosh.
+
+## 8. Material para redes y miniaturas
+
+- Clips verticales: `redes/clip_v.py`; inventario de usados en `redes/inventario.md`; textos en `redes/tanda1.md`, `redes/tanda2.py`/`.md`/`.json`, `redes/bailes_tanda.py`.
+- Reels de baile (`redes/baile.py`, tabla `BAILES`): regalos_toto, muneco_pipo, galletas_zumbi, luces_lula, regalos_grupo, muneco_grupo, navidad_grupo, galletas_grupo, luces_grupo, noel_trineo. Sin baile todavía: tortuga, otravez, turno, guardar, esperar, verdad, pedacito.
+- Short 3D: `3d/short_noel.py` + `redes/short_noel_post.py`.
+- Dibujos para colorear: `redes/colorear.py` (personajes) y `redes/colorear2.py` (láminas: pelota, jarron, flor, arcoiris, copito, ramito, arbol, regalos, nieve, abu). Archivos en la rama `videos-bombolin/redes/`.
+- Miniaturas: `3d/mini3d.py` (escenas: banda_navidad, lula_noel, regalo_monstruo, shhh_rex) + `episodios/mini3d_post.py`; viejas: `mini_plantilla.py`, `mini_recop.py`, `mini_lio.py`, `mini_correr.py`, `mini_cumple_ayno.py`, `thumbs.py`.
+- Marca: `branding/` (logo, banners, fuentes Fredoka). Textos del canal: `canal.md`, `voces.md`.
+- Recopilaciones: `herramientas/armar_canciones.py`, `herramientas/unir_canciones.py`.
+- Análisis de YouTube: `analisis/*.py`. Guiones viejos reutilizables (90 shorts): `src/data_*.py`.

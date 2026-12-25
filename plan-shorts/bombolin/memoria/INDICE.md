@@ -1,0 +1,17 @@
+# Índice de la biblioteca de memoria
+
+> Lee SOLO la parte que necesites. Lo obligatorio está en `/CLAUDE.md` y las reglas en `plan-shorts/bombolin/REGLAS.md`.
+> Todo lo nuevo se anota en la parte que corresponda (no engordar CLAUDE.md).
+
+| Archivo | Qué hay, cuándo leerlo y qué se reutiliza |
+|---|---|
+| `reutilizable.md` | Catálogo de canciones (estribillos y tiempos), escenarios, objetos 3D, invitados, voces, poses, música, efectos y material de redes. **Léelo antes de crear cualquier cosa nueva.** |
+| `episodios.md` | Tabla por día y notas de producción de cada capítulo y recopilación (guion, canción, Metricool). Para elegir tema sin repetir o retomar un render. |
+| `motor-y-herramientas.md` | Scripts, modos de puesta en escena, render por tramos, reconstrucción del contenedor, controles y errores resueltos. Antes de guionar, renderizar o tocar el motor. |
+| `canciones-y-voces.md` | Cómo generar canciones y voces, reglas de letra y derechos. Antes de gastar ElevenLabs. |
+| `miniaturas.md` | Fórmulas probadas, estudio de canales grandes y títulos. Antes de hacer miniatura o título. |
+| `publicacion-redes.md` | Metricool, Reels, shorts, Pinterest, Facebook, horarios e ids. Antes de programar algo. |
+| `estadisticas.md` | Números por video y fecha. **Aquí se guarda cada estadística nueva que mande el usuario.** |
+| `lecciones-audiencia.md` | Análisis de retención, clics, techo del canal y mercado. Antes de decidir estructura, gancho o tema. |
+| `canal-y-decisiones.md` | Nombre, descartados, personajes, presupuesto y decisiones del usuario en el tiempo. |
+| `archivo-completo-25-12.md` | Copia exacta de la memoria vieja (125 000 caracteres). Solo si falta un dato en las demás. |
