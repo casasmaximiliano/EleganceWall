@@ -414,6 +414,32 @@ ZANCADA_DEF = {"caminar": 0.62, "correr": 1.15}
 NO_RECORTE = ("pupil.png", "eyes_mask.png")
 
 
+# color de Lula según su ánimo: de espaldas solo hay modelo celeste y al darse vuelta cambiaba de color (25/12)
+LULA_BASE = (123.0, 190.0, 239.0)
+LULA_COLOR = {"angry": (239.0, 115.0, 107.0), "sad": (158.0, 165.0, 194.0), "shy": (238.0, 149.0, 194.0)}
+
+
+def tenir_nube(im, color):
+    """Pasa el celeste de la nube a otro color conservando luces, sombras y brillos; el arcoíris no se toca."""
+    import numpy as np
+    a = np.asarray(im).astype(np.float32)
+    b0, b1 = (np.array(c, np.float32) / 239.0 for c in (LULA_BASE, color))
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    luz = (b - r) / (b0[2] - b0[0])
+    br = r - b0[0] * luz
+    luz = np.where(br < 0, r / b0[0], luz)
+    br = np.maximum(br, 0)
+    err = np.abs(g - (b0[1] * luz + br))
+    m = (np.clip((44 - err) / 16, 0, 1) * np.clip((b - r) / 20, 0, 1) * np.clip((g - r) / 8, 0, 1)).astype(np.float32)
+    import cv2  # solo el cuerpo (grande): la franja azul del arcoíris es angosta y queda afuera
+    q = im.width / 900.0
+    k1, k2 = (cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(v * q) | 1,) * 2) for v in (64, 9))
+    m = (m * cv2.dilate(cv2.morphologyEx((m > 0.4).astype(np.uint8), cv2.MORPH_OPEN, k1), k2))[..., None]
+    out = a.copy()
+    out[..., :3] = a[..., :3] * (1 - m) + (luz[..., None] * b1 + br[..., None]) * m
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+
 class Orient(Rig):
     """Una orientación del personaje de costado (perfil, tres4) o de espalda, mirando a la DERECHA de la pantalla
     (contrato en mundo3d.md, «Orientaciones y ciclos»; capas de 3d/perfiles.py).
@@ -500,6 +526,7 @@ class Orient(Rig):
                                                                      "body_m0.png", "body.png"]
         body_f = next((f for f in cands if os.path.exists(os.path.join(self.dir, f))), "body.png")
         ojos = bool(cfg.get("eyes")) and self.img("eyes_mask.png") is not None and self.img("pupil.png") is not None
+        tinte = LULA_COLOR.get(mood) if body_f == "body.png" and os.path.basename(os.path.dirname(self.dir.rstrip("/"))) == "LULA" else None
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in order:
             lay = None
@@ -512,7 +539,7 @@ class Orient(Rig):
                 if not has_head and c == 0 and ojos:
                     lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
                 else:
-                    lay = self.img(body_f)
+                    lay = self.img(body_f) if tinte is None else self._memo(("tinte", mood), lambda: tenir_nube(self.img(body_f), tinte))
             elif name == "head":
                 if not has_head:
                     continue

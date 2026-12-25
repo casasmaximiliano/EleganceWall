@@ -2097,7 +2097,7 @@ def _coro_shhh(n=0, final=False):
         ("meadow", "PIPO TOTO ZUMBI", [*_va28(), *_pos(PIPO=(-0.6, -0.6), TOTO=(-2.6, -0.4), ZUMBI=(-4.4, 0.0)),
                                        *_w28(PIPO=(1.6, -0.6), TOTO=(-0.4, -0.4), ZUMBI=(-2.0, 0.0))]),
         # «¡y ahora ruge! ¡Uno, dos, tres!»
-        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [*_va28(), *_pos(**p4), _ac("PIPO", "mirar_camara"), *_cara28("PIPO", "TOTO"),
+        ("meadow", "PIPO TOTO LULA:happy ZUMBI", [dict(mode="mundo", tema="valle_dinos"), dict(mode="cam", vista="general", frm=0, fija=True), *_pos(**p4), _ac("PIPO", "mirar_camara"), *_cara28("PIPO", "TOTO"),
                                                   *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO")],
                                                   *[_ac(w, "saltar_alto", palabra=3) for w in p4],
                                                   *([dict(mode="sparkle", who="PIPO")] if final else [])]),
