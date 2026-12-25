@@ -2222,6 +2222,7 @@ class Painter:
     # ------------------------------------------------------------ orientación, traspasos y bordes
     RESPALDO = {"espalda": ("espalda", "atras4", "perfil", "tres4"), "atras4": ("atras4", "espalda", "perfil", "tres4"),
                 "tres4": ("tres4", "perfil"), "perfil": ("perfil", "tres4")}
+    SIN_PERFIL = ("G:Rorro",)  # su boquita de perfil puro es una línea: camina de tres cuartos (en las vueltas sí se usa)
     LADOS = (("frente", 0), ("leve", 24), ("tres4", 45), ("perfil", 90), ("atras4", 135), ("espalda", 180))
 
     def _giro_de(self, c, tt):
@@ -2274,6 +2275,8 @@ class Painter:
             gp = dict(self.LADOS)[prev[1]]
             if prev[1] in dict(lados) and abs(gp - a) < abs(g - a) + 5:  # sin titubear entre dos lados
                 n = prev[1]
+        if n == "perfil" and girar is None and c in self.SIN_PERFIL:
+            n = "tres4"
         self._lado_prev[c] = (self._fi, n, tag)
         self._yaw_obj[c] = dict(self.LADOS).get(n, 0) * (1 if y >= 0 else -1)
         return n, y >= 0, quieto
@@ -2361,6 +2364,8 @@ class Painter:
         if mc is not None:
             esc = mc["esc"]
             o, der = esc.orientacion(c, mc["V"], tt)
+            if o == "perfil" and c in self.SIN_PERFIL:
+                o = "tres4"
             return o, der, ("correr" if esc.corre(c, tt) else "caminar"), pl[c].get("walked", 0.0)
         if self.race_cur and run > 0.02:
             o = "frente" if run < 0.12 else ("tres4" if run < 0.4 else "perfil")
