@@ -2112,7 +2112,8 @@ class Painter:
                 if a <= tt <= max(a + 0.9, t0 + dur):
                     return 1, 0.0
         n_ = max(3, FPS // 8)
-        if any((fi + d) in self.blink[c] for d in (1,)) or any((fi - n_ - d) in self.blink[c] for d in (0,)):
+        q_ = max(1, round(0.045 * FPS))  # el párpado baja y sube en ~45 ms de cada lado
+        if any((fi + d) in self.blink[c] for d in range(1, q_ + 1)) or any((fi - n_ - d) in self.blink[c] for d in range(q_)):
             return 0, -1.0
         if cur and cur[-1][2] == c and tt <= cur[-1][0] + cur[-1][1] + 0.6 and any(k in low for k in EMO_SUENO):
             return 0, -1.0  # con sueño: los párpados a media asta

@@ -88,3 +88,11 @@
 - **Vida del valle (`_vida_valle` en `episode.py`)**: humo del volcán, lava que late, mariposas 3D de flor en flor y luciérnagas de noche; vale para los temas `valle_dinos`, `valle_tarde` y `valle_noche` (los dos últimos son copias teñidas de las vistas de `valle_dinos`).
 - **Tirón de cámara**: la corrección de encuadre ahora mantiene la meta elegida (`meta` en `camara_estable`).
 - **Ojos bizcos (corregido el 25/12, lo vio el usuario en Lula, día 27)**: en `rig.py`, las dos pupilas se mueven juntas (`OJOS_JUNTOS`), en las capas giradas la pupila móvil casi no se corre (la otra viene pintada) y `REPOSO` centra las de Bombolín, Toto y Abu. Al agregar un personaje, mirar su hoja de miradas.
+- **Mejoras del 25/12 (día 28 en adelante), automáticas en todo el mundo 3D:**
+  1. **Viento** (`viento.py`): plantas y palmeras se hamacan. Escenario nuevo: agregar sus plantas a `PLANTAS[tema]` (x, y, radio, alto, vaivén); si no, usa los obstáculos con nombre de planta.
+  2. **Manos que agarran**: la mano se dibuja delante de lo que sostiene (`Rig.garras`); con algo en la mano y quieto, el personaje va de frente. `ON(..., mano=False, agarra=100)` = brazo levantado a esos grados con el objeto en otro lugar (trompeta en la boca).
+  3. **Gestos** (`gesto_ojos`): risa con los ojos («ja, ja»), ojos grandes de sorpresa, medio párpado al parpadear y con sueño, y los que escuchan reaccionan. No agrega rasgos a la cara.
+  4. **Luz y sombras** (`_luz`, `_sombra_sol`): borde de sol según día, tarde o noche, reflejo del piso y sombra que se difumina a lo lejos.
+- **Pendiente (mejora 5):** habitaciones con más vida (cortinas, relojes, luz que cambia), para el primer capítulo en interiores.
+- **`CAM(..., fija=True)` sigue en las frases siguientes** hasta otro `CAM`: después de una fija, poner el plano de las demás.
+- **Rosaura 360:** los giros salieron cortados por el encuadre y el control de `perfiles.py` falla con lienzo de 1500; si vuelve, rehacer con más margen.
