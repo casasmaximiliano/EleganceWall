@@ -13,6 +13,7 @@
 - Zócalo con nombre y subtítulo a la vez: poner el zócalo en y = 690.
 - Mover un globo puede hacerlo chocar con el recibo: mirar el cuadro después de cada cambio.
 - Los globos miden su ancho en el cuadro anterior: quien renderice el HUD salteando cuadros tiene que precalentar unos cuadros (ya está en `render_episodio.js`).
+- `alinear_ep.py`: si se acaba el cupo de Gemini, reparte las líneas a ciegas y las corta mal (EP03: 26 líneas). Un `sim` bajo en líneas seguidas es la señal: verificar con pocketsphinx antes de armar el plan. No correrlo de nuevo entero sobre un episodio ya corregido.
 - Gemini TTS lee en voz alta las instrucciones de estilo: mandar solo el texto.
 
 ## Render

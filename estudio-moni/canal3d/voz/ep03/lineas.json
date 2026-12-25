@@ -156,8 +156,8 @@
   "texto": "Machines are paid off. Denise opens. I come by for the quarters. That's it.",
   "wav": "lineas/s02_l01.wav",
   "dur": 4.486,
-  "oido": "",
-  "sim": 0.0
+  "oido": "Machines are paid off, Denise opens, I come by for the quarters, that's it.",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -226,8 +226,8 @@
   "texto": "Ten percent down. And for this loan, your lease has to run at least as long as the loan. Ten years.",
   "wav": "lineas/s02_l08.wav",
   "dur": 6.508,
-  "oido": "",
-  "sim": 0.0
+  "oido": "ten percent down and for this loan your lease has to run at least as long as the loan ten years",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -266,8 +266,8 @@
   "texto": "So Frank's landlord writes you a new lease. In this story: four thousand five hundred forty-five a month, up three percent a year. Over ten years, six hundred twenty-five thousand two hundred forty dollars. With your personal guarantee.",
   "wav": "lineas/s02_l12.wav",
   "dur": 12.121,
-  "oido": "So Frank's landlord writes you a new lease. In this story four thousand five hundred forty-five amo up three percent a year over 10 years, $625,240. with your personal guarantee",
-  "sim": 0.78
+  "oido": "So Frank's landlord writes you a new lease, in this story, four thousand five hundred forty-five a month, up three percent a year, over ten years, six hundred twenty-five thousand two hundred forty dollars, with your personal guarantee.",
+  "sim": 1.0
  },
  {
   "sec": 2,
@@ -306,8 +306,8 @@
   "texto": "Number nine eats quarters. Seventeen leaks if you overload it. Frank knew all their names.",
   "wav": "lineas/s03_l01.wav",
   "dur": 6.216,
-  "oido": "",
-  "sim": 0.0
+  "oido": "number nine eats quarters, seventeen leaks if you overload it, Frank knew all their names.",
+  "sim": 1.0
  },
  {
   "sec": 3,
@@ -346,8 +346,8 @@
   "texto": "But rent, Denise, insurance, the loan and the small stuff cost you four hundred sixty-nine dollars a day, open or closed.",
   "wav": "lineas/s03_l05.wav",
   "dur": 6.41,
-  "oido": "one hundred fifty three thousand seven hundred thirty seven Tennis. insurance, the loan and the small stuff cost you four hundred sixty nine dollars a day. Open or closed.",
-  "sim": 0.77
+  "oido": "But rent, Denise, insurance, Delone, and the small stuff cost you $469 a day. Open or closed?",
+  "sim": 0.8
  },
  {
   "sec": 3,
@@ -436,8 +436,8 @@
   "texto": "Eight thousand three hundred eighty-five dollars. Frank's books said three thousand, for a whole year.",
   "wav": "lineas/s04_l03.wav",
   "dur": 4.987,
-  "oido": "$8,385 Frank's book said three thousand. for a whole year",
-  "sim": 0.65
+  "oido": "eight thousand three hundred eighty five dollars franks book said three thousand for a whole year",
+  "sim": 0.99
  },
  {
   "sec": 4,
@@ -456,8 +456,8 @@
   "texto": "Oh, I fixed those myself. Every Sunday night. Never wrote it down.",
   "wav": "lineas/s04_l05.wav",
   "dur": 4.036,
-  "oido": "",
-  "sim": 0.0
+  "oido": "No, I fixed those myself. Every Sunday night, never wrote it down.",
+  "sim": 0.98
  },
  {
   "sec": 4,
@@ -576,8 +576,8 @@
   "texto": "They'll be back. They always know when the machine's full.",
   "wav": "lineas/s05_l05.wav",
   "dur": 3.16,
-  "oido": "",
-  "sim": 0.0
+  "oido": "They'll be back. They always know when the machines fall.",
+  "sim": 0.98
  },
  {
   "sec": 5,
@@ -636,8 +636,8 @@
   "texto": "August: minus one thousand five hundred thirty. Your account hits its lowest point: five thousand four hundred six.",
   "wav": "lineas/s05_l11.wav",
   "dur": 7.194,
-  "oido": "August negative one thousand five hundred thirty Your account hits its lowest point 5,406",
-  "sim": 0.77
+  "oido": "August minus one thousand five hundred thirty. Your account hits its lowest point five thousand four hundred six.",
+  "sim": 1.0
  },
  {
   "sec": 6,
@@ -696,8 +696,8 @@
   "texto": "This year you'll pay the bank sixty-six thousand three hundred seventy-two. Forty thousand six hundred ninety-four of it is interest.",
   "wav": "lineas/s06_l05.wav",
   "dur": 6.753,
-  "oido": " forty thousand six hundred ninety four of it is interest",
-  "sim": 0.61
+  "oido": "This year you will pay the bank sixty-six thousand three hundred seventy-two. Forty thousand six hundred ninety-four of it is interest.",
+  "sim": 0.99
  },
  {
   "sec": 6,
@@ -706,8 +706,8 @@
   "texto": "Over ten years, two hundred forty-five thousand two hundred twenty dollars in interest. More than half of what you paid for the store.",
   "wav": "lineas/s06_l06.wav",
   "dur": 6.608,
-  "oido": "over ten years  more than half of what you pay for the store",
-  "sim": 0.62
+  "oido": "over ten years, two hundred forty-five thousand two hundred twenty dollars in interest, more than half of what you pay for the store.",
+  "sim": 0.99
  },
  {
   "sec": 6,
@@ -725,9 +725,9 @@
   "quien": "NARRADOR",
   "texto": "The store is open a hundred twelve hours a week. Denise covers forty. Seventy-two hours a week, somebody has to be there. Unlock, mop, unjam, kick out the guy sleeping on the folding table.",
   "wav": "lineas/s07_l00.wav",
-  "dur": 6.608,
-  "oido": "   Somebody has to be there.",
-  "sim": 0.26
+  "dur": 10.991,
+  "oido": "The store is open one hundred twelve hours a week. Denise covers forty, seventy-two hours a week, somebody has to be there. Unlock, mop, unjam, kick out the guy sleeping on the folding table,",
+  "sim": 0.99
  },
  {
   "sec": 7,
@@ -735,9 +735,9 @@
   "quien": "NARRADOR",
   "texto": "That somebody is you.",
   "wav": "lineas/s07_l01.wav",
-  "dur": 3.938,
-  "oido": "   ",
-  "sim": 0.26
+  "dur": 1.222,
+  "oido": "That somebody is you.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -745,9 +745,9 @@
   "quien": "NARRADOR",
   "texto": "And Sunday nights, you're the one on the floor with a wrench now. Frank walks you through it on speakerphone. He doesn't charge. He just laughs.",
   "wav": "lineas/s07_l02.wav",
-  "dur": 1.222,
-  "oido": "That somebody is you.",
-  "sim": 0.15
+  "dur": 7.384,
+  "oido": "And Sunday nights, you're the one on the floor with the wrench now. Frank walks you through it on speaker phone. He doesn't charge. He just laughs.",
+  "sim": 0.98
  },
  {
   "sec": 7,
@@ -755,9 +755,9 @@
   "quien": "NARRADOR",
   "texto": "In October, Denise sits you down.",
   "wav": "lineas/s07_l03.wav",
-  "dur": 2.914,
-  "oido": " ",
-  "sim": 0.06
+  "dur": 1.691,
+  "oido": "in October, Denise sits you down.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -766,8 +766,8 @@
   "texto": "I can't do nights anymore. And people keep asking if we do wash and fold. I keep saying no.",
   "wav": "lineas/s07_l04.wav",
   "dur": 6.067,
-  "oido": "",
-  "sim": 0.0
+  "oido": "I can't do nights anymore, and people keep asking if we do wash and fold. I keep saying no.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -775,9 +775,9 @@
   "quien": "NARRADOR",
   "texto": "So you hire Jordan, twenty-eight hours a week of nights. And you start wash-dry-fold. Two dollars a pound.",
   "wav": "lineas/s07_l05.wav",
-  "dur": 8.012,
-  "oido": "     ",
-  "sim": 0.09
+  "dur": 6.262,
+  "oido": "So you hire Jordan, twenty-eight hours a week of nights, and you start wash dry fold, two dollars a pound.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -785,9 +785,9 @@
   "quien": "NARRADOR",
   "texto": "One person folds about thirty-three pounds an hour. After their wage and the soap, you keep a dollar thirty-three a pound.",
   "wav": "lineas/s07_l06.wav",
-  "dur": 11.818,
-  "oido": "     ",
-  "sim": 0.08
+  "dur": 6.102,
+  "oido": "one person folds about thirty three pounds an hour after their wage and the soap you keep a dollar thirty three a pound",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -795,9 +795,9 @@
   "quien": "NARRADOR",
   "texto": "In this story it starts at sixty pounds a day. By February, a hundred seventy.",
   "wav": "lineas/s07_l07.wav",
-  "dur": 2.358,
-  "oido": "In this story, it starts at sixty pounds a day.",
-  "sim": 0.75
+  "dur": 4.474,
+  "oido": "In this story, it starts at sixty pounds a day. By February, one hundred seventy.",
+  "sim": 0.97
  },
  {
   "sec": 7,
@@ -805,9 +805,9 @@
   "quien": "NARRADOR",
   "texto": "In five months, wash-dry-fold brings in thirty-five thousand two hundred forty dollars. In February alone, nine thousand five hundred twenty.",
   "wav": "lineas/s07_l08.wav",
-  "dur": 15.792,
-  "oido": "     in February alone     ",
-  "sim": 0.33
+  "dur": 7.948,
+  "oido": "In five months, Wash Dry Fold brings in thirty-five thousand two hundred forty dollars. In February alone, nine thousand five hundred twenty.",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -815,9 +815,9 @@
   "quien": "NARRADOR",
   "texto": "October: five thousand seven hundred thirteen. November: five thousand three hundred seventy-two. December: five thousand two hundred seventy-five. January: eight thousand four hundred sixty-six.",
   "wav": "lineas/s07_l09.wav",
-  "dur": 2.495,
-  "oido": " five thousand two hundred seventy-five",
-  "sim": 0.35
+  "dur": 11.109,
+  "oido": "October five thousand seven hundred thirteen November five thousand three hundred seventy two December five thousand two hundred seventy five January eight thousand four hundred sixty six",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -825,9 +825,9 @@
   "quien": "NARRADOR",
   "texto": "It finally works. Because now it's not a laundromat. It's a laundry service. With employees. And you.",
   "wav": "lineas/s07_l10.wav",
-  "dur": 12.767,
-  "oido": "       ",
-  "sim": 0.14
+  "dur": 6.862,
+  "oido": "it finally works because now it's not a laundromat it's a laundry service with employees and you",
+  "sim": 1.0
  },
  {
   "sec": 7,
@@ -835,9 +835,9 @@
   "quien": "NARRADOR",
   "texto": "You average forty-eight hours a week here. In industry polls, more than a third of owners spend over forty hours a week at the store. Passive was never the product. It was the ad.",
   "wav": "lineas/s07_l11.wav",
-  "dur": 8.388,
-  "oido": "in industry polls   ",
-  "sim": 0.21
+  "dur": 10.738,
+  "oido": "you average forty eight hours a week here. In industry polls, more than a third of owners spend over forty hours a week at the store. Passive was never the product. It was the ad.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -846,8 +846,8 @@
   "texto": "In February, a man walks the rows, opening doors and checking the new machines.",
   "wav": "lineas/s08_l00.wav",
   "dur": 4.294,
-  "oido": " ",
-  "sim": 0.03
+  "oido": "In February, a man walks the rows, opening doors and checking the new machines.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -856,8 +856,8 @@
   "texto": "I own five of these. I like what you did with the wash and fold. Four hundred fifty thousand.",
   "wav": "lineas/s08_l01.wav",
   "dur": 6.569,
-  "oido": "",
-  "sim": 0.0
+  "oido": "I own five of these. I like what you did with the wash and fold. four hundred fifty thousand",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -865,9 +865,9 @@
   "quien": "NARRADOR",
   "texto": "You still owe the bank three hundred ninety-two thousand eight hundred twenty-two. Brokers and lawyers take twenty-seven thousand. You'd walk away with thirty thousand one hundred seventy-eight.",
   "wav": "lineas/s08_l02.wav",
-  "dur": 15.351,
-  "oido": "    ",
-  "sim": 0.04
+  "dur": 9.485,
+  "oido": "steal all the bank three hundred ninety two thousand eight hundred twenty two brokers and lawyers take twenty seven thousand you would walk away with thirty thousand one hundred seventy eight",
+  "sim": 0.95
  },
  {
   "sec": 8,
@@ -875,9 +875,9 @@
   "quien": "NARRADOR",
   "texto": "Plus the thirty-seven thousand four hundred fifty-two in your account. Sixty-seven thousand six hundred thirty. Seven thousand six hundred thirty more than you started with.",
   "wav": "lineas/s08_l03.wav",
-  "dur": 9.01,
-  "oido": "   ",
-  "sim": 0.03
+  "dur": 8.429,
+  "oido": "plus the thirty-seven thousand four hundred fifty-two in your account, sixty-seven thousand six hundred thirty. Seven thousand six hundred thirty more than you started with.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -885,9 +885,9 @@
   "quien": "NARRADOR",
   "texto": "Stay, and you still owe nine more years of rent, five hundred seventy thousand seven hundred dollars. And Columbus plans another eighteen percent on water next year.",
   "wav": "lineas/s08_l04.wav",
-  "dur": 7.34,
-  "oido": "   ",
-  "sim": 0.04
+  "dur": 9.2,
+  "oido": "stay and you still owe nine more years of rent. Five hundred seventy thousand seven hundred dollars. And Columbus plans another eighteen percent on water next year.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -895,9 +895,9 @@
   "quien": "NARRADOR",
   "texto": "But the wash and fold is growing. The new machines don't break. The students are back until May. The worst year is behind you.",
   "wav": "lineas/s08_l05.wav",
-  "dur": 4.816,
-  "oido": "  ",
-  "sim": 0.03
+  "dur": 7.385,
+  "oido": "but the wash and fold is growing. The new machines don't break. The students are back until May. The worst year is behind you.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -905,9 +905,9 @@
   "quien": "NARRADOR",
   "texto": "And for the first time, you know which customers come on Tuesdays, and which ones need their uniforms by six.",
   "wav": "lineas/s08_l06.wav",
-  "dur": 6.948,
-  "oido": "  ",
-  "sim": 0.04
+  "dur": 5.612,
+  "oido": "And for the first time, you know which customers come on Tuesdays and which ones need their uniforms by six.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -915,9 +915,9 @@
   "quien": "NARRADOR",
   "texto": "You say no.",
   "wav": "lineas/s08_l07.wav",
-  "dur": 1.46,
-  "oido": "",
-  "sim": 0.0
+  "dur": 0.667,
+  "oido": "You say no.",
+  "sim": 1.0
  },
  {
   "sec": 8,
@@ -925,9 +925,9 @@
   "quien": "NARRADOR",
   "texto": "February: seven thousand one hundred eight.",
   "wav": "lineas/s08_l08.wav",
-  "dur": 3.492,
-  "oido": " ",
-  "sim": 0.05
+  "dur": 2.333,
+  "oido": "February seven thousand one hundred eight",
+  "sim": 1.0
  },
  {
   "sec": 9,
@@ -935,9 +935,9 @@
   "quien": "NARRADOR",
   "texto": "One year. Forty-four thousand seventy-three washes. Two hundred ninety-nine thousand six hundred seventy-eight dollars in sales.",
   "wav": "lineas/s09_l00.wav",
-  "dur": 7.976,
-  "oido": "  ",
-  "sim": 0.03
+  "dur": 7.237,
+  "oido": "one year forty four thousand seventy three washes two hundred ninety nine thousand six hundred seventy eight dollars in sales",
+  "sim": 1.0
  },
  {
   "sec": 9,
@@ -945,9 +945,9 @@
   "quien": "NARRADOR",
   "texto": "Before the loan, your store made seventy-five thousand three hundred twenty-four. Frank's made a hundred twenty-four thousand eight hundred fifty-two. The difference is mostly Frank's Sunday nights.",
   "wav": "lineas/s09_l01.wav",
-  "dur": 10.708,
-  "oido": "    ",
-  "sim": 0.04
+  "dur": 10.001,
+  "oido": "Before the loan, your store made seventy-five thousand three hundred twenty-four. Franks made one hundred twenty-four thousand eight hundred fifty-two. The difference is mostly Frank's Sunday nights.",
+  "sim": 0.99
  },
  {
   "sec": 9,
@@ -955,9 +955,9 @@
   "quien": "NARRADOR",
   "texto": "After the bank, you kept eight thousand nine hundred fifty-two dollars.",
   "wav": "lineas/s09_l02.wav",
-  "dur": 5.535,
-  "oido": " ",
-  "sim": 0.03
+  "dur": 3.344,
+  "oido": "After the bank, you kept eight thousand nine hundred fifty-two dollars.",
+  "sim": 1.0
  },
  {
   "sec": 9,
@@ -965,9 +965,9 @@
   "quien": "NARRADOR",
   "texto": "To be fair, twenty-five thousand six hundred seventy-eight of those loan payments paid down what you owe. That part is yours, if you ever sell.",
   "wav": "lineas/s09_l03.wav",
-  "dur": 7.962,
-  "oido": "   ",
-  "sim": 0.04
+  "dur": 7.749,
+  "oido": "To be fair, twenty five thousand six hundred seventy eight of those loan payments paid down what you owe. That part is yours if you ever sell.",
+  "sim": 1.0
  },
  {
   "sec": 9,
@@ -975,9 +975,9 @@
   "quien": "NARRADOR",
   "texto": "You worked two thousand four hundred sixty-five hours. That's three dollars and sixty-three cents an hour. Count the principal, fourteen oh five. Denise makes sixteen seventy-eight.",
   "wav": "lineas/s09_l04.wav",
-  "dur": 7.383,
-  "oido": "   ",
-  "sim": 0.03
+  "dur": 10.235,
+  "oido": "You worked two thousand four hundred sixty-five hours. That's three dollars and sixty-three cents an hour. Count the principal. fourteen hundred five. Denise makes sixteen seventy-eight.",
+  "sim": 0.98
  },
  {
   "sec": 9,
@@ -985,9 +985,9 @@
   "quien": "NARRADOR",
   "texto": "You bought a business so your money would work for you. It did. So did you.",
   "wav": "lineas/s09_l05.wav",
-  "dur": 2.352,
-  "oido": " ",
-  "sim": 0.03
+  "dur": 4.629,
+  "oido": "You bought a business so your money would work for you. It did. So did you.",
+  "sim": 1.0
  },
  {
   "sec": 10,
@@ -995,9 +995,9 @@
   "quien": "NARRADOR",
   "texto": "It's March again. You open at six. Denise is already inside.",
   "wav": "lineas/s10_l00.wav",
-  "dur": 2.883,
-  "oido": " ",
-  "sim": 0.04
+  "dur": 4.166,
+  "oido": "It's March again. You open at six. Denise is already inside.",
+  "sim": 1.0
  },
  {
   "sec": 10,
@@ -1006,8 +1006,8 @@
   "texto": "And this time, you know the names of all thirty machines.",
   "wav": "lineas/s10_l01.wav",
   "dur": 3.086,
-  "oido": " ",
-  "sim": 0.04
+  "oido": "In this time, you know the names of all thirty machines.",
+  "sim": 0.97
  },
  {
   "sec": 10,
@@ -1016,8 +1016,8 @@
   "texto": "So, Marcus's offer. Four hundred fifty thousand dollars, and you walk away with seven thousand six hundred thirty more than you started. Would you have sold? One for yes, two for no. Tell me in the comments.",
   "wav": "lineas/s10_l02.wav",
   "dur": 11.478,
-  "oido": "    ",
-  "sim": 0.04
+  "oido": "So, Marcus is offer four hundred fifty thousand dollars, and you walk away with seven thousand six hundred thirty more than you started. Would you have sold? One for yes, two for no. Tell me in the comments.",
+  "sim": 0.99
  },
  {
   "sec": 10,
@@ -1025,8 +1025,8 @@
   "quien": "NARRADOR",
   "texto": "Next time, you open a gym, where most of your members pay you to never show up, and January has to pay for the whole year.",
   "wav": "lineas/s10_l03.wav",
-  "dur": 7.268,
-  "oido": "  ",
-  "sim": 0.03
+  "dur": 6.98,
+  "oido": "Next time you open a gym where most of your members pay you to never show up, and January has to pay for the whole year.",
+  "sim": 1.0
  }
 ]
