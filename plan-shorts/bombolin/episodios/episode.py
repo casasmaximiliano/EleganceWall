@@ -148,7 +148,7 @@ MISSING_3D = set()  # emojis que se dibujaron sin modelo 3D (la auditoría los l
 EMO_TRISTE = ("triste", "lo siento", "qué pena", "me rindo", "nada me sale", "me pesa", "lloro", "llorar",
               "no lo encontré", "me siento raro", "extraño", "solito", "buaa")
 EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "¡qué miedo", "¡cuidado", "¡ay!", "¡oh!",
-                "¡guau", "¡mira", "¡miren", "¡sorpresa", "¡achís", "¿eh?")
+                "¡aaa", "¡guau", "¡mira", "¡miren", "¡sorpresa", "¡achís", "¿eh?")
 
 
 EMO_SUENO = ("sueño", "bostez", "aaauh", "me duermo", "a dormir", "cansad", "zzz…")
@@ -2112,7 +2112,7 @@ class Painter:
                 if a <= tt <= max(a + 0.9, t0 + dur):
                     return 1, 0.0
         n_ = max(3, FPS // 8)
-        if any((fi + d) in self.blink[c] for d in (1, 2)) or any((fi - n_ - d) in self.blink[c] for d in (0, 1)):
+        if any((fi + d) in self.blink[c] for d in (1,)) or any((fi - n_ - d) in self.blink[c] for d in (0,)):
             return 0, -1.0
         if cur and cur[-1][2] == c and tt <= cur[-1][0] + cur[-1][1] + 0.6 and any(k in low for k in EMO_SUENO):
             return 0, -1.0  # con sueño: los párpados a media asta
