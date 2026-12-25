@@ -66,10 +66,28 @@ def _cajas(carpeta, files):
     return {n: d[n][1] for n in files}
 
 
+OJOS_JUNTOS = 4.0  # diferencia máxima entre las dos pupilas, en px de 900 (más se ve bizco)
+
+# corrimiento de cada pupila en reposo (px de 900): Bombolín las tenía metidas hacia la nariz (bizco aun quieto)
+REPOSO = {("PIPO", None): (-6.0, 14.0), ("PIPO", "leve"): (-14.0,), ("PIPO", "tres4"): (-12.0,), ("TOTO", None): (0.0, 6.0),
+          ("TOTO", "tres4"): (-7.0,), ("ABU", None): (0.0, 4.0)}
+
+
+def centrar_ojos(cfg, name, orient=None):
+    """Mueve el reposo de las pupilas (y su recorrido, para que el tope del blanco siga en el mismo lugar)."""
+    for i, d in enumerate(REPOSO.get((name, orient), ())):
+        if i < len(cfg.get("eyes") or []):
+            cfg["eyes"][i][0] += d
+            per = cfg.get("pupil_range_per_eye") or []
+            if i < len(per):
+                per[i]["x"], per[i]["-x"] = max(4, per[i]["x"] - d), max(4, per[i]["-x"] + d)
+    return cfg
+
+
 class Rig:
     def __init__(self, folder, name, box, full=None):
         self.dir = os.path.join(folder, name)
-        self.cfg = json.load(open(os.path.join(self.dir, "rig.json")))
+        self.cfg = centrar_ojos(json.load(open(os.path.join(self.dir, "rig.json"))), name)
         self.N = int(900 * WS)
         # recorte: el cuadro del sprite normal (box, en px de 900) con margen arriba y a los costados para brazos y cabeza
         x0, y0, x1, y1 = box
@@ -160,6 +178,9 @@ class Rig:
         if ed is None:
             print("AVISO rig: sin eyes_mask/pupil, pupilas sin control", self.dir, flush=True)
         lay = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
+        # los dos ojos miran juntos (25/12): antes cada uno frenaba por su cuenta en su borde y, en las capas giradas
+        # (un solo ojo con pupila móvil; la del otro viene pintada), una pupila se movía y la otra no: quedaban bizcos
+        mov = []
         for i, (ex, ey) in enumerate(c["eyes"]):
             rr = per[i] if per and i < len(per) else rx
             dx = gx * (rr.get("x", r) if gx > 0 else rr.get("-x", r)) * WS
@@ -172,7 +193,15 @@ class Rig:
                 while t > 0 and self._vis(mi, pa, cx + dx * t, cy + dy * t) < a0 - 0.02 * tot:
                     t -= 0.05
                 dx, dy = dx * max(0.0, t), dy * max(0.0, t)
-            lay.alpha_composite(pup, (int(cx + dx - pup.width / 2), int(cy + dy - pup.height / 2)))
+            mov.append((dx, dy))
+        junto = OJOS_JUNTOS * WS
+        if len(mov) > 1:
+            mx, my = min((m_[0] for m_ in mov), key=abs), min((m_[1] for m_ in mov), key=abs)
+            mov = [(mx + max(-junto, min(junto, x_ - mx)), my) for x_, _ in mov]
+        elif mov:
+            mov = [tuple(max(-junto, min(junto, v_)) for v_ in mov[0])]
+        for (ex, ey), (dx, dy) in zip(c["eyes"], mov):
+            lay.alpha_composite(pup, (int(ex * WS + dx - pup.width / 2), int(ey * WS + dy - pup.height / 2)))
         mask = self.img("eyes_mask.png")
         if mask is not None:
             a = ImageChops.multiply(lay.getchannel("A"), mask.getchannel("A"))
@@ -297,7 +326,7 @@ class Orient(Rig):
 
     def __init__(self, folder, name, orient, front):
         self.dir = os.path.join(folder, name, orient)
-        self.cfg = json.load(open(os.path.join(self.dir, "rig.json")))
+        self.cfg = centrar_ojos(json.load(open(os.path.join(self.dir, "rig.json"))), name, orient)
         self.N = int(900 * WS)
         self.front = front
         self.name, self.orient = name, orient

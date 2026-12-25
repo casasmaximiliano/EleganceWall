@@ -87,3 +87,4 @@
 - **`CAM(vista, frase, fija=True, abierto=True)`**: plano general entero, sin acercamiento ni recortes, para momentos en que hay que ver a todos (el ojo del T-Rex que se abre).
 - **Vida del valle (`_vida_valle` en `episode.py`)**: humo del volcán, lava que late, mariposas 3D de flor en flor y luciérnagas de noche; vale para los temas `valle_dinos`, `valle_tarde` y `valle_noche` (los dos últimos son copias teñidas de las vistas de `valle_dinos`).
 - **Tirón de cámara**: la corrección de encuadre ahora mantiene la meta elegida (`meta` en `camara_estable`).
+- **Ojos bizcos (corregido el 25/12, lo vio el usuario en Lula, día 27)**: en `rig.py`, las dos pupilas se mueven juntas (`OJOS_JUNTOS`), en las capas giradas la pupila móvil casi no se corre (la otra viene pintada) y `REPOSO` centra las de Bombolín, Toto y Abu. Al agregar un personaje, mirar su hoja de miradas.
