@@ -769,7 +769,7 @@ def put_pupils(cv, rig, pup, mask, look=(0, 0), rot=0, pivot=None):
 def compose(who, rig, d, tag, order, legs="parado", rot=None, head_rot=0, look=(0, 0), shadow=True):
     """Arma un cuadro con las capas, como lo haría el motor. tag = m{m}_c{c} (LULA: calm_m0_c0)."""
     cf = CHAR[who]
-    guest = cf.get("guest")
+    guest = cf.get("guest") or rig.get("orient") in ATRAS  # de espalda no hay pupilas ni máscara de ojos
     closed = tag.endswith("c1")
     m_c = tag[-5:]
     rot = rot or {}

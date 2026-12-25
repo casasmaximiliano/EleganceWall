@@ -1690,6 +1690,8 @@ class Painter:
                 ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
                 orients = getattr(rg, "orients", {})
                 gir = self._girando(c, tt) if acc else None
+                if gir is None and os.environ.get("BOMBOLIN_SOLO_GIRO"):  # para corregir solo las vueltas de un video ya hecho
+                    orients = {k_: v_ for k_, v_ in orients.items() if k_ not in ("atras4", "espalda")}
                 yw = self._yaw(c, orients, sg, pl, tt, speaking, gir)
                 quieto = None
                 if yw is None:
