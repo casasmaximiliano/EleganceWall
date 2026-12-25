@@ -1,4 +1,4 @@
-// EP03 (laundromat): tomas propias en ep02_n1..n3 + todas las de EP01 reutilizables por clave.
+// EP03 (laundromat): tomas propias en ep03_n1..n3 + todas las de EP01 y EP02 reutilizables por clave.
 // Las tomas salen de ep01_piloto.js (A…L) y de los módulos por nivel escenas/ep01_*.js que exportan TOMAS = {clave: async (M, p) => ({camara(t)})}.
 // p.dur = duración de la toma en el video (la cámara debe usarla para su recorrido). t es local (arranca en 0).
 import {TOMAS as PILOTO} from './ep01_piloto.js';

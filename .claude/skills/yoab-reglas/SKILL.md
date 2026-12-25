@@ -14,7 +14,7 @@ Base de todas las rutas: `estudio-moni/canal3d/` (C3D) y `estudio-moni/youopen/`
 5. **Nada se programa sin control de calidad** de un agente que no haya hecho ese trabajo: sin errores, voz sincronizada, sin parpadeos.
 6. **Shorts:** siempre después de publicado el largo del que salen, y con ese largo como "video relacionado" (lo pone Maxi a mano en YouTube Studio). La cantidad no es fija: solo los que sean entretenidos.
 7. **Cadencia:** videos 1 a 10, tres por semana (lun, mié y vie 18:00 de Argentina); desde el 11, dos por semana. Manda `YO/ESTADO.md`.
-8. **EP03: no tocar** hasta que Maxi lo pida.
+8. Lo que Maxi pida frenar no se toca hasta que él lo retome (ver `YO/ESTADO.md`).
 
 ## 2. Seguridad
 - Nunca pedir ni escribir claves o secretos en el chat, en el código o en commits. Las credenciales van por el formulario seguro o la configuración del entorno.
