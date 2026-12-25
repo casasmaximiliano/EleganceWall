@@ -119,7 +119,11 @@ class Rig:
             return im if im.width == self.N else im.resize((self.N, self.N), Image.LANCZOS)
         return im.resize((max(1, int(im.width * WS / k)), max(1, int(im.height * WS / k))), Image.LANCZOS)
 
+    ojo = 0.0  # gesto de los ojos (25/12): 1 = bien abiertos (sorpresa), -1 = entornados (medio parpadeo)
+
     def _memo(self, key, fn):
+        if self.ojo and key[0] in ("bodyp", "head"):
+            key = tuple(key) + ("ojo", self.ojo)
         return MEM.get((self.dir,) + tuple(key), fn)
 
     def _rot(self, fname, ang, pivot):
@@ -208,6 +212,101 @@ class Rig:
             lay.putalpha(a)
         out = base.copy()
         out.alpha_composite(lay)
+        return self._gesto_ojos(out) if self.ojo else out
+
+    def _gesto_ojos(self, im):
+        """Agranda o entorna los ojos estirando la zona de cada ojo (no agrega nada a la cara): la piel de alrededor
+        acompaña y no se corta."""
+        import cv2
+        import numpy as np
+        m = self.img("eyes_mask.png")
+        if m is None:
+            return im
+        a = np.asarray(m.getchannel("A")) > 60
+        n, _, st, cen = cv2.connectedComponentsWithStats(a.astype(np.uint8))
+        xx, yy = np.meshgrid(np.arange(self.N, dtype=np.float32), np.arange(self.N, dtype=np.float32))
+        mx, my = xx.copy(), yy.copy()
+        comps = [j for j in range(1, n) if st[j][4] >= 200 * WS]
+        if len(comps) < 2:  # de costado hay un solo ojo móvil (el otro viene pintado): los dos iguales o ninguno
+            return im
+        if self.ojo < 0:
+            return self._parpado(im, a, st, comps)
+        k = self.ojo
+        esx, esy = 1 + 0.10 * k, 1 + 0.15 * k
+
+        def eje(d, r, e, lim):  # distancia de salida -> de origen: dentro del ojo escala, afuera vuelve a la normal
+            t = np.abs(d)
+            q = np.where(t < e * r, t / e, np.where(t < lim * r, r + (t - e * r) * (lim * r - r) / (lim * r - e * r), t))
+            return np.sign(d) * q
+        for j in comps:
+            cx, cy = st[j][0] + st[j][2] / 2, st[j][1] + st[j][3] / 2
+            rx, ry = st[j][2] / 2 + 3 * WS, st[j][3] / 2 + 3 * WS
+            dx, dy = xx - cx, yy - cy
+            vx = np.clip((1.45 - np.abs(dx) / rx) / 0.4, 0, 1)
+            vy = np.clip((1.45 - np.abs(dy) / ry) / 0.4, 0, 1)
+            mx += (eje(dx, rx, esx, 1.45) - dx) * vy
+            my += (eje(dy, ry, esy, 1.45) - dy) * vx
+        s_ = np.asarray(im).astype(np.float32)
+        al = s_[..., 3:4] / 255
+        s_[..., :3] *= al
+        o = cv2.remap(s_, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        o[..., :3] /= np.maximum(o[..., 3:4] / 255, 1e-3)
+        return Image.fromarray(o.clip(0, 255).astype(np.uint8), "RGBA")
+
+    def _parpado(self, im, a, st, comps):
+        """Medio párpado: la piel de la cara con ojos cerrados (sin la rayita) baja sobre la mitad de arriba del ojo."""
+        import cv2
+        import numpy as np
+        cer = self.img(self._cerrada) if getattr(self, "_cerrada", None) else None
+        if cer is None:
+            return im
+        out = np.asarray(im).copy()
+        c = np.asarray(cer.convert("RGBA"))
+        yy = np.arange(self.N, dtype=np.float32)[:, None]
+        xx = np.arange(self.N, dtype=np.float32)[None, :]
+        for j in comps:
+            x, y, w, h = (int(v) for v in st[j][:4])
+            g = int(8 * WS)
+            Y0, Y1, X0, X1 = max(0, y - g), y + h + g, max(0, x - g), x + w + g
+            piel = c[Y0:Y1, X0:X1, :3].copy()
+            lum = piel.max(-1)
+            raya = cv2.dilate((lum < 0.62 * np.median(lum)).astype(np.uint8), np.ones((int(7 * WS) | 1,) * 2, np.uint8))
+            piel = cv2.inpaint(piel, raya, 5, cv2.INPAINT_TELEA)
+            cae = y + 0.50 * h + 0.05 * h * (1 - ((xx[:, X0:X1] - x - w / 2) / (w / 2)) ** 2)  # borde apenas curvo
+            d = cae - yy[Y0:Y1]
+            zona = cv2.GaussianBlur(cv2.dilate(a[Y0:Y1, X0:X1].astype(np.uint8), np.ones((int(5 * WS) | 1,) * 2, np.uint8)).astype(np.float32), (0, 0), 1.2 * WS)
+            m = (np.clip(d / (1.5 * WS) + 0.5, 0, 1) * zona)[..., None]
+            som = (1 - 0.30 * np.clip(1 - np.abs(d) / (5 * WS), 0, 1))[..., None]  # filo del párpado
+            blq = out[Y0:Y1, X0:X1, :3]
+            out[Y0:Y1, X0:X1, :3] = (blq * (1 - m) + piel * som * m).clip(0, 255).astype(np.uint8)
+        return Image.fromarray(out, "RGBA")
+
+    def garras(self, arm_l=0.0, arm_r=0.0):
+        """La punta de cada brazo (la mano) sola, con esos ángulos: se dibuja DELANTE de lo que sostiene, así lo agarra
+        de verdad y no queda pegado encima (25/12). {"L": recorte del tamaño de compose, "R": ...}."""
+        import numpy as np
+        pts = self.manos(arm_l, arm_r)
+        out = {}
+        for side, ang in (("L", arm_l), ("R", arm_r)):
+            arm = self.cfg.get("arms", {}).get(side)
+            if side not in pts or not arm:
+                continue
+
+            def mk(side=side, ang=ang, arm=arm):
+                im = self._rot(f"arm_{side}.png", ang, arm["pivot"]).crop(self.crop)
+                fr = self._rot(f"arm_{side}_front.png", ang, arm["pivot"]) if self.img(f"arm_{side}_front.png") is not None else None
+                if fr is not None:
+                    im = im.copy()
+                    im.alpha_composite(fr.crop(self.crop))
+                x, y = pts[side]
+                r = 58 * WS
+                yy, xx = np.mgrid[0:im.height, 0:im.width]
+                m = np.clip((r - np.hypot(xx - x, yy - y)) / (0.22 * r), 0, 1)
+                a = np.asarray(im.getchannel("A"), dtype=np.float32) * m
+                im = im.copy()
+                im.putalpha(Image.fromarray(a.astype(np.uint8)))
+                return im
+            out[side] = self._memo(("garra", side, round(ang)), mk)
         return out
 
     def manos(self, arm_l=0.0, arm_r=0.0):
@@ -275,6 +374,7 @@ class Rig:
         for name in cfg.get("order", ["body"]):
             if name == "body":
                 # (con un pie en el aire no hay capa de ojos cerrados: se ven abiertos, con sus pupilas, no en blanco)
+                self._cerrada = body_f.replace("_c0.png", "_c1.png")
                 if not has_head and (c == 0 or body_f.endswith("_c0.png")):
                     lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
                 else:
@@ -283,6 +383,7 @@ class Rig:
                 hf = f"head_m{m}_c{c}.png"
                 if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
                     hf = f"head_{mood}_m{m}_c{c}.png"  # cara con emoción (sorpresa, triste)
+                self._cerrada = hf.replace("_c0.png", "_c1.png")
                 hp = cfg["head_pivot"]
                 hd = round(head)
 

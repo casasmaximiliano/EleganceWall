@@ -686,7 +686,9 @@ class Dibujo:
                 from episode import soft_shadow
                 shd = soft_shadow(max(4, int(im.width * 0.5 / (1 + 0.6 * alto_aire))), 0.6 / (1 + alto_aire))
                 P._put(layer, shd, (int(su - shd.width / 2), int(sv - shd.height / 2)), z, eps=eps)
+                if alto_aire < 0.5 and im.height > 20:
+                    P._sombra_sol(layer, im, su, sv, z, min(1.0, 2 * alto_aire), P._tema_now)
             # en el piso o en la caja: margen grande (el piso de adelante no le corta la base); en la mano: lo tapa lo
             # mismo que al personaje
-            P._put(layer, im, xy, z, eps=eps if ocl else None)
+            P._put(layer, P._luz(im, P._tema_now), xy, z, eps=eps if ocl else None)
         return f

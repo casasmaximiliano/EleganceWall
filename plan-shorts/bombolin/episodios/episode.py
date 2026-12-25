@@ -151,6 +151,10 @@ EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "�
                 "¡guau", "¡mira", "¡miren", "¡sorpresa", "¡achís", "¿eh?")
 
 
+EMO_SUENO = ("sueño", "bostez", "aaauh", "me duermo", "a dormir", "cansad", "zzz…")
+EMO_RISA = ("ja, ja", "ji, ji", "je, je", "jo, jo", "ji… ji", "jaja", "jiji")
+
+
 def emo_texto(txt):
     t = (txt or "").lower()
     if any(k in t for k in EMO_TRISTE):
@@ -905,6 +909,7 @@ class Painter:
         self.vivos, self._vivo_peg, self._zd_prev = {}, {}, {}
         self.zd, self.foot, self._flip = {}, {}, {}
         self.manos = {}
+        self._tema_now = ""
         self._lado_prev = {}
         self._yaw_obj = {}  # hacia dónde mira cada uno (para lo que lleva en la mano)
         self._sv = {}  # valores suavizados en el tiempo (ver _suave)
@@ -952,21 +957,73 @@ class Painter:
         achatada y torcida, borrosa y transparente; la profundidad del escenario la tapa como al personaje."""
         a = s2.getchannel("A")
         k = 3
-        w, h = max(2, a.width // k), max(2, int(a.height * 0.28) // k)
+        noche, tarde = "noche" in (theme or "") or theme in ("xmas", "night", "pueblo_navidad", "cave"), "tarde" in (theme or "")
+        w, h = max(2, a.width // k), max(2, int(a.height * (0.40 if tarde else 0.28)) // k)  # sol bajo = sombra larga
         sm = a.resize((w, h), Image.BILINEAR)
         sh = 1.5  # corrimiento a la izquierda por cada píxel de alto
         W2 = w + int(h * sh) + 2
         sm = sm.transform((W2, h), Image.AFFINE, (1, -sh, 0, 0, 1, 0), resample=Image.BILINEAR)
-        sm = sm.filter(ImageFilter.GaussianBlur(max(1.0, w * 0.03)))
-        fuerza = 0.30 * (1 - air)
-        if theme in ("xmas", "night", "pueblo_navidad", "cuarto_noche", "cave"):
-            fuerza *= 0.55
-        al = sm.point(lambda v, f_=fuerza: int(v * f_))
-        img = Image.new("RGBA", sm.size, (25, 25, 55, 0))
-        img.putalpha(al)
+        mg = max(3, int(w * 0.18))  # margen: el borde difuso no se corta en línea recta
+        lienzo = Image.new("L", (sm.width + 2 * mg, h + 2 * mg), 0)
+        lienzo.paste(sm, (mg, mg))
+        sm = lienzo
+        # nítida junto a los pies y cada vez más difusa y clara a lo lejos (25/12), como una sombra de verdad
+        cerca = np.asarray(sm.filter(ImageFilter.GaussianBlur(max(0.8, w * 0.012))), dtype=np.float32)
+        lejos = np.asarray(sm.filter(ImageFilter.GaussianBlur(max(1.5, w * 0.06))), dtype=np.float32)
+        t = np.clip((np.arange(sm.height, dtype=np.float32) - mg) / max(1, h - 1), 0, 1)[:, None]  # 1 = los pies
+        fuerza = 0.38 * (1 - air) * (0.55 if noche else 1.0)
+        al = (cerca * t + lejos * (1 - t)) * (0.55 + 0.45 * t) * fuerza
+        img = Image.new("RGBA", sm.size, (14, 20, 60, 0) if noche else (52, 26, 48, 0) if tarde else (25, 25, 55, 0))
+        img.putalpha(Image.fromarray(al.clip(0, 255).astype(np.uint8)))
         img = img.resize((img.width * k, img.height * k), Image.BILINEAR)
-        xy = (int(px - img.width + w * k / 2), int(foot_y - img.height + 0.02 * img.height))
-        self._put(frame, img, xy, z, eps=0.08)
+        xy = (int(px - img.width + mg * k + w * k / 2), int(foot_y - img.height + mg * k + 0.02 * h * k))
+        self._put(frame, img, xy, z, eps=max(0.08, 0.6 * self._eps_piso(w * k, z)))
+
+    def _eps_piso(self, ancho, z=None):
+        """Margen de profundidad de una sombra en el piso: su mitad de adelante está más cerca de la cámara que los pies
+        (sin este margen el propio piso la cortaba en línea recta)."""
+        if self.mcur is None:
+            return None
+        return min(1.6, 0.35 * ancho / max(1e-6, self.mcur["V"].ppu(z or 8.0, self.W, self.H)))
+
+    LUZ = {"tarde": ((255, 190, 110), 0.55), "noche": ((150, 190, 255), 0.45), "": ((255, 246, 205), 0.34)}
+
+    def _luz(self, im, theme):
+        """La luz del escenario sobre el personaje u objeto (25/12): el borde del lado del sol (derecha) brilla, el otro
+        lado queda apenas más oscuro y por abajo sube el color del piso. No cambia sus colores ni sus rasgos."""
+        if not (MEJORAS and self.mcur is not None) or im.width < 24 or im.height < 24:
+            return im
+        import cv2
+        th = theme or ""
+        col, f = self.LUZ["tarde" if "tarde" in th else "noche" if "noche" in th or th in ("night", "xmas") else ""]
+        if self.mcur["V"].cfg.get("interior") or "cuarto" in th or "room" in th or "cocina" in th:
+            f *= 0.5
+        key = ("piso", th, self.mcur["vn"])
+        if key not in self._mbg:
+            big = self.mundo_bg(theme, self.mcur["vn"], self.mcur["V"], self.mcur["ox"])[0]
+            m = np.asarray(big.crop((0, int(0.72 * big.height), big.width, big.height)).resize((8, 4)).convert("RGB"), np.float32)
+            self._mbg[key] = m.reshape(-1, 3).mean(0)
+        piso = self._mbg[key]
+        arr = np.array(im)
+        h, w = arr.shape[:2]
+        q = max(1, int(round(max(w, h) / 320)))
+        a = cv2.resize(arr[..., 3], (max(2, w // q), max(2, h // q)), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        hh_, ww_ = a.shape
+        d = 0.022 * max(ww_, hh_)
+        M = np.float32([[1, 0, -d], [0, 1, d * 0.8]])
+        bl = cv2.GaussianBlur(a, (0, 0), 0.9 * d)
+        borde = np.clip(a - cv2.warpAffine(bl, M, (ww_, hh_)), 0, 1)
+        opu = np.clip(a - cv2.warpAffine(bl, np.float32([[1, 0, 2 * d], [0, 1, -1.2 * d]]), (ww_, hh_)), 0, 1)
+        abajo = np.clip(np.linspace(-0.9, 1, hh_, dtype=np.float32), 0, 1)[:, None] ** 1.5 * 0.14
+        sombra = cv2.GaussianBlur(opu, (0, 0), 0.7 * d) * 0.16
+        rgb = np.empty((hh_, ww_, 3), np.float32)  # suma de luz
+        gan = 1 - sombra - borde * f * 0.55 - abajo
+        for j in range(3):
+            rgb[..., j] = borde * f * 0.55 * min(255.0, col[j] * 1.08) + abajo * min(255.0, piso[j] * 1.1)
+        gan = cv2.resize(gan, (w, h), interpolation=cv2.INTER_LINEAR)
+        rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_LINEAR)
+        arr[..., :3] = cv2.add(cv2.multiply(arr[..., :3].astype(np.float32), cv2.merge([gan] * 3)), rgb).clip(0, 255).astype(np.uint8)
+        return Image.fromarray(arr, "RGBA")
 
     def _reluz(self, layer, theme, vn, big, cx, cy, z):
         """Mejora 1 (14/12): los personajes y objetos toman un poco del color y la luz del escenario (el rosado
@@ -1041,6 +1098,26 @@ class Painter:
 
         if theme.startswith("valle_"):
             self._vida_valle(fr, theme, (x0, y0, sx), tt)
+
+    def _viento(self, fr, theme, win, tt):
+        """Las plantas del escenario se hamacan con el viento (viento.py)."""
+        V = self.mcur["V"]
+        if V.tira:
+            return fr
+        key = ("viento", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)))
+        if key not in self._mbg:
+            import viento
+            try:
+                self._mbg[key] = viento.campos(V, theme, self.W, self.H, self.mcur["ox"], self.mcur["D"])
+            except Exception as e:  # noqa: BLE001
+                print("AVISO viento:", theme, self.mcur["vn"], repr(e), flush=True)
+                self._mbg[key] = None
+        F = self._mbg[key]
+        if F is None:
+            return fr
+        import viento
+        im = np.ascontiguousarray(np.asarray(fr.convert("RGB")))
+        return Image.fromarray(viento.soplar(im, F, win, self.W, self.H, tt))
 
     def _vida_valle(self, fr, theme, win, tt):
         """Vida del valle (25/12), en su lugar del mundo 3D (los muebles y las plantas la tapan): el volcán echa humito
@@ -1541,11 +1618,13 @@ class Painter:
                                 frame.alpha_composite(im_s, (max(0, int(px - sax)), max(0, int(by_ - say))))
                         else:
                             shd = soft_shadow(int(e.width * 0.45), 0.5)
-                            self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
+                            self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=self._eps_piso(shd.width))
                         up = int(sube or 0)
                         xy = (int(px - anc[0]), int(by_ - anc[1] - up))
                         if mc:
-                            self._put(frame, s2, xy, zc)
+                            if MEJORAS and up < 0.05 * e.height:
+                                self._sombra_sol(frame, s2, px, by_, zc, 0.0, sg.get("theme"))
+                            self._put(frame, self._luz(s2, sg.get("theme")), xy, zc)
                             self.zd[it], self.foot[it] = zc, by_
                         else:
                             frame.alpha_composite(s2, (max(0, xy[0]), max(0, xy[1])))
@@ -1557,7 +1636,7 @@ class Painter:
                         continue
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
-                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc)
+                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=self._eps_piso(shd.width))
                     if mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
                         wk, ph_w = pl[it]["walk"], pl[it]["phase"]
                         e = e.rotate(-4 * pl[it]["dirx"] * wk + 3 * math.sin(math.pi * ph_w) * wk,
@@ -1585,7 +1664,9 @@ class Painter:
                         top -= int(hop * (4.0 if g == "Canguro" else 1.0))
                         e = e.rotate(-6 * run, resample=Image.BICUBIC, expand=True)
                     if mc:
-                        self._put(frame, e, (px - e.width // 2, top), zc)
+                        if MEJORAS and by_ - top - e.height < 0.05 * e.height:
+                            self._sombra_sol(frame, e, px, by_, zc, 0.0, sg.get("theme"))
+                        self._put(frame, self._luz(e, sg.get("theme")), (px - e.width // 2, top), zc)
                         self.zd[it], self.foot[it] = zc, by_
                     else:
                         frame.alpha_composite(e, (px - e.width // 2, max(0, top)))
@@ -1633,6 +1714,11 @@ class Painter:
                     mouth = acc["boca"]
                 if acc["camara"]:
                     self._acc_cam = c
+            ojo_ = 0.0
+            if MEJORAS and mc and rg_ is not None and fi >= FPS:
+                bl, ojo_ = self.gesto_ojos(c, bl, fi)
+                if c == "ABU":  # detrás de los lentes no se deforma nada
+                    ojo_ = 0.0
             spr = self.char_sprite(c, mouth, bl, fi, sg.get("mood", "calm"))
             bounce = abs(math.sin(tt * 7)) * 0.02 * H if is_sp else abs(math.sin(tt * 2 + i)) * 0.006 * H
             sq = 1 + (0.035 * math.sin(tt * 14) if is_sp else 0)
@@ -1714,7 +1800,7 @@ class Painter:
             rg = self.rigs.get(c) if not self.variant.get(c) else None
             rig_pad = 0
             o_anc = o_sombra = None
-            manos_l = None
+            manos_l, garras, lado_g = None, [], set()
             self.manos.pop(c, None)
             if rg is not None:
                 # personaje articulado: brazos, cabeza, ojos y alas según lo que pasa en la escena
@@ -1778,6 +1864,9 @@ class Painter:
                     if O is not None and gir is not None and "espalda" in orients:
                         self._sin_aplastar(acc, gir)  # la vuelta se ve con sus lados de verdad, no aplastándose
                     quieto = q_ and O is not None
+                if O is not None and MEJORAS and mc and rg.cfg.get("arms") and gir is None and self._sostiene(c) \
+                        and pl[c].get("walk", 0) < 0.05 and not run > 0.05:
+                    O, quieto = None, None  # con algo en la mano y quieto: de frente, así se ve cómo lo agarra
                 if acc:  # la acción manda sobre brazos, cabeza y mirada (fundido con lo de siempre)
                     if acc["brazos"] is not None:
                         w_ = acc["w_brazos"]
@@ -1789,6 +1878,7 @@ class Painter:
                     if acc["ojos"]:
                         head *= 0.6
                 if O is not None:
+                    O.ojo = ojo_
                     # de costado (perfil o tres cuartos) o de espalda: piernas del ciclo sincronizadas con lo que
                     # avanza (sin patinar), rebote y sombra de cada cuadro, brazos y cola que se balancean y mirada
                     # hacia adelante; a la izquierda se espeja
@@ -1826,9 +1916,23 @@ class Painter:
                     if forma and m_ == 1 and mood_ is None and c in ("PIPO", "TOTO", "ZUMBI", "ABU"):
                         # mejora 5: la «o» redonda grande y la «u» redonda chiquita
                         mood_, m_ = "sorpresa", (1 if forma == "o" else 0)
+                    lado_g = self._sostiene(c) if MEJORAS and mc and rg.cfg.get("arms") else set()
+                    if lado_g and not (acc and (acc["brazos"] is not None or acc["apunta"])):
+                        for l_ in lado_g:  # el brazo que sostiene se levanta un poco (el peso se nota)
+                            if (l_ == "der") != bool(flip):
+                                rb = max(rb, self._alza + 4 * math.sin(tt * 2.2))
+                            else:
+                                ra = max(ra, self._alza + 4 * math.sin(tt * 2.2))
+                    rg.ojo = ojo_
                     comp = rg.compose(m_, bl, mood_, head=head, arm_l=-ra, arm_r=rb,
                                       wings=22 * math.sin(tt * 42), gx=gx, gy=gy, pie=pie_)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
+                    garras = []
+                    if lado_g:
+                        for g_, im_ in rg.garras(-ra, rb).items():
+                            if ("der" if (g_ == "R") != bool(flip) else "izq") in lado_g:
+                                im_ = im_.resize((max(1, int(im_.width * kk)), max(1, int(im_.height * kk))), Image.BILINEAR)
+                                garras.append(im_.transpose(Image.FLIP_LEFT_RIGHT) if flip else im_)
                     s2 = comp.resize((max(1, int(comp.width * kk)), max(1, int(comp.height * kk))), Image.BILINEAR)
                     rig_pad = int(rg.pad_top * kk)
                     ww = int(rg.core_w * kk)
@@ -1917,6 +2021,7 @@ class Painter:
                 b_ = self.cbox[c]
                 self.cbox[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
             if mc:
+                s2 = self._luz(s2, sg.get("theme"))
                 self._put(frame, s2, xy, zc, paste=True)
             else:
                 frame.paste(s2, xy, s2)
@@ -1929,6 +2034,11 @@ class Painter:
                 self.acc_fx(frame, "estrellas", acc["estrellas"], px, hy_, self.box[c][3], zc, tt)
             pos[c] = px
             self._pegados(frame, c, tt, "despues")  # lo que lleva encima o en la mano (queda tapado por los de adelante)
+            if garras and mc and c not in self._inv and not (acc and (abs(acc["rot"]) > 0.5 or acc["sx"] != 1.0)):
+                for im_ in garras:  # los dedos van por delante de lo que agarra
+                    if tilt:
+                        im_ = im_.rotate(tilt, resample=Image.BICUBIC, expand=True)
+                    self._put(frame, im_, xy, zc)
         for g in grounds:  # los objetos del piso más cerca de la cámara que todos
             self._ground_mundo(frame, g[1], tt)
         self.last_pos = dict(pos)
@@ -1980,7 +2090,33 @@ class Painter:
             t0, dur, sp, txt = cur[-1]
             if sp == c and tt <= t0 + dur + 0.25:
                 return emo_texto(txt)
+            if MEJORAS and sp != c and sp != "ALL":  # los que escuchan también reaccionan, cada uno a su tiempo
+                e_ = emo_texto(txt)
+                r0 = t0 + 0.45 + 0.13 * (sum(map(ord, c)) % 4)
+                if e_ and r0 <= tt <= r0 + (1.3 if e_ == "sorpresa" else 2.2):
+                    return e_
         return None
+
+    def gesto_ojos(self, c, bl, fi):
+        """(ojos cerrados, gesto): risa con los ojos, ojos grandes de sorpresa y parpadeo con medio párpado."""
+        tt, si = self.now, getattr(self, "_si", None)
+        if si is None or bl == 1:
+            return bl, 0.0
+        cur = [f for f in self._frases_de(si) if f[0] <= tt]
+        if cur:
+            t0, dur, sp, txt = cur[-1]
+            low = (txt or "").lower()
+            if any(k in low for k in EMO_RISA):
+                j = min(low.find(k) for k in EMO_RISA if k in low) / max(1, len(low))
+                a = t0 + j * dur + (0.05 if sp == c else 0.4 + 0.13 * (sum(map(ord, c)) % 4))
+                if a <= tt <= max(a + 0.9, t0 + dur):
+                    return 1, 0.0
+        n_ = max(3, FPS // 8)
+        if any((fi + d) in self.blink[c] for d in (1, 2)) or any((fi - n_ - d) in self.blink[c] for d in (0, 1)):
+            return 0, -1.0
+        if cur and cur[-1][2] == c and tt <= cur[-1][0] + cur[-1][1] + 0.6 and any(k in low for k in EMO_SUENO):
+            return 0, -1.0  # con sueño: los párpados a media asta
+        return 0, 1.0 if self.emo(c) == "sorpresa" else 0.0
 
     def _mood_de(self, c, sg):
         """El «mood» que se le pasa al rig: Lula usa el color de la escena (o «sad» si está triste); los demás, la
@@ -2697,6 +2833,19 @@ class Painter:
             elif 0 <= x - n < 0.5:
                 apl = 0.07 * (1 - (x - n) / 0.5)
         return salto, incl, apl, (fx, fy)
+
+    def _sostiene(self, who):
+        """De qué lados de la pantalla («der», «izq») tiene algo agarrado con la mano en este cuadro."""
+        out, self._alza = set(), 46  # _alza: cuánto levanta el brazo (agarra=grados)
+        for it in getattr(self, "_stage_items", []):
+            if it.get("who") == who and it["mode"] == "on":
+                self._alza = it.get("agarra") or self._alza
+                dx, dy = it["at"]
+                if it.get("agarra") or it.get("mano", abs(dx) >= 0.3 and 0.2 <= dy <= 0.8):
+                    out.add("der" if dx > 0 else "izq")
+        if self._vivo_peg.get(who):
+            out.add("der")
+        return out
 
     PEGADOS = ("on", "front")  # (lo que vuela alrededor va al final: tiene que conocer todas las caras)
 
@@ -3447,7 +3596,7 @@ class Painter:
                 self.text(d, W // 2, int(0.74 * H), TXT[self.lang]["bye"], int(0.08 * H), (255, 214, 60), sw=8)
                 self.text(d, W // 2, int(0.86 * H), TXT[self.lang]["show"], int(0.05 * H), (255, 255, 255), sw=6)
         else:
-            theme = sg["theme"]
+            theme = self._tema_now = sg["theme"]
             rc = self.race.get(si)
             self.race_cur = rc
             esc = self.mundo.get(si)
@@ -3556,6 +3705,7 @@ class Painter:
                 x0, y0, x1, y1 = self.mcur["esc"].ventana(max(1.0, z), cx, cy)
                 fr = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1))).resize((W, H), Image.BILINEAR)
                 if MEJORAS:
+                    fr = self._viento(fr, theme, (x0, y0, x1, y1), tt)
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
                     if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
                         fr = fr.filter(ImageFilter.GaussianBlur(float(min(3.2, (zz - 1.18) * 7) * W / 1920)))
