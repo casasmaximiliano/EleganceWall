@@ -1,0 +1,2330 @@
+{
+ "secciones": {
+  "0": {
+   "musica": "tema_apertura",
+   "musica_gan": -3
+  },
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -5
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "musica_gan": -2,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e3a_fachada",
+    "p": {
+     "v": "orbita"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "key",
+      "sub": {
+       "en": "THE DEAL · $440,000",
+       "es": "EL TRATO · $440,000"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_apertura",
+   "musica_gan": -2,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e3a_local",
+    "p": {
+     "v": "manana"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "calendar",
+      "sub": {
+       "en": "OPENING MONTH · MARCH",
+       "es": "EL PRIMER MES · MARZO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s00_l00": {
+   "toma": [
+    {
+     "k": "e3a_tubos",
+     "en": 0
+    }
+   ],
+   "hud": [
+    {
+     "c": "gancho",
+     "en": 0,
+     "mas": -0.3,
+     "hasta": "fin",
+     "y": 300,
+     "amount": 60000,
+     "icon": "piggy",
+     "then": [
+      "key",
+      "arrow",
+      "question"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": -0.25,
+     "gan": -5
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": -0.1,
+     "gan": -8
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.24000000000000002,
+     "gan": -9
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.5800000000000001,
+     "gan": -10
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.92,
+     "gan": -11
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 1.26,
+     "gan": -12
+    }
+   ]
+  },
+  "s00_l01": {
+   "toma": [
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "ola"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Buy a laundromat. Passive income.”",
+    "es": "“Comprá una lavandería. Ingreso pasivo.”"
+   },
+   "caja": [
+    {
+     "v": 60000,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0.4446,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s00_l02": {
+   "toma": [
+    {
+     "k": "e3a_fachada",
+     "p": {
+      "v": "llega"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "A laundromat in Columbus, Ohio",
+    "es": "Una lavandería en Columbus, Ohio"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5475,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1010,
+      "y": 560
+     },
+     "dx": 470,
+     "dy": -130,
+     "icon": "store",
+     "text": "$440,000",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5475,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s00_l03": {
+   "toma": [
+    {
+     "k": "e3a_tu_cu",
+     "p": {
+      "v": "llaves"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Your $60,000 + the bank's money",
+    "es": "Tus $60,000 + la plata del banco"
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.763,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l04": {
+   "toma": [
+    {
+     "k": "e3a_teaser",
+     "p": {
+      "v": "llave"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_teaser",
+     "p": {
+      "v": "forzada"
+     },
+     "en": 0.2262
+    },
+    {
+     "k": "e3a_teaser",
+     "p": {
+      "v": "reloj"
+     },
+     "en": 0.7315
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": []
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12,
+     "hasta": 4.6
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.15,
+     "gan": -7
+    },
+    {
+     "s": "pop",
+     "en": 0.2468,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "pop",
+     "en": 0.7521,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9312,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l05": {
+   "toma": [
+    {
+     "k": "e3a_fachada",
+     "p": {
+      "v": "grua"
+     },
+     "en": 0
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.08,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l00": {
+   "toma": [
+    {
+     "k": "n1_cocina_noche",
+     "en": 0
+    },
+    {
+     "k": "e3a_cocina",
+     "p": {
+      "v": "laptop"
+     },
+     "en": 0.4126
+    }
+   ],
+   "sub": {
+    "en": "January · a Sunday night",
+    "es": "Enero · un domingo a la noche"
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l01": {
+   "toma": [
+    {
+     "k": "e3a_cocina",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "precio"
+     },
+     "en": 0.2228
+    },
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "secadoras"
+     },
+     "en": 0.5006
+    }
+   ],
+   "sub": {
+    "en": "Wash: $3.50 · average customer: $6.00",
+    "es": "Lavado: $3.50 · cliente promedio: $6.00"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3459,
+     "mas": 0.1,
+     "hasta": 1.11,
+     "at": {
+      "x": 700,
+      "y": 350
+     },
+     "dx": 460,
+     "dy": 260,
+     "icon": "cash",
+     "text": {
+      "en": "$3.50 / wash",
+      "es": "$3.50 / lavado"
+     },
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.9286,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 760,
+      "y": 420
+     },
+     "dx": 420,
+     "dy": -190,
+     "icon": "income",
+     "text": {
+      "en": "$6.00 / customer",
+      "es": "$6.00 / cliente"
+     },
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3459,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.9286,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "e3a_nada",
+     "en": 0
+    },
+    {
+     "k": "e3a_nada",
+     "p": {
+      "v": "camisa"
+     },
+     "en": 0.6222
+    }
+   ],
+   "sub": {
+    "en": "No food. No chef. No returns.",
+    "es": "Sin comida. Sin chef. Sin devoluciones."
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.3,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.6463,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l03": {
+   "toma": [
+    {
+     "k": "e3a_maqueta",
+     "p": {
+      "v": "compra"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Buying one that already works",
+    "es": "Comprar una que ya funciona"
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.8,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": [
+    {
+     "k": "e3a_mapa",
+     "en": 0
+    },
+    {
+     "k": "e3a_cocina",
+     "p": {
+      "v": "semi"
+     },
+     "en": 0.6117
+    }
+   ],
+   "sub": {
+    "en": "30 washers · 30 dryers · near the campus",
+    "es": "30 lavarropas · 30 secarropas · cerca del campus"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.9,
+     "gan": -8
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": [
+    {
+     "k": "e3a_cocina",
+     "p": {
+      "v": "lee",
+      "expr": "wow"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Semi-absentee”",
+    "es": "“Semiausente”: el dueño casi no va"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6354,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.8054,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.8931,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s01_l06": {
+   "toma": [
+    {
+     "k": "e3a_celular",
+     "en": 0
+    },
+    {
+     "k": "e3a_celular",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.2879
+    },
+    {
+     "k": "e3a_playa",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.8261
+    }
+   ],
+   "sub": {
+    "en": "Buy the machines. Hire one person. Go to the beach.",
+    "es": "Comprá las máquinas. Contratá a una persona. Andá a la playa."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.3038,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5289,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "whoosh",
+     "en": 0.842,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s01_l07": {
+   "toma": [
+    {
+     "k": "e3a_tapados",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "3 hidden costs",
+    "es": "3 costos ocultos"
+   },
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": []
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -9
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.4555,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 2.2
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": [
+    {
+     "k": "e3a_frank",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Frank · owner for 14 years",
+    "es": "Frank · dueño hace 14 años"
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l01": {
+   "toma": [
+    {
+     "k": "e3a_frank",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_cuartos",
+     "en": 0.4634
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "FRANK",
+     "sub": {
+      "en": "SELLER",
+      "es": "VENDEDOR"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.98
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.4857,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l02": {
+   "toma": [
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "libros"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_frank",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.4426
+    },
+    {
+     "k": "e3a_tu_cu",
+     "p": {
+      "expr": "canchera",
+      "lado": -1
+     },
+     "en": 0.8127
+    }
+   ],
+   "sub": {
+    "en": "Before any loan. Before paying an owner.",
+    "es": "Antes del préstamo. Antes de pagarle a un dueño."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0548,
+     "mas": 0.1,
+     "hasta": 3.86,
+     "at": {
+      "x": 880,
+      "y": 560
+     },
+     "dx": 150,
+     "dy": -230,
+     "icon": "income",
+     "text": "$291,600",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "recibo",
+     "id": "e3a_lib",
+     "en": 0.4524,
+     "hasta": "fin",
+     "icon": "receipt",
+     "no": "0014",
+     "max": 2,
+     "width": 560,
+     "title": {
+      "en": "Frank's books",
+      "es": "Los libros de Frank"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1640,
+       "y": 130,
+       "s": 0.7
+      }
+     ],
+     "mas": -0.1
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_lib",
+     "icon": "income",
+     "label": {
+      "en": "Sales",
+      "es": "Ventas"
+     },
+     "amount": 291600,
+     "en": 0.4524,
+     "mas": 0.15
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_lib",
+     "icon": "cash",
+     "label": {
+      "en": "All costs",
+      "es": "Todos los gastos"
+     },
+     "amount": -166748,
+     "en": 0.4524,
+     "mas": 1.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.0548,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "impresora",
+     "en": 0.4524,
+     "mas": -0.3,
+     "gan": -9
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.6599,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "sub_en": 0.823
+  },
+  "s02_l03": {
+   "toma": [
+    {
+     "k": "e3a_maqueta",
+     "p": {
+      "v": "precio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_maqueta",
+     "p": {
+      "v": "veces"
+     },
+     "en": 0.2511
+    }
+   ],
+   "sub": {
+    "en": "Price: $440,000 = about 3.5× the cash flow",
+    "es": "Precio: $440,000 = unas 3.5 veces la ganancia"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4312,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 400
+     },
+     "dx": -90,
+     "dy": -270,
+     "icon": "scale",
+     "text": "3.5×",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.0669,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.4312,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l04": {
+   "toma": [
+    {
+     "k": "e3a_tu_facturas",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "agua"
+     },
+     "en": 0.329
+    }
+   ],
+   "sub": {
+    "en": "The standard test: his water bills",
+    "es": "La prueba clásica: sus facturas de agua"
+   },
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.7923,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l05": {
+   "toma": [
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "lavados"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "frente"
+     },
+     "en": 0.4369
+    },
+    {
+     "k": "e3a_tu_facturas",
+     "p": {
+      "v": "cerca",
+      "expr": "feliz"
+     },
+     "en": 0.7658
+    }
+   ],
+   "sub": {
+    "en": "48,600 washes a year = 4.5 per machine, per day",
+    "es": "48,600 lavados por año = 4.5 por máquina, por día"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.129,
+     "mas": 0.1,
+     "hasta": 2.68,
+     "at": {
+      "x": 880,
+      "y": 640
+     },
+     "dx": 120,
+     "dy": -470,
+     "icon": "receipt",
+     "text": {
+      "en": "48,600 washes/yr",
+      "es": "48,600 lavados/año"
+     },
+     "color": "#5AA9E6"
+    },
+    {
+     "c": "callout",
+     "en": 0.4479,
+     "mas": 0.1,
+     "hasta": 2.77,
+     "at": {
+      "x": 980,
+      "y": 470
+     },
+     "dx": 150,
+     "dy": -300,
+     "icon": "clock",
+     "text": {
+      "en": "4.5 / machine / day",
+      "es": "4.5 / máquina / día"
+     },
+     "color": "#5AA9E6"
+    },
+    {
+     "c": "callout",
+     "en": 0.7863,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1180,
+      "y": 700
+     },
+     "dx": 260,
+     "dy": -430,
+     "icon": "check",
+     "text": {
+      "en": "It matches",
+      "es": "Coincide"
+     },
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.129,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.4479,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.7863,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": [
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "agua"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_enero",
+     "en": 0.1467
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "aumento",
+      "ev": 0.22
+     },
+     "en": 0.287
+    },
+    {
+     "k": "e3a_tu_facturas",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.4469
+    },
+    {
+     "k": "e3a_frank",
+     "p": {
+      "v": "hombros"
+     },
+     "en": 0.8433
+    }
+   ],
+   "sub": {
+    "en": "Water +18% · sewer +8% = −$1,348 a year",
+    "es": "Agua +18% · cloaca +8% = −$1,348 por año"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5364,
+     "mas": 0.1,
+     "hasta": 3.66,
+     "at": {
+      "x": 1180,
+      "y": 700
+     },
+     "dx": 220,
+     "dy": -430,
+     "icon": "alert",
+     "text": "−$1,348",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ year",
+      "es": "/ año"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.1548,
+     "mas": 0.4,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.3652,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.4387,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "drain",
+     "en": 0.5364,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "sub_en": 0.295
+  },
+  "s02_l07": {
+   "toma": [
+    {
+     "k": "e3a_banco",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "An SBA loan",
+    "es": "Un préstamo SBA (con garantía del Estado)"
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l08": {
+   "toma": [
+    {
+     "k": "e3a_banco",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_maqueta",
+     "p": {
+      "v": "alquiler"
+     },
+     "en": 0.3425
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "LOAN OFFICER",
+     "sub": {
+      "en": "10% down",
+      "es": "10% de entrada"
+     },
+     "icon": "bank",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.13
+    },
+    {
+     "c": "callout",
+     "en": 0.5895,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1240,
+      "y": 560
+     },
+     "dx": 160,
+     "dy": 170,
+     "icon": "calendar",
+     "text": {
+      "en": "lease ≥ loan",
+      "es": "alquiler ≥ préstamo"
+     },
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -10
+    },
+    {
+     "s": "sello",
+     "en": 0.8947,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l09": {
+   "toma": [
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "cambio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "proyecto"
+     },
+     "en": 0.5044
+    }
+   ],
+   "sub": {
+    "en": "Price + $15,000 till + $10,000 closing = $465,000",
+    "es": "Precio + $15,000 de caja + $10,000 de cierre = $465,000"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1859,
+     "mas": 0.1,
+     "hasta": 1.39,
+     "at": {
+      "x": 980,
+      "y": 330
+     },
+     "dx": -330,
+     "dy": 40,
+     "icon": "coins",
+     "text": "$15,000",
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.6493,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 640
+     },
+     "dx": 110,
+     "dy": -300,
+     "icon": "receipt",
+     "text": "$465,000",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1859,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "sello",
+     "en": 0.6493,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s02_l10": {
+   "toma": [
+    {
+     "k": "e3a_pilas",
+     "p": {
+      "v": "tuya"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_pilas",
+     "p": {
+      "v": "banco"
+     },
+     "en": 0.3333
+    }
+   ],
+   "sub": {
+    "en": "You: $46,500 · Bank: $418,500 at 10%, 10 years",
+    "es": "Vos: $46,500 · Banco: $418,500 al 10%, 10 años"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0754,
+     "mas": 0.1,
+     "hasta": 1.66,
+     "at": {
+      "x": 980,
+      "y": 640
+     },
+     "dx": 420,
+     "dy": -190,
+     "icon": "piggy",
+     "text": "−$46,500",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "en": 0.4312,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 500
+     },
+     "dx": 160,
+     "dy": -190,
+     "icon": "bank",
+     "text": "$418,500",
+     "color": "#5AA9E6"
+    }
+   ],
+   "caja": [
+    {
+     "v": 13500,
+     "en": 0.0754,
+     "mas": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.0754,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.4312,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "sello",
+     "en": 0.734,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l11": {
+   "toma": [
+    {
+     "k": "e3a_cuota",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Loan: −$5,531 a month",
+    "es": "Préstamo: −$5,531 por mes"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1038,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1300,
+      "y": 600
+     },
+     "dx": 70,
+     "dy": -330,
+     "icon": "loan",
+     "text": "−$5,531",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.1038,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l12": {
+   "toma": [
+    {
+     "k": "e3a_fachada",
+     "p": {
+      "v": "alquiler"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "alquiler"
+     },
+     "en": 0.2669
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "torre"
+     },
+     "en": 0.5872
+    },
+    {
+     "k": "e3a_tu_cu",
+     "p": {
+      "expr": "shock"
+     },
+     "en": 0.6905
+    },
+    {
+     "k": "e3a_papel",
+     "p": {
+      "v": "garantia"
+     },
+     "en": 0.903
+    }
+   ],
+   "sub": {
+    "en": "Rent: −$4,545 a month · 10 years: $625,240",
+    "es": "Alquiler: −$4,545 por mes · 10 años: $625,240"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2752,
+     "mas": 0.1,
+     "hasta": 3.68,
+     "at": {
+      "x": 1300,
+      "y": 230
+     },
+     "dx": 90,
+     "dy": 60,
+     "icon": "key",
+     "text": "−$4,545",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.6528,
+     "mas": 0.1,
+     "hasta": 2.93,
+     "at": {
+      "x": 1200,
+      "y": 480
+     },
+     "dx": 340,
+     "dy": -230,
+     "icon": "receipt",
+     "text": "$625,240",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2752,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "en": 0.6528,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9398,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ],
+   "sub_en": 0.275
+  },
+  "s02_l13": {
+   "toma": [
+    {
+     "k": "e3a_pilas",
+     "p": {
+      "v": "poco",
+      "ev": 0.3
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Left of your own: $13,500",
+    "es": "Te quedan, tuyos: $13,500"
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1587,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l14": {
+   "toma": [
+    {
+     "k": "e3a_pilas",
+     "p": {
+      "v": "queda",
+      "ev": 0.1
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_playa",
+     "en": 0.7383
+    }
+   ],
+   "sub": {
+    "en": "On paper: $58,480 a year",
+    "es": "En los papeles: $58,480 por año"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0078,
+     "mas": 0.1,
+     "hasta": 1.38,
+     "at": {
+      "x": 700,
+      "y": 560
+     },
+     "dx": 110,
+     "dy": -340,
+     "icon": "cash",
+     "text": "$124,852",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.1391,
+     "mas": 0.1,
+     "hasta": 3.89,
+     "at": {
+      "x": 1480,
+      "y": 730
+     },
+     "dx": 40,
+     "dy": 90,
+     "icon": "loan",
+     "text": "−$66,372",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "en": 0.4144,
+     "mas": 0.1,
+     "hasta": 2.06,
+     "at": {
+      "x": 740,
+      "y": 560
+     },
+     "dx": 90,
+     "dy": -340,
+     "icon": "star",
+     "text": "$58,480",
+     "color": "#2FAE74",
+     "unit": {
+      "en": "/ year",
+      "es": "/ año"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.1391,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.4144,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7533,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": [
+    {
+     "k": "e3a_fachada",
+     "p": {
+      "v": "persiana"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_denise",
+     "en": 0.5968
+    }
+   ],
+   "sub": {
+    "en": "March 1 · 6 a.m.",
+    "es": "1 de marzo · 6 de la mañana"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3116,
+     "mas": 0.1,
+     "hasta": 1.21,
+     "at": {
+      "x": 1330,
+      "y": 330
+     },
+     "dx": 60,
+     "dy": 110,
+     "icon": "bank",
+     "text": {
+      "en": "$15,000 till",
+      "es": "$15,000 de caja"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "caja": [
+    {
+     "v": 28500,
+     "en": 0.3116,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "monedas",
+     "en": 0.3116,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.6186,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "e3a_denise",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_mania",
+     "p": {
+      "v": "diecisiete"
+     },
+     "en": 0.2713
+    },
+    {
+     "k": "e3a_mania",
+     "p": {
+      "v": "nueve"
+     },
+     "en": 0.6736
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DENISE",
+     "sub": {
+      "en": "ATTENDANT · $16.78/h",
+      "es": "ENCARGADA · $16.78/h"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.59
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1839,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.4023,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "monedas",
+     "en": 0.6897,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": [
+    {
+     "k": "e3a_denise",
+     "p": {
+      "v": "dobla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_denise",
+     "p": {
+      "v": "carro"
+     },
+     "en": 0.4137
+    }
+   ],
+   "sub": {
+    "en": "Denise: 40 hours a week · $16.78 an hour",
+    "es": "Denise: 40 horas por semana · $16.78 la hora"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.692,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 430
+     },
+     "dx": 400,
+     "dy": -190,
+     "icon": "staff",
+     "text": "$16.78 / h",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.692,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": [
+    {
+     "k": "e3a_sabado",
+     "en": 0
+    },
+    {
+     "k": "e3a_sabado",
+     "p": {
+      "v": "fila"
+     },
+     "en": 0.7163
+    }
+   ],
+   "sub": {
+    "en": "First Saturday: 118 washes = $708",
+    "es": "Primer sábado: 118 lavados = $708"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3896,
+     "mas": 0.1,
+     "hasta": 1.24,
+     "at": {
+      "x": 900,
+      "y": 520
+     },
+     "dx": 420,
+     "dy": -300,
+     "icon": "clock",
+     "text": {
+      "en": "118 washes",
+      "es": "118 lavados"
+     },
+     "color": "#5AA9E6"
+    },
+    {
+     "c": "callout",
+     "en": 0.7407,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 930,
+      "y": 560
+     },
+     "dx": 380,
+     "dy": -400,
+     "icon": "income",
+     "text": "$708",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 2.2
+    },
+    {
+     "s": "pop",
+     "en": 0.3896,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.7407,
+     "mas": 0.0,
+     "gan": -7
+    }
+   ]
+  },
+  "s03_l04": {
+   "toma": [
+    {
+     "k": "e3a_seis",
+     "en": 0
+    },
+    {
+     "k": "e3a_seis",
+     "p": {
+      "v": "servicios",
+      "ev": 0.25
+     },
+     "en": 0.2768
+    }
+   ],
+   "sub": {
+    "en": "$6.00 − $1.29 = $4.71",
+    "es": "$6.00 − $1.29 = $4.71"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1435,
+     "mas": 0.1,
+     "hasta": 0.69,
+     "at": {
+      "x": 1000,
+      "y": 560
+     },
+     "dx": 380,
+     "dy": -300,
+     "icon": "income",
+     "text": "$6.00",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.5499,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 1180,
+      "y": 380
+     },
+     "dx": 420,
+     "dy": 200,
+     "icon": "power",
+     "text": "−$1.29",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "en": 0.864,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 520,
+      "y": 640
+     },
+     "dx": -190,
+     "dy": -330,
+     "icon": "cash",
+     "text": "$4.71",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1435,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "en": 0.5499,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.864,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": [
+    {
+     "k": "e3a_fachada",
+     "p": {
+      "v": "noche"
+     },
+     "en": 0
+    },
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "noche"
+     },
+     "en": 0.5344
+    }
+   ],
+   "sub": {
+    "en": "Fixed costs: −$469 a day, open or closed",
+    "es": "Gastos fijos: −$469 por día, abierto o cerrado"
+   },
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e3a_fij",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "key",
+     "no": "0301",
+     "max": 5,
+     "width": 560,
+     "title": {
+      "en": "Every month",
+      "es": "Todos los meses"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1530,
+       "y": 120,
+       "s": 0.66
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_fij",
+     "icon": "key",
+     "label": "rent",
+     "amount": -4545,
+     "en": 0.0249,
+     "mas": 0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_fij",
+     "icon": "staff",
+     "label": "Denise",
+     "amount": -3131,
+     "en": 0.1076,
+     "mas": 0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_fij",
+     "icon": "check",
+     "label": {
+      "en": "Insurance",
+      "es": "Seguro"
+     },
+     "amount": -367,
+     "en": 0.235,
+     "mas": 0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_fij",
+     "icon": "loan",
+     "label": {
+      "en": "Loan",
+      "es": "Préstamo"
+     },
+     "amount": -5531,
+     "en": 0.3006,
+     "mas": 0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e3a_fij",
+     "icon": "supplies",
+     "label": {
+      "en": "Small stuff",
+      "es": "Varios"
+     },
+     "amount": -500,
+     "en": 0.4122,
+     "mas": 0
+    },
+    {
+     "c": "callout",
+     "en": 0.55,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 620,
+      "y": 470
+     },
+     "dx": -60,
+     "dy": 150,
+     "icon": "calendar",
+     "text": "−$469",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ day",
+      "es": "/ día"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.0249,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.235,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.3006,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.55,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": [
+    {
+     "k": "e3a_local",
+     "p": {
+      "v": "alta"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Break-even: 100 washes a day · 3.3 per machine",
+    "es": "Para empatar: 100 lavados por día · 3.3 por máquina"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.11,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 500
+     },
+     "dx": 240,
+     "dy": -260,
+     "icon": "scale",
+     "text": {
+      "en": "100 washes / day",
+      "es": "100 lavados / día"
+     },
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.523,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 700,
+      "y": 560
+     },
+     "dx": -110,
+     "dy": -230,
+     "icon": "clock",
+     "text": {
+      "en": "3.3 / machine",
+      "es": "3.3 / máquina"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.11,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.523,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l07": {
+   "toma": [
+    {
+     "k": "e3a_mirar",
+     "en": 0
+    },
+    {
+     "k": "e3a_mirar",
+     "p": {
+      "v": "frente"
+     },
+     "en": 0.49
+    }
+   ],
+   "sub": {
+    "en": "You sit. The machines work.",
+    "es": "Vos sentada. Las máquinas trabajan."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.5185,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ]
+  },
+  "s03_l08": {
+   "toma": [
+    {
+     "k": "e3a_mama",
+     "en": 0
+    },
+    {
+     "k": "e3a_mama",
+     "p": {
+      "v": "seis"
+     },
+     "en": 0.2642
+    },
+    {
+     "k": "e3a_mama",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.9069
+    }
+   ],
+   "sub": {
+    "en": "6 machines · 90 minutes · $36",
+    "es": "6 máquinas · 90 minutos · $36"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5864,
+     "mas": 0.1,
+     "hasta": 1.83,
+     "at": {
+      "x": 960,
+      "y": 430
+     },
+     "dx": 380,
+     "dy": -190,
+     "icon": "income",
+     "text": "$36",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "monedas",
+     "en": 0.2808,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5864,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "ding",
+     "en": 0.9235,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": [
+    {
+     "k": "e3a_marzo",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "March: +$3,587 after the loan",
+    "es": "Marzo: +$3,587 después del préstamo"
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2734,
+     "mas": 0.1,
+     "hasta": "fin",
+     "at": {
+      "x": 600,
+      "y": 560
+     },
+     "dx": -210,
+     "dy": -170,
+     "icon": "income",
+     "text": "+$3,587",
+     "color": "#2FAE74"
+    }
+   ],
+   "caja": [
+    {
+     "v": 32087,
+     "en": 0.2734,
+     "mas": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.2734,
+     "mas": 0.0,
+     "gan": -6
+    }
+   ]
+  },
+  "s03_l10": {
+   "toma": [
+    {
+     "k": "e3a_denise",
+     "p": {
+      "v": "punos"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Passive income.",
+    "es": "Ingreso pasivo."
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.4,
+     "gan": -7
+    },
+    {
+     "s": "ding",
+     "en": 0.7427,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  }
+ }
+}
