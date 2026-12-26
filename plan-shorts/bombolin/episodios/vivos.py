@@ -24,7 +24,7 @@ Verbos (verbo, argumento, frase[, opciones]):
                             toma impulso y patea; la pelota sale cuando el pie la toca y sigue la física de
                             fisica.py (pica, choca con paredes y muebles, rueda girando y frena). Después de una
                             patada nadie camina solo hasta la pelota (no se sabe dónde queda hasta simularla).
-    empuja  QUIÉN           (opciones hacia=(x, y), dur=s) se para detrás, apoya las manos y lo lleva deslizando por el piso
+    empuja  QUIÉN           (opciones hacia=(x, y), dur=s, rueda=True: gira al avanzar) se para detrás, apoya las manos y lo lleva deslizando por el piso
                             hasta hacia; el objeto va pegado a quien empuja (mismo paso, mismo momento)
     echa    (x, y, alto)    lo echa adentro de algo sin capas (la olla): sube en un arco hasta esa altura y se hunde ahí
 Un objeto puede empezar en la mano de alguien: en=("mano", QUIÉN). Si tiene sus vueltas (3d/girar.py), muestra el
@@ -201,7 +201,7 @@ def expandir(stage):
             out.append(dict(mode="walk", who=arg, to=(lugar[0] - dx, lugar[1] - dy), frm=fr, _vivo=it["id"], _e=e, dentro=True, _empuja=True))
             out.append(dict(mode="walk", who=arg, to=(hacia[0] - dx, hacia[1] - dy), frm=fr, _vivo=it["id"], _e2=e, dentro=True, _empuja=True,
                             dur=op.get("dur") or max(1.2, d / 0.9)))
-            out.append(dict(mode="accion", who=arg, que="empujar", frm=fr, hasta=fr, lado=1 if ux >= 0 else -1, _vivo=(it["id"], e)))
+            out.append(dict(mode="accion", who=arg, que="empujar", frm=fr, hasta=fr, lado=1 if ux >= 0 else -1, _dir=(tuple(lugar), tuple(hacia)), _vivo=(it["id"], e)))
             donde[arg] = (hacia[0] - dx, hacia[1] - dy)
             estado[it["id"]] = (None, hacia)
         elif v == "da":
@@ -299,7 +299,7 @@ class Vivos:
                     if acc is not None:
                         acc["delay"] = max(0.0, sg["t0"] - 0.25 - evs[fr]["t"])
                         acc["_dura"] = sg["t1"] - sg["t0"] + 0.3
-                    o["segs"].append(dict(t0=sg["t0"], t1=sg["t1"], a=lug, b=fin, v=v, arco=0.0, giro=0.0, quien=arg))
+                    o["segs"].append(dict(t0=sg["t0"], t1=sg["t1"], a=lug, b=fin, v=v, arco=0.0, giro=0.0, quien=arg, rueda=op.get("rueda")))
                     lug, quien, t_prev = fin, None, sg["t1"]
                     continue
                 else:
@@ -641,7 +641,11 @@ class Dibujo:
             L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) or 1.0
             q = max(0.0, min(1.0, math.hypot(p[0] - p0[0], p[1] - p0[1]) / L))
             u, v, z, ppu = self.proy(ax + (bx - ax) * q, ay + (by - ay) * q, 0.0)
-            return z, None, self._f(o, u, v, z, o["it"]["alto"] * ppu, rot=0.8 * math.sin(tt * 13), sombra=True)
+            rot = 0.8 * math.sin(tt * 13)
+            if s.get("rueda"):  # opción rueda=True: da vueltas enteras mientras la empujan (llega como salió)
+                n = max(1, round(math.hypot(bx - ax, by - ay) / (math.pi * o["it"]["alto"])))
+                rot = -math.copysign(360.0 * n * q, self.proy(bx, by, 0.0)[0] - self.proy(ax, ay, 0.0)[0])
+            return z, None, self._f(o, u, v, z, o["it"]["alto"] * ppu, rot=rot, sombra=True)
         if s["v"] == "come":
             A, who = self.punto(s["a"], o), s["a"][1]
             b = P.box.get(who)

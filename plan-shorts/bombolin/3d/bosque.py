@@ -244,9 +244,9 @@ TEMA = dict(
     caminable=[[-11, -6], [10.5, -6], [7.6, 0.6], [6.4, 3.4], [5.9, 6.0], [5.4, 11], [-1.2, 11], [-1.6, 5.2], [-7.6, 5.2], [-10.6, 2.6]],
     obstaculos=_obst(),
     lugares={"centro": (0, 1.0), "frente": (0, -2.4), "izquierda": (-4.5, 0.6), "derecha": (3.6, 0.6), "fondo": (1.6, 9.0), "escalera": (CASA["esc_x"], 4.6),
-             "casa_arbol": (-3.1, 6.7), "balcon": (-6.2, 6.6), "goma": (0.4, 8.0), "puente": PUENTE, "junto_puente": (4.7, 7.1), "tronco": (-7.6, -0.2),
+             "casa_arbol": (-3.1, 6.7), "balcon": (-5.45, 6.6), "escalera_arriba": (-2.97, 6.8), "aire_casa": (-4.2, 6.5), "goma": (0.4, 8.0), "puente": PUENTE, "junto_puente": (4.7, 7.1), "tronco": (-7.6, -0.2),
              "detras_tronco": (-7.4, 3.2), "boca": (-6.3, 2.0), "arroyo": (6.0, 2.4), "hongos": (-7.6, 3.6)},
-    lugares_z={"casa_arbol": CASA["z"], "balcon": CASA["z"], "puente": 0.57},
+    lugares_z={"casa_arbol": CASA["z"], "balcon": CASA["z"], "escalera_arriba": CASA["z"], "aire_casa": CASA["z"] + 0.25, "puente": 0.57},
 )
 
 

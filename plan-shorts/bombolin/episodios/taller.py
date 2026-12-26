@@ -113,6 +113,10 @@ def _paginas(cuadros, salida, cols=4, por_pag=24):
     return rutas
 
 
+# BOMBOLIN_FRASES="0-12,30-45": en la hoja, solo esas frases (número # de la hoja)
+FRASES = [tuple(int(x) for x in (r + "-" + r).split("-")[:2]) for r in os.environ.get("BOMBOLIN_FRASES", "").split(",") if r]
+
+
 def hoja(n, vdir, cache, salida, jobs=4, tiempos_fijos=None):
     segs, events, total = _armar(n, vdir, cache)
     items = []
@@ -124,6 +128,8 @@ def hoja(n, vdir, cache, salida, jobs=4, tiempos_fijos=None):
             dur = len(ev["a"]) / PG.SR
             t = ev["t"] + dur * 0.55
             sg = segs[ev["seg"]]
+            if FRASES and not any(a <= k <= b for a, b in FRASES):
+                continue
             rot = f"#{k} esc{ev['seg']} {t:.1f}s {ev['sp']}: {ev['text']}"
             if sg.get("clip"):
                 if k and events[k - 1].get("seg") == ev["seg"] and k % 3:

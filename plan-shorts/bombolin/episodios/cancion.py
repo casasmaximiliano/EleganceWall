@@ -2183,7 +2183,8 @@ def _emo29(emo, *ws):
 
 
 def _coro_linterna(n=0, final=False):
-    a, b = [("PIPO", "TOTO"), ("ZUMBI", "PIPO"), ("TOTO", "PIPO"), ("PIPO", "TOTO")][n]
+    a, b = [("PIPO", "TOTO"), ("PIPO", "ZUMBI"), ("PIPO", "TOTO"), ("PIPO", "ZUMBI")][n]  # la linterna, siempre en la mano de Bombolín
+    c = "cerca_izq" if n == 1 else "general"
     v = ["general", "izq", "general", "general"][n]
     dx = -3.0 if v == "izq" else 0.0
     p4 = dict(PIPO=(-0.7 + dx, -0.4), TOTO=(-2.6 + dx, 0.0), LULA=(-4.6 + dx, 0.8), ZUMBI=(1.0 + dx, -0.4))
@@ -2193,9 +2194,9 @@ def _coro_linterna(n=0, final=False):
         todos += " " + _NIN
     return [
         # «¡Clic, clic, clic! ¡Linterna, luz!»
-        ("meadow", f"{a} {b}", [*_va29(v), *_pos(**{a: (-0.4 + dx, -0.6), b: (-2.4 + dx, -0.2)}), _lin(a), _ac(a, "mirar_camara"), _ac(a, "balancearse"), _ac(b, "balancearse")]),
+        ("meadow", f"{a} {b}", [*_va29(c, n == 1), *_pos(**{a: (-0.4 + dx, -0.6), b: (-2.4 + dx, -0.2)}), _lin(a), _ac(a, "mirar_camara"), _ac(a, "balancearse"), _ac(b, "balancearse")]),
         # «¿Quién hace ruido? ¿Eres tú?»
-        ("meadow", f"{b} LULA:happy", [*_va29(v), *_pos(**{b: (-0.4 + dx, -0.6), "LULA": (-2.8 + dx, 0.2)}), _ac(b, "mirar_camara"), _ac("LULA", "girar"),
+        ("meadow", f"{b} LULA:happy", [*_va29(c, n == 1), *_pos(**{b: (-0.4 + dx, -0.6), "LULA": (-2.8 + dx, 0.2)}), _ac(b, "mirar_camara"), _ac("LULA", "girar"),
                                        *([_ac("PIPO", "senalar", hacia="LULA")] if b == "PIPO" else [_ac(b, "saltitos")])]),
         # «¡Clic, clic, clac! ¡Oscuridad!»: se apaga la luz
         ("meadow", "PIPO TOTO ZUMBI", [*_va29(v), *_pos(PIPO=(-0.6 + dx, -0.5), TOTO=(-2.6 + dx, -0.1), ZUMBI=(1.2 + dx, 0.0)), _lin(), dict(mode="apagon", frm=0, luces=[], caras=0.26, alpha=0.6),
@@ -2214,9 +2215,9 @@ ESCENAS_LINTERNA = {
         # «¡es un sapo chiquitito!»
         ("meadow", _RAN + " TOTO", [*_va29("der"), *_pos(**{_RAN: (3.6, 0.0), "TOTO": (1.6, 0.2)}), _ac(_RAN, "saltar_alto"), _ac("TOTO", "agacharse"), *_emo29("sorpresa", "TOTO")]),
         # «¡Cri, cri, cri!, suena un violín,»
-        ("meadow", "ZUMBI", [*_va29("general"), *_pos(ZUMBI=(-1.8, 0.4)), _obj29("grillo29", (0.0, -0.6), 0.8), _ac("ZUMBI", "senalar", hacia="grillo29"), _ac("ZUMBI", "balancearse")]),
+        ("meadow", "ZUMBI", [*_va29("cerca", True), *_pos(ZUMBI=(-1.8, 0.4)), _obj29("grillo29", (0.1, 0.6), 1.0), _ac("ZUMBI", "senalar", hacia="grillo29"), _ac("ZUMBI", "balancearse")]),
         # «¡es un grillo en el jardín!»
-        ("meadow", "PIPO LULA:happy", [*_va29("general"), *_pos(PIPO=(-1.7, -0.2), LULA=(2.4, 0.6)), _obj29("grillo29", (0.1, -0.6), 0.8), _ac("PIPO", "aplaudir"), _ac("LULA", "girar")]),
+        ("meadow", "PIPO LULA:happy", [*_va29("cerca", True), *_pos(PIPO=(-1.6, 0.4), LULA=(2.2, 0.8)), _obj29("grillo29", (0.1, 0.6), 1.0), _ac("PIPO", "aplaudir"), _ac("LULA", "girar")]),
     ],
     "Verse 2": [
         # «¡Uh, uh, uh!, allá en la rama,»
@@ -2234,19 +2235,19 @@ ESCENAS_LINTERNA = {
         # «baila, baila muy contento.»
         ("meadow", "LULA:happy TOTO ZUMBI", [*_va29("izq"), *_pos(LULA=(-1.0, 0.6), TOTO=(-3.0, 0.0), ZUMBI=(-4.8, 0.4)), _ac("LULA", "girar"), _ac("TOTO", "balancearse"), _ac("ZUMBI", "girar")]),
         # «¡Toc, toc, toc!, ¿quién tocará?»
-        ("meadow", "ZUMBI", [*_va29("boca"), *_pos(ZUMBI=(-4.8, 0.2)), dict(sp="roca29", em="•", mode="ground", at=(-6.36, 1.99), alto=0.86, frm=0), _ac("ZUMBI", "senalar", hacia="roca29"), *_emo29("sorpresa", "ZUMBI")]),
+        ("meadow", "ZUMBI", [*_va29("boca"), *_pos(ZUMBI=(-4.8, 0.2)), dict(sp="roca29", em="•", mode="ground", at=(-6.41, 1.75), alto=0.92, frm=0), _ac("ZUMBI", "senalar", hacia="roca29"), *_emo29("sorpresa", "ZUMBI")]),
         # «¡Un amigo llegará!»
         ("meadow", "PIPO TOTO ZUMBI", [*_va29("general"), *_pos(PIPO=(-0.5, -0.6), TOTO=(-2.5, -0.2), ZUMBI=(1.2, -0.2)), _ac("PIPO", "mirar_camara"), _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltitos")]),
     ],
     "Bridge": [
         # «¿Cómo canta el grillo? ¡Cri, cri, cri!»
-        ("meadow", "PIPO", [*_va29("general"), *_pos(PIPO=(-1.6, -0.4)), _obj29("grillo29", (0.2, -0.6), 0.85), _ac("PIPO", "mirar_camara"), _ac("PIPO", "senalar", hacia="grillo29")]),
+        ("meadow", "PIPO", [*_va29("cerca", True), *_pos(PIPO=(-1.4, 0.4)), _obj29("grillo29", (0.3, 0.6), 1.0), _ac("PIPO", "mirar_camara"), _ac("PIPO", "senalar", hacia="grillo29")]),
         # «¿Y el búho? ¡Uh, uh, por aquí!»
         ("meadow", _BUH + " ZUMBI", [*_va29("izq"), *_pos(**{_BUH: (-2.6, 0.0), "ZUMBI": (-4.6, 0.4)}), _ac(_BUH, "saltitos"), _ac("ZUMBI", "girar")]),
         # «¿Y tu panza? ¡Grrr, grrr, grrr!»
         ("meadow", "TOTO LULA:happy", [*_va29("general"), *_pos(TOTO=(0.0, -0.6), LULA=(-2.4, 0.4)), _ac("TOTO", "mirar_camara"), _ac("TOTO", "saltitos"), _ac("LULA", "balancearse")]),
         # «¿Y el ratón? ¡Shhh, shhh, shhh!»
-        ("meadow", "PIPO ZUMBI", [*_va29("general"), *_pos(PIPO=(-1.8, -0.2), ZUMBI=(2.2, 0.4)), _obj29("raton29", (0.2, -0.7), 0.8), _ac("PIPO", "agacharse"), _ac("ZUMBI", "mirar_camara")]),
+        ("meadow", "PIPO ZUMBI", [*_va29("cerca", True), *_pos(PIPO=(-1.5, 0.4), ZUMBI=(1.8, 0.7)), _obj29("raton29", (0.2, 0.6), 0.95), _ac("PIPO", "agacharse"), _ac("ZUMBI", "mirar_camara")]),
     ],
 }
 ESCENAS_LINTERNA_FIN = dict(ESCENAS_LINTERNA, **{"Final Chorus": _coro_linterna(3, True)})

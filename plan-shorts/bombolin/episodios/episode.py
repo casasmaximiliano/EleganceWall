@@ -156,7 +156,7 @@ EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "�
 # con estas palabras
 EMO_NUEVAS = ("risa", "miedo", "enojo", "verguenza")
 EMO_MIEDO = ("¡qué miedo", "tengo miedo", "me da miedo", "me asust")
-EMO_ENOJO = ("¡grrr", "estoy enojad", "me enojé", "¡es mío", "¡es mía", "¡no es justo", "¡basta")
+EMO_ENOJO = ("estoy enojad", "me enojé", "¡es mío", "¡es mía", "¡no es justo", "¡basta")
 EMO_VERGUENZA = ("fue sin querer", "fui yo", "me da vergüenza", "perdón, ", "¡ups")
 EMO_SUENO = ("sueño", "bostez", "aaauh", "me duermo", "a dormir", "cansad", "zzz…")
 EMO_RISA = ("ja, ja", "ji, ji", "je, je", "jo, jo", "ji… ji", "jaja", "jiji")
@@ -2338,6 +2338,11 @@ class Painter:
             if it["que"] == "trepar" and "_dura" not in it:
                 w_ = AC.ventana(it, self._evs_de(self._si))
                 it["_dura"] = max(0.8, w_[1] - w_[0]) if w_ else 2.0
+            if it.get("_dir") and self.mcur is not None:  # empuja: mira hacia donde va el objeto en la vista de ahora
+                V_, ua = self.mcur["V"], [0, 0]
+                for j_, (x_, y_) in enumerate(it["_dir"]):
+                    ua[j_] = float(V_.project((x_, y_, V_.piso), W, H, self.mcur["ox"])[0])
+                dirx[id(it)] = 1.0 if ua[1] >= ua[0] else -1.0
             h = self._hacia(who, it.get("hacia"), pl)
             if not h or h[2] == "propio":
                 continue
@@ -3004,7 +3009,12 @@ class Painter:
                     fn(layer)
                 return
         sz = max(8, int(hw * V.ppu(z, W, H)))
-        e = prop_img(prop_lado(it["sp"], it.get("rumbo")), h=sz) if has_prop(it) else emoji(it["em"], sz)
+        sp_ = it["sp"]
+        if it.get("aletea"):  # aletea=[frases]: usa los cuadros SP_a0..SP_a4 (la sombra gigante mueve las alas)
+            evs_ = self._evs_de(self._si)
+            if any(k < len(evs_) and evs_[k]["t"] <= tt < evs_[k]["t"] + evs_[k]["dur"] for k in it["aletea"]):
+                sp_ = f"{sp_}_a{int(round(2 - 2 * math.cos(tt * 11)))}"
+        e = prop_img(prop_lado(sp_, it.get("rumbo")), h=sz) if has_prop(it) else emoji(it["em"], sz)
         if u < -e.width or u > W + e.width:
             return
         # el piso que está delante de su base (la alfombra) no lo tapa: margen = lo que mide su base en el mundo

@@ -19,7 +19,7 @@ _D = [MU, dict(mode="theme", name="bosque")]
 GF, BO, CA, IZ, DE = CAM("general"), CAM("boca"), CAM("casa"), CAM("izq"), CAM("der")
 AB = lambda v, *f: [CAM(v, k, fija=True, abierto=True) for k in f]  # noqa: E731
 CORRE = lambda w, a, f, **k: WALK(w, a, f, correr=True, **k)  # noqa: E731
-BOCA = (-6.36, 1.99)               # delante de la puerta del tronco
+BOCA = (-6.41, 1.75)               # delante de la puerta del tronco
 
 
 def B(f, r):
@@ -27,12 +27,12 @@ def B(f, r):
     return (round(-0.9 - 0.909 * f + 0.417 * r, 2), round(-1.0 + 0.417 * f + 0.909 * r, 2))
 
 
-LADO = B(5.9, 1.6)                 # la piedra corrida, al costado
+LADO = B(4.7, 1.7)                 # la piedra corrida, al costado
 LINT = lambda w="PIPO", f=0, h=None: ON("flashlight", w, f, h, w=0.34)  # noqa: E731
 
 
 def ROCA(at=BOCA, frm=0, hasta=None, **kw):
-    return G("roca29", at, 0.86, frm, hasta, mostrar=False, **kw)
+    return G("roca29", at, 0.92, frm, hasta, mostrar=False, **kw)
 
 
 def OSC(*luces, caras=0.2, alpha=0.62, frm=0, hasta=None):
@@ -301,38 +301,38 @@ S29 = [
 _pasos = lambda *f: [SFX("pasos", k) for k in f]  # noqa: E731
 TEMB = lambda f, *ws: [A(w, "temblar", f) for w in ws]  # noqa: E731
 SUST = lambda f, h, *ws: [CARA(w, "miedo", f, h) for w in ws]  # noqa: E731
-OJOS = lambda f, h=None: _vuela("ojos29", f, [dict(obj=(-6.95, 1.55, 0.86)), dict(obj=(-6.95, 1.55, 0.9))], 1, 0.06, hasta=h)  # noqa: E731
-ARRIBA = _cast(("TOTO", "casa_arbol"), ("PIPO", "balcon"))
+OJOS = lambda f, h=None: _vuela("ojos29", f, [dict(obj=(-6.9, 1.86, 0.92)), dict(obj=(-6.9, 1.86, 0.94))], 1, 0.046, hasta=h)  # noqa: E731
+ARRIBA = _cast(("TOTO", "escalera_arriba"), ("PIPO", "balcon"), ("ZUMBI", "aire_casa"))
 TOC = lambda f: [SFX("caja", f), SFX("suspenso", f)]  # noqa: E731
 
 STAGE29 = {
-    0: [*_N, BO, *AB("boca", 0, 1, 2, 4), CAM("boca", 5), ROCA(), *_cast(("ZUMBI", B(5.0, 1.5)), ("TOTO", B(5.3, -2.4)), ("PIPO", B(4.8, -1.1)), ("LULA", B(6.5, 2.9))),
-        OSC(LUZ(), dict(at=(0.5, 0.5), r=0.5), alpha=0.45), LINT(f=0), *TOC(0), *SUST(0, 3, "TOTO"), *TEMB(0, "ZUMBI", "TOTO"), A("ZUMBI", "senalar", 1, hacia="roca29"), A("TOTO", "mirar_camara", 2),
+    0: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5), ROCA(), *_cast(("ZUMBI", B(5.0, 1.2)), ("TOTO", B(5.5, -2.7)), ("PIPO", B(4.9, -1.35)), ("LULA", B(6.5, 3.1))), *SUST(0, 5, "LULA"),
+        OSC(LUZ(), dict(at=(0.5, 0.5), r=0.5), alpha=0.45), LINT(f=0), *TOC(0), *SUST(0, 5, "TOTO"), *TEMB(0, "ZUMBI", "TOTO"), A("ZUMBI", "senalar", 1, hacia="roca29"), A("TOTO", "mirar_camara", 2),
         A("PIPO", "mirar_camara", 3), SFX("clic", 3), OJOS(4), A("LULA", "senalar", 4, hacia="roca29"), SFX("suspenso", 4), A("TOTO", "saltar_alto", 5), CARA("PIPO", "miedo", 4, 5), *TEMB(5, "PIPO", "LULA")],
-    2: [*_N, BO, *AB("boca", 0, 1, 2, 3), *_cast(("TOTO", B(5.4, 2.6)), ("PIPO", B(4.9, -1.3)), ("ZUMBI", B(5.4, -2.5))),
-        OBJ("piedra", "roca29", en=B(5.5, 1.5), alto=0.86, pasa=[("empuja", "TOTO", 1, dict(hacia=BOCA, dur=2.8))]),
-        A("PIPO", "saltitos", 0), A("PIPO", "aplaudir", 2), A("ZUMBI", "girar", 2), A("TOTO", "saltar_alto", 3), SFX("plop", 3), A("PIPO", "senalar", 4, hacia="derecha"),
+    2: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5), *_cast(("TOTO", B(4.75, 2.0)), ("PIPO", (-7.9, -0.4)), ("ZUMBI", B(5.4, -2.7))),
+        OBJ("piedra", "roca29", en=B(4.9, 1.05), alto=0.92, mostrar=False, pasa=[("empuja", "TOTO", 1, dict(hacia=BOCA, dur=2.8, rueda=True))]),
+        A("PIPO", "saltitos", 0), A("PIPO", "aplaudir", 2), A("ZUMBI", "girar", 2), WALK("TOTO", B(4.5, 1.55), 3), SFX("plop", 3), A("PIPO", "senalar", 4, hacia="derecha"),
         CORRE("PIPO", B(3.6, 0.2), 5), CORRE("TOTO", B(3.8, 1.9), 5)],
-    3: [*_N, GF, CAM("general", 3), *_cast(("ABU", (1.7, 1.2)), ("PIPO", (-0.6, 0.6)), ("TOTO", (-2.4, 0.4)), ("ZUMBI", (0.4, 2.8)), ("LULA", (-4.2, 1.2))),
-        A("ABU", "senalar", 0, hacia="derecha"), A("ABU", "caparazon", 1, asoma=True, hasta=6), WALK("LULA", (-3.4, 2.0), 2), A("LULA", "saltitos", 2),
+    3: [*_N, GF, CAM("general", 3), *_cast(("ABU", (2.5, 0.9)), ("PIPO", (-1.1, 0.4)), ("TOTO", (-3.1, 0.3)), ("ZUMBI", (-2.0, 1.7)), ("LULA", (-5.2, 1.0))),
+        A("ABU", "senalar", 0, hacia="derecha"), A("ABU", "caparazon", 1, asoma=True, hasta=6), WALK("LULA", (-4.8, 1.4), 2), A("LULA", "saltitos", 2),
         ON("teddy", "TOTO", 0, w=0.42), A("TOTO", "mirar_camara", 3), SFX("barriga", 3), CARA("ZUMBI", "miedo", 4), A("ZUMBI", "temblar", 4),
         ON("flashlight", "PIPO", 5, w=0.34, magia=True), SFX("clic", 5, at="fin"), A("PIPO", "mirar_camara", 6), SFX("clic", 6, at="fin")],
     4: [*_N, *AB("general", 0, 1, 2), *AB("casa", 3, 4, 5), *_cast(("TOTO", (-2.4, 2.6)), ("PIPO", (0.2, 1.6)), ("ZUMBI", (1.8, 1.8)), ("LULA", (-5.6, 1.6))),
         JUEGO("casa_arbol", "TOTO", 0, hasta=9), A("PIPO", "brazos_arriba", 0), WALK("ZUMBI", (-1.6, 5.2), 2, alto=2.3, libre=True),
         CARA("TOTO", "sorpresa", 3), WALK("LULA", (-5.6, 5.0), 3, alto=2.2, libre=True), A("LULA", "senalar", 4, hacia="cielo"), A("TOTO", "mirar_camara", 5), A("TOTO", "saltitos", 5)],
-    5: [*_N, CA, *AB("casa", 0, 3, 4), *ARRIBA, dict(mode="pos", who="ZUMBI", at=(-4.6, 6.2)), OSC(dict(at=(0.74, 0.3), r=0.4), dict(at=(0.32, 0.42), r=0.32), alpha=0.42),
-        A("PIPO", "bostezar", 0), A("TOTO", "dormir", 1, hasta=3), A("PIPO", "dormir", 1, hasta=3), CARA("ZUMBI", "miedo", 2, 6), A("ZUMBI", "mirar_camara", 2),
+    5: [*_N, CA, *AB("casa", 0, 3, 4), *ARRIBA, OSC(dict(at=(0.74, 0.3), r=0.4), dict(at=(0.32, 0.42), r=0.32), alpha=0.42),
+        ON("teddy", "TOTO", 0, at=(-0.24, 0.86), w=0.32), A("PIPO", "bostezar", 0), A("TOTO", "dormir", 1, hasta=3), A("PIPO", "dormir", 1, hasta=3), CARA("ZUMBI", "miedo", 2, 6), A("ZUMBI", "mirar_camara", 2),
         *TOC(3), A("ZUMBI", "temblar", 3), A("ZUMBI", "saltar_alto", 4), CARA("TOTO", "sorpresa", 7), A("ZUMBI", "girar", 6), A("TOTO", "temblar", 7)],
-    6: [*_N, CA, *ARRIBA, dict(mode="pos", who="ZUMBI", at=(-4.6, 6.2)), LINT(f=0), SFX("barriga", 1), SFX("grunido", 1, at="mitad"), *SUST(1, 2, "ZUMBI", "PIPO"), SFX("clic", 2, at="fin"),
+    6: [*_N, CA, *ARRIBA, LINT(f=0), SFX("barriga", 1), SFX("grunido", 1, at="mitad"), *SUST(1, 2, "ZUMBI", "PIPO"), SFX("clic", 2, at="fin"),
         A("ZUMBI", "senalar", 3, hacia="TOTO"), CARA("TOTO", "sorpresa", 4), CARA("PIPO", "risa", 5), A("PIPO", "carcajada", 5), SFX("barriga", 6), A("TOTO", "mirar_camara", 6),
-        OBJ("galleta", "cookie", en=("mano", "TOTO"), alto=0.34, frm=6, pasa=[("come", "TOTO", 7)]), SFX("nam", 7), A("TOTO", "morder", 7), CARA("TOTO", "risa", 7)],
-    8: [*_N, CA, *ARRIBA, dict(mode="pos", who="ZUMBI", at=(-4.6, 6.2)), LINT(), A("ZUMBI", "mirar_camara", 0), *TOC(1), *SUST(1, 1, "ZUMBI", "PIPO", "TOTO"),
+        ON("cookie", "TOTO", 6, 7, at=(-0.3, 0.74), w=0.3, magia=True), SFX("nam", 7), A("TOTO", "morder", 7), CARA("TOTO", "risa", 7)],
+    8: [*_N, CA, *ARRIBA, LINT(), A("ZUMBI", "mirar_camara", 0), *TOC(1), *SUST(1, 1, "ZUMBI", "PIPO", "TOTO"),
         A("TOTO", "saltar_alto", 2), A("PIPO", "senalar", 3, hacia="izquierda"), CARA("ZUMBI", "miedo", 4), A("ZUMBI", "temblar", 4), A("PIPO", "abrazar", 5, hacia="ZUMBI")],
-    9: [*_N, GF, *AB("general", 0, 2, 5, 6), *_cast(("PIPO", (-1.4, 0.8)), ("ZUMBI", (-0.4, 2.4)), ("TOTO", (-3.4, 0.6)), ("ABU", (2.2, 0.8))), OSC(LUZ(), dict(at=(0.69, 0.55), r=0.4, calida=True), alpha=0.45),
+    9: [*_N, GF, *AB("general", 0, 2, 5, 6), *_cast(("PIPO", (-1.4, 0.8)), ("ZUMBI", (-0.4, 2.4)), ("TOTO", (-3.4, 0.6)), ("ABU", (2.2, 0.8))), OSC(LUZ(), dict(at=(0.69, 0.55), r=0.45, calida=True), alpha=0.36),
         LINT(), A("ABU", "caparazon", 0, hasta=4), WALK("PIPO", (-0.4, 0.5), 0), WALK("TOTO", (-2.4, 0.4), 0), *_pasos(0), SFX("ronquido", 1),
         *SUST(1, 3, "ZUMBI", "TOTO"), A("ZUMBI", "senalar", 2, hacia="ABU"), A("TOTO", "temblar", 3), SFX("clic", 4), A("PIPO", "senalar", 4, hacia="ABU"), SFX("boing", 5),
         A("ABU", "carcajada", 5), A("TOTO", "saltar_alto", 6), CARA("TOTO", "miedo", 6), A("PIPO", "carcajada", 7), CARA("PIPO", "risa", 7)],
-    10: [*_N, GF, *_cast(("ABU", (1.4, 0.6)), ("ZUMBI", (-0.6, 0.2)), ("PIPO", (3.4, 1.0)), ("TOTO", (-2.6, 0.4))), LINT(),
+    10: [*_N, GF, *_cast(("ABU", (1.1, 0.6)), ("ZUMBI", (-1.0, 0.2)), ("PIPO", (3.3, 0.6)), ("TOTO", (-3.7, 0.4))), LINT(),
          CARA("ZUMBI", "miedo", 0), A("ZUMBI", "temblar", 0), GIRO("ABU", 1, 1, hacia="ZUMBI"), A("ABU", "mirar_camara", 2), A("PIPO", "brazos_arriba", 3), SFX("clic", 3, at="fin"),
          A("ZUMBI", "girar", 4), SFX("clic", 4, at="fin"), CARA("TOTO", "miedo", 5), A("TOTO", "temblar", 5), A("ABU", "carcajada", 6)],
     11: [*_N, DE, *AB("der", 0, 2, 5, 8), *_cast(("ZUMBI", (1.0, 0.0)), ("TOTO", (2.2, -1.2)), ("PIPO", (3.6, -0.8)), ("LULA", (5.4, 0.6))), LINT(),
@@ -344,50 +344,71 @@ STAGE29 = {
          A("PIPO", "mirar_camara", 0), A("ZUMBI", "senalar", 1, hacia="TOTO"), SFX("barriga", 1), A("TOTO", "mirar_camara", 2), A("LULA", "saltitos", 3), A("ZUMBI", "girar", 4),
          *TOC(5), *SUST(5, 6, "PIPO", "ZUMBI", "TOTO"), *[A(w, "saltar_alto", 6) for w in ("PIPO", "TOTO", "ZUMBI", "LULA")]],
     14: [*_N, GF, *AB("general", 2, 3, 4, 5, 6, 7), *_cast(("TOTO", (-3.6, 0.4)), ("PIPO", (-1.8, -0.2)), ("ZUMBI", (0.6, 0.2)), ("LULA", (-4.6, 1.6))), OSC(LUZ(), dict(at=(0.64, 0.45), r=0.55, calida=True), alpha=0.42), LINT(),
-         G("sombra29", (2.0, 11.0), 5.2, 2, solido=False, magia=True, mostrar=False), WALK("PIPO", (-1.2, 0.0), 0), WALK("TOTO", (-3.0, 0.4), 0), *_pasos(0), A("TOTO", "girar", 1),
-         A("LULA", "senalar", 2, hacia="derecha"), SFX("suspenso", 2), *SUST(2, 3, "PIPO", "TOTO"), A("TOTO", "temblar", 3), A("PIPO", "senalar", 4, hacia="ZUMBI"), A("ZUMBI", "saltitos", 5),
+         G("sombra29", (2.0, 9.6), 4.3, 2, aletea=[5, 7], solido=False, magia=True, mostrar=False), WALK("PIPO", (-1.2, 0.0), 0), WALK("TOTO", (-3.0, 0.4), 0), *_pasos(0), A("TOTO", "girar", 1),
+         A("LULA", "senalar", 2, hacia="derecha"), SFX("suspenso", 2), *SUST(2, 3, "PIPO", "TOTO", "LULA"), A("TOTO", "temblar", 3), A("PIPO", "senalar", 4, hacia="ZUMBI"), A("ZUMBI", "saltitos", 5),
          A("PIPO", "saltitos", 6), A("ZUMBI", "carcajada", 7), CARA("ZUMBI", "risa", 7), SFX("grunido", 7)],
-    15: [*_N, IZ, *_cast(("PIPO", (-3.0, 0.6)), ("ZUMBI", (-1.2, 0.8)), ("TOTO", (-4.8, 1.0)), ("LULA", (-6.6, 1.4))), LINT(),
-         OSC(LUZ(), alpha=0.4, frm=0, hasta=1), OSC(alpha=0.72, caras=0.24, frm=2), dict(mode="flash", lines=[0]), SFX("clic", 0), CARA("PIPO", "sorpresa", 0), A("TOTO", "temblar", 1), CARA("TOTO", "miedo", 1, 2),
-         SFX("clic", 2), SFX("clic", 2, at="mitad"), A("LULA", "temblar", 3), A("TOTO", "senalar", 4, hacia="LULA"), A("ZUMBI", "saltar_alto", 5), A("ZUMBI", "mirar_camara", 5)],
+    15: [*_N, IZ, *AB("izq", 3, 4), *_cast(("PIPO", (-2.8, 0.8)), ("ZUMBI", (-0.6, 0.9)), ("TOTO", (-5.1, 0.5)), ("LULA", (-7.2, 1.2))), LINT(),
+         OSC(LUZ(), alpha=0.4, frm=0, hasta=1), OSC(alpha=0.72, caras=0.24, frm=2), dict(mode="flash", lines=[0]), SFX("clic", 0), CARA("PIPO", "sorpresa", 0), A("TOTO", "temblar", 1),
+         SFX("clic", 2), SFX("clic", 2, at="mitad"), *SUST(1, 3, "LULA", "TOTO"), A("LULA", "temblar", 3), A("TOTO", "senalar", 4, hacia="LULA"), A("ZUMBI", "saltar_alto", 5), A("ZUMBI", "mirar_camara", 5)],
     16: [*_N, IZ, *AB("izq", 0, 1, 6), *_cast(("ZUMBI", (-2.0, 0.6)), ("PIPO", (-3.8, 0.4)), ("TOTO", (-5.6, 0.8)), ("LULA", (-0.2, 1.4))), OSC(dict(who="ZUMBI", r=0.42, calida=True), dict(at=(0.5, 0.4), r=0.6, calida=True), alpha=0.34),
          dict(mode="sparkle", who="ZUMBI", frm=0), dict(mode="sparkle", who="TOTO", frm=2), A("ZUMBI", "brazos_arriba", 0), SFX("brillito", 0), A("LULA", "girar", 1), CARA("TOTO", "sorpresa", 2), A("TOTO", "mirar_camara", 2), SFX("ding", 2),
          A("PIPO", "aplaudir", 3), A("ZUMBI", "girar", 4), A("PIPO", "mirar_camara", 5), *[A(w, "saltar_alto", 6) for w in ("PIPO", "TOTO", "ZUMBI")]],
-    17: [*_N, BO, *AB("boca", 0, 1, 2, 4, 5), ROCA(), *_cast(("PIPO", B(4.8, -1.1)), ("ZUMBI", B(5.0, 1.5)), ("TOTO", B(5.4, -2.4)), ("LULA", B(6.5, 2.9))), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.36),
+    17: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5), ROCA(), *_cast(("PIPO", B(4.9, -1.35)), ("ZUMBI", B(5.0, 1.2)), ("TOTO", B(5.5, -2.7)), ("LULA", B(6.5, 3.1))), *SUST(2, 5, "LULA"), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.36),
          *TOC(0), *SUST(0, 5, "ZUMBI", "TOTO"), A("PIPO", "senalar", 1, hacia="roca29"), OJOS(2, 5), A("LULA", "senalar", 2, hacia="roca29"), SFX("suspenso", 2), A("TOTO", "saltar_alto", 3), CARA("PIPO", "miedo", 3, 5),
          CORRE("TOTO", B(3.6, -1.7), 4), CORRE("PIPO", B(3.4, -0.4), 4), SFX("whoosh", 4), CORRE("ZUMBI", B(3.8, 1.2), 5)],
-    18: [*_N, IZ, *AB("izq", 0), *_cast(("TOTO", (-4.7, 1.9)), ("PIPO", (-2.2, 0.4)), ("ZUMBI", (-0.6, 0.6)), ("LULA", (-6.6, 1.0))), G("bush28", (-4.7, 0.9), 1.15, 0, mostrar=False),
+    18: [*_N, IZ, *AB("izq", 0), dict(mode="pos", who="TOTO", at=(-5.3, 1.75), escondido=True), *_cast(("PIPO", (-1.7, 0.2)), ("ZUMBI", (-0.2, 0.6)), ("LULA", (-6.6, 1.0))), G("bush28", (-4.7, 0.9), 1.15, 0, mostrar=False),
          A("PIPO", "brazos_arriba", 0), A("TOTO", "asomarse", 1, hasta=1), A("TOTO", "temblar", 1), A("LULA", "senalar", 2, hacia="TOTO"), A("TOTO", "asomarse", 3, hasta=3), SFX("hojas", 3),
          SFX("suspenso", 4), CARA("ZUMBI", "sorpresa", 5), A("ZUMBI", "mirar_camara", 5), A("PIPO", "mirar_camara", 6), A("ZUMBI", "saltitos", 7)],
-    20: [*_N, BO, *AB("boca", 1, 3, 5), ROCA(), *_cast(("ZUMBI", B(4.4, 1.2)), ("PIPO", B(4.8, -1.2)), ("LULA", B(6.5, 2.9)), ("TOTO", B(5.7, -2.6))), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.32),
-         CARA("ZUMBI", "miedo", 0), A("ZUMBI", "mirar_camara", 0), A("PIPO", "saltitos", 1), WALK("ZUMBI", B(5.0, 1.5), 2), CARA("TOTO", "miedo", 3), A("TOTO", "temblar", 3), A("ZUMBI", "senalar", 4, hacia="roca29"),
+    20: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5, 6), ROCA(), *_cast(("ZUMBI", B(4.4, 0.9)), ("PIPO", B(4.9, -1.35)), ("LULA", B(6.5, 3.1)), ("TOTO", B(5.7, -2.8))), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.32),
+         CARA("ZUMBI", "miedo", 0), A("ZUMBI", "mirar_camara", 0), A("PIPO", "saltitos", 1), WALK("ZUMBI", B(5.0, 1.2), 2), CARA("TOTO", "miedo", 3), A("TOTO", "temblar", 3), A("ZUMBI", "senalar", 4, hacia="roca29"),
          OJOS(4), SFX("caja", 5), CARA("ZUMBI", "sorpresa", 5), A("TOTO", "saltar_alto", 6)],
-    21: [*_N, BO, *AB("boca", 1, 3, 4, 5), ROCA(), OJOS(0), *_cast(("ZUMBI", B(5.0, 1.5)), ("PIPO", B(4.8, -1.2)), ("LULA", B(6.5, 2.9)), ("TOTO", B(5.5, -2.5))), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.28),
+    21: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5, 6, 7), ROCA(), OJOS(0), *_cast(("ZUMBI", B(5.0, 1.2)), ("PIPO", B(4.9, -1.35)), ("LULA", B(6.5, 3.1)), ("TOTO", B(5.5, -2.7))), OSC(LUZ("ZUMBI", 0.45), dict(at=(0.5, 0.5), r=0.6), alpha=0.28),
          A("ZUMBI", "saltitos", 0), A("ZUMBI", "girar", 2), SFX("caja", 3), CARA("PIPO", "sorpresa", 4), A("PIPO", "senalar", 4, hacia="roca29"), A("LULA", "senalar", 5, hacia="roca29"), A("PIPO", "mirar_camara", 6),
          CARA("TOTO", "verguenza", 7), A("TOTO", "agacharse", 7)],
-    22: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4), ROCA(), OJOS(0), *_cast(("TOTO", B(5.8, -0.95)), ("PIPO", B(5.2, -2.4)), ("ZUMBI", B(5.0, 1.5)), ("LULA", B(6.5, 2.9))), OSC(dict(at=(0.5, 0.5), r=0.75, calida=True), alpha=0.26),
+    22: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5, 6), ROCA(), OJOS(0), *_cast(("TOTO", B(5.8, -0.95)), ("PIPO", B(5.2, -2.4)), ("ZUMBI", B(5.0, 1.2)), ("LULA", B(6.5, 3.1))), OSC(dict(at=(0.5, 0.5), r=0.75, calida=True), alpha=0.26),
          GIRO("TOTO", 0, 1, ang=90), GIRO("TOTO", 3, 4, ang=90), A("TOTO", "empujar", 0, hasta=1), CARA("TOTO", "enojo", 0, 1), A("ZUMBI", "saltitos", 1), A("TOTO", "caer", 2), SFX("boing", 2), WALK("PIPO", B(5.5, -2.2), 3), GIRO("PIPO", 4, 4, ang=90),
          A("PIPO", "empujar", 4), A("TOTO", "empujar", 4), A("PIPO", "mirar_camara", 5), A("ZUMBI", "girar", 6)],
-    23: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5), *_cast(("TOTO", B(5.8, -0.95)), ("PIPO", B(5.5, -2.1)), ("ZUMBI", B(6.0, -3.1)), ("LULA", B(6.6, 3.0))), OSC(dict(at=(0.5, 0.5), r=0.8, calida=True), alpha=0.22),
-         OBJ("piedra", "roca29", en=BOCA, alto=0.86, pasa=[("empuja", "TOTO", 2, dict(hacia=LADO, dur=2.6))]), GIRO("PIPO", 2, 2, ang=90), A("PIPO", "empujar", 2),
-         A("ZUMBI", "girar", 0), A("ZUMBI", "empujar", 2), A("PIPO", "brazos_arriba", 1), A("PIPO", "aplaudir", 3), A("ZUMBI", "girar", 4), SFX("tada", 4), SFX("suspenso", 5), OJOS(5), A("LULA", "senalar", 5, hacia="izquierda")],
-    24: [*_N, BO, *AB("boca", 0, 1), ROCA(LADO), *_cast((N, B(6.0, 0.1)), ("ZUMBI", B(5.0, 1.35)), ("PIPO", B(4.9, -1.2)), ("TOTO", B(5.3, -2.4)), ("LULA", B(6.5, 2.9))),
+    23: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5), *_cast(("TOTO", B(5.8, -0.95)), ("PIPO", B(5.4, -2.5)), ("ZUMBI", B(6.7, -1.6)), ("LULA", B(6.6, 3.0))), OSC(dict(at=(0.5, 0.5), r=0.8, calida=True), alpha=0.22),
+         OBJ("piedra", "roca29", en=BOCA, alto=0.92, mostrar=False, pasa=[("empuja", "TOTO", 2, dict(hacia=LADO, dur=2.6, rueda=True))]), GIRO("PIPO", 2, 2, ang=90), A("PIPO", "empujar", 2),
+         WALK("ZUMBI", B(6.7, -1.65), 0, alto=0.65, libre=True), A("ZUMBI", "empujar", 2), A("PIPO", "brazos_arriba", 1), A("PIPO", "aplaudir", 3), A("ZUMBI", "girar", 4), SFX("tada", 4), SFX("suspenso", 5), OJOS(5), A("LULA", "senalar", 5, hacia="izquierda")],
+    24: [*_N, BO, *AB("boca", 0, 1, 2, 3, 4, 5, 6, 7), ROCA(LADO), *_cast((N, B(6.0, 0.05)), ("ZUMBI", B(5.8, 1.5)), ("PIPO", B(4.9, -1.35)), ("TOTO", B(5.5, -2.7)), ("LULA", B(6.5, 3.1))),
          WALK(N, B(5.0, 0.1), 0), SFX("brillito", 0), CARA("TOTO", "sorpresa", 0, 2), A("LULA", "saltitos", 1), A("TOTO", "girar", 2), A(N, "senalar", 3, hacia="izquierda"), A("ZUMBI", "saltitos", 4), A(N, "saltitos", 5),
          A("PIPO", "mirar_camara", 6), A(N, "brazos_arriba", 7)],
-    25: [*_N, BO, *AB("boca", 0, 1, 2, 5), ROCA(LADO), *_cast((N, B(4.9, 1.3)), ("TOTO", B(5.6, -0.8)), ("PIPO", B(4.9, -2.0)), ("ZUMBI", B(5.6, 2.6))),
+    25: [*_N, BO, *AB("boca", 0, 1, 2, 4, 5, 6), ROCA(LADO), *_cast((N, B(4.7, 0.6)), ("TOTO", B(5.6, -0.9)), ("PIPO", B(4.9, -2.2)), ("ZUMBI", B(5.8, 2.6))),
          A(N, "senalar", 0, hacia="izquierda"), GIRO("TOTO", 1, 2, ang=150), SFX("whoosh", 1), A("TOTO", "saltar_alto", 3), CARA("TOTO", "sorpresa", 3), A("PIPO", "mirar_camara", 4), A("PIPO", "brazos_arriba", 4),
          *[A(w, "brazos_arriba", 5) for w in ("PIPO", "TOTO", N)], A("ZUMBI", "carcajada", 6), CARA("ZUMBI", "risa", 6)],
-    26: [*_N, IZ, *_cast((N, (-3.4, 0.2)), ("PIPO", (-1.7, 0.4)), ("TOTO", (-5.2, 0.4)), ("ABU", (0.6, 0.4)), ("LULA", (-7.0, 1.0))),
+    26: [*_N, IZ, *_cast((N, (-3.2, 0.2)), ("PIPO", (-1.4, 0.6)), ("TOTO", (-5.6, 0.3)), ("ABU", (1.9, 0.6)), ("LULA", (-7.6, 1.0))),
          A(N, "temblar", 0), CARA("PIPO", "sorpresa", 1), A(N, "brazos_arriba", 2), SFX("grunido", 2), SFX("barriga", 3), A("TOTO", "mirar_camara", 3), CARA("TOTO", "verguenza", 3), A(N, "temblar", 4), SFX("ronquido", 4),
          A("ABU", "carcajada", 5), SFX("whoosh", 6), A(N, "girar", 6), A("LULA", "saltitos", 7)],
-    27: [*_N, IZ, *AB("izq", 3), *_cast((N, (-3.2, 0.2)), ("ZUMBI", (-1.6, 0.6)), ("PIPO", (0.0, 0.4)), ("TOTO", (-5.0, 0.4))), OBJ("galleta", "cookie", en=("mano", "TOTO"), alto=0.34, frm=5, pasa=[("da", N, 5), ("come", N, 6)]),
+    27: [*_N, IZ, *AB("izq", 3), *_cast((N, (-3.2, 0.2)), ("ZUMBI", (0.9, 0.8)), ("PIPO", (-1.1, 0.5)), ("TOTO", (-5.5, 0.3))), OBJ("galleta", "cookie", en=("mano", "TOTO"), alto=0.34, frm=5, pasa=[("da", N, 5), ("come", N, 6)]),
          CARA("PIPO", "sorpresa", 0), A("ZUMBI", "girar", 1), A("TOTO", "mirar_camara", 2), *[A(w, "carcajada", 3) for w in ("PIPO", "TOTO", "ZUMBI")], *[CARA(w, "risa", 3, 4) for w in ("PIPO", "TOTO", "ZUMBI")],
          A(N, "saltitos", 4), A(N, "morder", 6), SFX("nam", 6)],
-    28: [*_N, GF, *AB("general", 0, 6, 7), *_cast(("ABU", (4.0, 0.2)), ("TOTO", (-3.0, -0.4)), (N, (0.7, -0.6)), ("LULA", (-5.0, 0.4)), ("ZUMBI", (2.2, -0.4)), ("PIPO", (-1.1, -0.6))),
+    28: [*_N, GF, *AB("general", 0, 6, 7), *_cast(("ABU", (-0.9, -0.3)), ("TOTO", (-3.4, -0.4)), (N, (1.0, -0.6)), ("LULA", (-5.2, 0.9)), ("ZUMBI", (2.2, -0.4)), ("PIPO", (4.0, 0.0))),
          A("PIPO", "saltar_alto", 0), A("TOTO", "saltitos", 1), SFX("barriga", 1), A("ABU", "balancearse", 2), SFX("ronquido", 2), A("LULA", "girar", 3), SFX("whoosh", 3), A(N, "brazos_arriba", 4), A("ZUMBI", "girar", 5),
          *[A(w, "saltitos", 6) for w in ("PIPO", "TOTO", "ZUMBI", N)], A("LULA", "balancearse", 6), SFX("tambor", 6), A("PIPO", "mirar_camara", 7), SFX("tada", 7)],
     30: [*_N, GF, *AB("general", 0, 4, 5), *_cast(("ZUMBI", (2.2, -0.4)), (N, (0.6, -0.4)), ("TOTO", (-3.0, -0.2)), ("PIPO", (-1.1, -0.4)), ("LULA", (4.2, 0.4))), ON("teddy", "TOTO", 0, w=0.42),
          A("ZUMBI", "bostezar", 0), A("ZUMBI", "mirar_camara", 2), SFX("clic", 2, at="fin"), A("LULA", "balancearse", 3), A("TOTO", "dormir", 5), A("PIPO", "dormir", 5), A(N, "bostezar", 4), POSE(N, "Nino dormido", 5, 5)],
-    31: [*_D, GF, *AB("general", 0, 3, 6), *_cast(("PIPO", (-1.1, -0.4)), ("TOTO", (-3.0, -0.2)), ("ZUMBI", (2.3, -0.2)), (N, (0.7, -0.6)), ("ABU", (4.2, 0.2)), ("LULA", (-5.0, 0.4))), POSE(N, "Nino dormido", 0, 6), A(N, "dormir", 0, hasta=6),
+    31: [*_D, GF, *AB("general", 0, 3, 6), *_cast(("PIPO", (4.2, 0.0)), ("TOTO", (-3.4, -0.2)), ("ZUMBI", (2.5, -0.2)), (N, (1.0, -0.6)), ("ABU", (-0.9, -0.3)), ("LULA", (-5.2, 0.9))), POSE(N, "Nino dormido", 0, 6), A(N, "dormir", 0, hasta=6),
          A("PIPO", "estirarse", 0), A("TOTO", "saltitos", 1), CARA("ZUMBI", "sorpresa", 2), A("ZUMBI", "senalar", 3, hacia=N), A("ABU", "mirar_camara", 4), A("TOTO", "saltar_alto", 5), A("PIPO", "mirar_camara", 6)],
 }
+
+
+def _planos_cerca():
+    """Las cámaras «cerca» y «cerca_izq»: dos de cada tres frases, si quien habla está en su encuadre (sin tocar los planos
+    abiertos que muestran una acción grande)."""
+    for i in (3, 10, 12, 15, 16, 18, 26, 27, 28, 30, 31):
+        st, lineas = STAGE29[i], S29[i][3]
+        lugar = {d["who"]: d["at"] for d in st if d["mode"] == "pos"}
+        fijas = {d["frm"] for d in st if d["mode"] == "cam" and d.get("fija")}
+        for k, ln in enumerate(lineas):
+            quien = ln[0] if not isinstance(ln, dict) else ln["sp"]
+            if k in fijas or k % 3 == 0 or quien not in lugar or not isinstance(lugar[quien], tuple):
+                continue
+            x, y = lugar[quien]
+            if y < 1.3 and not (quien == "ABU" and not -1.3 <= x <= 1.1):
+                v = "cerca" if -2.0 <= x <= 2.4 else "cerca_izq" if -5.8 <= x < -2.0 else None
+                if v:
+                    st.append(CAM(v, k))
+
+
+_planos_cerca()
