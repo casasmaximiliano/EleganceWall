@@ -46,7 +46,7 @@ Uso en guion: `("SONG", id)` entera o `("SONGCLIP", id, a, b)` un pedacito (cort
 | `meadow` (`3d/jardin.py`) | general, izq, der, detalle, casa, huerta | jardín 3D nuevo (26/12): casa de Bombolín, huerta y estanque; viento, mariposas y humito |
 | `night` | las del meadow | el mismo jardín de noche: farolitos y luciérnagas |
 | `plaza` (`3d/plaza.py`) | general, tobogan, columpio, subibaja, arenero | juegos con `JUEGO(...)` (26/12) |
-| `bosque` (`3d/bosque.py`) | general, izq, der, casa, puente, tronco | casa del árbol: `JUEGO("casa_arbol", QUIÉN, frase, hasta=, lugar="balcon"|"escalera"|"derecha")` trepa, camina arriba y baja |
+| `bosque` (`3d/bosque.py`) | general, izq, der, casa, puente, tronco | casa del árbol: `JUEGO("casa_arbol", QUIÉN, frase, hasta=, lugar="escalera"|"balcon"|"derecha")` trepa de espaldas (para hablar, `escalera`: sin baranda delante de la cara), camina arriba y baja |
 | `casaabu` (`3d/casa_abu.py`) | general, izq, der, sillon, chimenea | casa de Abu: fuego, reloj de péndulo, tejido, té; lugar `en_sillon` |
 | `playa` (`3d/playa.py`) | general, izq, der, castillo, orilla, helados | mar que se mueve, palmeras, faro y castillo |
 | `show` | general, izq, der, detalle | escenario con telón |

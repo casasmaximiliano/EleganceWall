@@ -19,7 +19,7 @@ STAGE = [
     T("meadow", ["general", "izq", "der", "casa", "huerta"], [("PIPO", (1.0, 0.6)), ("TOTO", (-2.0, 0.4)), ("LULA", (3.0, 1.6)), ("ZUMBI", (-0.4, 2.4)), ("ABU", (5.4, 0.6))],
       A("TOTO", "asomarse", 0, hasta=1), WALK("PIPO", (1.6, 12.0), 2), WALK("ABU", "huerta", 3), CARA("TOTO", "verguenza", 2)),
     T("bosque", ["general", "casa", "casa", "casa", "der"], [("PIPO", (1.2, 1.0)), ("TOTO", (-2.4, 3.2)), ("LULA", (3.4, 2.0)), ("ZUMBI", (0.6, 2.6)), ("ABU", (-0.8, 0.6))],
-      JUEGO("casa_arbol", "TOTO", 0, hasta=3, lugar="balcon")),
+      JUEGO("casa_arbol", "TOTO", 0, hasta=3)),
     T("casaabu", ["general", "sillon", "chimenea", "der", "izq"], [("ABU", (0.6, 3.4)), ("PIPO", (2.6, 1.8)), ("TOTO", (-1.0, 0.6)), ("LULA", (4.2, 4.0)), ("ZUMBI", (-1.6, 3.2))],
       A("ABU", "sentarse", 1, hasta=2), CARA("TOTO", "verguenza", 0, hasta=3)),
     T("playa", ["general", "izq", "castillo", "orilla", "helados"], [("PIPO", (0.2, 0.6)), ("TOTO", (-2.4, 1.4)), ("LULA", (2.0, 2.0)), ("ZUMBI", (-1.0, 3.0)), ("ABU", (-4.6, 0.6))],

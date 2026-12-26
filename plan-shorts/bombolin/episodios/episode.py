@@ -2385,6 +2385,8 @@ class Painter:
         if fase == "trepa":
             s_ = math.sin(2 * math.pi * t * 1.15)
             br = (85.0 + 30 * s_, 85.0 - 30 * s_)
+            if nombre == "casa_arbol":  # la escalera está atrás: sube y baja mirándola
+                m["lado3d"] = ("espalda", 1)
         elif fase == "baja":  # ¡con los brazos arriba!
             br = (118.0 + 8 * math.sin(t * 17), 118.0 - 8 * math.sin(t * 17))
         elif fase == "arriba":

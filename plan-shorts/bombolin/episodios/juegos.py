@@ -8,7 +8,7 @@ En la puesta en escena (tema «plaza»):
     JUEGO("tobogan", "TOTO", 2, para=5)       igual, pero se queda sentado arriba (dudando) y se tira en la frase 5
     JUEGO("columpio_izq", "PIPO", 1, hasta=6) se sube, se hamaca hasta que termina la frase 6 y se baja
     JUEGO("subibaja_izq", "TOTO", 1, hasta=6) lo mismo; si hay dos, sube y baja; si está solo, su lado queda abajo
-En el bosque: JUEGO("casa_arbol", "TOTO", 1, hasta=6, lugar="balcon" | "escalera") sube por la escalera, camina por la plataforma,
+En el bosque: JUEGO("casa_arbol", "TOTO", 1, hasta=6, lugar="escalera" (sin baranda adelante: para hablar) | "balcon") sube por la escalera, camina por la plataforma,
 queda arriba (habla, señala) y baja al terminar la frase 6.
 Opción fuerza=0..1 (hamaca). Lugares: columpio_izq, columpio_der, subibaja_izq, subibaja_der, tobogan, arenero."""
 import math
@@ -128,7 +128,7 @@ class Plaza:
         """(x, y, z, giro en pantalla, sentado 0..1, fase) de quien juega en el turno s."""
         n, (ax, ay), (bx, by) = s["nombre"], *acceso(s["nombre"])
         if n == "casa_arbol":
-            lx, ly = ARB_LUGAR.get(s.get("lugar") or "balcon", ARB_LUGAR["balcon"])
+            lx, ly = ARB_LUGAR.get(s.get("lugar") or "escalera", ARB_LUGAR["escalera"])
             ca = math.hypot(lx - ESC_X, ly - ARB_Y) / ARB_VEL + 0.05
             baja0 = s["t1"] - SUBE
             if t < s["t0"] + SUBE or t >= baja0:  # escalera, peldaño por peldaño
