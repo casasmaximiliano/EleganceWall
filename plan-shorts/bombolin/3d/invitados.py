@@ -1970,6 +1970,9 @@ ANIMALS.update({
 from mapache import nino  # noqa: E402  (día 29)
 ANIMALS.update({"Nino": nino, "Nino llora": lambda o: nino(o, "cerrados", True), "Nino dormido": lambda o: nino(o, "cerrados")})
 
+from caracol30 import lolo  # noqa: E402  (día 30)
+ANIMALS.update({"Lolo": lolo, "Lolo dormido": lambda o: lolo(o, "cerrados"), "Lolo escondido": lambda o: lolo(o, adentro=True)})
+
 
 def main():
     for name in (ONLY or list(ANIMALS)):  # en el orden pedido

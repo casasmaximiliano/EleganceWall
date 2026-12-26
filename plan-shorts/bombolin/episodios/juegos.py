@@ -6,6 +6,9 @@ dibuja lo que se mueve: las hamacas y la tabla, siempre presentes aunque nadie j
 En la puesta en escena (tema «plaza»):
     JUEGO("tobogan", "TOTO", 2)               camina a la escalera, trepa, se sienta arriba, se desliza y se para al final
     JUEGO("tobogan", "TOTO", 2, para=5)       igual, pero se queda sentado arriba (dudando) y se tira en la frase 5
+    JUEGO("tobogan", "TOTO", 0, ya=True, queda=True)  ya está sentado arriba al empezar la escena y ahí se queda
+    JUEGO("tobogan", "TOTO", 2, para=5, vuelve=True)  en la frase 5 se arrepiente y baja por la escalera
+    JUEGO("tobogan", "TOTO", 1, sube=8)       trepa despacio (8 segundos)     trepa=True: ya está al pie de la escalera
     JUEGO("columpio_izq", "PIPO", 1, hasta=6) se sube, se hamaca hasta que termina la frase 6 y se baja
     JUEGO("subibaja_izq", "TOTO", 1, hasta=6) lo mismo; si hay dos, sube y baja; si está solo, su lado queda abajo
 En el bosque: JUEGO("casa_arbol", "TOTO", 1, hasta=6, lugar="escalera" (sin baranda adelante: para hablar) | "balcon") sube por la escalera, camina por la plataforma,
@@ -70,12 +73,12 @@ SUBE, ASOMA, BAJA = 2.6, 0.9, 1.7  # tobogán: trepar, sentarse arriba, deslizar
 HOP = 0.45
 
 
-def dura(nombre, t0, tfin, tpara=None):
+def dura(nombre, t0, tfin, tpara=None, vuelve=False, sube=SUBE):
     if nombre == "casa_arbol":
         return max(t0 + SUBE + 2.6, tfin) + SUBE + 1.7
     if nombre == "tobogan":
-        tira = max(t0 + SUBE + ASOMA, tpara or 0.0)
-        return tira + BAJA + 0.5
+        tira = max(t0 + sube + ASOMA, tpara or 0.0)
+        return tira + (ASOMA + SUBE if vuelve else BAJA + 0.5)
     return max(t0 + 2.5, tfin) + HOP
 
 
@@ -141,19 +144,27 @@ class Plaza:
             k = _s((t - s["t0"] - SUBE) / ca) * _s((baja0 - t) / ca)
             return (ESC_X + (lx - ESC_X) * k, ARB_Y + (ly - ARB_Y) * k, ARB_Z, 0.0, 0.0, "parado")
         if n == "tobogan":
+            sub = s.get("sube") or SUBE
             u = t - s["t0"]
-            if u < SUBE:  # trepa la escalera (peldaño por peldaño) y pasa a la plataforma
-                k = u / SUBE
+            if u < sub:  # trepa la escalera (peldaño por peldaño) y pasa a la plataforma
+                k = u / sub
                 n_ = 6
                 q = (math.floor(k * n_) + _s((k * n_ % 1.0) * 1.35)) / n_ if k < 1 else 1.0
                 d = -TOB_PLAT - 1.15 + 1.5 * _s(q)
                 return (*tob_pt(d), TOB_Z * q, 3.5 * math.sin(math.pi * k * n_), 0.0, "trepa")
-            u -= SUBE
-            tira = s["tira"] - s["t0"] - SUBE
+            u -= sub
+            tira = s["tira"] - s["t0"] - sub
             if u < tira:
                 k = _s(u / min(ASOMA, tira))
                 return (*tob_pt(-0.8 + 0.72 * k), TOB_Z, 0.0, k, "arriba")
             u = t - s["tira"]
+            if s.get("vuelve"):  # se levanta, retrocede y baja por la escalera mirando los peldaños
+                if u < ASOMA:
+                    k = 1 - _s(u / ASOMA)
+                    return (*tob_pt(-0.8 + 0.72 * k), TOB_Z, 0.0, k, "arriba")
+                k = max(0.0, 1 - (u - ASOMA) / SUBE)
+                q = (math.floor(k * 6) + _s((k * 6 % 1.0) * 1.35)) / 6 if k < 1 else 1.0
+                return (*tob_pt(-TOB_PLAT - 1.15 + 1.5 * _s(q)), TOB_Z * q, 3.5 * math.sin(math.pi * k * 6), 0.0, "trepa")
             if u < BAJA:
                 k = u / BAJA
                 q = k * k * (1.9 - 0.9 * k)  # acelera y llega frenando

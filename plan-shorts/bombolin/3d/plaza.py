@@ -304,6 +304,13 @@ def _obst():
     return out
 
 
+BORDES = (4.0, 3.75, 3.1, 2.85, 2.2, 1.95, 1.1, 0.85, 0.3, 0.06)   # el camino de Lolo por el borde rojo del tobogán (día 30)
+
+
+def _borde(d):
+    return tuple(round(v, 3) for v in J.tob_pt(d, -J.TOB_ANCHO))
+
+
 TEMA = dict(
     build=plaza_build, sun="meadow", near=0.1, far=120.0, armar_una_vez=True,
     vistas={
@@ -312,10 +319,16 @@ TEMA = dict(
         "columpio": dict(loc=(1.6, -3.8, 1.9), target=(0.8, 5.6, 1.55), lens=30),
         "subibaja": dict(loc=(5.4, -5.0, 1.9), target=(6.3, 3.2, 1.15), lens=32),
         "arenero": dict(loc=(-3.6, -7.4, 2.5), target=(-5.0, 0.4, 0.8), lens=30),
+        # día 30: arriba de todo (de cerca), lo que ve quien está por tirarse, y la escalera de costado
+        "arriba": dict(loc=(*J.tob_pt(4.5, 0.5), 3.0), target=(*J.tob_pt(-0.4), 2.72), lens=31),
+        "cima": dict(loc=(*J.tob_pt(0.12), J.TOB_Z + 1.25), target=(*J.tob_pt(6.4, -0.3), 0.2), lens=23),
+        "escalera": dict(loc=(*J.tob_pt(-0.6, -4.6), 1.9), target=(*J.tob_pt(-0.75), 1.55), lens=27),
     },
     caminable=[[-12.0, -6.0], [12.0, -6.0], [12.0, 10.2], [-12.0, 10.2]],
     obstaculos=_obst(),
     lugares={"centro": (0.6, 0.6), "frente": (0, -2.6), "izquierda": (-2.0, -1.0), "derecha": (4.0, 0.2), "fondo": (4.6, 7.8),
              "tobogan": J.acceso("tobogan")[0], "fin_tobogan": J.acceso("tobogan")[1], "columpio_izq": J.acceso("columpio_izq")[0], "columpio_der": J.acceso("columpio_der")[0],
-             "subibaja_izq": J.acceso("subibaja_izq")[0], "subibaja_der": J.acceso("subibaja_der")[0], "arenero": (-2.7, -1.0), "banco": (8.6, 4.9)},
+             "subibaja_izq": J.acceso("subibaja_izq")[0], "subibaja_der": J.acceso("subibaja_der")[0], "arenero": (-2.7, -1.0), "banco": (8.6, 4.9),
+             **{f"borde{k}": _borde(d) for k, d in enumerate(BORDES)}},
+    lugares_z={f"borde{k}": round(J.tob_perfil(d) + 0.38, 3) for k, d in enumerate(BORDES)},
 )

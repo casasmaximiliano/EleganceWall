@@ -124,6 +124,9 @@ CHAR["Rorro"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"f
 CHAR["Nino"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
                     cara=_IGUAL, hombro=(0.25, -0.04, 0.6), brazo_aparte=True, drop_lejos={"perfil": {"cheek"}},
                     amp={"caminar": (0.1, 0.09, 18), "correr": (0.16, 0.17, 30)})
+# Lolo (día 30): el caracol, se desliza sin patas; el caparazón gira con el cuerpo
+CHAR["Lolo"] = dict(pivot=(0, 0.1), front=-90, face=None, face_c=(0, 0), feet=set(), hip=None, mov={}, guest=True, cara=_IGUAL,
+                    drop_lejos={"perfil": {"cheek"}})
 DUTY = {"caminar": 0.5, "correr": 0.375}  # fracción del ciclo con el pie apoyado
 NK = 8
 XF = {}  # matrices del último armado: giro del cuerpo y de la cara

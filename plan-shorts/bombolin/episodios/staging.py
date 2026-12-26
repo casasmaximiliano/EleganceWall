@@ -459,3 +459,9 @@ from eps_29_nuevo import STAGE29 as _S29  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 29]:
     del STAGE[_k]
 STAGE.update({(29, i): v for i, v in _S29.items()})
+
+# Día 30 (29/12): «Toto no se anima al TOBOGÁN gigante» (eps_30_nuevo.py)
+from eps_30_nuevo import STAGE30 as _S30  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 30]:
+    del STAGE[_k]
+STAGE.update({(30, i): v for i, v in _S30.items()})

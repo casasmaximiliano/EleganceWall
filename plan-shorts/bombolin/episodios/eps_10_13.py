@@ -404,3 +404,19 @@ EPS_C.append(dict(
     sum_en="Knock, knock, whooo! Something is making noise in the forest at night.",
     thumb=dict(em="🔦", t1_es="¡UUUH!", t1_en="WHOOO!", t2_es="¿QUIÉN ES?", t2_en="WHO IS IT?", chars=["ZUMBI", "TOTO"]),
     shorts=[], s=S29))
+
+from eps_30_nuevo import S30  # noqa: E402
+
+EPS_C.append(dict(
+    n=30, slug="toto-y-el-tobogan-gigante", tes="¡El tobogán gigante!",
+    ten="The Giant Slide!",
+    sticker="🛝", ces="¿Me animo?", cen="Will I dare?",
+    les="puedo tener miedo y animarme igual",
+    len="I can be scared and still try",
+    dato_es="Los caracoles se pegan tan fuerte que pueden caminar por la pared.",
+    dato_en="Snails stick so well that they can walk on walls.",
+    fuente="",
+    sum_es="¡Abrió la plaza nueva y tiene un tobogán GIGANTE! Toto dice que es el más valiente… hasta que mira para abajo. ¡Uy, uy, uy! Mientras tanto, Lolo el caracol sube «rapidísimo».",
+    sum_en="The new playground has a GIANT slide!",
+    thumb=dict(em="🛝", t1_es="¡QUÉ ALTO!", t1_en="SO HIGH!", t2_es="¿SE TIRA?", t2_en="WILL HE?", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S30))

@@ -1,0 +1,167 @@
+{
+ "mecanica": "subir y bajar: en «subo, un, dos, tres» se trepa con los brazos y en «fiu, fiu, fiu» se baja agachándose; rápido y despacio en la estrofa 3; puente de pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "sunny calypso for kids",
+   "steel drums",
+   "marimba",
+   "bouncy bass",
+   "shakers and bongos",
+   "hand claps",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "call and response",
+   "melody climbs up on the first line and slides down on the third line",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "116 bpm",
+   "major key",
+   "funny"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "surf rock",
+   "disco",
+   "cumbia",
+   "cha-cha-chá",
+   "mariachi",
+   "reggae",
+   "funk",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy steel drum riff",
+     "melody climbs up on the first line, slides down on the third"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Subo, subo, un, dos, tres!",
+     "¡Miro abajo y veo mis pies!",
+     "¡Bajo, bajo, fiu, fiu, fiu!",
+     "¡Qué cosquillas! ¿Vienes tú?"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "springy boing sounds",
+     "light groove"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Sube, sube, el subibaja!",
+     "¡Pum, pum, pum!, mi amigo baja.",
+     "Toco el cielo con la nariz,",
+     "¡toco el suelo y soy feliz!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy steel drum riff",
+     "melody climbs up on the first line, slides down on the third"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Subo, subo, un, dos, tres!",
+     "¡Miro abajo y veo mis pies!",
+     "¡Bajo, bajo, fiu, fiu, fiu!",
+     "¡Qué cosquillas! ¿Vienes tú?"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "swinging back and forth feel",
+     "whoosh"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "El columpio viene y va,",
+     "¡vuela, vuela, más allá!",
+     "¡Zum, zum, zum!, como un avión,",
+     "¡me hace pum el corazón!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy steel drum riff",
+     "melody climbs up on the first line, slides down on the third"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Subo, subo, un, dos, tres!",
+     "¡Miro abajo y veo mis pies!",
+     "¡Bajo, bajo, fiu, fiu, fiu!",
+     "¡Qué cosquillas! ¿Vienes tú?"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "first two lines slow and tiny",
+     "last two lines fast like a train"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Despacito, caracol,",
+     "voy subiendo hasta el sol.",
+     "Rapidito, como un tren,",
+     "¡chucu, chucu, ven, ven, ven!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "question and answer",
+     "claps",
+     "playful"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Quién va arriba? ¡El gorrión!",
+     "¿Quién va abajo? ¡El ratón!",
+     "¿Tienes miedo? ¡Un poquitito!",
+     "¡Dame un dedo chiquitito!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "catchy steel drum riff",
+     "melody climbs up on the first line, slides down on the third",
+     "big happy ending"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Subo, subo, un, dos, tres!",
+     "¡Miro abajo y veo mis pies!",
+     "¡Bajo, bajo, fiu, fiu, fiu!",
+     "¡Qué cosquillas! ¿Vienes tú?"
+    ]
+   }
+  ]
+ }
+}
