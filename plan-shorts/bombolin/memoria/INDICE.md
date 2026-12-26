@@ -14,4 +14,5 @@
 | `estadisticas.md` | Números por video y fecha. **Aquí se guarda cada estadística nueva que mande el usuario.** |
 | `lecciones-audiencia.md` | Análisis de retención, clics, techo del canal y mercado. Antes de decidir estructura, gancho o tema. |
 | `canal-y-decisiones.md` | Nombre, descartados, personajes, presupuesto y decisiones del usuario en el tiempo. |
+| `plan-de-mejoras.md` | Qué falta mejorar en movimientos, caras, escenarios, objetos y cámara (26/12). |
 | `archivo-completo-25-12.md` | Copia exacta de la memoria vieja (125 000 caracteres). Solo si falta un dato en las demás. |

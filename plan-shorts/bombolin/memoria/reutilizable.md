@@ -42,7 +42,6 @@ Uso en guion: `("SONG", id)` entera o `("SONGCLIP", id, a, b)` un pedacito (cort
 
 | Tema | Vistas | Nota |
 |---|---|---|
-| `room` | general, izq, der, detalle, ventana | cuarto de día |
 | `bath` | general, izq, der, detalle | baño |
 | `meadow` | general, izq, der, detalle | jardín |
 | `night` | las del meadow | noche con farol |
