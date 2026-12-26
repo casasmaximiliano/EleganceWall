@@ -141,7 +141,7 @@ class Hogar:
         plancha = _estirar(im, dentro, 5)
         p = P[y0:y1, x0:x1]
         cielo = (~np.isfinite(d[y0:y1, x0:x1])).astype(np.float32)
-        cielo = _estirar(cielo, dentro, 5)
+        cielo = cv2.GaussianBlur(_estirar(cielo, dentro, 5), (0, 0), 1.0)
         z = np.where(np.isfinite(d[y0:y1, x0:x1]), d[y0:y1, x0:x1], 40.0)
         esarbol = (p[..., 1] > 13.2) & (p[..., 1] < 34) & (p[..., 2] > 0.8) & (cielo < 0.5)
         amp = np.where(esarbol, 0.12 * np.clip((p[..., 2] - 0.8) / 3, 0, 1.3), 0) * self.V.fv * self.s / z
@@ -158,7 +158,7 @@ class Hogar:
         # dónde pega cada rayo en el cielo (plano y = 46), para que las nubes estén lejos de verdad
         P2 = self._rayos(B)
         cx, cz = P2
-        self.af = dict(B=B, m=cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)[..., None], im=plancha, cielo=cielo,
+        self.af = dict(B=B, m=cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.8)[..., None], im=plancha, cielo=cielo,
                        amp=amp, fase=fase, u=cx, v=cz)
         self.nub, self.nsom = _nubes()
 
@@ -177,11 +177,17 @@ class Hogar:
         for k, (xa, xb, ya, yb) in enumerate(c["cajas"]):
             tela = (P[..., 0] > xa) & (P[..., 0] < xb) & (P[..., 1] > ya) & (P[..., 1] < yb) & \
                    (P[..., 2] > c["z0"]) & (P[..., 2] < c["z1"])
+            if c is _CORTINAS:  # la argolla que ata la tela asoma un poco más hacia la ventana
+                argolla = (P[..., 1] > ya) & (P[..., 1] < 8.62) & (P[..., 2] > 3.2) & (P[..., 2] < 4.0) & \
+                          (((P[..., 0] > 0.1) & (P[..., 0] < 1.9)) if k == 0 else ((P[..., 0] > 4.76) & (P[..., 0] < 6.4))) & (P[..., 1] < np.where(
+                              (P[..., 0] > 1.2) & (P[..., 0] < 5.2), 8.45, 8.62))
             # la repisa blanca de la ventana no se mueve: queda delante de la tela
             repisa = tela & (P[..., 2] > 2.5) & (P[..., 2] < 2.95) & (np.ptp(self.im.astype(np.int16), axis=2) < 42) if c is _CORTINAS else tela & False
             repisa = cv2.dilate(cv2.morphologyEx(repisa.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 9), np.uint8)), np.ones((3, 3), np.uint8))
             tela &= repisa == 0
             tela = cv2.morphologyEx(tela.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+            if c is _CORTINAS:
+                tela |= argolla.astype(np.uint8)
             xm = (xa + xb) / 2
             px, _, zz = self.pt(xm, (ya + yb) / 2, (c["z0"] + c["z1"]) / 2)
             ppu = self.V.fv * self.s / max(zz, 0.5)
@@ -222,7 +228,7 @@ class Hogar:
         m = fr(hx, v["x0"], v["x1"]) * fr(hz, v["z0"], v["z1"])
         for (h_, c_) in ((hx, v["bx"]), (hz, v["bz"])):
             m *= 1 - 0.8 * np.exp(-((h_ - c_) / (0.05 + pen * 0.6)) ** 2)
-        m *= (dy > 0.35) * np.isfinite(d)
+        m *= (dy > 0.9) * np.isfinite(d)
         for o in (self.V.cfg.get("obstaculos") or []):  # los muebles hacen sombra
             r = o.get("rect") or [o["c"][0] - o["r"], o["c"][1] - o["r"], o["c"][0] + o["r"], o["c"][1] + o["r"]]
             alto = o.get("alto") or 0
@@ -287,11 +293,13 @@ class Hogar:
         gx = gx - dx.astype(np.float32)
         im = cv2.remap(a["im"], gx, gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         ci = cv2.remap(a["cielo"], gx, gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        # nubes: 34 unidades de mundo cada vuelta, entre z = 6 y z = 22
+        # nubes: franjas de 13 unidades de alto (cada franja corrida, para que no se repitan una sobre otra)
         nh, nw = self.nub.shape
-        mu = np.mod((a["u"][b] - 0.62 * tt) / 46.0 * nw, nw).astype(np.float32)
-        mv = ((23.0 - a["v"][b]) / 20.0 * nh).astype(np.float32)
-        n = cv2.remap(self.nub, mu, mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * (mv > 0) * (mv < nh - 1) * ci * 0.94
+        fr_ = (12.0 - a["v"][b]) / 13.0
+        piso_ = np.floor(fr_)
+        mu = np.mod(((a["u"][b] - 0.45 * tt) / 40.0 + 0.37 * piso_) * nw, nw).astype(np.float32)
+        mv = ((fr_ - piso_) * nh).astype(np.float32)
+        n = cv2.remap(self.nub, mu, mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP) * (a["v"][b] > 1) * ci * 0.94
         s = cv2.remap(self.nsom, mu, mv, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
         col = np.dstack([226 + 29 * s, 238 + 17 * s, np.full_like(s, 255)])
         im = im + (col - im) * n[..., None]
@@ -412,7 +420,7 @@ class Hogar:
             x, y, z = c["luna"]
             for r, a in ((1.25, 70), (0.75, 95)):  # resplandor de la luna
                 en(x, y, z, r, (170, 192, 255), a * (0.92 + 0.08 * math.sin(tt * 0.7)), tol=0.3)
-            en(x, y, z, 0.47, (255, 248, 214), 200, tol=0.3)
+            en(x, y, z, 0.47, (255, 248, 214), 70, tol=0.3)
             for n, (x, z) in enumerate(_ESTRELLAS):
                 a = 0.5 + 0.5 * math.sin(tt * (1.1 + (n * 0.37) % 1.3) + n * 2.4)
                 en(x, 8.44, z, 0.15, (225, 232, 255), 150 * a ** 2, tol=0.04)
@@ -448,7 +456,7 @@ class Hogar:
                    105 * min(1, 5 * f) * (1 - f) ** 1.2, tol=0.5)
         for (x, y, z), r, f, _ in c.get("lamparas", []):
             l_ = f * (0.93 + 0.05 * math.sin(tt * 1.3) + 0.02 * math.sin(tt * 3.1))
-            en(x, y, z, r, (255, 176, 92), 105 * l_, tol=0.9)
-            en(x, y, z, 0.55 * r, (255, 214, 140), 110 * l_, tol=0.9)
+            en(x, y, z, r, (255, 176, 92), 48 * l_, tol=0.9)
+            en(x, y, z, 0.55 * r, (255, 214, 140), 30 * l_, tol=0.9)
         if "horno" in c:
             en(*c["horno"], 1.0, (255, 170, 80), 42 * (0.65 + 0.35 * math.sin(tt * 2.1) * math.sin(tt * 0.9 + 1)), tol=0.4)

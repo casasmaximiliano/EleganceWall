@@ -806,7 +806,7 @@ def cuarto_noche_build():
     # el resplandor de las lámparas, la luna y sus luces en el piso los pone el motor, suaves y latiendo (hogar.py)
     # con sombra solo una parte: a ras del piso la sombra de una luz fuerte dejaba un rayado en la alfombra
     S.point((LX, LY, 3.05), 110 * LUZ[2], (255, 182, 105), 0.35)
-    S.point((LX, LY, 3.05), 410 * LUZ[2], (255, 182, 105), 0.35, shadow=False)
+    S.point((LX, LY, 3.05), 220 * LUZ[2], (255, 182, 105), 0.35, shadow=False)
     S.point((LX, LY - 0.8, 3.6), 220 * LUZ[2], (255, 190, 120), 0.6, shadow=False)  # rebote cálido en la pared
     # ---- mesa de luz a los pies de la cama (entre la cama y el ropero, fuera del piso caminable) con lamparita
     NX, NY = 9.9, 0.85
@@ -1411,7 +1411,16 @@ def main():
             with open(base + ".json", "w") as f:
                 json.dump(view_json(tema, v, cfg, vc), f, ensure_ascii=False, indent=1)
         if not PREVIEW:
+            fondo_plano(tema)
             hoja(tema, cfg, list(cfg["vistas"]))
+
+
+def fondo_plano(tema):
+    """Cada tema nuevo necesita también su fondo plano <tema>_h.png (episode.py lo pide): la vista general en 1920x1080."""
+    d, g = os.environ.get("BOMBOLIN_BG3D"), os.path.join(OUT, f"{tema}_general.png")
+    if d and os.path.isdir(d) and os.path.exists(g) and not os.path.exists(os.path.join(d, f"{tema}_h.png")):
+        from PIL import Image
+        Image.open(g).convert("RGB").resize((1920, 1080), Image.LANCZOS).save(os.path.join(d, f"{tema}_h.png"))
 
 
 if __name__ == "__main__":
