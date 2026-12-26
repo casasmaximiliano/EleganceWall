@@ -1,0 +1,160 @@
+{
+ "mecanica": "cuenta regresiva: se cuentan los números con los dedos y en «¡pum, pum, pum!» se salta como un fuego artificial; bajito/alto en la estrofa 3; el puente es de colores con pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "joyful kids disco",
+   "New Year party",
+   "four on the floor drums",
+   "funky bass",
+   "bright strings and brass hits",
+   "hand claps",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "call and response",
+   "countdown build-up",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "festive"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "christmas bells",
+   "cumbia",
+   "merengue",
+   "mariachi",
+   "reggae",
+   "surf rock",
+   "electronic dubstep"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "countdown builds up, big burst on the third line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Diez, nueve, ocho, siete, seis!",
+     "¡Cinco, cuatro, todos lo ven!",
+     "¡Tres, dos, uno! ¡Pum, pum, pum!",
+     "¡Año Nuevo, ya llegaste tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "firework whistle sound",
+     "light groove"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Una luz sube: ¡fiu, fiu, fiu!,",
+     "¡pinta de rojo el cielo azul!",
+     "Otra luz sube, mira qué bien,",
+     "¡llueven estrellas, cuento cien!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "countdown builds up, big burst on the third line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Diez, nueve, ocho, siete, seis!",
+     "¡Cinco, cuatro, todos lo ven!",
+     "¡Tres, dos, uno! ¡Pum, pum, pum!",
+     "¡Año Nuevo, ya llegaste tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "waving goodbye, playful"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Chau, año viejo, chau, chau, chau,",
+     "gracias por todo, ¡miau, miau, miau!",
+     "Hola, año nuevo, ven a jugar,",
+     "¡dame un abrazo para empezar!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "countdown builds up, big burst on the third line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Diez, nueve, ocho, siete, seis!",
+     "¡Cinco, cuatro, todos lo ven!",
+     "¡Tres, dos, uno! ¡Pum, pum, pum!",
+     "¡Año Nuevo, ya llegaste tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "starts soft and quiet, then loud"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Salto bajito: ¡pim, pim, pim!,",
+     "soy un cohete chiquitín.",
+     "Salto muy alto: ¡pam, pam, pam!,",
+     "¡soy una estrella, mira, mamá!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "question and answer",
+     "claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿De qué color es? ¡Rojo, rojo!",
+     "¿Y este otro? ¡Verde, verde!",
+     "¿Y el que sigue? ¡Amarillo!",
+     "¿Y el último? ¡Con mucho brillo!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "biggest energy",
+     "fireworks pops",
+     "big happy ending"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Diez, nueve, ocho, siete, seis!",
+     "¡Cinco, cuatro, todos lo ven!",
+     "¡Tres, dos, uno! ¡Pum, pum, pum!",
+     "¡Año Nuevo, ya llegaste tú!"
+    ]
+   }
+  ]
+ }
+}

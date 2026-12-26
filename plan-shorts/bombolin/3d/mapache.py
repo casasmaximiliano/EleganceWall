@@ -29,7 +29,7 @@ def nino_geo(o, ojos="abiertos", llora=False):
             a, b = Vector(cola((k - 1) / 40)), Vector(cola((k + 1) / 40))  # proyección fina: el borde de los anillos queda parejo
             t = (k - 1 + 2 * max(0.0, min(1.0, (p - a).dot(b - a) / (b - a).length_squared))) / 40
             r = 0.5 + 0.5 * math.sin(2 * math.pi * (t * 3.6 + 0.1))
-            c = mezcla(GRIS, OSCURO, smooth(0.42, 0.58, r) * smooth(0.34, 0.38, t))
+            c = mezcla(GRIS, OSCURO, smooth(0.42, 0.58, r) * smooth(0.42, 0.46, t))
             return mezcla(c, OSCURO, smooth(0.9, 0.95, t))
         c = GRIS
         if p.z < 0.72:

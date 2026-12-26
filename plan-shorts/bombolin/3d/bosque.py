@@ -237,12 +237,15 @@ TEMA = dict(
         "casa": dict(loc=(-1.4, 0.2, 2.6), target=(-4.9, 7.4, 3.0), lens=28),
         "puente": dict(loc=(3.4, 1.2, 1.9), target=(7.4, 8.2, 0.9), lens=30),
         "tronco": dict(loc=(-5.4, -5.8, 1.8), target=(-7.9, 2.0, 1.0), lens=32),
+        "cerca": dict(loc=(0.5, -5.8, 1.65), target=(0.2, 4.0, 1.4), lens=32),
+        "cerca_izq": dict(loc=(-2.4, -5.6, 1.65), target=(-3.9, 4.0, 1.4), lens=32),
+        "boca": dict(loc=(-0.9, -1.0, 1.55), target=(-6.9, 1.75, 0.95), lens=28),
     },
     caminable=[[-11, -6], [10.5, -6], [7.6, 0.6], [6.4, 3.4], [5.9, 6.0], [5.4, 11], [-1.2, 11], [-1.6, 5.2], [-7.6, 5.2], [-10.6, 2.6]],
     obstaculos=_obst(),
     lugares={"centro": (0, 1.0), "frente": (0, -2.4), "izquierda": (-4.5, 0.6), "derecha": (3.6, 0.6), "fondo": (1.6, 9.0), "escalera": (CASA["esc_x"], 4.6),
              "casa_arbol": (-3.1, 6.7), "balcon": (-6.2, 6.6), "goma": (0.4, 8.0), "puente": PUENTE, "junto_puente": (4.7, 7.1), "tronco": (-7.6, -0.2),
-             "detras_tronco": (-7.4, 3.2), "arroyo": (6.0, 2.4), "hongos": (-7.6, 3.6)},
+             "detras_tronco": (-7.4, 3.2), "boca": (-6.3, 2.0), "arroyo": (6.0, 2.4), "hongos": (-7.6, 3.6)},
     lugares_z={"casa_arbol": CASA["z"], "balcon": CASA["z"], "puente": 0.57},
 )
 

@@ -388,3 +388,19 @@ EPS_C.append(dict(
     sum_en="Shhh! A giant T-Rex is sleeping right next to the ball.",
     thumb=dict(em="🦖", t1_es="¡SHHH!", t1_en="SHHH!", t2_es="¡NO GRITES!", t2_en="DON'T SHOUT!", chars=["PIPO", "TOTO"]),
     shorts=[], s=S28))
+
+from eps_29_nuevo import S29  # noqa: E402
+
+EPS_C.append(dict(
+    n=29, slug="un-ruido-en-la-oscuridad", tes="¡Un ruido en la oscuridad!",
+    ten="A Noise in the Dark!",
+    sticker="🔦", ces="¿Quién hace ruido?", cen="Who is making that noise?",
+    les="cuando miro qué es, el miedo se achica",
+    len="when I look at what it is, fear gets smaller",
+    dato_es="Los mapaches duermen de día y salen a pasear de noche.",
+    dato_en="Raccoons sleep during the day and go out at night.",
+    fuente="",
+    sum_es="¡Toc, toc, uuuh! Algo suena en el bosque de noche. Zumbi, Bombolín, Toto y Lula buscan con la linterna… y encuentran ruidos muy graciosos. ¿Quién está adentro del tronco?",
+    sum_en="Knock, knock, whooo! Something is making noise in the forest at night.",
+    thumb=dict(em="🔦", t1_es="¡UUUH!", t1_en="WHOOO!", t2_es="¿QUIÉN ES?", t2_en="WHO IS IT?", chars=["ZUMBI", "TOTO"]),
+    shorts=[], s=S29))

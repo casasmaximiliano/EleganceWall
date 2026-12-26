@@ -453,3 +453,9 @@ from eps_28_nuevo import STAGE28 as _S28  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 28]:
     del STAGE[_k]
 STAGE.update({(28, i): v for i, v in _S28.items()})
+
+# Día 29 (28/12): «Zumbi oyó un RUIDO en la oscuridad» (eps_29_nuevo.py)
+from eps_29_nuevo import STAGE29 as _S29  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 29]:
+    del STAGE[_k]
+STAGE.update({(29, i): v for i, v in _S29.items()})

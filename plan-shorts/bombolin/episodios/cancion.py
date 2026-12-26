@@ -2160,6 +2160,98 @@ ESCENAS_SHHH = {
 }
 
 
+# ---- 28/12: «¡Clic, clic, clic! ¡Linterna, luz!» (canciones/linterna, surf rock infantil, 126 bpm, juego de estatuas) en el
+# bosque de noche: cada ruido tiene su dueño (sapo, grillo, búho, la panza de Toto, el viento y Nino).
+_RAN, _BUH, _NIN = "G:Rana", "G:Búho", "G:Nino"
+
+
+def _va29(vista="general", fija=False):
+    c = dict(mode="cam", vista=vista, frm=0, **(dict(fija=True, abierto=True) if fija else {}))
+    return [dict(mode="mundo", tema="noche_bosque"), c]
+
+
+def _lin(who="PIPO"):
+    return dict(sp="flashlight", em="•", mode="on", who=who, at=(0.45, 0.55), w=0.34, frm=0)
+
+
+def _obj29(sp, at, alto):
+    return dict(sp=sp, em="•", mode="ground", at=at, alto=alto, frm=0, mostrar=True)
+
+
+def _emo29(emo, *ws):
+    return [dict(mode="cara", who=w, emo=emo, frm=0, hasta=0) for w in ws]
+
+
+def _coro_linterna(n=0, final=False):
+    a, b = [("PIPO", "TOTO"), ("ZUMBI", "PIPO"), ("TOTO", "PIPO"), ("PIPO", "TOTO")][n]
+    v = ["general", "izq", "general", "general"][n]
+    dx = -3.0 if v == "izq" else 0.0
+    p4 = dict(PIPO=(-0.7 + dx, -0.4), TOTO=(-2.6 + dx, 0.0), LULA=(-4.6 + dx, 0.8), ZUMBI=(1.0 + dx, -0.4))
+    todos = "PIPO TOTO LULA:happy ZUMBI"
+    if final:
+        p4[_NIN] = (2.6, 0.0)
+        todos += " " + _NIN
+    return [
+        # «¡Clic, clic, clic! ¡Linterna, luz!»
+        ("meadow", f"{a} {b}", [*_va29(v), *_pos(**{a: (-0.4 + dx, -0.6), b: (-2.4 + dx, -0.2)}), _lin(a), _ac(a, "mirar_camara"), _ac(a, "balancearse"), _ac(b, "balancearse")]),
+        # «¿Quién hace ruido? ¿Eres tú?»
+        ("meadow", f"{b} LULA:happy", [*_va29(v), *_pos(**{b: (-0.4 + dx, -0.6), "LULA": (-2.8 + dx, 0.2)}), _ac(b, "mirar_camara"), _ac("LULA", "girar"),
+                                       *([_ac("PIPO", "senalar", hacia="LULA")] if b == "PIPO" else [_ac(b, "saltitos")])]),
+        # «¡Clic, clic, clac! ¡Oscuridad!»: se apaga la luz
+        ("meadow", "PIPO TOTO ZUMBI", [*_va29(v), *_pos(PIPO=(-0.6 + dx, -0.5), TOTO=(-2.6 + dx, -0.1), ZUMBI=(1.2 + dx, 0.0)), _lin(), dict(mode="apagon", frm=0, luces=[], caras=0.26, alpha=0.6),
+                                       *_emo29("sorpresa", "PIPO", "TOTO"), _ac("ZUMBI", "temblar")]),
+        # «¡Quietos todos en su lugar!»: estatuas
+        ("meadow", todos, [*_va29(v, True), *_pos(**p4), _lin(), *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO")], *_emo29("sorpresa", "TOTO", "PIPO"),
+                           *([dict(mode="sparkle", who="PIPO")] if final else [])]),
+    ]
+
+
+ESCENAS_LINTERNA = {
+    "Chorus": _coro_linterna(0), "Chorus 2": _coro_linterna(1), "Chorus 3": _coro_linterna(2), "Final Chorus": _coro_linterna(3),
+    "Verse 1": [
+        # «¡Croa, croa!, en el charquito,» (junto al arroyo)
+        ("meadow", "PIPO " + _RAN, [*_va29("der"), *_pos(**{"PIPO": (2.4, -0.4), _RAN: (4.6, 0.6)}), _lin(), _ac("PIPO", "senalar", hacia=_RAN), _ac(_RAN, "saltitos")]),
+        # «¡es un sapo chiquitito!»
+        ("meadow", _RAN + " TOTO", [*_va29("der"), *_pos(**{_RAN: (3.6, 0.0), "TOTO": (1.6, 0.2)}), _ac(_RAN, "saltar_alto"), _ac("TOTO", "agacharse"), *_emo29("sorpresa", "TOTO")]),
+        # «¡Cri, cri, cri!, suena un violín,»
+        ("meadow", "ZUMBI", [*_va29("general"), *_pos(ZUMBI=(-1.8, 0.4)), _obj29("grillo29", (0.0, -0.6), 0.8), _ac("ZUMBI", "senalar", hacia="grillo29"), _ac("ZUMBI", "balancearse")]),
+        # «¡es un grillo en el jardín!»
+        ("meadow", "PIPO LULA:happy", [*_va29("general"), *_pos(PIPO=(-1.7, -0.2), LULA=(2.4, 0.6)), _obj29("grillo29", (0.1, -0.6), 0.8), _ac("PIPO", "aplaudir"), _ac("LULA", "girar")]),
+    ],
+    "Verse 2": [
+        # «¡Uh, uh, uh!, allá en la rama,»
+        ("meadow", "PIPO " + _BUH, [*_va29("izq"), *_pos(**{"PIPO": (-3.4, 0.2), _BUH: (-1.2, 0.6)}), _lin(), _ac("PIPO", "senalar", hacia=_BUH), _ac(_BUH, "balancearse")]),
+        # «¡es un búho sin pijama!»
+        ("meadow", _BUH + " LULA:happy", [*_va29("izq"), *_pos(**{_BUH: (-2.6, 0.0), "LULA": (-4.8, 0.6)}), _ac(_BUH, "girar"), _ac("LULA", "saltitos")]),
+        # «¡Grrr, grrr, grrr!, ¡qué gran león!»
+        ("meadow", "ZUMBI TOTO", [*_va29("general"), *_pos(ZUMBI=(-2.2, 0.4), TOTO=(0.4, 0.0)), _ac("ZUMBI", "temblar"), *_emo29("miedo", "ZUMBI"), _ac("TOTO", "saltitos")]),
+        # «¡Es mi panza, qué glotón!»
+        ("meadow", "TOTO", [*_va29("general"), *_pos(TOTO=(-0.2, -0.8)), _ac("TOTO", "mirar_camara"), *_emo29("risa", "TOTO"), dict(sp="cookie", em="•", mode="on", who="TOTO", at=(0.55, 0.62), w=0.3, frm=0)]),
+    ],
+    "Verse 3": [
+        # «¡Fiu, fiu, fiu!, silba el viento,»
+        ("meadow", "LULA:calm PIPO", [*_va29("izq"), *_pos(LULA=(-1.4, 0.4), PIPO=(-3.8, 0.0)), dict(mode="rafaga", who="LULA", frm=0, lado=-1, chico=False), _ac("PIPO", "temblar")]),
+        # «baila, baila muy contento.»
+        ("meadow", "LULA:happy TOTO ZUMBI", [*_va29("izq"), *_pos(LULA=(-1.0, 0.6), TOTO=(-3.0, 0.0), ZUMBI=(-4.8, 0.4)), _ac("LULA", "girar"), _ac("TOTO", "balancearse"), _ac("ZUMBI", "girar")]),
+        # «¡Toc, toc, toc!, ¿quién tocará?»
+        ("meadow", "ZUMBI", [*_va29("boca"), *_pos(ZUMBI=(-4.8, 0.2)), dict(sp="roca29", em="•", mode="ground", at=(-6.36, 1.99), alto=0.86, frm=0), _ac("ZUMBI", "senalar", hacia="roca29"), *_emo29("sorpresa", "ZUMBI")]),
+        # «¡Un amigo llegará!»
+        ("meadow", "PIPO TOTO ZUMBI", [*_va29("general"), *_pos(PIPO=(-0.5, -0.6), TOTO=(-2.5, -0.2), ZUMBI=(1.2, -0.2)), _ac("PIPO", "mirar_camara"), _ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltitos")]),
+    ],
+    "Bridge": [
+        # «¿Cómo canta el grillo? ¡Cri, cri, cri!»
+        ("meadow", "PIPO", [*_va29("general"), *_pos(PIPO=(-1.6, -0.4)), _obj29("grillo29", (0.2, -0.6), 0.85), _ac("PIPO", "mirar_camara"), _ac("PIPO", "senalar", hacia="grillo29")]),
+        # «¿Y el búho? ¡Uh, uh, por aquí!»
+        ("meadow", _BUH + " ZUMBI", [*_va29("izq"), *_pos(**{_BUH: (-2.6, 0.0), "ZUMBI": (-4.6, 0.4)}), _ac(_BUH, "saltitos"), _ac("ZUMBI", "girar")]),
+        # «¿Y tu panza? ¡Grrr, grrr, grrr!»
+        ("meadow", "TOTO LULA:happy", [*_va29("general"), *_pos(TOTO=(0.0, -0.6), LULA=(-2.4, 0.4)), _ac("TOTO", "mirar_camara"), _ac("TOTO", "saltitos"), _ac("LULA", "balancearse")]),
+        # «¿Y el ratón? ¡Shhh, shhh, shhh!»
+        ("meadow", "PIPO ZUMBI", [*_va29("general"), *_pos(PIPO=(-1.8, -0.2), ZUMBI=(2.2, 0.4)), _obj29("raton29", (0.2, -0.7), 0.8), _ac("PIPO", "agacharse"), _ac("ZUMBI", "mirar_camara")]),
+    ],
+}
+ESCENAS_LINTERNA_FIN = dict(ESCENAS_LINTERNA, **{"Final Chorus": _coro_linterna(3, True)})
+
+
 # ---- 24/12: «¡Navidad, Navidad!» (canciones/navidad, marcha navideña 120 bpm, acumulativa de instrumentos) en la
 # plaza del pueblo: Lula toca la campana, Toto el tambor y Bombolín la trompeta; al final, Papá Noel y la banda entera.
 _NN = "G:Papá Noel"
@@ -2311,6 +2403,8 @@ SONGS = {
     # día 26: ska navideño; el puente salió sin voz y se cortó (cancion_original.mp3)
     "achis": dict(escenas=ESCENAS_ACHIS, bpm=120, titulo="¡ACHÍS, ACHÍS!", nombre="¡Achís, achís!", rotar=False),
     # día 27: chachachá; adivinanza con gestos; al puente se le cortó un compás (cancion_original.mp3)
+    # día 29: surf rock infantil, juego de estatuas; el estribillo 3 salió sin voz y es copia del 2 (cancion_original.mp3)
+    "linterna": dict(escenas=ESCENAS_LINTERNA, bpm=126, titulo="¡CLIC, CLIC! ¡LINTERNA, LUZ!", nombre="¡Clic, clic, clic! ¡Linterna, luz!", rotar=False),
     "shhh": dict(escenas=ESCENAS_SHHH, bpm=112, titulo="¡SHHH, SHHH, SHHH!", nombre="¡Shhh! ¡No hagas ruido!", rotar=False),
     "grr": dict(escenas=ESCENAS_GRR, bpm=118, titulo="¡GRRR, GRRR! ¿QUIÉN SERÁ?", nombre="¡Grrr, grrr! ¿Quién será?",
                 rotar=False),
@@ -2536,12 +2630,13 @@ def karaoke(P, d, ev, tt):
         x += d.textlength(w + " ", font=f)
 
 
-def clip(sid, a=None, b=None):
+def clip(sid, a=None, b=None, escenas=None):
     """Pedacito de una canción para el programa: escenas y eventos con tiempos relativos al inicio del pedacito.
     Por defecto, desde un poco antes de la primera estrofa hasta el final del primer estribillo."""
     cfg = SONGS[sid]
     plan, song, align = load_song(sid)
-    segs, events, total = build(plan, song, align, cfg["escenas"], cfg["bpm"], cfg.get("rotar", True), cfg.get("letra"))
+    # escenas: nombre de otras escenas para este pedacito (día 29: Nino solo baila en el final, cuando ya lo conocen)
+    segs, events, total = build(plan, song, align, globals()[escenas] if escenas else cfg["escenas"], cfg["bpm"], cfg.get("rotar", True), cfg.get("letra"))
     if a is None or b is None:
         secs = plan["composition_plan"]["sections"]
         names = [s_["section_name"] for s_ in secs]
