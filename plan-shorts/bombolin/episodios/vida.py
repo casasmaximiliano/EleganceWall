@@ -3,7 +3,7 @@ que laten y brillos en el mar. Todo en su lugar del mundo 3D: lo que está adela
 import math
 
 VIDA = {
-    "meadow": dict(mariposas=[(-5.6, 3.0), (1.4, 9.0), (7.4, 3.6)], humo=(3.17, 26.2, 9.0)),
+    "meadow": dict(humo=(3.17, 26.2, 9.0)),
     "night": dict(luciernagas=(-9, 9, 2.5, 12), humo=(3.17, 26.2, 9.0), luces=[(-2.0, 22.8, 2.65, 1.5), (3.25, 22.8, 2.65, 1.5)]),
     "plaza": dict(mariposas=[(-8.4, 9.6), (0.4, 9.8), (8.2, 8.8)]),
     "bosque": dict(mariposas=[(-7.0, 3.6), (6.6, 0.4)], hojas=(-9, 9, 1.0, 11), luces=[(3.32, 4.4, 1.6, 0.8), (5.02, 8.6, 1.6, 0.8), (9.82, 8.9, 1.6, 0.8), (-2.28, 5.82, 3.75, 0.7), (-7.0, 7.1, 3.6, 0.7)]),
@@ -80,7 +80,7 @@ def vida(P, fr, theme, win, tt, emoji):
         f = tt * 0.42 + k * 2.1
         px, py, u, ve = punto(mx + 1.4 * math.sin(f), my, 1.55 + 0.35 * math.sin(2 * f + k) + 0.05 * math.sin(tt * 9))
         alto = int(0.40 * u)
-        if not ve or alto < 6:
+        if not ve or alto < 6 or alto > 0.09 * H:  # muy cerca de la cámara no se dibuja (quedaba gigante)
             continue
         key = ("mariposa", alto // 4)
         if key not in P._mbg:

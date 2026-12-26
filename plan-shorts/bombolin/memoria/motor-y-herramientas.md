@@ -130,3 +130,4 @@
 - **Vergüenza:** ojos abiertos que esquivan la mirada y cuerpo encogido. Con los párpados a media asta parecían pícaros: no usarlo.
 - **Prueba de los escenarios nuevos:** `episodios/prueba_lugares.py` (baño, jardín, bosque, casa de Abu, playa y empujar), con voces ya guardadas.
 - **Bailes propios:** `episodios/bailes.py`: dos pasos por personaje que se turnan cada 8 pulsos (Bombolín palmas y brazos arriba, Toto se hamaca y rebota, Lula flota, Zumbi hace un ocho, Abu tranquila). Salen solos en las canciones.
+- **Volver a renderizar una vista:** `3d/vistas.py` se salta las que ya existen; hay que apartar antes los archivos `<tema>_*` de `BOMBOLIN_VISTAS`.
