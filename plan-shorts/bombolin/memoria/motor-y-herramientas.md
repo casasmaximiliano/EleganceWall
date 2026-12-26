@@ -96,3 +96,11 @@
 - **Pendiente (mejora 5):** habitaciones con más vida (cortinas, relojes, luz que cambia), para el primer capítulo en interiores.
 - **`CAM(..., fija=True)` sigue en las frases siguientes** hasta otro `CAM`: después de una fija, poner el plano de las demás.
 - **Rosaura 360:** los giros salieron cortados por el encuadre y el control de `perfiles.py` falla con lienzo de 1500; si vuelve, rehacer con más margen.
+- **Lecciones del día 28 (26/12):**
+  - **Nunca usar `taller.py cuadros` ni `hoja` mientras corre el render de 4 procesos:** se acaba la memoria, el sistema corta un tramo y el programa queda esperando para siempre. Hacer las pruebas antes, o frenar el render y retomarlo (saltea los tramos ya terminados).
+  - Un objeto en la cabeza de Toto (`en=("mano", "TOTO")`) tapa a quien esté detrás: dejar a Lula más a la izquierda (x ≈ −6,6 en la vista `izq`).
+  - `mundo.separar` empuja hacia el borde a los que quedan fuera del cuadro y los amontona: ubicarlos más al centro.
+  - Las espaldas de Lula se tiñen según la emoción (`tenir_nube` en `rig.py`).
+  - `detectar_saltos.py` marca como «GRANDE» el golpe de cámara al ritmo de la canción (uno cada 32 cuadros) y el rebote de los personajes: mirar los cuadros antes de corregir.
+  - **Una canción entera dentro del capítulo deja 2,3 s de silencio al final:** se tapó con `sfx/brillito.mp3`, y los picos se bajaron con `alimiter=limit=0.84:level=0`. Falta recortarlo en `programa.py`.
+  - Pendiente: cuando coinciden sorpresa, salto y cambio de plano, el personaje parpadea 3 veces en un segundo; espaciar los parpadeos.
