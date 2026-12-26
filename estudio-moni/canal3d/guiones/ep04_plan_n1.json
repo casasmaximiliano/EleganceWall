@@ -1,0 +1,2522 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "0": {
+   "musica": "tema_apertura",
+   "musica_gan": -3
+  },
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -5
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4a_fachada",
+    "p": {
+     "v": "nivel"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "key",
+      "sub": {
+       "en": "THE KARATE STUDIO · $100,000",
+       "es": "EL ESTUDIO DE KARATE · $100,000"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_apertura",
+   "musica_gan": -3,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4a_mayo",
+    "p": {
+     "v": "reloj",
+     "nivel": 1
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "calendar",
+      "sub": {
+       "en": "THE SLEEPERS · MAY",
+       "es": "LOS DORMIDOS · MAYO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s00_l00": {
+   "toma": [
+    {
+     "k": "e4a_estampida",
+     "en": 0
+    },
+    {
+     "k": "e4a_lleno",
+     "en": 0.4983
+    },
+    {
+     "k": "e4a_lleno",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.8042
+    }
+   ],
+   "sub": [
+    {
+     "en": "247 members",
+     "es": "247 socios",
+     "desde": 0
+    },
+    {
+     "en": "If they all walk in tonight…",
+     "es": "Si vienen todos esta noche…",
+     "desde": 0.5494
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": -0.28,
+     "gan": -15
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": -0.28,
+     "gan": -14
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5596,
+     "mas": -0.45,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s00_l01": {
+   "toma": [
+    {
+     "k": "e4a_cintas",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "6 treadmills",
+    "es": "6 cintas"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -8
+    }
+   ]
+  },
+  "s00_l02": {
+   "toma": [
+    {
+     "k": "e4a_cintas",
+     "p": {
+      "v": "sola"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_casas",
+     "en": 0.4455
+    },
+    {
+     "k": "e4a_sofa",
+     "en": 0.8323
+    }
+   ],
+   "sub": [
+    {
+     "en": "Every month, more than half…",
+     "es": "Cada mes, más de la mitad…",
+     "desde": 0.4536
+    },
+    {
+     "en": "They pay. They stay home.",
+     "es": "Pagan. Y se quedan en casa.",
+     "desde": 0.7998
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9,
+     "hasta": 2.7
+    },
+    {
+     "s": "monedas",
+     "en": 0.4616,
+     "mas": -0.35,
+     "gan": -13
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "mas": -0.1,
+     "dur": 2.8,
+     "gan": -3,
+     "rampa": 0.15
+    }
+   ]
+  },
+  "s00_l03": {
+   "toma": [
+    {
+     "k": "e4a_plata",
+     "en": 0
+    },
+    {
+     "k": "e4a_plata",
+     "p": {
+      "v": "nochevieja"
+     },
+     "en": 0.432
+    }
+   ],
+   "sub": [
+    {
+     "en": "New Year's Eve",
+     "es": "Fin de año",
+     "desde": 0.4417
+    },
+    {
+     "en": "New Year's Eve: $1,417",
+     "es": "Fin de año: $1,417",
+     "desde": 0.7068
+    }
+   ],
+   "caja": [
+    {
+     "v": 100000,
+     "en": 0.0708,
+     "mas": 0.0
+    },
+    {
+     "v": 1417,
+     "en": 0.7165,
+     "mas": -0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.4514,
+     "mas": -0.4,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l04": {
+   "toma": [
+    {
+     "k": "e4a_adelanto",
+     "en": 0
+    },
+    {
+     "k": "e4a_adelanto",
+     "p": {
+      "v": "cola"
+     },
+     "en": 0.3091
+    },
+    {
+     "k": "e4a_adelanto",
+     "p": {
+      "v": "torno"
+     },
+     "en": 0.6604
+    }
+   ],
+   "sub": [
+    {
+     "en": "3 hidden costs",
+     "es": "3 costos ocultos",
+     "desde": 0.3091
+    },
+    {
+     "en": "One of them is a dentist.",
+     "es": "Uno es una dentista.",
+     "desde": 0.6746
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [],
+     "y": 60
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.3234,
+     "mas": 0.1,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.6889,
+     "mas": -0.1,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l05": {
+   "toma": [
+    {
+     "k": "e4a_oferta",
+     "en": 0
+    },
+    {
+     "k": "e4a_oferta",
+     "p": {
+      "v": "hoja"
+     },
+     "en": 0.2189
+    },
+    {
+     "k": "e4a_oferta",
+     "p": {
+      "v": "guino"
+     },
+     "en": 0.5535
+    },
+    {
+     "k": "e4a_oferta",
+     "p": {
+      "v": "telefono"
+     },
+     "en": 0.7661
+    }
+   ],
+   "sub": [
+    {
+     "en": "In the spring, an offer",
+     "es": "En primavera, una oferta",
+     "desde": 0
+    },
+    {
+     "en": "The offer: $94,800",
+     "es": "La oferta: $94,800",
+     "desde": 0.2263
+    },
+    {
+     "en": "On one condition…",
+     "es": "Con una condición…",
+     "desde": 0.5609
+    },
+    {
+     "en": "Stop calling your own customers.",
+     "es": "No llames más a tus propios clientes.",
+     "desde": 0.7736
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5683,
+     "mas": -0.55,
+     "gan": -11
+    },
+    {
+     "s": "ding",
+     "en": 0.781,
+     "mas": -0.35,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l00": {
+   "toma": [
+    {
+     "k": "n1_cocina_noche",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "February · your kitchen table",
+    "es": "Febrero · la mesa de tu cocina"
+   },
+   "caja": [
+    {
+     "v": 100000,
+     "en": 0,
+     "reset": true
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l01": {
+   "toma": [
+    {
+     "k": "e4a_resumen",
+     "en": 0
+    },
+    {
+     "k": "e4a_resumen",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.3122
+    },
+    {
+     "k": "e4a_resumen",
+     "p": {
+      "v": "zapatillas"
+     },
+     "en": 0.75
+    }
+   ],
+   "sub": [
+    {
+     "en": "$49 a month",
+     "es": "$49 por mes",
+     "desde": 0.3211
+    },
+    {
+     "en": "$49 a month × 8 months",
+     "es": "$49 por mes × 8 meses",
+     "desde": 0.522
+    },
+    {
+     "en": "8 months. 2 visits.",
+     "es": "8 meses. 2 visitas.",
+     "desde": 0.9082
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1729,
+     "mas": -0.2,
+     "gan": -11
+    },
+    {
+     "s": "impresora",
+     "en": 0.33,
+     "mas": -0.3,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -8
+    }
+   ]
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "e4a_cocina",
+     "p": {
+      "v": "cancela"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_cocina",
+     "p": {
+      "v": "idea",
+      "ev": 1.15
+     },
+     "en": 0.4234
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I'm on the wrong side of this deal.”",
+     "es": "“Estoy del lado equivocado del negocio.”",
+     "desde": 0.6279
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.4496,
+     "mas": -0.3,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ]
+  },
+  "s01_l03": {
+   "toma": [
+    {
+     "k": "e4a_economistas",
+     "en": 0
+    },
+    {
+     "k": "e4a_economistas",
+     "p": {
+      "v": "plan"
+     },
+     "en": 0.2903
+    },
+    {
+     "k": "e4a_economistas",
+     "p": {
+      "v": "pase"
+     },
+     "en": 0.7689
+    }
+   ],
+   "sub": [
+    {
+     "en": "Economists studied people like you",
+     "es": "Economistas estudiaron a gente como vos",
+     "desde": 0
+    },
+    {
+     "en": "Monthly plan",
+     "es": "Plan mensual",
+     "desde": 0.2973
+    },
+    {
+     "en": "Monthly plan: $17+ a visit",
+     "es": "Plan mensual: más de $17 por visita",
+     "desde": 0.5774
+    },
+    {
+     "en": "10-visit pass",
+     "es": "Pase de 10 visitas",
+     "desde": 0.7759
+    },
+    {
+     "en": "10-visit pass: $10 a visit",
+     "es": "Pase de 10 visitas: $10 por visita",
+     "desde": 0.9669
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5844,
+     "mas": 0.05,
+     "hasta": 1.22,
+     "at": {
+      "x": 1000,
+      "y": 400
+     },
+     "dx": 330,
+     "dy": -110,
+     "icon": "calendar",
+     "text": {
+      "en": "$17+ / visit",
+      "es": "+$17 / visita"
+     },
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.3043,
+     "mas": -0.3,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.7829,
+     "mas": -0.3,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": [
+    {
+     "k": "e4a_gigante",
+     "p": {
+      "v": "cuenta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_gigante",
+     "p": {
+      "v": "rio"
+     },
+     "en": 0.3638
+    },
+    {
+     "k": "e4a_gigante",
+     "p": {
+      "v": "tope"
+     },
+     "en": 0.7491
+    }
+   ],
+   "sub": [
+    {
+     "en": "NPR did the math on Planet Fitness",
+     "es": "NPR hizo la cuenta con Planet Fitness",
+     "desde": 0
+    },
+    {
+     "en": "~6,500 members per gym",
+     "es": "~6,500 socios por gimnasio",
+     "desde": 0.4178
+    },
+    {
+     "en": "Room for…",
+     "es": "Lugar para…",
+     "desde": 0.7568
+    },
+    {
+     "en": "Room for ~300",
+     "es": "Lugar para ~300",
+     "desde": 0.8868
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4255,
+     "mas": 0.05,
+     "hasta": 2.01,
+     "at": {
+      "x": 1060,
+      "y": 700
+     },
+     "dx": 330,
+     "dy": -190,
+     "icon": "staff",
+     "text": "6,500",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.3792,
+     "mas": -0.4,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": [
+    {
+     "k": "e4a_sofa",
+     "p": {
+      "v": "moneda"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "The couch pays for the treadmill.",
+    "es": "El sillón le paga a la cinta."
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": -0.3,
+     "gan": -20
+    }
+   ]
+  },
+  "s01_l06": {
+   "toma": [
+    {
+     "k": "e4a_cocina",
+     "p": {
+      "v": "cierra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_cocina",
+     "p": {
+      "v": "dibuja"
+     },
+     "en": 0.6616
+    }
+   ],
+   "sub": [
+    {
+     "en": "You never cancel it.",
+     "es": "Nunca la cancelás.",
+     "desde": 0
+    },
+    {
+     "en": "You just open your own.",
+     "es": "Abrís tu propio gimnasio.",
+     "desde": 0.6796
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0,
+     "mas": 1.06,
+     "gan": -14
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.15,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": [
+    {
+     "k": "e4a_mapa",
+     "en": 0
+    },
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "entre"
+     },
+     "en": 0.2588
+    },
+    {
+     "k": "e4a_dojo",
+     "en": 0.5481
+    }
+   ],
+   "sub": [
+    {
+     "en": "Milwaukee, Wisconsin",
+     "es": "Milwaukee, Wisconsin",
+     "desde": 0
+    },
+    {
+     "en": "Dentist · empty · vacuum repair",
+     "es": "Dentista · vacío · arreglo de aspiradoras",
+     "desde": 0.266
+    },
+    {
+     "en": "An empty karate studio",
+     "es": "Un estudio de karate vacío",
+     "desde": 0.5554
+    },
+    {
+     "en": "3,600 square feet",
+     "es": "3,600 pies cuadrados (unos 330 m²)",
+     "desde": 0.8409
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.2733,
+     "mas": -0.6,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5626,
+     "mas": -0.25,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l01": {
+   "toma": [
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "lease"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_alquiler",
+     "en": 0.1882
+    },
+    {
+     "k": "e4a_alquiler",
+     "p": {
+      "v": "tres",
+      "ts": [
+       0.1,
+       0.75,
+       1.1
+      ]
+     },
+     "en": 0.5352
+    },
+    {
+     "k": "e4a_dojo",
+     "p": {
+      "v": "billetera"
+     },
+     "en": 0.7065
+    }
+   ],
+   "sub": [
+    {
+     "en": "Rent + property tax + upkeep",
+     "es": "Alquiler + impuestos + mantenimiento",
+     "desde": 0
+    },
+    {
+     "en": "$5,805 a month",
+     "es": "$5,805 por mes",
+     "desde": 0.2355
+    },
+    {
+     "en": "2 months down + the first",
+     "es": "2 meses de depósito + el primero",
+     "desde": 0.541
+    },
+    {
+     "en": "2 months down + the first = $17,415",
+     "es": "2 meses de depósito + el primero = $17,415",
+     "desde": 0.7344
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2414,
+     "mas": 0.05,
+     "hasta": 2.43,
+     "at": {
+      "x": 1130,
+      "y": 560
+     },
+     "dx": 300,
+     "dy": -270,
+     "icon": "key",
+     "text": "−$5,805",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    }
+   ],
+   "caja": [
+    {
+     "v": 82585,
+     "en": 0.7402,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0753,
+     "mas": -0.1,
+     "gan": -13
+    },
+    {
+     "s": "sello",
+     "en": 0.5468,
+     "mas": -0.6,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 1,
+     "mas": -0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l02": {
+   "toma": [
+    {
+     "k": "e4a_cerrado",
+     "en": 0
+    },
+    {
+     "k": "e4a_cerrado",
+     "p": {
+      "v": "usadas"
+     },
+     "en": 0.3433
+    },
+    {
+     "k": "e4a_cuota",
+     "en": 0.6078
+    }
+   ],
+   "sub": [
+    {
+     "en": "From a gym that just closed",
+     "es": "De un gimnasio que acaba de cerrar",
+     "desde": 0
+    },
+    {
+     "en": "Used equipment: $52,000",
+     "es": "Equipos usados: $52,000",
+     "desde": 0.3494
+    },
+    {
+     "en": "20% down",
+     "es": "20% de entrada",
+     "desde": 0.614
+    },
+    {
+     "en": "20% down + $925 a month, 5 years",
+     "es": "20% de entrada + $925 por mes, 5 años",
+     "desde": 0.7959
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3556,
+     "mas": 0.05,
+     "hasta": 1.96,
+     "at": {
+      "x": 1150,
+      "y": 600
+     },
+     "dx": 170,
+     "dy": -420,
+     "icon": "supplies",
+     "text": "$52,000",
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.802,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 870,
+      "y": 700
+     },
+     "dx": -250,
+     "dy": -330,
+     "icon": "loan",
+     "text": "−$925",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    }
+   ],
+   "caja": [
+    {
+     "v": 72185,
+     "en": 0.6604,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.3556,
+     "mas": -0.5,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.7766,
+     "mas": -0.35,
+     "gan": -14
+    },
+    {
+     "s": "monedas",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l03": {
+   "toma": [
+    {
+     "k": "e4a_cerrado",
+     "p": {
+      "v": "da"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_cerrado",
+     "p": {
+      "v": "reloj"
+     },
+     "en": 0.6196
+    }
+   ],
+   "sub": [
+    {
+     "en": "The wall clock: free",
+     "es": "El reloj de pared: gratis",
+     "desde": 0
+    },
+    {
+     "en": "You don't ask why he closed.",
+     "es": "No preguntás por qué cerró.",
+     "desde": 0.6356
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12,
+     "hasta": 3.4
+    }
+   ]
+  },
+  "s02_l04": {
+   "toma": [
+    {
+     "k": "e4a_dojo",
+     "p": {
+      "v": "piso"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_compras",
+     "p": {
+      "ts": [
+       0.05,
+       0.4,
+       0.89,
+       1.61
+      ]
+     },
+     "en": 0.2413
+    },
+    {
+     "k": "e4a_compras",
+     "p": {
+      "v": "puerta",
+      "ts": [
+       0.05,
+       0.28,
+       0.76,
+       1.04
+      ]
+     },
+     "en": 0.5768
+    },
+    {
+     "k": "e4a_pre",
+     "p": {
+      "ev": 0.86
+     },
+     "en": 0.7827
+    }
+   ],
+   "sub": [
+    {
+     "en": "Rubber floor",
+     "es": "Piso de goma",
+     "desde": 0
+    },
+    {
+     "en": "Rubber floor: $14,000",
+     "es": "Piso de goma: $14,000",
+     "desde": 0.0932
+    },
+    {
+     "en": "Paint, lights, showers, mirrors",
+     "es": "Pintura, luces, duchas, espejos",
+     "desde": 0.247
+    },
+    {
+     "en": "Paint, lights, showers, mirrors: $14,000",
+     "es": "Pintura, luces, duchas, espejos: $14,000",
+     "desde": 0.4589
+    },
+    {
+     "en": "Sign, permits, key fobs, ads",
+     "es": "Cartel, permisos, llaveros, publicidad",
+     "desde": 0.5825
+    },
+    {
+     "en": "Sign, permits, key fobs, ads: $14,000",
+     "es": "Cartel, permisos, llaveros, publicidad: $14,000",
+     "desde": 0.8753
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4a_obra",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "build",
+     "no": "0501",
+     "max": 3,
+     "width": 560,
+     "title": {
+      "en": "The remodel",
+      "es": "La obra"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1600,
+       "y": 130,
+       "s": 0.66
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_obra",
+     "icon": "supplies",
+     "label": {
+      "en": "Rubber floor",
+      "es": "Piso de goma"
+     },
+     "amount": -14000,
+     "en": 0.0989,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_obra",
+     "icon": "build",
+     "label": {
+      "en": "Paint, showers…",
+      "es": "Pintura, duchas…"
+     },
+     "amount": -14000,
+     "en": 0.4647,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_obra",
+     "icon": "key",
+     "label": {
+      "en": "Sign, fobs, ads",
+      "es": "Cartel, llaveros…"
+     },
+     "amount": -14000,
+     "en": 0.881,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 58185,
+     "en": 0.0989,
+     "mas": 0.15
+    },
+    {
+     "v": 44185,
+     "en": 0.4647,
+     "mas": 0.15
+    },
+    {
+     "v": 30185,
+     "en": 0.881,
+     "mas": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.2527,
+     "mas": -0.55,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.5882,
+     "mas": -0.5,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.03,
+     "gan": -7
+    }
+   ]
+  },
+  "s02_l05": {
+   "toma": [
+    {
+     "k": "e4a_pre",
+     "p": {
+      "v": "cuelga"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_plata",
+     "p": {
+      "v": "queda"
+     },
+     "en": 0.5506
+    }
+   ],
+   "sub": [
+    {
+     "en": "To open the door: $69,815",
+     "es": "Para abrir la puerta: $69,815",
+     "desde": 0
+    },
+    {
+     "en": "To keep it open: $30,185",
+     "es": "Para mantenerla abierta: $30,185",
+     "desde": 0.5596
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4a_total",
+     "en": 0,
+     "hasta": 2.94,
+     "icon": "receipt",
+     "no": "0430",
+     "max": 5,
+     "width": 560,
+     "title": {
+      "en": "To open the door",
+      "es": "Para abrir la puerta"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1560,
+       "y": 110,
+       "s": 0.7
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_total",
+     "icon": "key",
+     "label": {
+      "en": "Rent ×3",
+      "es": "Alquiler ×3"
+     },
+     "amount": -17415,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_total",
+     "icon": "loan",
+     "label": {
+      "en": "Equipment 20%",
+      "es": "Equipos 20%"
+     },
+     "amount": -10400,
+     "en": 0,
+     "mas": 0.08
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_total",
+     "icon": "supplies",
+     "label": {
+      "en": "Rubber floor",
+      "es": "Piso de goma"
+     },
+     "amount": -14000,
+     "en": 0,
+     "mas": 0.16
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_total",
+     "icon": "build",
+     "label": {
+      "en": "Paint, showers…",
+      "es": "Pintura, duchas…"
+     },
+     "amount": -14000,
+     "en": 0,
+     "mas": 0.24
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4a_total",
+     "icon": "ads",
+     "label": {
+      "en": "Sign, fobs, ads",
+      "es": "Cartel, llaveros…"
+     },
+     "amount": -14000,
+     "en": 0,
+     "mas": 0.32
+    },
+    {
+     "c": "callout",
+     "en": 0.5687,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 640,
+      "y": 600
+     },
+     "dx": 60,
+     "dy": -300,
+     "icon": "piggy",
+     "text": "$30,185",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -18
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5687,
+     "mas": -0.4,
+     "gan": -12
+    },
+    {
+     "s": "monedas",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": [
+    {
+     "k": "e4a_tess",
+     "en": 0
+    },
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "zamboni"
+     },
+     "en": 0.3376
+    },
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "choca"
+     },
+     "en": 0.7631
+    }
+   ],
+   "sub": [
+    {
+     "en": "Tess · front desk",
+     "es": "Tess · recepción",
+     "desde": 0
+    },
+    {
+     "en": "She used to drive the Zamboni.",
+     "es": "Antes manejaba la Zamboni.",
+     "desde": 0.3456
+    },
+    {
+     "en": "$17.95 an hour",
+     "es": "$17.95 la hora",
+     "desde": 0.771
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.779,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 880,
+      "y": 420
+     },
+     "dx": -330,
+     "dy": -190,
+     "icon": "staff",
+     "text": "$17.95 / h",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3535,
+     "mas": -0.35,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.779,
+     "mas": -0.35,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l07": {
+   "toma": [
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "globo"
+     },
+     "en": 0.5599
+    }
+   ],
+   "sub": [
+    {
+     "en": "“So my job is to smile…",
+     "es": "“O sea, mi trabajo es sonreírle…",
+     "desde": 0
+    },
+    {
+     "en": "…at people who aren't coming back.”",
+     "es": "…a gente que no va a volver.”",
+     "desde": 0.5891
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "TESS",
+     "sub": {
+      "en": "FRONT DESK",
+      "es": "RECEPCIÓN"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.0,
+     "gan": -6
+    }
+   ]
+  },
+  "s02_l08": {
+   "toma": [
+    {
+     "k": "e4a_precio",
+     "p": {
+      "ev": 0.58
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_precio",
+     "p": {
+      "v": "columnas",
+      "t38": 1.23,
+      "t69": 2.61
+     },
+     "en": 0.3073
+    },
+    {
+     "k": "e4a_precio",
+     "p": {
+      "v": "tijera",
+      "ev": 0.64
+     },
+     "en": 0.8454
+    }
+   ],
+   "sub": [
+    {
+     "en": "You: $49 a month",
+     "es": "Vos: $49 por mes",
+     "desde": 0.083
+    },
+    {
+     "en": "U.S. median…",
+     "es": "Mediana en EE. UU.…",
+     "desde": 0.3151
+    },
+    {
+     "en": "U.S. median $38",
+     "es": "Mediana en EE. UU.: $38",
+     "desde": 0.492
+    },
+    {
+     "en": "U.S. median $38 · average $69",
+     "es": "Mediana en EE. UU.: $38 · promedio: $69",
+     "desde": 0.7074
+    },
+    {
+     "en": "No long contract",
+     "es": "Sin contrato largo",
+     "desde": 0.8533
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.323,
+     "mas": -0.3,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8611,
+     "mas": -0.35,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l09": {
+   "toma": [
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "preventa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "firma"
+     },
+     "en": 0.437
+    },
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "llavero"
+     },
+     "en": 0.7058
+    }
+   ],
+   "sub": [
+    {
+     "en": "130 members before opening day",
+     "es": "130 socios antes de abrir",
+     "desde": 0
+    },
+    {
+     "en": "Member 001: Hal",
+     "es": "Socio 001: Hal",
+     "desde": 0.4444
+    },
+    {
+     "en": "Hal, 71 · retired bus driver",
+     "es": "Hal, 71 · chofer jubilado",
+     "desde": 0.7133
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0132,
+     "mas": 0.05,
+     "hasta": 2.76,
+     "at": {
+      "x": 1210,
+      "y": 560
+     },
+     "dx": 220,
+     "dy": -300,
+     "icon": "staff",
+     "text": "130",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.7207,
+     "mas": -0.4,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l10": {
+   "toma": [
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_bus",
+     "en": 0.3852
+    },
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "jura"
+     },
+     "en": 0.7039
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Put me down for every morning.”",
+     "es": "“Anotame para todas las mañanas.”",
+     "desde": 0
+    },
+    {
+     "en": "“Thirty-four years driving a bus.”",
+     "es": "“Treinta y cuatro años manejando un colectivo.”",
+     "desde": 0.3926
+    },
+    {
+     "en": "“I have never once been late.”",
+     "es": "“Nunca llegué tarde. Ni una vez.”",
+     "desde": 0.7112
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "HAL",
+     "sub": {
+      "en": "MEMBER 001",
+      "es": "SOCIO 001"
+     },
+     "icon": "key",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.52
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.3999,
+     "mas": -0.4,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.2,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": [
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "espera"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_fachada",
+     "p": {
+      "v": "llega"
+     },
+     "en": 0.5835
+    }
+   ],
+   "sub": [
+    {
+     "en": "May 1",
+     "es": "1 de mayo",
+     "desde": 0
+    },
+    {
+     "en": "May 1 · 5 a.m.",
+     "es": "1 de mayo · 5 de la mañana",
+     "desde": 0.2561
+    },
+    {
+     "en": "Hal got here first.",
+     "es": "Hal llegó primero.",
+     "desde": 0.5979
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.6123,
+     "mas": -0.35,
+     "gan": -13
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "e4a_mayo",
+     "en": 0
+    },
+    {
+     "k": "e4a_mayo",
+     "p": {
+      "v": "tres"
+     },
+     "en": 0.536
+    },
+    {
+     "k": "e4a_mayo",
+     "p": {
+      "v": "reloj"
+     },
+     "en": 0.7974
+    }
+   ],
+   "sub": [
+    {
+     "en": "Week 1",
+     "es": "Semana 1",
+     "desde": 0
+    },
+    {
+     "en": "Week 3",
+     "es": "Semana 3",
+     "desde": 0.5468
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.8
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.5575,
+     "mas": -0.3,
+     "gan": -10,
+     "hasta": 2.6
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": [
+    {
+     "k": "e4a_costos",
+     "en": 0
+    },
+    {
+     "k": "e4a_costos",
+     "p": {
+      "v": "balde"
+     },
+     "en": 0.4488
+    },
+    {
+     "k": "e4a_costos",
+     "p": {
+      "v": "cuota",
+      "ev": 1.07
+     },
+     "en": 0.6877
+    }
+   ],
+   "sub": [
+    {
+     "en": "Fixed costs",
+     "es": "Gastos fijos",
+     "desde": 0
+    },
+    {
+     "en": "Fixed costs: $12,833 a month",
+     "es": "Gastos fijos: $12,833 por mes",
+     "desde": 0.1137
+    },
+    {
+     "en": "Each membership",
+     "es": "Cada cuota",
+     "desde": 0.6948
+    },
+    {
+     "en": "Each membership leaves $47.28",
+     "es": "Cada cuota te deja $47.28",
+     "desde": 0.8526
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1208,
+     "mas": 0.05,
+     "hasta": 2.23,
+     "at": {
+      "x": 1180,
+      "y": 740
+     },
+     "dx": 90,
+     "dy": -420,
+     "icon": "calendar",
+     "text": "−$12,833",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.8597,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1140,
+      "y": 620
+     },
+     "dx": 330,
+     "dy": -60,
+     "icon": "cash",
+     "text": "$47.28",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.7018,
+     "mas": -0.4,
+     "gan": -10
+    },
+    {
+     "s": "ka_ching",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -11
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": [
+    {
+     "k": "e4a_equilibrio",
+     "en": 0
+    },
+    {
+     "k": "e4a_equilibrio",
+     "p": {
+      "v": "hueco"
+     },
+     "en": 0.761
+    }
+   ],
+   "sub": [
+    {
+     "en": "To break even…",
+     "es": "Para empatar…",
+     "desde": 0
+    },
+    {
+     "en": "To break even: 285 members",
+     "es": "Para empatar: 285 socios",
+     "desde": 0.2905
+    },
+    {
+     "en": "You have 172. You need 285.",
+     "es": "Tenés 172. Necesitás 285.",
+     "desde": 0.8366
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3002,
+     "mas": 0.05,
+     "hasta": 2.28,
+     "at": {
+      "x": 1150,
+      "y": 480
+     },
+     "dx": 300,
+     "dy": -230,
+     "icon": "scale",
+     "text": "285",
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.8462,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 900,
+      "y": 330
+     },
+     "dx": 330,
+     "dy": -160,
+     "icon": "staff",
+     "text": "172",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -13
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7804,
+     "mas": -0.4,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l04": {
+   "toma": [
+    {
+     "k": "e4a_cierreMayo",
+     "p": {
+      "ev": 0.72
+     },
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "May",
+     "es": "Mayo",
+     "desde": 0
+    },
+    {
+     "en": "May: −$3,909",
+     "es": "Mayo: −$3,909",
+     "desde": 0.2998
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4257,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1000,
+      "y": 560
+     },
+     "dx": 330,
+     "dy": -270,
+     "icon": "down",
+     "text": "−$3,909",
+     "color": "#E4513F"
+    }
+   ],
+   "caja": [
+    {
+     "v": 26276,
+     "en": 0.4257,
+     "mas": 0.15
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.318,
+     "mas": -0.25,
+     "gan": -14
+    },
+    {
+     "s": "monedas",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -11
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": [
+    {
+     "k": "e4a_kyle",
+     "en": 0
+    },
+    {
+     "k": "e4a_kyle",
+     "p": {
+      "v": "regla"
+     },
+     "en": 0.7518
+    }
+   ],
+   "sub": {
+    "en": "The billing software calls to help.",
+    "es": "Llaman del software de cobros. Quieren ayudar."
+   },
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0,
+     "mas": -0.2,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.811,
+     "mas": -0.35,
+     "gan": -13
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": [
+    {
+     "k": "e4a_kyle",
+     "p": {
+      "v": "regla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_kyle",
+     "p": {
+      "v": "caras"
+     },
+     "en": 0.2235
+    },
+    {
+     "k": "e4a_sofa",
+     "p": {
+      "v": "despierta"
+     },
+     "en": 0.6103
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Rule number one.”",
+     "es": "“Regla número uno.”",
+     "desde": 0
+    },
+    {
+     "en": "“Never contact the sleepers.”",
+     "es": "“Nunca contactes a los dormidos.”",
+     "desde": 0.2303
+    },
+    {
+     "en": "“You wake them up…",
+     "es": "“Si los despertás…",
+     "desde": 0.6172
+    },
+    {
+     "en": "…they remember they have a gym.”",
+     "es": "…se acuerdan de que tienen gimnasio.”",
+     "desde": 0.762
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "KYLE",
+     "sub": {
+      "en": "GYM SOFTWARE",
+      "es": "SOFTWARE PARA GIMNASIOS"
+     },
+     "icon": "business",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.54
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.624,
+     "mas": -0.9,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l07": {
+   "toma": [
+    {
+     "k": "e4a_estante",
+     "en": 0
+    },
+    {
+     "k": "e4a_estante",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.5695
+    }
+   ],
+   "sub": [
+    {
+     "en": "Sleepers",
+     "es": "Dormidos",
+     "desde": 0
+    },
+    {
+     "en": "Sleepers: they pay and never come.",
+     "es": "Dormidos: pagan y nunca vienen.",
+     "desde": 0.5826
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s03_l08": {
+   "toma": [
+    {
+     "k": "e4a_kyle",
+     "p": {
+      "v": "sobre"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_sellos",
+     "en": 0.5824
+    }
+   ],
+   "sub": [
+    {
+     "en": "Want to quit?",
+     "es": "¿Querés darte de baja?",
+     "desde": 0
+    },
+    {
+     "en": "Want to quit? Certified mail only.",
+     "es": "¿Querés darte de baja? Solo por carta certificada.",
+     "desde": 0.8042
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 1,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": [
+    {
+     "k": "e4a_regla",
+     "p": {
+      "ev": 2.19
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_regla",
+     "p": {
+      "v": "iguales"
+     },
+     "en": 0.2136
+    },
+    {
+     "k": "e4a_regla",
+     "p": {
+      "v": "mazo",
+      "ev": 1.58
+     },
+     "en": 0.3994
+    },
+    {
+     "k": "e4a_regla",
+     "p": {
+      "v": "borrador"
+     },
+     "en": 0.5963
+    },
+    {
+     "k": "e4a_regla",
+     "p": {
+      "v": "nada"
+     },
+     "en": 0.8
+    }
+   ],
+   "sub": [
+    {
+     "en": "2024: a rule passes",
+     "es": "2024: sale una regla",
+     "desde": 0
+    },
+    {
+     "en": "Quitting as easy as joining",
+     "es": "Irse, tan fácil como anotarse",
+     "desde": 0.2173
+    },
+    {
+     "en": "2025: a court throws it out",
+     "es": "2025: un tribunal la anula",
+     "desde": 0.403
+    },
+    {
+     "en": "2026: they start over",
+     "es": "2026: empiezan de nuevo",
+     "desde": 0.6
+    },
+    {
+     "en": "Still no federal click-to-cancel rule",
+     "es": "Todavía no hay regla federal",
+     "desde": 0.8036
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.02,
+     "hasta": 12.75,
+     "bottom": 950,
+     "text": {
+      "en": "Source: FTC, click-to-cancel rule",
+      "es": "Fuente: FTC, regla “click to cancel”"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.2209,
+     "mas": -0.6,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.4067,
+     "mas": -0.9,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.6036,
+     "mas": -0.7,
+     "gan": -8
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8072,
+     "mas": -0.5,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l10": {
+   "toma": [
+    {
+     "k": "e4a_formularios",
+     "p": {
+      "ev": 2.09
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_formularios",
+     "p": {
+      "v": "mentas"
+     },
+     "en": 0.7577
+    }
+   ],
+   "sub": [
+    {
+     "en": "So you make your own rule.",
+     "es": "Entonces hacés tu propia regla.",
+     "desde": 0
+    },
+    {
+     "en": "CANCEL forms on the front desk",
+     "es": "Formularios de baja en el mostrador",
+     "desde": 0.34
+    },
+    {
+     "en": "Right next to the mints.",
+     "es": "Al lado de los caramelos.",
+     "desde": 0.8267
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3515,
+     "mas": -0.4,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l11": {
+   "toma": [
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "lee"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4a_tess",
+     "p": {
+      "v": "orgullo"
+     },
+     "en": 0.7529
+    }
+   ],
+   "sub": [
+    {
+     "en": "“This is the worst marketing I have ever seen.”",
+     "es": "“Es el peor marketing que vi en mi vida.”",
+     "desde": 0
+    },
+    {
+     "en": "“I'm so proud.”",
+     "es": "“Qué orgullo.”",
+     "desde": 0.7624
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "TESS",
+     "sub": {
+      "en": "FRONT DESK",
+      "es": "RECEPCIÓN"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.772,
+     "mas": -0.3,
+     "gan": -11
+    }
+   ]
+  },
+  "s03_l12": {
+   "toma": [
+    {
+     "k": "e4a_gancho",
+     "p": {
+      "ev": 2.39
+     },
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "Hal: 2 visits in May",
+     "es": "Hal: 2 visitas en mayo",
+     "desde": 0
+    },
+    {
+     "en": "And then he doesn't.",
+     "es": "Y después, no viene más.",
+     "desde": 0.6718
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -12,
+     "hasta": 3.6
+    }
+   ]
+  }
+ }
+}
