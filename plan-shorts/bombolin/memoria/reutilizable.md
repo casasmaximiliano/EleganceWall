@@ -133,3 +133,4 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - Marca: `branding/` (logo, banners, fuentes Fredoka). Textos del canal: `canal.md`, `voces.md`.
 - Recopilaciones: `herramientas/armar_canciones.py`, `herramientas/unir_canciones.py`.
 - Análisis de YouTube: `analisis/*.py`. Guiones viejos reutilizables (90 shorts): `src/data_*.py`.
+- **Nuevo (26/12):** farol de los recuerdos `farol30_0..3` (0 a 3 estrellas encendidas, `3d/objetos30.py`); hamaca y tabla `columpio31`, `tabla31`; escenario `plaza` con cinco vistas.

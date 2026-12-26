@@ -108,3 +108,19 @@
   - `detectar_saltos.py` marca como «GRANDE» el golpe de cámara al ritmo de la canción (uno cada 32 cuadros) y el rebote de los personajes: mirar los cuadros antes de corregir.
   - **Una canción entera dentro del capítulo deja 2,3 s de silencio al final:** se tapó con `sfx/brillito.mp3`, y los picos se bajaron con `alimiter=limit=0.84:level=0`. Falta recortarlo en `programa.py`.
   - Pendiente: cuando coinciden sorpresa, salto y cambio de plano, el personaje parpadea 3 veces en un segundo; espaciar los parpadeos.
+
+## Mejoras del 26/12 (los 7 puntos)
+
+- **Caras nuevas** (`3d/caras.py`): risa, miedo, enojo y vergüenza, sin cejas ni rasgos nuevos. **Poses** (`3d/poses.py`): Bombolín y Toto sentados (de frente), Abu sentada y dentro del caparazón (`capa_0..8`), Toto rodando (`rodar_00..23`). Abu «sentada» se dibuja con las patas dobladas.
+- **Verbos** (`vivos.py`, `poses` en `episode.py`): SENT (sentarse), CAPA (meterse en el caparazón y salir), RODAR (Toto camina rodando), `("empuja", QUIÉN, frase, dict(hacia=(x, y), dur=))` (falta probarlo). Ejemplo completo: `episodios/uniones_r27.py`.
+- **Cámara que acompaña:** `CAM(vista, frase, fija=True, abierto=True, sigue="TOTO", zoom=1.4, hasta=)`. Hasta 1,4 para Toto y 1,2 para Bombolín: con más, el del costado queda cortado.
+- **Plaza de juegos:** tema `plaza` (`3d/plaza.py`; vistas general, tobogan, columpio, subibaja, arenero). `JUEGO("tobogan"|"columpio_izq"|"columpio_der"|"subibaja_izq"|"subibaja_der", QUIÉN, frase, hasta=, para=, fuerza=)` en `episodios/juegos.py`: camina, sube, juega y baja solo. Lo que se mueve (hamacas y tabla) es `columpio31` y `tabla31` (`3d/objetos31.py`, girados con `3d/girar.py`). Prueba: `prueba_plaza.py`.
+  - Tobogán: el viaje hasta la escalera tarda unos 4 s y no se ve entero desde adelante: cubrirlo con otro plano, y volver a la vista `tobogan` cuando asoma arriba. Con `para=` se queda dudando hasta esa frase.
+  - Dejar libre el lugar por donde se sube, y a Lula y Zumbi lejos de quien juega.
+  - Abu es verde sobre pasto verde: ponerla sobre el camino, la arena o el piso azul o rosa.
+- **Uniones o escenas sueltas:** `episodios/uniones.py MODULO CACHE tiempos|hoja|video SALIDA`.
+- **Miniatura con el escenario del capítulo:** `episodios/mini_escena.py MODULO CACHE SALIDA.jpg MINUTOS [segundo]` y después el logo arriba. Usa el mismo motor, la misma luz y las mismas bocas.
+- **Recopilación entrelazada:** `herramientas/unir_entrelazada.py`. Comprimir cada capítulo a HEVC con `-preset fast -crf 27` (dos pasadas a 1440p60 tardan 6 horas) y no volver a comprimir al unir.
+- **Correcciones del motor:** quien está fuera del cuadro ya no arrastra al grupo (`separar_cuerpos`); a quien juega no lo corren los postes (`postes`). El brillo de un objeto en el piso: `brillo=(r, g, b, fuerza)`.
+- **Tema nuevo con `armar_una_vez`:** hay que crear a mano `<tema>_h.png` en `BOMBOLIN_BG3D` (la vista general a 1920×1080); si falta, el motor usa el prado viejo sin avisar.
+- **Un personaje no arranca pegado a otro:** en el primer cuadro las correcciones los corren y tapan cosas. Mirar siempre el cuadro 0 de cada escena.
