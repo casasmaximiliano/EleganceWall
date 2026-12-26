@@ -15,5 +15,6 @@
 | `lecciones-audiencia.md` | Análisis de retención, clics, techo del canal y mercado. Antes de decidir estructura, gancho o tema. |
 | `canal-y-decisiones.md` | Nombre, descartados, personajes, presupuesto y decisiones del usuario en el tiempo. |
 | `../analisis/estudio_26-12.md` | Estudio de miniaturas y títulos y 20 temas nuevos con su dato. |
+| `../analisis/estudio_shorts_26-12.md` | Estudio de shorts, reels, TikTok y Facebook: qué funciona, fórmula nueva y 7 guiones (tanda 3). Antes de hacer un short o reel. |
 | `plan-de-mejoras.md` | Qué falta mejorar en movimientos, caras, escenarios, objetos y cámara (26/12). |
 | `archivo-completo-25-12.md` | Copia exacta de la memoria vieja (125 000 caracteres). Solo si falta un dato en las demás. |
