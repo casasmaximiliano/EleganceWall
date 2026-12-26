@@ -34,6 +34,9 @@ WHITE = (255, 255, 255)
 WOOD = (225, 170, 110)
 
 
+NAVIDAD = [True]  # TEMA_DIA (tema «cocina», 26/12) la arma sin adornos de Navidad y con jardín verde
+
+
 def _floor():
     """Piso de madera igual al del cuarto y una alfombra redonda grande (menta con borde blanco) bajo la mesa."""
     wood = bpy.data.materials.new("wood")
@@ -60,8 +63,8 @@ def _walls():
     cube(((-20 + X0) / 2, 9, 8), ((X0 + 20) / 2, 0.2, 9), Wm, 0.01)
     cube(((X1 + 20) / 2, 9, 8), ((20 - X1) / 2, 0.2, 9), Wm, 0.01)
     cube((VENTANA_X, 9, (ZT + 17) / 2), (1.3, 0.2, (17 - ZT) / 2), Wm, 0.01)
-    cube((-11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
-    cube((11, 0, 8), (0.2, 20, 9), mat("kwall2", WALL2, 0.9), 0.01)
+    cube((-11, -5.4, 8), (0.2, 14.6, 9), mat("kwall2", WALL2, 0.9), 0.01)
+    cube((11, -5.4, 8), (0.2, 14.6, 9), mat("kwall2", WALL2, 0.9), 0.01)
     # zócalo de friso celeste con moldura blanca (como en el cuarto), en las tres paredes
     for (a, b) in [(-20, X0), (X1, 20)]:
         cube(((a + b) / 2, 8.78, 0.9), ((b - a) / 2, 0.06, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
@@ -72,8 +75,8 @@ def _walls():
             continue
         cube((k * 0.8, 8.72, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
     for s in (-1, 1):
-        cube((s * 10.78, 0, 0.9), (0.06, 20, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
-        rod((s * 10.7, -20, 1.82), (s * 10.7, 20, 1.82), 0.09, mat("trim", WHITE, 0.4))
+        cube((s * 10.78, -5.4, 0.9), (0.06, 14.6, 0.9), mat("wainscot", (150, 210, 245), 0.7), 0.02)
+        rod((s * 10.7, -20, 1.82), (s * 10.7, 9, 1.82), 0.09, mat("trim", WHITE, 0.4))
         for k in range(-12, 12):
             cube((s * 10.72, k * 0.8, 0.9), (0.03, 0.03, 0.8), mat("wainline", (130, 195, 235), 0.7), 0.01)
     # empapelado: lunares y estrellitas alternados (igual al cuarto), sin tapar la ventana ni la campana
@@ -126,6 +129,15 @@ def _shelves():
     for k in range(3):  # platitos parados
         o = cyl((-5.6 - 0.9 + k * 0.32, 8.7, 3.95), 0.33, 0.04, mat("kplate", WHITE, 0.3), rot=(math.pi / 2, 0, 0), v=32)
         torus((-5.6 - 0.9 + k * 0.32, 8.67, 3.95), 0.27, 0.025, mat("kplaterim", (120, 180, 255), 0.4), rot=(math.pi / 2, 0, 0))
+    if not NAVIDAD[0]:  # sin Navidad: tetera y taza
+        T = mat("ktetera", (110, 190, 235), 0.3)
+        sph((-5.0, 8.45, 3.98), (0.4, 0.3, 0.36), T)
+        sph((-5.0, 8.45, 4.36), (0.09,) * 3, mat("kteterab", (255, 210, 80), 0.35), seg=14)
+        rod((-4.7, 8.4, 3.9), (-4.35, 8.35, 4.2), 0.06, T)
+        torus((-5.42, 8.45, 4.0), 0.18, 0.045, T, rot=(math.pi / 2, 0, 0))
+        cyl((-4.0, 8.45, 3.78), 0.17, 0.32, mat("ktaza", (255, 150, 170), 0.35))
+        torus((-3.82, 8.45, 3.78), 0.1, 0.03, mat("ktaza", (255, 150, 170), 0.35), rot=(math.pi / 2, 0, 0))
+        return
     # casita de jengibre con glaseado blanco y caramelos
     gx, gy, gz = -5.6 + 0.6, 8.5, 3.61
     G = mat("gbread", (190, 115, 60), 0.6)
@@ -154,6 +166,8 @@ def _window():
     for s in (-1, 1):
         o = cube((X + s * 1.05, 8.55, 4.0), (0.32, 0.06, 0.45), mat("kcurt", (255, 120, 130), 0.8), 0.08)
     rod((X - 1.6, 8.5, 4.5), (X + 1.6, 8.5, 4.5), 0.05, mat("kbrass", (240, 190, 90), 0.3))
+    if not NAVIDAD[0]:
+        return
     # corona navideña sobre la puerta-ventana
     torus((X, 8.62, 5.05), 0.5, 0.16, mat("kwreath", (50, 140, 80), 0.8), rot=(math.pi / 2, 0, 0))
     for k in range(8):
@@ -166,6 +180,8 @@ def _jardin(X):
     """El jardín de afuera en 3D, con los mismos pinos nevados, lomas y muñeco del escenario de nieve: se ve por
     la puerta-ventana con profundidad de verdad (cambia con cada vista), no un dibujo pegado en el vidrio."""
     antes = set(bpy.data.objects)
+    if not NAVIDAD[0]:
+        return _jardin_verde(X)
     Sn = mat("snowg", (236, 243, 255), 0.65)
     cube((X, 26, -0.02), (22, 16.8, 0.04), Sn, 0.0)  # piso de nieve (empieza detrás de la pared)
     for (x, y, sx, sz, c) in [(X - 10, 38, 12, 5, (225, 235, 255)), (X + 9, 40, 14, 6, (215, 228, 252)),
@@ -177,11 +193,80 @@ def _jardin(X):
                             (-7.0, 22.0, 1.4, (55, 155, 95)), (7.5, 14.5, 0.9, (65, 170, 100))]:
         S.snowy_pine(X + dx, y, sc_, g)
     # cielo de invierno y copos cayendo
-    cube((X, 46, 12), (40, 0.1, 22), mat("ksky", (170, 205, 250), 0.9, emis=0.9), 0.0)
+    cube((X, 46, 12), (110, 0.1, 40), mat("ksky", (170, 205, 250), 0.9, emis=0.9), 0.0)
     rnd = random.Random(23)
     for _ in range(70):
         sph((X + rnd.uniform(-6, 6), rnd.uniform(9.6, 20), rnd.uniform(0.4, 6)), (rnd.uniform(0.04, 0.08),) * 3,
             mat("kflake", WHITE, 0.6, emis=0.8), seg=8)
+    _luz_propia(antes)
+
+
+def _pintado(name, col, luz=1.0):
+    """Material del jardín: no usa las luces de adentro; el volumen sale de hacia dónde mira la superficie (arriba y a la
+    izquierda, sol; abajo, sombra azulada), así los árboles se ven redondos sin que se filtre luz por la pared."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    ge, vm = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeVectorMath")
+    vm.operation = "DOT_PRODUCT"
+    vm.inputs[1].default_value = (-0.45, -0.42, 0.79)
+    nt.links.new(ge.outputs["Normal"], vm.inputs[0])
+    mr, cr = nt.nodes.new("ShaderNodeMapRange"), nt.nodes.new("ShaderNodeValToRGB")
+    mr.inputs[1].default_value = -1.0
+    nt.links.new(vm.outputs["Value"], mr.inputs[0])
+    nt.links.new(mr.outputs[0], cr.inputs[0])
+    el = cr.color_ramp.elements
+    lin = lambda c: tuple(S.srgb2lin(max(0, min(255, v))) for v in c) + (1,)  # noqa: E731
+    r, g, b = col
+    el[0].position, el[0].color = 0.15, lin((r * 0.58, g * 0.66, b * 0.80))
+    el[1].position, el[1].color = 1.0, lin((r * 1.12 + 26, g * 1.06 + 20, b * 1.02 + 14))
+    el.new(0.62).color = lin(col)
+    e, o = nt.nodes.new("ShaderNodeEmission"), nt.nodes.new("ShaderNodeOutputMaterial")
+    e.inputs["Strength"].default_value = luz
+    nt.links.new(cr.outputs[0], e.inputs["Color"])
+    nt.links.new(e.outputs[0], o.inputs["Surface"])
+    return m
+
+
+def _jardin_verde(X, alto=1.0):
+    """El jardín de todos los días: pasto, lomas, árboles redondos con manzanas, cerca blanca y flores. El cielo queda
+    liso: las nubes que pasan las pone el motor (episodios/hogar.py)."""
+    cube((X, 26, -0.02), (60, 16.8, 0.04), _pintado("jpasto", (118, 200, 100)), 0.0)
+    for (x, y, sx, sz, c) in [(X - 13, 38, 15, 4.6, (150, 215, 135)), (X + 11, 37, 16, 5.4, (132, 206, 124)), (X + 32, 38, 15, 4.8, (145, 212, 130)),
+                              (X - 4, 28, 9, 2.4, (126, 205, 108)), (X + 9, 29, 10, 2.7, (138, 212, 116))]:
+        sph((x, y, -0.6), (sx, 5, sz * (0.55 + 0.45 * alto)), _pintado("jloma" + str(c), c), seg=64)
+    rnd = random.Random(8)
+    for (dx, y, k, c) in [(-3.0, 15.0, 1.0, (84, 180, 92)), (3.3, 17.0, 1.2, (110, 196, 88)), (-7.4, 20.0, 1.4, (70, 170, 105)),
+                          (8.4, 16.0, 1.1, (98, 190, 96)), (0.1, 25.0, 1.15, (130, 200, 96)), (14.5, 19.0, 1.3, (80, 178, 100))]:
+        k *= alto  # desde una ventana alta solo se ven las copas
+        x = X + dx
+        cyl((x, y, 0.8 * k), 0.2 * k, 1.6 * k, _pintado("jtronco", (168, 112, 76)), v=16)
+        C = _pintado(f"jcopa{c}", c)
+        for (a, b, h, r_) in [(0, 0, 2.55, 0.95), (-0.68, 0.1, 2.05, 0.7), (0.68, 0.1, 2.1, 0.7), (-0.38, -0.35, 2.75, 0.58), (0.42, -0.35, 2.7, 0.6),
+                              (0.02, -0.5, 2.1, 0.68), (0.05, -0.1, 3.15, 0.55)]:
+            sph((x + a * k, y + b * k, h * k), (r_ * k,) * 3, C, seg=32)
+        for (a, h) in [(-0.5, 2.25), (0.3, 2.65), (0.62, 2.0), (-0.15, 1.95), (-0.35, 2.85)]:
+            sph((x + a * k, y - 1.02 * k, h * k), (0.1 * k,) * 3, _pintado("jmanzana", (236, 72, 76)), seg=14)
+    for k in range(-14, 24):
+        cube((X + k * 0.62, 12.6, 0.45), (0.13, 0.04, 0.45), _pintado("jcerca", (244, 246, 250)), 0.05)
+    for h in (0.3, 0.66):
+        cube((X + 3, 12.66, h), (12.0, 0.03, 0.06), _pintado("jcerca", (244, 246, 250)), 0.02)
+    FC = [(255, 110, 150), (255, 215, 80), (190, 140, 255), (255, 150, 80)]
+    for k in range(34):
+        x, y = X + rnd.uniform(-4, 6), rnd.uniform(10.0, 12.1)
+        rod((x, y, 0), (x, y, 0.32), 0.025, _pintado("jtallo", (70, 170, 80)), v=6)
+        sph((x, y, 0.38), (0.12, 0.12, 0.1), _pintado(f"jflor{k % 4}", FC[k % 4]), seg=12)
+    m = _pintado("jcielo", (140, 205, 252))
+    rp = next(n for n in m.node_tree.nodes if n.type == "VALTORGB").color_ramp
+    for e in rp.elements:
+        e.color = tuple(S.srgb2lin(v) for v in (140, 205, 252)) + (1,)
+    cube((X, 46, 12), (110, 0.1, 40), m, 0.0)
+
+
+def _luz_propia(antes):
     # sin luz propia afuera: en EEVEE una luz fuerte detrás de la pared se filtra y deja una trama de cuadritos
     # en su lugar, todo lo de afuera tiene un poco de luz propia (día nublado de invierno), con materiales copiados
     # para no iluminar las cosas de adentro que comparten material
@@ -238,6 +323,18 @@ def _oven():
         rod((9.5, 8.3, 1.5), (9.5 + a, 8.3 + 0.05 * k, 2.05), 0.03, mat("kspoon", (200, 140, 90), 0.5), v=8)
         sph((9.5 + a * 1.05, 8.3 + 0.05 * k, 2.1), (0.08, 0.05, 0.1), mat("kspoon", (200, 140, 90), 0.5), seg=10)
     S.cone((10.1, 8.3, 1.3), 0.22, 0.28, 0.4, mat("kpotp", (240, 240, 240), 0.5))
+    if not NAVIDAD[0]:  # hierbas verdes en la maceta y una olla en el fuego (el vapor lo pone el motor)
+        for k in range(9):
+            a = k * 2.4
+            sph((10.1 + 0.16 * math.cos(a), 8.3 + 0.16 * math.sin(a), 1.62 + 0.05 * (k % 3)), (0.13, 0.13, 0.15),
+                mat("khierba", (95, 195, 100), 0.7), seg=12)
+        P = mat("kolla", (90, 160, 235), 0.3)
+        cyl((X - 0.45, 7.95, 1.58), 0.38, 0.46, P, v=40)
+        torus((X - 0.45, 7.95, 1.81), 0.38, 0.035, mat("kchrome", (230, 235, 240), 0.15))
+        cyl((X - 0.45, 7.95, 1.79), 0.35, 0.03, mat("ksopa", (255, 170, 70), 0.4), v=40)
+        for s in (-1, 1):
+            torus((X - 0.45 + s * 0.44, 7.95, 1.68), 0.1, 0.03, P)
+        return
     for k in range(7):  # flor de Pascua: hojas rojas en estrella
         a = k * 2 * math.pi / 7
         o = sph((10.1 + 0.22 * math.cos(a), 8.3 + 0.22 * math.sin(a), 1.6), (0.24, 0.09, 0.03), mat("kpoins", (225, 40, 55), 0.6), seg=12)
@@ -273,15 +370,24 @@ def _left_wall():
     for dz in (0.9, 2.4):
         cube((fx + 0.08, y, dz), (0.04, w / 2 - 0.25, 0.55), mat("kdoorp", (145, 220, 180), 0.5), 0.04)
     sph((fx + 0.16, y - (w / 2 - 0.25), 1.75), (0.11,) * 3, mat("kbrass", (240, 190, 90), 0.3))
-    o = torus((fx + 0.15, y, 2.9), 0.42, 0.13, mat("kwreath", (50, 140, 80), 0.8), rot=(0, math.pi / 2, 0))
-    for k in range(8):
+    if not NAVIDAD[0]:
+        e = star((0, 0, 0), 0.32, mat("doorstar", (255, 220, 90), 0.4), 0.05)
+        e.location, e.rotation_euler = (fx + 0.13, y, 3.2), (0, 0, math.pi / 2)
+    o = None if not NAVIDAD[0] else torus((fx + 0.15, y, 2.9), 0.42, 0.13, mat("kwreath", (50, 140, 80), 0.8), rot=(0, math.pi / 2, 0))
+    for k in range(8 if NAVIDAD[0] else 0):
         a = k * math.pi / 4
         sph((fx + 0.27, y + 0.42 * math.cos(a), 2.9 + 0.42 * math.sin(a)), (0.065,) * 3, mat("kberry", (235, 50, 60), 0.3), seg=10)
     # reloj de pared grande (amarillo) y ollas colgadas
     cyl((-10.68, -2.4, 4.6), 0.75, 0.12, mat("kclock", (255, 210, 80), 0.4), rot=(0, math.pi / 2, 0), v=48)
     cyl((-10.6, -2.4, 4.6), 0.62, 0.04, mat("kclockface", WHITE, 0.5), rot=(0, math.pi / 2, 0), v=48)
-    rod((-10.55, -2.4, 4.6), (-10.55, -2.4, 5.05), 0.035, mat("kclockh", (60, 60, 70), 0.4), v=8)
-    rod((-10.55, -2.4, 4.6), (-10.55, -2.1, 4.6), 0.035, mat("kclockh", (60, 60, 70), 0.4), v=8)
+    if NAVIDAD[0]:
+        rod((-10.55, -2.4, 4.6), (-10.55, -2.4, 5.05), 0.035, mat("kclockh", (60, 60, 70), 0.4), v=8)
+        rod((-10.55, -2.4, 4.6), (-10.55, -2.1, 4.6), 0.035, mat("kclockh", (60, 60, 70), 0.4), v=8)
+    else:  # las agujas las mueve el motor (hogar.py); puntitos de las horas
+        for k in range(12):
+            a = k * math.pi / 6
+            sph((-10.57, -2.4 + 0.5 * math.sin(a), 4.6 + 0.5 * math.cos(a)), (0.05 if k % 3 == 0 else 0.028,) * 3,
+                mat("kclockp" + str(k % 3 == 0), (235, 85, 100) if k % 3 == 0 else (150, 140, 150), 0.4), seg=12)
     rod((-10.6, -5.2, 5.2), (-10.6, -3.6, 5.2), 0.04, mat("kchrome", (230, 235, 240), 0.15))
     for k, c in enumerate([(235, 90, 80), (90, 160, 230), (240, 180, 70)]):
         yy = -5.0 + k * 0.6
@@ -372,6 +478,8 @@ def _xmas():
     S.bunting(-10.5, 10.5, 6.8, 8.6, 0.2, BC, n=24, size=0.38)  # la guirnalda de banderines de toda la casa
     S.potted_plant(9.7, 5.9, 0, 1.2, pot=(255, 255, 255), leaf=(70, 180, 90), seed=6)
     S.potted_plant(-1.0, 8.2, 1.24, 0.42, pot=(255, 160, 90), leaf=(90, 190, 90))  # plantita en la mesada
+    if not NAVIDAD[0]:
+        return
     LC = [(255, 80, 80), (255, 215, 70), (90, 180, 255), (120, 230, 120), (255, 130, 220)]
     pts = [(-10.6, 8.6, 7.8), (-6.0, 8.6, 7.8), (-1.6, 8.6, 7.8), (1.0, 8.6, 7.6), (4.2, 8.6, 7.6), (6.4, 8.6, 7.8), (10.6, 8.6, 7.8)]
     for a, b in zip(pts, pts[1:]):
@@ -442,3 +550,14 @@ TEMA = dict(
              "sobre_mesa": (0.4, 2.5)},
     lugares_z={"sobre_mesa": MESA["alto"]},
 )
+
+
+def cocina_dia_build():
+    NAVIDAD[0] = False
+    try:
+        cocina_build()
+    finally:
+        NAVIDAD[0] = True
+
+
+TEMA_DIA = dict(TEMA, build=cocina_dia_build)

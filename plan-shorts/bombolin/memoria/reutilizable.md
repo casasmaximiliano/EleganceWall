@@ -52,6 +52,8 @@ Uso en guion: `("SONG", id)` entera o `("SONGCLIP", id, a, b)` un pedacito (cort
 | `pueblo_sinestrella` | las de pueblo_navidad | árbol sin estrella |
 | `cuarto_navidad` | ver `3d/vistas.py` (faltaban detalle y ventana) | cuarto navideño |
 | `cuarto_noche` | general y otras (lugar `en_cama`) | cuarto de noche |
+| `room` | general, izq, der, detalle, ventana | cuarto de día, con reloj casita y jardín 3D por la ventana (26/12) |
+| `cocina` (`3d/cocina.py`, `TEMA_DIA`) | general, izq, der, detalle, ventana, piso | la cocina sin Navidad: jardín verde, tetera, olla con vapor, reloj (26/12) |
 | `cocina_navidad` (`3d/cocina.py`) | general, izq, der, detalle, ventana, piso | horno desde ventana |
 | `valle_dinos` (`3d/valle.py`) | general, izq, der, detalle, abajo, nido | volcán y Rosaura (día 28) |
 | `pista` (`3d/pista.py`) | general, largada, llegada, lateral_cerca, izq, der, seguimiento | carrera |

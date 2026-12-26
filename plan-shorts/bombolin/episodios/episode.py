@@ -1099,6 +1099,37 @@ class Painter:
         if theme.startswith("valle_"):
             self._vida_valle(fr, theme, (x0, y0, sx), tt)
 
+    def _hogar(self, theme, big, ks):
+        """(Hogar de la vista activa, corrimiento del fondo entero en x, y) o None si el tema no es una habitación."""
+        import hogar
+        V, vn = self.mcur["V"], self.mcur["vn"]
+        if theme not in hogar.CASAS or V.tira:
+            return None
+        s_, x0, y0 = V.mapping(big.width, big.height, self.mcur["ox"])
+        ent = (round(V.Wv * s_), round(V.Hv * s_))
+        key = ("hogar", theme, vn, ent)
+        if key not in self._mbg:
+            full = big if ent == big.size else self._mbg.get((theme, vn, "tira"), (None,))[0]
+            try:
+                self._mbg[key] = hogar.Hogar(V, theme, full, self.W, self.H, 0) if full is not None else None
+            except Exception as e:  # noqa: BLE001
+                print("AVISO hogar:", theme, vn, repr(e), flush=True)
+                self._mbg[key] = None
+        h_ = self._mbg[key]
+        return None if h_ is None else (h_, -int(round(x0)), -int(round(y0)))
+
+    def _bola_suave(self, fr, px, py, r, col, a):
+        """Mancha de luz o de humo con borde suave sobre el cuadro."""
+        r = int(max(2, min(r, 0.6 * self.H)))
+        if a < 3 or px + r < 0 or px - r > self.W or py + r < 0 or py - r > self.H:
+            return
+        if getattr(self, "_bola", None) is None:
+            yy, xx = np.mgrid[-1:1:128j, -1:1:128j]
+            q = np.clip(1.0 - np.sqrt(xx ** 2 + yy ** 2), 0, 1)
+            self._bola = Image.fromarray((255 * np.clip(q * 2.2, 0, 1) ** 1.3).astype(np.uint8))
+        m = self._bola.resize((2 * r, 2 * r), Image.BILINEAR).point([int(k * min(a, 255) / 255) for k in range(256)])
+        fr.paste(Image.new("RGB", m.size, col), (int(px - r), int(py - r)), m)
+
     def _viento(self, fr, theme, win, tt):
         """Las plantas del escenario se hamacan con el viento (viento.py)."""
         V = self.mcur["V"]
@@ -1134,15 +1165,7 @@ class Painter:
             return (u - x0) * sx, (v - y0) * sx, V.ppu(max(z, 0.5), W, H) * sx, ve and not tap
 
         def bola(px, py, r, col, a):
-            r = int(max(2, min(r, 0.6 * H)))
-            if a < 3 or px + r < 0 or px - r > W or py + r < 0 or py - r > H:
-                return
-            if getattr(self, "_bola", None) is None:
-                yy, xx = np.mgrid[-1:1:128j, -1:1:128j]
-                q = np.clip(1.0 - np.sqrt(xx ** 2 + yy ** 2), 0, 1)
-                self._bola = Image.fromarray((255 * np.clip(q * 2.2, 0, 1) ** 1.3).astype(np.uint8))
-            m = self._bola.resize((2 * r, 2 * r), Image.BILINEAR).point([int(k * a / 255) for k in range(256)])
-            fr.paste(Image.new("RGB", m.size, col), (int(px - r), int(py - r)), m)
+            self._bola_suave(fr, px, py, r, col, a)
         # humito: siete bocanadas que nacen en el cráter, suben, se corren con el viento y se deshacen
         base = (120, 122, 178) if noche else (255, 226, 208) if tarde else (255, 252, 252)
         for k in range(7):
@@ -3704,7 +3727,11 @@ class Painter:
             if self.mcur is not None:  # mundo 3D: fondo y personajes juntos (si no, la oclusión no coincide)
                 big, ks = self.mundo_bg(theme, self.mcur["vn"], self.mcur["V"], self.mcur["ox"])
                 x0, y0, x1, y1 = self.mcur["esc"].ventana(max(1.0, z), cx, cy)
-                fr = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1))).resize((W, H), Image.BILINEAR)
+                rec = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1)))
+                hog = self._hogar(theme, big, ks) if MEJORAS else None
+                if hog is not None:  # 26/12, mejora 5: cortinas, ventana, sol y reloj (hogar.py)
+                    rec = Image.fromarray(hog[0].fondo(np.array(rec.convert("RGB")), (int(round(x0 * ks)) + hog[1], int(round(y0 * ks)) + hog[2]), tt))
+                fr = rec.resize((W, H), Image.BILINEAR)
                 if MEJORAS:
                     fr = self._viento(fr, theme, (x0, y0, x1, y1), tt)
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
@@ -3712,6 +3739,10 @@ class Painter:
                         fr = fr.filter(ImageFilter.GaussianBlur(float(min(3.2, (zz - 1.18) * 7) * W / 1920)))
                     if self._apagon_item(sg, si, tt) is None:  # apagón: las lucecitas del árbol no titilan
                         self._luces(fr, theme, self.mcur["vn"], big, ks, (x0, y0, x1, y1), tt)
+                        if hog is not None:
+                            e_ = W / max(1.0, x1 - x0)
+                            hog[0].brillos(lambda *q: self._bola_suave(fr, *q),
+                                           lambda px, py: (((px - hog[1]) / ks - x0) * e_, ((py - hog[2]) / ks - y0) * e_, e_ / ks), tt)
                     layer = self._reluz(layer, theme, self.mcur["vn"], big, cx, cy, z)
                 if STYLE2:
                     self.ambient(fr, theme, tt)

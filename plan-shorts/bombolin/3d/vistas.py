@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room cuarto_noche cuarto_navidad pueblo_navidad cocina_navidad bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
+Temas: room cuarto_noche cuarto_navidad pueblo_navidad cocina_navidad cocina bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -210,6 +210,7 @@ def side_flat(o, x, y, z, facing):
 
 
 def room_extra():
+    reloj_casita(-4.78, 4.95)  # entre la repisa y el dibujito, sin tapar nada
     # la lámpara de pie se corre hacia la ventana y un poco adelante: queda libre el costado de la cabecera
     for o in bpy.data.objects:
         if o.type == "MESH" and o.material_slots and o.material_slots[0].material and \
@@ -290,6 +291,48 @@ def room_extra():
     sph((PX, PY, 0.66), (0.08,) * 3, mat("pufbtn", (255, 220, 90), 0.4), seg=12)
     # alfombrita de la puerta
     cyl((-9.6, 1.2, 0.02), 0.9, 0.04, mat("doormat", (255, 210, 90), 0.95), v=40).scale = (0.8, 1.2, 1)
+
+
+def reloj_casita(x, z, y=8.8, col=(255, 150, 90)):
+    """Reloj de pared con forma de casita (26/12, mejora 5): cuerpo, techo, cara con números de colores y dos piñitas.
+    SIN agujas ni péndulo: los mueve el motor (episodios/hogar.py, RELOJES), siempre en hora y sin gastar renders."""
+    W1 = mat("rcuerpo", col, 0.5)
+    cube((x, y - 0.16, z - 0.02), (0.6, 0.16, 0.62), W1, 0.07)
+    cube((x, y - 0.18, z - 0.66), (0.7, 0.2, 0.06), mat("rmadera", (190, 110, 70), 0.5), 0.04)
+    flat([(-0.6, 0), (0.6, 0), (0, 0.5)], W1, (x, y - 0.17, z + 0.58), 0.3)
+    for s in (-1, 1):
+        o = cube((x + s * 0.36, y - 0.2, z + 0.83), (0.5, 0.24, 0.055), mat("rtecho", (235, 85, 100), 0.45), 0.04)
+        o.rotation_euler = (0, s * math.atan2(0.5, 0.6), 0)
+    star((x, y - 0.38, z + 0.73), 0.14, mat("restrella", (255, 225, 90), 0.4), 0.05)
+    torus((x, y - 0.33, z), 0.47, 0.055, mat("raro", (255, 215, 90), 0.35), rot=(math.pi / 2, 0, 0))
+    disc((x, y - 0.33, z), 0.47, mat("rcara", (255, 253, 245), 0.5), 0.03, v=48)
+    CC = [(235, 85, 100), (255, 170, 60), (90, 180, 110), (90, 150, 235)]
+    for k in range(12):
+        a = k * math.pi / 6
+        sph((x + 0.37 * math.sin(a), y - 0.36, z + 0.37 * math.cos(a)), (0.045 if k % 3 == 0 else 0.024,) * 3,
+            mat(f"rpunto{k % 4 if k % 3 == 0 else 9}", CC[(k // 3) % 4] if k % 3 == 0 else (150, 140, 150), 0.4), seg=12)
+
+
+def ventana_jardin(WX=3.2):
+    """La ventana del cuarto de día da a un jardín 3D de verdad (26/12): hueco en la pared, marco y árboles afuera.
+    El cielo queda liso: las nubes y los pajaritos los pone el motor (episodios/hogar.py)."""
+    import cocina as K
+    for o in list(bpy.data.objects):
+        if o.type != "MESH" or not o.material_slots or not o.material_slots[0].material:
+            continue
+        n, (x, y, z) = o.material_slots[0].material.name, o.location
+        fuera = n.startswith(("glass", "wcloud")) or (n == "wall" and y > 8) or (n == "frame" and 8.6 < y < 8.8) or \
+            (n.startswith(("dot", "wstar")) and y > 8 and abs(x - WX) < 1.9 and 2.8 < z < 5.8)
+        if fuera:
+            bpy.data.objects.remove(o, do_unlink=True)
+    x0, x1, z0, z1 = WX - 1.66, WX + 1.66, 3.0, 5.6
+    m, F = mat("wall", (255, 236, 150), 0.9), mat("frame", (255, 255, 255), 0.4)
+    for (a, b, c, d) in [(-20, x0, -1, 17), (x1, 20, -1, 17), (x0, x1, -1, z0), (x0, x1, z1, 17)]:
+        cube(((a + b) / 2, 9, (c + d) / 2), ((b - a) / 2, 0.2, (d - c) / 2), m, 0.0)
+    for (a, b, c, d) in [(x0 - 0.24, x0, z0 - 0.2, z1 + 0.2), (x1, x1 + 0.24, z0 - 0.2, z1 + 0.2),
+                         (x0 - 0.1, x1 + 0.1, z0 - 0.2, z0), (x0 - 0.1, x1 + 0.1, z1, z1 + 0.2)]:
+        cube(((a + b) / 2, 8.75, (c + d) / 2), ((b - a) / 2, 0.2, (d - c) / 2), F, 0.04)
+    K._jardin_verde(WX, alto=1.3)
 
 
 def bath_extra():
@@ -738,9 +781,6 @@ def cuarto_noche_build():
         col = [(70, 85, 170), (58, 74, 160), (48, 64, 150), (40, 56, 142), (34, 49, 134), (31, 45, 127)][k]
         S.nomix(cube((WX, 8.475, z + 0.065), (1.65, 0.004, 0.066), mat(f"nsky{k}", col, 0.8, emis=1.0), 0.0))
     MX, MZ, MY = WX + 0.82, 4.98, 8.462
-    for k, r in enumerate((0.85, 0.75, 0.66, 0.58, 0.52)):  # halo de la luna (capas suaves)
-        S.nomix(disc((MX, MY + 0.009 - 0.001 * k, MZ), r, mat(f"nmoonhalo{r}", (170, 190, 255), 0.5, emis=1.4, alpha=0.07),
-                     0.0008, v=48))
     S.nomix(disc((MX, MY, MZ), 0.46, mat("nmoon", (255, 246, 205), 0.5, emis=2.2), 0.012, v=48))
     for (dx, dz, r) in [(-0.14, 0.12, 0.09), (0.15, -0.1, 0.07), (0.05, 0.2, 0.05), (-0.08, -0.17, 0.06)]:  # cráteres suaves
         S.nomix(disc((MX + dx, MY - 0.008, MZ + dz), r, mat("ncrater", (245, 225, 170), 0.5, emis=1.6), 0.006, v=24))
@@ -753,12 +793,6 @@ def cuarto_noche_build():
                          spin=rr.uniform(-0.4, 0.4)))
         else:
             S.nomix(disc((x, 8.459, z), rr.uniform(0.025, 0.04), mat("nstar", (255, 245, 190), 0.4, emis=3.0), 0.01, v=12))
-    def halo(p, R):
-        """Resplandor cálido suave: varias esferas transparentes, cada vez más chicas (sin borde duro)."""
-        for k in range(6):
-            r = R * (1 - 0.12 * k)
-            S.nomix(sph(p, (r, r, r), mat(f"nhalo{round(r, 3)}", (255, 196, 115), 0.5, emis=1.2, alpha=0.035), seg=32))
-
     # ---- lámpara de pie encendida (ya corrida a (5,3; 7,4)): pantalla que brilla, foquito, halo y luz cálida
     LX, LY = 5.3, 7.4
     for m in bpy.data.materials:
@@ -769,10 +803,10 @@ def cuarto_noche_build():
             bb.inputs["Emission Color"].default_value = c
             bb.inputs["Emission Strength"].default_value = 2.6 * LUZ[2]
     S.nomix(sph((LX, LY, 2.95), (0.16,) * 3, mat("nbulb", (255, 235, 180), 0.3, emis=6.0), seg=16))
-    halo((LX, LY, 3.15), 1.05)
-    for k, r in enumerate((2.3, 1.9, 1.5, 1.1)):  # círculo de luz en el piso (capas suaves)
-        S.nomix(cyl((LX, LY - 0.3, 0.07 + 0.002 * k), r, 0.002, mat(f"nlamppool{r}", (255, 200, 120), 0.5, emis=0.8, alpha=0.07), v=48))
-    S.point((LX, LY, 3.05), 520 * LUZ[2], (255, 182, 105), 0.35)
+    # el resplandor de las lámparas, la luna y sus luces en el piso los pone el motor, suaves y latiendo (hogar.py)
+    # con sombra solo una parte: a ras del piso la sombra de una luz fuerte dejaba un rayado en la alfombra
+    S.point((LX, LY, 3.05), 110 * LUZ[2], (255, 182, 105), 0.35)
+    S.point((LX, LY, 3.05), 410 * LUZ[2], (255, 182, 105), 0.35, shadow=False)
     S.point((LX, LY - 0.8, 3.6), 220 * LUZ[2], (255, 190, 120), 0.6, shadow=False)  # rebote cálido en la pared
     # ---- mesa de luz a los pies de la cama (entre la cama y el ropero, fuera del piso caminable) con lamparita
     NX, NY = 9.9, 0.85
@@ -782,7 +816,6 @@ def cuarto_noche_build():
     cyl((NX, NY, 1.05), 0.2, 0.1, mat("nlampbase", tint(150, 205, 255), 0.4), v=24)
     cyl((NX, NY, 1.3), 0.04, 0.45, mat("nlampbase", tint(150, 205, 255), 0.4), v=12)
     cone((NX, NY, 1.6), 0.34, 0.16, 0.36, mat("nlampshade2", (255, 205, 150), 0.6, emis=2.6 * LUZ[2]))
-    halo((NX, NY, 1.6), 0.6)
     S.point((NX - 0.2, NY, 1.55), 170 * LUZ[2], (255, 178, 100), 0.25)
     # ---- guirnalda de lucecitas cálidas en los banderines (pared del fondo y paredes de los costados)
     BULB = [(255, 214, 120), (255, 175, 110), (255, 236, 170)]
@@ -809,23 +842,6 @@ def cuarto_noche_build():
     cube((BX, 5.2, 1.17), (1.42, 1.55, 0.025), mat("nsheet", tint(235, 245, 255), 0.85), 0.02)
     cyl((BX, 4.05, 1.33), 0.2, 3.1, mat("blanket", tint(255, 150, 190), 0.85), rot=(0, math.pi / 2, 0), v=24)
     cube((BX, 3.85, 1.38), (1.55, 0.2, 0.05), mat("nblanketin", tint(255, 205, 225), 0.85), 0.04)
-    # ---- luz de luna: mancha fría en el piso con la forma de la ventana (cuatro vidrios y la cruz del marco)
-    k_y, k_x = 0.9, 0.12  # la luna entra desde arriba y un poco de la derecha
-    MOON = mat("nmoonfloor", (165, 190, 255), 0.5, emis=0.8, alpha=0.18)
-    MOON2 = mat("nmoonfloor2", (150, 175, 255), 0.5, emis=0.5, alpha=0.06)
-    for (x0, x1) in ((1.55, 3.14), (3.26, 4.85)):
-        for (z0, z1) in ((3.02, 4.24), (4.36, 5.58)):
-            q = [(x0 - k_x * z0, 8.4 - k_y * z0), (x1 - k_x * z0, 8.4 - k_y * z0),
-                 (x1 - k_x * z1, 8.4 - k_y * z1), (x0 - k_x * z1, 8.4 - k_y * z1)]
-            me = bpy.data.meshes.new("moonpatch")
-            me.from_pydata([(x, y, 0.085) for x, y in q], [], [[0, 1, 2, 3]])
-            o = bpy.data.objects.new("moonpatch", me)
-            bpy.context.scene.collection.objects.link(o)
-            o.data.materials.append(MOON)
-            S.nomix(o)
-    o = cyl((WX - 0.45, 8.4 - k_y * 4.3, 0.08), 2.4, 0.004, MOON2, v=48)  # borde suave
-    o.scale = (1.0, 0.8, 1)
-    S.nomix(o)
     # ---- luces: ambiente lavanda, techo frío suave, relleno frontal tibio (los personajes y el cuarto se leen),
     # luna fría entrando por la ventana
     S.world((80, 90, 170), 0.45)
@@ -841,7 +857,7 @@ def R(*p):
 
 TEMAS = {
     "room": dict(
-        build=lambda: (S.room(False), room_extra()), sun="room", near=0.1, far=40.0,
+        build=lambda: (S.room(False), room_extra(), ventana_jardin()), sun="room", near=0.1, far=40.0,
         vistas={
             "general": GENERAL,
             "izq": dict(loc=(3.6, -8.2, 2.6), target=(-7.2, 4.2, 1.5), lens=32),
@@ -1087,6 +1103,7 @@ TEMAS["pueblo_sinestrella"] = dict(TEMAS["pueblo_navidad"], build=_pueblo_sin)
 # ---- Día 22 (16/12): la cocina navideña de Abu Tortu (3d/cocina.py) ----
 import cocina as _cocina  # noqa: E402
 TEMAS["cocina_navidad"] = _cocina.TEMA
+TEMAS["cocina"] = _cocina.TEMA_DIA  # 26/12: la misma cocina sin Navidad, con jardín verde
 import valle as _valle  # noqa: E402
 TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
 # la noche es el mismo prado, más oscuro y con luna

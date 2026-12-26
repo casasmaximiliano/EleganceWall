@@ -93,7 +93,11 @@
   2. **Manos que agarran**: la mano se dibuja delante de lo que sostiene (`Rig.garras`); con algo en la mano y quieto, el personaje va de frente. `ON(..., mano=False, agarra=100)` = brazo levantado a esos grados con el objeto en otro lugar (trompeta en la boca).
   3. **Gestos** (`gesto_ojos`): risa con los ojos («ja, ja»), ojos grandes de sorpresa, medio párpado al parpadear y con sueño, y los que escuchan reaccionan. No agrega rasgos a la cara.
   4. **Luz y sombras** (`_luz`, `_sombra_sol`): borde de sol según día, tarde o noche, reflejo del piso y sombra que se difumina a lo lejos.
-- **Pendiente (mejora 5):** habitaciones con más vida (cortinas, relojes, luz que cambia), para el primer capítulo en interiores.
+- **Mejora 5, habitaciones con vida (26/12, hecha):** `episodios/hogar.py`, sola en `room`, `cuarto_noche`, `cocina`, `cuarto_navidad` y `cocina_navidad`. Cortinas que se hamacan, nubes y árboles por la ventana (de noche estrellas y luna; en Navidad nieve), sol o luna que dibuja la ventana en el piso y baja cuando pasa una nube, polvo en el rayo, reloj con agujas y péndulo, vapor de la olla, horno y lámparas que laten.
+  - Una habitación nueva se suma en `CASAS` (ventana, cortinas, reloj, sol). El reloj se modela **sin agujas** (`reloj_casita` en `3d/vistas.py`): las pone el motor.
+  - Probar sin episodio: `python3 3d/probar_hogar.py salida.jpg tema_vista ...` o `salida.mp4 tema_vista segundos`. Suma unos 50 ms por cuadro.
+  - Lo que se ve por la ventana usa `_pintado` (`3d/cocina.py`): volumen sin luces, porque una luz afuera se filtra por la pared. Las paredes de los costados terminan en la del fondo (si siguen, se ven por la ventana).
+  - Una luz puntual fuerte con sombra raya el piso: partirla en una débil con sombra y otra sin sombra.
 - **`CAM(..., fija=True)` sigue en las frases siguientes** hasta otro `CAM`: después de una fija, poner el plano de las demás.
 - **Rosaura 360:** los giros salieron cortados por el encuadre y el control de `perfiles.py` falla con lienzo de 1500; si vuelve, rehacer con más margen.
 - **Lecciones del día 28 (26/12):**
