@@ -24,3 +24,8 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 - **105:** 🛁 Primero no quiere entrar… y después no quiere salir. ¿Te suena? 😂 #horadelbaño #bañarse #mamás #dibujosanimados
 - **106:** 👞 Toto dejó un zapato GIGANTE para que entren más regalos. ¿Qué le van a pedir a los Reyes? 👑 #reyesmagos #6deenero #niños #dibujosanimados
 - **107:** ☁ ¿Quién encuentra primero a Lula, tu peque o tú? #dondeesta #juegosparaniños #dibujosanimados #niños
+
+## Pendientes de la tanda
+- **111 (paraguas):** en `canciones/paraguas` el tramo 1,72 a 6,10 s está mal cantado (tres escuchas distintas). Usar 0 a 1,65 («¡Plic, plic, plic!»), cortar, voz hablada de Toto «¡Llueve aquí adentro!» y de Bombolín «¡Cambia el paraguas, Toto!», y seguir la canción desde 6,15. Intentos: hoja (se dobla), sombrero (se vuela), nube = Lula (llueve más); solución: sale el sol; final: vuelve a llover adentro.
+- Faltan seis guiones más (112 a 117, turno de las 18:00 de martes a domingo), la mitad cantados.
+- Toda canción de short: escucharla con `generar_cancion.py stt` y, si hay duda, con Gemini.
