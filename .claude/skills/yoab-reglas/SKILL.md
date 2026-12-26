@@ -27,6 +27,7 @@ Base de todas las rutas: `estudio-moni/canal3d/` (C3D) y `estudio-moni/youopen/`
 - Solo la rama que indique la sesión. Sin pull request salvo pedido. Commits en castellano, cortos.
 - `out/` no se versiona. Los mp4 finales van en `YO/publicar/` (Git LFS).
 - Si trabajan varios agentes a la vez, cada uno toca solo sus archivos y **no hace commit**: lo hace la sesión principal.
+- **Procesos:** cortá solo los que vos lanzaste y cuyo número guardaste al lanzarlos (`node … & P=$!`). Nada de `pkill`, `killall` ni matar por nombre: el 25/12 un agente mató así un proceso ajeno y el servidor se cayó. En el scratchpad compartido, cada agente trabaja en su propia subcarpeta.
 
 ## 4. Gastar poco (obligatorio)
 - Leé solo lo de tu fila en el índice. No abras archivos enteros: `grep -n` y después el tramo que necesitás.
