@@ -1,0 +1,26 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "DIANE"
+ ],
+ "lineas": [
+  {
+   "sec": 8,
+   "n": 8,
+   "quien": "DIANE",
+   "texto": "I don't buy treadmills. I buy members. Three hundred dollars for each one, counted on closing day."
+  },
+  {
+   "sec": 8,
+   "n": 11,
+   "quien": "DIANE",
+   "texto": "One condition. No more phone calls until we close."
+  },
+  {
+   "sec": 8,
+   "n": 12,
+   "quien": "DIANE",
+   "texto": "I know that clock. He used to call his members, too."
+  }
+ ]
+}

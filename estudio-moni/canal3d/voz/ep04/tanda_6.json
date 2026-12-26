@@ -1,0 +1,27 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "DR. BRANDT",
+  "KYLE"
+ ],
+ "lineas": [
+  {
+   "sec": 3,
+   "n": 6,
+   "quien": "KYLE",
+   "texto": "Rule number one. Never contact the sleepers. You wake them up, they remember they have a gym."
+  },
+  {
+   "sec": 5,
+   "n": 2,
+   "quien": "DR. BRANDT",
+   "texto": "Every time one of them finishes a set, my patient thinks I did something."
+  },
+  {
+   "sec": 5,
+   "n": 8,
+   "quien": "DR. BRANDT",
+   "texto": "I didn't feel a thing. I say that all day. It's the first time it's been true."
+  }
+ ]
+}

@@ -15,6 +15,7 @@
 - Los globos miden su ancho en el cuadro anterior: quien renderice el HUD salteando cuadros tiene que precalentar unos cuadros (ya está en `render_episodio.js`).
 - `alinear_ep.py`: si se acaba el cupo de Gemini, reparte las líneas a ciegas y las corta mal (EP03: 26 líneas). Un `sim` bajo en líneas seguidas es la señal: verificar con pocketsphinx antes de armar el plan. No correrlo de nuevo entero sobre un episodio ya corregido.
 - Gemini TTS lee en voz alta las instrucciones de estilo: mandar solo el texto.
+- `alinear_ep.py` ahora frena si no puede transcribir. Las tandas de personajes se cortan solo por duración: revisar las líneas de varias frases (EP04: Hal quedó partido mal). Control final: transcribir cada .wav de línea entero.
 
 ## Render
 - Si todas las tomas dan tiempo agotado, falta three.js: `herramientas/preparar.sh`.

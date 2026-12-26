@@ -7,7 +7,7 @@
 | 01 | POV: You Open an Ice Cream Shop With $60,000 | Publicado | sáb 19/12 |
 | 02 | POV: You Open a Food Truck With $75,000 | Publicado (youtube V2S3CapN08o) | mié 23/12 18:00 |
 | 03 | POV: You Open a Laundromat With $60,000 | **Terminado** y aprobado; programado dom 27/12 18:00 (Metricool 486739990) | objetivo dom 27/12 18:00 |
-| 04 | POV: You Open a Gym With $100,000 | **En producción**: guion aprobado; fase 2, voces | mié 30/12 18:00 |
+| 04 | POV: You Open a Gym With $100,000 | **En producción**: voces listas; fase 3, tomas | mié 30/12 18:00 |
 
 **Shorts:** 5 del EP01 y 4 del EP02. El primero se publicó el 22/12; los otros 8 están programados hasta el dom 27/12 (detalle en `publicar/shorts/metricool.json`).
 

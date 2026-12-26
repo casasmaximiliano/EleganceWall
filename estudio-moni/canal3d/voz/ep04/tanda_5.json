@@ -1,0 +1,45 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "HAL",
+  "TESS"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 7,
+   "quien": "TESS",
+   "texto": "So my job is to smile at people who aren't coming back."
+  },
+  {
+   "sec": 2,
+   "n": 10,
+   "quien": "HAL",
+   "texto": "Put me down for every morning. Thirty-four years driving a bus. I have never once been late."
+  },
+  {
+   "sec": 3,
+   "n": 11,
+   "quien": "TESS",
+   "texto": "This is the worst marketing I have ever seen. I'm so proud."
+  },
+  {
+   "sec": 6,
+   "n": 7,
+   "quien": "HAL",
+   "texto": "I got my knee done in June. I kept paying. Figured if I quit, you'd close, and then I'd have no excuse."
+  },
+  {
+   "sec": 6,
+   "n": 9,
+   "quien": "HAL",
+   "texto": "Leave it. January. You'll see me in January."
+  },
+  {
+   "sec": 8,
+   "n": 3,
+   "quien": "TESS",
+   "texto": "You're calling people to remind them to quit."
+  }
+ ]
+}

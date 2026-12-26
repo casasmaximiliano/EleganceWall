@@ -10,6 +10,7 @@ EP = sys.argv[1]
 VERIF = '--sin-verificar' not in sys.argv
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), EP)
 os.makedirs(f'{D}/lineas', exist_ok=True)
+SEG = os.path.join(os.environ.get('TMPDIR', D), f'_seg_{EP}.mp3')
 
 
 def dur_de(p):
@@ -65,8 +66,8 @@ def transcribir(p):
                                        headers={'Content-Type': 'application/json'})
             return json.load(urllib.request.urlopen(r, timeout=120))['candidates'][0]['content']['parts'][0]['text'].strip()
         except Exception:
-            time.sleep(5)
-    return ''
+            time.sleep(5 * (k + 1))
+    raise RuntimeError('sin transcripción (cupo agotado?): no se adivinan cortes')
 
 
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' '))
@@ -126,8 +127,12 @@ for tj in sorted(glob.glob(f'{D}/tanda_*.json'), key=lambda p: int(re.findall(r'
     for a, b in segs:
         clave = f'{a:.2f}-{b:.2f}'
         if viejo.get(clave): trs.append(viejo[clave]); continue
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', wav, '-ac', '1', '-ar', '16000', '/tmp/_seg.mp3'], check=True)
-        trs.append(transcribir('/tmp/_seg.mp3') if VERIF else ''); viejo[clave] = trs[-1]
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-i', wav, '-ac', '1', '-ar', '16000', SEG], check=True)
+        try:
+            trs.append(transcribir(SEG) if VERIF else '')
+        except RuntimeError:
+            json.dump(viejo, open(cache, 'w'), ensure_ascii=False); raise
+        viejo[clave] = trs[-1]
     json.dump(viejo, open(cache, 'w'), ensure_ascii=False)
     textos = [x['texto'] for x in t['lineas']]
     cortes_ = [(i, i + 1) for i in range(len(segs))] if t['tipo'] == 'personajes' else asignar(trs, textos)

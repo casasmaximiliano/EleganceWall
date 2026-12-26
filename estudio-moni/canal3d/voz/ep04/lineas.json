@@ -1,0 +1,1132 @@
+[
+ {
+  "sec": 0,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Two hundred forty-seven people pay for your gym. If they all walk in tonight, you're finished.",
+  "wav": "lineas/s00_l00.wav",
+  "dur": 4.896,
+  "oido": "two hundred forty-seven people pay for your gym If they all walk in tonight, you're finished",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "You have six treadmills.",
+  "wav": "lineas/s00_l01.wav",
+  "dur": 1.191,
+  "oido": "have six treadmills.",
+  "sim": 0.9
+ },
+ {
+  "sec": 0,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "So your business runs on a quiet little miracle. Every month, more than half of them pay you, and stay home.",
+  "wav": "lineas/s00_l02.wav",
+  "dur": 6.231,
+  "oido": "So, your business runs on a quiet little miracle. every month more than half of them pay you one Stay home.",
+  "sim": 0.98
+ },
+ {
+  "sec": 0,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You put a hundred thousand dollars into this place. By New Year's Eve, you have one thousand four hundred seventeen.",
+  "wav": "lineas/s00_l03.wav",
+  "dur": 5.162,
+  "oido": "You put one hundred thousand dollars into this place. By New Year's Eve one thousand four hundred seventeen",
+  "sim": 0.94
+ },
+ {
+  "sec": 0,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Along the way, you meet three hidden costs. One of them is a dentist.",
+  "wav": "lineas/s00_l04.wav",
+  "dur": 3.503,
+  "oido": "along the way you meet three hidden costs One of them is a dentist.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "And in the spring, someone offers you ninety-four thousand eight hundred dollars, on one condition. Stop calling your own customers.",
+  "wav": "lineas/s00_l05.wav",
+  "dur": 6.754,
+  "oido": "And in the spring, someone offers you ninety-four thousand eight hundred dollars. on one condition Stop calling your own customers.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "It starts in February, at your kitchen table, with your own bank statement.",
+  "wav": "lineas/s01_l00.wav",
+  "dur": 3.304,
+  "oido": "It starts in February at your kitchen table with your own bank statement.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "There it is. A gym. Forty-nine dollars, eight months in a row. You went twice.",
+  "wav": "lineas/s01_l01.wav",
+  "dur": 5.624,
+  "oido": "There it is. a gym forty nine dollars eight months in a row one twice",
+  "sim": 0.95
+ },
+ {
+  "sec": 1,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "A normal person would cancel. You think: I'm on the wrong side of this deal.",
+  "wav": "lineas/s01_l02.wav",
+  "dur": 3.828,
+  "oido": "a normal person would cancel You think I'm on the wrong side of this deal.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Economists studied people like you. Members on a monthly plan were paying more than seventeen dollars a visit. A ten-visit pass cost ten.",
+  "wav": "lineas/s01_l03.wav",
+  "dur": 7.149,
+  "oido": "Economists studied people like you. members on a monthly plan were paying more than seventeen dollars a visit. A ten visit pass cost ten",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "And NPR did the math on Planet Fitness. About sixty-five hundred members per gym. Room for around three hundred.",
+  "wav": "lineas/s01_l04.wav",
+  "dur": 6.507,
+  "oido": "And NPR did the math on Planet Fitness. about sixty five hundred members per gym room for around three hundred",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "The people on the couch pay for the people on the treadmill.",
+  "wav": "lineas/s01_l05.wav",
+  "dur": 2.283,
+  "oido": "the people on the couch pay for the people on the treadmill.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You never cancel that membership, by the way. You just open your own.",
+  "wav": "lineas/s01_l06.wav",
+  "dur": 2.776,
+  "oido": "You never cancel that membership by the way. You just open your own.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Milwaukee, Wisconsin. Between a dentist and a vacuum repair shop, there's an empty karate studio. Thirty-six hundred square feet.",
+  "wav": "lineas/s02_l00.wav",
+  "dur": 6.898,
+  "oido": "Milwaukee, Wisconsin between a dentist and a vacuum repair shop there's an empty karate studio thirty-six hundred square feet",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Rent, property tax and upkeep come to five thousand eight hundred five a month. Two months down plus the first, and seventeen thousand four hundred fifteen is gone.",
+  "wav": "lineas/s02_l01.wav",
+  "dur": 8.608,
+  "oido": "rent property tax and upkeep come to five thousand eight hundred five a month. two months down plus the first and seventeen thousand four hundred fifteen is gone.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "The equipment comes from a gym across town that just closed. Fifty-two thousand dollars, used. Twenty percent down, then nine twenty-five a month for five years.",
+  "wav": "lineas/s02_l02.wav",
+  "dur": 8.165,
+  "oido": "The equipment comes from a gym across town that just closed. fifty two thousand dollars used twenty percent down than nine hundred",
+  "sim": 0.87
+ },
+ {
+  "sec": 2,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The owner throws in the wall clock for free. You don't ask why he closed.",
+  "wav": "lineas/s02_l03.wav",
+  "dur": 3.135,
+  "oido": "The owner throws in the wall clock for free. You don't ask why he closed.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Rubber floor, fourteen thousand. Paint, lights, showers, mirrors: fourteen thousand. Sign, permits, key fobs and ads: somehow, also fourteen thousand.",
+  "wav": "lineas/s02_l04.wav",
+  "dur": 8.752,
+  "oido": "rubber floor fourteen thousand paint lights showers mirrors fourteen thousand sign permits key fobs and ads somehow also fourteen thousand",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Sixty-nine thousand eight hundred fifteen to open the door. Thirty thousand one hundred eighty-five left to keep it open.",
+  "wav": "lineas/s02_l05.wav",
+  "dur": 5.517,
+  "oido": "sixty nine thousand eight hundred and fifteen to open the door thirty thousand one hundred eighty five left to keep it open",
+  "sim": 0.98
+ },
+ {
+  "sec": 2,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "At the front desk, you hire Tess. She used to drive the Zamboni at the ice rink. Seventeen ninety-five an hour.",
+  "wav": "lineas/s02_l06.wav",
+  "dur": 6.256,
+  "oido": "at the front desk, you hire Tess. She used to drive the Zamboni at the ice rink. seventeen ninety-five an hour",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 7,
+  "quien": "TESS",
+  "texto": "So my job is to smile at people who aren't coming back.",
+  "wav": "lineas/s02_l07.wav",
+  "dur": 3.416,
+  "oido": "So my job is to smile at people who aren't coming back.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "You charge forty-nine a month. The national median is thirty-eight, the average is sixty-nine. No long contract.",
+  "wav": "lineas/s02_l08.wav",
+  "dur": 6.386,
+  "oido": "You charge forty-nine a month? The national median is thirty eight, the average is sixty nine. no long-term contract",
+  "sim": 0.98
+ },
+ {
+  "sec": 2,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "A hundred thirty people sign up before you even open. Member number one is Hal. Seventy-one, retired bus driver.",
+  "wav": "lineas/s02_l09.wav",
+  "dur": 6.746,
+  "oido": "one hundred thirty people sign up before you even open member number one is Cal. seventy one retired bus driver",
+  "sim": 0.97
+ },
+ {
+  "sec": 2,
+  "n": 10,
+  "quien": "HAL",
+  "texto": "Put me down for every morning. Thirty-four years driving a bus. I have never once been late.",
+  "wav": "lineas/s02_l10.wav",
+  "dur": 6.799,
+  "oido": "put me down for every morning. Thirty-four years driving a bus. I have never once been late.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "May first, five a.m. Hal is there before you are.",
+  "wav": "lineas/s03_l00.wav",
+  "dur": 3.471,
+  "oido": "May first five a. m. How is there before you are?",
+  "sim": 0.95
+ },
+ {
+  "sec": 3,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "The first week, you can't find a free bench. By the third week, you can hear the clock.",
+  "wav": "lineas/s03_l01.wav",
+  "dur": 4.658,
+  "oido": "the first week You By the third week, You can hear the clock.",
+  "sim": 0.84
+ },
+ {
+  "sec": 3,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "A month costs you twelve thousand eight hundred thirty-three dollars before anybody sweats. Each membership leaves you forty-seven twenty-eight.",
+  "wav": "lineas/s03_l02.wav",
+  "dur": 7.095,
+  "oido": "A month costs you twelve thousand eight hundred and thirty three dollars before anybody sweats. each membership leaves you forty-seven twenty-eight.",
+  "sim": 0.99
+ },
+ {
+  "sec": 3,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "To break even, you need two hundred eighty-five paying members. You have a hundred seventy-two.",
+  "wav": "lineas/s03_l03.wav",
+  "dur": 5.156,
+  "oido": "to break even You need two hundred and eighty five paying members. you have one hundred and seventy-two",
+  "sim": 0.94
+ },
+ {
+  "sec": 3,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "May: minus three thousand nine hundred nine.",
+  "wav": "lineas/s03_l04.wav",
+  "dur": 2.741,
+  "oido": "may minus three thousand nine hundred nine",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "The company that sold you the billing software calls to help. His name is Kyle.",
+  "wav": "lineas/s03_l05.wav",
+  "dur": 3.711,
+  "oido": "The company that sold you the billing software calls to help. His name is Kyle.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 6,
+  "quien": "KYLE",
+  "texto": "Rule number one. Never contact the sleepers. You wake them up, they remember they have a gym.",
+  "wav": "lineas/s03_l06.wav",
+  "dur": 7.324,
+  "oido": "Rule number one. Never contact the sleepers. You wake them up, they remember they have a gym.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Sleepers. That's the industry's word for people who pay and never come.",
+  "wav": "lineas/s03_l07.wav",
+  "dur": 3.829,
+  "oido": "sleepers that's the industry's word for people who pay and never come",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "He also suggests that anyone who wants to quit should do it by certified mail.",
+  "wav": "lineas/s03_l08.wav",
+  "dur": 3.578,
+  "oido": "He also suggests that anyone who has to quit Should do it by certified mail.",
+  "sim": 0.97
+ },
+ {
+  "sec": 3,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "In 2024, the government passed a rule: quitting has to be as easy as joining. In 2025, a court threw it out. In 2026, they started over. There's still no federal click-to-cancel rule.",
+  "wav": "lineas/s03_l09.wav",
+  "dur": 13.75,
+  "oido": "in twenty twenty four, the government passed a rule. quitting has to be as easy as joining in twenty twenty five a court threw it out in twenty twenty-six They started over. There's still no federal Click to cancel rule.",
+  "sim": 0.83
+ },
+ {
+  "sec": 3,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "So you make your own. You put the cancel forms on the front desk, next to the mints.",
+  "wav": "lineas/s03_l10.wav",
+  "dur": 4.347,
+  "oido": "So, you make your own You put the cancel forms on the front desk. Next to the mints.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 11,
+  "quien": "TESS",
+  "texto": "This is the worst marketing I have ever seen. I'm so proud.",
+  "wav": "lineas/s03_l11.wav",
+  "dur": 5.228,
+  "oido": "This is the worst marketing I have ever seen. I'm so proud.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "Hal comes twice that month. And then he doesn't.",
+  "wav": "lineas/s03_l12.wav",
+  "dur": 2.737,
+  "oido": "how it comes twice that month And then he doesn't",
+  "sim": 0.92
+ },
+ {
+  "sec": 4,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "June first. Billing day. You press one button, and a hundred ninety-two cards get charged.",
+  "wav": "lineas/s04_l00.wav",
+  "dur": 5.398,
+  "oido": "June first billing dead You press one button, and one hundred ninety-two cards get charged.",
+  "sim": 0.96
+ },
+ {
+  "sec": 4,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Seventeen of them say no.",
+  "wav": "lineas/s04_l01.wav",
+  "dur": 1.612,
+  "oido": "Seventeen of them say,",
+  "sim": 0.93
+ },
+ {
+  "sec": 4,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Expired. Replaced. Empty until Friday. Billing companies say seven to twelve percent of gym dues fail, every month.",
+  "wav": "lineas/s04_l02.wav",
+  "dur": 7.558,
+  "oido": "expired replaced empty until Friday Bergwyn Company say seven to twelve percent of gym dues fail. every month",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Nobody quit. Nobody's even mad at you. They just stopped paying, and they have no idea.",
+  "wav": "lineas/s04_l03.wav",
+  "dur": 5.312,
+  "oido": "nobody Nobody's even mad at you. They just stopped paying and they have no idea.",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "So now you have a second job. You're the politest debt collector in Wisconsin.",
+  "wav": "lineas/s04_l04.wav",
+  "dur": 3.82,
+  "oido": "So now you have a second job. You're the politest debt collector in Wisconsin.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Number fourteen on the list is your mother.",
+  "wav": "lineas/s04_l05.wav",
+  "dur": 1.969,
+  "oido": "number fourteen on the list is your mother",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "About half of them fix it. A quarter just evaporate. New card, new number, no goodbye.",
+  "wav": "lineas/s04_l06.wav",
+  "dur": 5.89,
+  "oido": "about half of them fix it a quarter just evaporate New card, new number. no goodbye",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "And here's the trap. To fix the card, you have to write to the person. And sometimes the person writes back: wait, I still have a membership?",
+  "wav": "lineas/s04_l07.wav",
+  "dur": 8.135,
+  "oido": "and here's the trap. to fix the car You have to write to the person. And sometimes the person writes back. Wait. I still have a membership.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "In this story, two hundred sixty-six charges bounce over the year. A hundred thirty-three never get paid. Six thousand five hundred seventeen dollars, from people who still think they're members.",
+  "wav": "lineas/s04_l08.wav",
+  "dur": 10.059,
+  "oido": "In this story, two hundred sixty-six charges bounce over the year. one hundred and thirty three never get paid six thousand five hundred seventeen dollars from people who still think they're members",
+  "sim": 0.98
+ },
+ {
+  "sec": 4,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "June, July, August: all red. But a little less red each time. At a gym, that counts as cardio.",
+  "wav": "lineas/s04_l09.wav",
+  "dur": 7.317,
+  "oido": "June, July, August All red but a little less ready each time. ad ajam that counts as cardio",
+  "sim": 0.95
+ },
+ {
+  "sec": 5,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "In September, the lifters find you. They come every day. They never miss a payment. And they drop things.",
+  "wav": "lineas/s05_l00.wav",
+  "dur": 6.255,
+  "oido": "in September The lifters find you. They come every day. they never miss a payment and they dropped things.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "On the other side of that wall is Doctor Brandt.",
+  "wav": "lineas/s05_l01.wav",
+  "dur": 1.898,
+  "oido": "On the other side of that wall is Dr. Brandt.",
+  "sim": 0.96
+ },
+ {
+  "sec": 5,
+  "n": 2,
+  "quien": "DR. BRANDT",
+  "texto": "Every time one of them finishes a set, my patient thinks I did something.",
+  "wav": "lineas/s05_l02.wav",
+  "dur": 4.879,
+  "oido": "every time one of them finishes a set, my patient thinks I did something.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You offer to soundproof the wall. It isn't the wall. It's the slab. The hit goes down, travels through the concrete, and comes up through her chair.",
+  "wav": "lineas/s05_l03.wav",
+  "dur": 7.585,
+  "oido": "You offered a That isn't the wall. It's the slab. The hit goes down. travels through the concrete and comes up through her chair.",
+  "sim": 0.91
+ },
+ {
+  "sec": 5,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "And your lease has one sentence about noise. Fix it, or leave.",
+  "wav": "lineas/s05_l04.wav",
+  "dur": 3.905,
+  "oido": "And your lease has one sentence about noise. six Relief.",
+  "sim": 0.88
+ },
+ {
+  "sec": 5,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Drop tiles, two and a half inches thick: six thousand sixty-eight. The layer underneath, and the crew: three thousand. Nine thousand sixty-eight dollars.",
+  "wav": "lineas/s05_l05.wav",
+  "dur": 8.704,
+  "oido": "Drop tiles two and a half inches thick, six thousand sixty eight dollars. the layer underneath and the crew three thousand nine thousand sixty-eight dollars",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You just bought a floor for your floor.",
+  "wav": "lineas/s05_l06.wav",
+  "dur": 1.445,
+  "oido": "You just bought a floor four your floor.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Then comes the test. One lifter, four hundred pounds, and Doctor Brandt in her own chair.",
+  "wav": "lineas/s05_l07.wav",
+  "dur": 4.288,
+  "oido": "Then comes the test. One lifter four hundred pounds and Dr. Brant in her own chair.",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 8,
+  "quien": "DR. BRANDT",
+  "texto": "I didn't feel a thing. I say that all day. It's the first time it's been true.",
+  "wav": "lineas/s05_l08.wav",
+  "dur": 4.93,
+  "oido": "I didn't feel a thing. I say that all day. It's the first time it's been true.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "September: minus ten thousand five hundred sixteen. You have six thousand one hundred ninety-one left.",
+  "wav": "lineas/s05_l09.wav",
+  "dur": 5.414,
+  "oido": "September minus ten thousand five hundred sixteen You have six thousand one hundred ninety one left.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "October loses eleven hundred. November loses twelve. You start turning off lights when nobody's in the room. Which is often.",
+  "wav": "lineas/s05_l10.wav",
+  "dur": 6.656,
+  "oido": "October loses eleven hundred November loses twelfth You start turning off lights when nobody's in the room. which is often",
+  "sim": 0.98
+ },
+ {
+  "sec": 6,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "December. It's dark at four thirty, and the clock is back to being the loudest thing in the room.",
+  "wav": "lineas/s06_l00.wav",
+  "dur": 4.402,
+  "oido": "December It's dark at four thirty and the clock is back to being the loudest thing in the room.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "So you print the report you've been avoiding. Everyone who hasn't scanned in for thirty days.",
+  "wav": "lineas/s06_l01.wav",
+  "dur": 4.28,
+  "oido": "So you print the report you've been avoiding. everyone who hasn't scanned in for thirty days.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "In this story, that's a hundred thirty-nine people, out of two hundred forty-seven. Fifty-six percent.",
+  "wav": "lineas/s06_l02.wav",
+  "dur": 5.83,
+  "oido": "In this story, that's one hundred thirty-nine people. out of two hundred forty seven fifty-six percent",
+  "sim": 0.98
+ },
+ {
+  "sec": 6,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "And they're your best customers. They don't sweat. They don't break anything. They have never once complained about the music.",
+  "wav": "lineas/s06_l03.wav",
+  "dur": 5.848,
+  "oido": "and are your best customers. they don't sweat. They don't break anything. They have never once complained about the music.",
+  "sim": 0.98
+ },
+ {
+  "sec": 6,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "At the top of the list: member zero zero one. Last visit, May. Eight payments, two visits.",
+  "wav": "lineas/s06_l04.wav",
+  "dur": 6.821,
+  "oido": "At the top of the list: member zero zero one. Last visit, May. Eight payments, two visits.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "A hundred ninety-six dollars a workout. You know the type. That was you, in February.",
+  "wav": "lineas/s06_l05.wav",
+  "dur": 5.254,
+  "oido": "one hundred ninety-six dollars a workout. You know the type. zero zero zero zero in February",
+  "sim": 0.81
+ },
+ {
+  "sec": 6,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You break rule number one. You call him.",
+  "wav": "lineas/s06_l06.wav",
+  "dur": 2.253,
+  "oido": "You break rule number one. You call him.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 7,
+  "quien": "HAL",
+  "texto": "I got my knee done in June. I kept paying. Figured if I quit, you'd close, and then I'd have no excuse.",
+  "wav": "lineas/s06_l07.wav",
+  "dur": 6.71,
+  "oido": "I got my knee done in June. I kept paying. Figured if I quit, you'd close, and then I'd have no excuse.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "You offer to refund every dollar. He sounds insulted.",
+  "wav": "lineas/s06_l08.wav",
+  "dur": 2.848,
+  "oido": "You offered a refund every dollar. He sounds insulted.",
+  "sim": 0.95
+ },
+ {
+  "sec": 6,
+  "n": 9,
+  "quien": "HAL",
+  "texto": "Leave it. January. You'll see me in January.",
+  "wav": "lineas/s06_l09.wav",
+  "dur": 3.55,
+  "oido": "Leave it. January. You'll see me in January.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "Everybody says January. So you spend eight hundred dollars you don't really have on a banner that says it too.",
+  "wav": "lineas/s06_l10.wav",
+  "dur": 5.121,
+  "oido": "everybody says January. So you spent eight hundred dollars you don't really have on a banner that says it too.",
+  "sim": 0.99
+ },
+ {
+  "sec": 6,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "December: minus two thousand three hundred ninety-one. You have one thousand four hundred seventeen dollars. Tomorrow's rent is five thousand eight hundred five.",
+  "wav": "lineas/s06_l11.wav",
+  "dur": 8.798,
+  "oido": "December minus two thousand three hundred ninety one You have one thousand four hundred seventeen dollars. tomorrow's rent is five thousand eight hundred five",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "January first. Five a.m. Eight degrees. There's a line around the building.",
+  "wav": "lineas/s07_l00.wav",
+  "dur": 6.496,
+  "oido": "January first zero zero colon zero five a m eight degrees There's a line around the building.",
+  "sim": 0.86
+ },
+ {
+  "sec": 7,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Surveys say January brings ten to twelve percent of a gym's sign-ups, more than any other month. In this story, yours brings eighteen. Ninety-six people.",
+  "wav": "lineas/s07_l01.wav",
+  "dur": 10.218,
+  "oido": "surveys say January brings ten to twelve percent of a gym's sign-ups more than any other month In this story, yours brings eighteen. ninety six people",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "You sell them a full year for the price of ten months. Four hundred ninety, up front. Wisconsin makes you file a financial guarantee before you take that much in advance. So you file it.",
+  "wav": "lineas/s07_l02.wav",
+  "dur": 10.455,
+  "oido": "you sell them a full year for the price of ten months four hundred ninety up front Wisconsin makes you file a financial guarantee before you take that much in advance So you file.",
+  "sim": 0.99
+ },
+ {
+  "sec": 7,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Thirty-six people say yes. One of them is Doctor Brandt. She deadlifts now.",
+  "wav": "lineas/s07_l03.wav",
+  "dur": 4.683,
+  "oido": "zero zero zero zero thirty six people to yes One of them is Doctor Brown. She deadlifts now.",
+  "sim": 0.81
+ },
+ {
+  "sec": 7,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Seventeen thousand six hundred forty dollars. The rent gets paid. Even your mother's card goes through.",
+  "wav": "lineas/s07_l04.wav",
+  "dur": 6.348,
+  "oido": "seventeen thousand six hundred forty dollars The Rangits paid even your mother's card goes through",
+  "sim": 0.97
+ },
+ {
+  "sec": 7,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "And then, the next day, they all come back.",
+  "wav": "lineas/s07_l05.wav",
+  "dur": 3.448,
+  "oido": "and then the next day They all come back.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Five thirty p.m. Forty-four people. Six treadmills. That's hidden cost number three: the members who show up.",
+  "wav": "lineas/s07_l06.wav",
+  "dur": 7.652,
+  "oido": "five thirty p m forty-four people six treadmill That's hidden cause number three. the members who show up.",
+  "sim": 0.97
+ },
+ {
+  "sec": 7,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Treadmill number four dies first.",
+  "wav": "lineas/s07_l07.wav",
+  "dur": 1.792,
+  "oido": "Treadmill number four dies first.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Belts, a motor, cables: three thousand four hundred eighty in two months. An extra person every evening: three thousand three hundred fifty.",
+  "wav": "lineas/s07_l08.wav",
+  "dur": 9.098,
+  "oido": "belts motor cable three thousand four hundred eighty and two months an extra person every evening three thousand three hundred fifty",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "Your lifters take one look at the crowd and quit. The ones you bought a floor for.",
+  "wav": "lineas/s07_l09.wav",
+  "dur": 4.679,
+  "oido": "Your lifters take one look at the crowd and quit. the ones you bought a floor for",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "And on a Thursday, at five forty, Hal walks in. With a cane, and brand-new sneakers.",
+  "wav": "lineas/s07_l10.wav",
+  "dur": 6.299,
+  "oido": "And on a Thursday at five forty How walks in? the king and brand new sneakers.",
+  "sim": 0.89
+ },
+ {
+  "sec": 7,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "He waits twenty-five minutes for a bike. He looks at the clock. He zips up his coat.",
+  "wav": "lineas/s07_l11.wav",
+  "dur": 5.096,
+  "oido": "He waits twenty five minutes for a bike. He looks at the clock. He's up. Zap is cold.",
+  "sim": 0.92
+ },
+ {
+  "sec": 7,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "You're across the room holding a broken cable. All you see is the door closing.",
+  "wav": "lineas/s07_l12.wav",
+  "dur": 3.241,
+  "oido": "You're across the room holding a broken cable. All you see is the door closing.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "January: plus sixteen thousand three hundred fifty-eight. Your first good month.",
+  "wav": "lineas/s07_l13.wav",
+  "dur": 5.312,
+  "oido": "January plus sixteen thousand three hundred fifty-eight your first good month",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "Now take out the prepaid money, and the busiest month of your life loses seven hundred seventy dollars. That cash is a year of workouts you haven't delivered yet.",
+  "wav": "lineas/s07_l14.wav",
+  "dur": 8.98,
+  "oido": "Now take out the prepaid money. in the busiest month of your life loses seven hundred seventy dollars at cash is a year of workouts you haven't delivered yet.",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "January was supposed to pay for the whole year. It paid fifty-seven cents of every dollar you'd lost.",
+  "wav": "lineas/s07_l15.wav",
+  "dur": 5.838,
+  "oido": "January you're supposed to pay for the whole year. It paid fifty-seven cents. every dollar you lost",
+  "sim": 0.94
+ },
+ {
+  "sec": 8,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "February: minus eleven sixty-six. The line is gone. The clock is back.",
+  "wav": "lineas/s08_l00.wav",
+  "dur": 5.367,
+  "oido": "February minus eleven sixty six The line is gone. The clock is back.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "So in March, you do the thing you're never supposed to do. You print the list, and you start dialing.",
+  "wav": "lineas/s08_l01.wav",
+  "dur": 5.227,
+  "oido": "So in March, you do the thing you're never supposed to do. zero zero colon zero zero you print the list and you start dialing",
+  "sim": 0.88
+ },
+ {
+  "sec": 8,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "You offer them ten in the morning. The slow hour. Six empty treadmills, no music, nobody watching.",
+  "wav": "lineas/s08_l02.wav",
+  "dur": 6.015,
+  "oido": "You offer them ten in the morning. the slow hour six empty treadmills No music, no de-watching.",
+  "sim": 0.97
+ },
+ {
+  "sec": 8,
+  "n": 3,
+  "quien": "TESS",
+  "texto": "You're calling people to remind them to quit.",
+  "wav": "lineas/s08_l03.wav",
+  "dur": 3.205,
+  "oido": "You're calling people to remind them to quit",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Tess isn't wrong. Sixty calls. Fourteen don't pick up. Twenty quit on the spot. That's nine hundred eighty dollars a month, gone, because you were polite.",
+  "wav": "lineas/s08_l04.wav",
+  "dur": 11.098,
+  "oido": "That isn't wrong. sixty calls fourteen, don't pick up. twenty quit on the spot That's nine hundred eighty dollars a month gone. Because you were polite.",
+  "sim": 0.98
+ },
+ {
+  "sec": 8,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "And twenty-six come back. Tuesday, ten a.m., the first one through the door has a cane. He's four minutes early.",
+  "wav": "lineas/s08_l05.wav",
+  "dur": 6.344,
+  "oido": "and twenty-six comeback Tuesday ten a. m., the first one through the door has a cane. four minutes early",
+  "sim": 0.97
+ },
+ {
+  "sec": 8,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "March makes two thousand one hundred sixty-five. April, eleven ninety-nine. No banner, no prepaid trick. Just two normal months that work.",
+  "wav": "lineas/s08_l06.wav",
+  "dur": 8.954,
+  "oido": "March makes two thousand one hundred sixty-five. April eleventh nineteen ninety nine No banner, no prepaid trick just two normal months",
+  "sim": 0.92
+ },
+ {
+  "sec": 8,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Then a woman walks in and starts counting heads. Diane owns eleven gyms.",
+  "wav": "lineas/s08_l07.wav",
+  "dur": 4.083,
+  "oido": "Then a woman walks in and starts counting heads. Diane owns eleven gyms.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 8,
+  "quien": "DIANE",
+  "texto": "I don't buy treadmills. I buy members. Three hundred dollars for each one, counted on closing day.",
+  "wav": "lineas/s08_l08.wav",
+  "dur": 7.357,
+  "oido": "I don't buy treadmills. I buy members. three hundred dollars for each one, counted on closing day.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "You have three hundred sixteen. That's ninety-four thousand eight hundred, and she takes over the lease and the equipment loan.",
+  "wav": "lineas/s08_l09.wav",
+  "dur": 5.785,
+  "oido": "You have three hundred sixteen. that ninety four thousand eight hundred and she takes over the lease and the equipment loan.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "With what's in your account, you'd walk away with a hundred fourteen thousand seven hundred seventy-three. Fourteen thousand seven hundred seventy-three more than you started with.",
+  "wav": "lineas/s08_l10.wav",
+  "dur": 8.731,
+  "oido": "With what's in your account, you'd walk away with one hundred fourteen thousand seven hundred seventy three fourteen thousand seven hundred seventy three more than you started with",
+  "sim": 0.99
+ },
+ {
+  "sec": 8,
+  "n": 11,
+  "quien": "DIANE",
+  "texto": "One condition. No more phone calls until we close.",
+  "wav": "lineas/s08_l11.wav",
+  "dur": 3.722,
+  "oido": "one condition no more phone calls until we close",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 12,
+  "quien": "DIANE",
+  "texto": "I know that clock. He used to call his members, too.",
+  "wav": "lineas/s08_l12.wav",
+  "dur": 2.989,
+  "oido": "I know that clock. He used to call his members too.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "There are a hundred forty-eight sleepers you haven't called. If one in three quits, like last time, her offer drops to eighty thousand one hundred.",
+  "wav": "lineas/s08_l13.wav",
+  "dur": 6.665,
+  "oido": "There are one hundred forty eight sleepers you haven't called. If one in three quits like last time, for alpha drops to eighty thousand one hundred",
+  "sim": 0.94
+ },
+ {
+  "sec": 8,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "You'd leave with a hundred thousand and seventy-three dollars. One year of your life, for seventy-three bucks.",
+  "wav": "lineas/s08_l14.wav",
+  "dur": 5.033,
+  "oido": "You leave with one hundred thousand and seventy-three dollars. one year of your life for seventy-three bucks",
+  "sim": 0.98
+ },
+ {
+  "sec": 8,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "You ask her for one night.",
+  "wav": "lineas/s08_l15.wav",
+  "dur": 1.012,
+  "oido": "You ask her for one night.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "That night, you add it all up. A hundred sixty-eight thousand eight hundred ninety-four dollars came in. Rent alone took sixty-nine thousand six hundred sixty.",
+  "wav": "lineas/s09_l00.wav",
+  "dur": 8.869,
+  "oido": "That night you add it all up one hundred sixty eight thousand eight hundred ninety four dollars came in rent alone took sixty-nine thousand six hundred sixty.",
+  "sim": 0.99
+ },
+ {
+  "sec": 9,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Year one: minus ten thousand two hundred twelve dollars.",
+  "wav": "lineas/s09_l01.wav",
+  "dur": 3.206,
+  "oido": "year one minus ten thousand two hundred twelve dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Five hundred twenty people signed up. Three hundred sixteen are still here. The average club keeps about two out of three in a year. You're close.",
+  "wav": "lineas/s09_l02.wav",
+  "dur": 7.671,
+  "oido": "five hundred twenty people signed up three hundred sixteen are still here. The average club keeps about two out of three in a year. You're close.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You worked two thousand eight hundred sixty hours. That's minus three fifty-seven an hour. Tess makes seventeen ninety-five.",
+  "wav": "lineas/s09_l03.wav",
+  "dur": 7.203,
+  "oido": "You worked two thousand eight hundred sixty hours That's minus three fifty seven an hour. test makes seventeen ninety-five",
+  "sim": 0.99
+ },
+ {
+  "sec": 9,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Hal paid five hundred eighty-eight dollars this year, mostly to not be here. You paid ten thousand to never leave.",
+  "wav": "lineas/s09_l04.wav",
+  "dur": 5.821,
+  "oido": "How paid five hundred eighty-eight dollars this year, mostly to not be here. you pay ten thousand to never leave",
+  "sim": 0.97
+ },
+ {
+  "sec": 10,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Ten a.m. The slow hour. Hal is on number four, doing one and a half miles an hour, like he's got passengers.",
+  "wav": "lineas/s10_l00.wav",
+  "dur": 6.968,
+  "oido": "ten am this little hour house on number four doing one and a half miles an hour like he's got passengers.",
+  "sim": 0.91
+ },
+ {
+  "sec": 10,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "On the desk: a contract, a pen, a phone, and a hundred forty-eight names.",
+  "wav": "lineas/s10_l01.wav",
+  "dur": 5.385,
+  "oido": "on the desk A contract, a pen, phone and one hundred forty-eight names",
+  "sim": 0.96
+ },
+ {
+  "sec": 10,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "I'm not going to tell you which one you pick up.",
+  "wav": "lineas/s10_l02.wav",
+  "dur": 1.794,
+  "oido": "I'm not going to tell you which one you pick up.",
+  "sim": 1.0
+ },
+ {
+  "sec": 10,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You tell me. One: you sell, and you let them sleep. Two: you keep the gym, and you keep calling. Put your number in the comments.",
+  "wav": "lineas/s10_l03.wav",
+  "dur": 7.907,
+  "oido": "you tell me one you sell, and you let them sleep. zero zero zero two You keep the gym and you keep calling put your number in the comments",
+  "sim": 0.94
+ },
+ {
+  "sec": 10,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Oh, and your mother canceled. She used the form. She took a mint.",
+  "wav": "lineas/s10_l04.wav",
+  "dur": 3.932,
+  "oido": "Oh and your mother canceled She used the form She took a minute. zero",
+  "sim": 0.95
+ },
+ {
+  "sec": 10,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Next time, you open a coffee shop, where everybody shows up, nobody leaves, and one small latte rents a table for four hours.",
+  "wav": "lineas/s10_l05.wav",
+  "dur": 7.335,
+  "oido": "next time, you open a coffee shop. where everybody shows up. nobody leaves, and one small latte rents a table for four hours.",
+  "sim": 1.0
+ }
+]
