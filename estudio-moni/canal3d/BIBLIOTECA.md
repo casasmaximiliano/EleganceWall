@@ -148,27 +148,27 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 
 ## Sets y equipos: lavandería
 
-- `LAV` · lib/sets_lavanderia.js:62 · colores del local (marca "WASH & GO": azul + amarillo)
-- `cargarFuentes` · lib/sets_lavanderia.js:67
-- `texCartel` · lib/sets_lavanderia.js:71 · lineas: ['WASH & GO', {t: 'LAUNDROMAT', px: 60, col: '#fff'}]. o: {w, h, fondo, col, borde: [color, ancho], radio, espejo, sombra, rot} · opciones: borde, dy, espejo, fondo, h, margen, radio, rot, w
-- `lectorApp` · lib/sets_lavanderia.js:95 · lector de pago por app (genérico, sin marca): cajita negra con LED azul y ícono de teléfono. Se apoya con la espalda en z=0
-- `lavarropasFrontal` · lib/sets_lavanderia.js:101 · lavarropas frontal comercial. Origen = piso bajo el cuerpo, puerta hacia +z. o: {n, rota, app, abierta (0..1), panel, cuerpo} · opciones: app, cuerpo, n, panel, precio, rota
-- `secarropasDoble` · lib/sets_lavanderia.js:129 · dos secarropas apilados (abajo/arriba) con panel al medio. Origen = piso. o: {app, cuerpo, panel} · opciones: app, cuerpo, panel
-- `maquinaCambio` · lib/sets_lavanderia.js:147 · máquina de cambio (billetes → monedas). o.forzada: frente arrancado, rayones, interior vacío · opciones: forzada
-- `mesaDoblar` · lib/sets_lavanderia.js:174 · mesa de doblar (laminado) con estante abajo y ropa doblada. o: {w, d, h, ropa: true} · opciones: color, d, h, ropa, seed, w
-- `canasto` · lib/sets_lavanderia.js:184 · canasto plástico con ropa. o: {color, lleno: true} · opciones: color, lleno, seed
-- `carroRopa` · lib/sets_lavanderia.js:191 · carro de lavandería con barra para perchas. o: {lleno: true, perchas: true} · opciones: color, lleno, perchas, seed
-- `bolsaWDF` · lib/sets_lavanderia.js:199 · bolsa de wash-dry-fold (bolsa grande cerrada con etiqueta de nombre). y = base · opciones: color, nombre, tam
-- `mostradorWDF` · lib/sets_lavanderia.js:204 · mostrador de wash-dry-fold con balanza y tablet; frente hacia +z · opciones: w
-- `calentador` · lib/sets_lavanderia.js:220 · calentador de agua comercial (tanque alto con caño de humos y válvulas). Origen = piso · opciones: color, h, techo
-- `trapeador` · lib/sets_lavanderia.js:230
-- `baldeTrapeador` · lib/sets_lavanderia.js:232
-- `llaveInglesa` · lib/sets_lavanderia.js:234 · opciones: tam
-- `llaveroGigante` · lib/sets_lavanderia.js:238 · llavero gigante (TÚ con las llaves del local): aro + 7 llaves de colores · opciones: tam
-- `linterna` · lib/sets_lavanderia.js:243 · opciones: int, luz
-- `cartelPisoMojado` · lib/sets_lavanderia.js:247 · cartel amarillo de piso mojado (caballete)
-- `setLaundromat` · lib/sets_lavanderia.js:258 · INTERIOR · opciones: hora, noche, techo
-- `fachadaLaundromat` · lib/sets_lavanderia.js:443 · FACHADA (strip mall) · opciones: hora, invierno
+- `LAV` · lib/sets_lavanderia.js:63 · colores del local (marca "WASH & GO": azul + amarillo)
+- `cargarFuentes` · lib/sets_lavanderia.js:68
+- `texCartel` · lib/sets_lavanderia.js:72 · lineas: ['WASH & GO', {t: 'LAUNDROMAT', px: 60, col: '#fff'}]. o: {w, h, fondo, col, borde: [color, ancho], radio, espejo, sombra, rot} · opciones: borde, dy, espejo, fondo, h, margen, radio, rot, w
+- `lectorApp` · lib/sets_lavanderia.js:96 · lector de pago por app (genérico, sin marca): cajita negra con LED azul y ícono de teléfono. Se apoya con la espalda en z=0
+- `lavarropasFrontal` · lib/sets_lavanderia.js:102 · lavarropas frontal comercial. Origen = piso bajo el cuerpo, puerta hacia +z. o: {n, rota, app, abierta (0..1), panel, cuerpo} · opciones: app, cuerpo, n, panel, precio, rota
+- `secarropasDoble` · lib/sets_lavanderia.js:130 · dos secarropas apilados (abajo/arriba) con panel al medio. Origen = piso. o: {app, cuerpo, panel} · opciones: app, cuerpo, panel
+- `maquinaCambio` · lib/sets_lavanderia.js:148 · máquina de cambio (billetes → monedas). o.forzada: frente arrancado, rayones, interior vacío · opciones: forzada
+- `mesaDoblar` · lib/sets_lavanderia.js:175 · mesa de doblar (laminado) con estante abajo y ropa doblada. o: {w, d, h, ropa: true} · opciones: color, d, h, ropa, seed, w
+- `canasto` · lib/sets_lavanderia.js:185 · canasto plástico con ropa. o: {color, lleno: true} · opciones: color, lleno, seed
+- `carroRopa` · lib/sets_lavanderia.js:192 · carro de lavandería con barra para perchas. o: {lleno: true, perchas: true} · opciones: color, lleno, perchas, seed
+- `bolsaWDF` · lib/sets_lavanderia.js:200 · bolsa de wash-dry-fold (bolsa grande cerrada con etiqueta de nombre). y = base · opciones: color, nombre, tam
+- `mostradorWDF` · lib/sets_lavanderia.js:205 · mostrador de wash-dry-fold con balanza y tablet; frente hacia +z · opciones: w
+- `calentador` · lib/sets_lavanderia.js:221 · calentador de agua comercial (tanque alto con caño de humos y válvulas). Origen = piso · opciones: color, h, techo
+- `trapeador` · lib/sets_lavanderia.js:231
+- `baldeTrapeador` · lib/sets_lavanderia.js:233
+- `llaveInglesa` · lib/sets_lavanderia.js:235 · opciones: tam
+- `llaveroGigante` · lib/sets_lavanderia.js:239 · llavero gigante (TÚ con las llaves del local): aro + 7 llaves de colores · opciones: tam
+- `linterna` · lib/sets_lavanderia.js:244 · opciones: int, luz
+- `cartelPisoMojado` · lib/sets_lavanderia.js:248 · cartel amarillo de piso mojado (caballete)
+- `setLaundromat` · lib/sets_lavanderia.js:259 · INTERIOR · opciones: hora, noche, techo
+- `fachadaLaundromat` · lib/sets_lavanderia.js:444 · FACHADA (strip mall) · opciones: hora, invierno
 
 ## Sets y equipos: servicios
 
@@ -179,17 +179,17 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `bidones` · lib/sets_servicios.js:26 · opciones: colores
 - `setLavadero` · lib/sets_servicios.js:30 · LAVADERO (box de lavado)
 - `sillaBarbero` · lib/sets_servicios.js:73 · piezas de barbería · opciones: color
-- `espejo` · lib/sets_servicios.js:76 · opciones: h, marco, w
-- `posteBarbero` · lib/sets_servicios.js:80 · poste de barbero con espiral que gira (y = centro)
-- `carrito` · lib/sets_servicios.js:84
-- `setBarberia` · lib/sets_servicios.js:89 · BARBERÍA
-- `mancuerna` · lib/sets_servicios.js:118 · piezas de gimnasio · opciones: color
-- `rackMancuernas` · lib/sets_servicios.js:120 · opciones: w
-- `cinta` · lib/sets_servicios.js:122 · opciones: color
-- `bancoPesas` · lib/sets_servicios.js:127 · opciones: color, discos
-- `bolsaBoxeo` · lib/sets_servicios.js:131 · opciones: color, h
-- `colchonetas` · lib/sets_servicios.js:134 · opciones: colores
-- `setGimnasio` · lib/sets_servicios.js:137 · GIMNASIO
+- `espejo` · lib/sets_servicios.js:76 · opciones: claro, h, marco, w
+- `posteBarbero` · lib/sets_servicios.js:84 · poste de barbero con espiral que gira (y = centro)
+- `carrito` · lib/sets_servicios.js:88
+- `setBarberia` · lib/sets_servicios.js:93 · BARBERÍA
+- `mancuerna` · lib/sets_servicios.js:122 · piezas de gimnasio · opciones: color
+- `rackMancuernas` · lib/sets_servicios.js:124 · opciones: w
+- `cinta` · lib/sets_servicios.js:126 · opciones: color
+- `bancoPesas` · lib/sets_servicios.js:131 · opciones: color, discos
+- `bolsaBoxeo` · lib/sets_servicios.js:135 · opciones: color, h
+- `colchonetas` · lib/sets_servicios.js:138 · opciones: colores
+- `setGimnasio` · lib/sets_servicios.js:141 · GIMNASIO
 
 ## Personajes
 
@@ -315,10 +315,31 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `plaza` · escenas/ep02_n3.js:90
 - `festival` · escenas/ep02_n3.js:110 · festival: la plaza + escenario, más camiones, carpa del organizador, banderines y multitud
 - `commissary` · escenas/ep02_n3.js:148 · commissary nocturno: galpón con luces de sodio, piletas de acero, tanques, manguera
+- `va` · escenas/ep03_n1.js:19 · arranca y frena suave pero nunca queda quieta
+- `gira` · escenas/ep03_n1.js:21
+- `hojaTexto` · escenas/ep03_n1.js:29 · papel con título, renglones [texto, monto, color] y total. w × h en metros
+- `hoja` · escenas/ep03_n1.js:37 · papel apoyado sobre la mesa (grosor real: no parpadea)
+- `mesaEst` · escenas/ep03_n1.js:38
+- `etiqueta` · escenas/ep03_n1.js:39
+- `pila` · escenas/ep03_n1.js:42
+- `maquetaLocal` · escenas/ep03_n1.js:44 · el local en miniatura (sirve para precio, compra y alquiler). s = escala
+- `viaje` · escenas/ep03_n2.js:17 · cámara: de A a B (posición y mira) a lo largo de p.dur; f(t, u) = animación extra de la toma
+- `placa` · escenas/ep03_n2.js:24 · placa con texto (tablero + panel separado). L = líneas de texCartel
+- `marcador` · escenas/ep03_n2.js:28 · texto que cambia cuadro a cuadro (contador): devuelve poner(txt, col)
+- `diorama` · escenas/ep03_n2.js:35 · diorama: pedestal ancho sobre fondo liso
+- `estudio` · escenas/ep03_n2.js:39 · mesa de estudio para insertos (tapa en y = .75)
+- `PIJAMA` · escenas/ep03_n2.js:43 · elenco propio de estas secciones ---------- TÚ en pijama (la noche del robo): lila con lunares + antifaz en la frente
+- `LADRON` · escenas/ep03_n2.js:47 · LADRÓN: buzo negro con la capucha puesta y pañuelo en la cara
+- `conCanasto` · escenas/ep03_n2.js:53 · canasto en brazos (sigue al torso)
+- `outOfOrder` · escenas/ep03_n2.js:56 · cartel OUT OF ORDER colgado sobre una máquina sana (para que aparezca en cámara)
+- `telBanco` · escenas/ep03_n2.js:58 · teléfono grande con la app del banco: poner(saldo)
+- `libroFrank` · escenas/ep03_n2.js:65 · libro de cuentas de Frank: tapa verde y dos páginas; devuelve la hoja derecha (Group) para escribirle
+- `acostar` · escenas/ep03_n3.js:25 · acuesta un personaje boca arriba con la cabeza hacia +x
+- `estudio` · escenas/ep03_n3.js:27 · fondo de estudio: piso y pared de un color
 
 ## Tomas ep01
 
-- `n1_cocina_noche` · escenas/ep01_n1.js:163 · 1 · THE PREMISE martes de noche en marzo: cocina, laptop, lámpara. Dolly-in lento desde la puerta · usada en ep01, ep02
+- `n1_cocina_noche` · escenas/ep01_n1.js:163 · 1 · THE PREMISE martes de noche en marzo: cocina, laptop, lámpara. Dolly-in lento desde la puerta · usada en ep01, ep02, ep03
 - `n1_laptop` · escenas/ep01_n1.js:166 · inserto: la planilla en la laptop por encima del hombro · usada en ep01
 - `n1_alcancia` · escenas/ep01_n1.js:169 · la alcancía y los ahorros sobre la mesa; TÚ desenfocada atrás · usada en ep01
 - `n1_tu_sonrie` · escenas/ep01_n1.js:173 · primer plano: TÚ sonriendo, la cámara deriva · usada en ep01, ep02
@@ -509,6 +530,96 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `e2c_mapa` · escenas/ep02_n3.js:390 · mapa: el camión va y viene entre dos pines (el parque y el commissary). p.vista: 'arriba' | 'bajo' · p: vista · usada en ep02
 - `e2c_abril` · escenas/ep02_n3.js:411 · 10 · CLOSE ===== abril otra vez. p.vista: 'ventana' (la persiana de la ventanilla sube y aparecés vos) | 'fila' (la fila vuelve) | 'alta' (grúa) | 'fr · p: vista · usada en ep02
 - `e2c_teaser` · escenas/ep02_n3.js:422 · avance EP03: el food truck estacionado en la calle; grúa hacia arriba y paneo a un lavadero (laundromat) cruzando la calle. p.vista: 'grua' | 'vidrier · p: vista · usada en ep02
+
+## Tomas ep03
+
+- `n1_cocina_noche` · escenas/ep03_n1.js:66 · la cocina de noche del EP01 (misma toma y cámara) con la cara dibujada y menos luz de la laptop; solo cambia en el EP03 · p: v · usada en ep01, ep02, ep03
+- `e3a_tubos` · escenas/ep03_n1.js:69 · 0 · COLD OPEN negro → los tubos fluorescentes se encienden de a uno sobre treinta tambores quietos, órbita. p.v: 'ancho' | 'bajo' (al ras de los tambo · p: v · usada en ep03
+- `e3a_local` · escenas/ep03_n1.js:76 · recorridas del interior sin personajes. p.v: ola (los tambores arrancan en ola) | tambor (primer plano con ropa de colores) | precio (display $3.50) | · p: v · usada en ep03
+- `e3a_fachada` · escenas/ep03_n1.js:89 · exterior en el strip mall. p.v: llega | cartel | grua | orbita | noche | persiana (TÚ la sube a las 6 a.m.) | alquiler (el frente en diagonal) · p: anim, expr, lado, v · usada en ep03
+- `e3a_tu_cu` · escenas/ep03_n1.js:103 · primer plano de TÚ en el local. p.expr (feliz|canchera|shock|preocupada|cansada|wow), p.v: 'llaves' (llavero gigante) | 'cafe' | 'papel', p.anim, p.la · p: anim, expr, hora, lado, v · usada en ep03
+- `e3a_teaser` · escenas/ep03_n1.js:110 · avance de los tres costos ocultos. p.v: llave (llave inglesa sobre un lavarropas roto) | forzada (la máquina de cambio arrancada) | reloj (las 11 de l · p: expr, v · usada en ep03
+- `e3a_cocina` · escenas/ep03_n1.js:119 · 1 · THE PREMISE cocina de tu departamento, domingo a la noche. p.v: laptop (el aviso, por encima del hombro) | semi (zoom a SEMI-ABSENTEE) | cara (TÚ  · p: expr, v · usada en ep03
+- `e3a_nada` · escenas/ep03_n1.js:137 · mesa de estudio con lo que NO tenés. p.v: comida (manzanas y torta con una cruz) | camisa (camisa limpia doblada, gira y brilla) · p: v · usada en ep03
+- `e3a_maqueta` · escenas/ep03_n1.js:146 · el local en miniatura sobre la mesa. p.v: compra (cae la llave) | precio ($440,000) | veces (tres fajos y medio de ganancia al lado) | alquiler (carte · p: ev, v · usada en ep03
+- `e3a_mapa` · escenas/ep03_n1.js:154 · mapa de Columbus en miniatura: el río, el centro, el campus con su estadio en herradura y el pin del local · p: v · usada en ep03
+- `e3a_celular` · escenas/ep03_n1.js:164 · el celular gigante con videos de "passive income" que pasan en loop (autos caros, billetes, playa). p.v: 'cerca' (más cerca y más rápido) · p: v · usada en ep03
+- `e3a_playa` · escenas/ep03_n1.js:172 · el sueño: TÚ en la playa con anteojos, mirando las cámaras del local en el teléfono. p.v: 'ancho' | 'cerca' · p: v · usada en ep03
+- `e3a_tapados` · escenas/ep03_n1.js:182 · tres bultos tapados con sábanas en el local oscuro, uno por costo oculto; un reflector pasa de uno a otro · p: v · usada en ep03
+- `e3a_frank` · escenas/ep03_n1.js:190 · 2 · LEVEL 1 · THE DEAL FRANK en el local. p.v: cruzado (apoyado en un lavarropas, brazos cruzados) | habla (medio) | dos (le muestra el libro a TÚ) |  · p: v · usada en ep03
+- `e3a_cuartos` · escenas/ep03_n1.js:200 · las monedas de 25 centavos de Frank caen en un balde frente a los lavarropas · p: v · usada en ep03
+- `e3a_papel` · escenas/ep03_n1.js:207 · papeles sobre la mesa. p.v: libros (ventas $291,600 y la otra hoja con «?») | agua (las facturas del agua caen) | lavados (48,600 al año) | aumento (a · p: ev, ok, v · usada en ep03
+- `e3a_enero` · escenas/ep03_n1.js:222 · el aumento del agua: calendario que arranca la hoja de diciembre y queda JAN 1 · p: expr, v · usada en ep03
+- `e3a_tu_facturas` · escenas/ep03_n1.js:227 · TÚ en la mesa de doblar con las facturas y la calculadora. p.expr, p.v: 'ancho' | 'cerca' · p: expr, v · usada en ep03
+- `e3a_banco` · escenas/ep03_n1.js:231 · la oficina del banco: LA OFICIAL con la carpeta SBA. p.v: dos (TÚ y ella) | habla (primer plano) | carpeta (TÚ mira, la carpeta cruza el escritorio) · p: v · usada en ep03
+- `e3a_pilas` · escenas/ep03_n1.js:237 · la plata en pilas a escala. p.v: tuya ($46,500 sola) | banco (la pila de $418,500, nueve veces más alta, crece al lado) | queda (de $124,852 se va la  · p: ev, v · usada en ep03
+- `e3a_cuota` · escenas/ep03_n1.js:245 · la cuota: todos los meses la misma boleta del préstamo cae sobre la mesa ($5,531) · p: v · usada en ep03
+- `e3a_denise` · escenas/ep03_n1.js:250 · 3 · LEVEL 2 · OPENING MONTH DENISE. p.v: cafe (6 a.m., ya adentro con un café) | habla (primer plano) | dobla (en la mesa de doblar) | carro (empuja u · p: v · usada en ep03
+- `e3a_mania` · escenas/ep03_n1.js:260 · las máquinas con maña. p.v: nueve (la #9 se traga una moneda y no arranca) | diecisiete (la #17 gotea y hace un charquito) · p: v · usada en ep03
+- `e3a_sabado` · escenas/ep03_n1.js:266 · el primer sábado en cámara rápida: el reloj corre de 6 a 22, clientes que entran y salen, canastos en fila. p.v: 'ancho' | 'fila' · p: v · usada en ep03
+- `e3a_seis` · escenas/ep03_n1.js:272 · los $6 de cada cliente en monedas de $1 sobre la tapa del lavarropas. p.v: entra (caen seis) | servicios (se van $1.29: agua, cloaca, gas y luz) · p: ev, v · usada en ep03
+- `e3a_mirar` · escenas/ep03_n1.js:278 · TÚ sentada mirando girar los tambores con un café. p.v: 'espalda' (por detrás) | 'frente' (su cara, encantada) · p: v · usada en ep03
+- `e3a_mama` · escenas/ep03_n1.js:282 · una madre con tres chicos y cinco canastos ocupa seis lavarropas; DENISE le acerca un carro. p.v: 'ancho' | 'cerca' (la madre y los chicos) | 'seis' ( · p: v · usada en ep03
+- `e3a_marzo` · escenas/ep03_n1.js:289 · el cierre de marzo: TÚ sobre el mostrador con la bolsa de monedas, billetes y confeti · usada en ep03
+- `e3b_inunda` · escenas/ep03_n2.js:73 · 4 · HIDDEN COST #1: THE MACHINES ============================== la #17 inunda el piso. p.v: 'charco' (el charco crece, puerta abierta) | 'tu' (TÚ lleg · p: v · usada en ep03
+- `e3b_moneda` · escenas/ep03_n2.js:79 · la #9 no acepta más monedas: la moneda entra en la ranura, la escupe y el display pasa a Err · p: v · usada en ep03
+- `e3b_rotas` · escenas/ep03_n2.js:86 · filas de lavarropas rotos. p.v: 'cuatro' (cuatro carteles caen de a uno) | 'siete' (siete rotas y una clienta que se va con su canasto) | 'pasillo' (d · p: v · usada en ep03
+- `e3b_vida` · escenas/ep03_n2.js:93 · la vida útil de un lavarropas comercial: quince años en bloques, los de Frank van por el 14 · p: v · usada en ep03
+- `e3b_tecnico` · escenas/ep03_n2.js:100 · el técnico. p.v: 'piso' (agachado con medio lavarropas desarmado, TÚ con la linterna) | 'visita' (primer plano del técnico con la factura) · p: v · usada en ep03
+- `e3b_visitas` · escenas/ep03_n2.js:111 · cuatro meses de calendario: 21 visitas del técnico (3 + 5 + 7 + 6) que se van marcando con una llave · usada en ep03
+- `e3b_facturas` · escenas/ep03_n2.js:117 · facturas del técnico que caen y se apilan en la mesa de doblar · p: v · usada en ep03
+- `e3b_libro` · escenas/ep03_n2.js:123 · el libro de Frank. p.v: 'tres' (Repairs $3,000) | 'sinfrank' (aparece el renglón que faltaba: FRANK'S LABOR, en blanco) · p: v · usada en ep03
+- `e3b_llamada` · escenas/ep03_n2.js:128 · TÚ llama a Frank desde el cuarto de atrás, preocupada · p: v · usada en ep03
+- `e3b_frank` · escenas/ep03_n2.js:131 · FRANK. p.v: 'habla' (en su casa, en el sillón, con el teléfono) | 'domingo' (recuerdo: solo de noche en el local, arreglando la #17) · p: v · usada en ep03
+- `e3b_competencia` · escenas/ep03_n2.js:140 · los clientes no esperan: cruzan la calle hacia la competencia (TÚ los mira desde la vereda) · p: v · usada en ep03
+- `e3b_recambio` · escenas/ep03_n2.js:149 · el recambio. p.v: 'camion' (las siete rotas se van en el camión) | 'fila' (siete reacondicionadas bajan a su lugar con el precio) | 'total' (TÚ mira l · p: v · usada en ep03
+- `e3b_estudiantes` · escenas/ep03_n2.js:159 · los estudiantes. p.v: 'se_van' (junio: autos cargados, se van del barrio) | 'vuelven' (septiembre: fila con canastos) | 'tambores' (todos los tambores · p: v · usada en ep03
+- `e3b_verano` · escenas/ep03_n2.js:167 · el local vacío en verano: TÚ sola en las sillas de espera, la cámara se aleja · p: a, de, expr, rojo, v · usada en ep03
+- `e3b_banco` · escenas/ep03_n2.js:170 · la app del banco. p.de → p.a (cuenta hacia abajo), p.rojo; p.v: 'tel' (el teléfono en la mesa del local) | 'tu' (cara de TÚ mirando el teléfono, p.exp · p: a, de, expr, fondo, hora, rojo, v · usada en ep03
+- `e3b_perdidos` · escenas/ep03_n2.js:176 · lavados perdidos. p.v: 'canastos' (canastos que se van por la puerta EXIT, contador 3,400) | 'billetes' (fajos con patitas que salen caminando: −$20,4 · p: v · usada en ep03
+- `e3b_robo` · escenas/ep03_n2.js:185 · 5 · HIDDEN COST #2: THE QUARTERS ============================== la noche del robo por la cámara de seguridad (blanco y negro, CAM 2, 3:12 AM): encapuc · p: v · usada en ep03
+- `e3b_alarma` · escenas/ep03_n2.js:192 · 3:12 AM: el teléfono vibra en la mesa de luz con la alarma del local; TÚ duerme al fondo · p: v · usada en ep03
+- `e3b_pijama` · escenas/ep03_n2.js:203 · la noche del robo en pijama. p.v: 'maneja' (TÚ al volante) | 'policia' (vereda, patrullero, el agente toma nota) | 'agente' (primer plano: amable, nie · p: v · usada en ep03
+- `e3b_cambio` · escenas/ep03_n2.js:219 · la máquina de cambio. p.v: 'llena' (corte: la tolva se llena de monedas, medidor hasta $800) | 'cede' (la puerta cede y cae la lluvia de monedas) · p: v · usada en ep03
+- `e3b_manana` · escenas/ep03_n2.js:228 · la mañana después. p.v: 'barre' (DENISE barre los vidrios junto a la puerta) | 'maquina' (la máquina abierta como una lata y TÚ mirando) | 'camaras' ( · p: v · usada en ep03
+- `e3b_colorado` · escenas/ep03_n2.js:240 · caso real de Colorado: lavandería al pie de las montañas, diez meses de calendario que se tachan. p.v: 'mapa' (los meses aparecen) | 'golpe' (más cerc · p: v · usada en ep03
+- `e3b_denise` · escenas/ep03_n2.js:248 · DENISE habla a cámara junto a la máquina forzada, con la escoba · p: cerca, v · usada en ep03
+- `e3b_app` · escenas/ep03_n2.js:251 · lectores de pago por app. p.v: 'instala' (TÚ coloca uno, teléfono en mano) | 'ola' (se prenden uno tras otro en la fila) | 'precio' (lector gigante, $ · p: cerca, v · usada en ep03
+- `e3b_seis` · escenas/ep03_n2.js:267 · seis dólares en monedas de 25¢ (24); la app se lleva unos 30¢ de cada pago · usada en ep03
+- `e3b_comisiones` · escenas/ep03_n2.js:272 · comisiones de la app, septiembre a febrero: seis pilas de monedas (310, 449, 470, 500, 558, 567) · p: v · usada en ep03
+- `e3b_ladrones` · escenas/ep03_n2.js:275 · los dos ladrones. p.v: 'encapuchado' (con la bolsa de monedas, una vez al año) | 'app' (el teléfono con sombrero que saluda, todos los días) · p: v · usada en ep03
+- `e3b_agosto` · escenas/ep03_n2.js:281 · agosto: el local casi vacío a media tarde, TÚ sola con un canasto, cansada · usada en ep03
+- `e3b_ciento_doce` · escenas/ep03_n2.js:284 · 6 · THE MATH ============================== la ganancia de septiembre: $112 en billetes sueltos sobre la mesa enorme · p: v · usada en ep03
+- `e3b_noche` · escenas/ep03_n2.js:287 · de noche, un solo tubo prendido. p.v: 'ancho' (TÚ sentada en la mesa de doblar con la libreta) | 'tu' (primer plano, cansada) | 'libreta' (los siete m · p: v · usada en ep03
+- `e3b_prometido` · escenas/ep03_n2.js:299 · lo que prometía el libro contra lo que hay: torre de fajos de $72,830 y torrecita de $15,735 · p: v · usada en ep03
+- `e3b_cuota` · escenas/ep03_n2.js:304 · la cuota: $5,531 el día 1. p.v: 'calendario' (los meses pasan y cada 1 se sella) | 'secarropas' (los secarropas se frenan y el aviso del banco sigue a · p: v · usada en ep03
+- `e3b_banco_anio` · escenas/ep03_n2.js:309 · lo que se lleva el banco en el año: bloque de $66,372 que se parte en interés ($40,694) y capital ($25,678) · p: v · usada en ep03
+- `e3b_diez_anios` · escenas/ep03_n2.js:313 · diez años de interés: diez torres que crecen año por año (p.v 'torres') y al lado el local de $440,000 para comparar (p.v 'local') · p: v · usada en ep03
+- `e3b_carrera` · escenas/ep03_n2.js:318 · "the machines have to outrun the bank": un lavarropas con patas corre y el banco lo persigue por una cinta de meses · usada en ep03
+- `e3c_noche` · escenas/ep03_n3.js:42 · 7 · HIDDEN COST #3: PASSIVE ===== el local de noche. p.vista: 'vacio' | 'trapea' (TÚ trapeando) | 'cara' | 'echa' (un tipo dormido sobre la mesa de do · p: cerca, ev1, ev2, modo, vista · usada en ep03
+- `e3c_semana` · escenas/ep03_n3.js:60 · la semana del local en cubos: 7 días × 16 horas = 112. Denise 40 (azul), 72 sin cubrir (naranja). p.modo: 'denise' | 'tu48' (solo 48 naranjas, con TÚ) · p: cerca, ev, ev1, ev2, modo, vista · usada en ep03
+- `e3c_poster` · escenas/ep03_n3.js:75 · EVENTO #3: la valla "PASSIVE INCOME" se cae y atrás estás vos con el trapeador. p.vista: 'cae' (en p.ev) | 'piso' (la valla tirada, vos trapeándole en · p: ev, vista · usada en ep03
+- `e3c_domingo` · escenas/ep03_n3.js:92 · domingo a la noche. p.vista: 'piso' (TÚ en el piso con la llave inglesa) | 'celular' (el teléfono en altavoz, FRANK) | 'frank' (Frank en su sillón, se · p: vista · usada en ep03
+- `e3c_denise` · escenas/ep03_n3.js:113 · octubre: DENISE te sienta a hablar. p.vista: 'sienta' (las dos en las sillas, ella con abrigo) | 'habla' (primer plano) | 'habla2' (más cerca, dice qu · p: vista · usada en ep03
+- `e3c_jordan` · escenas/ep03_n3.js:122 · JORDAN, el part-time de noche. p.vista: 'llega' (TÚ y él junto al mostrador) | 'cartel' (sube al cartel WASH · DRY · FOLD $2.00/lb) | 'dobla' (dobla y · p: ev, vista · usada en ep03
+- `e3c_libra` · escenas/ep03_n3.js:130 · una libra de ropa = $2.00. p.vista: 'balanza' (la libra cae en la balanza) | 'corte' (barra de billetes en proporción exacta: en p.ev se separan $0.67 · p: a, de, ev, vista · usada en ep03
+- `e3c_bolsas` · escenas/ep03_n3.js:140 · bolsas de wash-dry-fold con nombre. p.vista: 'estante' (de p.de a p.a bolsas, aparecen de a una) | 'etiquetas' (la cámara recorre los nombres) | 'entr · p: a, de, hora, mes, vista · usada en ep03
+- `e3c_mes` · escenas/ep03_n3.js:149 · el frente del local mes a mes. p.mes: 'oct' (hojas) | 'nov' (lluvia) | 'dic' (noche con nieve y guirnalda) | 'ene' (nieve, vuelven los estudiantes) |  · p: mes, vista · usada en ep03
+- `e3c_dobla` · escenas/ep03_n3.js:159 · once de la noche, TÚ doblando sábanas sola. p.vista: 'ancho' | 'cara' (primer plano) · p: vista · usada en ep03
+- `e3c_equipo` · escenas/ep03_n3.js:166 · el equipo: DENISE, JORDAN y TÚ delante de los lavarropas; la cámara pasa de uno a otro y termina en vos · p: ev · usada en ep03
+- `e3c_duenos` · escenas/ep03_n3.js:171 · más de un tercio de los dueños pasa más de 40 horas por semana en el local: tres dueños en pedestales, el del medio con trapeador y cartel "40+ h" (en · p: ev, vista · usada en ep03
+- `e3c_marcus` · escenas/ep03_n3.js:178 · 8 · THE DECISION ===== MARCUS, el de la oferta. p.vista: 'nieve' (llega con nieve) | 'camina' (recorre la fila) | 'puerta' (abre una puerta y mira) |  · p: expr, partes, solo, total, txt, vista · usada en ep03
+- `e3c_torre` · escenas/ep03_n3.js:195 · torre de billetes proporcional que se reparte desde arriba. p.total ; p.txt (cartel del total) ; p.partes = [{v, txt, monto, col, colTxt, ev}] (la últ · p: expr, lado, pared, partes, solo, total, txt, vista · usada en ep03
+- `e3c_decision` · escenas/ep03_n3.js:206 · la decisión en pantalla partida. A (izq.): vendés, le das las llaves a MARCUS, cartel SOLD y tu plata. B (der.): seguís, doblando ropa a medianoche. p · p: ev, lado, vista · usada en ep03
+- `e3c_alquiler` · escenas/ep03_n3.js:215 · lo que falta pagar. p.vista: 'anios' (nueve bloques de alquiler, YEAR 2 a YEAR 10, caen uno por uno) | 'agua' (canilla y medidor: en p.ev salta el +18 · p: ev, vista · usada en ep03
+- `e3c_crece` · escenas/ep03_n3.js:226 · lo que mejora. p.vista: 'pasillo' (la fila entera girando) | 'estudiantes' (vuelven con sus bolsas) · p: vista · usada en ep03
+- `e3c_clientas` · escenas/ep03_n3.js:231 · las clientas de siempre. p.vista: 'martes' (TÚ entrega la bolsa, calendario TUE) | 'uniformes' (perchero de uniformes, listos antes de las 6) · p: vista · usada en ep03
+- `e3c_no` · escenas/ep03_n3.js:241 · decís que no: primer plano de TÚ negando con la cabeza detrás del mostrador · p: ev, vista · usada en ep03
+- `e3c_cuenta` · escenas/ep03_n3.js:244 · TÚ hace la cuenta en una mesa del local. p.vista: 'mesa' (fajos y calculadora) | 'feb' (en p.ev cae el fajo del mes) · p: ev, vista · usada en ep03
+- `e3c_pyl` · escenas/ep03_n3.js:251 · 9 · YEAR ONE ===== casa de muñecas: el local entero sin techo. p.vista: 'orbita' | 'alta' (la cámara sube) | 'baja' (la cámara entra) · p: evs, vista · usada en ep03
+- `e3c_hora` · escenas/ep03_n3.js:256 · sueldo por hora en monedas (alturas exactas): TÚ $3.63, con capital $14.05, DENISE $16.78. p.evs = [s, s, s] ; p.vista: 'ancho' | 'denise' · p: evs, vista · usada en ep03
+- `e3c_marzo` · escenas/ep03_n3.js:265 · 10 · CLOSE ===== marzo otra vez. p.vista: 'persiana' (6 a.m., TÚ la sube) | 'cafe' (DENISE levanta el café y guiña) | 'nombres' (cada lavarropas con s · p: ev, vista · usada en ep03
+- `e3c_teaser` · escenas/ep03_n3.js:276 · avance EP04: al lado se prende el cartel del gimnasio. p.vista: 'grua' (del lavadero al GYM, el cartel prende en p.ev) | 'cinta' (gimnasio vacío: la c · p: ev, vista · usada en ep03
 
 ## Sonido
 
