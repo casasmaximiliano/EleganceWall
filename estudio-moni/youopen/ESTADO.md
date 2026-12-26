@@ -13,7 +13,8 @@
 
 ## EP03
 - Video final, miniaturas A y B y descripción en `publicar/ep03/`. Aprobado en el segundo control (26/12).
-- Shorts del EP03: en preparación; se publican desde el lun 28/12.
+- Shorts del EP03: 6 programados del lun 28 13:00 al jue 31 13:00 (Metricool 487003789, 487003870, 487003960, 487004048, 487004154, 487004249). La cola ya no trae voz de la línea siguiente.
+- Shorts ep01_s2 (sáb 26 20:00) y ep02_s2 (dom 27 13:00): salen con ~1 s de voz colada al final salvo que Maxi apruebe el reemplazo (`shorts/arreglar_cola.py`).
 - Detalles menores sin tocar: tubos de luz sin techo en la vista general; tabla blanca sobre el pelo de Marcus (8:33).
 
 ## Pendiente de Maxi
