@@ -26,15 +26,15 @@ CORTOS = {
         ("night", ["7️⃣"], "TOTO PIPO", [
             L("PIPO", "¡Toto! ¡Está detrás de ti!"),
             L("TOTO", "¡Se quedó dormido! ¡Arriba, siete!")]),
-        ("night", ["🎆"], "TOTO PIPO ZUMBI LULA:happy", [
+        ("night", ["🎆"], "TOTO PIPO", [
             L("ALL", "¡Siete, seis, cinco, cuatro, tres, dos, uno!"),
             L("ALL", "¡Feliz Año Nuevo!"),
             L("TOTO", "¡Oh, no! ¡Se durmió otra vez!")])],
-        st={0: [*PN, *F("general", 0, 1), *_cast(("TOTO", (0.0, -0.8)), ("PIPO", (2.2, -0.2))), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0), SFX("silbido", 0, at="fin"), CARA("PIPO", "sorpresa", 1), A("PIPO", "senalar", 1, hacia="TOTO")],
-            1: [*PN, *F("general", 0, 1, 2, 3), *_cast(("TOTO", (-0.2, -0.8)), ("PIPO", (2.0, -0.2)), ("ZUMBI", (0.8, 1.0))), G("zapato34", (0.9, -1.5), 0.8, 0, hasta=1), SFX("plop", 0), CARA("PIPO", "risa", 1), A("ZUMBI", "girar", 2), CARA("PIPO", "risa", 3), A("PIPO", "carcajada", 3)],
-            2: [*PN, *F("general", 0, 1), *_cast(("TOTO", (-0.2, -1.2)), ("PIPO", (2.2, -0.6))), G("siete34_z", (-1.3, 0.6), 2.0, 0), A("PIPO", "senalar", 0, hacia="izquierda"), SFX("ronquido", 0), A("TOTO", "girar", 1), CARA("TOTO", "sorpresa", 1), A("TOTO", "saltar_alto", 1, delay=1.0)],
-            3: [*PN, *F("general", 0, 1, 2), *_cast(("TOTO", (-0.9, -0.8)), ("PIPO", (1.1, -0.8)), ("ZUMBI", (2.3, 0.4)), ("LULA", (-2.2, 0.4))), G("siete34", (0.1, 1.6), 2.0, 0, hasta=1), G("siete34_z", (0.1, 1.6), 2.0, 2), SFX("ronquido", 2), *[A(w, "saltitos", 0) for w in ("TOTO", "PIPO", "ZUMBI", "LULA")],
-                dict(mode="fuegos", show="gran", frm=1), *[A(w, "brazos_arriba", 1) for w in ("TOTO", "PIPO")], *[A(w, "saltar_alto", 1) for w in ("ZUMBI", "LULA")], SFX("tada", 1), CARA("TOTO", "sorpresa", 2), A("TOTO", "saltar_alto", 2)]},
+        st={0: [*PN, *F("general", 0, 1, todo=True), *_cast(("TOTO", (0.0, -0.8)), ("PIPO", (1.7, -0.4))), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), SFX("silbido", 0, at="fin"), CARA("PIPO", "sorpresa", 1), CARA("TOTO", "sorpresa", 1)],
+            1: [*PN, *F("general", 0, 1, 2, 3, todo=True), *_cast(("TOTO", (-0.1, -0.6)), ("PIPO", (1.7, -0.3)), ("ZUMBI", (0.9, 1.0))), WALK("ZUMBI", (0.85, 0.9), 2, alto=0.95, libre=True), G("zapato34", (0.75, -2.0), 0.52, 0, hasta=1), SFX("plop", 0), CARA("PIPO", "risa", 1), CARA("PIPO", "risa", 3), A("PIPO", "carcajada", 3), CARA("TOTO", "verguenza", 3)],
+            2: [*PN, *F("general", 0, 1, todo=True), *_cast(("TOTO", (-0.2, -1.0)), ("PIPO", (1.75, -0.6))), G("siete34_z", (0.45, 1.2), 3.1, 0), SFX("ronquido", 0), CARA("TOTO", "sorpresa", 0, 1), A("TOTO", "saltar_alto", 1, delay=0.6)],
+            3: [*PN, *F("general", 0, 1, 2, todo=True), *_cast(("TOTO", (-0.4, -1.0)), ("PIPO", (1.75, -0.7))), G("siete34", (0.6, 1.2), 3.1, 0, hasta=1), G("siete34_z", (0.6, 1.2), 3.1, 2), SFX("ronquido", 2), *[A(w, "saltitos", 0) for w in ("TOTO", "PIPO")],
+                dict(mode="fuegos", show="gran", frm=1), A("PIPO", "brazos_arriba", 1), A("TOTO", "saltar_alto", 1), SFX("tada", 1), CARA("TOTO", "risa", 1, 1), CARA("PIPO", "risa", 1, 1), CARA("TOTO", "sorpresa", 2), CARA("PIPO", "sorpresa", 2)]},
         texto=[(0, "¿Y EL 7?", "oro"), (3, "¡NO!", "rojo"), (5, "¡NO!", "rojo"), (6, "¡AHÍ!", "verde"), (8, "7 6 5 4 3 2 1", "cuenta"), (9, "¡FELIZ 2027!", "oro")]),
 
     102: dict(id="truco_fuegos", titulo="El truco para que no le asusten los fuegos artificiales 🎇", s=[
@@ -161,15 +161,15 @@ CORTOS = {
         ("meadow", ["🍃"], "TOTO PIPO", [L("ALL", "¡Una hoja!"), L("ALL", "¡Se dobla, crac!")]),
         ("meadow", ["👒"], "TOTO PIPO", [L("ALL", "¡Un sombrero!"), L("ALL", "¡Se vuela, fiu!")]),
         ("meadow", ["☁"], "TOTO LULA:happy PIPO", [L("ALL", "¡Una nube!"), L("ALL", "¡Llueve más!")]),
-        ("meadow", ["🌞"], "TOTO PIPO LULA:happy", [L("ALL", "¡Sale el sol, sol, sol!")]),
-        ("meadow", ["🌞"], "TOTO PIPO LULA:happy", [L("ALL", "¡Todo seco, sí, sí, sí!")]),
+        ("meadow", ["🌞"], "TOTO PIPO", [L("ALL", "¡Sale el sol, sol, sol!")]),
+        ("meadow", ["🌞"], "TOTO PIPO", [L("ALL", "¡Todo seco, sí, sí, sí!")]),
         ("meadow", ["☔"], "TOTO PIPO", [L("ALL", "¡Oh, no! ¿Otra vez?")])],
         st={0: [*JA, *Z("general", "TOTO", 0, 1, 2, z=1.1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), PARA(0), GOTAS(0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 1), CARA("PIPO", "sorpresa", 0), A("PIPO", "senalar", 2, hacia="TOTO")],
             1: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), ON("hoja34", "TOTO", 0, 0, at=(0.0, -0.06), w=1.3, mano=False), ON("hoja34_d", "TOTO", 1, 1, at=(0.0, 0.02), w=1.15, mano=False), GOTAS(1, n=16), SFX("crac", 1, at="fin"), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "triste", 1), CARA("PIPO", "sorpresa", 1)],
-            2: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), ON("sombrero34", "TOTO", 0, 0, at=(0.0, 0.02), w=0.95, mano=False), _vuela("sombrero34", 1, [dict(obj=(-0.5, -0.4, 1.75)), dict(obj=(0.8, 0.2, 3.0)), dict(obj=(4.5, 0.8, 4.2))], 1, 0.3), A("TOTO", "saltar_alto", 1), CARA("TOTO", "sorpresa", 1), SFX("silbido", 1)],
-            3: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("LULA", (-0.5, 0.3)), ("PIPO", (1.8, 0.2))), GOTAS(1, n=60, sube=0.5), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "sorpresa", 1), CARA("LULA", "verguenza", 1), A("TOTO", "temblar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
-            4: [*JA, *F("general", 0), *_cast(("TOTO", (-0.5, -0.4)), ("LULA", (-2.0, 0.6)), ("PIPO", (1.3, 0.0))), _vuela("sol34", 0, [dict(obj=(0.4, 3.0, 1.6)), dict(obj=(0.4, 3.0, 4.0))], 1, 0.4), A("TOTO", "saltar_alto", 0), A("PIPO", "brazos_arriba", 0), SFX("brillito", 0)],
-            5: [*JA, *F("general", 0), *_cast(("TOTO", (-0.3, -0.5)), ("LULA", (-1.9, 0.4)), ("PIPO", (1.3, -0.2))), *[A(w, "girar", 0) for w in ("TOTO", "LULA")], A("PIPO", "aplaudir", 0), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0)],
+            2: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), ON("sombrero34", "TOTO", 0, 0, at=(0.0, 0.02), w=0.95, mano=False), _vuela("sombrero34", 1, [dict(obj=(-0.5, -0.4, 1.75)), dict(obj=(0.8, 0.2, 3.0)), dict(obj=(4.5, 0.8, 4.2))], 1, 0.12), A("TOTO", "saltar_alto", 1), CARA("TOTO", "sorpresa", 1), SFX("silbido", 1)],
+            3: [*JA, *F("general", 0, 1, todo=True), *_cast(("TOTO", (-0.5, -0.4)), ("LULA", (0.5, 1.2)), ("PIPO", (1.8, 0.2))), WALK("LULA", (-0.45, -0.1), 0, alto=1.15, libre=True), GOTAS(1, n=60, sube=0.5), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "sorpresa", 1), CARA("LULA", "verguenza", 1), A("TOTO", "temblar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
+            4: [*JA, *F("general", 0), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.3, 0.0))), _vuela("sol34", 0, [dict(obj=(0.6, 3.0, 3.5)), dict(obj=(0.4, 3.0, 4.3))], 1, 0.2), A("TOTO", "saltar_alto", 0), A("PIPO", "brazos_arriba", 0), SFX("brillito", 0)],
+            5: [*JA, *F("general", 0), *_cast(("TOTO", (-0.3, -0.5)), ("PIPO", (1.2, -0.2))), *[A(w, "girar", 0) for w in ("TOTO",)], A("PIPO", "aplaudir", 0), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0)],
             6: [*JA, *Z("general", "TOTO", 0, z=1.1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), PARA(0), GOTAS(0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "risa", 0), A("TOTO", "saltitos", 0)]},
         texto=[(0, "¡PLIC, PLIC!", "celeste"), (2, "¿OTRO PARAGUAS?", "oro"), (3, "¿UNA HOJA?", "verde"), (4, "¡CRAC!", "rojo"), (5, "¿UN SOMBRERO?", "oro"), (6, "¡FIUUU!", "rojo"), (7, "¿UNA NUBE?", "celeste"), (8, "¡LLUEVE MÁS!", "rojo"), (9, "¡SOL!", "oro"), (10, "¡TODO SECO!", "verde"), (11, "¿OTRA VEZ?", "rojo")]),
 }

@@ -126,7 +126,7 @@ def _hoja(doblada):
         if doblada:
             z -= 1.0 * max(0, abs(f - 0.5) - 0.12) ** 1.1 * 1.9
             x *= 0.8
-        return (x, s * w, z)
+        return (x, s * w * 0.75, z + s * w * 0.65)      # inclinada: se ve la cara de arriba
     for i in range(K + 1):
         for j in range(J + 1):
             vs.append(pto(i / K, 2 * j / J - 1))
@@ -142,10 +142,10 @@ def _hoja(doblada):
     for q in ms.polygons:
         q.use_smooth = True
     o.modifiers.new("s", "SOLIDIFY").thickness = 0.05
-    _tubo([(a, b, c + 0.03) for a, b, c in (pto(k / 20, 0) for k in range(21))], 0.03, v2, "vena")
+    _tubo([(a, b - 0.045, c + 0.055) for a, b, c in (pto(k / 20, 0) for k in range(1, 20))], 0.035, v2, "vena")
     for k in range(3, 18, 3):
         for sg in (-1, 1):
-            _tubo([(a, b, c + 0.03) for a, b, c in (pto(k / 20 + 0.1 * u, sg * 0.85 * u) for u in (0, 0.33, 0.66, 1))], 0.016, v2, "vena")
+            _tubo([(a, b - 0.045, c + 0.055) for a, b, c in (pto(k / 20 + 0.1 * u, sg * 0.85 * u) for u in (0, 0.33, 0.66, 1))], 0.024, v2, "vena")
     cam(sc, (0, 0, 0.7), 2.5, height=1.5)
     return sc
 
@@ -155,7 +155,14 @@ def sombrero34():
     p, c = mat("paja", (245, 208, 120), 0.8), mat("cinta", (232, 66, 62), 0.5)
     sphere((0, 0, 0.42), (1.0, 1.0, 0.07), p, name="ala")
     torus((0, 0, 0.42), 0.97, 0.05, p, name="borde")
-    sphere((0, 0, 0.56), (0.52, 0.52, 0.48), p, name="copa")
+    o = sphere((0, 0, 0.56), (0.52, 0.52, 0.48), p, name="copa")
+    bpy.context.view_layer.update()
+    mw, inv = o.matrix_world.copy(), o.matrix_world.inverted()
+    for v in o.data.vertices:            # la copa no asoma por debajo del ala
+        q = mw @ v.co
+        if q.z < 0.42:
+            q.z = 0.42
+            v.co = inv @ q
     torus((0, 0, 0.55), 0.5, 0.06, c, name="cinta")
     cam(sc, (0, 0, 0.6), 2.5, height=0.9)
     return sc

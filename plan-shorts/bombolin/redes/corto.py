@@ -123,7 +123,7 @@ def con_corte(c, segs, vdir, cache):
     return segs, ev, tot
 
 
-def _letra(im, texto, col, k, y=0.17):
+def _letra(im, texto, col, k, y=0.115):
     """Palabra gigante con borde blanco y sombra; k = segundos desde que aparece (entra con rebote)."""
     e = min(1.0, k / 0.12)
     e = e * (1 + 0.18 * max(0.0, 1 - abs(k - 0.14) / 0.1))

@@ -1528,7 +1528,8 @@ class Escena:
                 msg = f"AVISO mundo: escena {self.label}, frase {k}: una cara queda cortada por el borde en {chosen}"
                 self.avisos.append(msg)
                 print(msg, flush=True)
-            if sp is None and (W < H or (grupo and chosen == req)) and not conj and sh["kind"] == 0:
+            if sp is None and (W < H or (grupo and chosen == req)) and not conj and sh["kind"] == 0 and \
+                    not any(c.get("todo") and c.get("frm", 0) == k for c in self.cam_items):  # todo=True: no se acerca
                 g_ = self._grupo(chosen, ts, tm)
                 if g_:
                     sh = dict(sh, **g_)
