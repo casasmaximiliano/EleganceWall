@@ -27,12 +27,12 @@ CORTOS = {
         ("night", ["🎆"], "TOTO PIPO ZUMBI LULA:happy", [
             L("ALL", "¡Siete, seis, cinco, cuatro, tres, dos, uno!"),
             L("ALL", "¡Feliz Año Nuevo!"),
-            L("TOTO", "¡Otra vez! ¡Otra vez!")])],
+            L("TOTO", "¡Oh, no! ¡Se durmió otra vez!")])],
         st={0: [*PN, *F("general", 0, 1), *_cast(("TOTO", (0.0, -0.8)), ("PIPO", (2.2, -0.2))), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0), SFX("silbido", 0, at="fin"), CARA("PIPO", "sorpresa", 1), A("PIPO", "senalar", 1, hacia="TOTO")],
             1: [*PN, *F("general", 0, 1, 2, 3), *_cast(("TOTO", (-0.2, -0.8)), ("PIPO", (2.0, -0.2)), ("ZUMBI", (0.8, 1.0))), G("zapato34", (0.9, -1.5), 0.8, 0, hasta=1), SFX("plop", 0), CARA("PIPO", "risa", 1), A("ZUMBI", "girar", 2), CARA("PIPO", "risa", 3), A("PIPO", "carcajada", 3)],
             2: [*PN, *F("general", 0, 1), *_cast(("TOTO", (-0.2, -1.2)), ("PIPO", (2.2, -0.6))), G("siete34_z", (-1.3, 0.6), 2.0, 0), A("PIPO", "senalar", 0, hacia="izquierda"), SFX("ronquido", 0), A("TOTO", "girar", 1), CARA("TOTO", "sorpresa", 1), A("TOTO", "saltar_alto", 1, delay=1.0)],
-            3: [*PN, *F("general", 0, 1, 2), *_cast(("TOTO", (-0.9, -0.8)), ("PIPO", (1.1, -0.8)), ("ZUMBI", (2.3, 0.4)), ("LULA", (-2.2, 0.4))), G("siete34", (0.1, 1.6), 2.0, 0), *[A(w, "saltitos", 0) for w in ("TOTO", "PIPO", "ZUMBI", "LULA")],
-                dict(mode="fuegos", show="gran", frm=1), *[A(w, "brazos_arriba", 1) for w in ("TOTO", "PIPO")], *[A(w, "saltar_alto", 1) for w in ("ZUMBI", "LULA")], SFX("tada", 1), CARA("TOTO", "risa", 2), A("TOTO", "saltar_alto", 2)]},
+            3: [*PN, *F("general", 0, 1, 2), *_cast(("TOTO", (-0.9, -0.8)), ("PIPO", (1.1, -0.8)), ("ZUMBI", (2.3, 0.4)), ("LULA", (-2.2, 0.4))), G("siete34", (0.1, 1.6), 2.0, 0, hasta=1), G("siete34_z", (0.1, 1.6), 2.0, 2), SFX("ronquido", 2), *[A(w, "saltitos", 0) for w in ("TOTO", "PIPO", "ZUMBI", "LULA")],
+                dict(mode="fuegos", show="gran", frm=1), *[A(w, "brazos_arriba", 1) for w in ("TOTO", "PIPO")], *[A(w, "saltar_alto", 1) for w in ("ZUMBI", "LULA")], SFX("tada", 1), CARA("TOTO", "sorpresa", 2), A("TOTO", "saltar_alto", 2)]},
         texto=[(0, "¿Y EL 7?", "oro"), (3, "¡NO!", "rojo"), (5, "¡NO!", "rojo"), (6, "¡AHÍ!", "verde"), (8, "7 6 5 4 3 2 1", "cuenta"), (9, "¡FELIZ 2027!", "oro")]),
 
     102: dict(id="truco_fuegos", titulo="El truco para que no le asusten los fuegos artificiales 🎇", s=[

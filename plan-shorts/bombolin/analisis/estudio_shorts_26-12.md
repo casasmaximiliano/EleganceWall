@@ -82,3 +82,12 @@ La primera recomendación (uno solo por día) miraba las vistas de CADA reel. Lo
 - **Lo nuestro, total por día (mediana):** Facebook 215 con 1 (3 días) y 1 321 con 3 o más (7 días); Instagram 453 con 1 (3 días) y 440 con 3 o más. Son pocos días y cambió el tema.
 - **Entre canales chicos distintos,** publicar más de 2 por día no va con más vistas por short (mediana 34, contra 1 885 en los de 1 por día). No prueba causa: son canales distintos.
 - **Decisión:** 2 por día, los DOS planificados desde cero. Se elimina el tercero (el baile de cámara quieta de las 20:30). Nunca bajar la calidad para llegar a dos.
+
+## 8. Ahora sí, escuchados (26/12, con Gemini: `analisis/escuchar.py CARPETA id…`)
+Prueba de confianza: con nuestro «¡Jo, jo, jo!» transcribió la letra exacta. Quince shorts ajenos (medianas): 28 s, 8 frases de 5 palabras, 1,5 palabras por segundo, un plano cada 3,2 s, primera palabra en el segundo 0.
+- **Los tres de Tikitambo que escuchamos** (59,8, 22,9 y 9,5 millones) van cantados entre 78 y 100 %, con un plano cada 2,3 a 3,2 s. Cada intento se canta con su acción y su falla («bota», «se atasca», «gira raro»). Y **el problema vuelve al final** («¡Oh, no! ¿Otra vez?»): el video se repite sin que se note.
+- **Preguntar y equivocarse:** los de Cucú Pipo y Pepo hacen tres intentos con un «no» y un sonido de error en cada uno; el acierto llega a los 14 s.
+- **Trucos para papás (El Bosque de Tobi):** un solo plano y dibujo simple. Lo que atrae es la IDEA (el zapato se da un besito, la tablet tiene sueño), no la animación. Terminan con una pregunta al niño.
+- **Lo nuestro que fallaba:** en «¡Jo, jo, jo!» la primera palabra llega a los 4 s y hay 2 planos en 37 s.
+- **Cambios en la tanda:** (1) la primera palabra en el segundo 0; (2) la mitad de los shorts, cantados; (3) al final el problema vuelve; (4) un plano cada 2 a 3 s; (5) un efecto por cada error y cada acierto.
+- **Cupo gratis:** 20 pedidos por día y por modelo; la herramienta cambia sola de modelo. No se copian letras ni personajes: solo se estudia el ritmo y la mecánica.

@@ -7,7 +7,8 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 
 | N.º | Día propuesto | Formato | Título (YouTube Shorts) | Dura |
 |---|---|---|---|---|
-| 101 | lun 28/12 | ¡Algo anda mal! | ¡Se perdió el 7! 🎆 Cuenta regresiva de Año Nuevo | 31 s |
+| 111 | lun 28/12 (18:00) | ¡Algo anda mal!, cantado (`canciones/paraguas`) | ¡El paraguas de Toto llueve POR DENTRO! ☔ | 23 s |
+| 101 | lun 28/12 (12:30) | ¡Algo anda mal! | ¡Se perdió el 7! 🎆 Cuenta regresiva de Año Nuevo | 31 s |
 | 102 | mar 29/12 | El truco de Abu | El truco para que no le asusten los fuegos artificiales 🎇 | 26 s |
 | 103 | mié 30/12 | Baile-juego | Baila como un dino… ¡y QUIETO! 🦖 Juego para niños | 21 s |
 | 104 | jue 31/12 | Adivina | ¿Qué forma tiene? 🎆 Adivina el fuego artificial | 20 s |
