@@ -65,8 +65,9 @@ function tenir(M, o, tinte = {}, quitar = null, quitarB = null) { const C = M._t
 
 // ================= caras =================
 // estilo: {ceja: color, pestanas: bool, arrugas: bool, pecas: bool, piel}. Se guarda en o.userData.estilo
-export function cara(M, o, expr = 'feliz') { for (const m of o.userData._cara ?? []) m.removeFromParent(); const r = armarCara(M, o, expr); o.userData._cara = r ? [r.parche, r.rasgos] : []; o.userData.expr = expr; return r }
-export function caras(M, o, exprs) { for (const m of o.userData._cara ?? []) m.removeFromParent(); const R = {}; exprs.forEach((e, i) => { const r = armarCara(M, o, e); R[e] = r.rasgos; if (i) r.parche.removeFromParent(); else o.userData._cara = [r.parche]; o.userData._cara.push(r.rasgos) });
+const mateada = r => { if (r?.rasgos?.material) r.rasgos.material.roughness = 1; return r };   // con brillo, la cara se lava en blanco al inclinar la cabeza
+export function cara(M, o, expr = 'feliz') { for (const m of o.userData._cara ?? []) m.removeFromParent(); const r = mateada(armarCara(M, o, expr)); o.userData._cara = r ? [r.parche, r.rasgos] : []; o.userData.expr = expr; return r }
+export function caras(M, o, exprs) { for (const m of o.userData._cara ?? []) m.removeFromParent(); const R = {}; exprs.forEach((e, i) => { const r = mateada(armarCara(M, o, e)); R[e] = r.rasgos; if (i) r.parche.removeFromParent(); else o.userData._cara = [r.parche]; o.userData._cara.push(r.rasgos) });
   const f = e => { for (const k in R) R[k].visible = k === e }; f(exprs[0]); return f }
 const X = x => (x + .15) * 2000, Y = y => (.215 - y) * 2000, R = v => v * 2000, TINTA = '#2a2230';
 // el parche del molde elige "el color más saturado" y con pelo o ropa de colores se equivoca: se toma la celda de piel del modelo

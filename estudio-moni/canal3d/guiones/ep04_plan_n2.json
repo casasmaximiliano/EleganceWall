@@ -1,0 +1,2244 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "4": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4b_rebote",
+    "p": {
+     "v": "piso"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 3,
+      "icon": "alert",
+      "sub": {
+       "en": "HIDDEN COST #1",
+       "es": "COSTO OCULTO #1"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "5": {
+   "musica": "tema_construccion",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4b_corte",
+    "p": {
+     "v": "losa",
+     "ev": [
+      0.5
+     ]
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 4,
+      "icon": "build",
+      "sub": {
+       "en": "HIDDEN COST #2",
+       "es": "COSTO OCULTO #2"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "6": {
+   "musica": "tema_invierno",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4b_reloj",
+    "p": {
+     "v": "ancho"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 5,
+      "icon": "snow",
+      "sub": {
+       "en": "DECEMBER",
+       "es": "DICIEMBRE"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s04_l00": {
+   "toma": [
+    {
+     "k": "e4b_boton",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_boton",
+     "p": {
+      "v": "aprieta",
+      "ev": [
+       0.73
+      ]
+     },
+     "en": 0.4316
+    },
+    {
+     "k": "e4b_vuelo",
+     "en": 0.6669
+    }
+   ],
+   "sub": [
+    {
+     "en": "June 1. Billing day.",
+     "es": "1 de junio. Día de cobro.",
+     "desde": 0
+    },
+    {
+     "en": "You press one button…",
+     "es": "Apretás un botón…",
+     "desde": 0.4502
+    },
+    {
+     "en": "192 cards get charged",
+     "es": "Se cobran 192 tarjetas",
+     "desde": 0.6647
+    }
+   ],
+   "caja": [
+    {
+     "v": 26276,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.2409,
+     "mas": -0.25,
+     "gan": -15
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5453,
+     "mas": 0.1,
+     "gan": -8
+    },
+    {
+     "s": "whoosh",
+     "en": 0.6396,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s04_l01": {
+   "toma": [
+    {
+     "k": "e4b_rebote",
+     "p": {
+      "v": "lector"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "17 of them say no",
+    "es": "17 dicen que no"
+   },
+   "sub_en": 0.0,
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": 3.15,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "revela": [
+      {
+       "n": 1,
+       "icon": "alert",
+       "linea": "s04_l01",
+       "en": 0.9167,
+       "mas": 0.2
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "stinger_costo",
+     "en": 1.0422,
+     "mas": 0.0,
+     "gan": -4
+    },
+    {
+     "s": "pop",
+     "en": 1.0546,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1.16,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1.2655,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1.371,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1.4764,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 1.5819,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ],
+   "pausa": 1.65
+  },
+  "s04_l02": {
+   "toma": [
+    {
+     "k": "e4b_tres",
+     "p": {
+      "ev": [
+       0.2,
+       1.28,
+       2.19
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_porcentaje",
+     "p": {
+      "ev": [
+       1.14,
+       1.54
+      ]
+     },
+     "en": 0.5092
+    }
+   ],
+   "sub": [
+    {
+     "en": "Expired. Replaced. Empty.",
+     "es": "Vencida. Cambiada. Vacía.",
+     "desde": 0
+    },
+    {
+     "en": "Gym dues that fail every month…",
+     "es": "Cuotas que fallan cada mes…",
+     "desde": 0.5158
+    },
+    {
+     "en": "7–12% of gym dues fail, every month",
+     "es": "7–12% de las cuotas falla, todos los meses",
+     "desde": 0.6466
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.7483,
+     "hasta": "fin",
+     "bottom": 170,
+     "text": {
+      "en": "Source: ABC Fitness",
+      "es": "Fuente: ABC Fitness"
+     },
+     "mas": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.0,
+     "mas": 0.05,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.1423,
+     "mas": 0.05,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.2629,
+     "mas": 0.05,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.7483,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s04_l03": {
+   "toma": [
+    {
+     "k": "e4b_yoga",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_yoga",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.5163
+    }
+   ],
+   "sub": {
+    "en": "Nobody quit. They just stopped paying.",
+    "es": "Nadie se fue. Solo dejaron de pagar."
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.5352,
+     "mas": -0.2,
+     "gan": -13
+    }
+   ]
+  },
+  "s04_l04": {
+   "toma": [
+    {
+     "k": "e4b_cobrador",
+     "p": {
+      "v": "deposito"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_cobrador",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0.4402
+    }
+   ],
+   "sub": {
+    "en": "Your second job: polite debt collector",
+    "es": "Tu segundo trabajo: cobradora con modales"
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.4664,
+     "mas": -0.25,
+     "gan": -15
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s04_l05": {
+   "toma": [
+    {
+     "k": "e4b_lista14",
+     "p": {
+      "ev": [
+       1.3
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_mama",
+     "en": 0.8228
+    }
+   ],
+   "sub": {
+    "en": "#14 on the list: Mom",
+    "es": "#14 de la lista: mamá"
+   },
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -16,
+     "hasta": 0.9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0157,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.35
+  },
+  "s04_l06": {
+   "toma": [
+    {
+     "k": "e4b_mitad",
+     "p": {
+      "v": "vuelven",
+      "ev": [
+       0.4
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_mitad",
+     "p": {
+      "v": "evapora",
+      "ev": [
+       0.51
+      ]
+     },
+     "en": 0.2903
+    },
+    {
+     "k": "e4b_adios",
+     "en": 0.6402
+    }
+   ],
+   "sub": [
+    {
+     "en": "About half fix it",
+     "es": "La mitad lo arregla",
+     "desde": 0
+    },
+    {
+     "en": "A quarter just evaporate",
+     "es": "Un cuarto se evapora",
+     "desde": 0.2988
+    },
+    {
+     "en": "No goodbye",
+     "es": "Sin despedirse",
+     "desde": 0.6487
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.149,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "whoosh",
+     "en": 0.4461,
+     "mas": 0.5,
+     "gan": -14
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.908,
+     "mas": 0.75,
+     "gan": -15
+    }
+   ]
+  },
+  "s04_l07": {
+   "toma": [
+    {
+     "k": "e4b_trampa",
+     "p": {
+      "ev": [
+       1.04
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_chat",
+     "p": {
+      "v": "escribe",
+      "ev": [
+       0.25,
+       1.77
+      ]
+     },
+     "en": 0.166
+    },
+    {
+     "k": "e4b_chat",
+     "p": {
+      "v": "puntos"
+     },
+     "en": 0.5128
+    },
+    {
+     "k": "e4b_chat",
+     "p": {
+      "v": "respuesta",
+      "ev": [
+       0.1,
+       0.73
+      ]
+     },
+     "en": 0.7822
+    },
+    {
+     "k": "e4b_kyle",
+     "p": {
+      "v": "no"
+     },
+     "en": 1.051
+    }
+   ],
+   "sub": [
+    {
+     "en": "Here's the trap",
+     "es": "Acá está la trampa",
+     "desde": 0
+    },
+    {
+     "en": "To fix the card, you have to write",
+     "es": "Para arreglarla, tenés que escribir",
+     "desde": 0.1721
+    },
+    {
+     "en": "And sometimes they write back…",
+     "es": "Y a veces contestan…",
+     "desde": 0.5189
+    },
+    {
+     "en": "“Wait, I still have a membership?”",
+     "es": "“Pará, ¿sigo siendo socia?”",
+     "desde": 0.7884
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.0791,
+     "mas": 0.3,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.7945,
+     "mas": -0.12,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0387,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.8
+  },
+  "s04_l08": {
+   "toma": [
+    {
+     "k": "e4b_lluvia",
+     "en": 0
+    },
+    {
+     "k": "e4b_nunca",
+     "p": {
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.3866
+    },
+    {
+     "k": "e4b_red",
+     "en": 0.6085
+    },
+    {
+     "k": "e4b_orgulloso",
+     "en": 0.8441
+    }
+   ],
+   "sub": [
+    {
+     "en": "In this story, over the year…",
+     "es": "En esta historia, en el año…",
+     "desde": 0
+    },
+    {
+     "en": "266 charges bounce",
+     "es": "Rebotan 266 cobros",
+     "desde": 0.0929
+    },
+    {
+     "en": "133 never get paid",
+     "es": "133 no se pagan nunca",
+     "desde": 0.3916
+    },
+    {
+     "en": "133 × $49 = −$6,517",
+     "es": "133 × $49 = −$6,517",
+     "desde": 0.6135
+    },
+    {
+     "en": "They still think they're members",
+     "es": "Todavía se creen socios",
+     "desde": 0.8491
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0978,
+     "mas": 0.05,
+     "hasta": 2.8,
+     "at": {
+      "x": 1250,
+      "y": 780
+     },
+     "dx": 130,
+     "dy": -300,
+     "icon": "x",
+     "text": "266",
+     "unit": {
+      "en": "declined",
+      "es": "rechazados"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.6185,
+     "mas": 0.05,
+     "hasta": 2.17,
+     "at": {
+      "x": 1330,
+      "y": 420
+     },
+     "dx": 190,
+     "dy": 270,
+     "icon": "cash",
+     "value": -6517
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.7777,
+     "mas": 0.3,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.854,
+     "mas": -0.2,
+     "gan": -14
+    }
+   ]
+  },
+  "s04_l09": {
+   "toma": [
+    {
+     "k": "e4b_tres_meses",
+     "p": {
+      "v": "suben",
+      "ev": [
+       0.12,
+       0.45,
+       0.78
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_tres_meses",
+     "p": {
+      "v": "baja"
+     },
+     "en": 0.304
+    },
+    {
+     "k": "e4b_cardio",
+     "en": 0.7491
+    }
+   ],
+   "sub": [
+    {
+     "en": "June, July, August: all red",
+     "es": "Junio, julio, agosto: todo en rojo",
+     "desde": 0
+    },
+    {
+     "en": "A little less red each time",
+     "es": "Cada vez un poco menos rojo",
+     "desde": 0.3108
+    },
+    {
+     "en": "That counts as cardio",
+     "es": "Eso cuenta como cardio",
+     "desde": 0.756
+    }
+   ],
+   "caja": [
+    {
+     "v": 22747,
+     "en": 0.0,
+     "mas": 0.05
+    },
+    {
+     "v": 19476,
+     "en": 0.0453,
+     "mas": 0.05
+    },
+    {
+     "v": 16707,
+     "en": 0.0906,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1971,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.7628,
+     "mas": 0.0,
+     "gan": -16,
+     "hasta": 1.4
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s05_l00": {
+   "toma": [
+    {
+     "k": "e4b_levantadores",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_levantadores",
+     "p": {
+      "v": "dias"
+     },
+     "en": 0.3611
+    },
+    {
+     "k": "e4b_levantadores",
+     "p": {
+      "v": "pagan"
+     },
+     "en": 0.5787
+    },
+    {
+     "k": "e4b_cae",
+     "p": {
+      "ev": [
+       1.02
+      ]
+     },
+     "en": 0.8245
+    }
+   ],
+   "sub": [
+    {
+     "en": "September: the lifters find you",
+     "es": "Septiembre: te encuentran los levantadores",
+     "desde": 0
+    },
+    {
+     "en": "Every day. Never miss a payment.",
+     "es": "Todos los días. Nunca deben una cuota.",
+     "desde": 0.3691
+    },
+    {
+     "en": "And they drop things",
+     "es": "Y se les caen cosas",
+     "desde": 0.8325
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "ding",
+     "en": 0.674,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9912,
+     "mas": 0.0,
+     "gan": -5
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s05_l01": {
+   "toma": [
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "pared",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "salta",
+      "ev": [
+       0.18
+      ]
+     },
+     "en": 0.9062
+    }
+   ],
+   "sub": {
+    "en": "Next door: Dr. Brandt, dentist",
+    "es": "Al lado: la Dra. Brandt, dentista"
+   },
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.843,
+     "hasta": 1.75,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 50,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "alert"
+      },
+      {
+       "n": 2,
+       "icon": "build",
+       "linea": "s05_l01",
+       "en": 1.0011,
+       "mas": 0.0
+      }
+     ],
+     "mas": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 1.0011,
+     "mas": 0.0,
+     "gan": -5
+    },
+    {
+     "s": "stinger_costo",
+     "en": 1.0274,
+     "mas": 0.0,
+     "gan": -5
+    },
+    {
+     "s": "monedas",
+     "en": 1.0274,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s05_l02": {
+   "toma": [
+    {
+     "k": "e4b_vecina",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "dolor",
+      "ev": [
+       0.55
+      ]
+     },
+     "en": 0.5147
+    }
+   ],
+   "sub": [
+    {
+     "en": "“My patient thinks I did something.”",
+     "es": "“Mi paciente cree que fui yo.”",
+     "desde": 0.5352
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DR. BRANDT",
+     "sub": {
+      "en": "next door",
+      "es": "la vecina"
+     },
+     "icon": "heart",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.3
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s05_l03": {
+   "toma": [
+    {
+     "k": "e4b_huevos",
+     "p": {
+      "ev": [
+       1.32
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "losa",
+      "ev": [
+       1.04
+      ]
+     },
+     "en": 0.2392
+    },
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "onda",
+      "ev": [
+       0.19
+      ]
+     },
+     "en": 0.5677
+    },
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "sillon",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.8482
+    }
+   ],
+   "sub": [
+    {
+     "en": "You offer to soundproof the wall",
+     "es": "Ofrecés aislar la pared",
+     "desde": 0
+    },
+    {
+     "en": "It isn't the wall. It's the slab.",
+     "es": "No es la pared. Es la losa.",
+     "desde": 0.2458
+    },
+    {
+     "en": "Down, through the concrete…",
+     "es": "Baja, viaja por el hormigón…",
+     "desde": 0.5743
+    },
+    {
+     "en": "…and up through her chair",
+     "es": "…y sube por su sillón",
+     "desde": 0.8547
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.4797,
+     "mas": 0.35,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.6351,
+     "mas": 0.35,
+     "gan": -9
+    },
+    {
+     "s": "monedas",
+     "en": 1.0046,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s05_l04": {
+   "toma": [
+    {
+     "k": "e4b_contrato",
+     "p": {
+      "v": "lupa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_contrato",
+     "p": {
+      "v": "renglon"
+     },
+     "en": 0.6556
+    }
+   ],
+   "sub": [
+    {
+     "en": "One sentence about noise",
+     "es": "Una sola línea sobre el ruido",
+     "desde": 0
+    },
+    {
+     "en": "Fix it, or leave",
+     "es": "Arreglalo o andate",
+     "desde": 0.6684
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 1.0115,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s05_l05": {
+   "toma": [
+    {
+     "k": "e4b_baldosa",
+     "p": {
+      "v": "regla",
+      "ev": [
+       0.66
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_baldosa",
+     "p": {
+      "v": "pila"
+     },
+     "en": 0.2332
+    },
+    {
+     "k": "e4b_baldosa",
+     "p": {
+      "v": "capas"
+     },
+     "en": 0.48
+    },
+    {
+     "k": "e4b_baldosa",
+     "p": {
+      "v": "billetes"
+     },
+     "en": 0.817
+    }
+   ],
+   "sub": [
+    {
+     "en": "Drop tiles, 2.5 inches thick",
+     "es": "Baldosas de goma de 6 cm",
+     "desde": 0
+    },
+    {
+     "en": "400 sq ft × $15.17 = −$6,068",
+     "es": "37 m² (400 ft² × $15.17) = −$6,068",
+     "desde": 0.239
+    },
+    {
+     "en": "The layer underneath + the crew",
+     "es": "La capa de abajo + los obreros",
+     "desde": 0.4857
+    },
+    {
+     "en": "Layer + crew: −$3,000",
+     "es": "Capa + obreros: −$3,000",
+     "desde": 0.6695
+    },
+    {
+     "en": "Total: −$9,068",
+     "es": "Total: −$9,068",
+     "desde": 0.8228
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4b_piso",
+     "en": 0.2447,
+     "mas": -0.3,
+     "hasta": "fin",
+     "icon": "build",
+     "no": "0912",
+     "max": 2,
+     "width": 560,
+     "title": {
+      "en": "New floor",
+      "es": "Piso nuevo"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1500,
+       "y": 180,
+       "s": 0.8
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4b_piso",
+     "icon": "cart",
+     "label": {
+      "en": "Drop tiles",
+      "es": "Baldosas"
+     },
+     "amount": -6068,
+     "en": 0.2447,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4b_piso",
+     "icon": "staff",
+     "label": {
+      "en": "Layer + crew",
+      "es": "Capa + obreros"
+     },
+     "amount": -3000,
+     "en": 0.6753,
+     "mas": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0622,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "impresora",
+     "en": 0.4366,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 0.5
+    },
+    {
+     "s": "impresora",
+     "en": 0.764,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 0.5
+    },
+    {
+     "s": "drain",
+     "en": 1.0053,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s05_l06": {
+   "toma": [
+    {
+     "k": "e4b_piso_piso",
+     "p": {
+      "ev": [
+       1.13
+      ]
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "A floor for your floor",
+    "es": "Un piso para tu piso"
+   },
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 1.0381,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s05_l07": {
+   "toma": [
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "nuevo_ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "nuevo_barra",
+      "ev": [
+       9
+      ]
+     },
+     "en": 0.2976
+    },
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "cara",
+      "ev": [
+       9
+      ]
+     },
+     "en": 0.6593
+    },
+    {
+     "k": "e4b_corte",
+     "p": {
+      "v": "nuevo",
+      "ev": [
+       0.45
+      ]
+     },
+     "en": 1.0261
+    },
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "quieto"
+     },
+     "en": 1.3876
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then comes the test",
+     "es": "Llega la prueba",
+     "desde": 0
+    },
+    {
+     "en": "One lifter…",
+     "es": "Un levantador…",
+     "desde": 0.3093
+    },
+    {
+     "en": "One lifter. 400 pounds.",
+     "es": "Un levantador. 180 kilos.",
+     "desde": 0.4842
+    },
+    {
+     "en": "And Dr. Brandt in her own chair",
+     "es": "Y la Dra. Brandt en su propio sillón",
+     "desde": 0.6709
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.6826,
+     "mas": 0.0,
+     "gan": -16,
+     "hasta": 1.5
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.201,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 1,
+     "mas": 1.3,
+     "dur": 1.6,
+     "gan": -14,
+     "rampa": 0.15
+    }
+   ],
+   "pausa": 3.1
+  },
+  "s05_l08": {
+   "toma": [
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "cara",
+      "ev": [
+       1.61
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_consultorio",
+     "p": {
+      "v": "fiesta"
+     },
+     "en": 0.6533
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I didn’t feel a thing.”",
+     "es": "“No sentí nada.”",
+     "desde": 0
+    },
+    {
+     "en": "“I say that all day.”",
+     "es": "“Lo digo todo el día.”",
+     "desde": 0.2915
+    },
+    {
+     "en": "“First time it’s been true.”",
+     "es": "“Es la primera vez que es verdad.”",
+     "desde": 0.6635
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 1.0142,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s05_l09": {
+   "toma": [
+    {
+     "k": "e4b_frasco",
+     "p": {
+      "v": "tu",
+      "de": 16707,
+      "a": 6191,
+      "ev": [
+       1.14
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_frasco",
+     "p": {
+      "v": "cerca",
+      "de": 16707,
+      "a": 6191,
+      "ev": [
+       -9
+      ]
+     },
+     "en": 0.6395
+    }
+   ],
+   "sub": [
+    {
+     "en": "September: −$10,516",
+     "es": "Septiembre: −$10,516",
+     "desde": 0.1787
+    },
+    {
+     "en": "Left in the bank: $6,191",
+     "es": "Quedan en el banco: $6,191",
+     "desde": 0.7116
+    }
+   ],
+   "caja": [
+    {
+     "v": 6191,
+     "en": 0.1879,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.5911,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l10": {
+   "toma": [
+    {
+     "k": "e4b_otono",
+     "p": {
+      "v": "oct"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_otono",
+     "p": {
+      "v": "nov"
+     },
+     "en": 0.2719
+    },
+    {
+     "k": "e4b_luces",
+     "p": {
+      "v": "apaga",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.6085
+    },
+    {
+     "k": "e4b_luces",
+     "p": {
+      "v": "oscuro"
+     },
+     "en": 0.8837
+    }
+   ],
+   "sub": [
+    {
+     "en": "October: −$1,151",
+     "es": "Octubre: −$1,151",
+     "desde": 0.0932
+    },
+    {
+     "en": "October: −$1,151 · November…",
+     "es": "Octubre: −$1,151 · Noviembre…",
+     "desde": 0.2794
+    },
+    {
+     "en": "November: −$1,232",
+     "es": "Noviembre: −$1,232",
+     "desde": 0.3872
+    },
+    {
+     "en": "You start turning off lights",
+     "es": "Empezás a apagar luces",
+     "desde": 0.5436
+    },
+    {
+     "en": "Which is often",
+     "es": "O sea, seguido",
+     "desde": 0.8912
+    }
+   ],
+   "caja": [
+    {
+     "v": 5040,
+     "en": 0.1007,
+     "mas": 0.05
+    },
+    {
+     "v": 3808,
+     "en": 0.3947,
+     "mas": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 0.26,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 0.52,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 0.78,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 1.04,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5997,
+     "mas": 1.3,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s06_l00": {
+   "toma": [
+    {
+     "k": "e4b_diciembre",
+     "en": 0
+    },
+    {
+     "k": "e4b_reloj",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.4084
+    }
+   ],
+   "sub": [
+    {
+     "en": "December. Dark at 4:30.",
+     "es": "Diciembre. Oscuro a las 4:30.",
+     "desde": 0
+    },
+    {
+     "en": "The clock is the loudest thing again",
+     "es": "El reloj vuelve a ser lo que más se oye",
+     "desde": 0.4197
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -17
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.4311,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 3.2
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l01": {
+   "toma": [
+    {
+     "k": "e4b_lista",
+     "p": {
+      "v": "imprime"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_lista",
+     "p": {
+      "v": "cae"
+     },
+     "en": 0.5251
+    }
+   ],
+   "sub": [
+    {
+     "en": "The report you've been avoiding",
+     "es": "El informe que venías evitando",
+     "desde": 0
+    },
+    {
+     "en": "No scan in 30 days",
+     "es": "30 días sin venir",
+     "desde": 0.5368
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.3972,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 0.7
+    },
+    {
+     "s": "impresora",
+     "en": 1.0047,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 0.8
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l02": {
+   "toma": [
+    {
+     "k": "e4b_dormidos",
+     "p": {
+      "v": "aparecen",
+      "ev": [
+       0.81
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_dormidos",
+     "p": {
+      "v": "filas"
+     },
+     "en": 0.4727
+    },
+    {
+     "k": "e4b_hal001",
+     "p": {
+      "v": "lejos"
+     },
+     "en": 0.8373
+    }
+   ],
+   "sub": [
+    {
+     "en": "139 members asleep",
+     "es": "139 socios dormidos",
+     "desde": 0.1594
+    },
+    {
+     "en": "139 of 247 members",
+     "es": "139 de 247 socios",
+     "desde": 0.5307
+    },
+    {
+     "en": "56% are asleep",
+     "es": "El 56% está dormido",
+     "desde": 0.8459
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.8545,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 330
+     },
+     "dx": 330,
+     "dy": -60,
+     "icon": "alert",
+     "text": "56%",
+     "unit": {
+      "en": "asleep",
+      "es": "dormidos"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 1.0206,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l03": {
+   "toma": [
+    {
+     "k": "e4b_dormidos",
+     "p": {
+      "v": "cintas"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_dormidos",
+     "p": {
+      "v": "pesas"
+     },
+     "en": 0.4839
+    },
+    {
+     "k": "e4b_dormidos",
+     "p": {
+      "v": "musica"
+     },
+     "en": 0.7008
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your best customers",
+     "es": "Tus mejores clientes",
+     "desde": 0
+    },
+    {
+     "en": "They don't sweat",
+     "es": "No transpiran",
+     "desde": 0.3015
+    },
+    {
+     "en": "They don't break anything",
+     "es": "No rompen nada",
+     "desde": 0.4925
+    },
+    {
+     "en": "Zero complaints about the music",
+     "es": "Cero quejas por la música",
+     "desde": 0.7094
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l04": {
+   "toma": [
+    {
+     "k": "e4b_hal001",
+     "p": {
+      "v": "dedo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_cinta4",
+     "en": 0.4491
+    },
+    {
+     "k": "e4b_ocho",
+     "p": {
+      "ev": [
+       0.1,
+       1.18
+      ]
+     },
+     "en": 0.7416
+    }
+   ],
+   "sub": [
+    {
+     "en": "Member 001: Hal",
+     "es": "Socio 001: Hal",
+     "desde": 0.2123
+    },
+    {
+     "en": "Last visit: May",
+     "es": "Última visita: mayo",
+     "desde": 0.4564
+    },
+    {
+     "en": "8 payments",
+     "es": "8 pagos",
+     "desde": 0.7489
+    },
+    {
+     "en": "8 payments, 2 visits",
+     "es": "8 pagos, 2 visitas",
+     "desde": 0.9074
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2082,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.6006,
+     "mas": 0.4,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s06_l05": {
+   "toma": [
+    {
+     "k": "e4b_joya",
+     "p": {
+      "ev": [
+       0.17
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_llamada",
+     "p": {
+      "v": "conoces"
+     },
+     "en": 0.4636
+    },
+    {
+     "k": "e4b_febrero",
+     "en": 0.7077
+    }
+   ],
+   "sub": [
+    {
+     "en": "8 × $49 ÷ 2 = $196 a workout",
+     "es": "8 × $49 ÷ 2 = $196 por visita",
+     "desde": 0
+    },
+    {
+     "en": "You know the type",
+     "es": "Conocés el tipo",
+     "desde": 0.4731
+    },
+    {
+     "en": "That was you, in February",
+     "es": "Eras vos, en febrero",
+     "desde": 0.7172
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.4187,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l06": {
+   "toma": [
+    {
+     "k": "e4b_kyle",
+     "p": {
+      "v": "grito"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_llamada",
+     "p": {
+      "v": "llama"
+     },
+     "en": 0.7634
+    }
+   ],
+   "sub": [
+    {
+     "en": "You break rule #1",
+     "es": "Rompés la regla n.º 1",
+     "desde": 0
+    },
+    {
+     "en": "You call him",
+     "es": "Lo llamás",
+     "desde": 0.7815
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 1.1096,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "ding",
+     "en": 1.2872,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ],
+   "pausa": 1.2
+  },
+  "s06_l07": {
+   "toma": [
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.4506
+    },
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "llavero",
+      "ev": [
+       1.15
+      ]
+     },
+     "en": 0.8135
+    }
+   ],
+   "sub": [
+    {
+     "en": "“If I quit, you’d close…”",
+     "es": "“Si me iba, cerrabas…”",
+     "desde": 0.5309
+    },
+    {
+     "en": "“…and I’d have no excuse.”",
+     "es": "“…y me quedaba sin excusa.”",
+     "desde": 0.8284
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "HAL",
+     "sub": {
+      "en": "member 001",
+      "es": "socio 001"
+     },
+     "icon": "key",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.7
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": -0.1,
+     "gan": -14
+    }
+   ],
+   "pausa": 1.2
+  },
+  "s06_l08": {
+   "toma": [
+    {
+     "k": "e4b_llamada",
+     "p": {
+      "v": "devuelve"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "ofendido"
+     },
+     "en": 0.7059
+    }
+   ],
+   "sub": [
+    {
+     "en": "You offer to refund every dollar",
+     "es": "Le ofrecés devolverle todo",
+     "desde": 0
+    },
+    {
+     "en": "He sounds insulted",
+     "es": "Suena ofendido",
+     "desde": 0.7235
+    }
+   ],
+   "pausa": 0.75
+  },
+  "s06_l09": {
+   "toma": [
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "enero",
+      "ev": [
+       1.18
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_hal",
+     "p": {
+      "v": "zapatillas"
+     },
+     "en": 0.6264
+    },
+    {
+     "k": "e4b_llamada",
+     "p": {
+      "v": "cuelga"
+     },
+     "en": 1.169
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Leave it.”",
+     "es": "“Dejalo así.”",
+     "desde": 0
+    },
+    {
+     "en": "“January.”",
+     "es": "“Enero.”",
+     "desde": 0.2977
+    },
+    {
+     "en": "“You’ll see me in January.”",
+     "es": "“En enero me vas a ver.”",
+     "desde": 0.6546
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1.2113,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 2.2
+  },
+  "s06_l10": {
+   "toma": [
+    {
+     "k": "e4b_todos",
+     "en": 0
+    },
+    {
+     "k": "e4b_cartel",
+     "p": {
+      "v": "paga"
+     },
+     "en": 0.3725
+    },
+    {
+     "k": "e4b_cartel",
+     "p": {
+      "v": "cartel",
+      "ev": [
+       0.39
+      ]
+     },
+     "en": 0.7778
+    }
+   ],
+   "sub": [
+    {
+     "en": "Everybody says January",
+     "es": "Todos dicen enero",
+     "desde": 0
+    },
+    {
+     "en": "Banner + ads: −$800",
+     "es": "Cartel + publicidad: −$800",
+     "desde": 0.4763
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4861,
+     "mas": 0.05,
+     "hasta": 1.39,
+     "at": {
+      "x": 1290,
+      "y": 560
+     },
+     "dx": 90,
+     "dy": -240,
+     "icon": "ads",
+     "value": -800
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 1.0057,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s06_l11": {
+   "toma": [
+    {
+     "k": "e4b_frasco",
+     "p": {
+      "v": "tu",
+      "frio": 1,
+      "de": 3808,
+      "a": 1417,
+      "ev": [
+       1.26
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e4b_frasco",
+     "p": {
+      "v": "cerca",
+      "frio": 1,
+      "de": 3808,
+      "a": 1417,
+      "ev": [
+       -9
+      ]
+     },
+     "en": 0.4213
+    },
+    {
+     "k": "e4b_frasco",
+     "p": {
+      "v": "renta",
+      "frio": 1,
+      "de": 1417,
+      "a": 1417,
+      "ev": [
+       0.72
+      ]
+     },
+     "en": 0.7454
+    }
+   ],
+   "sub": [
+    {
+     "en": "December: −$2,391",
+     "es": "Diciembre: −$2,391",
+     "desde": 0.1234
+    },
+    {
+     "en": "You have $1,417",
+     "es": "Tenés $1,417",
+     "desde": 0.4669
+    },
+    {
+     "en": "Tomorrow's rent…",
+     "es": "El alquiler de mañana…",
+     "desde": 0.7511
+    },
+    {
+     "en": "Rent, tomorrow: $5,805",
+     "es": "Alquiler, mañana: $5,805",
+     "desde": 0.8386
+    }
+   ],
+   "caja": [
+    {
+     "v": 1417,
+     "en": 0.129,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.3921,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.023,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ],
+   "pausa": 1.1
+  }
+ }
+}

@@ -14,6 +14,21 @@ MIX, M16, TL, EDL = {}, {}, {}, {}
 for ep in {SHORTS[s]['ep'] for s in (sys.argv[1:] or SHORTS)}:
     MIX[ep] = leer(FUENTE[ep], SR, 2).astype(np.float32); M16[ep] = leer(FUENTE[ep], 16000, 1)[:, 0]
     TL[ep] = json.load(open(f'out/{ep}/timeline.json'))['lineas']; EDL[ep] = json.load(open(f'out/{ep}/edl.json'))['tomas']
+TEMAS = {}
+def cola_limpia(A, corte, ep):
+    '''la cola no puede traer la voz de la línea siguiente del largo: desde `corte` (muestras) sigue solo la música, en fase y al mismo nivel (se busca por correlación)'''
+    if corte >= len(A): return A
+    if not TEMAS:
+        for t in ('apertura', 'cierre', 'construccion', 'invierno', 'tension', 'verano'): TEMAS[t] = leer(f'musica/tema_{t}.wav', SR, 2).astype(np.float32)
+    h = min(corte, 14 * SR); v = A[corte - h:corte].mean(1); v = v - v.mean(); mejor = (0, None, 0)
+    for t, m in TEMAS.items():
+        x = m.mean(1); L = len(x); x2 = np.concatenate([x, x[:h]]); n = 1 << int(np.ceil(np.log2(len(x2) + h)))
+        c = np.fft.irfft(np.fft.rfft(x2, n) * np.conj(np.fft.rfft(v, n)), n)[:L]; cs = np.r_[0, (x2.astype(np.float64) ** 2).cumsum()]; e = np.sqrt(np.maximum(1, cs[h:h + L] - cs[:L])); q = c / e / np.sqrt((v ** 2).sum()); k = int(q.argmax())
+        if q[k] > mejor[0]: mejor = (q[k], t, k)
+    q, t, k = mejor; m = TEMAS[t]; idx = lambda a, b: np.arange(k + a, k + b) % len(m)
+    w = m[idx(0, h)].mean(1); gan = float((w * v).sum() / (w * w).sum()) * 1.5; B = A.copy(); n = len(A) - corte; f = int(.09 * SR); r = np.linspace(0, 1, f)[:, None]
+    B[corte:] = m[idx(h, h + n)] * gan; B[corte - f:corte] = A[corte - f:corte] * (1 - r) + m[idx(h - f, h)] * gan * r
+    print(f'   cola: {t}, correlación {q:.2f}, ganancia {gan:.2f}, corte {corte / SR:.2f} s de {len(A) / SR:.2f}'); return B
 DEC = {None: Decoder(samprate=16000, lm=None, loglevel='FATAL'), 1e-120: Decoder(samprate=16000, lm=None, loglevel='FATAL', beam=1e-120, wbeam=1e-100, pbeam=1e-120)}
 EXTRA = {"rent's": 'R EH N T S', 'unjam': 'AH N JH AE M'}
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
@@ -89,7 +104,9 @@ for sid, S in SHORTS.items():
             j = max(q for q in range(len(E)) if ini[q] <= x); y = min(fb, ini[j + 1])
             if k == len(segs) - 1 and y < fb and fb - y < 1.6 * FPS and y >= fin_real - 12: y = fb          # la cola se queda en la última toma
             tomas.append({'i': j, 'k': E[j]['k'], 'p': E[j]['p'], 'dur': (ini[j + 1] - ini[j]) / FPS if j + 1 < len(E) else E[j]['dur'], 'l0': x - ini[j], 'n': y - x, 'g': g + x - fa}); x = y
-        A = MIX[ep][round(fa / FPS * SR):round(fb / FPS * SR)].copy(); f = int(.05 * SR); r = np.linspace(0, 1, f)[:, None]; A[:f] *= r; A[-f:] *= r[::-1]
+        A = MIX[ep][round(fa / FPS * SR):round(fb / FPS * SR)].copy()
+        if k == len(segs) - 1 and s['ult'] + 1 < len(L): A = cola_limpia(A, round((L[s['ult'] + 1]['t0'] - .1 - fa / FPS) * SR), ep)
+        f = int(.05 * SR); r = np.linspace(0, 1, f)[:, None]; A[:f] *= r; A[-f:] *= r[::-1]
         audio.append(A)
         for l, txt, big in s['ls']:
             al, ok = alinear(ep, l); p = 0; tr = trozos(txt); tot = sum(t['n'] for c in tr for t in c)

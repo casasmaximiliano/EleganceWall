@@ -97,7 +97,7 @@ SHORTS = {
    ('s08_l01', "“I own / {5=five} of these. / I like what you did / with the wash and fold. / {$450,000=Four hundred fifty thousand}.”", {}),
    ('s08_l02', "You still owe / the bank / *{$392,822=three hundred ninety-two thousand eight hundred twenty-two}.* / Brokers and lawyers / take {$27,000=twenty-seven thousand}. / You'd walk away with / {$30,178=thirty thousand one hundred seventy-eight}.", {2: ('−$392,822', 'rojo'), 4: ('−$27,000', 'rojo'), 6: ('$30,178', 'verde')}),
    ('s08_l03', "Plus the / {$37,452=thirty-seven thousand four hundred fifty-two} / in your account. / {$67,630=Sixty-seven thousand six hundred thirty}. / {$7,630=Seven thousand six hundred thirty} more / than you started with.", {3: ('$67,630', 'verde'), 4: ('+$7,630', 'verde')}),
-   ('s10_l02', "So, Marcus's offer. / {$450,000=Four hundred fifty thousand dollars}, / and you walk away with / {$7,630=seven thousand six hundred thirty} more / than you started. / Would you / have sold? / {1=One} for yes, / {2=two} for no. / Tell me / in the comments.", {6: ('1 = YES', 'verde'), 7: ('2 = NO', 'rojo')})]},
+   ('s10_l02', "So, Marcus's offer. / {$450,000=Four hundred fifty thousand dollars}, / and you walk away with / {$7,630=seven thousand six hundred thirty} more / than you started. / Would you / have sold? / {1=One} for yes, / {2=two} for no. / Tell me / in the comments.", {7: ('1 = YES', 'verde'), 8: ('2 = NO', 'rojo')})]},
  'ep03_s4': {'ep': 'ep03', 'fecha': '2026-12-29T13:00:00', 'titulo': '“Passive Income,” 48 Hours a Week',
    'texto': 'Buy the machines, they said. The machines do the work, they said.', 'tags': ['passive income', 'passive income reality'],
    'gancho': '“Passive income,” they said', 'lineas': [
