@@ -159,6 +159,10 @@ if OPC.get('cerrar_en_corte'):
         e['t1'] = round(c - .06 - SALIDA[e['c']], 3); n += 1
         if e['t1'] - e['t0'] < .5: print(f"AVISO {e['c']} {e.get('text', e.get('value', ''))} en {e['t0']}: queda {e['t1'] - e['t0']:.2f} s")
     print(n, 'gráficos cerrados antes del corte')
+    # un globo que quedaría menos de 0,85 s y repite un monto que ya está en el subtítulo parece un parpadeo: se saca
+    nums = lambda x: set(re.findall(r'\d[\d,.]*\d|\d', x.get('en', '') if isinstance(x, dict) else str(x)))
+    fuera = [e for e in hud if e['c'] == 'callout' and 't1' in e and e['t1'] - e['t0'] < .85 and nums(e.get('text', '')) and any(nums(e['text']) & nums(z['text']) for z in hud if z['c'] == 'sub' and z['t0'] < e['t0'] + .6 and z['t1'] > e['t0'])]
+    hud[:] = [e for e in hud if not any(e is f for f in fuera)]; print(len(fuera), 'globos fugaces sacados:', [round(e['t0'], 1) for e in fuera])
 
 json.dump({'dur': DUR, 'lineas': tl}, open(f'{OUT}/timeline.json', 'w'), ensure_ascii=False, indent=1)
 json.dump({'dur': DUR, 'fps': 24, 'tomas': edl}, open(f'{OUT}/edl.json', 'w'), ensure_ascii=False, indent=1)

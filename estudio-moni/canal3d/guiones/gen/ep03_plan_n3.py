@@ -72,7 +72,7 @@ L[k] = {"toma": [V("e3c_jordan", "llega"), V("e3c_jordan", "cartel", fr(k, "And 
 k = "s07_l06"; a = fr(k, "After their")
 L[k] = {"toma": [V("e3c_libra", "balanza"), V("e3c_libra", "corte", a, ev=ev(k, "a dollar thirty", a))],
         "sub": sub("You keep $1.33 a pound", "Te quedan $1.33 por libra"), "sub_w": "a dollar thirty",
-        "hud": [co("thirty-three pounds", 760, 420, -260, -200, "clock", sub("33 lb per hour", "33 lb por hora"), color=AZ, hasta=entre(k, "thirty-three pounds", "After their"))],
+        "hud": [co("thirty-three pounds", 760, 420, 120, -240, "clock", sub("33 lb per hour", "33 lb por hora"), color=AZ, hasta=entre(k, "thirty-three pounds", "After their"))],
         "sfx": [sfx("drain", "the soap", -15), sfx("ka_ching", "a dollar thirty", -11)]}
 k = "s07_l07"
 L[k] = {"toma": [V("e3c_bolsas", "estante", de=6, a=10), V("e3c_bolsas", "etiquetas", fr(k, "By February"))], "sub": sub("60 → 170 lb a day", "60 → 170 lb por día"), "sub_w": "a hundred seventy",
@@ -124,7 +124,7 @@ L[k] = {"toma": [V("e3c_alquiler", "anios"), V("e3c_alquiler", "agua", a, ev=ev(
         "sfx": [sfx("golpe_grave", "nine more", -13), sfx("drain", "five hundred", -11), sfx("pop", "eighteen")]}
 k = "s08_l05"
 L[k] = {"toma": [V("e3c_crece", "pasillo"), V("e3c_crece", "estudiantes", fr(k, "The students"))], "sub": sub("The worst year is behind you.", "Lo peor ya pasó."), "sub_w": "The worst year",
-        "hud": [{"c": "linea", "en": 0, "hasta": round(pos(k, "The students") + .7, 2), "data": [GAN[x] for x in MESES[:11]], "start": 3, "letters": True, "icon": "up", "total": False, "x": 1430, "y": 330, "w": 860, "h": 480}],
+        "hud": [{"c": "linea", "en": 0, "hasta": round(pos(k, "The students") - .55, 2), "data": [GAN[x] for x in MESES[:11]], "start": 3, "letters": True, "icon": "up", "total": False, "x": 1430, "y": 330, "w": 860, "h": 480}],
         "sfx": [sfx("whoosh", en=0, gan=-13)]}
 k = "s08_l06"
 L[k] = {"toma": [V("e3c_clientas", "martes"), V("e3c_clientas", "uniformes", fr(k, "and which ones"))], "sfx": [sfx("puerta_campanita", "customers", -14)]}
@@ -145,7 +145,7 @@ fin0 = segp(k, w) + 1.0; lim1 = pos(k1, "seventy-five") - .25; paso = (D0 - fin0
 g0 = [(g, t / D0) for g, t in zip(gastos, ts) if t < D0]; g1 = [(g, (t - D0) / D1) for g, t in zip(gastos, ts) if t >= D0]
 def filas(gs): return [rl(i, a_, b_, pl[c], en=round(x, 3)) for (i, a_, b_, c), x in gs]
 L[k] = {"toma": [V("e3c_pyl", "orbita"), V("e3c_crece", "pasillo", fr(k, w))], "sub": SUBS(k, ("Forty-four", "44,073 washes", "44.073 lavados"), (w, "44,073 washes · $299,678 in sales", "44.073 lavados · $299,678 en ventas")),
-        "hud": [co("Forty-four", 700, 520, -220, -260, "store", sub("44,073 washes", "44.073 lavados"), color=AZ, hasta=entre(k, "Forty-four", w)),
+        "hud": [co("Forty-four", 700, 520, 240, -260, "store", sub("44,073 washes", "44.073 lavados"), color=AZ, hasta=entre(k, "Forty-four", w)),
                 {"c": "recibo", "id": "pyl", "palabra": w, "hasta": "linea:s09_l03", "icon": "receipt", "no": "0365", "max": 12, "width": 760, "title": sub("YEAR ONE", "AÑO UNO"),
                  "states": [{"linea": k, "palabra": w, "mode": "big", "x": 1500, "y": 30, "s": .68}, {"linea": "s09_l02", "en": 0, "mode": "small", "s": .5, "y": 30}]},
                 rl("income", "Self-service", "Autoservicio", pl['self'], en=round(segp(k, w) / D0, 3)), rl("income", "Wash-dry-fold", "Lavado y doblado", pl['wdf'], en=round((segp(k, w) + .4) / D0, 3))] + filas(g0),
@@ -178,7 +178,7 @@ L["s10_l01"] = {"toma": V("e3c_marzo", "nombres"), "sfx": [sfx("pop", "names")]}
 k = "s10_l02"
 L[k] = {"toma": [V("e3c_marcus", "espera"), V("e3c_marzo", "todas", fr(k, "and you walk")), V("e3c_pyl", "baja", fr(k, "Would you"))],
         "hud": [co("Four hundred", 1250, 740, 150, -430, "cash", usd(OFERTA), color=VERDE, mas=-.25, hasta=round(entre(k, "Four hundred", "and you walk") + .25, 2)),
-                co("seven thousand", 1260, 560, 260, -330, "piggy", sub(f"+{usd(MAS)}", f"+{usd(MAS)}"), color=VERDE, hasta=entre(k, "seven thousand", "Would you")),
+                co("seven thousand", 1600, 520, -220, -280, "piggy", sub(f"+{usd(MAS)}", f"+{usd(MAS)}"), color=VERDE, hasta=entre(k, "seven thousand", "Would you")),
                 {"c": "pregunta", "palabra": "Would you", "hasta": "fin", "amount": OFERTA, "icon": "store", "q": sub("Would you sell?", "¿Lo venderías?")}],
         "sfx": [sfx("monedas", "Four hundred"), sfx("ding", "One for yes", -10)]}
 k = "s10_l03"
