@@ -10,7 +10,7 @@ Uso: python3 vistas.py CARPETA [tema ...] [--vistas general,izq] [--force] [--sa
   --force    vuelve a renderizar aunque los archivos existan (si no, se saltean)
   --preview  render rápido a 640x360 en CARPETA/preview (para encuadrar cámaras)
   --hojas    solo rehace JSON y hojas de control (sin renderizar)
-Temas: room cuarto_noche cuarto_navidad pueblo_navidad cocina_navidad cocina bath meadow night show snow pista (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
+Temas: room cuarto_noche cuarto_navidad pueblo_navidad cocina_navidad cocina bath meadow night show snow pista plaza bosque casaabu playa (cuarto_noche = el cuarto de noche; show = escenario con telón, tarima y foco; pista = pista de carrera recta).
 
 La vista «general» usa exactamente la cámara de escenarios.camera() (loc (0,-10,2.2), lente 32, mirando a (0,6,1.3)).
 Lo que se agrega acá (paredes de los costados decoradas, puerta, ropero, inodoro, bañera, lomas alrededor del prado)
@@ -1108,8 +1108,11 @@ import valle as _valle  # noqa: E402
 TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
 import plaza as _plaza  # noqa: E402
 TEMAS["plaza"] = _plaza.TEMA  # 26/12: la plaza de juegos (episodios/juegos.py)
+import banio as _banio, bosque as _bosque, casa_abu as _casa_abu, jardin as _jardin, playa as _playa  # noqa: E401,E402
+TEMAS["bosque"], TEMAS["casaabu"], TEMAS["playa"] = _bosque.TEMA, _casa_abu.TEMA, _playa.TEMA  # 26/12
+TEMAS["bath"], TEMAS["meadow"] = _banio.TEMA, _jardin.TEMA  # 26/12: baño y jardín nuevos
 # la noche es el mismo prado, más oscuro y con luna
-TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
+TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (TEMAS["meadow"]["build"](), _banio.Z.anochecer()), sun="night")  # el jardín nuevo, de noche
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).
 # Se llama «cuarto_noche» y no «room_noche»: mundo.temas_disponibles("room") toma todo archivo que empiece con
 # «room_», y las vistas de noche se colarían como vistas del cuarto de día.
@@ -1399,6 +1402,7 @@ def main():
             for v in nombres:
                 with open(os.path.join(OUT, f"{tema}_{v}.json"), "w") as f:
                     json.dump(view_json(tema, v, cfg, cfg["vistas"][v]), f, ensure_ascii=False, indent=1)
+            fondo_plano(tema)
             hoja(tema, cfg, list(cfg["vistas"]))
             continue
         for v in nombres:

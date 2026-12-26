@@ -13,9 +13,12 @@ from collections import OrderedDict
 
 from PIL import Image, ImageChops
 
+import codos
+
 # resolución de trabajo: con las capas en alta (<rig>/hd, 1440 px) se arma a 900 px o más; sin ellas, 630 px
 _HD = os.path.isdir(os.path.join(os.environ.get("BOMBOLIN_RIG") or ".", "PIPO", "hd"))
 WS = float(os.environ.get("BOMBOLIN_WS") or (1.0 if _HD else 0.7))
+CODOS = os.environ.get("BOMBOLIN_CODOS", "1") == "1"  # codos de Bombolín (codos.py); 0 = brazos de una pieza
 
 
 class _Memoria:
@@ -132,8 +135,31 @@ class Rig:
         ang = round(ang)
         if ang == 0:
             return self.img(fname)
-        return self._memo((fname, ang), lambda: self.img(fname).rotate(
-            ang, resample=Image.BICUBIC, center=(pivot[0] * WS, pivot[1] * WS)))
+        b = self._codo(fname, ang, pivot)
+
+        def mk():
+            im = self.img(fname)
+            if im is None:
+                return None
+            if b:
+                im = codos.doblar(im, *b)
+            return im.rotate(ang, resample=Image.BICUBIC, center=(pivot[0] * WS, pivot[1] * WS))
+        return self._memo((fname, ang), mk)
+
+    def _codo(self, fname, ang, pivot):
+        """(eje, flexión) del codo si es un brazo y corresponde doblarlo (codos.py), o None."""
+        if not fname.startswith("arm_") or not CODOS:
+            return None
+        b = codos.flexion(ang, isinstance(self, Orient))
+        if not b:
+            return None
+        base = fname.replace("_front", "")  # la parte de adelante se dobla igual que el brazo entero
+        if not hasattr(self, "_ejes"):
+            self._ejes = {}
+        if base not in self._ejes:
+            im = self.img(base)
+            self._ejes[base] = codos.eje(im, (pivot[0] * WS, pivot[1] * WS)) if im is not None else None
+        return (self._ejes[base], b) if self._ejes[base] else None
 
     def _eye_data(self):
         """Por ojo: máscara del blanco (solo ese ojo) y área visible del iris en reposo (A0)."""
@@ -333,6 +359,9 @@ class Rig:
                 # un poco hacia adentro de la punta: el centro de la mano
                 self._punta[side] = (px + 0.85 * (xs[k] - px), py + 0.85 * (ys[k] - py), px, py)
             tx, ty, px, py = self._punta[side]
+            cd = self._codo(f"arm_{side}.png", round(ang), arm["pivot"])
+            if cd:
+                tx, ty = codos.punto(cd[0], cd[1], tx, ty)
             r = math.radians(ang)  # antihorario, como PIL
             x = px + (tx - px) * math.cos(r) + (ty - py) * math.sin(r)
             y = py - (tx - px) * math.sin(r) + (ty - py) * math.cos(r)
