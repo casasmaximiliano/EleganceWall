@@ -816,7 +816,7 @@ def cuarto_noche_build():
     cyl((NX, NY, 1.05), 0.2, 0.1, mat("nlampbase", tint(150, 205, 255), 0.4), v=24)
     cyl((NX, NY, 1.3), 0.04, 0.45, mat("nlampbase", tint(150, 205, 255), 0.4), v=12)
     cone((NX, NY, 1.6), 0.34, 0.16, 0.36, mat("nlampshade2", (255, 205, 150), 0.6, emis=2.6 * LUZ[2]))
-    S.point((NX - 0.2, NY, 1.55), 170 * LUZ[2], (255, 178, 100), 0.25)
+    S.point((NX - 0.2, NY, 1.55), 120 * LUZ[2], (255, 178, 100), 0.25, shadow=False)  # con sombra dejaba cuadrados duros
     # ---- guirnalda de lucecitas cálidas en los banderines (pared del fondo y paredes de los costados)
     BULB = [(255, 214, 120), (255, 175, 110), (255, 236, 170)]
 

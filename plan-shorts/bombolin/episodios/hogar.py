@@ -182,7 +182,8 @@ class Hogar:
                           (((P[..., 0] > 0.1) & (P[..., 0] < 1.9)) if k == 0 else ((P[..., 0] > 4.76) & (P[..., 0] < 6.4))) & (P[..., 1] < np.where(
                               (P[..., 0] > 1.2) & (P[..., 0] < 5.2), 8.45, 8.62))
             # la repisa blanca de la ventana no se mueve: queda delante de la tela
-            repisa = tela & (P[..., 2] > 2.5) & (P[..., 2] < 2.95) & (np.ptp(self.im.astype(np.int16), axis=2) < 42) if c is _CORTINAS else tela & False
+            repisa = (tela & (P[..., 0] > 1.07) & (P[..., 0] < 5.33) & (P[..., 2] > 2.6) & (P[..., 2] < 2.835) &
+                      ((P[..., 1] < 8.075) | (P[..., 2] > 2.79))) if c is _CORTINAS else tela & False  # medidas de escenarios.room
             repisa = cv2.dilate(cv2.morphologyEx(repisa.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 9), np.uint8)), np.ones((3, 3), np.uint8))
             tela &= repisa == 0
             tela = cv2.morphologyEx(tela.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
