@@ -127,6 +127,7 @@ Actualizado el 23/12/2026 con tus respuestas. Este documento reúne todas las re
 9. Capítulo: 1 o 2 personajes. Recopilación de canciones: la banda tocando, con instrumentos y notas musicales. Recopilación de capítulos: el grupo en una misma aventura.
 10. La esquina de abajo a la derecha queda libre, porque YouTube pone ahí la duración.
 11. Toto puede aparecer, pero no en todas.
+12. **Se arma con el mismo motor, escenario, luz y personajes del capítulo** (idea del usuario, 26/12), con los personajes acomodados para la miniatura. Sin borde blanco de calcomanía.
 
 ## 8. Títulos, descripción y listas
 

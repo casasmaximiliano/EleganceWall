@@ -1,6 +1,7 @@
 # Plan de mejoras de calidad (análisis del 26/12, pedido del usuario)
 
-> Propuesta: todavía sin aprobar. Lo hecho se marca acá.
+> **Aprobado por el usuario el 26/12: los 7 puntos.** Los movimientos van antes que la plaza, para que interactúen bien con los juegos.
+> Tras el estudio (`../analisis/estudio_26-12.md`), la playa queda última (13 %) y el bosque/casa del árbol pasa antes.
 
 ## Lo medido (guiones de los días 22 a 28 y video del día 28)
 - 783 acciones: senalar 145, mirar_camara 141, brazos_arriba 101, saltar_alto 84, temblar 78, girar 67 = 79 %. Trabajos con las manos, casi todos por otra vía (TRABAJO).
