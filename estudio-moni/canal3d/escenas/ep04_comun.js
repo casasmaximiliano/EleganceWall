@@ -12,7 +12,7 @@
 //   TESS          rubia, vincha azul, campera de hockey azul y blanca con el 88. o.userData.chicle(f 0..1) infla el globo (def 0 = sin globo)
 //   BRANDT        guardapolvo blanco, lupas en la frente, guantes celestes. pesas: true → sin guardapolvo, con cinturón de levantar. lupas: 'puestas' | 'frente' (def) | false
 //   KYLE          rubio, buzo violeta, auriculares con micrófono. Para la tablet: await tabletKyle(M, {...}) (abajo)
-//   DIANE         pelo plateado con rodete, tapado crema, pañuelo, zapatillas blancas
+//   DIANE         pelo plateado con rodete, tapado camel, pañuelo, zapatillas blancas
 //   DUENO_VIEJO   flaco, canoso, campera deportiva gastada, cara de cansado
 //   LEVANTADOR    await LEVANTADOR(M, i 0..5, {...}): seis enormes (h ≈ 1.95), musculosa, cinturón, manos con tiza. LEVANTADORES(M, [marcas]) trae los seis
 //   MAMA          pelo cobrizo con canas (parecida a TÚ), saquito lila
@@ -143,10 +143,10 @@ export async function KYLE(M, {expr = 'feliz', ...o} = {}) {
   K.cy(.008, .12, '#2b2f3d', .19, .085, .07, {...c, rx: 1.15, seg: 8}); K.sp(.018, '#2b2f3d', .165, .06, .15, {...c, seg: 10}); for (const s of [-1, 1]) K.cy(.006, .07, '#ffffff', s * .035, .12, .114, {...t, seg: 6}); return p }
 
 export async function DIANE(M, {expr = 'feliz', ...o} = {}) {
-  const p = await persona04(M, 'mini_female_d', {expr, estilo: {ceja: '#9aa0ae', pestanas: true, arrugas: false}, h: 1.58, ...o,
-    tinte: {c: {'11,3': '#dfe3ec', '15,3': '#f6cdaf', '9,3': '#f5b83d'}, b: {'3,3': '#f3e2c4', '1,3': '#ffffff', '9,3': '#6d7fc9', '15,3': '#f6cdaf'}}});
-  const K = kit(M), t = hueso(p, 'torso'); K.rb(.25, .1, .215, '#f3e2c4', 0, -.045, .004, {...t, rad: .02}); K.rb(.262, .026, .226, '#d9bd8c', 0, .02, .004, {...t, rad: .008});   // faldón y cinturón del tapado
-  for (const y of [.055, -.03]) K.sp(.009, '#b98d4f', .025, y, y > 0 ? .112 : .116, {...t, seg: 10}); K.to(.08, .02, '#6d7fc9', 0, .165, .012, {...t, rx: Math.PI / 2, s: [1.15, 1, 1]});
+  const p = await persona04(M, 'mini_female_d', {expr, estilo: {ceja: '#7f8696', pestanas: true, arrugas: false}, h: 1.58, ...o,
+    tinte: {c: {'11,3': '#b4bccd', '15,3': '#e8ac86', '9,3': '#f5b83d'}, b: {'3,3': '#cf9a5f', '1,3': '#ffffff', '9,3': '#4f63bd', '15,3': '#e8ac86'}}});
+  const K = kit(M), t = hueso(p, 'torso'); K.rb(.25, .1, .215, '#cf9a5f', 0, -.045, .004, {...t, rad: .02}); K.rb(.262, .026, .226, '#8a5a34', 0, .02, .004, {...t, rad: .008});   // faldón y cinturón del tapado
+  for (const y of [.055, -.03]) K.sp(.009, '#f2d9a8', .025, y, y > 0 ? .112 : .116, {...t, seg: 10}); K.to(.08, .02, '#4f63bd', 0, .165, .012, {...t, rx: Math.PI / 2, s: [1.15, 1, 1]});
   for (const l of ['leg-left', 'leg-right']) zapatilla(K, p, l, '#ffffff', '#dfe3ec'); return p }
 
 export async function DUENO_VIEJO(M, {expr = 'cansada', ...o} = {}) {

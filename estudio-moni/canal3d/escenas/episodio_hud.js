@@ -40,7 +40,7 @@ export default async function () {
   // caja: un componente por tramo; "reset" (p. ej. el cold open es un salto al futuro) arranca otra caja sin globito de diferencia
   if (D.caja.length) { const ref = Math.max(...D.caja.map(c => Math.abs(c.v))), tramos = [[]];
     D.caja.forEach(c => { if (c.reset && tramos.at(-1).length) tramos.push([]); tramos.at(-1).push(c) });
-    tramos.forEach((ks, i) => hud.caja({t0: ks[0].t, t1: i + 1 < tramos.length ? tramos[i + 1][0].t - .02 : D.dur, keys: ks, ref})) }
+    tramos.forEach((ks, i) => hud.caja({t0: ks[0].t, t1: i + 1 < tramos.length ? tramos[i + 1][0].t - .02 : D.caja_hasta ?? D.dur, keys: ks, ref})) }
   const recibos = {};
   for (const e of ev.filter(e => e.c === 'recibo_linea')) (recibos[e.id] ??= []).push({t: e.t0, icon: e.icon, label: e.label, amount: e.amount});
   for (const e of ev) {

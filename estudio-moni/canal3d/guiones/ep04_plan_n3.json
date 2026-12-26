@@ -1,0 +1,2985 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "caja_fuera_al_final": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "7": {
+   "musica": "tema_tension",
+   "musica_gan": -3,
+   "antes": {
+    "dur": 2.6,
+    "toma": "e4c_fila",
+    "p": {
+     "v": "llega",
+     "ev": 1.6
+    },
+    "sfx": [
+     {
+      "s": "golpe_grave",
+      "mas": 1.65,
+      "gan": -10
+     }
+    ]
+   }
+  },
+  "8": {
+   "musica": "tema_invierno",
+   "musica_gan": -3,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4c_vacio",
+    "p": {
+     "v": "cerca"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 7,
+      "icon": "phone",
+      "sub": {
+       "en": "MARCH",
+       "es": "MARZO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "9": {
+   "musica": "tema_cierre",
+   "musica_gan": -3,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e4c_munecas",
+    "p": {
+     "v": "techo"
+    },
+    "sfx": [
+     {
+      "s": "whoosh",
+      "mas": 0.1,
+      "gan": -10
+     }
+    ]
+   }
+  },
+  "10": {}
+ },
+ "lineas": {
+  "s07_l00": {
+   "toma": [
+    {
+     "k": "e4c_fila",
+     "p": {
+      "v": "espalda"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_fila",
+     "p": {
+      "v": "frio"
+     },
+     "en": 0.4934
+    },
+    {
+     "k": "e4c_fila",
+     "p": {
+      "v": "alta"
+     },
+     "en": 0.7934
+    }
+   ],
+   "sub": [
+    {
+     "en": "January 1st · 5 a.m.",
+     "es": "1 de enero · 5 de la mañana",
+     "desde": 0.0
+    },
+    {
+     "en": "8°F outside",
+     "es": "13 °C bajo cero",
+     "desde": 0.5011
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 1.0154,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s07_l01": {
+   "toma": [
+    {
+     "k": "e4c_discos",
+     "p": {
+      "v": "otros",
+      "ev": 1.75
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_discos",
+     "p": {
+      "v": "meses"
+     },
+     "en": 0.4289
+    },
+    {
+     "k": "e4c_discos",
+     "p": {
+      "v": "tuyo",
+      "ev": 0.83
+     },
+     "en": 0.6803
+    },
+    {
+     "k": "e4c_entran",
+     "p": {
+      "v": "altas"
+     },
+     "en": 0.8959
+    }
+   ],
+   "sub": [
+    {
+     "en": "January: 10–12% of a gym's sign-ups",
+     "es": "Enero: 10–12% de las altas del año",
+     "desde": 0.1542
+    },
+    {
+     "en": "January: 18% of yours",
+     "es": "Enero: 18% de las tuyas",
+     "desde": 0.7565
+    },
+    {
+     "en": "96 new members",
+     "es": "96 socios nuevos",
+     "desde": 0.9008
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.1591,
+     "mas": 0.0,
+     "hasta": 2.36,
+     "bottom": 170,
+     "text": {
+      "en": "Surveys: GymMaster, IHRSA",
+      "es": "Encuestas: GymMaster, IHRSA"
+     }
+    },
+    {
+     "c": "callout",
+     "en": 0.9057,
+     "mas": 0.0,
+     "hasta": "fin",
+     "at": {
+      "x": 900,
+      "y": 470
+     },
+     "dx": 260,
+     "dy": -190,
+     "icon": "staff",
+     "text": "96"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1591,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.7614,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.9951,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s07_l02": {
+   "toma": [
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "pizarra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "cobra"
+     },
+     "en": 0.2924
+    },
+    {
+     "k": "e4c_garantia",
+     "p": {
+      "v": "plata"
+     },
+     "en": 0.5233
+    },
+    {
+     "k": "e4c_garantia",
+     "p": {
+      "v": "sello",
+      "ev": 1.9
+     },
+     "en": 0.7269
+    },
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "certificado"
+     },
+     "en": 0.9321
+    }
+   ],
+   "sub": [
+    {
+     "en": "12 months for the price of 10",
+     "es": "12 meses al precio de 10",
+     "desde": 0.0239
+    },
+    {
+     "en": "$490 up front",
+     "es": "$490 por adelantado",
+     "desde": 0.2972
+    },
+    {
+     "en": "State guarantee: on file",
+     "es": "Garantía del estado: presentada",
+     "desde": 0.528
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.302,
+     "mas": 0.0,
+     "hasta": 2.01,
+     "at": {
+      "x": 1310,
+      "y": 560
+     },
+     "dx": 190,
+     "dy": -270,
+     "icon": "cash",
+     "text": "$490"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.4339,
+     "mas": 0.5,
+     "gan": -14
+    },
+    {
+     "s": "sello",
+     "en": 0.9417,
+     "mas": -0.35,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s07_l03": {
+   "toma": [
+    {
+     "k": "e4c_treinta",
+     "p": {},
+     "en": 0
+    },
+    {
+     "k": "e4c_brandt",
+     "p": {
+      "v": "guardapolvo"
+     },
+     "en": 0.4845
+    },
+    {
+     "k": "e4c_brandt",
+     "p": {
+      "v": "pesas"
+     },
+     "en": 0.8308
+    }
+   ],
+   "sub": [
+    {
+     "en": "36 people say yes",
+     "es": "36 personas dicen que sí",
+     "desde": 0.0
+    },
+    {
+     "en": "One of them: Dr. Brandt",
+     "es": "Una de ellas: la Dra. Brandt",
+     "desde": 0.4952
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0,
+     "mas": 0.0,
+     "hasta": 1.97,
+     "at": {
+      "x": 960,
+      "y": 420
+     },
+     "dx": 330,
+     "dy": -170,
+     "icon": "staff",
+     "text": "36"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0,
+     "mas": 0.1,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0214,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s07_l04": {
+   "toma": [
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "plata"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_alquiler",
+     "p": {},
+     "en": 0.5176
+    },
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "mama",
+      "ev": 0.92
+     },
+     "en": 0.7871
+    },
+    {
+     "k": "e4c_vacio",
+     "p": {
+      "v": "enero"
+     },
+     "en": 1.2284
+    }
+   ],
+   "sub": [
+    {
+     "en": "36 × $490 = $17,640",
+     "es": "36 × $490 = $17,640",
+     "desde": 0.1765
+    },
+    {
+     "en": " ",
+     "es": " ",
+     "desde": 0.5255
+    },
+    {
+     "en": "Mom's card: approved",
+     "es": "La tarjeta de mamá: aprobada",
+     "desde": 0.795
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4c_prep",
+     "en": 0.0,
+     "mas": 0,
+     "hasta": 2.79,
+     "icon": "calendar",
+     "no": "0101",
+     "max": 2,
+     "width": 560,
+     "title": {
+      "en": "Prepaid years",
+      "es": "Años prepagos"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1600,
+       "y": 50,
+       "s": 0.72
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_prep",
+     "icon": "staff",
+     "label": {
+      "en": "36 × $490",
+      "es": "36 × $490"
+     },
+     "amount": 17640,
+     "en": 0.0,
+     "mas": 0.1
+    },
+    {
+     "c": "nivel",
+     "en": 1.0,
+     "mas": 1.0,
+     "dur": 2.5,
+     "n": 6,
+     "icon": "staff",
+     "sub": {
+      "en": "HIDDEN COST #3",
+      "es": "COSTO OCULTO #3"
+     },
+     "of": 7
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.3008,
+     "mas": 0.7,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5333,
+     "mas": 0.45,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.9324,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "whoosh",
+     "en": 1.0,
+     "mas": 1.0,
+     "gan": -8
+    },
+    {
+     "s": "stinger_nivel",
+     "en": 1.0,
+     "mas": 1.1,
+     "gan": -6
+    }
+   ],
+   "pausa": 3.6,
+   "fondo_gan": [
+    {
+     "en": 1,
+     "mas": 0.15,
+     "dur": 0.7,
+     "gan": -30,
+     "rampa": 0.1
+    }
+   ]
+  },
+  "s07_l05": {
+   "toma": [
+    {
+     "k": "e4c_entran",
+     "p": {
+      "v": "caras"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_entran",
+     "p": {
+      "v": "avalancha"
+     },
+     "en": 0.7576
+    },
+    {
+     "k": "e4c_entran",
+     "p": {
+      "v": "alta"
+     },
+     "en": 1.145
+    }
+   ],
+   "sub": {
+    "en": "They all come back.",
+    "es": "Vuelven todos."
+   },
+   "sub_en": 0.7866,
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.7866,
+     "mas": 0.1,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 0.55,
+     "gan": -9
+    }
+   ],
+   "pausa": 2.0
+  },
+  "s07_l06": {
+   "toma": [
+    {
+     "k": "e4c_reloj",
+     "p": {
+      "de": [
+       5,
+       29
+      ],
+      "a": 1
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_44",
+     "p": {
+      "v": "alta"
+     },
+     "en": 0.152
+    },
+    {
+     "k": "e4c_44",
+     "p": {
+      "v": "cintas"
+     },
+     "en": 0.3607
+    },
+    {
+     "k": "e4c_44",
+     "p": {
+      "v": "tu",
+      "ev": 0.67
+     },
+     "en": 0.6381
+    },
+    {
+     "k": "e4c_44",
+     "p": {
+      "v": "cola"
+     },
+     "en": 0.866
+    }
+   ],
+   "sub": [
+    {
+     "en": "5:30 p.m.",
+     "es": "17:30",
+     "desde": 0.0
+    },
+    {
+     "en": "44 people",
+     "es": "44 personas",
+     "desde": 0.1586
+    },
+    {
+     "en": "44 people · 6 treadmills",
+     "es": "44 personas · 6 cintas",
+     "desde": 0.3672
+    },
+    {
+     "en": "The members who show up",
+     "es": "Los socios que sí vienen",
+     "desde": 0.8725
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1651,
+     "mas": 0.0,
+     "hasta": 1.2,
+     "at": {
+      "x": 960,
+      "y": 480
+     },
+     "dx": 380,
+     "dy": -260,
+     "icon": "staff",
+     "text": "44"
+    },
+    {
+     "c": "ocultos",
+     "en": 0.6512,
+     "mas": 0.0,
+     "hasta": 1.29,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "dx": 330,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "alert"
+      },
+      {
+       "n": 2,
+       "t": 0,
+       "icon": "build"
+      },
+      {
+       "n": 3,
+       "icon": "staff",
+       "linea": "s07_l06",
+       "en": 0.7258,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.2
+    },
+    {
+     "s": "pop",
+     "en": 0.1651,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.7258,
+     "mas": 0.75,
+     "gan": -7
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s07_l07": {
+   "toma": [
+    {
+     "k": "e4c_cinta4",
+     "p": {
+      "v": "muere",
+      "ev": 1.75
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Treadmill #4",
+    "es": "La cinta n.º 4"
+   },
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 1.0,
+     "mas": -0.1,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 0.72,
+     "gan": -8
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s07_l08": {
+   "toma": [
+    {
+     "k": "e4c_cinta4",
+     "p": {
+      "v": "abierta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_cinta4",
+     "p": {
+      "v": "repuestos"
+     },
+     "en": 0.3087
+    },
+    {
+     "k": "e4c_refuerzo",
+     "p": {},
+     "en": 0.6374
+    }
+   ],
+   "sub": [
+    {
+     "en": "Repairs, 2 months: −$3,480",
+     "es": "Arreglos, 2 meses: −$3,480",
+     "desde": 0.3142
+    },
+    {
+     "en": "Evening help: −$3,350",
+     "es": "Refuerzo de tarde: −$3,350",
+     "desde": 0.8522
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4c_c3",
+     "en": 0.3197,
+     "mas": -0.35,
+     "hasta": "fin",
+     "icon": "staff",
+     "no": "0228",
+     "max": 3,
+     "width": 640,
+     "title": {
+      "en": "The ones who show up",
+      "es": "Los que vienen"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1520,
+       "y": 120,
+       "s": 0.76
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_c3",
+     "icon": "repair",
+     "label": {
+      "en": "Belts, motor, cables",
+      "es": "Bandas, motor, cables"
+     },
+     "amount": -3480,
+     "en": 0.3197,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_c3",
+     "icon": "staff",
+     "label": {
+      "en": "Evening help",
+      "es": "Refuerzo de tarde"
+     },
+     "amount": -3350,
+     "en": 0.8577,
+     "mas": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.3197,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.8577,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 1.0,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s07_l09": {
+   "toma": [
+    {
+     "k": "e4c_levantadores",
+     "p": {
+      "v": "miran"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_levantadores",
+     "p": {
+      "v": "salen"
+     },
+     "en": 0.3533
+    },
+    {
+     "k": "e4c_levantadores",
+     "p": {
+      "v": "piso"
+     },
+     "en": 0.6446
+    }
+   ],
+   "sub": {
+    "en": "Your lifters quit.",
+    "es": "Tus levantadores se dan de baja."
+   },
+   "sub_en": 0.4281,
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.666,
+     "mas": -0.5,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s07_l10": {
+   "toma": [
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0.4063
+    },
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "pies"
+     },
+     "en": 0.6542
+    }
+   ],
+   "sub": [
+    {
+     "en": "A Thursday",
+     "es": "Un jueves",
+     "desde": 0.0
+    },
+    {
+     "en": "A Thursday, 5:40 p.m.",
+     "es": "Un jueves, 17:40",
+     "desde": 0.2062
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.4221,
+     "mas": -0.3,
+     "gan": -14
+    }
+   ],
+   "pausa": 0.6,
+   "fondo_gan": [
+    {
+     "en": 0.2,
+     "dur": "fin",
+     "gan": -5,
+     "rampa": 1.0
+    }
+   ]
+  },
+  "s07_l11": {
+   "toma": [
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "espera"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_reloj",
+     "p": {
+      "de": [
+       6,
+       4
+      ],
+      "a": 1,
+      "quien": "hal",
+      "hora": "tarde"
+     },
+     "en": 0.52
+    },
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "cierre"
+     },
+     "en": 0.8168
+    }
+   ],
+   "sub": [
+    {
+     "en": "25 minutes, waiting for a bike",
+     "es": "25 minutos esperando una bici",
+     "desde": 0.063
+    },
+    {
+     "en": " ",
+     "es": " ",
+     "desde": 0.8266
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0728,
+     "mas": 0.0,
+     "hasta": 1.98,
+     "at": {
+      "x": 780,
+      "y": 330
+     },
+     "dx": -210,
+     "dy": -110,
+     "icon": "clock",
+     "text": {
+      "en": "25 min",
+      "es": "25 min"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 2.6
+    }
+   ],
+   "pausa": 1.0,
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": "fin",
+     "gan": -5,
+     "rampa": 0.3
+    }
+   ]
+  },
+  "s07_l12": {
+   "toma": [
+    {
+     "k": "e4c_llegoTarde",
+     "p": {
+      "v": "cable"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_llegoTarde",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0.5613
+    },
+    {
+     "k": "e4c_hal",
+     "p": {
+      "v": "afuera"
+     },
+     "en": 1.2006
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 0.55,
+     "gan": -14
+    }
+   ],
+   "pausa": 2.7,
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 5.641,
+     "gan": -7,
+     "rampa": 0.3
+    }
+   ]
+  },
+  "s07_l13": {
+   "toma": [
+    {
+     "k": "e4c_mural",
+     "p": {
+      "v": "ancho",
+      "mes": 8,
+      "ev": 1.23
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_mural",
+     "p": {
+      "v": "cerca",
+      "mes": 8,
+      "ev": -1
+     },
+     "en": 0.5459
+    },
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "plata"
+     },
+     "en": 0.7924
+    }
+   ],
+   "sub": {
+    "en": "January: +$16,358",
+    "es": "Enero: +$16,358"
+   },
+   "sub_en": 0.2573,
+   "caja": [
+    {
+     "v": 17775,
+     "en": 0.2573,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.3348,
+     "mas": 0.3,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s07_l14": {
+   "toma": [
+    {
+     "k": "e4c_prepago",
+     "p": {
+      "v": "saca",
+      "ev": 0.9
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_44",
+     "p": {
+      "v": "casi"
+     },
+     "en": 0.2024
+    },
+    {
+     "k": "e4c_prepago",
+     "p": {
+      "v": "queda",
+      "ev": 0.4
+     },
+     "en": 0.3969
+    },
+    {
+     "k": "e4c_vales",
+     "p": {},
+     "en": 0.7142
+    }
+   ],
+   "sub": [
+    {
+     "en": "January without the prepaid: −$770",
+     "es": "Enero sin los prepagos: −$770",
+     "desde": 0.4358
+    },
+    {
+     "en": "A year of workouts you still owe",
+     "es": "Un año de clases que todavía debés",
+     "desde": 0.7197
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4c_ene",
+     "en": 0.408,
+     "mas": -0.35,
+     "hasta": 2.15,
+     "icon": "calendar",
+     "no": "0131",
+     "max": 3,
+     "width": 620,
+     "title": {
+      "en": "January",
+      "es": "Enero"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1600,
+       "y": 40,
+       "s": 0.7
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_ene",
+     "icon": "up",
+     "label": {
+      "en": "The month",
+      "es": "El mes"
+     },
+     "amount": 16358,
+     "en": 0.408,
+     "mas": -0.2
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_ene",
+     "icon": "staff",
+     "label": {
+      "en": "36 prepaid years",
+      "es": "36 años prepagos"
+     },
+     "amount": -17128,
+     "en": 0.4414,
+     "mas": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.2135,
+     "mas": -0.75,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.4414,
+     "mas": 1.2,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s07_l15": {
+   "toma": [
+    {
+     "k": "e4c_dolar",
+     "p": {
+      "v": "anio",
+      "ev": 1.6
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_dolar",
+     "p": {
+      "v": "dolar",
+      "ev": 0.56
+     },
+     "en": 0.4837
+    }
+   ],
+   "sub": [
+    {
+     "en": "January vs. eight months of losses",
+     "es": "Enero contra ocho meses de pérdidas",
+     "desde": 0.0
+    },
+    {
+     "en": "57¢ of every $1 you lost",
+     "es": "57¢ de cada $1 que perdiste",
+     "desde": 0.5706
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 1.0,
+     "mas": -0.2,
+     "gan": -11
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s08_l00": {
+   "toma": [
+    {
+     "k": "e4c_desague",
+     "p": {},
+     "en": 0
+    },
+    {
+     "k": "e4c_vacio",
+     "p": {
+      "v": "barre"
+     },
+     "en": 0.558
+    },
+    {
+     "k": "e4c_reloj",
+     "p": {
+      "de": [
+       2,
+       10
+      ],
+      "a": 2,
+      "hora": "dia"
+     },
+     "en": 0.8456
+    }
+   ],
+   "sub": {
+    "en": "February: −$1,166",
+    "es": "Febrero: −$1,166"
+   },
+   "sub_en": 0.1875,
+   "caja": [
+    {
+     "v": 16609,
+     "en": 0.1875,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.2749,
+     "mas": 0.4,
+     "gan": -11
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.8642,
+     "mas": 0.4,
+     "gan": -13,
+     "hasta": 1.8
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s08_l01": {
+   "toma": [
+    {
+     "k": "e4c_llamar",
+     "p": {
+      "v": "duda"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_lista",
+     "p": {
+      "v": "marca"
+     },
+     "en": 0.6401
+    },
+    {
+     "k": "e4c_llamar",
+     "p": {
+      "v": "llaman"
+     },
+     "en": 0.8792
+    }
+   ],
+   "sub": {
+    "en": "March: you call the sleepers",
+    "es": "Marzo: llamás a los dormidos"
+   },
+   "sub_en": 0.1014,
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.6592,
+     "mas": -0.1,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s08_l02": {
+   "toma": [
+    {
+     "k": "e4c_diez",
+     "p": {
+      "v": "pizarra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_diez",
+     "p": {
+      "v": "seis"
+     },
+     "en": 0.5541
+    },
+    {
+     "k": "e4c_diez",
+     "p": {
+      "v": "nadie"
+     },
+     "en": 0.7809
+    }
+   ],
+   "sub": [
+    {
+     "en": "10 a.m. · the slow hour",
+     "es": "10 de la mañana · la hora lenta",
+     "desde": 0.1028
+    },
+    {
+     "en": "10 a.m. · 6 free treadmills",
+     "es": "10 de la mañana · 6 cintas libres",
+     "desde": 0.5624
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s08_l03": {
+   "toma": [
+    {
+     "k": "e4c_mostrador",
+     "p": {
+      "v": "chicle"
+     },
+     "en": 0
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "TESS",
+     "sub": {
+      "en": "front desk",
+      "es": "recepción"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 0.72,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s08_l04": {
+   "toma": [
+    {
+     "k": "e4c_llamar",
+     "p": {
+      "v": "encoge"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_tablero",
+     "p": {
+      "v": "sesenta",
+      "ev": 0.5
+     },
+     "en": 0.1473
+    },
+    {
+     "k": "e4c_noAtiende",
+     "p": {},
+     "en": 0.288
+    },
+    {
+     "k": "e4c_tablero",
+     "p": {
+      "v": "bajas",
+      "ev": 0.15
+     },
+     "en": 0.4301
+    },
+    {
+     "k": "e4c_cuotas",
+     "p": {},
+     "en": 0.6454
+    },
+    {
+     "k": "e4c_llamar",
+     "p": {
+      "v": "cortes",
+      "ev": 0.7
+     },
+     "en": 0.86
+    }
+   ],
+   "sub": [
+    {
+     "en": "60 calls",
+     "es": "60 llamadas",
+     "desde": 0.1518
+    },
+    {
+     "en": "14 don’t pick up",
+     "es": "14 no atienden",
+     "desde": 0.2925
+    },
+    {
+     "en": "20 quit",
+     "es": "20 se dan de baja",
+     "desde": 0.4346
+    },
+    {
+     "en": "20 × $49 = −$980 a month",
+     "es": "20 × $49 = −$980 por mes",
+     "desde": 0.6805
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.685,
+     "mas": 0.0,
+     "hasta": 1.64,
+     "at": {
+      "x": 1180,
+      "y": 420
+     },
+     "dx": 220,
+     "dy": -190,
+     "icon": "calendar",
+     "value": -980,
+     "unit": {
+      "en": "/month",
+      "es": "/mes"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.297,
+     "mas": -0.2,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.4391,
+     "mas": 0.9,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.869,
+     "mas": -0.9,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s08_l05": {
+   "toma": [
+    {
+     "k": "e4c_despiertan",
+     "p": {
+      "ev": 0.35
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_vuelve",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0.3292
+    },
+    {
+     "k": "e4c_reloj",
+     "p": {
+      "de": [
+       9,
+       56
+      ],
+      "a": 0.4,
+      "quien": "hal",
+      "hora": "manana",
+      "clima": "sol"
+     },
+     "en": 0.855
+    },
+    {
+     "k": "e4c_vuelve",
+     "p": {
+      "v": "saludo"
+     },
+     "en": 1.1025
+    }
+   ],
+   "sub": [
+    {
+     "en": "26 come back",
+     "es": "26 vuelven",
+     "desde": 0.0206
+    },
+    {
+     "en": "Tuesday · 10 a.m.",
+     "es": "Martes · 10 de la mañana",
+     "desde": 0.3371
+    },
+    {
+     "en": "9:56 · four minutes early",
+     "es": "9:56 · cuatro minutos antes",
+     "desde": 0.8864
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1069,
+     "mas": 0.5,
+     "gan": -12
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.5344,
+     "mas": -0.3,
+     "gan": -14
+    },
+    {
+     "s": "tic_tac",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -13,
+     "hasta": 1.2
+    }
+   ],
+   "pausa": 2.2
+  },
+  "s08_l06": {
+   "toma": [
+    {
+     "k": "e4c_mural",
+     "p": {
+      "v": "cerca",
+      "mes": 10,
+      "ev": 0.64
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_mural",
+     "p": {
+      "v": "ancho",
+      "mes": 11,
+      "ev": 0.4
+     },
+     "en": 0.3216
+    },
+    {
+     "k": "e4c_normal",
+     "p": {
+      "v": "cartel",
+      "ev": 0.35,
+      "ev2": 0.84
+     },
+     "en": 0.5732
+    },
+    {
+     "k": "e4c_normal",
+     "p": {
+      "v": "normal"
+     },
+     "en": 0.805
+    }
+   ],
+   "sub": [
+    {
+     "en": "March: +$2,165",
+     "es": "Marzo: +$2,165",
+     "desde": 0.052
+    },
+    {
+     "en": "April: +$1,199",
+     "es": "Abril: +$1,199",
+     "desde": 0.3604
+    },
+    {
+     "en": " ",
+     "es": " ",
+     "desde": 0.5788
+    },
+    {
+     "en": "Two normal months that work",
+     "es": "Dos meses normales que funcionan",
+     "desde": 0.8106
+    }
+   ],
+   "caja": [
+    {
+     "v": 18774,
+     "en": 0.0575,
+     "mas": 0.1
+    },
+    {
+     "v": 19973,
+     "en": 0.366,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.3328,
+     "mas": -0.7,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5844,
+     "mas": -0.8,
+     "gan": -13
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5844,
+     "mas": 0.35,
+     "gan": -14
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s08_l07": {
+   "toma": [
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "cuenta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "once"
+     },
+     "en": 0.648
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DIANE",
+     "sub": {
+      "en": "owns 11 gyms",
+      "es": "tiene 11 gimnasios"
+     },
+     "icon": "business",
+     "at": {
+      "x": 90,
+      "y": 300
+     },
+     "en": 0.6725,
+     "hasta": 1.74
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.0049,
+     "mas": 0.0,
+     "gan": -16
+    },
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s08_l08": {
+   "toma": [
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "cinta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "socios"
+     },
+     "en": 0.2442
+    },
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "precio"
+     },
+     "en": 0.48
+    },
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "contador"
+     },
+     "en": 0.8062
+    }
+   ],
+   "sub": [
+    {
+     "en": "$300 per member",
+     "es": "$300 por socio",
+     "desde": 0.4868
+    },
+    {
+     "en": "$300 per member, on closing day",
+     "es": "$300 por socio, el día del cierre",
+     "desde": 0.813
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DIANE",
+     "sub": {
+      "en": "the buyer",
+      "es": "la compradora"
+     },
+     "icon": "business",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 3.03
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.8198,
+     "mas": -0.5,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s08_l09": {
+   "toma": [
+    {
+     "k": "e4c_fichas",
+     "p": {
+      "v": "316"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_oferta",
+     "p": {
+      "v": "oferta",
+      "ev": 0.6799999999999999
+     },
+     "en": 0.3277
+    },
+    {
+     "k": "e4c_bultos",
+     "p": {
+      "ev": 0.45
+     },
+     "en": 0.6741
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your members: 316",
+     "es": "Tus socios: 316",
+     "desde": 0.0488
+    },
+    {
+     "en": "316 × $300 = $94,800",
+     "es": "316 × $300 = $94,800",
+     "desde": 0.3765
+    },
+    {
+     "en": "+ she takes the lease and the loan",
+     "es": "+ se queda con el alquiler y el préstamo",
+     "desde": 0.6827
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.6913,
+     "mas": -0.6,
+     "gan": -13
+    },
+    {
+     "s": "whoosh",
+     "en": 0.6913,
+     "mas": 0.4,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s08_l10": {
+   "toma": [
+    {
+     "k": "e4c_noche",
+     "p": {
+      "v": "cuentas",
+      "hora": "manana"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_oferta",
+     "p": {
+      "v": "suma",
+      "ev": 0.81
+     },
+     "en": 0.189
+    },
+    {
+     "k": "e4c_oferta",
+     "p": {
+      "v": "mas",
+      "ev": 0.5
+     },
+     "en": 0.6452
+    }
+   ],
+   "sub": [
+    {
+     "en": "$19,973 + $94,800",
+     "es": "$19,973 + $94,800",
+     "desde": 0.0
+    },
+    {
+     "en": "$19,973 + $94,800 = $114,773",
+     "es": "$19,973 + $94,800 = $114,773",
+     "desde": 0.2299
+    },
+    {
+     "en": "+$14,773 vs. your savings",
+     "es": "+$14,773 contra tus ahorros",
+     "desde": 0.6509
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.6566,
+     "mas": -1.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s08_l11": {
+   "toma": [
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "condicion"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_cuelga",
+     "p": {
+      "ev": 0.5
+     },
+     "en": 0.3999
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DIANE",
+     "sub": {
+      "en": "one condition",
+      "es": "una condición"
+     },
+     "icon": "business",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 0.99
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s08_l12": {
+   "toma": [
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "mira"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_duenoViejo",
+     "p": {},
+     "en": 0.491
+    },
+    {
+     "k": "e4c_reloj",
+     "p": {
+      "de": [
+       10,
+       26
+      ],
+      "a": 0.3,
+      "hora": "manana",
+      "clima": "sol"
+     },
+     "en": 1.1506
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -9,
+     "hasta": 1.8
+    }
+   ],
+   "pausa": 2.0,
+   "fondo_gan": [
+    {
+     "en": 0.4,
+     "dur": "fin",
+     "gan": -6,
+     "rampa": 0.4
+    }
+   ]
+  },
+  "s08_l13": {
+   "toma": [
+    {
+     "k": "e4c_lista",
+     "p": {
+      "v": "lista"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_fichas",
+     "p": {
+      "v": "tercio",
+      "ev": 0.54
+     },
+     "en": 0.4173
+    },
+    {
+     "k": "e4c_oferta",
+     "p": {
+      "v": "baja",
+      "ev": 0.82
+     },
+     "en": 0.722
+    }
+   ],
+   "sub": [
+    {
+     "en": "148 sleepers you haven't called",
+     "es": "148 dormidos sin llamar",
+     "desde": 0.0411
+    },
+    {
+     "en": "If 1 in 3 quits: −49 members",
+     "es": "Si se va 1 de cada 3: −49 socios",
+     "desde": 0.4248
+    },
+    {
+     "en": "Her offer: $80,100",
+     "es": "Su oferta: $80,100",
+     "desde": 0.8381
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.4323,
+     "mas": 0.9,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 1.0,
+     "mas": -0.1,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s08_l14": {
+   "toma": [
+    {
+     "k": "e4c_oferta",
+     "p": {
+      "v": "setenta",
+      "ev": 1.1,
+      "ev2": 1.53
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_noche",
+     "p": {
+      "v": "cuentas"
+     },
+     "en": 0.6074
+    }
+   ],
+   "sub": [
+    {
+     "en": "$19,973 + $80,100 = $100,073",
+     "es": "$19,973 + $80,100 = $100,073",
+     "desde": 0.1049
+    },
+    {
+     "en": "One year of your life: +$73",
+     "es": "Un año de tu vida: +$73",
+     "desde": 0.8505
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s08_l15": {
+   "toma": [
+    {
+     "k": "e4c_diane",
+     "p": {
+      "v": "noche"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "One night.",
+    "es": "Una noche."
+   },
+   "sub_en": 0.64,
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1.0,
+     "mas": 0.9,
+     "gan": -12
+    }
+   ],
+   "pausa": 2.0,
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": "fin",
+     "gan": -6,
+     "rampa": 0.3
+    }
+   ]
+  },
+  "s09_l00": {
+   "toma": [
+    {
+     "k": "e4c_munecas",
+     "p": {
+      "v": "baja"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_ventas",
+     "p": {
+      "v": "entra",
+      "ev": 0.96
+     },
+     "en": 0.2898
+    },
+    {
+     "k": "e4c_ventas",
+     "p": {
+      "v": "alquiler",
+      "ev": 0.91
+     },
+     "en": 0.6874
+    }
+   ],
+   "sub": [
+    {
+     "en": "Year one, in: $168,894",
+     "es": "Año uno, entró: $168,894",
+     "desde": 0.2954
+    },
+    {
+     "en": "Rent alone: −$69,660",
+     "es": "Solo el alquiler: −$69,660",
+     "desde": 0.784
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e4c_pyl",
+     "en": 0.301,
+     "mas": -0.3,
+     "hasta": "linea:s09_l02",
+     "icon": "receipt",
+     "no": "0365",
+     "max": 9,
+     "width": 680,
+     "title": {
+      "en": "YEAR ONE",
+      "es": "AÑO UNO"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1580,
+       "y": 30,
+       "s": 0.78
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "income",
+     "label": {
+      "en": "Monthly dues",
+      "es": "Cuotas"
+     },
+     "amount": 139944,
+     "en": 0.0,
+     "mas": 2.77
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "income",
+     "label": {
+      "en": "Join fees",
+      "es": "Inscripciones"
+     },
+     "amount": 11310,
+     "en": 0.0,
+     "mas": 3.07
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "income",
+     "label": {
+      "en": "Prepaid years",
+      "es": "Años prepagos"
+     },
+     "amount": 17640,
+     "en": 0.0,
+     "mas": 3.37
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "key",
+     "label": {
+      "en": "Rent",
+      "es": "Alquiler"
+     },
+     "amount": -69660,
+     "en": 0.0,
+     "mas": 7.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "staff",
+     "label": {
+      "en": "Tess",
+      "es": "Tess"
+     },
+     "amount": -40188,
+     "en": 0.0,
+     "mas": 7.81
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "staff",
+     "label": {
+      "en": "Evening help",
+      "es": "Refuerzo"
+     },
+     "amount": -3350,
+     "en": 0.0,
+     "mas": 8.11
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "bank",
+     "label": {
+      "en": "Equipment loan",
+      "es": "Equipos"
+     },
+     "amount": -11100,
+     "en": 0.0,
+     "mas": 8.42
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "power",
+     "label": {
+      "en": "Utilities",
+      "es": "Servicios"
+     },
+     "amount": -16800,
+     "en": 0.0,
+     "mas": 8.72
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "business",
+     "label": {
+      "en": "Insurance",
+      "es": "Seguro"
+     },
+     "amount": -4140,
+     "en": 0.0,
+     "mas": 9.02
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "percent",
+     "label": {
+      "en": "Software & fees",
+      "es": "Software y tarjetas"
+     },
+     "amount": -7780,
+     "en": 0.0,
+     "mas": 9.33
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "build",
+     "label": {
+      "en": "The new floor",
+      "es": "El piso nuevo"
+     },
+     "amount": -9068,
+     "en": 0.0,
+     "mas": 9.63
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "repair",
+     "label": {
+      "en": "Repairs",
+      "es": "Arreglos"
+     },
+     "amount": -5520,
+     "en": 0.0,
+     "mas": 9.94
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "ads",
+     "label": {
+      "en": "Ads",
+      "es": "Publicidad"
+     },
+     "amount": -5600,
+     "en": 0.0,
+     "mas": 10.24
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e4c_pyl",
+     "icon": "supplies",
+     "label": {
+      "en": "Everything else",
+      "es": "Lo demás"
+     },
+     "amount": -5900,
+     "en": 0.0,
+     "mas": 10.55
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.6987,
+     "mas": -0.8,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 1.0,
+     "mas": -0.05,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s09_l01": {
+   "toma": [
+    {
+     "k": "e4c_mural",
+     "p": {
+      "v": "todo",
+      "ev": 1.65
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Year one: −$10,212",
+    "es": "Año uno: −$10,212"
+   },
+   "sub_en": 0.4761,
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 0.25,
+     "gan": -11
+    }
+   ],
+   "pausa": 1.2
+  },
+  "s09_l02": {
+   "toma": [
+    {
+     "k": "e4c_fichas",
+     "p": {
+      "v": "520"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_fichas",
+     "p": {
+      "v": "quedan",
+      "ev": 0.3
+     },
+     "en": 0.2521
+    },
+    {
+     "k": "e4c_retencion",
+     "p": {
+      "v": "tres",
+      "ev": 1.0
+     },
+     "en": 0.5368
+    },
+    {
+     "k": "e4c_retencion",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.7859
+    }
+   ],
+   "sub": [
+    {
+     "en": "520 signed up",
+     "es": "520 se anotaron",
+     "desde": 0.0
+    },
+    {
+     "en": "316 still here: 61%",
+     "es": "316 siguen: 61%",
+     "desde": 0.2586
+    },
+    {
+     "en": "Average club: 66% stay",
+     "es": "Club promedio: queda el 66%",
+     "desde": 0.7003
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.7989,
+     "mas": 0.15,
+     "hasta": 1.5,
+     "bottom": 170,
+     "text": {
+      "en": "Source: Health & Fitness Association",
+      "es": "Fuente: Health & Fitness Association"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.2651,
+     "mas": -0.3,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s09_l03": {
+   "toma": [
+    {
+     "k": "e4c_noche",
+     "p": {
+      "v": "horas",
+      "b": 1
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_hora",
+     "p": {
+      "v": "tu",
+      "ev": 0.66
+     },
+     "en": 0.4093
+    },
+    {
+     "k": "e4c_hora",
+     "p": {
+      "v": "tess",
+      "ev": 0.58
+     },
+     "en": 0.7932
+    }
+   ],
+   "sub": [
+    {
+     "en": "2,860 hours",
+     "es": "2.860 horas",
+     "desde": 0.0613
+    },
+    {
+     "en": "You: −$3.57 an hour",
+     "es": "Vos: −$3.57 por hora",
+     "desde": 0.4946
+    },
+    {
+     "en": "Tess: $17.95 an hour",
+     "es": "Tess: $17.95 por hora",
+     "desde": 0.8664
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 2.4
+    },
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 0.45,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s09_l04": {
+   "toma": [
+    {
+     "k": "e4c_sillon",
+     "p": {
+      "v": "vacio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_sillon",
+     "p": {
+      "v": "gancho"
+     },
+     "en": 0.3904
+    },
+    {
+     "k": "e4c_noche",
+     "p": {
+      "v": "duerme"
+     },
+     "en": 0.7191
+    }
+   ],
+   "sub": [
+    {
+     "en": "Hal paid $588 to not be here",
+     "es": "Hal pagó $588 para no venir",
+     "desde": 0.0526
+    },
+    {
+     "en": " ",
+     "es": " ",
+     "desde": 0.7277
+    },
+    {
+     "en": "You paid $10,212 to never leave",
+     "es": "Vos pagaste $10,212 para no irte nunca",
+     "desde": 0.7936
+    }
+   ],
+   "pausa": 1.4
+  },
+  "s10_l00": {
+   "toma": [
+    {
+     "k": "e4c_lenta",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_lenta",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.3767
+    },
+    {
+     "k": "e4c_lenta",
+     "p": {
+      "v": "pasajeros"
+     },
+     "en": 0.8205
+    }
+   ],
+   "sub": [
+    {
+     "en": "10 a.m. · the slow hour",
+     "es": "10 de la mañana · la hora lenta",
+     "desde": 0.0
+    },
+    {
+     "en": "1.5 miles an hour",
+     "es": "2,4 km por hora",
+     "desde": 0.6194
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s10_l01": {
+   "toma": [
+    {
+     "k": "e4c_fila4",
+     "p": {
+      "v": "papeles"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_fila4",
+     "p": {
+      "v": "telefono"
+     },
+     "en": 0.4955
+    }
+   ],
+   "sub": {
+    "en": "148 names",
+    "es": "148 nombres"
+   },
+   "sub_en": 0.7437,
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -12,
+     "hasta": 0.8
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s10_l02": {
+   "toma": [
+    {
+     "k": "e4c_decision",
+     "p": {
+      "v": "mano"
+     },
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 1.0,
+     "mas": 0.05,
+     "gan": -10,
+     "hasta": 0.75
+    }
+   ],
+   "pausa": 1.5,
+   "fondo_gan": [
+    {
+     "en": 1,
+     "mas": 0.85,
+     "dur": 0.5,
+     "gan": -30,
+     "rampa": 0.06
+    }
+   ]
+  },
+  "s10_l03": {
+   "toma": [
+    {
+     "k": "e4c_opcion",
+     "p": {
+      "v": "uno"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_opcion",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.4815
+    },
+    {
+     "k": "e4c_decision",
+     "p": {
+      "v": "final"
+     },
+     "en": 0.8623
+    }
+   ],
+   "sub": [
+    {
+     "en": "1 · Sell, let them sleep",
+     "es": "1 · Vender y dejarlos dormir",
+     "desde": 0.0534
+    },
+    {
+     "en": "2 · Keep it, keep calling",
+     "es": "2 · Quedártelo y seguir llamando",
+     "desde": 0.4879
+    },
+    {
+     "en": " ",
+     "es": " ",
+     "desde": 0.8686
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "OPTION 1",
+      "es": "OPCIÓN 1"
+     },
+     "sub": {
+      "en": "sell",
+      "es": "vender"
+     },
+     "icon": "check",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.0597,
+     "hasta": 2.94
+    },
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "OPTION 2",
+      "es": "OPCIÓN 2"
+     },
+     "sub": {
+      "en": "keep it",
+      "es": "quedártelo"
+     },
+     "icon": "phone",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.4942,
+     "hasta": 2.51
+    },
+    {
+     "c": "pregunta",
+     "en": 0.8749,
+     "mas": -0.1,
+     "hasta": 2.5890937500000004,
+     "amount": 94800,
+     "icon": "question",
+     "q": {
+      "en": "Would you sell?",
+      "es": "¿Lo venderías?"
+     },
+     "options": [
+      {
+       "icon": "check",
+       "color": "#2FAE74"
+      },
+      {
+       "icon": "phone",
+       "color": "#E4513F"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0597,
+     "mas": -0.1,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.4942,
+     "mas": -0.1,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -12
+    }
+   ],
+   "pausa": 2.0
+  },
+  "s10_l04": {
+   "toma": [
+    {
+     "k": "e4c_mama",
+     "p": {
+      "v": "chau"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_mama",
+     "p": {
+      "v": "form",
+      "ev": 0.7
+     },
+     "en": 0.3415
+    },
+    {
+     "k": "e4c_mama",
+     "p": {
+      "v": "caramelo"
+     },
+     "en": 0.7066
+    }
+   ],
+   "sub": {
+    "en": "MOM · CANCELED",
+    "es": "MAMÁ · SE DIO DE BAJA"
+   },
+   "sub_en": 0.2735,
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.0051,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "sello",
+     "en": 0.732,
+     "mas": -0.35,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 0.1,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s10_l05": {
+   "toma": [
+    {
+     "k": "e4c_cafe",
+     "p": {
+      "v": "grua"
+     },
+     "en": 0
+    },
+    {
+     "k": "e4c_cafe",
+     "p": {
+      "v": "mesas"
+     },
+     "en": 0.2648
+    },
+    {
+     "k": "e4c_cafe",
+     "p": {
+      "v": "taza"
+     },
+     "en": 0.5853
+    },
+    {
+     "k": "e4c_cafe",
+     "p": {
+      "v": "final",
+      "ev": 0.8
+     },
+     "en": 1.0068
+    }
+   ],
+   "sub": [
+    {
+     "en": "Next: a coffee shop",
+     "es": "Próximo: una cafetería",
+     "desde": 0.09
+    },
+    {
+     "en": "One small latte = 4 hours",
+     "es": "Un café con leche chico = 4 horas",
+     "desde": 0.5922
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1.0,
+     "mas": 0.95,
+     "gan": -8
+    },
+    {
+     "s": "stinger_nivel",
+     "en": 1.0,
+     "mas": 1.2,
+     "gan": -9
+    }
+   ],
+   "pausa": 2.6
+  }
+ }
+}

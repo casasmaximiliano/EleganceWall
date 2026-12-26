@@ -167,6 +167,7 @@ if OPC.get('cerrar_en_corte'):
 json.dump({'dur': DUR, 'lineas': tl}, open(f'{OUT}/timeline.json', 'w'), ensure_ascii=False, indent=1)
 json.dump({'dur': DUR, 'fps': 24, 'tomas': edl}, open(f'{OUT}/edl.json', 'w'), ensure_ascii=False, indent=1)
 datos = {'dur': DUR, 'hud': hud, 'caja': sorted(cajas, key=lambda c: c['t'])}
+if OPC.get('caja_fuera_al_final'): datos['caja_hasta'] = round(edl[-1]['t0'] - .15, 3)   # la última toma queda limpia
 open(f'{OUT}/hud_datos.js', 'w').write('export default ' + json.dumps(datos, ensure_ascii=False) + ';\n')
 print(f'{EP}: {len(tl)} líneas, {len(edl)} tomas, {len(hud)} eventos HUD, {len(cajas)} cambios de caja, {len(sfx)} SFX · {DUR / 60:.2f} min')
 faltan = [r['clave'] for r in tl if r['clave'] not in plan['lineas']]

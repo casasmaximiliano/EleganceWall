@@ -336,10 +336,40 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `libroFrank` · escenas/ep03_n2.js:65 · libro de cuentas de Frank: tapa verde y dos páginas; devuelve la hoja derecha (Group) para escribirle
 - `acostar` · escenas/ep03_n3.js:25 · acuesta un personaje boca arriba con la cabeza hacia +x
 - `estudio` · escenas/ep03_n3.js:27 · fondo de estudio: piso y pared de un color
+- `va` · escenas/ep04_n1.js:18 · cámara de A → B mirando de MA → MB: arranca y frena suave pero nunca queda quieta. fn(t, u) por cuadro
+- `mesaEst` · escenas/ep04_n1.js:29 · mesa de estudio: tapa a y = .75, fondo de color
+- `pila` · escenas/ep04_n1.js:31
+- `marcadorLED` · escenas/ep04_n1.js:35 · contador de luces (cartel LED). pon(n) cambia el número
+- `munequitos` · escenas/ep04_n1.js:40 · cientos de socios de juguete en mallas instanciadas. marcas: [{x, y, z, ry, s, col}]. Devuelve {set(i, {x,y,z,ry,s}), listo()}
+- `laptopViva` · escenas/ep04_n1.js:53 · laptop con tapa que se cierra: tapa(f 0 = abierta, 1 = cerrada)
+- `cocinaTu` · escenas/ep04_n1.js:55 · la cocina de TÚ (de noche). Mesa en el origen (tapa a .75), silla a la izquierda. Devuelve {K, mesa: .75}
+- `casitas` · escenas/ep04_n1.js:62 · casitas de barrio de noche con un socio dormido (z z z)
+- `selloGigante` · escenas/ep04_n1.js:66 · sello de goma gigante (origen = base de la goma)
+- `zamboni` · escenas/ep04_n1.js:68 · zamboni (mira a +x). asiento a y ≈ 1.0
+- `busUrbano` · escenas/ep04_n1.js:71 · colectivo visto de frente por dentro no: por fuera, de costado (mira a +x). Ventanilla del chofer en x ≈ 1.75
+- `va` · escenas/ep04_n2.js:14 · cámara de A a B a lo largo de p.dur; f(t, u) = animación extra. Nunca queda quieta
+- `placa` · escenas/ep04_n2.js:18 · cartel plano sobre tablero
+- `marcador` · escenas/ep04_n2.js:21 · número que cambia cuadro a cuadro
+- `estudio` · escenas/ep04_n2.js:25 · fondo liso tipo estudio
+- `tarjeta` · escenas/ep04_n2.js:27 · tarjeta de socio suelta (mira a +z, centro en el origen). mala: roja
+- `manaza` · escenas/ep04_n2.js:31 · mano de TÚ (manga amarilla) que baja desde arriba; origen = punta de los dedos
+- `alOido` · escenas/ep04_n2.js:33 · tubo del teléfono en la oreja: sigue a la cabeza
+- `casa` · escenas/ep04_n2.js:37 · sala de casa: piso de madera, pared a rayas
+- `chat` · escenas/ep04_n2.js:39 · celular grande con chat. poner(a, b): letras del mensaje de TÚ, estado de la respuesta (0 nada, 1 puntitos, 2 "wait,", 3 entero)
+- `alada` · escenas/ep04_n2.js:47 · tarjeta con alas
+- `frasco` · escenas/ep04_n2.js:49 · frasco con la plata del banco: nivel(v) (v en dólares; lleno = 27.000)
+- `estudio` · escenas/ep04_n3.js:21
+- `torre` · escenas/ep04_n3.js:24 · torre de fajos: v dólares → alto (ref dólares = altoRef metros). ver(f) la hace crecer
+- `fichas` · escenas/ep04_n3.js:28 · gente chiquita (fichas): n figuras instanciadas; cada cuadro f(i, t) → {x, y, z, s, c}
+- `abrigo` · escenas/ep04_n3.js:33 · abrigo oscuro de HAL: cerrar(f 0..1) junta las dos mitades y sube el cierre
+- `muralAnio` · escenas/ep04_n3.js:45
+- `oficina` · escenas/ep04_n3.js:49
+- `tablero60` · escenas/ep04_n3.js:51 · tablero de las 60 llamadas: 10 × 6 tarjetas con teléfono; estado(i) → 0 esperando · 1 no atiende (gris) · 2 baja (roja) · 3 vuelve (verde)
+- `mesada` · escenas/ep04_n3.js:56 · mesa de madera para primeros planos de objetos (tapa en y = 0)
 
 ## Tomas ep01
 
-- `n1_cocina_noche` · escenas/ep01_n1.js:163 · 1 · THE PREMISE martes de noche en marzo: cocina, laptop, lámpara. Dolly-in lento desde la puerta · usada en ep01, ep02, ep03
+- `n1_cocina_noche` · escenas/ep01_n1.js:163 · 1 · THE PREMISE martes de noche en marzo: cocina, laptop, lámpara. Dolly-in lento desde la puerta · usada en ep01, ep02, ep03, ep04
 - `n1_laptop` · escenas/ep01_n1.js:166 · inserto: la planilla en la laptop por encima del hombro · usada en ep01
 - `n1_alcancia` · escenas/ep01_n1.js:169 · la alcancía y los ahorros sobre la mesa; TÚ desenfocada atrás · usada en ep01
 - `n1_tu_sonrie` · escenas/ep01_n1.js:173 · primer plano: TÚ sonriendo, la cámara deriva · usada en ep01, ep02
@@ -533,7 +563,7 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 
 ## Tomas ep03
 
-- `n1_cocina_noche` · escenas/ep03_n1.js:66 · la cocina de noche del EP01 (misma toma y cámara) con la cara dibujada y menos luz de la laptop; solo cambia en el EP03 · p: v · usada en ep01, ep02, ep03
+- `n1_cocina_noche` · escenas/ep03_n1.js:66 · la cocina de noche del EP01 (misma toma y cámara) con la cara dibujada y menos luz de la laptop; solo cambia en el EP03 · p: v · usada en ep01, ep02, ep03, ep04
 - `e3a_tubos` · escenas/ep03_n1.js:69 · 0 · COLD OPEN negro → los tubos fluorescentes se encienden de a uno sobre treinta tambores quietos, órbita. p.v: 'ancho' | 'bajo' (al ras de los tambo · p: v · usada en ep03
 - `e3a_local` · escenas/ep03_n1.js:76 · recorridas del interior sin personajes. p.v: ola (los tambores arrancan en ola) | tambor (primer plano con ropa de colores) | precio (display $3.50) | · p: v · usada en ep03
 - `e3a_fachada` · escenas/ep03_n1.js:89 · exterior en el strip mall. p.v: llega | cartel | grua | orbita | noche | persiana (TÚ la sube a las 6 a.m.) | alquiler (el frente en diagonal) · p: anim, expr, lado, v · usada en ep03
@@ -620,6 +650,102 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `e3c_hora` · escenas/ep03_n3.js:256 · sueldo por hora en monedas (alturas exactas): TÚ $3.63, con capital $14.05, DENISE $16.78. p.evs = [s, s, s] ; p.vista: 'ancho' | 'denise' · p: evs, vista · usada en ep03
 - `e3c_marzo` · escenas/ep03_n3.js:265 · 10 · CLOSE ===== marzo otra vez. p.vista: 'persiana' (6 a.m., TÚ la sube) | 'cafe' (DENISE levanta el café y guiña) | 'nombres' (cada lavarropas con s · p: ev, vista · usada en ep03
 - `e3c_teaser` · escenas/ep03_n3.js:276 · avance EP04: al lado se prende el cartel del gimnasio. p.vista: 'grua' (del lavadero al GYM, el cartel prende en p.ev) | 'cinta' (gimnasio vacío: la c · p: ev, vista · usada en ep03
+
+## Tomas ep04
+
+- `e4b_boton` · escenas/ep04_n2.js:60 · SECCIÓN 4 · las tarjetas que dicen que no ======================= el botón enorme BILL ALL sobre una mesa, TÚ atrás con ganas de apretarlo; calendario · p: ev, v · usada en ep04
+- `e4b_vuelo` · escenas/ep04_n2.js:65 · las tarjetas de los socios vuelan en fila hacia el lector del mostrador; TÚ mira encantada · p: v · usada en ep04
+- `e4b_rebote` · escenas/ep04_n2.js:67 · diecisiete tarjetas rebotan contra el lector y caen rojas al piso. p.v: 'lector' | 'piso' (al ras, siguen cayendo; sirve de fondo de la tarjeta de niv · p: ev, v · usada en ep04
+- `e4b_tres` · escenas/ep04_n2.js:70 · tres tarjetas gigantes paradas: un sello cae sobre cada una (EXPIRED, REPLACED, EMPTY UNTIL FRIDAY) en p.ev[0..2] · p: ev · usada en ep04
+- `e4b_porcentaje` · escenas/ep04_n2.js:74 · tablero de cien tarjetas: en p.ev[0] se ponen rojas siete, y en p.ev[1] llegan a doce · p: ev, v · usada en ep04
+- `e4b_yoga` · escenas/ep04_n2.js:78 · una socia hace yoga cabeza abajo en su casa, feliz, sin enterarse. p.v: 'ancho' | 'cerca' (en primer plano, la billetera con la tarjeta vencida) · p: v · usada en ep04
+- `e4b_cobrador` · escenas/ep04_n2.js:84 · la cobradora más educada de Wisconsin. p.v: 'deposito' (TÚ entre cajas, al teléfono con la lista) | 'puerta' (sombrero negro, canasta de muffins y un  · p: ev, v · usada en ep04
+- `e4b_lista14` · escenas/ep04_n2.js:92 · la lista de rechazados: el dedo baja hasta la número 14, MOM · DECLINED (se pone roja en p.ev[0]) · p: ev · usada en ep04
+- `e4b_mama` · escenas/ep04_n2.js:96 · tu mamá saluda desde su cocina con un táper, sin enterarse de nada; su tarjeta roja está en la heladera · p: v · usada en ep04
+- `e4b_mitad` · escenas/ep04_n2.js:99 · las 17 tarjetas rojas en el piso. p.v: 'vuelven' (la mitad se levanta y entra al lector) | 'evapora' (un cuarto se esfuma) · p: ev, v · usada en ep04
+- `e4b_adios` · escenas/ep04_n2.js:102 · una tarjeta con alas se va por la puerta del gimnasio; TÚ la saluda con la mano · p: ev · usada en ep04
+- `e4b_trampa` · escenas/ep04_n2.js:104 · la trampa: una trampera gigante con una tarjeta roja de queso; TÚ se acerca y la barra se cierra en p.ev[0] · p: ev, v · usada en ep04
+- `e4b_chat` · escenas/ep04_n2.js:107 · el chat con la socia. p.v: 'escribe' (TÚ tipea en p.ev[0..1]) | 'puntos' (los tres puntitos) | 'respuesta' ("wait," en p.ev[0]; "I still have a member · p: ev, v · usada en ep04
+- `e4b_kyle` · escenas/ep04_n2.js:112 · Kyle en la tablet. p.v: 'no' (niega con la cabeza al lado de TÚ) | 'grito' (se agarra la cabeza porque TÚ levantó el teléfono; diciembre) · p: v · usada en ep04
+- `e4b_lluvia` · escenas/ep04_n2.js:115 · llueven tarjetas rojas; TÚ abajo de un paraguas, con el agua (las tarjetas) subiendo alrededor · p: ev · usada en ep04
+- `e4b_nunca` · escenas/ep04_n2.js:119 · la bandeja NEVER PAID se va llenando de tarjetas rojas (contador hasta 133 desde p.ev[0]); TÚ mira por atrás · p: ev · usada en ep04
+- `e4b_red` · escenas/ep04_n2.js:122 · billetes con alas se escapan y TÚ corre atrás con una red de mariposas · usada en ep04
+- `e4b_orgulloso` · escenas/ep04_n2.js:126 · un "socio" en su sofá con vincha, chizitos y su tarjeta enmarcada en la pared: todavía se cree socio · p: ev, v · usada en ep04
+- `e4b_tres_meses` · escenas/ep04_n2.js:128 · junio, julio y agosto: tres bloques rojos cada vez más bajos (−$3,529 · −$3,271 · −$2,769) que suben en p.ev[0..2]. p.v: 'suben' | 'baja' (TÚ baja los · p: ev, v · usada en ep04
+- `e4b_cardio` · escenas/ep04_n2.js:132 · "that counts as cardio": TÚ corre en la cinta 4 con cara de agotada; en la pizarra, CARDIO: tres meses en rojo · p: v · usada en ep04
+- `e4b_levantadores` · escenas/ep04_n2.js:136 · SECCIÓN 5 · el piso y la dentista ======================= los seis levantadores. p.v: 'entra' (en fila por la puerta, Tess saluda) | 'dias' (los seis, · p: ev, v · usada en ep04
+- `e4b_cae` · escenas/ep04_n2.js:141 · la barra cargada cae en p.ev[0]: polvo, y TÚ salta del susto atrás · p: ev, v · usada en ep04
+- `e4b_corte` · escenas/ep04_n2.js:144 · corte transversal gimnasio | pared | consultorio. La barra cae en p.ev[0] y la onda viaja por la losa. p.v: 'pared' (travelling al consultorio) | 'los · p: ev, v · usada en ep04
+- `e4b_consultorio` · escenas/ep04_n2.js:152 · el consultorio de cerca. p.v: 'salta' (la bandeja y el vaso saltan en p.ev[0]) | 'quieto' (el vaso ni se mueve) | 'cara' (la doctora en su sillón, hab · p: ev, v · usada en ep04
+- `e4b_vecina` · escenas/ep04_n2.js:161 · la doctora Brandt en la puerta del gimnasio, tranquilísima; atrás, el paciente con la servilleta. p.v: 'dos' | 'paciente' (el foco pasa a él) · p: ev, v · usada en ep04
+- `e4b_huevos` · escenas/ep04_n2.js:164 · TÚ forra la pared medianera con cajas de huevos (se van pegando solas); un golpe las hace temblar en p.ev[0] · p: ev, v · usada en ep04
+- `e4b_contrato` · escenas/ep04_n2.js:167 · el contrato de alquiler. p.v: 'lupa' (TÚ lo lee con una lupa) | 'renglon' (primer plano de NOISE: FIX IT OR LEAVE) · p: v · usada en ep04
+- `e4b_baldosa` · escenas/ep04_n2.js:170 · las baldosas de goma. p.v: 'regla' (una baldosa gigante con la regla: 2.5 IN) | 'pila' (la pila de baldosas cae una sobre otra) | 'capas' (la capa acú · p: ev, v · usada en ep04
+- `e4b_piso_piso` · escenas/ep04_n2.js:178 · "a floor for your floor": la pila cortada (FLOOR / LAYER / YOUR FLOOR'S FLOOR) con TÚ parada arriba, que sube con la última capa en p.ev[0] · p: ev, frio, v · usada en ep04
+- `e4b_frasco` · escenas/ep04_n2.js:181 · la plata que queda: un frasco con el saldo de `de` a `a` (cuenta en p.ev[0]). p.v: 'tu' (TÚ mira) | 'cerca' | 'renta' (el sobre RENT · TOMORROW $5,805 · p: a, de, ev, frio, v · usada en ep04
+- `e4b_otono` · escenas/ep04_n2.js:186 · el otoño por la vidriera del gimnasio, TÚ mira para afuera. p.v: 'oct' (hojas) | 'nov' (lluvia) · p: ev, v · usada en ep04
+- `e4b_luces` · escenas/ep04_n2.js:189 · TÚ apaga las luces: los tubos se van de a uno desde p.ev[0]. p.v: 'apaga' | 'oscuro' (el salón a oscuras, TÚ sola en el mostrador) · p: ev, v · usada en ep04
+- `e4b_diciembre` · escenas/ep04_n2.js:196 · SECCIÓN 6 · la lista ======================= diciembre, 4:30 de la tarde y ya es de noche: la fachada con nieve y el cartel GYM prendido · p: v · usada en ep04
+- `e4b_reloj` · escenas/ep04_n2.js:198 · el reloj de pared marca 4:30 en el salón vacío y oscuro. p.v: 'cerca' | 'ancho' (TÚ sola, chiquita, en el mostrador) · p: v · usada en ep04
+- `e4b_lista` · escenas/ep04_n2.js:200 · la impresora escupe la lista de dormidos. p.v: 'imprime' (TÚ aprieta y sale) | 'cae' (de abajo: el papel baja por el mostrador y llega al piso) · p: ev, v · usada en ep04
+- `e4b_dormidos` · escenas/ep04_n2.js:202 · los 139 dormidos en el gimnasio, traslúcidos y ordenados. p.v: 'aparecen' (desde p.ev[0]) | 'filas' (travelling al ras) | 'cintas' (las seis cintas oc · p: ev, v · usada en ep04
+- `e4b_hal001` · escenas/ep04_n2.js:207 · la lista en primer plano: el dedo en el primer renglón, 001 · HAL · LAST VISIT MAY. p.v: 'dedo' | 'lejos' (TÚ la sostiene, larguísima) · p: v · usada en ep04
+- `e4b_cinta4` · escenas/ep04_n2.js:210 · la cinta número cuatro, vacía, con telarañas y el llavero 001 colgado; el calendario quedó en MAY · p: ev · usada en ep04
+- `e4b_ocho` · escenas/ep04_n2.js:212 · ocho pagos y dos visitas: ocho tarjetas de $49 en fila (p.ev[0]) contra dos visitas tildadas (p.ev[1]) · p: ev · usada en ep04
+- `e4b_joya` · escenas/ep04_n2.js:214 · una sola mancuerna en vitrina de joyería con etiqueta: $196 / WORKOUT (aparece en p.ev[0]) · p: ev · usada en ep04
+- `e4b_febrero` · escenas/ep04_n2.js:216 · febrero (recuerdo): TÚ en su sofá de casa bajo la frazada, papas fritas, y la llave de socia del gimnasio viejo sin usar · p: v · usada en ep04
+- `e4b_llamada` · escenas/ep04_n2.js:218 · la llamada, del lado de TÚ (mostrador, noche, nieve). p.v: 'llama' (con el tubo en la oreja) | 'devuelve' (ofrece devolver todo, el formulario CANCEL  · p: v · usada en ep04
+- `e4b_hal` · escenas/ep04_n2.js:221 · HAL en su sillón, la pierna estirada, el llavero 001 en la lámpara, nieva afuera. p.v: 'general' | 'cara' (habla) | 'llavero' (con él al lado) | 'ofen · p: ev, v · usada en ep04
+- `e4b_todos` · escenas/ep04_n2.js:225 · todo dice enero: calendario de pared en diciembre lleno de globos JANUARY. p.v: 'dicen' (carteles en alto de los pocos que quedan: JANUARY! ×5) · p: ev, v · usada en ep04
+- `e4b_cartel` · escenas/ep04_n2.js:227 · el cartel de ochocientos dólares se despliega adentro del gimnasio: NEW YEAR, NEW YOU (en p.ev[0]). p.v: 'paga' (TÚ da vuelta los bolsillos: billetes  · p: ev, v · usada en ep04
+- `e4c_fila` · escenas/ep04_n3.js:61 · 7 · HIDDEN COST #3: LOS QUE VIENEN ===== 1 de enero, 5 a.m., nieve: la cola que da vuelta la manzana. p.v: 'llega' (TÚ camina con las llaves y se fren · p: ev, v · usada en ep04
+- `e4c_discos` · escenas/ep04_n3.js:71 · las altas de enero en torres de discos de pesa. p.v: 'otros' (encuestas: 10–12 %) | 'meses' (doce torrecitas, enero la más alta) | 'tuyo' (18 %, TÚ mi · p: ev, v · usada en ep04
+- `e4c_entran` · escenas/ep04_n3.js:81 · la gente entra por la puerta del gimnasio. p.v: 'altas' (TÚ aplaude mientras entran) | 'caras' (de adentro: todos pegados al vidrio, TÚ abre) | 'avala · p: v · usada en ep04
+- `e4c_mostrador` · escenas/ep04_n3.js:90 · el mostrador en enero. p.v: 'pizarra' (12 meses al precio de 10) | 'cobra' (le dan la tarjeta) | 'certificado' (TÚ lo cuelga) | 'plata' (la pila crece · p: ev, v · usada en ep04
+- `e4c_garantia` · escenas/ep04_n3.js:101 · la garantía del estado de Wisconsin, primer plano sobre la mesa. p.v: 'plata' (el año cobrado por adelantado queda atado) | 'sello' (baja el sello: ON · p: ev, v · usada en ep04
+- `e4c_treinta` · escenas/ep04_n3.js:107 · 36 socios prepagos festejan con su tarjeta del año. Atrás, el salón · p: v · usada en ep04
+- `e4c_brandt` · escenas/ep04_n3.js:111 · la doctora BRANDT. p.v: 'guardapolvo' (firma con cara seria) | 'pesas' (cinturón, levanta la barra) · p: v · usada en ep04
+- `e4c_alquiler` · escenas/ep04_n3.js:117 · el sobre del alquiler pasa por debajo de una puerta (el dueño lo junta con el pie) · p: v · usada en ep04
+- `e4c_vacio` · escenas/ep04_n3.js:122 · el salón listo y vacío, un segundo de calma antes de la tarjeta. p.v: 'enero' | 'barre' (TESS barre las vinchas olvidadas) | 'cerca' (levanta una vinc · p: a, calma, de, parar, quien, v · usada en ep04
+- `e4c_reloj` · escenas/ep04_n3.js:128 · el reloj de discos en primer plano. p.de = [h, m] · p.a = minutos que corren · p.calma (sin apuro) · p.quien: 'diane' | 'hal' (la nuca abajo, mirándol · p: a, clima, de, hora, parar, quien, v · usada en ep04
+- `e4c_44` · escenas/ep04_n3.js:133 · 44 personas y 6 cintas. p.v: 'alta' (general desde arriba) | 'cintas' (la fila de cintas ocupadas, bien de frente) | 'cola' (la fila para la fila, a l · p: ev, v · usada en ep04
+- `e4c_cinta4` · escenas/ep04_n3.js:140 · la cinta número cuatro: p.v: 'muere' (humo, frena y el corredor sale volando a las colchonetas) | 'abierta' (TÚ con la llave, la tapa abierta) | 'repu · p: ev, v · usada en ep04
+- `e4c_refuerzo` · escenas/ep04_n3.js:150 · el refuerzo de la tarde: chico nuevo con toallas. p.v: 'llega' (feliz, y la multitud lo rodea) · p: v · usada en ep04
+- `e4c_levantadores` · escenas/ep04_n3.js:154 · los levantadores. p.v: 'miran' (los seis, brazos caídos, mirando la multitud) | 'salen' (en fila, con el bolso, por la puerta) | 'piso' (la plataforma · p: v · usada en ep04
+- `e4c_hal` · escenas/ep04_n3.js:160 · HAL va el jueves. p.v: 'calle' (camina en la nieve, de noche) | 'entra' (en la puerta, el 001 en alto) | 'pies' (bastón y zapatillas blancas) | 'esper · p: v · usada en ep04
+- `e4c_llegoTarde` · escenas/ep04_n3.js:174 · TÚ del otro lado del salón con el cable roto. p.v: 'cable' (levanta la vista) | 'puerta' (lo que ve: la puerta que se cierra y nieve) · p: ev, expr, mes, v · usada en ep04
+- `e4c_mural` · escenas/ep04_n3.js:180 · el año en la pared (12 tarjetas con el resultado de cada mes). p.mes = índice que se revela en p.ev · p.v: 'ancho' (con TÚ al lado) | 'cerca' | 'todo' · p: anim, ev, ev2, expr, mes, v, v2 · usada en ep04
+- `e4c_prepago` · escenas/ep04_n3.js:187 · la plata de enero sobre la mesa. p.v: 'saca' (los 36 años prepagos se van flotando) | 'queda' (queda un agujero de −$770) · p: ev, v · usada en ep04
+- `e4c_vales` · escenas/ep04_n3.js:194 · los entrenamientos que todavía debés: vales I.O.U. que caen sobre TÚ hasta taparla · p: v · usada en ep04
+- `e4c_dolar` · escenas/ep04_n3.js:199 · el dólar cortado: enero tapa 57 centavos de cada dólar perdido. p.v: 'anio' (la deuda del año, una pila enorme, y enero al lado) | 'dolar' (el billete · p: ev, v · usada en ep04
+- `e4c_desague` · escenas/ep04_n3.js:206 · 8 · LAS LLAMADAS ===== febrero: el salón se vacía como una pileta: la gente gira y se va por el desagüe (cenital) · p: v · usada en ep04
+- `e4c_llamar` · escenas/ep04_n3.js:210 · TÚ y TESS a los lados del escritorio, cada una con un teléfono. p.v: 'duda' (la mano sobre el teléfono, la lista enfrente) | 'llaman' (las dos hablan) · p: ev, v · usada en ep04
+- `e4c_lista` · escenas/ep04_n3.js:221 · la lista de papel sale de la impresora y TÚ marca el primer número (primer plano sobre la mesa). p.v: 'marca' | 'lista' (los nombres sin tachar, recor · p: v · usada en ep04
+- `e4c_diez` · escenas/ep04_n3.js:227 · las 10 de la mañana, la hora lenta: sol por la vidriera. p.v: 'pizarra' | 'seis' (seis cintas libres) | 'nadie' (el parlante desenchufado y el espejo  · p: v · usada en ep04
+- `e4c_tablero` · escenas/ep04_n3.js:233 · las 60 llamadas en un tablero. p.v: 'sesenta' (aparecen) | 'nada' (14 en gris) | 'bajas' (20 en rojo) | 'vuelven' (26 en verde) · p: ev, v · usada en ep04
+- `e4c_noAtiende` · escenas/ep04_n3.js:239 · no atienden: un dormido abrazado a la almohada mientras el teléfono suena al lado · p: i · usada en ep04
+- `e4c_cuotas` · escenas/ep04_n3.js:243 · las veinte bajas: se van volando las cuotas de 49 dólares de la caja · usada en ep04
+- `e4c_despiertan` · escenas/ep04_n3.js:247 · 26 dormidos en el estante: abren los ojos de a uno · p: ev, v · usada en ep04
+- `e4c_vuelve` · escenas/ep04_n3.js:250 · martes, 10 a.m.: la puerta se abre de a poco, primero el bastón. p.v: 'puerta' | 'saludo' (HAL y TÚ, él señala el reloj) | 'reloj' (9:56 con la gorra  · p: v · usada en ep04
+- `e4c_normal` · escenas/ep04_n3.js:255 · marzo y abril: sin trucos. p.v: 'cartel' (el banner de año nuevo cae enrollado al tacho) | 'normal' (tres jubilados en las cintas, TÚ pasa el trapo, c · p: ev, ev2, v · usada en ep04
+- `e4c_diane` · escenas/ep04_n3.js:260 · DIANE. p.v: 'cuenta' (entra y cuenta cabezas: un número sobre cada una) | 'once' (sus once gimnasios en maqueta) | 'cinta' (a cámara: no compro cintas · p: v · usada en ep04
+- `e4c_fichas` · escenas/ep04_n3.js:271 · los socios en fichas. p.v: '316' (los que tenés, en grilla) | 'tercio' (de cada tres, uno se va: 49 de 148) | '520' (todos los que firmaron) | 'quedan · p: ev, v · usada en ep04
+- `e4c_oferta` · escenas/ep04_n3.js:278 · la oferta en torres de billetes, a escala. p.v: 'oferta' ($94,800 sobre el contrato) | 'suma' (tu cuenta + la oferta contra tus $100,000) | 'mas' (la  · p: ev, ev2, v · usada en ep04
+- `e4c_bultos` · escenas/ep04_n3.js:288 · DIANE te saca de encima el alquiler y el préstamo: dos bultos pasan de tu espalda a sus manos · p: ev · usada en ep04
+- `e4c_cuelga` · escenas/ep04_n3.js:293 · el dedo de DIANE baja el tubo del teléfono, despacio (primer plano) · p: ev · usada en ep04
+- `e4c_duenoViejo` · escenas/ep04_n3.js:297 · el dueño anterior, en el gimnasio gris, bajo el mismo reloj, llamando a sus socios · p: v · usada en ep04
+- `e4c_munecas` · escenas/ep04_n3.js:301 · 9 · YEAR ONE ===== el gimnasio de noche como casa de muñecas: el techo se levanta y abajo está TÚ con la calculadora. p.v: 'techo' | 'baja' (se acerca · p: v · usada en ep04
+- `e4c_noche` · escenas/ep04_n3.js:304 · la noche de las cuentas: TÚ en el mostrador con la calculadora. p.v: 'cuentas' | 'horas' (las agujas vuelan: 2,860 horas) | 'trapo' (trapeando sola) | · p: hora, v · usada en ep04
+- `e4c_ventas` · escenas/ep04_n3.js:310 · todo lo que entró en el año y la tajada del alquiler. p.v: 'entra' ($168,894) | 'alquiler' (se llevan $69,660 de la torre) · p: ev, v · usada en ep04
+- `e4c_retencion` · escenas/ep04_n3.js:314 · de cada tres socios, el club promedio conserva dos. p.v: 'tres' (uno se va saludando) | 'cerca' (61 % contra 66 %, en discos) · p: ev, v · usada en ep04
+- `e4c_hora` · escenas/ep04_n3.js:319 · lo que gana cada una por hora. p.v: 'tu' (−$3.57: TÚ le paga al frasco) | 'tess' ($17.95 y globo de chicle) · p: ev, v · usada en ep04
+- `e4c_sillon` · escenas/ep04_n3.js:324 · el living de HAL sin HAL. p.v: 'vacio' (el sillón solo) | 'gancho' (en la lámpara ya no cuelga el 001) · p: v · usada en ep04
+- `e4c_lenta` · escenas/ep04_n3.js:328 · 10 · CLOSE ===== la hora lenta: HAL en la cuatro. p.v: 'general' (dos cintas en uso, la doctora con mancuernas) | 'cerca' (HAL de frente, a paso de to · p: v · usada en ep04
+- `e4c_fila4` · escenas/ep04_n3.js:334 · sobre el mostrador, en fila: contrato, lapicera, teléfono, lista de 148. p.v: 'papeles' (contrato y lapicera) | 'telefono' (teléfono y lista) · p: v · usada en ep04
+- `e4c_decision` · escenas/ep04_n3.js:338 · la decisión: TÚ mira a cámara y la mano queda en el aire entre la lapicera y el teléfono (no se muestra cuál agarra). p.v: 'mano' | 'final' (más lejos · p: v · usada en ep04
+- `e4c_opcion` · escenas/ep04_n3.js:342 · las dos opciones. p.v: 'uno' (los dormidos siguen en su estante, el contrato firmado abajo) | 'dos' (las 10 a.m., los que volvieron saludan, TÚ al tel · p: v · usada en ep04
+- `e4c_mama` · escenas/ep04_n3.js:346 · la mamá se da de baja con el formulario. p.v: 'chau' (saluda en el mostrador) | 'form' (el formulario firmado: CANCELED) | 'caramelo' (se lleva un car · p: ev, v · usada en ep04
+- `e4c_cafe` · escenas/ep04_n3.js:351 · el café de la esquina. p.v: 'grua' (la cámara sube desde el gimnasio y descubre la esquina, todavía apagada) | 'mesas' (todas ocupadas con laptop) | ' · p: ev, v · usada en ep04
 
 ## Sonido
 
