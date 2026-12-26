@@ -84,7 +84,7 @@ def story(n):
     return out
 
 
-MUNDO_MODES = ("mundo", "pos", "walk", "cam", "race3d")
+MUNDO_MODES = ("mundo", "pos", "walk", "cam", "race3d", "juego")
 
 
 def pista3d():
@@ -110,7 +110,7 @@ def scene_seg(sc, key=None):
             seg["stage"] = [it for it in seg["stage"] if not it.get("solo25d")]
         if any(it["mode"] == "mundo" for it in stg) and (r3 is None or en_pista):
             # mundo 3D: lugares, caminatas y cámaras (mundo.py)
-            seg["mundo"] = {m: [it for it in stg if it["mode"] == m] for m in ("pos", "walk", "cam")}
+            seg["mundo"] = {m: [it for it in stg if it["mode"] == m] for m in ("pos", "walk", "cam", "juego")}
             # objetos que se nombran y tienen que verse (la cámara los incluye en las frases desde su "frm")
             seg["mundo"]["mostrar"] = [it for it in stg if it.get("mostrar") and it.get("at") is not None]
             solo = sorted({it["vista"] for it in stg if it.get("mode") == "momento" and it.get("vista")})

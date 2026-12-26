@@ -112,6 +112,8 @@ def ventana(it, evs):
     if it.get("palabra") is not None and ws:
         ta = ws[min(int(it["palabra"]), len(ws) - 1)][0] - 0.12 + it.get("delay", 0.0)
     tb = evs[b]["t"] + evs[b]["dur"]
+    if it.get("que") == "empujar" and it.get("_dura"):  # empuja lo que dura el empujón (vivos.py)
+        tb = ta + it["_dura"]
     return ta, tb
 
 

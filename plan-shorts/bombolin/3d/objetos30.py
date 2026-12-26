@@ -50,7 +50,7 @@ def farol(n):
     cone((0, 0, 1.33), 0.52, 0.13, 0.32, V, name="techo")
     sphere((0, 0, 1.52), (0.1, 0.1, 0.09), O, name="bola")
     torus((0, 0, 1.68), 0.16, 0.03, O, rot=(math.radians(90), 0, 0), name="asa")
-    for k, (x, z, r) in enumerate([(-0.15, 0.4, 0.22), (0.15, 0.68, 0.22), (-0.1, 0.95, 0.2)]):
+    for k, (x, z, r) in enumerate([(-0.15, 0.4, 0.22), (0.02, 0.69, 0.22), (-0.14, 0.97, 0.2)]):
         on = k < n
         m = mat(f"e30{k}{on}", COL[k] if on else (92, 98, 130), 0.4, emis=0.75 if on else 0.0)
         estrella(x, -0.16, z, r, m)

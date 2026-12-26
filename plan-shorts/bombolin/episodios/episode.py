@@ -410,7 +410,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
-       "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
+       "plaza": ((96, 186, 255), (214, 243, 255)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -2024,6 +2024,12 @@ class Painter:
                         self._put(frame, im_s, xy_s, zc, eps=0.08)
                     else:
                         frame.alpha_composite(im_s, (max(0, xy_s[0]), max(0, xy_s[1])))
+                elif mc and self.mcur["esc"].juega(c, tt):  # jugando en la plaza: la sombra cae al piso, no queda en el aire
+                    jx, jy, jz = self.mcur["esc"].juega(c, tt)[:3]
+                    us, vs_, zs = self.mcur["V"].project((jx, jy, self.mcur["V"].piso), W, H, self.mcur["ox"])
+                    if zs > 0.6:
+                        shd = soft_shadow(max(4, int(sw_ / (1 + 0.35 * jz))), 0.5 / (1 + 0.5 * jz))
+                        self._put(frame, shd, (int(us - shd.width / 2), int(vs_ - shd.height / 2)), float(zs), eps=0.08)
                 elif mc:
                     if lift > 0:  # vuela: la sombra se achica y aclara con la altura
                         hk = lift / max(1.0, hh)
@@ -2032,7 +2038,7 @@ class Painter:
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
                 sink = int(0.012 * hh)  # los pies «pisan» un poco la sombra
-                if MEJORAS and mc and lift <= 0.02 * hh:
+                if MEJORAS and mc and lift <= 0.02 * hh and not self.mcur["esc"].juega(c, tt):
                     self._sombra_sol(frame, s2, px, by_, zc, air, sg.get("theme"))
             else:
                 sh = ImageDraw.Draw(frame, "RGBA")
@@ -2302,7 +2308,8 @@ class Painter:
     def acc_pose(self, who, px, hy, hh, pl, con_brazos):
         """Pose de las acciones de who (None si no hace ninguna). px = x en la capa, hy = y de su cabeza, hh = alto."""
         est = self.acc_estados(who, self.now)
-        if not est:
+        jg = self.mcur["esc"].juega(who, self.now) if self.mcur is not None else None
+        if not est and jg is None:
             return None
         W, H = self.W, self.H
         dirx, tdx, mira, detras, puntos = {}, {}, {}, {}, {}
@@ -2343,7 +2350,97 @@ class Painter:
         m = AC.pose(est, dict(hh=hh, tt=self.now, dirx=dirx, tdx=tdx, mira=mira, detras=detras,
                               con_brazos=con_brazos, quien=who))
         m["puntos"] = puntos
+        if jg is not None:
+            self._pose_juego(m, jg)
         return m
+
+    def _pose_juego(self, m, jg):
+        """Cómo se lo ve mientras juega en la plaza (juegos.py): sentado, trepando o con los brazos en alto."""
+        _, _, z, rot, sen, fase, nombre = jg
+        m["rot"] += rot
+        m["sentado"] = max(m["sentado"], sen)
+        t = self.now
+        if fase == "trepa":
+            s_ = math.sin(2 * math.pi * t * 1.15)
+            br = (85.0 + 30 * s_, 85.0 - 30 * s_)
+        elif fase == "baja":  # ¡con los brazos arriba!
+            br = (118.0 + 8 * math.sin(t * 17), 118.0 - 8 * math.sin(t * 17))
+        elif fase == "arriba":
+            br = (28.0, 28.0)
+        elif nombre.startswith("columpio"):
+            br = (62.0, 62.0)  # agarrado de las cuerdas
+        else:
+            br = (50.0, 50.0)
+        if m["brazos"] is None:
+            w = 1.0 if fase in ("trepa", "baja") else sen
+            m["brazos"], m["w_brazos"] = br, w
+        m["quieto"] = 1.0
+
+    def _juegos_z(self):
+        """Lo que se mueve en la plaza (hamacas y tabla), con su profundidad, para dibujarlo en orden con los personajes."""
+        import juegos as JG
+        esc, V, ox = self.mcur["esc"], self.mcur["V"], self.mcur["ox"]
+        W, H, t, out = self.W, self.H, self.now, []
+        lado = math.degrees(math.atan2(V.fwd[0], V.fwd[1]))
+
+        def sprite(sp):
+            c = getattr(self, "_jspr", None) or {}
+            self._jspr = c
+            k = (sp, round(lado, 1))
+            if k not in c:
+                from PIL import ImageEnhance
+                im = Image.open(os.path.join(OBJ3D_DIR, prop_lado(sp, -lado) + ".png")).convert("RGBA")
+                al_ = im.getchannel("A")
+                im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
+                im.putalpha(al_)
+                c[k] = np.array(im.crop(im.getchannel("A").getbbox()))
+            return c[k]
+
+        def pega(a, quad, z):
+            import cv2
+            q = np.array(quad, np.float32)
+            x0, y0 = np.floor(q.min(0)) - 2
+            x1, y1 = np.ceil(q.max(0)) + 2
+            if x1 < 0 or y1 < 0 or x0 > W or y0 > H or x1 - x0 > 4 * W or y1 - y0 > 4 * H:
+                return
+            h_, w_ = a.shape[:2]
+            esc_ = max(1.0, h_ / max(8.0, y1 - y0))  # achica primero (sin dientes de sierra)
+            b = a.astype(np.float32)
+            b[..., :3] *= b[..., 3:] / 255
+            b = cv2.resize(b, (max(1, int(w_ / esc_)), max(1, int(h_ / esc_))), interpolation=cv2.INTER_AREA)
+            h_, w_ = b.shape[:2]
+            M = cv2.getPerspectiveTransform(np.array([(0, 0), (w_, 0), (w_, h_), (0, h_)], np.float32), (q - (x0, y0)).astype(np.float32))
+            o = cv2.warpPerspective(b, M, (int(x1 - x0), int(y1 - y0)), flags=cv2.INTER_LINEAR)
+            al = np.clip(o[..., 3:], 1e-3, 255)
+            o[..., :3] = np.clip(o[..., :3] * 255 / al, 0, 255)
+            im = self._luz(Image.fromarray(np.clip(o, 0, 255).astype(np.uint8), "RGBA"), "plaza")
+            return lambda layer: self._put(layer, im, (int(x0), int(y0)), z, eps=0.35)
+
+        def P(x, y, z):
+            u, v, d = V.project((x, y, V.piso + z), W, H, ox)
+            return float(u), float(v), float(d), float(V.ppu(d, W, H)) if d > 0.3 else 0.0
+        for n, x in zip(("columpio_izq", "columpio_der"), JG.HAM_X):
+            _, y, z = JG.ham_pt(x, esc.plaza.hamaca(n, t))
+            a, b = P(x, JG.HAM_Y, JG.HAM_Z), P(x, y, z)
+            if min(a[2], b[2]) < 0.8:
+                continue
+            im = sprite("columpio31")
+            an = 0.5 * 1.42
+            f = pega(im, [(a[0] - an * a[3], a[1]), (a[0] + an * a[3], a[1]), (b[0] + an * b[3], b[1] + 0.12 * b[3]), (b[0] - an * b[3], b[1] + 0.12 * b[3])], b[2] + 0.22)
+            if f:
+                out.append((b[2] + 0.22, f))
+        c = P(*JG.SUB_C, JG.SUB_Z)
+        if c[2] > 0.8:
+            im = sprite("tabla31")
+            an = (JG.SUB_L + 0.55) * c[3]
+            al = 2 * an * im.shape[0] / im.shape[1]
+            r = -math.radians(esc.plaza.tabla(t))
+            base = 0.30 * al  # del eje al borde de abajo de la imagen
+            pts = [(-an, base - al), (an, base - al), (an, base), (-an, base)]
+            f = pega(im, [(c[0] + x * math.cos(r) - y * math.sin(r), c[1] + x * math.sin(r) + y * math.cos(r)) for x, y in pts], c[2] + 0.2)
+            if f:
+                out.append((c[2] + 0.2, f))
+        return out
 
     def _toma(self, rg, c, acc, pl, m, bl):
         """Pose entera renderizada (3d/poses.py): Toto rodando según lo que avanza; Abu guardándose en el caparazón."""
@@ -3612,6 +3709,9 @@ class Painter:
         W, H = self.W, self.H
         esc = self.mcur["esc"]
         p = esc.plan_at(tt)
+        seg_ = esc.seguimiento(tt, W, H) if not self.mcur["ox"] else None  # la cámara acompaña a alguien (mundo.seguimiento)
+        if seg_:
+            return seg_
         sp = p["sp"] if p else None
         if p:  # el acercamiento lento cuenta desde que empezó el plano (no desde la frase: si el plano sigue, no salta)
             j = esc.plan.index(p)
@@ -3777,6 +3877,9 @@ class Painter:
                         self._vivo_peg.setdefault(peg, []).append(fn)
                     else:
                         self._grounds.append((z_, dict(mode="_vivo", fn=fn)))
+                self._grounds.sort(key=lambda g: -g[0])
+            if self.mcur is not None and getattr(self.mcur["esc"], "plaza", None):  # hamacas y subibaja (juegos.py)
+                self._grounds += [(z_, dict(mode="_vivo", fn=fn)) for z_, fn in self._juegos_z()]
                 self._grounds.sort(key=lambda g: -g[0])
             if items:
                 self.stage_back(layer, items, tt)

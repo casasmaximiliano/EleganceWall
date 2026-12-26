@@ -1106,6 +1106,8 @@ TEMAS["cocina_navidad"] = _cocina.TEMA
 TEMAS["cocina"] = _cocina.TEMA_DIA  # 26/12: la misma cocina sin Navidad, con jardín verde
 import valle as _valle  # noqa: E402
 TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
+import plaza as _plaza  # noqa: E402
+TEMAS["plaza"] = _plaza.TEMA  # 26/12: la plaza de juegos (episodios/juegos.py)
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=night_build, sun="night")
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).

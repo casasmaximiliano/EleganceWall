@@ -14,6 +14,8 @@ mod, cache, sal, mins = sys.argv[1:5]
 t = float(sys.argv[5]) if len(sys.argv) > 5 else 1.5
 m = importlib.import_module(mod)
 m.UNIONES, m.STAGE = [m.MINI], [m.MINI_STAGE]
+_mudo = lambda *a, **k: (U.np.sin(U.np.arange(int(U.E.SR * 2.6)) / 9) * 3000).astype(U.np.int16)  # noqa: E731
+U.R.chorus = _mudo
 U.R.tts = lambda sp, txt, *a, **k: (U.np.sin(U.np.arange(int(U.E.SR * 2.6)) / 9) * 3000).astype(U.np.int16)  # no gasta voces
 U.E.Painter.subtitles = lambda *a, **k: None
 U.E.LOGO = "/no"
@@ -28,5 +30,5 @@ z = getattr(m, "ZOOM", None)
 if z:
     im = im.crop((int(z[0] * im.width), int(z[1] * im.height), int(z[2] * im.width), int(z[3] * im.height)))
 im.save(sal + ".png")
-subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mini3d_post.py"), sal + ".png", sal, mins, "--logo", "izq"], check=True)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mini3d_post.py"), sal + ".png", sal, mins, "--logo", "izq", "--logo-arriba"], check=True)
 os.remove(sal + ".png")

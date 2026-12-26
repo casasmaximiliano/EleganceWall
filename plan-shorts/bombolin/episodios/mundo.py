@@ -733,6 +733,12 @@ class Escena:
                 continue
             h = a.get("hasta") if isinstance(a.get("hasta"), int) else a.get("frm", 0)
             self._actua.append((_t_frase(a.get("frm", 0)), _t_frase(h, True), a["who"]))
+        import juegos as JG  # la plaza: ir hasta el juego y después el turno (el lugar y la altura los da el juego)
+        self.plaza = JG.Plaza() if theme in JG.DESPLIEGUE else None
+        for j in (cfg.get("juego", []) if self.plaza else []):
+            en, _ = JG.acceso(j["nombre"])
+            extra.append(dict(mode="walk", who=j["who"], to=en, frm=j["frm"], delay=j.get("delay", 0.0), libre=True))
+            extra.append(dict(mode="walk", who=j["who"], to=en, frm=j["frm"], _juego=j))
         walks = sorted(cfg.get("walk", []) + extra, key=lambda w: w.get("frm", 0))
         finales = {w: pos[w] for w in items}
         for who in items:
@@ -747,6 +753,21 @@ class Escena:
                 t += wk.get("delay", 0.0)
                 if segs:  # no empieza una caminata antes de terminar la anterior (ni antes de enderezarse: espera_prev)
                     t = max(t, segs[-1]["t1"] + 0.1 + wk.get("espera_prev", 0.0))
+                if wk.get("_juego"):
+                    j, (_, sale) = wk["_juego"], JG.acceso(wk["_juego"]["nombre"])
+                    fin = _t_frase(j["hasta"], True)
+                    tira = max(t + JG.SUBE + JG.ASOMA, _t_frase(j["para"]) if j.get("para") is not None else 0.0)
+                    t1 = JG.dura(j["nombre"], t, fin, tira)
+                    turno = dict(nombre=j["nombre"], who=who, t0=t, t1=t1, fin=t1 - JG.HOP, tira=tira, fuerza=j.get("fuerza", 1.0))
+                    self.plaza.turnos.append(turno)
+                    self.plaza.turnos.sort(key=lambda v: v["t0"])
+                    pth = np.array([cur, sale], float)
+                    segs.append(dict(t0=t, t1=t1, path=pth, L=np.array([0.0, float(np.hypot(*(pth[1] - pth[0])))]), e0=ecur, e1=0.0,
+                                     salto=None, correr=False, wk=wk, vuela=False, juego=turno))
+                    self._exento.setdefault(who, []).append([t - 0.6, t1 + 0.6])
+                    ecur, cur = 0.0, tuple(sale)
+                    finales[who] = cur
+                    continue
                 ez = self._zof(wk.get("to"))
                 vuela = wk.get("alto") is not None  # vuelo: sube (o baja) despacio en el aire durante la caminata
                 if vuela:
@@ -804,6 +825,7 @@ class Escena:
                 cur = path[-1]
                 finales[who] = cur
             self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
+        self._evt = [(e["t"], e["t"] + max(0.3, e.get("dur", 1.0))) for e in evs]
         self._plan(evs, t0)
 
     def _objetos_solidos(self, stage):
@@ -955,6 +977,13 @@ class Escena:
             return 0.0  # está sobre la loma: la altura la da el relieve, se sube caminando (sin saltito)
         return z
 
+    def juega(self, who, tt):
+        """La pose del juego de la plaza en el que está who ahora: (x, y, z, giro, sentado, fase, nombre) o None."""
+        for sg in (self.tracks.get(who) or {}).get("segs", []) if self.plaza else []:
+            if sg.get("juego") and sg["t0"] <= tt < sg["t1"]:
+                return (*self.plaza.pose(sg["juego"], tt), sg["juego"]["nombre"])
+        return None
+
     def terreno(self, x, y):
         """Altura del piso por el relieve del JSON (la loma de la nieve); 0 si el escenario es plano."""
         return self.relieve.terreno(x, y) if self.relieve is not None else 0.0
@@ -981,6 +1010,8 @@ class Escena:
             if tt >= sg["t1"]:
                 e = e1
                 continue
+            if sg.get("juego"):
+                return max(0.051, self.plaza.pose(sg["juego"], tt)[2])  # más de 0,05: nadie lo empuja mientras juega
             if e0 == e1:
                 return e0
             d = sg["t1"] - sg["t0"]
@@ -1725,6 +1756,40 @@ class Escena:
             cur = self.plan[0]
         return cur
 
+    def seguimiento(self, tt, W, H):
+        """Cámara que acompaña (26/12): CAM(vista, frase, fija=True, abierto=True, sigue="TOTO", zoom=1.7). Devuelve (cx, cy, z) o None.
+        Va con ese personaje suavizada (promedio de 1,2 s, un poco adelantada hacia donde va) y entra y sale del plano
+        abierto en 0,8 s, sin cortes. hasta=frase para que siga varias frases."""
+        p = self.plan_at(tt)
+        its = [c for c in self.cam_items if c.get("sigue")]
+        if not p or not its or not hasattr(self, "_evt"):
+            return None
+        mejor = None
+        for c in its:
+            a, b = c.get("frm", 0), c.get("hasta", c.get("frm", 0))
+            if a >= len(self._evt) or c["sigue"] not in self.tracks or c.get("vista") != p["vista"]:
+                continue
+            ta, tb = self._evt[a][0] - 0.05, self._evt[min(b, len(self._evt) - 1)][1] + 0.4
+            if ta <= tt <= tb:
+                k = min(1.0, (tt - ta) / 0.8) if a > 0 else 1.0
+                mejor = (c, k * k * (3 - 2 * k))
+        if mejor is None:
+            return None
+        c, k = mejor
+        V, pts = self.vistas[p["vista"]], []
+        for i in range(-6, 9):
+            x, y = self.track(c["sigue"], tt + 0.1 * i)[:2]
+            u, v, z = V.project((x, y, V.piso + self.elev(c["sigue"], tt + 0.1 * i)), W, H)
+            ppu = V.ppu(z, W, H)
+            key = c["sigue"][2:] if c["sigue"].startswith("G:") else c["sigue"]
+            pts.append((u, v - (self.vuelo.get(key, 0.0) + 0.55 * self.alto.get(key, 1.3)) * ppu, 1.0 - abs(i - 1) / 9))
+        w = sum(q[2] for q in pts)
+        z = 1 + (c.get("zoom", 1.6) - 1) * k
+        cx = W / 2 + (sum(q[0] * q[2] for q in pts) / w - W / 2) * k
+        cy = H / 2 + (sum(q[1] * q[2] for q in pts) / w - H / 2) * k
+        mx, my = W / 2 / z, H / 2 / z
+        return float(min(W - mx, max(mx, cx))), float(min(H - my, max(my, cy))), float(z)
+
     def vista_at(self, tt):
         """(nombre de la vista, segundos desde el cambio, transición), según el plan por frase."""
         vn, since, tr = (self.plan[0]["vista"] if self.plan else self.cams[0][1]), tt, "corte"
@@ -2025,7 +2090,12 @@ class Escena:
                 walked += L[-1]
                 dv = path[-1] - path[-2]
                 last = tuple(dv / max(1e-9, np.hypot(*dv)))
+                if s.get("juego"):
+                    last = (0.0, 0.0)
                 continue
+            if s.get("juego"):
+                x, y = self.plaza.pose(s["juego"], tt)[:2]
+                return float(x), float(y), 0.0, (0.0, 0.0), walked
             k = (tt - s["t0"]) / (s["t1"] - s["t0"])
             # arranca y frena suave (pero camina casi todo el tiempo a velocidad pareja)
             e = _ease(k)

@@ -24,6 +24,8 @@ Verbos (verbo, argumento, frase[, opciones]):
                             toma impulso y patea; la pelota sale cuando el pie la toca y sigue la física de
                             fisica.py (pica, choca con paredes y muebles, rueda girando y frena). Después de una
                             patada nadie camina solo hasta la pelota (no se sabe dónde queda hasta simularla).
+    empuja  QUIÉN           (opciones hacia=(x, y), dur=s) se para detrás, apoya las manos y lo lleva deslizando por el piso
+                            hasta hacia; el objeto va pegado a quien empuja (mismo paso, mismo momento)
     echa    (x, y, alto)    lo echa adentro de algo sin capas (la olla): sube en un arco hasta esa altura y se hunde ahí
 Un objeto puede empezar en la mano de alguien: en=("mano", QUIÉN). Si tiene sus vueltas (3d/girar.py), muestra el
 lado hacia el que mira quien lo lleva y da vueltas de verdad en el aire.
@@ -98,6 +100,11 @@ def _junto(destino, desde, ancho, delante=0.1):
     if isinstance(desde, tuple) and len(desde) == 2 and abs(desde[0] - destino[0]) > 1e-3:
         lado = 1.0 if desde[0] > destino[0] else -1.0
     return (destino[0] + lado * ancho, destino[1] - delante), True
+
+
+def _atras(alto, op):
+    """A qué distancia del centro del objeto se para quien lo empuja (las manos justo en el borde)."""
+    return op.get("atras", 0.5 + 0.5 * alto * op.get("ancho", 1.0))
 
 
 def expandir(stage):
@@ -183,6 +190,17 @@ def expandir(stage):
                 camina(arg, lugar, 0.55 + 0.5 * alto, fr, it["id"], e)
             out.append(dict(mode="accion", who=arg, que="patear", frm=fr, lado=lado or 1, _vivo=(it["id"], e)))
             estado[it["id"]] = (None, None)
+        elif v == "empuja":
+            hacia = op["hacia"]
+            ux, uy = hacia[0] - lugar[0], hacia[1] - lugar[1]
+            d = math.hypot(ux, uy) or 1.0
+            dx, dy = ux / d * _atras(alto, op), uy / d * _atras(alto, op)
+            out.append(dict(mode="walk", who=arg, to=(lugar[0] - dx, lugar[1] - dy), frm=fr, _vivo=it["id"], _e=e, dentro=True))
+            out.append(dict(mode="walk", who=arg, to=(hacia[0] - dx, hacia[1] - dy), frm=fr, _vivo=it["id"], _e2=e, dentro=True,
+                            dur=op.get("dur") or max(1.2, d / 0.9)))
+            out.append(dict(mode="accion", who=arg, que="empujar", frm=fr, hasta=fr, lado=1 if ux >= 0 else -1, _vivo=(it["id"], e)))
+            donde[arg] = (hacia[0] - dx, hacia[1] - dy)
+            estado[it["id"]] = (None, hacia)
         elif v == "da":
             estado[it["id"]] = (arg, ("mano", arg))
         elif v in ("tira", "echa"):
@@ -229,9 +247,9 @@ class Vivos:
                     continue
                 te = evs[fr]["t"] + op.get("en", 0.0)
                 actor = arg if v in ("agarra", "saca") else quien
-                if v == "patea":
+                if v in ("patea", "empuja"):
                     actor = arg
-                if v in ("agarra", "saca", "guarda", "suelta", "patea") and actor:
+                if v in ("agarra", "saca", "guarda", "suelta", "patea", "empuja") and actor:
                     te = max(te, self._llega(actor, e))
                 te = max(te, t_prev + 0.05)
                 acc = accs.get(id(e))
@@ -267,6 +285,19 @@ class Vivos:
                     o["segs"].append(dict(t0=t0, t1=t0 + fin[0], a=lug, b=("piso", fin[1], fin[2]), v=v, arco=0.0,
                                           giro=0.0, tray=tray, golpes=golpes))
                     lug, quien, t_prev = ("piso", fin[1], fin[2]), None, t0 + fin[0]
+                    continue
+                elif v == "empuja":  # va pegado a quien empuja mientras dura su segunda caminata
+                    sg = next((g for g in (self.esc.tracks.get(arg) or {}).get("segs", [])
+                               if g.get("wk") is not None and g["wk"].get("_e2") is e), None)
+                    if sg is None or lug[0] != "piso":
+                        print(f"AVISO vivos: {it['id']}: {arg} no puede empujarlo (tiene que estar en el piso)", flush=True)
+                        continue
+                    fin = ("piso", *self.esc._pt(op["hacia"], True))
+                    if acc is not None:
+                        acc["delay"] = max(0.0, sg["t0"] - 0.25 - evs[fr]["t"])
+                        acc["_dura"] = sg["t1"] - sg["t0"] + 0.3
+                    o["segs"].append(dict(t0=sg["t0"], t1=sg["t1"], a=lug, b=fin, v=v, arco=0.0, giro=0.0, quien=arg))
+                    lug, quien, t_prev = fin, None, sg["t1"]
                     continue
                 else:
                     print(f"AVISO vivos: {it['id']}: verbo «{v}» desconocido", flush=True)
@@ -601,6 +632,13 @@ class Dibujo:
             hpx = o["it"]["alto"] * ppu
             return z, None, self._f(o, u, v, z, hpx, sq=sq, sombra=True, sombra_uv=(ug, vg),
                                     fase=(vueltas * sentido) % 1.0)
+        if s["v"] == "empuja":  # avanza lo mismo que quien empuja (así las manos no se despegan ni lo atraviesan)
+            (_, ax, ay, *_), (_, bx, by, *_) = s["a"], s["b"]
+            p0, p1, p = (self.esc.track(s["quien"], t)[:2] for t in (s["t0"], s["t1"], tt))
+            L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) or 1.0
+            q = max(0.0, min(1.0, math.hypot(p[0] - p0[0], p[1] - p0[1]) / L))
+            u, v, z, ppu = self.proy(ax + (bx - ax) * q, ay + (by - ay) * q, 0.0)
+            return z, None, self._f(o, u, v, z, o["it"]["alto"] * ppu, rot=0.8 * math.sin(tt * 13), sombra=True)
         if s["v"] == "come":
             A, who = self.punto(s["a"], o), s["a"][1]
             b = P.box.get(who)

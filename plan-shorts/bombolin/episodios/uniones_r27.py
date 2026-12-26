@@ -7,6 +7,7 @@ TH = dict(mode="theme", name="cuarto_noche")
 FAR = (0.1, -3.0)
 _B = [MU, TH, CAM("general")]
 SENT = lambda ws, f=0, h=20: [A(w, "sentarse", f, hasta=h) for w in ws]  # noqa: E731
+AB = lambda *f: [CAM("general", k, fija=True, abierto=True) for k in f]  # todos en cuadro  # noqa: E731
 RONDA = _cast(("PIPO", (-1.5, -2.7)), ("TOTO", (-3.5, -2.9)), ("LULA", (1.5, -0.9)), ("ZUMBI", (3.9, -2.2)), ("ABU", (2.2, -2.8)))
 
 
@@ -56,19 +57,19 @@ UNIONES = [
         L("ABU", "Aaauh… Buenas noches, chiquitos.")]),
 ]
 STAGE = [
-    [*_B, *_cast(("PIPO", (-2.9, -1.6)), ("TOTO", (-6.4, -3.1)), ("LULA", (1.5, -0.9)), ("ZUMBI", (3.9, -2.2)), ("ABU", (2.2, -2.8))),
+    [*_B, *AB(0, 1, 2, 4, 5), *_cast(("PIPO", (-2.6, -1.6)), ("TOTO", (-5.6, -3.1)), ("LULA", (0.6, 0.6)), ("ZUMBI", (3.9, -2.2)), ("ABU", (2.2, -2.8))),
      FAROL(3, 0, 1), FAROL(0, 2), A("ABU", "caparazon", 0, hasta=4),
      A("TOTO", "rodar", 0, hasta=1), WALK("TOTO", (-1.35, -3.1), 0, dur=3.6), CARA("PIPO", "miedo", 1), A("PIPO", "senalar", 1, hacia="TOTO"),
      A("TOTO", "caer", 2), SFX("boing", 2), CARA("TOTO", "verguenza", 3), A("ZUMBI", "senalar", 4, hacia="ABU"),
      A("ABU", "carcajada", 5), A("PIPO", "mirar_camara", 7), A("ABU", "mirar_camara", 8),
      *SENT(("PIPO", "TOTO"), 6), A("ZUMBI", "sentarse", 6, hasta=20), CARA("TOTO", "risa", 9), CARA("PIPO", "miedo", 10)],
-    [*_B, *RONDA, FAROL(1), *SENT(("PIPO", "TOTO", "ABU")), SFX("brillito", 0), dict(mode="sparkle", who="LULA", frm=0), A("LULA", "saltitos", 0),
+    [*_B, *RONDA, FAROL(1), *AB(1, 5), *SENT(("PIPO", "TOTO", "ABU")), SFX("brillito", 0), dict(mode="sparkle", who="LULA", frm=0), A("LULA", "saltitos", 0),
      A("ZUMBI", "girar", 1), CARA("TOTO", "verguenza", 2), A("PIPO", "carcajada", 3), CARA("TOTO", "enojo", 4), A("TOTO", "carcajada", 4, delay=1.6),
      CARA("LULA", "miedo", 6), A("LULA", "temblar", 6), CARA("PIPO", "miedo", 7), A("TOTO", "temblar", 7)],
-    [*_B, *RONDA, FAROL(2), *SENT(("PIPO", "TOTO", "ABU")), SFX("brillito", 0), A("PIPO", "aplaudir", 0), A("ZUMBI", "girar", 1), CARA("TOTO", "verguenza", 2),
+    [*_B, *RONDA, FAROL(2), *AB(0, 1, 7), *SENT(("PIPO", "TOTO", "ABU")), SFX("brillito", 0), A("PIPO", "aplaudir", 0), A("ZUMBI", "girar", 1), CARA("TOTO", "verguenza", 2),
      A("TOTO", "estornudar", 3), dict(mode="rafaga", who="TOTO", frm=3, lado=-1, chico=True), SFX("whoosh", 3), CARA("LULA", "sorpresa", 4),
      CARA("TOTO", "risa", 5), A("PIPO", "mirar_camara", 6), A("ABU", "mirar_camara", 7)],
-    [*_B, *RONDA, FAROL(3), *SENT(("PIPO", "ABU")), A("TOTO", "sentarse", 0, hasta=1), SFX("tada", 0), SFX("brillito", 1), dict(mode="sparkle", who="PIPO", frm=0),
+    [*_B, *RONDA, FAROL(3), *AB(0, 2, 5, 6), *SENT(("PIPO", "ABU")), A("TOTO", "sentarse", 0, hasta=1), SFX("tada", 0), SFX("brillito", 1), dict(mode="sparkle", who="PIPO", frm=0),
      A("LULA", "saltitos", 0), A("ZUMBI", "girar", 0), A("TOTO", "rodar", 2), A("LULA", "mirar_camara", 3), A("PIPO", "mirar_camara", 4),
      A("TOTO", "saltitos", 5), A("PIPO", "aplaudir", 5), A("ZUMBI", "saltitos", 5), A("ABU", "bostezar", 6), A("TOTO", "dormir", 6), A("PIPO", "dormir", 6)],
 ]
