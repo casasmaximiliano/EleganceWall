@@ -1,24 +1,22 @@
 # Estado del canal (actualizar al cerrar cada fase)
 
-Última actualización: 25/12/2026. Fechas en hora de Argentina.
+Última actualización: 26/12/2026. Fechas en hora de Argentina.
 
 | Ep. | Título | Estado | Fecha |
 |---|---|---|---|
 | 01 | POV: You Open an Ice Cream Shop With $60,000 | Publicado | sáb 19/12 |
 | 02 | POV: You Open a Food Truck With $75,000 | Publicado (youtube V2S3CapN08o) | mié 23/12 18:00 |
 | 03 | POV: You Open a Laundromat With $60,000 | **Terminado** y aprobado; programado dom 27/12 18:00 (Metricool 486739990) | objetivo dom 27/12 18:00 |
-| 04 | sin elegir | sin empezar | era lun 28/12 |
+| 04 | POV: You Open a Gym (capital a definir en el guion) | **En producción**: fase 1, guion | mié 30/12 18:00 |
 
 **Shorts:** 5 del EP01 y 4 del EP02. El primero se publicó el 22/12; los otros 8 están programados hasta el dom 27/12 (detalle en `publicar/shorts/metricool.json`).
 
 ## EP03
 - Video final, miniaturas A y B y descripción en `publicar/ep03/`. Aprobado en el segundo control (26/12).
-- Falta: Shorts del EP03, después del domingo 18:00.
+- Shorts del EP03: en preparación; se publican desde el lun 28/12.
 - Detalles menores sin tocar: tubos de luz sin techo en la vista general; tabla blanca sobre el pelo de Marcus (8:33).
-- Próximo (EP04): gimnasio, ya anunciado al final del EP03. Sin empezar.
 
 ## Pendiente de Maxi
-- Confirmar con qué fechas sigue el calendario.
 - YouTube Studio: video relacionado de cada Short; en el EP02, miniatura B y título alternativo "Your Life as a Food Truck Owner (Every Real Dollar)" en Probar y comparar; verificar el teléfono.
 
 ## Defectos conocidos que quedaron publicados
