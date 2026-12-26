@@ -8,6 +8,8 @@ En la puesta en escena (tema «plaza»):
     JUEGO("tobogan", "TOTO", 2, para=5)       igual, pero se queda sentado arriba (dudando) y se tira en la frase 5
     JUEGO("columpio_izq", "PIPO", 1, hasta=6) se sube, se hamaca hasta que termina la frase 6 y se baja
     JUEGO("subibaja_izq", "TOTO", 1, hasta=6) lo mismo; si hay dos, sube y baja; si está solo, su lado queda abajo
+En el bosque: JUEGO("casa_arbol", "TOTO", 1, hasta=6, lugar="balcon" | "escalera") sube por la escalera, camina por la plataforma,
+queda arriba (habla, señala) y baja al terminar la frase 6.
 Opción fuerza=0..1 (hamaca). Lugares: columpio_izq, columpio_der, subibaja_izq, subibaja_der, tobogan, arenero."""
 import math
 
@@ -23,7 +25,11 @@ HAM_T, HAM_A = 2.7, 30.0
 SUB_C, SUB_Z, SUB_L, SUB_A, SUB_T = (6.3, 3.0), 0.72, 1.75, 14.0, 2.4
 ARENERO = (-5.0, -0.2, 1.75)
 
-DESPLIEGUE = {"plaza"}
+DESPLIEGUE = {"plaza", "bosque"}
+# --- casa del árbol (3d/bosque.py, CASA): escalera en ESC_X, plataforma a ARB_Z
+ESC_X, ESC_Y, ARB_Z, ARB_Y = -2.95, 4.85, 2.05, 6.65
+ARB_LUGAR = {"escalera": (-2.95, 6.75), "balcon": (-5.0, 6.55), "derecha": (-2.75, 7.6)}
+ARB_VEL = 1.7
 
 
 def JUEGO(nombre, who, frm, hasta=None, para=None, fuerza=1.0, **kw):
@@ -49,6 +55,8 @@ def tob_pt(d, lado=0.0):
 
 def acceso(nombre):
     """(dónde se para para subir, dónde queda al bajar)."""
+    if nombre == "casa_arbol":
+        return (ESC_X, ESC_Y), (ESC_X, ESC_Y)
     if nombre == "tobogan":
         return tob_pt(-TOB_PLAT - 1.15), tob_pt(TOB_LARGO + TOB_FIN + 0.55)
     if nombre.startswith("columpio"):
@@ -63,6 +71,8 @@ HOP = 0.45
 
 
 def dura(nombre, t0, tfin, tpara=None):
+    if nombre == "casa_arbol":
+        return max(t0 + SUBE + 2.6, tfin) + SUBE + 1.7
     if nombre == "tobogan":
         tira = max(t0 + SUBE + ASOMA, tpara or 0.0)
         return tira + BAJA + 0.5
@@ -117,6 +127,19 @@ class Plaza:
     def pose(self, s, t):
         """(x, y, z, giro en pantalla, sentado 0..1, fase) de quien juega en el turno s."""
         n, (ax, ay), (bx, by) = s["nombre"], *acceso(s["nombre"])
+        if n == "casa_arbol":
+            lx, ly = ARB_LUGAR.get(s.get("lugar") or "balcon", ARB_LUGAR["balcon"])
+            ca = math.hypot(lx - ESC_X, ly - ARB_Y) / ARB_VEL + 0.05
+            baja0 = s["t1"] - SUBE
+            if t < s["t0"] + SUBE or t >= baja0:  # escalera, peldaño por peldaño
+                k = (t - s["t0"]) / SUBE if t < baja0 else 1 - (t - baja0) / SUBE
+                n_ = 6
+                k = max(0.0, min(1.0, k))
+                q = min(1.0, (math.floor(k * n_) + _s((k * n_ % 1.0) * 1.35)) / n_)
+                y = ESC_Y + 0.45 * _s(q) + (ARB_Y - ESC_Y - 0.45) * _s((q - 0.8) / 0.2)
+                return (ESC_X, y, ARB_Z * q, 3.0 * math.sin(math.pi * k * n_), 0.0, "trepa")
+            k = _s((t - s["t0"] - SUBE) / ca) * _s((baja0 - t) / ca)
+            return (ESC_X + (lx - ESC_X) * k, ARB_Y + (ly - ARB_Y) * k, ARB_Z, 0.0, 0.0, "parado")
         if n == "tobogan":
             u = t - s["t0"]
             if u < SUBE:  # trepa la escalera (peldaño por peldaño) y pasa a la plataforma

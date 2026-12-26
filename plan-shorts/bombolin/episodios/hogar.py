@@ -25,7 +25,15 @@ _CASITA = dict(c=(-4.78, 8.41, 4.95), eje="x", r=0.33, col=((92, 72, 96), (235, 
 _PARED = dict(c=(-10.55, -2.4, 4.6), eje="y", r=0.46, col=((70, 66, 84), (235, 85, 100)))
 _CUARTO = dict(ventana=_V_CUARTO, cortinas=_CORTINAS, sol=(-0.32, -0.60), polvo=True)
 _COCINA = dict(ventana=_V_COCINA, cortinas=_CORTINITAS, sol=(0.22, -0.66), polvo=True, horno=(7.4, 7.35, 0.58))
+_BANO = dict(ventana=dict(x0=2.95, x1=6.05, z0=2.75, z1=5.05, y=8.7, bx=4.5, bz=3.9), sol=(-0.30, -0.62), polvo=True,
+             cortinas=dict(cajas=[(2.55, 3.5, 8.25, 8.6), (5.5, 6.45, 8.25, 8.6)], z0=2.7, z1=5.32, amp=0.06))
+_ABU = dict(ventana=dict(x0=-1.25, x1=1.85, z0=2.35, z1=5.0, y=8.7, bx=0.3, bz=3.675), sol=(0.24, -0.58), polvo=True,
+            cortinas=dict(cajas=[(-1.8, -0.75, 8.2, 8.6), (1.35, 2.4, 8.2, 8.6)], z0=2.0, z1=5.42, amp=0.07))
 CASAS = {
+    # vapor del agua tibia en la bañera; en lo de Abu, el fuego de la chimenea late y la lámpara también
+    "bath": dict(_BANO, cielo="dia", vapor=(4.3, 6.3, 1.25)),
+    "casaabu": dict(_ABU, cielo="dia", horno=(5.2, 7.7, 0.75), lamparas=[((-5.45, 6.2, 2.75), 1.3, 0.8, 2.0)], vapor=(-6.72, 1.75, 1.3),
+                    reloj=dict(c=(8.6, 7.93, 3.55), eje="x", r=0.40, col=((92, 72, 96), (235, 85, 100)), pendulo=(8.03, 2.75, 1.0)), hora=16.4),
     "room": dict(_CUARTO, cielo="dia", reloj=_CASITA, hora=10.15),
     "cuarto_noche": dict(_CUARTO, cielo="noche", reloj=_CASITA, hora=20.5, luna=(4.02, 8.46, 4.98),
                          lamparas=[((5.3, 7.4, 3.1), 1.5, 1.0, 2.6), ((9.9, 0.85, 1.6), 0.85, 0.8, 0)]),

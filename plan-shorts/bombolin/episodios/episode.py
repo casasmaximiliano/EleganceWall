@@ -410,7 +410,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
-       "plaza": ((96, 186, 255), (214, 243, 255)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
+       "plaza": ((96, 186, 255), (214, 243, 255)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -1015,7 +1015,7 @@ class Painter:
         import cv2
         th = theme or ""
         col, f = self.LUZ["tarde" if "tarde" in th else "noche" if "noche" in th or th in ("night", "xmas") else ""]
-        if self.mcur["V"].cfg.get("interior") or "cuarto" in th or "room" in th or "cocina" in th:
+        if self.mcur["V"].cfg.get("interior") or "cuarto" in th or "room" in th or "cocina" in th or th in ("bath", "casaabu"):
             f *= 0.5
         key = ("piso", th, self.mcur["vn"])
         if key not in self._mbg:
@@ -1117,6 +1117,9 @@ class Painter:
 
         if theme.startswith("valle_"):
             self._vida_valle(fr, theme, (x0, y0, sx), tt)
+        import vida
+        if theme in vida.VIDA and not self.mcur["V"].tira:  # jardín, plaza, bosque y playa (vida.py)
+            vida.vida(self, fr, theme, (x0, y0, sx), tt, emoji)
 
     def _hogar(self, theme, big, ks):
         """(Hogar de la vista activa, corrimiento del fondo entero en x, y) o None si el tema no es una habitación."""
@@ -2360,6 +2363,8 @@ class Painter:
         m["rot"] += rot
         m["sentado"] = max(m["sentado"], sen)
         t = self.now
+        if fase == "parado":  # arriba de la casa del árbol: como en el piso, puede hablar y señalar
+            return
         if fase == "trepa":
             s_ = math.sin(2 * math.pi * t * 1.15)
             br = (85.0 + 30 * s_, 85.0 - 30 * s_)
@@ -2419,6 +2424,8 @@ class Painter:
         def P(x, y, z):
             u, v, d = V.project((x, y, V.piso + z), W, H, ox)
             return float(u), float(v), float(d), float(V.ppu(d, W, H)) if d > 0.3 else 0.0
+        if self.mcur["esc"].theme_juego != "plaza":  # en el bosque no hay hamacas ni tabla
+            return []
         for n, x in zip(("columpio_izq", "columpio_der"), JG.HAM_X):
             _, y, z = JG.ham_pt(x, esc.plaza.hamaca(n, t))
             a, b = P(x, JG.HAM_Y, JG.HAM_Z), P(x, y, z)

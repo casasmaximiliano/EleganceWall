@@ -736,6 +736,7 @@ class Escena:
             self._actua.append((_t_frase(a.get("frm", 0)), _t_frase(h, True), a["who"]))
         import juegos as JG  # la plaza: ir hasta el juego y después el turno (el lugar y la altura los da el juego)
         self.plaza = JG.Plaza() if theme in JG.DESPLIEGUE else None
+        self.theme_juego = theme
         for j in (cfg.get("juego", []) if self.plaza else []):
             en, _ = JG.acceso(j["nombre"])
             extra.append(dict(mode="walk", who=j["who"], to=en, frm=j["frm"], delay=j.get("delay", 0.0), libre=True))
@@ -759,7 +760,7 @@ class Escena:
                     fin = _t_frase(j["hasta"], True)
                     tira = max(t + JG.SUBE + JG.ASOMA, _t_frase(j["para"]) if j.get("para") is not None else 0.0)
                     t1 = JG.dura(j["nombre"], t, fin, tira)
-                    turno = dict(nombre=j["nombre"], who=who, t0=t, t1=t1, fin=t1 - JG.HOP, tira=tira, fuerza=j.get("fuerza", 1.0))
+                    turno = dict(nombre=j["nombre"], who=who, t0=t, t1=t1, fin=t1 - JG.HOP, tira=tira, fuerza=j.get("fuerza", 1.0), lugar=j.get("lugar"))
                     self.plaza.turnos.append(turno)
                     self.plaza.turnos.sort(key=lambda v: v["t0"])
                     pth = np.array([cur, sale], float)

@@ -1,0 +1,90 @@
+"""Vida de los escenarios de afuera nuevos (26/12): mariposas, humito de la chimenea, hojas que caen, luciérnagas, farolitos
+que laten y brillos en el mar. Todo en su lugar del mundo 3D: lo que está adelante lo tapa. No cuesta renders."""
+import math
+
+VIDA = {
+    "meadow": dict(mariposas=[(-5.6, 3.0), (1.4, 9.0), (7.4, 3.6)], humo=(3.17, 26.2, 9.0)),
+    "night": dict(luciernagas=(-9, 9, 2.5, 12), humo=(3.17, 26.2, 9.0), luces=[(-2.0, 22.8, 2.65, 1.5), (3.25, 22.8, 2.65, 1.5)]),
+    "plaza": dict(mariposas=[(-8.4, 9.6), (0.4, 9.8), (8.2, 8.8)]),
+    "bosque": dict(mariposas=[(-7.0, 3.6), (6.6, 0.4)], hojas=(-9, 9, 1.0, 11), luces=[(3.32, 4.4, 1.6, 0.8), (5.02, 8.6, 1.6, 0.8), (9.82, 8.9, 1.6, 0.8), (-2.28, 5.82, 3.75, 0.7), (-7.0, 7.1, 3.6, 0.7)]),
+    "playa": dict(brillos=(-26, 26, 12, 46)),
+}
+
+
+def _r(n, k):
+    return (math.sin(n * 127.1 + k * 311.7) * 43758.5453) % 1.0
+
+
+def vida(P, fr, theme, win, tt, emoji):
+    from PIL import Image, ImageDraw
+    c = VIDA[theme]
+    W, H = P.W, P.H
+    x0, y0, sx = win
+    V, ox, D = P.mcur["V"], P.mcur["ox"], P.mcur["D"]
+    noche = theme == "night"
+
+    def punto(x, y, h, tol=0.4):
+        u, v, z = V.project((x, y, h), W, H, ox)
+        ve = z > 0.6 and -0.2 * W < u < 1.2 * W and -0.4 * H < v < 1.2 * H
+        tap = ve and 0 <= u < W and 0 <= v < H and float(D[int(v), int(u)]) < z - tol
+        return (u - x0) * sx, (v - y0) * sx, V.ppu(max(z, 0.6), W, H) * sx, ve and not tap
+    if "humo" in c:
+        x, y, h = c["humo"]
+        for k in range(6):
+            q = (tt / 7.5 + k / 6) % 1.0
+            px, py, u, ve = punto(x + 1.5 * q ** 1.3 + 0.16 * math.sin(tt * 0.7 + k * 2), y, h + 2.8 * q)
+            if ve:
+                P._bola_suave(fr, px, py, (0.26 + 0.75 * q) * u, (120, 126, 178) if noche else (255, 255, 255), 170 * min(1, q * 7) * (1 - q))
+    for k, (x, y, h, r) in enumerate(c.get("luces", [])):
+        px, py, u, ve = punto(x, y, h, 0.7)
+        if ve:
+            P._bola_suave(fr, px, py, r * u, (255, 196, 96), (80 if noche else 46) * (0.88 + 0.12 * math.sin(tt * 1.6 + k * 1.9)))
+    if "luciernagas" in c:
+        a0, a1, b0, b1 = c["luciernagas"]
+        for k in range(26):
+            px, py, u, ve = punto(a0 + (a1 - a0) * _r(k, 1) + 0.7 * math.sin(tt * 0.33 + k * 1.3), b0 + (b1 - b0) * _r(k, 2), 0.5 + 1.8 * _r(k, 3) + 0.25 * math.sin(tt * 0.7 + k))
+            a = 0.5 + 0.5 * math.sin(tt * 2.1 + k * 1.7)
+            if ve:
+                P._bola_suave(fr, px, py, 0.17 * u, (255, 236, 120), 120 * a)
+                P._bola_suave(fr, px, py, 0.05 * u, (255, 252, 210), 255 * a)
+    d = ImageDraw.Draw(fr, "RGBA")
+    if "hojas" in c:
+        a0, a1, b0, b1 = c["hojas"]
+        for k in range(12):
+            T = 7.5 + 4 * _r(k, 4)
+            q = (tt / T + _r(k, 5)) % 1.0
+            n = int(tt / T + _r(k, 5)) + 13 * k
+            x, y = a0 + (a1 - a0) * _r(n, 6) + 0.7 * math.sin(q * 9 + k), b0 + (b1 - b0) * _r(n, 7)
+            px, py, u, ve = punto(x, y, 6.5 * (1 - q))
+            if not ve:
+                continue
+            g, L, w = q * 11 + k, 0.11 * u, 0.055 * u * (0.35 + 0.65 * abs(math.cos(q * 14 + k)))
+            pts = []
+            for j in range(16):
+                t = j * math.tau / 16
+                a, b = L * math.cos(t), w * math.sin(t)
+                pts.append((px + a * math.cos(g) - b * math.sin(g), py + a * math.sin(g) + b * math.cos(g)))
+            col = [(140, 206, 84), (110, 186, 78), (236, 196, 82)][k % 3]
+            d.polygon(pts, fill=col + (int(235 * min(1, 10 * q, 12 * (1 - q))),))
+    if "brillos" in c:
+        a0, a1, b0, b1 = c["brillos"]
+        for k in range(64):
+            f = tt * 0.55 + _r(k, 1) * 9
+            n, q = int(f) * 71 + k, f % 1.0
+            px, py, u, ve = punto(a0 + (a1 - a0) * _r(n, 2), b0 + (b1 - b0) * _r(n, 3) ** 1.6, 0.14, 1.5)
+            if ve and 0 < px < W and 0 < py < H:
+                a, L = math.sin(math.pi * q) ** 2, max(3.0, 0.30 * u)
+                h = max(1.0, 0.13 * L)
+                d.polygon([(px - L, py), (px, py - h), (px + L, py), (px, py + h)], fill=(255, 255, 255, int(215 * a)))
+    for k, (mx, my) in enumerate(c.get("mariposas", [])):
+        f = tt * 0.42 + k * 2.1
+        px, py, u, ve = punto(mx + 1.4 * math.sin(f), my, 1.55 + 0.35 * math.sin(2 * f + k) + 0.05 * math.sin(tt * 9))
+        alto = int(0.40 * u)
+        if not ve or alto < 6:
+            continue
+        key = ("mariposa", alto // 4)
+        if key not in P._mbg:
+            P._mbg[key] = emoji("🦋", max(8, alto // 4 * 4))
+        e = P._mbg[key]
+        e = e.resize((max(4, int(e.width * (0.35 + 0.65 * abs(math.sin(tt * 8 + k))))), e.height), Image.BILINEAR)
+        fr.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
