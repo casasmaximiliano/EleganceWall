@@ -5,17 +5,17 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.
 from datos import SHORTS
 from pocketsphinx import Decoder
 FPS, SR, COLA = 24, 48000, 1.5
-FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav'}
+FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav', 'ep03': 'out/ep03/mezcla_en.wav'}   # la mezcla ya trae voz_gan y fondo_gan
 AJ = json.load(open('shorts/encuadres.json')) if os.path.exists('shorts/encuadres.json') else {}
 def leer(f, sr, ch):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(sr), '-ac', str(ch), '-f', 's16le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, np.int16).reshape(-1, ch)
 MIX, M16, TL, EDL = {}, {}, {}, {}
-for ep in FUENTE:
+for ep in {SHORTS[s]['ep'] for s in (sys.argv[1:] or SHORTS)}:
     MIX[ep] = leer(FUENTE[ep], SR, 2).astype(np.float32); M16[ep] = leer(FUENTE[ep], 16000, 1)[:, 0]
     TL[ep] = json.load(open(f'out/{ep}/timeline.json'))['lineas']; EDL[ep] = json.load(open(f'out/{ep}/edl.json'))['tomas']
 DEC = {None: Decoder(samprate=16000, lm=None, loglevel='FATAL'), 1e-120: Decoder(samprate=16000, lm=None, loglevel='FATAL', beam=1e-120, wbeam=1e-100, pbeam=1e-120)}
-EXTRA = {"rent's": 'R EH N T S'}
+EXTRA = {"rent's": 'R EH N T S', 'unjam': 'AH N JH AE M'}
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 def palabras(s): return [w for w in (norm(x) for x in re.split(r'[\s\-]+', s)) if w]
 def casar(seg, ws):
@@ -114,7 +114,9 @@ for sid, S in SHORTS.items():
     caps[-1]['t1'] += .3
     for t in tomas:
         t['aj'] = {**{'f': .5, 'px': 0, 'py': 0}, **AJ.get(ep + ':' + t['k'], {}), **AJ.get(f"{ep}:{t['i']}", {})}
-    for t in tomas:
+    for t in tomas:   # "k" en encuadres.json cambia la toma entera (p reemplaza); "l0" corre su arranque en cuadros
+        if 'k' in t['aj']: t['k'] = t['aj'].pop('k'); t['p'] = {}
+        t['l0'] += t['aj'].pop('l0', 0)
         if 'p' in t['aj']: t['p'] = {**(t['p'] or {}), **t['aj'].pop('p')}
     lar = []
     for t in tomas:   # más de 4 s: a mitad, en el comienzo de un trozo de subtítulo, salto a un plano más cerrado
