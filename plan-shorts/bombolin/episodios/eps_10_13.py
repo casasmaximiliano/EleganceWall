@@ -420,3 +420,19 @@ EPS_C.append(dict(
     sum_en="The new playground has a GIANT slide!",
     thumb=dict(em="🛝", t1_es="¡QUÉ ALTO!", t1_en="SO HIGH!", t2_es="¿SE TIRA?", t2_en="WILL HE?", chars=["TOTO", "PIPO"]),
     shorts=[], s=S30))
+
+from eps_31_nuevo import S31  # noqa: E402
+
+EPS_C.append(dict(
+    n=31, slug="se-escapo-el-ano-nuevo", tes="¡Se escapó el Año Nuevo!",
+    ten="The New Year Ran Away!",
+    sticker="🎆", ces="¿Me asusta el pum?", cen="Is it too loud?",
+    les="si algo suena muy fuerte, me tapo las orejas y busco un abrazo",
+    len="when it is too loud I cover my ears and get a hug",
+    dato_es="Los colores de los fuegos artificiales salen de polvos de metales distintos.",
+    dato_en="Firework colors come from different metals.",
+    fuente="",
+    sum_es="¡Añito, el Año Nuevo bebé, se escapó del reloj de Abu! Si no vuelve antes de las doce, el año no puede empezar. ¡Corre, ayúdanos a encontrarlo!",
+    sum_en="Baby New Year ran away!",
+    thumb=dict(em="🎆", t1_es="¡SE ESCAPÓ!", t1_en="IT RAN AWAY!", t2_es="¡ATRÁPALO!", t2_en="CATCH IT!", chars=["TOTO", "PIPO"]),
+    shorts=[], s=S31))

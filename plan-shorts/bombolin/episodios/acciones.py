@@ -20,6 +20,7 @@ abrazar). Tipos:
 - "dormir":       ojos cerrados, respiración lenta, cabeza ladeada, letras «Z» que suben; no salta al hablar.
 - "abrazar":      se acerca a «hacia» hasta tocarlo (sin atravesarlo) con los brazos adelante y ojos felices
                   cerrados; si «hacia» es un objeto que lleva pegado (el peluche), lo aprieta contra el cuerpo.
+- "taparse":      se tapa las orejas con las manos (aprieta los ojos cada tanto).
 - "agacharse":    se achica en alto ~25 % y vuelve.
 - "recoger":      se agacha a agarrar o dejar algo y se endereza (1 s); la ponen solos los objetos vivos (vivos.py).
 - "patear":       toma impulso para atrás y patea hacia «lado» (+1 derecha, −1 izquierda de la pantalla); el pie
@@ -59,6 +60,7 @@ TIPOS = {
     "senalar": (None, 0.25, 0.3),
     "brazos_arriba": (None, 0.2, 0.3),
     "estirarse": (None, 0.9, 0.5),
+    "taparse": (None, 0.3, 0.35),  # las manos a los costados de la cabeza: se tapa las orejas (31/12)
     "bostezar": (1.7, 0.0, 0.0),
     "dormir": (None, 0.6, 0.5),
     "abrazar": (None, 0.45, 0.4),
@@ -92,6 +94,7 @@ TRABAJOS = ("amasar", "rodillo", "cortar", "recortar", "morder", "pintar", "pega
             "escribir", "frotar", "colgar", "atar")
 # brazos de Bombolín (grados; 0 = colgando, 90 = de costado, 120 = arriba; más de 140 se meten detrás del cuerpo)
 ARRIBA = 120.0
+TAPARSE = 128.0
 
 
 def suave(x):
@@ -193,6 +196,11 @@ def pose(estados, ctx):
             m["dy"] += abs(math.sin(2 * math.pi * 1.6 * t)) * 0.07 * hh * k
             m["sy"] *= 1 + 0.04 * k
             mirar(0.0, -0.6, 0.5 * k)
+        elif q == "taparse":
+            brazos(TAPARSE, TAPARSE, k)
+            m["sy"] *= 1 - 0.05 * k
+            m["head"] += 3.0 * math.sin(tt * 5.0) * k
+            m["ojos"] = m["ojos"] or (0.4 < k and (t % 1.6) > 1.0)
         elif q == "estirarse":
             brazos(ARRIBA * k, ARRIBA * k, k)
             m["sy"] *= 1 + 0.11 * k

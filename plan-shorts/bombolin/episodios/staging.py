@@ -465,3 +465,9 @@ from eps_30_nuevo import STAGE30 as _S30  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 30]:
     del STAGE[_k]
 STAGE.update({(30, i): v for i, v in _S30.items()})
+
+# Día 31 (31/12): especial «Se ESCAPÓ el Año Nuevo» (eps_31_nuevo.py)
+from eps_31_nuevo import STAGE31 as _S31  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 31]:
+    del STAGE[_k]
+STAGE.update({(31, i): v for i, v in _S31.items()})
