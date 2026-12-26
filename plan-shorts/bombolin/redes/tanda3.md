@@ -17,6 +17,7 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 | 107 | dom 3/1 | ¿Dónde está? | ¿Dónde está LULA? ☁ Encuéntrala | 22 s |
 
 ## Textos (Instagram y TikTok; en Facebook, igual y sin los últimos hashtags)
+- **111:** ☔ ¡El paraguas de Toto llueve por DENTRO! Prueba con una hoja, con un sombrero… ¡y con Lula! 😂 ¿Qué usaría tu peque? #cancionesinfantiles #lluvia #dibujosanimados #niños
 - **101:** 🎆 ¡Diez, nueve, ocho… SEIS! ¿Y el 7? Tu peque lo va a ver antes que Toto 😂 ¿Con quién cuentan ustedes el 31? #añonuevo #cuentaregresiva #dibujosanimados #niños
 - **102:** 🎇 ¿A tu peque le asustan los fuegos artificiales? El truco de Abu: 1) orejas tapadas, 2) abrazo fuerte, 3) gritar ¡PUM! juntos. Guárdalo para el 31 y mándaselo a otra mamá 💛 #añonuevo #fuegosartificiales #miedos #crianza
 - **103:** 🦖 Camina, salta, gira… ¡y QUIETO! ¿Quién se movió primero en tu casa? #bailar #juegosparaniños #dinosaurios #cancionesinfantiles
@@ -26,6 +27,7 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 - **107:** ☁ ¿Quién encuentra primero a Lula, tu peque o tú? #dondeesta #juegosparaniños #dibujosanimados #niños
 
 ## Pendientes de la tanda
-- **111 (paraguas):** en `canciones/paraguas` el tramo 1,72 a 6,10 s está mal cantado (tres escuchas distintas). Usar 0 a 1,65 («¡Plic, plic, plic!»), cortar, voz hablada de Toto «¡Llueve aquí adentro!» y de Bombolín «¡Cambia el paraguas, Toto!», y seguir la canción desde 6,15. Intentos: hoja (se dobla), sombrero (se vuela), nube = Lula (llueve más); solución: sale el sol; final: vuelve a llover adentro.
+- **111 (paraguas) y 101 (el 7):** revisados con hoja de control el 26/12. El pedazo mal cantado (1,66 a 6,15 s) se sacó con `corte` y lo dicen los personajes (`mapa`: qué frase es cantada y cuál hablada).
+- **Lo aprendido al encuadrar en vertical:** entran unas 3 unidades de ancho: dos personajes adelante (x de −0,4 a 1,75) y un objeto grande atrás; `todo=True` en `CAM` evita que la cámara se acerque en las frases de todos; el objeto chico va adelante y abajo (y = −2) para no tapar bocas. Los shorts 102 a 107 todavía tienen las posiciones viejas: revisar igual.
 - Faltan seis guiones más (112 a 117, turno de las 18:00 de martes a domingo), la mitad cantados.
 - Toda canción de short: escucharla con `generar_cancion.py stt` y, si hay duda, con Gemini.

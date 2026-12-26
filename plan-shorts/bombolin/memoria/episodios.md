@@ -95,3 +95,4 @@ Recopilaciones: 7/12 (días 5–11) 457529372 · 13/12 (días 12–17) 464264180
   - Al medir SSIM de un tramo recortado, contar cuadros (`trim=start_frame=N`), no segundos: un solo cuadro de corrimiento da 0,63 en vez de 0,99.
   - Todo `ffmpeg` dentro de un guion lleva `-nostdin` o `</dev/null`: si no, se come las líneas que siguen.
 - El día 28 salió bien el 26/12 a las 17:00: https://www.youtube.com/watch?v=zHqeqbv4TWo
+- **Día 29 «Zumbi oyó un RUIDO en la oscuridad» (lunes 28/12 17:00), hecho el 26/12:** Metricool id 487490931, título «Zumbi oyó un RUIDO en la oscuridad 🔦 | Capítulo completo | Bombolín y sus amigos» (80), 13:18, 290 MB (Git LFS, SSIM 0,994, peor segundo 0,991). Invitado nuevo: Nino, el mapache bebé. Miniatura: `episodios/mini29.py`. Un cuadro con salto (5:27, primer cuadro de un renglón cantado) se tapó al comprimir repitiendo el siguiente (`tpad`).

@@ -138,3 +138,4 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - Recopilaciones: `herramientas/armar_canciones.py`, `herramientas/unir_canciones.py`.
 - Análisis de YouTube: `analisis/*.py`. Guiones viejos reutilizables (90 shorts): `src/data_*.py`.
 - **Nuevo (26/12):** farol de los recuerdos `farol30_0..3` (0 a 3 estrellas encendidas, `3d/objetos30.py`); hamaca y tabla `columpio31`, `tabla31`; escenario `plaza` con cinco vistas.
+- **Nuevo (26/12, shorts y día 29):** `3d/objetos34.py` (número 7 despierto y dormido, zapato, nube, paraguas, hoja y hoja doblada, sombrero, sol); lluvia sobre un solo personaje `dict(mode="rain", who="TOTO")`; canción con un pedazo sacado `cancion=dict(corte=…, mapa=…)` en `redes/corto.py`; plaza de noche (`noche_plaza`, vista general); Nino el mapache, ojos que brillan, piedra, ratón y grillo (`3d/mapache.py`, `3d/objetos29.py`).
