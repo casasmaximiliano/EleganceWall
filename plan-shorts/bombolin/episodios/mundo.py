@@ -240,6 +240,10 @@ def temas_disponibles(theme):
     for f in os.listdir(VISTAS_DIR):
         if f.startswith(theme + "_") and f.endswith(".json"):
             name = f[len(theme) + 1:-5]
+            # «cocina_navidad_der» es del tema cocina_navidad, no una vista de «cocina»
+            if "_" in name and any(os.path.exists(os.path.join(VISTAS_DIR, f"{theme}_{name[:i]}_general.json"))
+                                   for i, ch in enumerate(name) if ch == "_"):
+                continue
             if os.path.exists(os.path.join(VISTAS_DIR, f"{theme}_{name}.png")):
                 out[name] = os.path.join(VISTAS_DIR, f)
     return out
