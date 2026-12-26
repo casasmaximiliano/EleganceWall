@@ -154,7 +154,8 @@ def separar_cuerpos(out, W):
     dentro del otro: Koki en la panza de Bombolín, Bombolín tapando entero a Toto). Se acomoda la fila entera: de
     izquierda a derecha, cada uno queda a la distancia justa de los anteriores con los que comparte altura, y
     después todo el grupo se corre para quedar centrado donde estaba (nadie queda trabado entre dos)."""
-    ks = [k for k in out if out[k]["vis"] and out[k]["vuelo"] <= 0 and not out[k].get("fijo")]
+    ks = [k for k in out if out[k]["vis"] and out[k]["vuelo"] <= 0 and not out[k].get("fijo")
+          and 0.0 <= out[k]["px"] <= W]  # quien está fuera del cuadro no arrastra al resto (26/12)
     if len(ks) < 2:
         return
     info = {}
@@ -194,7 +195,7 @@ def postes(out, D, W):
     out como en separar (se modifica px). D = profundidad de la vista en la salida."""
     H_, W_ = D.shape
     for k, o in out.items():
-        if not o["vis"] or o["z"] < 0.6:
+        if not o["vis"] or o["z"] < 0.6 or o.get("fijo"):  # en un juego (o acostado) no se corre
             continue
         hh = o["alto"] * o["ppu"]
         top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
