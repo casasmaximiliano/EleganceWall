@@ -16,6 +16,11 @@ PLAN (guiones/ep01_plan_*.json, se fusionan todos):
 Tiempos dentro de una línea: "palabra" (texto que aparece en la línea; el tiempo es proporcional a su posición) o "en" (fracción 0–1).
 "hasta": "fin" (fin de la línea), "seccion" (fin de la sección), "linea:sXX_lYY" (inicio de esa línea), o segundos de duración (número).
 Componentes HUD: los de lib/hud.js (recibo, nivel, caja, callout, barras, linea, calendario, subtitulos, pregunta, gancho, etiqueta) + ocultos, fuentes.
+Subtítulo por partes (cada monto aparece al decirlo): "sub": [{"en": "...", "es": "...", "desde": 0.0}, {..., "desde": 0.41}]   # desde = fracción de la línea
+Retoques de mezcla por línea: "voz_gan": [{"en"|"palabra"|"mas", "dur": s, "gan": dB, "rampa": s}] sube o baja un tramo de la voz (el .wav no se toca);
+"fondo_gan": lo mismo para música + efectos (con "dur": "fin" llega hasta el final de la línea).
+"opciones" (al nivel de "secciones"; sin ellas nada cambia): "cerrar_en_corte": true → globos, etiquetas y demás terminan antes del corte en vez de quedar
+unos cuadros sobre la toma siguiente; "maestro": {"lufs": -14, "tp": -2} → nivel final parejo y limitador de pico real.
 Para el recibo: {"c": "recibo", "id": "n1", ...} crea uno; {"c": "recibo_linea", "id": "n1", "icon": "key", "label": {...}, "amount": -7500, "palabra": "..."} le suma líneas.
 """
 import json, sys, os, glob, re, subprocess
@@ -33,9 +38,9 @@ PREVIO_CORTE = 0.12  # el corte de toma va un poco antes de la voz
 
 lineas = json.load(open(f'{AQ}/voz/{EP}/lineas.json'))
 lineas.sort(key=lambda r: (r['sec'], r['n']))
-plan = {'secciones': {}, 'lineas': {}}
+plan = {'secciones': {}, 'lineas': {}}; OPC = {}
 for f in sorted(glob.glob(f'{AQ}/guiones/{EP}_plan*.json')):
-    d = json.load(open(f))
+    d = json.load(open(f)); OPC.update(d.get('opciones', {}))
     for k in ('secciones', 'lineas'):
         for kk, v in d.get(k, {}).items():
             if kk in plan[k]:
@@ -55,7 +60,7 @@ def t_en(r, ev):
 
 
 # ---------- línea de tiempo
-t = T0; secs = sorted({r['sec'] for r in lineas}); tl = []; edl = []; hud = []; cajas = []; sfx = []; musica = []; antes_sec = {}
+t = T0; secs = sorted({r['sec'] for r in lineas}); tl = []; edl = []; hud = []; cajas = []; sfx = []; musica = []; antes_sec = {}; gan_voz = []; gan_fondo = []
 for s in secs:
     ps = plan['secciones'].get(str(s), {})
     if s != secs[0]:
@@ -117,7 +122,16 @@ for r in tl:
     fin_sec[r['sec']] = r['t1']
 for r in tl:
     pl = r.pop('_pl')
-    if pl.get('sub'):
+    for clv, dst in (('voz_gan', gan_voz), ('fondo_gan', gan_fondo)):
+        for g in pl.get(clv, []):
+            a = t_en(r, g) + (g.get('mas', 0) if 'palabra' in g else 0)
+            dst.append({'t0': a, 't1': r['t1'] if g['dur'] == 'fin' else a + g['dur'], 'gan': g['gan'], 'rampa': g.get('rampa', .05)})
+    if isinstance(pl.get('sub'), list):
+        ps = pl['sub']; sig = min([e['t0'] for e in edl if e['t0'] > r['t1']] + [DUR])   # la última parte puede quedar hasta casi el corte
+        for i, p in enumerate(ps):
+            hud.append({'c': 'sub', 't0': round(r['t0'] + p['desde'] * r['dur'], 3), 't1': round(r['t0'] + ps[i + 1]['desde'] * r['dur'], 3) if i + 1 < len(ps) else round(min(r['t1'] + .3, sig - .04), 3),
+                        'text': {k: v for k, v in p.items() if k != 'desde'}})
+    elif pl.get('sub'):
         hud.append({'c': 'sub', 't0': r['t0'] + pl.get('sub_en', 0) * r['dur'], 't1': r['t1'] + .15, 'text': pl['sub']})
     for ev in pl.get('hud', []):
         e = {k: resolver(v) for k, v in ev.items() if k not in ('palabra', 'en', 'mas', 'hasta')}
@@ -133,6 +147,18 @@ for r in tl:
         cajas.append({'t': round(t_en(r, ev), 3), 'v': ev['v'], **({'reset': True} if ev.get('reset') else {})})
     for ev in pl.get('sfx', []):
         sfx.append({'s': ev['s'], 't': round(t_en(r, ev), 3), 'gan': ev.get('gan', -6), 'hasta': ev.get('hasta')})
+
+# ---------- que ningún gráfico quede unos cuadros sobre la toma siguiente
+if OPC.get('cerrar_en_corte'):
+    SALIDA = {'recibo': .5, 'gancho': .5, 'pregunta': .5, 'fuentes': .35, 'callout': .4, 'barras': .4, 'linea': .4, 'etiqueta': .4, 'ocultos': .4}   # duración de la salida de cada uno (lib/hud.js)
+    n = 0
+    for e in hud:
+        if e['c'] not in SALIDA or 't1' not in e: continue
+        fin = e['t1'] + SALIDA[e['c']]; c = max([x['t0'] for x in edl if e['t0'] + .3 < x['t0'] < fin + .04], default=None)
+        if c is None or fin - c > .8: continue     # termina antes, o de verdad acompaña a la toma siguiente
+        e['t1'] = round(c - .06 - SALIDA[e['c']], 3); n += 1
+        if e['t1'] - e['t0'] < .5: print(f"AVISO {e['c']} {e.get('text', e.get('value', ''))} en {e['t0']}: queda {e['t1'] - e['t0']:.2f} s")
+    print(n, 'gráficos cerrados antes del corte')
 
 json.dump({'dur': DUR, 'lineas': tl}, open(f'{OUT}/timeline.json', 'w'), ensure_ascii=False, indent=1)
 json.dump({'dur': DUR, 'fps': 24, 'tomas': edl}, open(f'{OUT}/edl.json', 'w'), ensure_ascii=False, indent=1)
@@ -179,10 +205,26 @@ if '--audio' in sys.argv:
         f = f"{AQ}/sfx/{e['s']}.wav" if os.path.exists(f"{AQ}/sfx/{e['s']}.wav") else f"{AQ}/musica/{e['s']}.wav"
         cache.setdefault(f, leer(f)); poner(fx, cache[f], e['t'], e['gan'], e.get('hasta'))
     env = media((media(np.abs(voz).max(1), int(.05 * SR)) > .02).astype(np.float32), int(.3 * SR))
+    def curva(gs):   # ganancia por tramos con rampas en coseno (sin clics)
+        c = np.zeros(N, np.float32)
+        for g in gs:
+            a, b, ra = int(g['t0'] * SR), int(g['t1'] * SR), max(1, int(g['rampa'] * SR)); x = np.arange(max(0, a - ra), min(N, b + ra))
+            u = np.clip(np.minimum((x - (a - ra)) / ra, ((b + ra) - x) / ra), 0, 1); c[x] += g['gan'] * (.5 - .5 * np.cos(np.pi * u)).astype(np.float32)
+        return (10 ** (c / 20))[:, None]
+    if gan_voz: voz *= curva(gan_voz)
+    if gan_fondo: k = curva(gan_fondo); mus *= k; fx *= k
     pista = voz + mus * (1 - env * (1 - db(-10)))[:, None] * db(-3) + fx * (1 - env * (1 - db(-10)))[:, None]
     pk = np.abs(pista).max()
     if pk > .98: pista *= .98 / pk
     wav = f'{OUT}/mezcla_{LANG}.wav'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', str(SR), wav],
                    input=pista.tobytes(), check=True)
+    if OPC.get('maestro'):   # segunda pasada: sonoridad medida + limitador a 192 kHz (pico real)
+        mst = OPC['maestro']; tmp = wav[:-4] + '_tmp.wav'
+        for _ in range(2):
+            e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', wav, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            sub_ = mst.get('lufs', -14) - float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+            if abs(sub_) < .1: break
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-af', f"volume={sub_:.2f}dB,aresample=192000,alimiter=limit={db(mst.get('tp', -2)):.4f}:attack=5:release=60:level=0:latency=1,aresample={SR}", '-c:a', 'pcm_s16le', tmp], check=True)
+            os.replace(tmp, wav)
     print('audio', wav)

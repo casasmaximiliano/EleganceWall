@@ -133,8 +133,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "a hundred twelve",
-     "hasta": 3.02,
+     "hasta": 3.1,
      "at": {
       "x": 640,
       "y": 330
@@ -146,12 +145,12 @@
       "en": "112 h a week",
       "es": "112 h por semana"
      },
-     "color": "#5AA9E6"
+     "color": "#5AA9E6",
+     "en": 0.0876
     },
     {
      "c": "callout",
-     "palabra": "Seventy-two",
-     "hasta": 1.51,
+     "hasta": 1.25,
      "at": {
       "x": 1010,
       "y": 420
@@ -160,7 +159,8 @@
      "dy": -190,
      "icon": "question",
      "text": "72 h = ?",
-     "color": "#FF7A1A"
+     "color": "#FF7A1A",
+     "en": 0.3942
     }
    ],
    "sfx": [
@@ -172,7 +172,7 @@
     {
      "s": "pop",
      "gan": -12,
-     "palabra": "Seventy-two"
+     "en": 0.3942
     },
     {
      "s": "golpe_grave",
@@ -180,7 +180,7 @@
      "palabra": "kick out"
     }
    ],
-   "sub_en": 0.355
+   "sub_en": 0.385
   },
   "s07_l01": {
    "toma": [
@@ -233,15 +233,17 @@
     {
      "s": "golpe_grave",
      "gan": -5,
-     "palabra": "is you"
+     "en": 0,
+     "mas": 1.32
     },
     {
      "s": "stinger_costo",
      "gan": -4,
-     "palabra": "is you"
+     "en": 0,
+     "mas": 1.32
     }
    ],
-   "sub_en": 0.652
+   "sub_en": 0.618
   },
   "s07_l02": {
    "toma": [
@@ -339,8 +341,16 @@
    "sfx": [
     {
      "s": "puerta_campanita",
-     "gan": -15,
+     "gan": -17,
      "en": 0
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": "fin",
+     "gan": -7,
+     "rampa": 0.15
     }
    ]
   },
@@ -451,8 +461,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "thirty-three pounds",
-     "hasta": 1.45,
+     "hasta": 1.59,
      "at": {
       "x": 760,
       "y": 420
@@ -464,7 +473,8 @@
       "en": "33 lb per hour",
       "es": "33 lb por hora"
      },
-     "color": "#5AA9E6"
+     "color": "#5AA9E6",
+     "en": 0.1653
     }
    ],
    "sfx": [
@@ -479,7 +489,7 @@
      "palabra": "a dollar thirty"
     }
    ],
-   "sub_en": 0.739
+   "sub_en": 0.786
   },
   "s07_l07": {
    "toma": [
@@ -507,8 +517,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "sixty pounds",
-     "hasta": 1.15,
+     "hasta": 1.32,
      "at": {
       "x": 760,
       "y": 470
@@ -520,11 +529,11 @@
       "en": "60 lb a day",
       "es": "60 lb por día"
      },
-     "color": "#5AA9E6"
+     "color": "#5AA9E6",
+     "en": 0.3071
     },
     {
      "c": "callout",
-     "palabra": "a hundred seventy",
      "hasta": "fin",
      "at": {
       "x": 1150,
@@ -537,22 +546,23 @@
       "en": "170 lb a day",
       "es": "170 lb por día"
      },
-     "color": "#2FAE74"
+     "color": "#2FAE74",
+     "en": 0.8327
     }
    ],
    "sfx": [
     {
      "s": "pop",
      "gan": -12,
-     "palabra": "sixty pounds"
+     "en": 0.3071
     },
     {
      "s": "pop",
      "gan": -12,
-     "palabra": "a hundred seventy"
+     "en": 0.8327
     }
    ],
-   "sub_en": 0.754
+   "sub_en": 0.81
   },
   "s07_l08": {
    "toma": [
@@ -587,7 +597,6 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "nine thousand",
      "hasta": "fin",
      "at": {
       "x": 860,
@@ -600,7 +609,8 @@
       "en": "February: $9,520",
       "es": "Febrero: $9,520"
      },
-     "color": "#2FAE74"
+     "color": "#2FAE74",
+     "en": 0.8309
     }
    ],
    "sfx": [
@@ -612,10 +622,10 @@
     {
      "s": "ka_ching",
      "gan": -11,
-     "palabra": "nine thousand"
+     "en": 0.8309
     }
    ],
-   "sub_en": 0.269
+   "sub_en": 0.291
   },
   "s07_l09": {
    "toma": [
@@ -651,19 +661,19 @@
    "caja": [
     {
      "v": 11231,
-     "palabra": "five thousand seven"
+     "en": 0.0778
     },
     {
      "v": 16603,
-     "palabra": "five thousand three"
+     "en": 0.3101
     },
     {
      "v": 21878,
-     "palabra": "five thousand two"
+     "en": 0.571
     },
     {
      "v": 30344,
-     "palabra": "eight thousand"
+     "en": 0.8343
     }
    ],
    "hud": [
@@ -681,8 +691,8 @@
       "x": 1330,
       "y": 40
      },
-     "hasta": 2.06,
-     "palabra": "five thousand seven"
+     "hasta": 1.71,
+     "en": 0.0778
     },
     {
      "c": "etiqueta",
@@ -698,8 +708,8 @@
       "x": 1330,
       "y": 40
      },
-     "hasta": 2.24,
-     "palabra": "five thousand three"
+     "hasta": 2.04,
+     "en": 0.3101
     },
     {
      "c": "etiqueta",
@@ -715,8 +725,8 @@
       "x": 1330,
       "y": 40
      },
-     "hasta": 2.18,
-     "palabra": "five thousand two"
+     "hasta": 1.99,
+     "en": 0.571
     },
     {
      "c": "etiqueta",
@@ -732,30 +742,30 @@
       "x": 1330,
       "y": 40
      },
-     "hasta": 2.06,
-     "palabra": "eight thousand"
+     "hasta": 1.74,
+     "en": 0.8343
     }
    ],
    "sfx": [
     {
      "s": "ka_ching",
      "gan": -11,
-     "palabra": "five thousand seven"
+     "en": 0.0778
     },
     {
      "s": "ka_ching",
      "gan": -11,
-     "palabra": "five thousand three"
+     "en": 0.3101
     },
     {
      "s": "ka_ching",
      "gan": -11,
-     "palabra": "five thousand two"
+     "en": 0.571
     },
     {
      "s": "ka_ching",
      "gan": -11,
-     "palabra": "eight thousand"
+     "en": 0.8343
     }
    ]
   },
@@ -789,7 +799,7 @@
      "palabra": "And you"
     }
    ],
-   "sub_en": 0.51
+   "sub_en": 0.482
   },
   "s07_l11": {
    "toma": [
@@ -824,8 +834,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "forty-eight",
-     "hasta": 1.86,
+     "hasta": 2.07,
      "at": {
       "x": 1010,
       "y": 420
@@ -837,17 +846,18 @@
       "en": "You: 48 h a week",
       "es": "Vos: 48 h por semana"
      },
-     "color": "#FF7A1A"
+     "color": "#FF7A1A",
+     "en": 0.0477
     },
     {
      "c": "fuentes",
-     "palabra": "In industry",
-     "hasta": 5.46,
+     "hasta": 5.6,
      "bottom": 170,
      "text": {
       "en": "Source: American Coin-Op · 1 in 3 owners, 40+ h a week",
       "es": "Fuente: American Coin-Op · 1 de cada 3 dueños, 40+ h por semana"
-     }
+     },
+     "en": 0.2273
     }
    ],
    "sfx": [
@@ -868,7 +878,7 @@
      "palabra": "It was the ad"
     }
    ],
-   "sub_en": 0.907
+   "sub_en": 0.937
   },
   "s08_l00": {
    "toma": [
@@ -963,7 +973,7 @@
      "palabra": "Four hundred"
     }
    ],
-   "sub_en": 0.684
+   "sub_en": 0.744
   },
   "s08_l02": {
    "toma": [
@@ -1061,6 +1071,22 @@
     "en": "$450,000 − $392,822 − $27,000 = $30,178",
     "es": "$450,000 − $392,822 − $27,000 = $30,178"
    },
+   "voz_gan": [
+    {
+     "en": 0,
+     "dur": 0.15,
+     "gan": 8,
+     "rampa": 0.04
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 0.3,
+     "gan": -12,
+     "rampa": 0.15
+    }
+   ],
    "sfx": [
     {
      "s": "drain",
@@ -1078,7 +1104,7 @@
      "palabra": "thirty thousand"
     }
    ],
-   "sub_en": 0.769
+   "sub_en": 0.797
   },
   "s08_l03": {
    "toma": [
@@ -1108,11 +1134,16 @@
     "en": "$37,452 + $30,178 = $67,630",
     "es": "$37,452 + $30,178 = $67,630"
    },
+   "caja": [
+    {
+     "v": 37452,
+     "en": 0.0455
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "palabra": "thirty-seven",
-     "hasta": 3.02,
+     "hasta": 3.08,
      "at": {
       "x": 480,
       "y": 660
@@ -1121,11 +1152,11 @@
      "dy": -300,
      "icon": "bank",
      "value": 37452,
-     "sign": false
+     "sign": false,
+     "en": 0.0455
     },
     {
      "c": "callout",
-     "palabra": " Seven thousand",
      "hasta": "fin",
      "at": {
       "x": 470,
@@ -1138,7 +1169,8 @@
       "en": "+$7,630 vs your savings",
       "es": "+$7,630 contra tus ahorros"
      },
-     "color": "#2FAE74"
+     "color": "#2FAE74",
+     "en": 0.707
     }
    ],
    "sfx": [
@@ -1150,10 +1182,10 @@
     {
      "s": "ding",
      "gan": -12,
-     "palabra": " Seven thousand"
+     "en": 0.707
     }
    ],
-   "sub_en": 0.395
+   "sub_en": 0.396
   },
   "s08_l04": {
    "toma": [
@@ -1194,7 +1226,7 @@
      "palabra": "eighteen"
     }
    ],
-   "sub_en": 0.282
+   "sub_en": 0.354
   },
   "s08_l05": {
    "toma": [
@@ -1252,7 +1284,7 @@
      "en": 0
     }
    ],
-   "sub_en": 0.755
+   "sub_en": 0.841
   },
   "s08_l06": {
    "toma": [
@@ -1296,7 +1328,16 @@
     {
      "s": "golpe_grave",
      "gan": -10,
-     "en": 0
+     "en": 0,
+     "mas": 0.62
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 0.56,
+     "gan": -8,
+     "rampa": 0.12
     }
    ]
   },
@@ -1315,12 +1356,6 @@
     "en": "February: +$7,108",
     "es": "Febrero: +$7,108"
    },
-   "caja": [
-    {
-     "v": 37452,
-     "palabra": "seven thousand"
-    }
-   ],
    "hud": [
     {
      "c": "etiqueta",
@@ -1337,17 +1372,17 @@
       "y": 40
      },
      "hasta": "fin",
-     "palabra": "seven thousand"
+     "en": 0.4106
     }
    ],
    "sfx": [
     {
      "s": "ka_ching",
      "gan": -8,
-     "palabra": "seven thousand"
+     "en": 0.4106
     }
    ],
-   "sub_en": 0.218
+   "sub_en": 0.368
   },
   "s09_l00": {
    "toma": [
@@ -1366,15 +1401,22 @@
      "en": 0.39
     }
    ],
-   "sub": {
-    "en": "44,073 washes · $299,678 in sales",
-    "es": "44.073 lavados · $299,678 en ventas"
-   },
+   "sub": [
+    {
+     "en": "44,073 washes",
+     "es": "44.073 lavados",
+     "desde": 0.1634
+    },
+    {
+     "en": "44,073 washes · $299,678 in sales",
+     "es": "44.073 lavados · $299,678 en ventas",
+     "desde": 0.5534
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "palabra": "Forty-four",
-     "hasta": 2.37,
+     "hasta": 1.7,
      "at": {
       "x": 700,
       "y": 520
@@ -1386,7 +1428,8 @@
       "en": "44,073 washes",
       "es": "44.073 lavados"
      },
-     "color": "#5AA9E6"
+     "color": "#5AA9E6",
+     "en": 0.1703
     },
     {
      "c": "recibo",
@@ -1428,7 +1471,7 @@
       "es": "Autoservicio"
      },
      "amount": 264438,
-     "palabra": "Two hundred ninety-nine"
+     "en": 0.56
     },
     {
      "c": "recibo_linea",
@@ -1439,7 +1482,7 @@
       "es": "Lavado y doblado"
      },
      "amount": 35240,
-     "en": 0.462
+     "en": 0.616
     },
     {
      "c": "recibo_linea",
@@ -1450,7 +1493,7 @@
       "es": "Alquiler"
      },
      "amount": -54540,
-     "en": 0.544
+     "en": 0.698
     },
     {
      "c": "recibo_linea",
@@ -1461,7 +1504,7 @@
       "es": "Agua y cloaca"
      },
      "amount": -11730,
-     "en": 0.617
+     "en": 0.754
     },
     {
      "c": "recibo_linea",
@@ -1472,7 +1515,7 @@
       "es": "Gas y luz"
      },
      "amount": -45024,
-     "en": 0.689
+     "en": 0.809
     },
     {
      "c": "recibo_linea",
@@ -1483,7 +1526,7 @@
       "es": "Sueldos"
      },
      "amount": -58176,
-     "en": 0.762
+     "en": 0.864
     },
     {
      "c": "recibo_linea",
@@ -1494,7 +1537,7 @@
       "es": "Reparaciones"
      },
      "amount": -30015,
-     "en": 0.834
+     "en": 0.919
     },
     {
      "c": "recibo_linea",
@@ -1505,33 +1548,21 @@
       "es": "Robo"
      },
      "amount": -4700,
-     "en": 0.906
-    },
-    {
-     "c": "recibo_linea",
-     "id": "pyl",
-     "icon": "cash",
-     "label": {
-      "en": "App readers & fees",
-      "es": "Lectores y app"
-     },
-     "amount": -7650,
-     "en": 0.979
+     "en": 0.975
     }
    ],
    "sfx": [
     {
      "s": "ka_ching",
      "gan": -9,
-     "palabra": "Two hundred ninety-nine"
+     "en": 0.56
     },
     {
      "s": "impresora",
      "gan": -11,
      "palabra": "in sales"
     }
-   ],
-   "sub_en": 0.391
+   ]
   },
   "s09_l01": {
    "toma": [
@@ -1565,13 +1596,24 @@
     {
      "c": "recibo_linea",
      "id": "pyl",
+     "icon": "cash",
+     "label": {
+      "en": "App readers & fees",
+      "es": "Lectores y app"
+     },
+     "amount": -7650,
+     "en": 0.022
+    },
+    {
+     "c": "recibo_linea",
+     "id": "pyl",
      "icon": "business",
      "label": {
       "en": "Insurance",
       "es": "Seguro"
      },
      "amount": -4404,
-     "en": 0.037
+     "en": 0.062
     },
     {
      "c": "recibo_linea",
@@ -1582,12 +1624,11 @@
       "es": "Otros e insumos"
      },
      "amount": -8115,
-     "en": 0.089
+     "en": 0.102
     },
     {
      "c": "callout",
-     "palabra": "seventy-five",
-     "hasta": 2.47,
+     "hasta": 2.21,
      "at": {
       "x": 700,
       "y": 480
@@ -1596,12 +1637,12 @@
      "dy": -210,
      "icon": "you",
      "text": "$75,324",
-     "color": "#F5B83D"
+     "color": "#F5B83D",
+     "en": 0.1927
     },
     {
      "c": "barras",
-     "palabra": "a hundred twenty-four",
-     "hasta": 2.83,
+     "hasta": 2.6,
      "x": 560,
      "y": 470,
      "w": 760,
@@ -1624,7 +1665,8 @@
         "es": "Frank"
        }
       }
-     ]
+     ],
+     "en": 0.5025
     }
    ],
    "sfx": [
@@ -1636,15 +1678,15 @@
     {
      "s": "ding",
      "gan": -12,
-     "palabra": "seventy-five"
+     "en": 0.1927
     },
     {
      "s": "pop",
      "gan": -12,
-     "palabra": "a hundred twenty-four"
+     "en": 0.5025
     }
    ],
-   "sub_en": 0.465
+   "sub_en": 0.493
   },
   "s09_l02": {
    "toma": [
@@ -1703,7 +1745,7 @@
      "palabra": "eight thousand"
     }
    ],
-   "sub_en": 0.337
+   "sub_en": 0.396
   },
   "s09_l03": {
    "toma": [
@@ -1751,7 +1793,7 @@
      "palabra": "twenty-five"
     }
    ],
-   "sub_en": 0.069
+   "sub_en": 0.15
   },
   "s09_l04": {
    "toma": [
@@ -1794,8 +1836,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "two thousand",
-     "hasta": 2.49,
+     "hasta": 2.62,
      "at": {
       "x": 1180,
       "y": 720
@@ -1807,7 +1848,8 @@
       "en": "2,465 h in one year",
       "es": "2.465 h en un año"
      },
-     "color": "#FF7A1A"
+     "color": "#FF7A1A",
+     "en": 0.048
     }
    ],
    "sfx": [
@@ -1833,7 +1875,7 @@
      "palabra": "sixteen"
     }
    ],
-   "sub_en": 0.863
+   "sub_en": 0.885
   },
   "s09_l05": {
    "toma": [
@@ -1864,7 +1906,7 @@
      "palabra": "So did you"
     }
    ],
-   "sub_en": 0.838
+   "sub_en": 0.865
   },
   "s10_l00": {
    "toma": [
@@ -1959,8 +2001,7 @@
    "hud": [
     {
      "c": "callout",
-     "palabra": "Four hundred",
-     "hasta": 2.05,
+     "hasta": 1.28,
      "at": {
       "x": 1250,
       "y": 740
@@ -1968,14 +2009,14 @@
      "dx": 150,
      "dy": -430,
      "icon": "cash",
-     "value": 450000,
-     "sign": false,
-     "color": "#2FAE74"
+     "text": "$450,000",
+     "color": "#2FAE74",
+     "mas": -0.25,
+     "en": 0.1854
     },
     {
      "c": "callout",
-     "palabra": "seven thousand",
-     "hasta": 3.16,
+     "hasta": 2.86,
      "at": {
       "x": 1260,
       "y": 560
@@ -1987,7 +2028,8 @@
       "en": "+$7,630",
       "es": "+$7,630"
      },
-     "color": "#2FAE74"
+     "color": "#2FAE74",
+     "en": 0.4126
     },
     {
      "c": "pregunta",
@@ -2005,7 +2047,7 @@
     {
      "s": "monedas",
      "gan": -12,
-     "palabra": "Four hundred"
+     "en": 0.1854
     },
     {
      "s": "ding",
@@ -2055,7 +2097,7 @@
      "palabra": "a gym"
     }
    ],
-   "sub_en": 0.075
+   "sub_en": 0.089
   }
  }
 }

@@ -142,7 +142,8 @@
        "en": 0.2837,
        "mas": 0.0
       }
-     ]
+     ],
+     "dx": 560
     }
    ],
    "caja": [
@@ -244,11 +245,23 @@
      "en": 0.5902
     }
    ],
-   "sub": {
-    "en": "21 visits × $185, plus parts",
-    "es": "21 visitas × $185, más repuestos"
-   },
-   "sub_en": 0.2593,
+   "sub": [
+    {
+     "en": "21 visits in four months",
+     "es": "21 visitas en cuatro meses",
+     "desde": 0.251
+    },
+    {
+     "en": "21 visits × $185",
+     "es": "21 visitas × $185",
+     "desde": 0.5986
+    },
+    {
+     "en": "21 visits × $185, plus parts",
+     "es": "21 visitas × $185, más repuestos",
+     "desde": 0.8981
+    }
+   ],
    "hud": [
     {
      "c": "callout",
@@ -1336,11 +1349,18 @@
      "en": 0.5503
     }
    ],
-   "sub": {
-    "en": "The app takes 3.95% + 2¢ a tap",
-    "es": "La app se lleva 3.95% + 2¢ por pago"
-   },
-   "sub_en": 0.1478,
+   "sub": [
+    {
+     "en": "The app takes 3.95%",
+     "es": "La app se lleva 3.95%",
+     "desde": 0.1417
+    },
+    {
+     "en": "The app takes 3.95% + 2¢ a tap",
+     "es": "La app se lleva 3.95% + 2¢ por pago",
+     "desde": 0.3767
+    }
+   ],
    "hud": [
     {
      "c": "callout",
@@ -1432,6 +1452,15 @@
      "en": 0.3631,
      "mas": 0.0,
      "gan": -12
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "mas": 0.45,
+     "dur": "fin",
+     "gan": -9,
+     "rampa": 0.15
     }
    ]
   },

@@ -5,8 +5,8 @@ const q = new URLSearchParams(location.search);
 const div = (cls, parent, css = '') => { const d = document.createElement('div'); d.className = cls; d.style.cssText = css; parent.appendChild(d); return d };
 
 // #1 #2 #3 tapados con "?"; revela: [{n, t, icon}] destapa el número n en t con un ícono
-function ocultos(hud, {t0, t1, ts = [], revela = [], y = 120}) {
-  const box = div('', hud.root, `position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;gap:56px;`);
+function ocultos(hud, {t0, t1, ts = [], revela = [], y = 120, dx = 0}) {   // dx: corre el grupo a los costados (px); por defecto, centrado
+  const box = div('', hud.root, `position:absolute;left:${dx}px;right:${-dx}px;top:${y}px;display:flex;justify-content:center;gap:56px;`);
   const cs = ts.map((t, i) => { const c = div('', box, 'display:flex;flex-direction:column;align-items:center;gap:10px;');
     const n = div('', c, `font:600 54px HudDisplay;color:${COL.crema};background:${COL.tinta};border-radius:999px;padding:10px 34px;box-shadow:0 10px 0 rgba(0,0,0,.25);`); n.textContent = '#' + (i + 1);
     const r = revela.find(x => x.n === i + 1);

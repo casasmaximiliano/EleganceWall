@@ -1,4 +1,11 @@
 {
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
  "secciones": {
   "0": {
    "musica": "tema_apertura",
@@ -188,7 +195,7 @@
    "hud": [
     {
      "c": "callout",
-     "en": 0.5475,
+     "en": 0.5686,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -211,7 +218,7 @@
     },
     {
      "s": "pop",
-     "en": 0.5475,
+     "en": 0.5686,
      "mas": 0.0,
      "gan": -8
     }
@@ -227,10 +234,13 @@
      "en": 0
     }
    ],
-   "sub": {
-    "en": "Your $60,000 + the bank's money",
-    "es": "Tus $60,000 + la plata del banco"
-   },
+   "sub": [
+    {
+     "en": "Your $60,000 + the bank's money",
+     "es": "Tus $60,000 + la plata del banco",
+     "desde": 0.083
+    }
+   ],
    "sfx": [
     {
      "s": "monedas",
@@ -240,7 +250,7 @@
     },
     {
      "s": "pop",
-     "en": 0.763,
+     "en": 0.7908,
      "mas": 0.0,
      "gan": -9
     }
@@ -294,19 +304,19 @@
     },
     {
      "s": "pop",
-     "en": 0.2468,
+     "en": 0.2472,
      "mas": 0.0,
      "gan": -7
     },
     {
      "s": "pop",
-     "en": 0.7521,
+     "en": 0.7552,
      "mas": 0.0,
      "gan": -7
     },
     {
      "s": "golpe_grave",
-     "en": 0.9312,
+     "en": 0.9184,
      "mas": 0.0,
      "gan": -9
     }
@@ -389,16 +399,34 @@
      "en": 0.5006
     }
    ],
-   "sub": {
-    "en": "Wash: $3.50 · average customer: $6.00",
-    "es": "Lavado: $3.50 · cliente promedio: $6.00"
-   },
+   "sub": [
+    {
+     "en": "What a wash costs",
+     "es": "Cuánto cuesta un lavado",
+     "desde": 0.2342
+    },
+    {
+     "en": "Wash: $3.50",
+     "es": "Lavado: $3.50",
+     "desde": 0.3498
+    },
+    {
+     "en": "Bigger machines + the dryer",
+     "es": "Máquinas más grandes + el secado",
+     "desde": 0.5113
+    },
+    {
+     "en": "Average customer: $6.00",
+     "es": "Cliente promedio: $6.00",
+     "desde": 0.9317
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.3459,
+     "en": 0.3561,
      "mas": 0.1,
-     "hasta": 1.11,
+     "hasta": 1.03,
      "at": {
       "x": 700,
       "y": 350
@@ -414,8 +442,8 @@
     },
     {
      "c": "callout",
-     "en": 0.9286,
-     "mas": 0.1,
+     "en": 0.9381,
+     "mas": -0.2,
      "hasta": "fin",
      "at": {
       "x": 760,
@@ -434,13 +462,13 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.3459,
+     "en": 0.3561,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "ka_ching",
-     "en": 0.9286,
+     "en": 0.9381,
      "mas": 0.0,
      "gan": -10
     }
@@ -473,7 +501,7 @@
     },
     {
      "s": "ding",
-     "en": 0.6463,
+     "en": 0.6559,
      "mas": 0.0,
      "gan": -10
     }
@@ -516,10 +544,23 @@
      "en": 0.6117
     }
    ],
-   "sub": {
-    "en": "30 washers · 30 dryers · near the campus",
-    "es": "30 lavarropas · 30 secarropas · cerca del campus"
-   },
+   "sub": [
+    {
+     "en": "30 washers",
+     "es": "30 lavarropas",
+     "desde": 0
+    },
+    {
+     "en": "30 washers · 30 dryers",
+     "es": "30 lavarropas · 30 secarropas",
+     "desde": 0.1827
+    },
+    {
+     "en": "30 washers · 30 dryers · near the campus",
+     "es": "30 lavarropas · 30 secarropas · cerca del campus",
+     "desde": 0.3508
+    }
+   ],
    "sfx": [
     {
      "s": "whoosh",
@@ -553,19 +594,19 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.6354,
+     "en": 0.6462,
      "mas": 0.0,
      "gan": -13
     },
     {
      "s": "pop",
-     "en": 0.8054,
+     "en": 0.8308,
      "mas": 0.0,
      "gan": -13
     },
     {
      "s": "pop",
-     "en": 0.8931,
+     "en": 0.9231,
      "mas": 0.0,
      "gan": -13
     }
@@ -605,13 +646,13 @@
     },
     {
      "s": "pop",
-     "en": 0.3038,
+     "en": 0.45,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "pop",
-     "en": 0.5289,
+     "en": 0.6313,
      "mas": 0.0,
      "gan": -12
     },
@@ -651,7 +692,7 @@
     },
     {
      "s": "tic_tac",
-     "en": 0.4555,
+     "en": 0.6336,
      "mas": 0.0,
      "gan": -13,
      "hasta": 2.2
@@ -713,7 +754,7 @@
    "sfx": [
     {
      "s": "monedas",
-     "en": 0.4857,
+     "en": 0.5907,
      "mas": 0.0,
      "gan": -9
     }
@@ -751,9 +792,9 @@
    "hud": [
     {
      "c": "callout",
-     "en": 0.0548,
+     "en": 0.061,
      "mas": 0.1,
-     "hasta": 3.86,
+     "hasta": 3.79,
      "at": {
       "x": 880,
       "y": 560
@@ -767,7 +808,7 @@
     {
      "c": "recibo",
      "id": "e3a_lib",
-     "en": 0.4524,
+     "en": 0.4551,
      "hasta": "fin",
      "icon": "receipt",
      "no": "0014",
@@ -797,7 +838,7 @@
       "es": "Ventas"
      },
      "amount": 291600,
-     "en": 0.4524,
+     "en": 0.4551,
      "mas": 0.15
     },
     {
@@ -809,26 +850,26 @@
       "es": "Todos los gastos"
      },
      "amount": -166748,
-     "en": 0.4524,
+     "en": 0.4551,
      "mas": 1.0
     }
    ],
    "sfx": [
     {
      "s": "impresora",
-     "en": 0.0548,
+     "en": 0.061,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "impresora",
-     "en": 0.4524,
+     "en": 0.4551,
      "mas": -0.3,
      "gan": -9
     },
     {
      "s": "ka_ching",
-     "en": 0.6599,
+     "en": 0.6529,
      "mas": 0.0,
      "gan": -12
     }
@@ -852,14 +893,22 @@
      "en": 0.2511
     }
    ],
-   "sub": {
-    "en": "Price: $440,000 = about 3.5× the cash flow",
-    "es": "Precio: $440,000 = unas 3.5 veces la ganancia"
-   },
+   "sub": [
+    {
+     "en": "Price: $440,000",
+     "es": "Precio: $440,000",
+     "desde": 0.0605
+    },
+    {
+     "en": "About 3.5× the cash flow",
+     "es": "Unas 3.5 veces la ganancia",
+     "desde": 0.4362
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.4312,
+     "en": 0.4457,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -876,13 +925,13 @@
    "sfx": [
     {
      "s": "sello",
-     "en": 0.0669,
+     "en": 0.0701,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "pop",
-     "en": 0.4312,
+     "en": 0.4457,
      "mas": 0.0,
      "gan": -8
     }
@@ -912,7 +961,7 @@
    "sfx": [
     {
      "s": "impresora",
-     "en": 0.7923,
+     "en": 0.7984,
      "mas": 0.0,
      "gan": -11
     }
@@ -943,16 +992,24 @@
      "en": 0.7658
     }
    ],
-   "sub": {
-    "en": "48,600 washes a year = 4.5 per machine, per day",
-    "es": "48,600 lavados por año = 4.5 por máquina, por día"
-   },
+   "sub": [
+    {
+     "en": "48,600 washes a year",
+     "es": "48,600 lavados por año",
+     "desde": 0.0814
+    },
+    {
+     "en": "4.5 per machine, per day",
+     "es": "4.5 por máquina, por día",
+     "desde": 0.4456
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.129,
+     "en": 0.087,
      "mas": 0.1,
-     "hasta": 2.68,
+     "hasta": 3.06,
      "at": {
       "x": 880,
       "y": 640
@@ -968,9 +1025,9 @@
     },
     {
      "c": "callout",
-     "en": 0.4479,
+     "en": 0.4511,
      "mas": 0.1,
-     "hasta": 2.77,
+     "hasta": 2.74,
      "at": {
       "x": 980,
       "y": 470
@@ -986,7 +1043,7 @@
     },
     {
      "c": "callout",
-     "en": 0.7863,
+     "en": 0.797,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1006,19 +1063,19 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.129,
+     "en": 0.087,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "pop",
-     "en": 0.4479,
+     "en": 0.4511,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "ding",
-     "en": 0.7863,
+     "en": 0.797,
      "mas": 0.0,
      "gan": -8
     }
@@ -1060,22 +1117,40 @@
      "en": 0.8433
     }
    ],
-   "sub": {
-    "en": "Water +18% · sewer +8% = −$1,348 a year",
-    "es": "Agua +18% · cloaca +8% = −$1,348 por año"
-   },
+   "sub": [
+    {
+     "en": "Water…",
+     "es": "Agua…",
+     "desde": 0.387
+    },
+    {
+     "en": "Water +18%",
+     "es": "Agua +18%",
+     "desde": 0.438
+    },
+    {
+     "en": "Water +18% · sewer +8%",
+     "es": "Agua +18% · cloaca +8%",
+     "desde": 0.5439
+    },
+    {
+     "en": "Water +18% · sewer +8% = −$1,348 a year",
+     "es": "Agua +18% · cloaca +8% = −$1,348 por año",
+     "desde": 0.7523
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.5364,
-     "mas": 0.1,
-     "hasta": 3.66,
+     "en": 0.8515,
+     "mas": 0,
+     "hasta": "fin",
      "at": {
-      "x": 1180,
-      "y": 700
+      "x": 1345,
+      "y": 470
      },
-     "dx": 220,
-     "dy": -430,
+     "dx": 110,
+     "dy": -200,
      "icon": "alert",
      "text": "−$1,348",
      "color": "#E4513F",
@@ -1094,24 +1169,23 @@
     },
     {
      "s": "pop",
-     "en": 0.3652,
+     "en": 0.4421,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "pop",
-     "en": 0.4387,
+     "en": 0.548,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "drain",
-     "en": 0.5364,
+     "en": 0.7564,
      "mas": 0.0,
      "gan": -10
     }
-   ],
-   "sub_en": 0.295
+   ]
   },
   "s02_l07": {
    "toma": [
@@ -1169,7 +1243,7 @@
     },
     {
      "c": "callout",
-     "en": 0.5895,
+     "en": 0.5917,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1195,7 +1269,7 @@
     },
     {
      "s": "sello",
-     "en": 0.8947,
+     "en": 0.9124,
      "mas": 0.0,
      "gan": -10
     }
@@ -1218,16 +1292,29 @@
      "en": 0.5044
     }
    ],
-   "sub": {
-    "en": "Price + $15,000 till + $10,000 closing = $465,000",
-    "es": "Precio + $15,000 de caja + $10,000 de cierre = $465,000"
-   },
+   "sub": [
+    {
+     "en": "Price + $15,000 till",
+     "es": "Precio + $15,000 de caja",
+     "desde": 0.1788
+    },
+    {
+     "en": "Price + $15,000 till + $10,000 closing",
+     "es": "Precio + $15,000 de caja + $10,000 de cierre",
+     "desde": 0.3788
+    },
+    {
+     "en": "Price + $15,000 till + $10,000 closing = $465,000",
+     "es": "Precio + $15,000 de caja + $10,000 de cierre = $465,000",
+     "desde": 0.6525
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.1859,
+     "en": 0.1895,
      "mas": 0.1,
-     "hasta": 1.39,
+     "hasta": 1.37,
      "at": {
       "x": 980,
       "y": 330
@@ -1240,7 +1327,7 @@
     },
     {
      "c": "callout",
-     "en": 0.6493,
+     "en": 0.6632,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1257,13 +1344,13 @@
    "sfx": [
     {
      "s": "monedas",
-     "en": 0.1859,
+     "en": 0.1895,
      "mas": 0.0,
      "gan": -11
     },
     {
      "s": "sello",
-     "en": 0.6493,
+     "en": 0.6632,
      "mas": 0.0,
      "gan": -8
     }
@@ -1286,16 +1373,34 @@
      "en": 0.3333
     }
    ],
-   "sub": {
-    "en": "You: $46,500 · Bank: $418,500 at 10%, 10 years",
-    "es": "Vos: $46,500 · Banco: $418,500 al 10%, 10 años"
-   },
+   "sub": [
+    {
+     "en": "You: $46,500",
+     "es": "Vos: $46,500",
+     "desde": 0.0701
+    },
+    {
+     "en": "You: $46,500 · Bank: $418,500",
+     "es": "Vos: $46,500 · Banco: $418,500",
+     "desde": 0.4319
+    },
+    {
+     "en": "You: $46,500 · Bank: $418,500 at 10%",
+     "es": "Vos: $46,500 · Banco: $418,500 al 10%",
+     "desde": 0.7567
+    },
+    {
+     "en": "You: $46,500 · Bank: $418,500 at 10%, 10 years",
+     "es": "Vos: $46,500 · Banco: $418,500 al 10%, 10 años",
+     "desde": 0.9241
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.0754,
+     "en": 0.0774,
      "mas": 0.1,
-     "hasta": 1.66,
+     "hasta": 1.65,
      "at": {
       "x": 980,
       "y": 640
@@ -1308,7 +1413,7 @@
     },
     {
      "c": "callout",
-     "en": 0.4312,
+     "en": 0.4392,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1325,26 +1430,26 @@
    "caja": [
     {
      "v": 13500,
-     "en": 0.0754,
+     "en": 0.0774,
      "mas": 0.15
     }
    ],
    "sfx": [
     {
      "s": "drain",
-     "en": 0.0754,
+     "en": 0.0774,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "pop",
-     "en": 0.4312,
+     "en": 0.4392,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "sello",
-     "en": 0.734,
+     "en": 0.74,
      "mas": 0.0,
      "gan": -11
     }
@@ -1357,14 +1462,17 @@
      "en": 0
     }
    ],
-   "sub": {
-    "en": "Loan: −$5,531 a month",
-    "es": "Préstamo: −$5,531 por mes"
-   },
+   "sub": [
+    {
+     "en": "Loan: −$5,531 a month",
+     "es": "Préstamo: −$5,531 por mes",
+     "desde": 0.0798
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.1038,
+     "en": 0.1017,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1385,7 +1493,7 @@
    "sfx": [
     {
      "s": "sello",
-     "en": 0.1038,
+     "en": 0.1017,
      "mas": 0.0,
      "gan": -9
     }
@@ -1429,16 +1537,24 @@
      "en": 0.903
     }
    ],
-   "sub": {
-    "en": "Rent: −$4,545 a month · 10 years: $625,240",
-    "es": "Alquiler: −$4,545 por mes · 10 años: $625,240"
-   },
+   "sub": [
+    {
+     "en": "Rent: −$4,545 a month",
+     "es": "Alquiler: −$4,545 por mes",
+     "desde": 0.2736
+    },
+    {
+     "en": "Rent, 10 years: $625,240",
+     "es": "Alquiler, 10 años: $625,240",
+     "desde": 0.6516
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.2752,
+     "en": 0.2778,
      "mas": 0.1,
-     "hasta": 3.68,
+     "hasta": 3.65,
      "at": {
       "x": 1300,
       "y": 230
@@ -1455,9 +1571,9 @@
     },
     {
      "c": "callout",
-     "en": 0.6528,
+     "en": 0.6557,
      "mas": 0.1,
-     "hasta": 2.93,
+     "hasta": 2.9,
      "at": {
       "x": 1200,
       "y": 480
@@ -1472,24 +1588,23 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.2752,
+     "en": 0.2778,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "drain",
-     "en": 0.6528,
+     "en": 0.6557,
      "mas": 0.0,
      "gan": -10
     },
     {
      "s": "golpe_grave",
-     "en": 0.9398,
+     "en": 0.9447,
      "mas": 0.0,
      "gan": -8
     }
-   ],
-   "sub_en": 0.275
+   ]
   },
   "s02_l13": {
    "toma": [
@@ -1502,14 +1617,17 @@
      "en": 0
     }
    ],
-   "sub": {
-    "en": "Left of your own: $13,500",
-    "es": "Te quedan, tuyos: $13,500"
-   },
+   "sub": [
+    {
+     "en": "Left of your own: $13,500",
+     "es": "Te quedan, tuyos: $13,500",
+     "desde": 0.1386
+    }
+   ],
    "sfx": [
     {
      "s": "monedas",
-     "en": 0.1587,
+     "en": 0.1607,
      "mas": 0.0,
      "gan": -10
     }
@@ -1530,16 +1648,24 @@
      "en": 0.7383
     }
    ],
-   "sub": {
-    "en": "On paper: $58,480 a year",
-    "es": "En los papeles: $58,480 por año"
-   },
+   "sub": [
+    {
+     "en": "On paper, after the loan",
+     "es": "En los papeles, después del préstamo",
+     "desde": 0
+    },
+    {
+     "en": "On paper: $58,480 a year",
+     "es": "En los papeles: $58,480 por año",
+     "desde": 0.4359
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.0078,
+     "en": 0.0,
      "mas": 0.1,
-     "hasta": 1.38,
+     "hasta": 1.43,
      "at": {
       "x": 700,
       "y": 560
@@ -1552,9 +1678,9 @@
     },
     {
      "c": "callout",
-     "en": 0.1391,
+     "en": 0.1429,
      "mas": 0.1,
-     "hasta": 3.89,
+     "hasta": 3.87,
      "at": {
       "x": 1480,
       "y": 730
@@ -1567,9 +1693,9 @@
     },
     {
      "c": "callout",
-     "en": 0.4144,
+     "en": 0.4434,
      "mas": 0.1,
-     "hasta": 2.06,
+     "hasta": 1.86,
      "at": {
       "x": 740,
       "y": 560
@@ -1588,13 +1714,13 @@
    "sfx": [
     {
      "s": "drain",
-     "en": 0.1391,
+     "en": 0.1429,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "ka_ching",
-     "en": 0.4144,
+     "en": 0.4434,
      "mas": 0.0,
      "gan": -9
     },
@@ -1620,16 +1746,24 @@
      "en": 0.5968
     }
    ],
-   "sub": {
-    "en": "March 1 · 6 a.m.",
-    "es": "1 de marzo · 6 de la mañana"
-   },
+   "sub": [
+    {
+     "en": "March 1",
+     "es": "1 de marzo",
+     "desde": 0
+    },
+    {
+     "en": "March 1 · 6 a.m.",
+     "es": "1 de marzo · 6 de la mañana",
+     "desde": 0.4524
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.3116,
+     "en": 0.3168,
      "mas": 0.1,
-     "hasta": 1.21,
+     "hasta": 1.19,
      "at": {
       "x": 1330,
       "y": 330
@@ -1647,7 +1781,7 @@
    "caja": [
     {
      "v": 28500,
-     "en": 0.3116,
+     "en": 0.3168,
      "mas": 0.1
     }
    ],
@@ -1660,13 +1794,13 @@
     },
     {
      "s": "monedas",
-     "en": 0.3116,
+     "en": 0.3168,
      "mas": 0.0,
      "gan": -13
     },
     {
      "s": "puerta_campanita",
-     "en": 0.6186,
+     "en": 0.6192,
      "mas": 0.0,
      "gan": -10
     }
@@ -1702,8 +1836,8 @@
      "mode": "lower",
      "name": "DENISE",
      "sub": {
-      "en": "ATTENDANT · $16.78/h",
-      "es": "ENCARGADA · $16.78/h"
+      "en": "ATTENDANT",
+      "es": "ENCARGADA"
      },
      "icon": "staff",
      "at": {
@@ -1717,19 +1851,19 @@
    "sfx": [
     {
      "s": "monedas",
-     "en": 0.1839,
+     "en": 0.2215,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "pop",
-     "en": 0.4023,
+     "en": 0.4707,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "monedas",
-     "en": 0.6897,
+     "en": 0.8004,
      "mas": 0.0,
      "gan": -12
     }
@@ -1752,14 +1886,22 @@
      "en": 0.4137
     }
    ],
-   "sub": {
-    "en": "Denise: 40 hours a week · $16.78 an hour",
-    "es": "Denise: 40 horas por semana · $16.78 la hora"
-   },
+   "sub": [
+    {
+     "en": "Denise: 40 hours a week",
+     "es": "Denise: 40 horas por semana",
+     "desde": 0.4271
+    },
+    {
+     "en": "Denise: 40 hours a week · $16.78 an hour",
+     "es": "Denise: 40 horas por semana · $16.78 la hora",
+     "desde": 0.6823
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.692,
+     "en": 0.6946,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1776,7 +1918,7 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.692,
+     "en": 0.6946,
      "mas": 0.0,
      "gan": -9
     }
@@ -1796,16 +1938,29 @@
      "en": 0.7163
     }
    ],
-   "sub": {
-    "en": "First Saturday: 118 washes = $708",
-    "es": "Primer sábado: 118 lavados = $708"
-   },
+   "sub": [
+    {
+     "en": "First Saturday",
+     "es": "Primer sábado",
+     "desde": 0
+    },
+    {
+     "en": "First Saturday: 118 washes",
+     "es": "Primer sábado: 118 lavados",
+     "desde": 0.3683
+    },
+    {
+     "en": "First Saturday: 118 washes = $708",
+     "es": "Primer sábado: 118 lavados = $708",
+     "desde": 0.7366
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.3896,
+     "en": 0.3805,
      "mas": 0.1,
-     "hasta": 1.24,
+     "hasta": 1.27,
      "at": {
       "x": 900,
       "y": 520
@@ -1821,7 +1976,7 @@
     },
     {
      "c": "callout",
-     "en": 0.7407,
+     "en": 0.7489,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1845,13 +2000,13 @@
     },
     {
      "s": "pop",
-     "en": 0.3896,
+     "en": 0.3805,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "ka_ching",
-     "en": 0.7407,
+     "en": 0.7489,
      "mas": 0.0,
      "gan": -7
     }
@@ -1872,16 +2027,29 @@
      "en": 0.2768
     }
    ],
-   "sub": {
-    "en": "$6.00 − $1.29 = $4.71",
-    "es": "$6.00 − $1.29 = $4.71"
-   },
+   "sub": [
+    {
+     "en": "$6.00",
+     "es": "$6.00",
+     "desde": 0.1405
+    },
+    {
+     "en": "$6.00 − $1.29",
+     "es": "$6.00 − $1.29",
+     "desde": 0.5534
+    },
+    {
+     "en": "$6.00 − $1.29 = $4.71",
+     "es": "$6.00 − $1.29 = $4.71",
+     "desde": 0.8677
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.1435,
-     "mas": 0.1,
-     "hasta": 0.69,
+     "en": 0.1489,
+     "mas": -0.2,
+     "hasta": 0.96,
      "at": {
       "x": 1000,
       "y": 560
@@ -1894,7 +2062,7 @@
     },
     {
      "c": "callout",
-     "en": 0.5499,
+     "en": 0.5618,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -1909,8 +2077,8 @@
     },
     {
      "c": "callout",
-     "en": 0.864,
-     "mas": 0.1,
+     "en": 0.8761,
+     "mas": -0.2,
      "hasta": "fin",
      "at": {
       "x": 520,
@@ -1926,19 +2094,19 @@
    "sfx": [
     {
      "s": "monedas",
-     "en": 0.1435,
+     "en": 0.1489,
      "mas": 0.0,
      "gan": -9
     },
     {
      "s": "drain",
-     "en": 0.5499,
+     "en": 0.5618,
      "mas": 0.0,
      "gan": -11
     },
     {
      "s": "ka_ching",
-     "en": 0.864,
+     "en": 0.8761,
      "mas": 0.0,
      "gan": -9
     }
@@ -1961,10 +2129,18 @@
      "en": 0.5344
     }
    ],
-   "sub": {
-    "en": "Fixed costs: −$469 a day, open or closed",
-    "es": "Gastos fijos: −$469 por día, abierto o cerrado"
-   },
+   "sub": [
+    {
+     "en": "Fixed costs",
+     "es": "Gastos fijos",
+     "desde": 0
+    },
+    {
+     "en": "Fixed costs: −$469 a day, open or closed",
+     "es": "Gastos fijos: −$469 por día, abierto o cerrado",
+     "desde": 0.548
+    }
+   ],
    "hud": [
     {
      "c": "recibo",
@@ -1995,7 +2171,7 @@
      "icon": "key",
      "label": "rent",
      "amount": -4545,
-     "en": 0.0249,
+     "en": 0.0264,
      "mas": 0
     },
     {
@@ -2004,7 +2180,7 @@
      "icon": "staff",
      "label": "Denise",
      "amount": -3131,
-     "en": 0.1076,
+     "en": 0.1164,
      "mas": 0
     },
     {
@@ -2016,7 +2192,7 @@
       "es": "Seguro"
      },
      "amount": -367,
-     "en": 0.235,
+     "en": 0.2367,
      "mas": 0
     },
     {
@@ -2028,7 +2204,7 @@
       "es": "Préstamo"
      },
      "amount": -5531,
-     "en": 0.3006,
+     "en": 0.3032,
      "mas": 0
     },
     {
@@ -2040,12 +2216,12 @@
       "es": "Varios"
      },
      "amount": -500,
-     "en": 0.4122,
+     "en": 0.4162,
      "mas": 0
     },
     {
      "c": "callout",
-     "en": 0.55,
+     "en": 0.5558,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -2066,25 +2242,25 @@
    "sfx": [
     {
      "s": "impresora",
-     "en": 0.0249,
+     "en": 0.0264,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "impresora",
-     "en": 0.235,
+     "en": 0.2367,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "impresora",
-     "en": 0.3006,
+     "en": 0.3032,
      "mas": 0.0,
      "gan": -12
     },
     {
      "s": "golpe_grave",
-     "en": 0.55,
+     "en": 0.5558,
      "mas": 0.0,
      "gan": -8
     }
@@ -2100,14 +2276,27 @@
      "en": 0
     }
    ],
-   "sub": {
-    "en": "Break-even: 100 washes a day · 3.3 per machine",
-    "es": "Para empatar: 100 lavados por día · 3.3 por máquina"
-   },
+   "sub": [
+    {
+     "en": "Break-even",
+     "es": "Para empatar",
+     "desde": 0
+    },
+    {
+     "en": "Break-even: 100 washes a day",
+     "es": "Para empatar: 100 lavados por día",
+     "desde": 0.098
+    },
+    {
+     "en": "Break-even: 100 washes a day · 3.3 per machine",
+     "es": "Para empatar: 100 lavados por día · 3.3 por máquina",
+     "desde": 0.7098
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.11,
+     "en": 0.1105,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -2125,7 +2314,7 @@
     },
     {
      "c": "callout",
-     "en": 0.523,
+     "en": 0.7223,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -2145,13 +2334,13 @@
    "sfx": [
     {
      "s": "pop",
-     "en": 0.11,
+     "en": 0.1105,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "pop",
-     "en": 0.523,
+     "en": 0.7223,
      "mas": 0.0,
      "gan": -9
     }
@@ -2205,16 +2394,29 @@
      "en": 0.9069
     }
    ],
-   "sub": {
-    "en": "6 machines · 90 minutes · $36",
-    "es": "6 máquinas · 90 minutos · $36"
-   },
+   "sub": [
+    {
+     "en": "6 machines at once",
+     "es": "6 máquinas a la vez",
+     "desde": 0.3223
+    },
+    {
+     "en": "6 machines · $36",
+     "es": "6 máquinas · $36",
+     "desde": 0.5843
+    },
+    {
+     "en": "6 machines · $36 · 90 minutes",
+     "es": "6 máquinas · $36 · 90 minutos",
+     "desde": 0.7438
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.5864,
+     "en": 0.5926,
      "mas": 0.1,
-     "hasta": 1.83,
+     "hasta": 1.79,
      "at": {
       "x": 960,
       "y": 430
@@ -2235,19 +2437,19 @@
     },
     {
      "s": "monedas",
-     "en": 0.2808,
+     "en": 0.2866,
      "mas": 0.0,
      "gan": -11
     },
     {
      "s": "ka_ching",
-     "en": 0.5864,
+     "en": 0.5926,
      "mas": 0.0,
      "gan": -8
     },
     {
      "s": "ding",
-     "en": 0.9235,
+     "en": 0.9287,
      "mas": 0.0,
      "gan": -11
     }
@@ -2260,14 +2462,22 @@
      "en": 0
     }
    ],
-   "sub": {
-    "en": "March: +$3,587 after the loan",
-    "es": "Marzo: +$3,587 después del préstamo"
-   },
+   "sub": [
+    {
+     "en": "March, after the loan",
+     "es": "Marzo, después del préstamo",
+     "desde": 0
+    },
+    {
+     "en": "March: +$3,587 after the loan",
+     "es": "Marzo: +$3,587 después del préstamo",
+     "desde": 0.267
+    }
+   ],
    "hud": [
     {
      "c": "callout",
-     "en": 0.2734,
+     "en": 0.2802,
      "mas": 0.1,
      "hasta": "fin",
      "at": {
@@ -2284,14 +2494,14 @@
    "caja": [
     {
      "v": 32087,
-     "en": 0.2734,
+     "en": 0.2802,
      "mas": 0.15
     }
    ],
    "sfx": [
     {
      "s": "ka_ching",
-     "en": 0.2734,
+     "en": 0.2802,
      "mas": 0.0,
      "gan": -6
     }
@@ -2320,7 +2530,7 @@
     },
     {
      "s": "ding",
-     "en": 0.7427,
+     "en": 0.7579,
      "mas": 0.0,
      "gan": -10
     }

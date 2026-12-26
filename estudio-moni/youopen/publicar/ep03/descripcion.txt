@@ -44,8 +44,6 @@ SOURCES (main numbers in the video):
 - Wash-dry-fold price, most common $2.00/lb: https://americancoinop.com/node/132601
 - Wash-dry-fold productivity ~33 lb/hour: https://planetlaundry.com/?p=2453
 - Owner hours (reader poll): https://americancoinop.com/node/64837
-- Wages, median $16.78/h (BLS via O*NET): https://www.onetonline.org · payroll tax 7.65%: https://www.irs.gov/taxtopics/tc751
-- Change machine price: https://parts.alliancelaundry.com · app readers: https://payrange.com
 - Checking a seller's revenue with water bills: https://www.trycents.com/our-2-cents/the-definitive-guide-on-laundromat-due-diligence
 
 This is an illustrative story. Amounts sit inside published ranges, but washes per day in each month, broken machines and repair visits, the break-in, wash-dry-fold volume, the owner's hours, the offer and the characters are part of the story. Every real business, loan and lease is different. Educational content, not financial, legal or investment advice.
