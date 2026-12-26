@@ -3451,6 +3451,18 @@ class Painter:
                                    for u_, v_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
                                   fill=[(255, 80, 120), (255, 205, 40), (70, 200, 255), (110, 220, 110), (180, 110, 255)][k % 5] + (255,))
                     continue
+                if it.get("who") in self.box:  # llueve solo sobre un personaje (el paraguas que llueve por dentro)
+                    px, top, ww, hh = self.box[it["who"]]
+                    y0, alto_ = top - it.get("sube", 0.35) * hh, (1.0 + it.get("sube", 0.35)) * hh
+                    for k in range(n):
+                        v_ = 1.5 + 0.3 * (k % 3)
+                        u_ = (((k * 0.377) % 1.0) + tt * v_) % 1.0
+                        x = px + it.get("ancho", 1.1) * ww * (((k * 0.618) % 1.0) - 0.5)
+                        y, l_ = y0 + u_ * alto_, 0.05 * hh
+                        a_ = int(235 * min(1.0, (1 - u_) / 0.15))
+                        d.line([x, y, x, y + l_], fill=(120, 195, 255, a_), width=max(3, int(0.016 * hh)))
+                        d.ellipse([x - 0.014 * hh, y + l_ - 0.012 * hh, x + 0.014 * hh, y + l_ + 0.018 * hh], fill=(150, 215, 255, a_))
+                    continue
                 for k in range(n):
                     x = (W * ((k * 0.618) % 1.0) + tt * 0.05 * W) % (W + 40) - 20
                     y = (H * ((k * 0.377) % 1.0) + tt * 0.9 * H * (1 + (k % 3) * 0.2)) % H

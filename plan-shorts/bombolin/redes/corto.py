@@ -23,6 +23,8 @@ def armar(n, vdir, cache):
     c = X.CORTOS[n]
     segs = [PG.scene_seg(sc, (n, i)) for i, sc in enumerate(c["s"])]
     ev, tt = [], 0.0
+    if c.get("cancion", {}).get("corte"):
+        return con_corte(c, segs, vdir, cache)
     if c.get("cancion"):
         return cantado(c, segs, vdir, cache)
     for si, sg in enumerate(segs):
@@ -80,6 +82,45 @@ def cantado(c, segs, vdir, cache):
     c["_bed"] = bed
     c["_quieto"] = [(f(t) + 0.0, f(t) + d) for t, d in cc["pausas"]]
     return segs, ev, tt + COLA
+
+
+def con_corte(c, segs, vdir, cache):
+    """Canción con un pedazo sacado (mal cantado) y dicho por los personajes. «mapa»: por escena, una entrada por frase:
+    (renglón, palabra_desde, palabra_hasta) = cantada; None = hablada. «corte» = (hasta, sigue_en), en segundos de la canción."""
+    import cancion as K
+    cc = c["cancion"]
+    plan, song, al = K.load_song(cc["id"])
+    lt, (t1, t2) = K.line_times(plan, al), cc["corte"]
+    ev, hab = [], cc.get("aire", 0.1)
+    t0 = t1 - cc["desde"] + cc.get("aire", 0.1)
+    for i, (sg, mp) in enumerate(zip(segs, cc["mapa"])):
+        for (sp, tx), m in zip(sg["lines"], mp):
+            if m is None:
+                a = R.tts(sp, tx, vdir, cache)
+                ev.append(dict(t=t0 + hab - cc.get("aire", 0.1), a=a, sp=sp, text=tx, seg=i))
+                hab += len(a) / SR + PAUSA
+            else:
+                ev.append(dict(m=m, sp=sp, text=tx, seg=i, mute=True))
+    f = lambda t: t - cc["desde"] if t <= t1 else t - t2 + t1 - cc["desde"] + hab  # noqa: E731
+    x = song[int(cc["desde"] * SR):int(t1 * SR)].copy()
+    x[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))
+    y = song[int(t2 * SR):int(cc.get("fin", len(song) / SR) * SR)].copy()
+    y[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
+    bed = np.concatenate([x, np.zeros(int(hab * SR), np.float32), y])
+    for e in ev:
+        if "m" in e:
+            r, a, b = e.pop("m")
+            ws = [(f(p), f(q)) for p, q in lt[r][a:b]]
+            e.update(t=ws[0][0], a=bed[int(ws[0][0] * SR):int(ws[-1][1] * SR)], words=ws)
+    for i, sg in enumerate(segs):
+        sg["t0"] = 0.0 if i == 0 else min(e["t"] for e in ev if e["seg"] == i) - 0.06
+        sg["sin_entrada"] = True
+        if i:
+            segs[i - 1]["t1"] = sg["t0"]
+    tot = len(bed) / SR
+    segs[-1]["t1"] = tot
+    c["_bed"], c["_quieto"] = bed, []
+    return segs, ev, tot
 
 
 def _letra(im, texto, col, k, y=0.17):

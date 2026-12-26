@@ -1,5 +1,5 @@
 """Objetos de los shorts planificados (tanda 3): siete34 (número 7 dorado con cara, despierto), siete34_z (dormido), zapato34 (zapato
-gigante de Toto), zapatito34 (el chiquito) y nube34 (nube del jardín, sin cara). Uso: python3 objetos34.py CARPETA [objeto ...]"""
+gigante de Toto), zapatito34 (el chiquito) nube34 (nube del jardín, sin cara), paraguas34, hoja34, hoja34_d (doblada), sombrero34 y sol34. Uso: python3 objetos34.py CARPETA [objeto ...]"""
 import math
 import os
 
@@ -30,18 +30,19 @@ def _siete(dormido):
     sc = setup()
     m = mat("oro7", ORO, 0.28, metal=0.25)
     a, b, c = (-0.52, 0, 1.66), (0.52, 0, 1.66), (-0.16, 0, 0.2)
-    _tubo([a, b, c], 0.2, m, "siete")
+    _tubo([a, b], 0.24, m, "siete")
+    _tubo([b, c], 0.24, m, "siete2")
     for p in (a, b, c):
-        sphere(p, (0.2,) * 3, m, name="punta")
+        sphere(p, (0.24,) * 3, m, name="punta")
     for x in (-0.17, 0.2):
         if dormido:
-            _tubo([(x + 0.085 * math.cos(t), -0.2, 1.68 + 0.05 * math.sin(t)) for t in [math.pi + k * math.pi / 10 for k in range(11)]], 0.018, mat("ojo", (50, 35, 60), 0.4), "parpado")
+            _tubo([(x + 0.085 * math.cos(t), -0.245, 1.69 + 0.05 * math.sin(t)) for t in [math.pi + k * math.pi / 10 for k in range(11)]], 0.018, mat("ojo", (50, 35, 60), 0.4), "parpado")
         else:
-            sphere((x, -0.17, 1.69), (0.085, 0.05, 0.1), mat("ojo", (50, 35, 60), 0.2), name="ojo")
-            sphere((x + 0.025, -0.215, 1.73), (0.026,) * 3, mat("brillo", (255, 255, 255), 0.2, emis=0.6), name="brillo")
-    bo = [(0.015 + 0.09 * math.cos(t), -0.205, 1.6 + 0.055 * math.sin(t)) for t in [math.pi + k * math.pi / 10 for k in range(11)]]
+            sphere((x, -0.235, 1.7), (0.09, 0.05, 0.11), mat("ojo", (50, 35, 60), 0.2), name="ojo")
+            sphere((x + 0.028, -0.28, 1.745), (0.03,) * 3, mat("brillo", (255, 255, 255), 0.2, emis=0.6), name="brillo")
+    bo = [(0.015 + 0.09 * math.cos(t), -0.235, 1.57 + 0.055 * math.sin(t)) for t in [math.pi + k * math.pi / 10 for k in range(11)]]
     if dormido:
-        sphere((0.015, -0.2, 1.585), (0.035, 0.02, 0.04), mat("ojo", (50, 35, 60), 0.4), name="boca")
+        sphere((0.015, -0.24, 1.56), (0.035, 0.02, 0.04), mat("ojo", (50, 35, 60), 0.4), name="boca")
     else:
         _tubo(bo, 0.016, mat("ojo", (50, 35, 60), 0.4), "boca")
     cam(sc, (0, 0, 0.95), 2.3, height=0.7)
@@ -79,7 +80,99 @@ def nube34():
     return sc
 
 
-OBJS = dict(siete34=lambda: _siete(False), siete34_z=lambda: _siete(True), zapato34=_zapato, zapatito34=_zapato, nube34=nube34)
+def paraguas34():
+    """Paraguas de gajos de colores; el palo va a un costado para no cruzar la cara de quien está debajo."""
+    sc = setup()
+    cols = [(255, 92, 92), (255, 205, 60), (90, 200, 120), (80, 170, 255)]
+    me = [mat(f"gajo{i}", c, 0.45) for i, c in enumerate(cols)]
+    n, R, al = 8, 1.0, 0.62
+    for g in range(n):
+        vs, fs, K, J = [], [], 14, 10
+        for i in range(K + 1):
+            f = i / K
+            for j in range(J + 1):
+                t = 2 * math.pi * (g + j / J) / n
+                onda = 1 - 0.09 * math.sin(math.pi * j / J) * f ** 3
+                r = R * math.sin(f * math.pi / 2) * onda
+                vs.append((r * math.cos(t), r * math.sin(t), 1.2 + al * math.cos(f * math.pi / 2)))
+        for i in range(K):
+            for j in range(J):
+                a = i * (J + 1) + j
+                fs.append((a, a + 1, a + J + 2, a + J + 1))
+        ms = bpy.data.meshes.new("gajo")
+        ms.from_pydata(vs, [], fs)
+        o = bpy.data.objects.new("gajo", ms)
+        bpy.context.scene.collection.objects.link(o)
+        ms.materials.append(me[g % 4])
+        for q in ms.polygons:
+            q.use_smooth = True
+        o.modifiers.new("s", "SOLIDIFY").thickness = 0.03
+    sphere((0, 0, 1.86), (0.06, 0.06, 0.1), mat("punta", ORO, 0.3), name="punta")
+    m = mat("palo", (150, 92, 52), 0.5)
+    pts = [(0.8, 0, 1.5), (0.8, 0, 0.12)] + [(0.92 - 0.12 * math.cos(t), 0, 0.12 - 0.12 * math.sin(t)) for t in [k * math.pi / 10 for k in range(1, 11)]]
+    _tubo(pts, 0.04, m, "palo")
+    cam(sc, (0, 0, 0.95), 2.4, height=0.5)
+    return sc
+
+
+def _hoja(doblada):
+    sc = setup()
+    v, v2 = mat("hoja", (92, 200, 88), 0.5), mat("vena", (58, 150, 66), 0.6)
+    vs, fs, K, J = [], [], 30, 12
+    def pto(f, s):
+        x = -1.1 + 2.2 * f
+        w = 0.62 * math.sin(math.pi * min(1, f * 0.96 + 0.02)) ** 0.7
+        z = 0.75 + 0.22 * math.sin(math.pi * f) - 0.12 * s * s
+        if doblada:
+            z -= 1.0 * max(0, abs(f - 0.5) - 0.12) ** 1.1 * 1.9
+            x *= 0.8
+        return (x, s * w, z)
+    for i in range(K + 1):
+        for j in range(J + 1):
+            vs.append(pto(i / K, 2 * j / J - 1))
+    for i in range(K):
+        for j in range(J):
+            a = i * (J + 1) + j
+            fs.append((a, a + 1, a + J + 2, a + J + 1))
+    ms = bpy.data.meshes.new("hoja")
+    ms.from_pydata(vs, [], fs)
+    o = bpy.data.objects.new("hoja", ms)
+    bpy.context.scene.collection.objects.link(o)
+    ms.materials.append(v)
+    for q in ms.polygons:
+        q.use_smooth = True
+    o.modifiers.new("s", "SOLIDIFY").thickness = 0.05
+    _tubo([(a, b, c + 0.03) for a, b, c in (pto(k / 20, 0) for k in range(21))], 0.03, v2, "vena")
+    for k in range(3, 18, 3):
+        for sg in (-1, 1):
+            _tubo([(a, b, c + 0.03) for a, b, c in (pto(k / 20 + 0.1 * u, sg * 0.85 * u) for u in (0, 0.33, 0.66, 1))], 0.016, v2, "vena")
+    cam(sc, (0, 0, 0.7), 2.5, height=1.5)
+    return sc
+
+
+def sombrero34():
+    sc = setup()
+    p, c = mat("paja", (245, 208, 120), 0.8), mat("cinta", (232, 66, 62), 0.5)
+    sphere((0, 0, 0.42), (1.0, 1.0, 0.07), p, name="ala")
+    torus((0, 0, 0.42), 0.97, 0.05, p, name="borde")
+    sphere((0, 0, 0.56), (0.52, 0.52, 0.48), p, name="copa")
+    torus((0, 0, 0.55), 0.5, 0.06, c, name="cinta")
+    cam(sc, (0, 0, 0.6), 2.5, height=0.9)
+    return sc
+
+
+def sol34():
+    sc = setup()
+    a, b = mat("sol", (255, 214, 64), 0.35, emis=0.25), mat("rayo", (255, 160, 40), 0.45, emis=0.15)
+    sphere((0, 0, 0.9), (0.55, 0.4, 0.55), a, name="sol")
+    for k in range(12):
+        t = 2 * math.pi * k / 12
+        sphere((0.78 * math.cos(t), 0.05, 0.9 + 0.78 * math.sin(t)), (0.1, 0.08, 0.1) if k % 2 else (0.13, 0.1, 0.13), b, name="rayo")
+    cam(sc, (0, 0, 0.9), 2.2, height=0.4)
+    return sc
+
+
+OBJS = dict(siete34=lambda: _siete(False), siete34_z=lambda: _siete(True), zapato34=_zapato, zapatito34=_zapato, nube34=nube34, paraguas34=paraguas34, hoja34=lambda: _hoja(False), hoja34_d=lambda: _hoja(True), sombrero34=sombrero34, sol34=sol34)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():

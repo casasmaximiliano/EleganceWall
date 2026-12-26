@@ -1,14 +1,16 @@
 """Shorts planificados desde cero (tanda 3, 28/12 al 3/1). Estudio y fórmula: analisis/estudio_shorts_26-12.md.
-Números 101 a 107 (no son días). Los arma redes/corto.py en vertical, con el motor de los capítulos.
+Números 101 a 107 y 111 (no son días). Los arma redes/corto.py en vertical, con el motor de los capítulos.
 Cada short: lo raro en el primer segundo, tres intentos, solución que el niño ya sabía y final que enlaza con el principio.
 TEXTO[n] = palabra gigante en pantalla: (frase contada en todo el short, texto, color)."""
-from eps_26_nuevo import A, CAM, CARA, G, L, MU, ON, SFX, WALK, _cast
+from eps_26_nuevo import A, CAM, CARA, G, L, MU, ON, SFX, WALK, _cast, _vuela
 
 F = lambda v, *f, **k: [CAM(v, i, fija=True, abierto=True, **k) for i in f]  # noqa: E731
 Z = lambda v, w, *f, z=1.3: [CAM(v, i, fija=True, abierto=True, sigue=w, zoom=z) for i in f]  # noqa: E731
 C = lambda w, a, f, **k: WALK(w, a, f, correr=True, **k)  # noqa: E731
 TH = lambda n: [MU, dict(mode="theme", name=n)]  # noqa: E731
 FG = lambda tipo, col, f, **k: dict(mode="fuegos", tipo=tipo, col=col, frm=f, **k)  # noqa: E731
+PARA = lambda f, h=None: ON("paraguas34", "TOTO", f, h, at=(0.08, 0.1), w=1.75, mano=False)  # noqa: E731
+GOTAS = lambda f, h=None, n=30, sube=0.3: dict(sp="lluvia", em="•", mode="rain", who="TOTO", n=n, frm=f, sube=sube, **({} if h is None else dict(hasta=h)))  # noqa: E731
 PD, PN, PY, BA, CA, CU, JA = (TH(x) for x in ("plaza", "noche_plaza", "noche_playa", "bath", "casaabu", "cuarto_noche", "meadow"))
 
 CORTOS = {
@@ -152,4 +154,22 @@ CORTOS = {
             2: [*JA, *F("general", 0, 1, 2), *_cast(("LULA", (0.0, 1.4)), ("PIPO", (1.8, -0.2)), ("TOTO", (-1.7, -0.2))), G("nube34", (-1.6, 2.4), 1.3, 0), G("nube34", (2.4, 2.4), 1.3, 0), A("PIPO", "senalar", 0, hacia="LULA"), A("LULA", "girar", 1), CARA("LULA", "risa", 1), A("TOTO", "saltitos", 2), SFX("brillito", 1)],
             3: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, 1.2)), ("PIPO", (1.6, -0.4)), ("LULA", (2.4, 1.4))), G("nube34", (-0.5, 0.3), 0.6, 0), A("TOTO", "agacharse", 0), CARA("PIPO", "risa", 1), A("PIPO", "carcajada", 1), SFX("pedito", 0, at="fin")]},
         texto=[(0, "¿DÓNDE ESTÁ LULA?", "oro"), (1, "¿ESTA?", "celeste"), (2, "¡BEEE!", "rojo"), (5, "¡ROSADA!", "rosa"), (6, "¡AQUÍ!", "verde"), (8, "¿Y TOTO?", "oro")]),
+
+    111: dict(id="paraguas", titulo="¡El paraguas de Toto llueve POR DENTRO! ☔", cancion=dict(id="paraguas", desde=0.0, corte=(1.66, 6.15), fin=22.75, mapa=[
+        [(0, 0, 3), None, None], [(2, 0, 2), (2, 2, 5)], [(3, 0, 2), (3, 2, 5)], [(4, 0, 2), (4, 2, 4)], [(5, 0, 5)], [(6, 0, 5)], [(7, 0, 4)]]), s=[
+        ("meadow", ["☔"], "TOTO PIPO", [L("ALL", "¡Plic, plic, plic!"), L("TOTO", "¡Uy! ¡Llueve aquí adentro!"), L("PIPO", "¡Cambia el paraguas, Toto!")]),
+        ("meadow", ["🍃"], "TOTO PIPO", [L("ALL", "¡Una hoja!"), L("ALL", "¡Se dobla, crac!")]),
+        ("meadow", ["👒"], "TOTO PIPO", [L("ALL", "¡Un sombrero!"), L("ALL", "¡Se vuela, fiu!")]),
+        ("meadow", ["☁"], "TOTO LULA:happy PIPO", [L("ALL", "¡Una nube!"), L("ALL", "¡Llueve más!")]),
+        ("meadow", ["🌞"], "TOTO PIPO LULA:happy", [L("ALL", "¡Sale el sol, sol, sol!")]),
+        ("meadow", ["🌞"], "TOTO PIPO LULA:happy", [L("ALL", "¡Todo seco, sí, sí, sí!")]),
+        ("meadow", ["☔"], "TOTO PIPO", [L("ALL", "¡Oh, no! ¿Otra vez?")])],
+        st={0: [*JA, *Z("general", "TOTO", 0, 1, 2, z=1.1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), PARA(0), GOTAS(0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 1), CARA("PIPO", "sorpresa", 0), A("PIPO", "senalar", 2, hacia="TOTO")],
+            1: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), ON("hoja34", "TOTO", 0, 0, at=(0.0, -0.06), w=1.3, mano=False), ON("hoja34_d", "TOTO", 1, 1, at=(0.0, 0.02), w=1.15, mano=False), GOTAS(1, n=16), SFX("crac", 1, at="fin"), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "triste", 1), CARA("PIPO", "sorpresa", 1)],
+            2: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), ON("sombrero34", "TOTO", 0, 0, at=(0.0, 0.02), w=0.95, mano=False), _vuela("sombrero34", 1, [dict(obj=(-0.5, -0.4, 1.75)), dict(obj=(0.8, 0.2, 3.0)), dict(obj=(4.5, 0.8, 4.2))], 1, 0.3), A("TOTO", "saltar_alto", 1), CARA("TOTO", "sorpresa", 1), SFX("silbido", 1)],
+            3: [*JA, *F("general", 0, 1), *_cast(("TOTO", (-0.5, -0.4)), ("LULA", (-0.5, 0.3)), ("PIPO", (1.8, 0.2))), GOTAS(1, n=60, sube=0.5), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "sorpresa", 1), CARA("LULA", "verguenza", 1), A("TOTO", "temblar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
+            4: [*JA, *F("general", 0), *_cast(("TOTO", (-0.5, -0.4)), ("LULA", (-2.0, 0.6)), ("PIPO", (1.3, 0.0))), _vuela("sol34", 0, [dict(obj=(0.4, 3.0, 1.6)), dict(obj=(0.4, 3.0, 4.0))], 1, 0.4), A("TOTO", "saltar_alto", 0), A("PIPO", "brazos_arriba", 0), SFX("brillito", 0)],
+            5: [*JA, *F("general", 0), *_cast(("TOTO", (-0.3, -0.5)), ("LULA", (-1.9, 0.4)), ("PIPO", (1.3, -0.2))), *[A(w, "girar", 0) for w in ("TOTO", "LULA")], A("PIPO", "aplaudir", 0), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0)],
+            6: [*JA, *Z("general", "TOTO", 0, z=1.1), *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (1.8, 0.2))), PARA(0), GOTAS(0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "risa", 0), A("TOTO", "saltitos", 0)]},
+        texto=[(0, "¡PLIC, PLIC!", "celeste"), (2, "¿OTRO PARAGUAS?", "oro"), (3, "¿UNA HOJA?", "verde"), (4, "¡CRAC!", "rojo"), (5, "¿UN SOMBRERO?", "oro"), (6, "¡FIUUU!", "rojo"), (7, "¿UNA NUBE?", "celeste"), (8, "¡LLUEVE MÁS!", "rojo"), (9, "¡SOL!", "oro"), (10, "¡TODO SECO!", "verde"), (11, "¿OTRA VEZ?", "rojo")]),
 }
