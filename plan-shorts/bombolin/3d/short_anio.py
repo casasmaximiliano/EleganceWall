@@ -1,0 +1,369 @@
+"""Short de Año Nuevo en 3D de verdad (28/12): «¡Cuenta regresiva!» — Bombolín y Toto cuentan 10, 9, 8… en la plaza de noche.
+Todo es Blender cuadro por cuadro. La plaza se hace UNA vez con la cámara fija (--fondo); cada cuadro son los personajes y los
+números dorados gigantes. El cielo, los fuegos (episodios/fuegos.py), las sombras, el papel picado y la letra los pone
+redes/short_anio_post.py.
+  0–8    estribillo: cada número cae cuando se canta; en «¡pum, pum, pum!» saltan; «2027» gigante
+  8–16   estrofa: siguen con la mirada las luces que suben, se sorprenden y giran con la lluvia dorada
+  16–24  estribillo: cruzan de lugar (uno por delante del otro), más cerca; gran final
+Uso: python3 short_anio.py CARPETA DESDE HASTA [--samples 6] [--prueba] [--fondo] [--lista a,b]   (cuadros a 30 fps)
+"""
+import json
+import math
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+ARG = list(sys.argv)
+OUT, A0, B0 = ARG[1], int(ARG[2]), int(ARG[3])
+SAMPLES = int(ARG[ARG.index("--samples") + 1]) if "--samples" in ARG else 6
+PRUEBA, FONDO = "--prueba" in ARG, "--fondo" in ARG
+LISTA = [int(x) for x in ARG[ARG.index("--lista") + 1].split(",")] if "--lista" in ARG else None
+sys.argv = [ARG[0], os.path.join(OUT, "_tmp"), "__ninguno__"]
+import bpy  # noqa: E402
+from mathutils import Euler, Vector  # noqa: E402
+import modelos as M  # noqa: E402
+import escenarios as S  # noqa: E402
+import piezas as Z  # noqa: E402
+import plaza as PL  # noqa: E402
+
+FPS = 30
+W, H = (540, 960) if PRUEBA else (1080, 1920)
+TRAMOS = [(0.0, 8.0), (12.0, 20.0), (24.0, 32.8)]   # partes de la canción que se usan, pegadas en el compás
+FIN = sum(b - a for a, b in TRAMOS)
+CANC = os.path.join(os.path.dirname(AQUI), "canciones", "anonuevo")
+
+
+def al_short(t):
+    s = 0.0
+    for a, b in TRAMOS:
+        if a <= t < b:
+            return s + t - a
+        s += b - a
+    return None
+
+
+def palabras():
+    out = []
+    for w in json.load(open(os.path.join(CANC, "cancion_align.json")))["words"]:
+        if not w["text"].strip():
+            continue
+        a, b = w["start"], w["end"]
+        if b - a > 2.0:      # la alineación estira el primer «¡Diez,» sobre el interludio
+            a = b - 0.27
+        s = al_short(a)
+        if s is not None:
+            out.append((w["text"].strip(), s, s + b - a))
+    return out
+
+
+PAL = palabras()
+CUENTA = {"diez": "10", "nueve": "9", "ocho": "8", "siete": "7", "seis": "6", "cinco": "5", "cuatro": "4", "tres": "3", "dos": "2", "uno": "1"}
+NUM = []                                              # (texto, desde, hasta)
+for w_, a_, b_ in PAL:
+    k_ = w_.lower().strip("¡!,.¿?")
+    if k_ in CUENTA:
+        NUM.append([CUENTA[k_], a_, None])
+    elif k_ == "año":
+        NUM.append(["2027", a_, None])
+for i_, n_ in enumerate(NUM):
+    sig = NUM[i_ + 1][1] if i_ + 1 < len(NUM) else FIN + 1
+    n_[2] = min(sig, n_[1] + (2.0 if n_[0] == "2027" and n_[1] < 12 else 9.0 if n_[0] == "2027" else 0.95 if n_[0] == "4" else 0.55 if n_[0] == "1" else 0.75))
+PUM = [a for w, a, b in PAL if w.lower().strip("¡!,") == "pum"]
+
+PIPO_ALTO, TOTO_ALTO = 1.778, 1.60
+Y0 = -1.6
+IZQ, DER = Vector((-0.98, Y0, 0)), Vector((0.98, Y0, 0))
+CENTRO = Vector((0.0, Y0, 1.05))
+CAM_LOC = CENTRO + Vector((0.0, -6.3, 0.75))
+NUM_EN = Vector((0.0, Y0 + 0.9, 3.25))
+F_FONDO = 11.0
+FONDO_RES = (3240, 5760) if not PRUEBA else (1080, 1920)
+LUCES = [("key", (-3, -4, 5), 260, 4, (1, 0.96, 0.9)), ("fill", (4, -3, 2.5), 90, 5, (0.85, 0.9, 1)), ("rim", (0, 4, 4), 220, 3, (1, 1, 1))]
+
+
+def suave(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def lerp(a, b, u):
+    return a + (b - a) * u
+
+
+def grabar(nombre, *a, **k):
+    """Llama a una función de modelos.py y devuelve los objetos que creó."""
+    antes = {o.name for o in bpy.data.objects}
+    getattr(M, nombre)(*a, **k)
+    return [o for o in bpy.data.objects if o.name not in antes]
+
+
+def personaje(fn, boca, ojos, alto, brazos=False):
+    """Modelo con dos bocas (cerrada y abierta) y dos ojos (abiertos y cerrados), todo colgado de un vacío."""
+    reg = {"mouth": [], "eye": []}
+    orig = {n: getattr(M, n) for n in reg}
+    antes = {o.name for o in bpy.data.objects}
+
+    def envuelve(n):
+        def f(*a, **k):
+            x = {o.name for o in bpy.data.objects}
+            r = orig[n](*a, **k)
+            reg[n] += [o for o in bpy.data.objects if o.name not in x]
+            return r
+        return f
+    for n in reg:
+        setattr(M, n, envuelve(n))
+    fn(False, False)
+    for n in reg:
+        setattr(M, n, orig[n])
+    p = dict(cerrada=list(reg["mouth"]), ojos=list(reg["eye"]))
+    p["abierta"] = grabar("mouth", *boca[0], **boca[1])
+    p["dormidos"] = []
+    for a in ojos:
+        p["dormidos"] += grabar("eye", *a)
+    objs = [o for o in bpy.data.objects if o.name not in antes and o.parent is None]
+    bpy.context.view_layer.update()
+    zs = [(ob.matrix_world @ Vector(c)).z for o in objs for ob in [o, *o.children_recursive] if ob.type == "MESH" for c in ob.bound_box]
+    e = bpy.data.objects.new(fn.__name__, None)
+    bpy.context.scene.collection.objects.link(e)
+    for o in objs:
+        o.parent = e
+    p.update(e=e, k=alto / (max(zs) - min(zs)), brazos=[(o, o.location.copy(), o.rotation_euler.copy()) for o in objs if o.name.startswith("arm")] if brazos else [])
+    return p
+
+
+def numero(txt, col):
+    """Número gigante: frente dorado y un borde grueso de color detrás."""
+    font = bpy.data.fonts.get("Fredoka") or bpy.data.fonts.load(os.path.join(os.path.dirname(AQUI), "branding", "fonts", "fredoka-700.ttf"))
+    e = bpy.data.objects.new("num", None)
+    bpy.context.scene.collection.objects.link(e)
+    oro = M.mat("oro_num", (255, 196, 46), 0.24, emis=0.22, metal=0.25)
+    for m, off, ext, y in ((oro, 0.0, 0.16, -0.12), (M.mat("borde" + str(col), col, 0.4, emis=0.12), 0.055, 0.12, 0.1)):
+        cu = bpy.data.curves.new("num", "FONT")
+        cu.body, cu.font, cu.size, cu.extrude, cu.offset = txt, font, 1.0, ext, off
+        cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = 0.035, 4, 16
+        cu.align_x = "CENTER"
+        cu.align_y = "CENTER"
+        cu.materials.append(m)
+        o = bpy.data.objects.new("num", cu)
+        bpy.context.scene.collection.objects.link(o)
+        o.location, o.rotation_euler, o.parent = (0, y, 0), (math.radians(90), 0, 0), e
+    return e
+
+
+def armar():
+    sc = S.reset(W, H)
+    sc.eevee.taa_render_samples = SAMPLES
+    sc.render.fps = FPS
+    sc.render.film_transparent = True
+    S.camera(sc, True)
+    if FONDO:
+        sc.view_settings.exposure = 0.55
+        S.sun(sc, *S.SUN["night"])
+        PL.plaza_build()
+        Z.anochecer()
+        for o in list(bpy.data.objects):    # la luna, donde no la tapen los números
+            if o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("moon"):
+                o.location, o.scale = (-15, 60, 34), [v * 1.3 for v in o.scale]
+        for (x, y, z, en) in [(3.6, 9.6, 2.6, 160), (-9.8, -2.6, 2.6, 120), (10.4, -1.4, 2.6, 120), (0, Y0 - 1.5, 3.2, 60)]:
+            L = bpy.data.lights.new("farol", "POINT")
+            L.energy, L.color, L.shadow_soft_size, L.use_shadow = en, (1.0, 0.72, 0.4), 0.4, False
+            o = bpy.data.objects.new("farol", L)
+            sc.collection.objects.link(o)
+            o.location = (x, y, z)
+        return sc, None
+    for o in [o for o in bpy.data.objects if o.type == "LIGHT"]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    sc.view_settings.exposure = 0.35      # la misma luz con que se hicieron los personajes de los capítulos
+    bg = sc.world.node_tree.nodes["Background"]
+    bg.inputs[0].default_value, bg.inputs[1].default_value = (0.85, 0.9, 1.0, 1), 0.35
+    for name, loc, energy, size, color in LUCES:
+        L = bpy.data.lights.new(name, "AREA")
+        L.energy, L.size, L.color = energy * 2.2, size * 1.8, color
+        o = bpy.data.objects.new("luz_" + name, L)
+        sc.collection.objects.link(o)
+        o.location = CENTRO + Vector(loc) * 1.4
+        o.rotation_euler = (CENTRO - o.location).normalized().to_track_quat("-Z", "Y").to_euler()
+    M.reset = lambda: bpy.context.scene
+    M.camera_and_lights = lambda *a, **k: None
+    G, Or = (70, 215, 150), (255, 135, 30)
+    P = personaje(M.bombolin, ((0, -0.56, 1.2, 0.26, True), {}), [(x, -0.38, 1.5, 0.14, (140, 85, 40), True, M.mat("pipo", G, 0.5, sss=0.05)) for x in (-0.24, 0.24)],
+                  PIPO_ALTO, True)
+    T = personaje(M.toto, ((0, -0.74, 0.7, 0.34, True), dict(tooth=True)), [(x, -0.62, 1.05, 0.16, (95, 60, 170), True, M.mat("toto", Or, 0.85)) for x in (-0.24, 0.24)], TOTO_ALTO)
+    cols = [(236, 62, 96), (64, 110, 240), (40, 170, 110), (150, 80, 226), (240, 110, 40)]
+    nums = [numero(n[0], cols[i % 5]) for i, n in enumerate(NUM)]
+    return sc, (P, T, nums)
+
+
+# ---------------------------------------------------------------- animación (función pura del tiempo)
+def cam_at(t):
+    """Lente y desplazamiento: respira con la música, se abre al cielo en la estrofa y se acerca en el último estribillo."""
+    cielo = suave((t - 8.0) / 0.9) * (1 - suave((t - 15.6) / 0.8))
+    cerca = suave((t - 16.2) / 4.0) * (1 - suave((t - 21.0) / 0.35))
+    lens = 33.0 - 3.6 * cielo + 2.6 * cerca + 0.35 * math.sin(math.pi * t)
+    alto = 1.42 + 0.75 * cielo - 0.10 * cerca
+    sy = lens * (alto - CAM_LOC.z) / 6.3 / 36.0
+    sx = 0.010 * math.sin(2 * math.pi * t / 8.0)
+    for p in PUM:
+        s = t - p
+        if 0 <= s < 0.25:
+            sy += 0.006 * math.sin(s * 75) * (1 - s / 0.25)
+    return lens, sx, sy
+
+
+def brinco(t, t0, dur, alto):
+    u = (t - t0) / dur
+    return alto * 4 * u * (1 - u) if 0 < u < 1 else 0.0
+
+
+def pose(t, quien):
+    """(lugar, giro en z, inclinación x, y, alto z, aplastado, brazos 0..1) de cada uno. quien: 0 = Bombolín, 1 = Toto."""
+    s = 1 if quien == 0 else -1
+    b = t / 0.5
+    fb = b % 1.0
+    reb = abs(math.sin(math.pi * fb))
+    # de qué lado está: en 16,2–18,2 cruzan (Bombolín por delante, Toto por atrás)
+    u = suave((t - 16.1) / 1.9)
+    a, c = (IZQ, DER) if quien == 0 else (DER, IZQ)
+    q = a.lerp(c, u)
+    q.y += (-0.75 if quien == 0 else 0.85) * math.sin(math.pi * u)
+    yaw, rx, ry, z, sz, br = 0.0, 0.0, 0.0, 0.06 * reb, 1 - 0.05 * (1 - reb), 0.0
+    c1 = t if t < 8 else t - 16 if t >= 16 else None
+    if c1 is not None:
+        if c1 < 2.0:                       # 10, 9, 8, 7, 6: salta uno y después el otro
+            if int(b) % 2 == quien:
+                z = 0.42 * math.sin(math.pi * fb)
+                br = math.sin(math.pi * fb)
+            ry = math.radians(7) * math.sin(math.pi * b / 2) * s
+        elif c1 < 4.0:                     # 5, 4: vuelta entera, uno y después el otro
+            v = suave((c1 - 2.0 - 0.9 * quien) / 0.95)
+            yaw = 2 * math.pi * v * s
+            ry = math.radians(9) * math.sin(math.pi * b / 2) * s
+            br = 0.6
+        elif c1 < 5.0:                     # 3, 2, 1: se agachan de a poco
+            k = suave((c1 - 4.0) / 0.9)
+            sz, z, br = 1 - 0.24 * k, 0.0, 0.0
+            rx = math.radians(5) * k
+        elif c1 < 6.1:                     # ¡pum, pum, pum!: tres saltos, el último con vuelta
+            for j, (d, h) in enumerate(((0.30, 0.45), (0.26, 0.55), (0.62, 1.15))):
+                p0 = (5.06, 5.36, 5.62)[j] - 0.06
+                if p0 <= c1 < p0 + d:
+                    z = brinco(c1, p0, d, h)
+                    sz = 1 + 0.10 * math.sin(math.pi * (c1 - p0) / d)
+                    if j == 2:
+                        yaw = 2 * math.pi * suave((c1 - p0) / d) * s
+            br = 1.0
+        else:                              # ¡Año Nuevo, ya llegaste tú!: brazos arriba, de lado a lado
+            z = 0.16 * reb
+            ry = math.radians(13) * math.sin(math.pi * (b - 12) / 2)
+            br = 1.0
+    else:
+        v = t - 8.0
+        mira = suave((v - 0.5) / 0.5) * (1 - suave((v - 2.55) / 0.15)) + suave((v - 4.4) / 0.4) * (1 - suave((v - 6.0) / 0.15))
+        rx = math.radians(-13) * mira
+        yaw = math.radians(20) * mira * s
+        br = 0.55 * mira
+        if 2.6 <= v < 3.2:                 # estalla: salto de sorpresa
+            z, br = brinco(v, 2.6, 0.6, 0.6), 1.0
+        elif 3.2 <= v < 4.4:
+            ry = math.radians(11) * math.sin(math.pi * b / 2) * s
+        elif v >= 6.0:                     # llueven estrellas: giran con los brazos abiertos
+            yaw = 2 * math.pi * suave((v - 6.05) / 1.5) * s
+            z, br = 0.12 * reb, 1.0
+    if 0 < u < 1:                          # al cruzar mira para donde va
+        yaw += math.radians(42) * math.sin(math.pi * u) * s
+    yaw += math.radians(9) * s * (1 - 2 * u)
+    return q + Vector((0, 0, z)), yaw, rx, ry, sz, br
+
+
+def canta(t):
+    for _, a, b in PAL:
+        if a - 0.03 <= t < a + max(0.13, (b - a) * 0.72):
+            return True
+    return False
+
+
+def parpadea(t, q):
+    return any(0 <= t - x < 0.12 for x in ((2.9, 9.0, 12.3, 18.9) if q == 0 else (3.3, 8.6, 13.1, 19.4))) or any(5.68 <= t - d < 6.1 for d in (0, 16))
+
+
+def aplicar(t, sc, P, T, nums):
+    lens, sx, sy = cam_at(t)
+    camara(sc.camera, lens, sx, sy)
+    for i, p in enumerate((P, T)):
+        q, yaw, rx, ry, sz, br = pose(t, i)
+        e = p["e"]
+        e.location, e.rotation_euler, e.scale = q, Euler((rx, ry, yaw), "XYZ"), (p["k"] * (1 + (1 - sz) * 0.45),) * 2 + (p["k"] * sz,)
+        ab, ce = canta(t), parpadea(t, i)
+        for k, v in (("abierta", not ab), ("cerrada", ab), ("ojos", ce), ("dormidos", not ce)):
+            for o in p[k]:
+                for ob in [o, *o.children_recursive]:
+                    ob.hide_render = v
+        for o, l0, r0 in p["brazos"]:      # los bracitos suben hacia afuera
+            s = 1 if l0.x > 0 else -1
+            w = br * (0.86 + 0.14 * math.sin(t * 12 + i))
+            o.location = l0 + Vector((s * 0.09, 0, 0.27)) * w
+            o.rotation_euler = Euler((r0.x, r0.y + s * math.radians(38) * w, r0.z))
+    for e, (txt, a, b) in zip(nums, NUM):
+        vis = a - 0.03 <= t < b
+        for ob in e.children:
+            ob.hide_render = not vis
+        if not vis:
+            continue
+        s, grande = t - a + 0.03, txt == "2027"
+        u = min(1.0, s / (0.34 if grande else 0.2))
+        k = (1.62 if grande else 2.35) * (suave(u) + 0.24 * math.sin(math.pi * u) * (1 - u) * 2)
+        sale = suave((t - (b - 0.09)) / 0.09)
+        k *= 1 - 0.9 * sale
+        giro = math.radians(-75) * (1 - suave(u)) + math.radians(9) * math.sin(2 * math.pi * s / 1.0)
+        e.location = NUM_EN + Vector((0, 0, 0.9 * (1 - suave(u)) + (0.06 * math.sin(math.pi * 2 * s) if grande else 0)))
+        e.rotation_euler, e.scale = Euler((0, 0, giro), "XYZ"), (k, k, k)
+
+
+def camara(cam, lens, sx, sy):
+    cam.location = CAM_LOC
+    cam.rotation_euler = Euler((math.radians(90), 0, 0))     # derecha al fondo: subir o bajar es desplazamiento (el fondo es un recorte exacto)
+    d = cam.data
+    d.type, d.lens, d.sensor_fit, d.sensor_height, d.sensor_width = "PERSP", lens, "VERTICAL", 36.0, 36.0
+    d.shift_x, d.shift_y, d.clip_start, d.clip_end = sx, sy, 0.1, 400.0
+
+
+def sombras(sc, P, T):
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    bpy.context.view_layer.update()
+    out = []
+    for p, ancho in ((P, 1.05), (T, 1.35)):
+        q = p["e"].location
+        a, b = (w2c(sc, sc.camera, Vector((q.x + d, q.y, 0))) for d in (0, ancho / 2))
+        out.append(dict(u=a.x, v=1 - a.y, r=abs(b.x - a.x), k=max(0.15, 1 - q.z / 1.6)))
+    return out
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    sc, esc = armar()
+    if FONDO:
+        sc.render.resolution_x, sc.render.resolution_y = FONDO_RES
+        sc.eevee.taa_render_samples = max(SAMPLES, 24)
+        camara(sc.camera, F_FONDO, 0.0, 0.0)
+        sc.render.filepath = os.path.join(OUT, "fondo.png")
+        bpy.ops.render.render(write_still=True)
+        json.dump(dict(f=F_FONDO, res=FONDO_RES), open(os.path.join(OUT, "fondo.json"), "w"))
+        print("LISTO fondo", flush=True)
+        return
+    for f in LISTA or range(A0, min(B0, int(FIN * FPS))):
+        ruta = os.path.join(OUT, f"f_{f:04d}.png")
+        if os.path.exists(ruta) and os.path.exists(ruta[:-4] + ".json"):
+            continue
+        t = f / FPS
+        aplicar(t, sc, *esc)
+        sc.render.filepath = ruta
+        bpy.ops.render.render(write_still=True)
+        lens, sx, sy = cam_at(t)
+        json.dump(dict(lens=lens, sx=sx, sy=sy, sombras=sombras(sc, esc[0], esc[1])), open(ruta[:-4] + ".json", "w"))
+        print("CUADRO", f, flush=True)
+    print("LISTO", A0, B0, flush=True)
+
+
+if __name__ == "__main__":
+    main()
