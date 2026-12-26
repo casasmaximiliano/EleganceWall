@@ -12,7 +12,7 @@
 | Facebook | 215 a 888 | 170 a 274 (ninguno pasó de 274) |
 
 - **Mejor de todos:** Facebook, «¡SE VOLÓ la última figurita!», 4 668 (5 271 en la app). Después, «¡La bola rueda SOLA!», 2 076. Los dos: algo inesperado pasa en el primer segundo.
-- **Más cantidad no dio más vistas.** Con 1 reel por día Instagram daba 197 a 554; con 2, 120 a 295; con 3, 66 a 199. En Facebook, desde el 18/12, el primero del día tuvo una mediana cercana a 900 y los siguientes cerca de 200. (También cambian la hora y el tema: es un indicio fuerte, no una prueba.)
+- **Más cantidad no dio más vistas.** En Instagram, con 1 reel por día (14 al 16/12) cada uno dio 197 a 554; con 2 (17 y 18/12), 123 a 164; con 3 (desde el 19/12), 66 a 295. En Facebook, desde el 18/12, el primero del día tuvo una mediana cercana a 900 y los siguientes cerca de 200. (También cambian la hora y el tema: es un indicio fuerte, no una prueba.)
 - **Casi nadie comparte ni guarda** (0 a 1 por reel). Falta un motivo para mandárselo a otra mamá.
 - TikTok: 45 a 333 vistas, sin despegue en ningún formato.
 
@@ -32,10 +32,10 @@ La última fila enseña algo: un canal nuevo puede tener un éxito enorme, y cas
 1. **¿Qué ve un niño de 3 años en el primer segundo?** Una cara grande y una cosa que está MAL. No hace falta entender palabras: rueda cuadrada, sol que falta, nena embarrada que llora.
 2. **¿Por qué se queda?** Porque sabe la respuesta antes que el personaje. Se lo quiere gritar.
 3. **¿Quién decide compartirlo?** La mamá, en el celular y muchas veces sin sonido. Comparte lo que le sirve hoy («el truco para…») o lo que retrata su casa («igual a mi hijo»).
-4. **¿Por qué fallan nuestros bailes?** Cámara quieta, mismos pasos y nada que esperar. El de más vistas del grupo, «Caminar, saltar, correr y parar» (18 M, 14 s), es un JUEGO: una orden nueva cada 2 s y un «¡parar!».
+4. **¿Por qué fallan nuestros bailes?** Cámara quieta, mismos pasos y nada que esperar. El de más vistas del grupo, «Caminar, saltar, correr y parar» (18 M, 14 s), parece un JUEGO de órdenes (camina, salta, corre, ¡para!), según el título y los cuadros; no lo pudimos escuchar.
 5. **¿Por qué los recortes de capítulos no alcanzan?** Dependen de una historia que el que llega no conoce, y duran 40 a 64 s. Un short tiene que empezar y terminar solo.
 6. **¿Cuánto tiene que durar?** En la muestra, 16 a 28 s y 33 a 45 s dan parecido; menos de 16 y más de 45 rinden peor. Como a nosotros nos miran 13 a 21 s en lo mejor, apuntamos a **18 a 26 s**.
-7. **¿Qué formato supera más a su propio canal?** «Algo anda mal, arréglalo»: 2 veces la mediana (12 videos, 11 de un solo canal: prometedor, no seguro). Los demás rinden cerca de 1; los de berrinche y baño dan más golpes grandes (31 a 33 % triplican) que los de Navidad (13 %).
+7. **¿Qué formato supera más a su propio canal?** «Algo anda mal, arréglalo»: 2 veces la mediana (12 videos de 4 canales, 7 de ellos de Tikitambo: prometedor, no seguro). Los demás rinden cerca de 1; los de berrinche y baño dan más golpes grandes (31 a 33 % triplican) que los de Navidad (13 %).
 8. **¿Hace falta texto en pantalla?** Los que mejor andan llevan una palabra gigante o subtítulo. Nuestros clips hablados no.
 
 ## 4. Fórmula nueva («short planificado»)

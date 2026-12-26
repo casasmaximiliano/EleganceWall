@@ -1,0 +1,534 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "[cantando] Camina, camina, pasito de dino. Salta, salta, salta conmigo. Gira, gira como un remolino. Uno, dos, tres, quieto. Mueve, mueve, mueve la cola. Rueda, rueda como una bola. Salta, salta hasta las olas. Uno, dos, tres, quieto.",
+ "words": [
+  {
+   "text": "[cantando]",
+   "start": 0.06,
+   "end": 3.8,
+   "type": "audio_event",
+   "logprob": -0.1
+  },
+  {
+   "text": " ",
+   "start": 3.8,
+   "end": 3.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camina,",
+   "start": 3.88,
+   "end": 4.28,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.28,
+   "end": 4.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "camina,",
+   "start": 4.38,
+   "end": 4.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.78,
+   "end": 4.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pasito",
+   "start": 4.88,
+   "end": 5.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.34,
+   "end": 5.4,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "de",
+   "start": 5.4,
+   "end": 5.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.5,
+   "end": 5.56,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "dino.",
+   "start": 5.56,
+   "end": 5.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.88,
+   "end": 6.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Salta,",
+   "start": 6.02,
+   "end": 6.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.34,
+   "end": 6.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "salta,",
+   "start": 6.52,
+   "end": 6.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.84,
+   "end": 7.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "salta",
+   "start": 7.02,
+   "end": 7.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.3,
+   "end": 7.38,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "conmigo.",
+   "start": 7.38,
+   "end": 7.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.9,
+   "end": 8.039,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Gira,",
+   "start": 8.039,
+   "end": 8.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.34,
+   "end": 8.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "gira",
+   "start": 8.5,
+   "end": 8.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.8,
+   "end": 8.9,
+   "type": "spacing",
+   "logprob": -0.05
+  },
+  {
+   "text": "como",
+   "start": 8.9,
+   "end": 9.08,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 9.08,
+   "end": 9.12,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 9.12,
+   "end": 9.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.18,
+   "end": 9.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "remolino.",
+   "start": 9.26,
+   "end": 9.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.88,
+   "end": 10.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Uno,",
+   "start": 10.16,
+   "end": 10.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.4,
+   "end": 10.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 10.52,
+   "end": 10.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.76,
+   "end": 11.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tres,",
+   "start": 11.0,
+   "end": 11.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 11.24,
+   "end": 11.5,
+   "type": "spacing",
+   "logprob": -0.28
+  },
+  {
+   "text": "quieto.",
+   "start": 11.5,
+   "end": 11.9,
+   "type": "word",
+   "logprob": -0.12
+  },
+  {
+   "text": " ",
+   "start": 11.9,
+   "end": 12.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Mueve,",
+   "start": 12.04,
+   "end": 12.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.38,
+   "end": 12.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mueve,",
+   "start": 12.54,
+   "end": 12.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.88,
+   "end": 13.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "mueve",
+   "start": 13.0,
+   "end": 13.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.3,
+   "end": 13.34,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 13.34,
+   "end": 13.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.42,
+   "end": 13.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "cola.",
+   "start": 13.54,
+   "end": 13.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.9,
+   "end": 14.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Rueda,",
+   "start": 14.04,
+   "end": 14.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.36,
+   "end": 14.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rueda",
+   "start": 14.5,
+   "end": 14.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.88,
+   "end": 15.04,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "como",
+   "start": 15.04,
+   "end": 15.26,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 15.26,
+   "end": 15.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "una",
+   "start": 15.3,
+   "end": 15.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.48,
+   "end": 15.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bola.",
+   "start": 15.54,
+   "end": 15.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.9,
+   "end": 16.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Salta,",
+   "start": 16.02,
+   "end": 16.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.34,
+   "end": 16.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "salta",
+   "start": 16.5,
+   "end": 16.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.9,
+   "end": 17.04,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "hasta",
+   "start": 17.04,
+   "end": 17.32,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 17.32,
+   "end": 17.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "las",
+   "start": 17.36,
+   "end": 17.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.5,
+   "end": 17.62,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "olas.",
+   "start": 17.62,
+   "end": 18.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.0,
+   "end": 18.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Uno,",
+   "start": 18.16,
+   "end": 18.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.38,
+   "end": 18.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 18.54,
+   "end": 18.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.8,
+   "end": 19.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tres,",
+   "start": 19.0,
+   "end": 19.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.3,
+   "end": 19.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "quieto.",
+   "start": 19.5,
+   "end": 19.94,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "eyA9mEhCcj1p4UxyRxuw",
+ "audio_duration_secs": 24.0065625
+}

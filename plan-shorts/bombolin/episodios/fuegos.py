@@ -15,9 +15,9 @@ import numpy as np
 
 COL = dict(rojo=(255, 62, 60), dorado=(255, 196, 84), verde=(84, 255, 130), azul=(84, 140, 255), violeta=(190, 104, 255),
            rosa=(255, 120, 190), blanco=(255, 246, 226), naranja=(255, 146, 50), celeste=(90, 225, 255))
-VIDA = dict(peonia=1.7, crisantemo=2.6, palmera=2.4, anillo=1.7, corazon=2.1, estrella=2.1, doble=1.9, lluvia=3.2, chispas=2.2, flor=1.9)
-ROCE = dict(crisantemo=2.3, palmera=2.2, lluvia=2.1, corazon=3.6, estrella=3.6)
-CAIDA = dict(crisantemo=0.32, palmera=0.62, lluvia=0.42, corazon=0.05, estrella=0.05, anillo=0.08)
+VIDA = dict(peonia=1.7, crisantemo=2.6, palmera=2.4, anillo=1.7, corazon=2.1, estrella=2.1, doble=1.9, lluvia=3.2, chispas=2.2, flor=1.9, pizza=2.3)
+ROCE = dict(crisantemo=2.3, palmera=2.2, lluvia=2.1, corazon=3.6, estrella=3.6, pizza=3.6)
+CAIDA = dict(crisantemo=0.32, palmera=0.62, lluvia=0.42, corazon=0.05, estrella=0.05, pizza=0.05, anillo=0.08)
 
 
 def _esfera(n, rng):
@@ -58,6 +58,16 @@ class Fuego:
                 for u in np.arange(0, 1, 1 / 15):
                     q.append((r0 * math.cos(a0) * (1 - u) + r1 * math.cos(a1) * u, -(r0 * math.sin(a0) * (1 - u) + r1 * math.sin(a1) * u), 0))
             v = np.array(q)
+        elif tipo == "pizza":        # porción: dos lados, borde curvo doble y rodajas (short 104)
+            q = []
+            for u in np.linspace(0, 1, 34):
+                q += [(-0.78 * u, 0.95 - 1.55 * u, 0), (0.78 * u, 0.95 - 1.55 * u, 0)]
+            for u in np.linspace(-1, 1, 40):
+                q += [(0.78 * u, -0.60 - 0.22 * (1 - u * u), 0), (0.86 * u, -0.76 - 0.22 * (1 - u * u), 0)]
+            nb = len(q)
+            for cx, cy in ((-0.28, -0.36), (0.3, -0.3), (0.0, 0.18)):
+                q += [(cx + 0.13 * math.cos(b), cy + 0.13 * math.sin(b), 0) for b in np.arange(16) * math.pi / 8]
+            v = np.array(q)
         elif tipo == "doble":
             v = np.concatenate([_esfera(120, rng), _esfera(60, rng) * 0.5])
         else:  # flor: pétalos
@@ -71,6 +81,8 @@ class Fuego:
         if tipo in ("doble", "anillo", "flor"):
             corte = dict(doble=120, anillo=64, flor=140)[tipo]
             self.cp[corte:] = self.c2
+        if tipo == "pizza":
+            self.cp[nb:] = np.array(COL["rojo"], np.float32)
 
     def activo(self, t):
         return self.t0 - self.sube <= t <= self.t0 + self.vida
@@ -83,7 +95,7 @@ class Fuego:
         return p + np.array([0, self.g * tau * tau * 0.5 + 0.02 * tau], np.float32)
 
 
-ESTELA = dict(crisantemo=0.62, lluvia=0.85, palmera=0.7, corazon=0.10, estrella=0.10)
+ESTELA = dict(pizza=0.10, crisantemo=0.62, lluvia=0.85, palmera=0.7, corazon=0.10, estrella=0.10)
 
 
 def pintar(fuegos, t, W, H, aspecto=None):
@@ -124,7 +136,7 @@ def pintar(fuegos, t, W, H, aspecto=None):
             if br[i] < 0.03:
                 continue
             c = f.cp[i] + (255 - f.cp[i]) * blanco
-            if f.tipo in ("corazon", "estrella", "flor", "anillo"):
+            if f.tipo in ("corazon", "estrella", "flor", "anillo", "pizza"):
                 g = 6.2
             elif f.tipo == "palmera":
                 g = 6.6
