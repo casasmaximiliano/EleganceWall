@@ -9,7 +9,7 @@ import {vapor, lluvia} from '../lib/particulas.js';
 import * as PR from '../lib/props.js';
 
 // ---------- ayudas ----------
-const conCara = async (pr, M, expr) => { const o = await pr; if (expr) cara(M, o, expr); return o };   // OJO: mini_female_f sin cara dibujada (el parche de piel sale violeta)
+const conCara = async (pr, M, expr) => { const o = await pr; if (expr) cara(M, o, expr); return o };   // la clienta mini_female_f ya viene con cara (ep03_comun)
 const YO = (M, o, expr = 'cansada') => conCara(TU(M, o), M, expr);
 // recorrido de cámara a → b mirando ma → mb; f(t, d) = animación extra por cuadro
 const plano = (M, p, a, b, ma, mb = ma, f = null) => { M.foco.set(...mb); const d = D(p); return {camara(t) { f?.(t, d); cam(M, u01(t, 0, d), a, b, ma, mb) }} };
@@ -44,7 +44,8 @@ export const TOMAS = {
     if (v === 'vacio') return plano(M, p, [2.2, 2.7, 11.5], [.8, 2.3, 9.5], [-1.4, 1.1, -1]);
     if (final) { await YO(M, {...h.marcas.dormido, tramos: [[0, 'sit']]}); relleno(M, -5.2, 1.9, 6.0, 5, 5);
       if (v === 'final2') return plano(M, p, [-4.4, 1.55, 7.4], [-3.6, 2.2, 10.2], [-5.7, .95, 2.9], [-4.6, 1.1, 2]);
-      const w = h.posLavarropas(21); return plano(M, p, [w.x + .3, .8, w.z + 1.9], [-3.2, 1.7, 8.4], [w.x, .62, w.z], [-4.9, .95, 2.4]) }
+      const w = h.posLavarropas(21); // arranca pegada al tambor y sale por arriba de las mesas (la ropa doblada llega a 1,1)
+      const d = D(p); M.foco.set(-4.9, .95, 2.4); return {camara(t) { const u = u01(t, 0, d); cam(M, u, [w.x + .3, .8, w.z + 1.9], [-3.2, 1.7, 8.4], [w.x, .62, w.z], [-4.9, .95, 2.4]); M.cam.position.y += 1.1 * Math.sin(Math.PI * ease(u)); const e = ease(u); M.cam.lookAt(lerp(w.x, -4.9, e), lerp(.62, .95, e), lerp(w.z, 2.4, e)) }} }
     if (v === 'echa') { quitar(h, ...MESAS); PR.mesa(K, {x: -5.4, z: 3.7, w: 2.6, d: 1.0, h: .8, color: P.blanco}); const o = await extra(M, 'mini_male_f', {x: -5.4, y: 0, z: 3.7, tramos: [[0, 'static']]}); acostar(M, o, -6.2, 1.1, 3.72); const y0 = o.position.y;
       await YO(M, {x: -3.75, y: 0, z: 3.5, ry: -.75, tramos: [[0, 'idle'], [.5, 'attack-melee-right']]}, 'preocupada'); relleno(M, -4.6, 2.2, 6.4, 5, 6);
       return plano(M, p, [-5.6, 2.5, 8.6], [-5.3, 2.3, 7.7], [-5.0, .95, 3.6], [-4.9, .98, 3.6], t => o.position.y = y0 + .012 * Math.sin(t * 1.8)) }
@@ -145,7 +146,7 @@ export const TOMAS = {
     return plano(M, p, [4.0, 1.75, .5], [4.7, 1.75, -.35], [8.5, 1.35, -.45], [8.5, 1.35, -.45], (t, d) => { const n = de + (a - de) * u01(t, .15, d * .85); h.wdf.bolsas.forEach((b, i) => { b.visible = i < n; b.scale.setScalar(ease(Math.min(1, Math.max(.01, (n - i) * 1.2)))) }) }) },
 
   // el frente del local mes a mes. p.mes: 'oct' (hojas) | 'nov' (lluvia) | 'dic' (noche con nieve y guirnalda) | 'ene' (nieve, vuelven los estudiantes) | 'feb'
-  async e3c_mes(M, p) { const K = kit(M), m = p.mes || 'oct', inv = ['dic', 'ene', 'feb'].includes(m); await fachadaLaundromat(M, {hora: {oct: 'tarde', nov: 'dia', dic: 'noche', ene: 'dia', feb: 'manana'}[m], invierno: inv, nevando: inv, autos: false, ...(m === 'nov' ? {luz: 'lluvia'} : {})}); await autos(M); const r = rnd(21), H = ['#e8792b', '#d9a02c', '#c8402f', '#f0b83c'];
+  async e3c_mes(M, p) { const K = kit(M), m = p.mes || 'oct', inv = ['dic', 'ene', 'feb'].includes(m); await fachadaLaundromat(M, {hora: {oct: 'tarde', nov: 'dia', dic: 'noche', ene: 'dia', feb: 'manana'}[m], invierno: inv, nevando: inv, nieveZ: {dic: 9.5, ene: 6.5, feb: 11}[m], autos: false, ...(m === 'nov' ? {luz: 'lluvia'} : {})}); await autos(M); const r = rnd(21), H = ['#e8792b', '#d9a02c', '#c8402f', '#f0b83c'];
     if (m === 'oct') { for (let i = 0; i < 90; i++) K.rb(.16, .02, .11, H[i % 4], -9 + r() * 18, i % 3 ? .03 : -.12, i % 3 ? .1 + r() * 2.9 : 3.8 + r() * 6, {ry: r() * 6, rad: .008, cast: false});
       for (let i = 0; i < 14; i++) { const x = -6 + r() * 12, z = 3 + r() * 5, y0 = r() * 5, k = r() * 6, q = K.rb(.17, .02, .12, H[i % 3], 0, 0, 0, {rad: .008}); K.tick(t => { q.position.set(x + .5 * Math.sin(t * 1.1 + k), ((y0 - t * .9) % 5 + 5) % 5, z); q.rotation.set(t * 1.2 + k, k, .5 * Math.sin(t + k)) }) } }
     if (m === 'nov') lluvia(K, {centro: [0, 0, 6], area: [34, 11, 18], n: 1500});
@@ -185,7 +186,7 @@ export const TOMAS = {
     if (v === 'cheque') { const c = K.grupo(7.05, .975, -.95, {ry: Math.PI / 2 + .12}); K.bx(1.0, .008, .46, '#ffffff', 0, 0, 0, {parent: c});   // se lee desde atrás del mostrador (cámara en +x mirando a −x)
       K.panel(.98, .44, K.tex(980, 440, x => { x.fillStyle = '#eaf6ef'; x.fillRect(0, 0, 980, 440); x.strokeStyle = '#2f8f62'; x.lineWidth = 14; x.strokeRect(14, 14, 952, 412); x.fillStyle = '#1f5d42'; x.font = '700 50px Fredoka, Arial'; x.fillText('OFFER · WASH & GO', 50, 88); x.fillStyle = '#ffffff'; x.fillRect(46, 126, 888, 170); x.strokeStyle = '#9fcfb6'; x.lineWidth = 6; x.strokeRect(46, 126, 888, 170); x.fillStyle = '#1b2a22'; x.textAlign = 'center'; x.font = '700 158px Fredoka, Arial'; x.fillText('$450,000', 490, 266);
         x.textAlign = 'left'; x.fillStyle = '#1f5d42'; x.font = '600 40px Fredoka, Arial'; x.fillText('Signed: Marcus', 50, 372); x.strokeStyle = '#26406b'; x.lineWidth = 7; x.beginPath(); x.moveTo(560, 370); x.bezierCurveTo(620, 290, 660, 420, 710, 345); x.bezierCurveTo(760, 300, 780, 410, 900, 345); x.stroke() }, 'e3c_oferta'), 0, .026, 0, {parent: c, rx: -Math.PI / 2, ei: .25});
-      await MARCUS(M, {x: 6.0, y: 0, z: -.95, ry: Math.PI / 2, tramos: [[0, 'idle']]});
+      await conCara(MARCUS(M, {x: 6.0, y: 0, z: -.95, ry: Math.PI / 2, tramos: [[0, 'idle']]}), M, 'canchera');
       return plano(M, p, [8.0, 2.35, -.95], [7.85, 2.2, -.95], [6.95, .98, -.95], [6.95, .99, -.95], t => c.position.x = lerp(6.55, 7.05, ease(u01(t, 0, .5)))) }
     await conCara(MARCUS(M, {x: 5.75, y: 0, z: -1.0, ry: Math.PI / 2, tramos: v === 'espera' ? [[0, 'idle']] : [[0, 'interact-right'], [1.5, 'idle'], [2.1, 'interact-left']]}), M, 'canchera');
     return v === 'espera' ? plano(M, p, [8.3, 1.5, -1.6], [8.15, 1.45, -1.4], [5.75, 1.12, -1.0]) : plano(M, p, [8.75, 1.65, -.3], [8.5, 1.55, -.55], [5.75, 1.02, -1.0]) },
@@ -276,6 +277,6 @@ export const TOMAS = {
     if (v === 'grua') { await fachadaLaundromat(M, {hora: 'tarde', autos: false}); await M.put('sedan', {x: -4.1, y: -.15, z: 6.0, h: 1.45, ry: Math.PI}); const tapa = K.rb(5.1, .84, .02, '#14161f', 7.875, 4.02, .19, {rad: .01, cast: false}), l = relleno(M, 7.9, 4.0, 2.2, 0, 8, '#bfe3ff'); return plano(M, p, [.5, 2.0, 13.5], [7.2, 4.4, 14.5], [1.2, 2.2, 0], [7.6, 2.6, 0], t => { const on = t >= ev; tapa.visible = !on; l.intensity = 9 * u01(t, ev, ev + .3) }) }
     const {marcas: m} = await setGimnasio(M); luz(M, v === 'enero' ? 'manana' : 'interiorFrio', {radio: 11});
     if (v === 'cinta') return plano(M, p, [-.6, 1.7, 4.6], [-1.6, 1.5, 3.4], [-4.4, .95, -.6], [-4.6, .95, -.7]);
-    await Promise.all([conCara(TU(M, {...m.coach, ry: .1, z: .4, look: 'gimnasio', tramos: [[0, 'emote-yes']]}), M, 'wow'), extra(M, 'mini_male_f', {...m.cinta1, tramos: [[0, 'sprint']]}), extra(M, 'mini_female_c', {...m.cinta2, tramos: [[0, 'sprint']]}), extra(M, 'mini_male_b', {...m.bolsa, tramos: [[0, 'attack-melee-right']]}), extra(M, 'mini_female_f', {x: 1.7, y: 0, z: .6, ry: -.3, tramos: [[0, 'jump']]})]);
+    await Promise.all([conCara(TU(M, {...m.coach, ry: .1, z: .4, look: 'gimnasio', tramos: [[0, 'emote-yes']]}), M, 'wow'), conCara(extra(M, 'mini_male_f', {...m.cinta1, tramos: [[0, 'sprint']]}), M, 'feliz'), conCara(extra(M, 'mini_female_c', {...m.cinta2, tramos: [[0, 'sprint']]}), M, 'feliz'), conCara(extra(M, 'mini_male_b', {...m.bolsa, tramos: [[0, 'attack-melee-right']]}), M, 'feliz'), extra(M, 'mini_female_f', {x: 1.7, y: 0, z: .6, ry: -.3, tramos: [[0, 'jump']]})]);
     return plano(M, p, [3.0, 2.4, 9.6], [1.8, 2.1, 8.6], [-.4, 1.2, -1], [-.5, 1.2, -1]) },
 };

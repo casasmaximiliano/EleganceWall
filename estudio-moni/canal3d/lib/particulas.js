@@ -7,12 +7,12 @@ import {T} from './iconos.js';
 function inst(K, geo, mat, n, o = {}) { const m = new K.THREE.InstancedMesh(geo, mat, n); m.castShadow = o.cast ?? false; m.receiveShadow = false; m.frustumCulled = false; (o.parent || K.S).add(m); return m }
 
 // nieve: copos que caen con vaivén
-export function nieve(K, {centro = [0, 0, 0], area = [30, 12, 20], n = 900, vel = .9, tam = .045, parent} = {}) {
+export function nieve(K, {centro = [0, 0, 0], area = [30, 12, 20], n = 900, vel = .9, tam = .045, zMax = Infinity, parent} = {}) {
   const {THREE} = K, o = new THREE.Object3D(), r = rnd(21), d = [];
   for (let i = 0; i < n; i++) d.push([r() - .5, r(), r() - .5, r() * 6.28, .7 + r() * .6]);
   const m = inst(K, new THREE.IcosahedronGeometry(tam, 0), K.mat('#ffffff', {e: '#ffffff', ei: .4, r: 1}), n, {parent});
   K.tick(t => { d.forEach(([x, y, z, f, s], i) => { const yy = ((y * area[1] - t * vel * s) % area[1] + area[1]) % area[1];
-    o.position.set(centro[0] + x * area[0] + Math.sin(t * .8 + f) * .3, centro[1] + yy, centro[2] + z * area[2] + Math.cos(t * .6 + f) * .2); o.scale.setScalar(s); o.updateMatrix(); m.setMatrixAt(i, o.matrix) }); m.instanceMatrix.needsUpdate = true });
+    o.position.set(centro[0] + x * area[0] + Math.sin(t * .8 + f) * .3, centro[1] + yy, centro[2] + z * area[2] + Math.cos(t * .6 + f) * .2); o.scale.setScalar(centro[2] + z * area[2] > zMax ? 0 : s); o.updateMatrix(); m.setMatrixAt(i, o.matrix) }); m.instanceMatrix.needsUpdate = true });
   return m }
 
 // lluvia: gotas alargadas inclinadas

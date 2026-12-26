@@ -1,9 +1,9 @@
 // EP03 (laundromat) · lo que comparten ep03_n1, n2 y n3: elenco, caras y cámara. Lo mantiene la sesión principal.
 import {kit, P, rnd} from '../lib/kit.js';
-import {tu, extra, vestir, ELENCO, ySentado} from '../lib/tu.js';
+import {tu, extra as extraBase, vestir, ELENCO, ySentado} from '../lib/tu.js';
 import {caraDibujada, enMano} from './mini_comun.js';
 import {ease, lerp} from '../motor.js';
-export {kit, P, rnd, tu, extra, vestir, ELENCO, ySentado, caraDibujada, enMano, ease, lerp};
+export {kit, P, rnd, tu, vestir, ELENCO, ySentado, caraDibujada, enMano, ease, lerp};
 export const u01 = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 export const D = p => Math.max(.5, p?.dur ?? 5);
 // cámara de a → b mirando de ma → mb, con u de 0 a 1 (suavizado)
@@ -11,6 +11,11 @@ export const cam = (M, u, a, b, ma, mb = ma) => { const e = ease(u); M.cam.posit
 
 // ---------- elenco del EP03: siempre con estas funciones, para que cada personaje se vea igual en todo el video
 const torso = o => o.getObjectByName('torso');
+// CLIENTA (mini_female_f): en el EP03 lleva pelo castaño oscuro (no se confunde con TÚ) y siempre la cara dibujada (la del kit trae sombra de ojos violeta)
+function clienta(M, o) { const m = o.getObjectByName('head-mesh'), img = m.material.map.image, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const c = cv.getContext('2d'); c.drawImage(img, 0, 0);
+  const u = cv.width / 16; for (const col of [11, 13]) { const d = c.getImageData(col * u, cv.height * .75, u, cv.height / 4), a = d.data; for (let i = 0; i < a.length; i += 4) { a[i] *= .42; a[i + 1] *= .42; a[i + 2] *= .5 } c.putImageData(d, col * u, cv.height * .75) }
+  const t = m.material.map.clone(); t.image = cv; t.source = new M.THREE.Source(cv); t.needsUpdate = true; m.material = m.material.clone(); m.material.map = t; cara(M, o, 'feliz'); return o }
+export const extra = async (M, modelo, o = {}) => { const p = await extraBase(M, modelo, o); return modelo === 'mini_female_f' ? clienta(M, p) : p };
 // overol: pechera y tiradores sobre el torso
 function overol(M, o, c) { const K = kit(M), t = {parent: torso(o)}; if (!t.parent) return o;
   K.rb(.17, .13, .014, c, 0, .055, .106, {...t, rad: .01}); for (const s of [-1, 1]) { K.bx(.026, .1, .012, c, s * .06, .15, .104, t); K.sp(.009, P.manteca, s * .06, .112, .116, t) } K.rb(.07, .045, .006, '#ffffff', 0, .06, .117, {...t, rad: .006}); return o }
@@ -31,9 +36,9 @@ export const TECNICO = async (M, o = {}) => overol(M, await extra(M, 'mini_male_
 export const POLICIA = (M, o = {}) => extra(M, 'mini_male_c', o);
 export const CLIENTES = ['mini_female_c', 'mini_female_f', 'mini_male_b', 'mini_male_f'];
 
-// caras dibujadas para primeros planos: las de mini_comun + 'preocupada' y 'cansada'
+// caras dibujadas para primeros planos: las de mini_comun + 'preocupada', 'cansada' y 'dormida'
 export function cara(M, o, expr) {
-  if (!['preocupada', 'cansada'].includes(expr)) return caraDibujada(M, o, expr, {lagrimas3d: false});
+  if (!['preocupada', 'cansada', 'dormida'].includes(expr)) return caraDibujada(M, o, expr, {lagrimas3d: false});
   const r = caraDibujada(M, o, 'feliz'); if (!r) return; const cv = r.rasgos.material.map.image, c = cv.getContext('2d');
   const FX0 = -.15, FY1 = .215, PX = 2000, X = x => (x - FX0) * PX, Y = y => (FY1 - y) * PX, R = v => v * PX, TINTA = '#2a2230';
   c.clearRect(0, 0, cv.width, cv.height); c.lineCap = 'round'; c.lineJoin = 'round';
@@ -42,6 +47,10 @@ export function cara(M, o, expr) {
     for (const s of [-1, 1]) { c.fillStyle = TINTA; c.beginPath(); c.ellipse(X(s * .072), Y(.138), R(.027), R(.034), 0, 0, 7); c.fill();
       c.fillStyle = '#fff'; c.beginPath(); c.arc(X(s * .072 + .008), Y(.148), R(.01), 0, 7); c.fill(); ceja(s * .07, .19, s * -.38) }
     c.strokeStyle = TINTA; c.lineWidth = R(.01); c.beginPath(); c.moveTo(X(-.04), Y(.058)); c.quadraticCurveTo(X(-.02), Y(.072), X(0), Y(.058)); c.quadraticCurveTo(X(.02), Y(.044), X(.04), Y(.058)); c.stroke();
+  } else if (expr === 'dormida') {
+    for (const s of [-1, 1]) { c.strokeStyle = TINTA; c.lineWidth = R(.011); c.beginPath(); c.moveTo(X(s * .072 - .034), Y(.142)); c.quadraticCurveTo(X(s * .072), Y(.108), X(s * .072 + .034), Y(.142)); c.stroke(); ceja(s * .072, .188, s * -.12);
+      c.fillStyle = 'rgba(255,110,130,.55)'; c.beginPath(); c.ellipse(X(s * .112), Y(.083), R(.026), R(.014), 0, 0, 7); c.fill() }
+    c.fillStyle = '#7a1f2e'; c.beginPath(); c.ellipse(X(0), Y(.058), R(.014), R(.016), 0, 0, 7); c.fill();
   } else {
     for (const s of [-1, 1]) { c.fillStyle = TINTA; c.beginPath(); c.ellipse(X(s * .072), Y(.132), R(.03), R(.018), 0, 0, Math.PI); c.fill();
       c.strokeStyle = TINTA; c.lineWidth = R(.009); c.beginPath(); c.moveTo(X(s * .072 - .036), Y(.134)); c.lineTo(X(s * .072 + .036), Y(.134)); c.stroke();

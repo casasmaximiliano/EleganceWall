@@ -40,7 +40,7 @@
 //
 // const f = await fachadaLaundromat(M, opts)    exterior: strip mall con cartel WASH & GO, estacionamiento, vecinos
 //   opts.hora 'dia'|'manana'|'tarde'|'noche' · opts.luz (preset de luces.js o false) · opts.invierno (nieve en el piso y techo)
-//   opts.nevando (copos) · opts.persiana 0 (abierta) .. 1 (cerrada) · opts.girando (tambores en la vidriera, def true)
+//   opts.nevando (copos; opts.nieveZ = z máximo, para que ninguno pase pegado a la cámara) · opts.persiana 0 (abierta) .. 1 (cerrada) · opts.girando (tambores en la vidriera, def true)
 //   opts.policia (patrullero con balizas) · opts.vidrioRoto · opts.autos (def true) · opts.x, opts.z (frente de la fachada)
 // Devuelve f: {root, frente: z de la fachada, puerta: {x, z}, persiana(f), cartel: Group, gym: {x, z}, pizza: {x, z},
 //   estacionamiento: [{x, z, ry}], marcas: {persiana, vereda, puerta, estacionamiento}, camaras: {frente, vidriera, gym, alta, puerta}}
@@ -56,7 +56,8 @@ import {sala} from './sala.js';
 import {luz as ponerLuz} from './luces.js';
 import * as PR from './props.js';
 import {charco, burbujas, espuma, nieve} from './particulas.js';
-import {extra, ELENCO, ySentado} from './tu.js';
+import {ELENCO, ySentado} from './tu.js';
+import {extra} from '../escenas/ep03_comun.js';   // con la clienta mini_female_f corregida (pelo castaño y cara dibujada)
 
 // ---------- colores del local (marca "WASH & GO": azul + amarillo) ----------
 export const LAV = {azul: '#2f6fd0', azulOsc: '#244f9a', amarillo: '#ffc93c', blanco: '#f6f8fb', acero: '#e3e8ee', pared: '#ffd093', agua: '#8fd3f7', rojo: '#e8505f'};
@@ -526,7 +527,7 @@ export async function fachadaLaundromat(M, o = {}) {
   if (inv) { K.rb(31.6, .14, 9.4, '#f4f6f9', 0, HB + .07, -5.2, {...RP, rad: .06});
     const r = rnd(17); for (let i = 0; i < 16; i++) { const x = -17 + i * 2.3 + r(); K.sp(.6 + r() * .4, K.mat(i % 3 ? '#eef1f5' : '#c9ced6', {r: .9}), x, -.25, 17.6 + r() * .6, {...RP, s: [1.8, .6, 1], seg: 14}) }
     for (let i = 0; i < 6; i++) K.sp(.4 + r() * .2, '#e9edf2', -16 + r() * 4 + (i > 2 ? 27 : 0), -.1, 3.6 + r() * .6, {...RP, s: [1.6, .55, 1], seg: 12}) }
-  if (o.nevando) nieve(K, {centro: [0, 0, 6], area: [36, 10, 20], n: 1800, tam: .04, vel: .6});
+  if (o.nevando) nieve(K, {centro: [0, 0, 6], area: [36, 10, 20], n: 1800, tam: .04, vel: .6, zMax: o.nieveZ});
   // autos y patrullero
   const P2 = [];
   if (o.autos !== false) { const autos = [['sedan', '#ffd6e0', 0], ['suv', '#d6f0ff', 3], ['hatchback_sports', '#fff1c4', 5], ['van', '#ffffff', 8], ['sedan', '#d8f5e0', 10], ['taxi', '#ffffff', 16]];

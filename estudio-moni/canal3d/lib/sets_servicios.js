@@ -74,7 +74,11 @@ export function sillaBarbero(K, o = {}) { const g = K.grupo(o.x ?? 0, 0, o.z ?? 
   K.cy(.32, .05, P.acero, 0, .025, 0, cr); K.cy(.07, .35, P.acero, 0, .2, 0, cr); K.rb(.6, .14, .55, c, 0, .45, 0, {...p, rad: .05, r: .35}); K.rb(.6, .7, .12, c, 0, .85, -.24, {...p, rad: .05, r: .35}); K.rb(.36, .18, .1, c, 0, 1.3, -.26, {...p, rad: .05});
   for (const s of [-1, 1]) { K.rb(.1, .08, .5, P.acero, s * .33, .66, 0, cr); K.rb(.04, .18, .04, P.acero, s * .33, .58, .15, cr) } K.rb(.4, .04, .2, P.acero, 0, .18, .35, cr); return g }
 export function espejo(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {ry: o.ry, parent: o.parent}), p = {parent: g}; const w = o.w ?? .9, h = o.h ?? 1.3;
-  K.rb(w + .12, h + .12, .05, o.marco ?? P.dorado, 0, 0, 0, {...p, m: .5, r: .35}); K.bx(w, h, .02, K.mat('#cfe3f0', {m: 1, r: .05}), 0, 0, .03, {...p, cast: false});
+  K.rb(w + .12, h + .12, .05, o.marco ?? P.dorado, 0, 0, 0, {...p, m: .5, r: .35});
+  // o.claro: vidrio celeste con reflejos pintados (sin metal: el metálico sale negro donde el entorno es oscuro)
+  if (o.claro) { K.bx(w, h, .02, '#cfe6f3', 0, 0, .03, {...p, cast: false}); K.panel(w - .02, h - .02, K.tex(1300, Math.round(1300 * h / w), (c, W, H) => { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#a9d6ee'); g.addColorStop(1, '#6fb1d6'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.fillStyle = 'rgba(255,255,255,.4)'; for (const [x, a] of [[.1, 60], [.17, 22], [.46, 80], [.55, 26], [.82, 54]]) { c.beginPath(); c.moveTo(x * W + H * .35, 0); c.lineTo(x * W + H * .35 + a, 0); c.lineTo(x * W + a, H); c.lineTo(x * W, H); c.fill() } }, 'espejo_claro_' + w + 'x' + h), 0, 0, .062, {parent: g, ei: .12}); return g }
+  K.bx(w, h, .02, K.mat('#cfe3f0', {m: 1, r: .05}), 0, 0, .03, {...p, cast: false});
   K.bx(w * .25, h * .9, .005, K.mat('#ffffff', {op: .25}), -w * .2, 0, .045, {...p, rz: .25, cast: false}); return g }
 // poste de barbero con espiral que gira (y = centro)
 export function posteBarbero(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {parent: o.parent}), p = {parent: g};
@@ -136,12 +140,14 @@ export function colchonetas(K, o = {}) { const g = K.grupo(o.x ?? 0, 0, o.z ?? 0
 // ================= GIMNASIO =================
 export async function setGimnasio(M, o = {}) {
   const K = kit(M);
-  const s = sala(K, {w: 13, d: 8, h: 4.2, piso: SUP.goma(K, null, {a: '#3a3e48'}), pisoTile: 1, paredTex: SUP.hormigon(K, null, {a: '#d9dde3'}), paredTile: 2,
+  // pared y piso con manchitas al azar: las de SUP.hormigon y SUP.goma caen en diagonal y se ven como rayitas punteadas
+  const liso = (k, a, n, op, junta) => K.tex(512, 512, (c, w) => { c.fillStyle = a; c.fillRect(0, 0, w, w); const r = rnd(7); for (let i = 0; i < n; i++) { c.fillStyle = `rgba(${i % 2 ? '0,0,0' : '255,255,255'},${r() * op})`; const l = 3 + r() * 5; c.fillRect(r() * w, r() * w, l, l) } c.fillStyle = junta; c.fillRect(0, 0, w, 4); c.fillRect(0, 0, 4, w) }, k, [1, 1]);
+  const s = sala(K, {w: 13, d: 8, h: 4.2, piso: liso('gim_piso', '#3a3e48', 260, .05, 'rgba(0,0,0,.25)'), pisoTile: 1, paredTex: liso('gim_pared', '#d9dde3', 500, .03, 'rgba(0,0,0,.1)'), paredTile: 2,
     zocalo: P.rojo, zocaloH: .9, guarda: P.manteca, rodapie: P.tinta, molduraColor: P.tinta, techo: true, techoColor: '#e7e9ee',
     ventanas: [{lado: 'izq', x: -.5, y: 1.4, w: 3.6, h: 1.8, marco: P.tinta}], puertas: [{lado: 'der', x: 2, w: 1.4, h: 2.6, color: P.tinta}]});
   const {en} = s;
   // pared de fondo: espejo largo, franja, letrero de pesa, pantalla, reloj
-  espejo(K, {parent: en('fondo', 1.2, 1.75), w: 6.5, h: 1.6, marco: P.tinta});
+  espejo(K, {parent: en('fondo', 1.2, 1.75), w: 6.5, h: 1.6, marco: P.tinta, claro: true});
   K.rb(13, .35, .05, P.manteca, 0, 3.3, -3.97); PR.letrero(K, {parent: en('fondo', -4.6, 2.8), icono: 'pesa', tam: 1.1, fondo: '#fff3d6', marco: P.rojo, brillo: 1});
   PR.relojPared(K, {parent: en('fondo', 5.3, 3.05), r: .28, marco: P.rojo, h: 7, m: 15});
   PR.pantallaPared(K, {parent: en('der', -1.6, 2.7), w: 1.5, h: .85, tex: T.grafico(K, {barras: [12, 15, 14, 18, 22, 25], barra: P.rojo, cifra: '+40%'})});

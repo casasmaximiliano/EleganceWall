@@ -2,6 +2,7 @@
 // Cada toma: async (M, p) => ({dur, camara(t)}); la cámara se mueve según t / p.dur. Determinista. Elenco y caras: ep03_comun.js.
 // Piezas que sirven a otros módulos: maquetaLocal (el local en miniatura), hojaTexto (papel con renglones y montos), oficinaBanco (oficina de la OFICIAL).
 import {setLaundromat, fachadaLaundromat, lavarropasFrontal, canasto, carroRopa, llaveroGigante, llaveInglesa, texCartel, cargarFuentes, LAV} from '../lib/sets_lavanderia.js';
+import {TOMAS as TOMAS_EP01} from './ep01_n1.js';
 import {luz} from '../lib/luces.js';
 import {sala} from '../lib/sala.js';
 import {SUP, icono} from '../lib/iconos.js';
@@ -10,7 +11,7 @@ import * as PR from '../lib/props.js';
 import {kit, P, rnd, TU, FRANK, DENISE, OFICIAL, CLIENTES, cara, enMano, extra, ySentado, tu, D, u01, ease, lerp} from './ep03_comun.js';
 
 // ---------------------------------------------------------------- utilidades
-const PI = Math.PI;
+const PI = Math.PI, COCINA_EP01 = TOMAS_EP01.n1_cocina_noche;
 const rebote = x => { if (x >= 1) return 1; const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375 };
 const E2 = u => u <= 0 ? 0 : 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2);
 const suave = u => .5 * u + .5 * ease(u);
@@ -61,6 +62,8 @@ const vaso = K => { const g = K.grupo(0, 0, 0); K.cy(.075, .19, '#ffffff', 0, .0
 const tarima = (K, x, z) => K.rb(.9, .3, .6, LAV.azulOsc, x, .15, z, {rad: .03});
 
 export const TOMAS = {
+  // la cocina de noche del EP01 (misma toma y cámara) con la cara dibujada y menos luz de la laptop; solo cambia en el EP03
+  async n1_cocina_noche(M, p) { const r = await COCINA_EP01(M, p); let yo; M.S.traverse(o => { if (o.isPointLight && o.color.getHexString() === 'a8d4ff') { o.intensity = .28; o.position.set(-.4, 1.05, .1) } if (o.name === 'head' && !yo) { for (yo = o; !yo.userData.ent;) yo = yo.parent } }); cara(M, yo, 'feliz'); return r },
   // ================================================================== 0 · COLD OPEN
   // negro → los tubos fluorescentes se encienden de a uno sobre treinta tambores quietos, órbita. p.v: 'ancho' | 'bajo' (al ras de los tambores)
   async e3a_tubos(M, p) { const h = await local(M, {noche: true, luces: [5, 6, 9, 10], girando: false}); const K = kit(M);
@@ -128,7 +131,7 @@ export const TOMAS = {
     if (v === 'laptop') return va(M, p, [-1.05, 1.32, .5], [-.95, 1.2, .28], [-.13, .88, 0], [-.11, .87, 0]);
     if (v === 'semi') return va(M, p, [-.9, 1.14, .2], [-.68, 1.0, .08], [-.12, .9, 0], [-.13, .855, 0]);
     const yo = await tu(M, {x: -.82, y: ySentado(.48), z: 0, ry: PI / 2, look: 'casa', tramos: [[0, 'sit']]}); cara(M, yo, p.expr ?? 'canchera');
-    if (v === 'lee') { const cab = yo.getObjectByName('head'); yo.userData.ent.upd = t => { cab.rotation.y += Math.sin(u01(t, .2, dur) * PI * 6) * .16 }; return va(M, p, [.55, 1.5, 1.55], [.25, 1.42, 1.3], [-.8, .86, 0], [-.8, .9, 0]) }
+    if (v === 'lee') { const cab = yo.getObjectByName('head'), y0 = cab.rotation.y; yo.userData.ent.upd = t => { cab.rotation.y = y0 + Math.sin(u01(t, .2, dur) * PI * 6) * .16 }; return va(M, p, [.55, 1.5, 1.55], [.25, 1.42, 1.3], [-.8, .86, 0], [-.8, .9, 0]) }
     return va(M, p, [.75, 1.55, 1.9], [.5, 1.45, 1.6], [-.75, .84, .0], [-.75, .87, 0]) },
   // mesa de estudio con lo que NO tenés. p.v: comida (manzanas y torta con una cruz) | camisa (camisa limpia doblada, gira y brilla)
   async e3a_nada(M, p) { const v = p.v ?? 'comida', K = mesaEst(M, {fondo: v === 'camisa' ? FONDOS.cielo : FONDOS.rosa});
@@ -185,10 +188,11 @@ export const TOMAS = {
   // ================================================================== 2 · LEVEL 1 · THE DEAL
   // FRANK en el local. p.v: cruzado (apoyado en un lavarropas, brazos cruzados) | habla (medio) | dos (le muestra el libro a TÚ) | hombros (se encoge de hombros)
   async e3a_frank(M, p) { const v = p.v ?? 'cruzado', dur = D(p), h = await local(M, {}); despeja(h, 'sillas', 'carro', 'canasto'); const K = kit(M);
-    if (v === 'dos') { const [f, yo] = await Promise.all([FRANK(M, {x: 1.75, y: 0, z: 1.6, ry: .75, tramos: [[0, 'holding-right']]}), TU(M, {x: 3.15, y: 0, z: 1.6, ry: -.7, tramos: [[0, 'idle'], [dur * .5, 'emote-yes']]})]); cara(M, yo, 'preocupada');
+    if (v === 'dos') { const [f, yo] = await Promise.all([FRANK(M, {x: 1.75, y: 0, z: 1.6, ry: .75, tramos: [[0, 'holding-right']]}), TU(M, {x: 3.15, y: 0, z: 1.6, ry: -.7, tramos: [[0, 'idle'], [dur * .5, 'emote-yes']]})]); cara(M, yo, 'preocupada'); cara(M, f, 'feliz');
       const o = K.grupo(0, 0, 0, {ry: .5, rx: .45}); K.rb(.44, .32, .03, P.verdeOsc, 0, 0, 0, {parent: o, rad: .01}); K.panel(.4, .28, hojaTexto(K, {titulo: 'BOOKS', color: P.verdeOsc, filas: [[null], [null]], w: .4, h: .28}), 0, 0, .02, {parent: o, ei: .2}); lleva(M, f, 'right', o, [.1, .1, .14]);
       return va(M, p, [3.2, 1.45, 6.8], [3.0, 1.35, 6.3], [2.75, .84, 1.6], [2.78, .86, 1.6]) }
     const f = await FRANK(M, {x: 2.4, y: 0, z: 1.05, ry: .1, tramos: v === 'habla' ? [[0, 'interact-right'], [dur * .35, 'emote-yes'], [dur * .65, 'interact-left']] : v === 'hombros' ? [[0, 'emote-no']] : [[0, 'idle']]});
+    cara(M, f, 'feliz');
     if (v === 'cruzado') { suma(f, t => { f.getObjectByName('arm-left').rotation.set(0, -2.0, -.3); f.getObjectByName('arm-right').rotation.set(0, 2.0, .3); f.rotation.z = .05 }); return va(M, p, [4.1, 1.45, 6.0], [3.3, 1.3, 4.9], [2.4, .8, 1.0], [2.4, .76, 1.05]) }
     if (v === 'hombros') { suma(f, t => { const u = ease(u01(t, .1, .5)); f.getObjectByName('arm-left').rotation.set(0, -.6 * u, .5 * u - .6 * (1 - u)); f.getObjectByName('arm-right').rotation.set(0, .6 * u, -.5 * u + .6 * (1 - u)) }); return va(M, p, [1.6, 1.15, 4.6], [1.9, 1.1, 4.2], [2.4, .8, 1.05]) }
     return va(M, p, [3.2, 1.25, 4.9], [2.9, 1.2, 4.3], [2.4, .75, 1.05]) },
@@ -224,7 +228,7 @@ export const TOMAS = {
     for (let i = 0; i < 4; i++) hoja(K, hojaTexto(K, {titulo: 'WATER', filas: [[null], [null], [null]], sello: 'PAID'}), {x: -2.7 + i * .3, y: .93 + i * .012, z: 3.92, ry: (i - 1.5) * .15, w: .3, h: .4}); PR.calculadora(K, {x: -1.35, y: .93, z: 3.9, ry: .1, cifra: '48,600'});
     return p.v === 'cerca' ? va(M, p, [-1.6, 1.7, 6.8], [-1.85, 1.6, 6.2], [-2.1, 1.08, 2.9]) : va(M, p, [.2, 1.9, 8.4], [-.9, 1.7, 7.4], [-2.1, 1.02, 3.0]) },
   // la oficina del banco: LA OFICIAL con la carpeta SBA. p.v: dos (TÚ y ella) | habla (primer plano) | carpeta (TÚ mira, la carpeta cruza el escritorio)
-  async e3a_banco(M, p) { const v = p.v ?? 'dos', dur = D(p), {K, f} = await oficinaBanco(M); const of = await OFICIAL(M, {x: 0, y: .28, z: -.95, ry: v === 'habla' ? .1 : 0, tramos: v === 'habla' ? [[0, 'interact-right'], [dur * .45, 'emote-yes'], [dur * .7, 'interact-left']] : [[0, 'emote-yes']]});
+  async e3a_banco(M, p) { const v = p.v ?? 'dos', dur = D(p), {K, f} = await oficinaBanco(M); const of = await OFICIAL(M, {x: 0, y: .28, z: -.95, ry: v === 'habla' ? .1 : 0, tramos: v === 'habla' ? [[0, 'interact-right'], [dur * .45, 'emote-yes'], [dur * .7, 'interact-left']] : [[0, 'emote-yes']]}); cara(M, of, 'feliz');
     if (v === 'habla') return va(M, p, [.9, 1.6, 2.7], [.6, 1.55, 2.2], [0, 1.05, -.95], [0, 1.08, -.95]);
     const yo = await TU(M, {x: .85, y: ySentado(.48), z: 1.25, ry: PI - .5, tramos: [[0, 'sit']]});
     if (v === 'carpeta') K.tick(t => { f.position.z = lerp(-.3, .12, ease(u01(t, .1, .9))) });
@@ -244,11 +248,11 @@ export const TOMAS = {
   // ================================================================== 3 · LEVEL 2 · OPENING MONTH
   // DENISE. p.v: cafe (6 a.m., ya adentro con un café) | habla (primer plano) | dobla (en la mesa de doblar) | carro (empuja un carro por el pasillo) | punos (choca el puño con TÚ)
   async e3a_denise(M, p) { const v = p.v ?? 'cafe', dur = D(p), man = v === 'cafe' || v === 'habla'; const h = await local(M, {hora: man ? 'manana' : 'dia', girando: man ? 6 : true}); despeja(h, 'sillas', 'carro', 'canasto'); const K = kit(M);
-    if (v === 'cafe') { const d = await DENISE(M, {x: 3.1, y: 0, z: 1.2, ry: .1, tramos: [[0, 'holding-right']]}); lleva(M, d, 'right', vaso(K)); return va(M, p, [5.0, 1.5, 6.2], [4.0, 1.35, 5.0], [3.0, .85, 1.1], [3.05, .8, 1.2]) }
-    if (v === 'habla') { const d = await DENISE(M, {x: 3.1, y: 0, z: 1.2, ry: .05, tramos: [[0, 'interact-right'], [dur * .5, 'emote-yes']]}); return va(M, p, [2.4, 1.2, 4.5], [2.7, 1.15, 4.1], [3.1, .76, 1.2]) }
-    if (v === 'dobla') { tarima(K, -2.1, 2.75); await DENISE(M, {x: -2.1, y: .3, z: 2.8, ry: 0, tramos: [[0, 'interact-right'], [dur * .5, 'interact-left']]}); return va(M, p, [-3.4, 1.8, 7.2], [-2.6, 1.65, 6.4], [-2.1, 1.06, 2.9]) }
-    if (v === 'carro') { const g = carroRopa(K, {x: .5, z: 2.0, ry: PI / 2, seed: 3, perchas: false}); const d = await DENISE(M, {x: -.3, y: 0, z: 2.0, ry: PI / 2, tramos: [[0, 'walk']]}); K.tick(t => { const x = .2 + t * .95; d.position.x = x; g.position.x = x + .72 }); suma(d, () => { d.getObjectByName('arm-left').rotation.set(0, -1.45, 0); d.getObjectByName('arm-right').rotation.set(0, 1.45, 0) }); return va(M, p, [3.6, 1.6, 6.6], [3.9, 1.5, 6.2], [1.1, .85, 2.0], [2.2, .8, 2.0]) }
-    const [yo, d] = await Promise.all([TU(M, {x: 2.6, y: 0, z: 2.9, ry: PI / 2 - .35, tramos: [[0, 'idle']]}), DENISE(M, {x: 4.1, y: 0, z: 2.9, ry: -PI / 2 + .35, tramos: [[0, 'idle']]})]); cara(M, yo, 'feliz');
+    if (v === 'cafe') { const d = await DENISE(M, {x: 3.1, y: 0, z: 1.2, ry: .1, tramos: [[0, 'holding-right']]}); cara(M, d, 'feliz'); lleva(M, d, 'right', vaso(K)); return va(M, p, [5.0, 1.5, 6.2], [4.0, 1.35, 5.0], [3.0, .85, 1.1], [3.05, .8, 1.2]) }
+    if (v === 'habla') { const d = await DENISE(M, {x: 3.1, y: 0, z: 1.2, ry: .05, tramos: [[0, 'interact-right'], [dur * .5, 'emote-yes']]}); cara(M, d, 'feliz'); return va(M, p, [2.4, 1.2, 4.5], [2.7, 1.15, 4.1], [3.1, .76, 1.2]) }
+    if (v === 'dobla') { tarima(K, -2.1, 2.75); cara(M, await DENISE(M, {x: -2.1, y: .3, z: 2.8, ry: 0, tramos: [[0, 'interact-right'], [dur * .5, 'interact-left']]}), 'feliz'); return va(M, p, [-3.4, 1.8, 7.2], [-2.6, 1.65, 6.4], [-2.1, 1.06, 2.9]) }
+    if (v === 'carro') { const g = carroRopa(K, {x: .5, z: 2.0, ry: PI / 2, seed: 3, perchas: false}); const d = await DENISE(M, {x: -.3, y: 0, z: 2.0, ry: PI / 2, tramos: [[0, 'walk']]}); cara(M, d, 'feliz'); K.tick(t => { const x = .2 + t * .95; d.position.x = x; g.position.x = x + .72 }); suma(d, () => { d.getObjectByName('arm-left').rotation.set(0, -1.45, 0); d.getObjectByName('arm-right').rotation.set(0, 1.45, 0) }); return va(M, p, [3.6, 1.6, 6.6], [3.9, 1.5, 6.2], [1.1, .85, 2.0], [2.2, .8, 2.0]) }
+    const [yo, d] = await Promise.all([TU(M, {x: 2.6, y: 0, z: 2.9, ry: PI / 2 - .35, tramos: [[0, 'idle']]}), DENISE(M, {x: 4.1, y: 0, z: 2.9, ry: -PI / 2 + .35, tramos: [[0, 'idle']]})]); cara(M, yo, 'feliz'); cara(M, d, 'feliz');
     const mov = (o, lado, s, x0) => { suma(o, t => { const u = ease(u01(t, .1, .45)); o.getObjectByName('arm-' + lado).rotation.set(0, (lado === 'left' ? -1.25 : 1.25) * u, (lado === 'left' ? -.6 : .6) * (1 - u)); o.position.x = x0 + s * .16 * ease(u01(t, .3, .55)) }) }; mov(yo, 'left', 1, 2.6); mov(d, 'right', -1, 4.1);
     const e = K.grupo(3.35, .72, 3.3); for (let i = 0; i < 8; i++) K.rb(.02, .12, .02, LAV.amarillo, Math.cos(i * PI / 4) * .2, Math.sin(i * PI / 4) * .2, 0, {parent: e, rz: i * PI / 4 - PI / 2, e: LAV.amarillo, ei: .8, rad: .008}); K.tick(t => { const u = u01(t, .55, .95); e.visible = u > 0 && u < 1; e.scale.setScalar(.4 + u) });
     return va(M, p, [3.0, 1.35, 7.4], [3.2, 1.25, 6.7], [3.35, .78, 2.9]) },
@@ -261,7 +265,7 @@ export const TOMAS = {
   // el primer sábado en cámara rápida: el reloj corre de 6 a 22, clientes que entran y salen, canastos en fila. p.v: 'ancho' | 'fila'
   async e3a_sabado(M, p) { const dur = D(p), h = await local(M, {reloj: [6, 0]}), K = kit(M); despeja(h, 'sillas', 'canasto'); K.tick(t => { const m = 360 + 960 * u01(t, 0, dur); h.reloj.poner(Math.floor(m / 60), m % 60) });
     const pos = [[-5.1, 2.8, 0, 'interact-right'], [-3.3, 1.15, PI, 'interact-left'], [-1.6, 1.15, PI, 'interact-right'], [.3, 1.2, 2.6, 'idle'], [2.0, 1.15, PI, 'interact-right'], [3.8, 1.3, -2.4, 'emote-yes'], [-2.1, 2.8, 0, 'interact-left'], [4.0, 2.5, .4, 'walk']];
-    const G = await Promise.all(pos.map(([x, z, ry, a], i) => extra(M, CLIENTES[[0, 2, 3][i % 3]], {x, y: 0, z, ry, tramos: [[0, a]]}))); G.forEach((o, i) => K.tick(t => { const c = Math.floor((t / dur) * 7 + i * .61); o.visible = (c * 7 + i * 3) % 5 !== 0 && !(p.v === 'fila' && i === 7); o.position.x = pos[i][0] + ((c * 13 + i) % 3 - 1) * .28 }));
+    const G = await Promise.all(pos.map(([x, z, ry, a], i) => extra(M, CLIENTES[[0, 2, 3][i % 3]], {x, y: 0, z, ry, tramos: [[0, a]]}))); G.forEach((o, i) => K.tick(t => { const c = Math.floor((Math.floor(t * 2.4 + 1e-4) + i) / 4); o.visible = (c * 7 + i * 3) % 5 !== 0 && !(p.v === 'fila' && i === 7); o.position.x = pos[i][0] + ((c * 13 + i) % 3 - 1) * .28 }));
     for (let i = 0; i < 6; i++) { const c = canasto(K, {x: -.3 + i * .72, z: 2.35, ry: (i % 3 - 1) * .12, color: [P.cielo, P.rosa, P.manteca, P.menta, P.lila, P.coral][i], seed: i + 2}); K.tick(t => { c.visible = t / dur > i * .12 - .05 }) }
     return p.v === 'fila' ? va(M, p, [5.6, 1.6, 5.2], [4.6, 1.5, 4.6], [.6, .6, 1.8], [.2, .6, 1.8], 34) : va(M, p, [3.4, 2.7, 11.0], [2.2, 2.5, 9.6], [.2, 1.25, -.5], [.4, 1.25, -.5], 34) },
   // los $6 de cada cliente en monedas de $1 sobre la tapa del lavarropas. p.v: entra (caen seis) | servicios (se van $1.29: agua, cloaca, gas y luz)
@@ -272,14 +276,14 @@ export const TOMAS = {
     const t0 = dur * (p.ev ?? .3); L.slice(4).reverse().forEach((g, i) => { const x = g.position.x; K.tick(t => { const u = ease(u01(t, t0 + i * .25, t0 + i * .25 + .9)); g.position.set(x + u * .1, .75 + u * .42, lerp(.2, -.12, u)); if (i === 0) g.scale.setScalar(Math.max(.001, 1 - u)); else { g.scale.setScalar(1 - .29 * u); g.position.set(x, .75, .2) } }) }); return va(M, p, [.6, 1.45, 2.6], [.4, 1.35, 2.25], [.25, 1.04, .1]) },
   // TÚ sentada mirando girar los tambores con un café. p.v: 'espalda' (por detrás) | 'frente' (su cara, encantada)
   async e3a_mirar(M, p) { const h = await local(M, {}); despeja(h, 'sillas', 'carro', 'canasto'); const K = kit(M); const fr = p.v === 'frente', x = fr ? 4.2 : 3.6, z = fr ? 3.0 : 3.3, ry = fr ? -1.35 : PI + .25; PR.silla(K, {x, z, ry, color: LAV.amarillo}); const yo = await TU(M, {x: x + Math.sin(ry) * .05, y: ySentado(.48), z: z + Math.cos(ry) * .05, ry, tramos: [[0, 'sit']]}); cara(M, yo, 'feliz'); lleva(M, yo, 'right', vaso(K), [0, .1, 0]);
-    const cab = yo.getObjectByName('head'); suma(yo, t => { cab.rotation.z += Math.sin(t * 3.2) * .07; cab.rotation.y += Math.sin(t * 1.6) * .08 });
+    const cab = yo.getObjectByName('head'), y0 = cab.rotation.y, z0 = cab.rotation.z; suma(yo, t => { cab.rotation.z = z0 + Math.sin(t * 3.2) * .07; cab.rotation.y = y0 + Math.sin(t * 1.6) * .08 });
     return fr ? va(M, p, [1.0, 1.25, 4.2], [1.4, 1.2, 4.0], [4.2, .85, 3.0]) : va(M, p, [5.0, 1.9, 7.2], [4.4, 1.7, 6.4], [2.6, .8, .8], [2.6, .8, .8], 34) },
   // una madre con tres chicos y cinco canastos ocupa seis lavarropas; DENISE le acerca un carro. p.v: 'ancho' | 'cerca' (la madre y los chicos) | 'seis' (paneo por las seis máquinas)
   async e3a_mama(M, p) { const dur = D(p), v = p.v ?? 'ancho', h = await local(M, {girando: v === 'seis' ? [25, 26, 27, 28, 29, 30] : [1, 4, 6, 10, 13, 25, 26, 27, 28, 29, 30]}), K = kit(M); if (v === 'seis') [25, 26, 27, 28, 29, 30].forEach((n, i) => { h.lavarropas[n].t0 = i * dur * .1 });
     const col = [P.cielo, P.rosa, P.manteca, P.menta, P.lila]; for (let i = 0; i < 5; i++) canasto(K, {x: 1.0 + i * .66, z: 2.55 - (i % 2) * .12, ry: (i % 3 - 1) * .2, color: col[i], seed: i + 3}); despeja(h, 'sillas', 'carro', 'canasto');
     if (v === 'seis') return va(M, p, [.6, 1.25, 3.0], [3.6, 1.2, 3.0], [.9, .7, .3], [3.9, .7, .3], 38);
-    await Promise.all([extra(M, CLIENTES[0], {x: 2.3, y: 0, z: 1.55, ry: .35, tramos: [[0, 'emote-yes'], [dur * .55, 'interact-right']]}), ...[[3, 1.35, 1.65, .2, 'jump'], [3, 3.15, 1.6, -.3, 'emote-no', {gorro: 'gorra', gorroColor: P.verde}], [0, 3.75, 1.75, -.5, 'jump']].map(([i, x, z, ry, a, look]) => extra(M, CLIENTES[i], {x, y: 0, z, ry, h: .92, look, tramos: [[0, a], [dur * .5, 'emote-yes']]}))]);
-    if (v === 'ancho') { const g = carroRopa(K, {x: 6, z: 2.2, ry: PI / 2, lleno: false, perchas: false}), d = await DENISE(M, {x: 7, y: 0, z: 2.0, ry: -PI / 2, tramos: [[0, 'walk'], [dur * .62, 'emote-yes']]}); K.tick(t => { const x = lerp(6.6, 5.4, u01(t, 0, dur * .6)); d.position.x = x; g.position.x = x - .7 }); return va(M, p, [3.8, 2.0, 9.4], [3.5, 1.8, 8.4], [3.3, .85, 1.4], [3.3, .82, 1.4]) }
+    const fam = await Promise.all([extra(M, CLIENTES[0], {x: 2.3, y: 0, z: 1.55, ry: .35, tramos: [[0, 'emote-yes'], [dur * .55, 'interact-right']]}), ...[[3, 1.35, 1.65, .2, 'jump'], [3, 3.15, 1.6, -.3, 'emote-no', {gorro: 'gorra', gorroColor: P.verde}], [0, 3.75, 1.75, -.5, 'jump']].map(([i, x, z, ry, a, look]) => extra(M, CLIENTES[i], {x, y: 0, z, ry, h: .92, look, tramos: [[0, a], [dur * .5, 'emote-yes']]}))]); fam.forEach(o => cara(M, o, 'feliz'));
+    if (v === 'ancho') { const g = carroRopa(K, {x: 6, z: 2.2, ry: PI / 2, lleno: false, perchas: false}), d = await DENISE(M, {x: 7, y: 0, z: 2.0, ry: -PI / 2, tramos: [[0, 'walk'], [dur * .62, 'emote-yes']]}); cara(M, d, 'feliz'); K.tick(t => { const x = lerp(6.6, 5.4, u01(t, 0, dur * .6)); d.position.x = x; g.position.x = x - .7 }); return va(M, p, [3.8, 2.0, 9.4], [3.5, 1.8, 8.4], [3.3, .85, 1.4], [3.3, .82, 1.4]) }
     return va(M, p, [3.0, 1.45, 6.0], [2.7, 1.35, 5.4], [2.5, .72, 1.5]) },
   // el cierre de marzo: TÚ sobre el mostrador con la bolsa de monedas, billetes y confeti
   async e3a_marzo(M, p) { await cargarFuentes(); const h = await local(M, {}), K = kit(M); tarima(K, -2.1, 2.75); const yo = await TU(M, {x: -2.1, y: .3, z: 2.8, ry: .05, tramos: [[0, 'emote-yes']]}); cara(M, yo, 'feliz'); const F = []; for (let i = 0; i < 4; i++) F.push(fajo(K, {x: -2.75 + i * .02, y: .93 + i * .06, z: 3.95, alto: .057, ry: (i % 3 - 1) * .1})); cae(K, F, .1, .25, .4, .5); for (let i = 0; i < 4; i++) PR.monedas(K, {x: -1.55 + i * .16, y: .93, z: 3.95 - (i % 2) * .1, n: 4 + i, r: .055});

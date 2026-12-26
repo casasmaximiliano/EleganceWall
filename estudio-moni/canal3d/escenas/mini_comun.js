@@ -35,6 +35,7 @@ export function caraDibujada(M, o, expr = 'feliz', {lagrimas3d = true} = {}) {
   // la piel = el candidato más saturado del colormap (los ojos/boca del modelo son grises)
   const img = hm.material.map?.image; if (img) { const cc = document.createElement('canvas'); cc.width = img.width; cc.height = img.height; const x2 = cc.getContext('2d'); x2.drawImage(img, 0, 0); let ms = -1;
     for (const k of Object.keys(cnt)) { const [a, b2] = k.split(',').map(Number); const d = x2.getImageData(Math.min(img.width - 1, a * img.width | 0), Math.min(img.height - 1, b2 * img.height | 0), 1, 1).data;
+      if (d[2] > d[1] + 20) continue;   // violeta (sombra de ojos de mini_female_f): no es piel
       const sat = Math.max(d[0], d[1], d[2]) - Math.min(d[0], d[1], d[2]); if (sat > ms) { ms = sat; best = [a, b2] } } }
   const pg = new THREE.PlaneGeometry(.284, .19); const u = pg.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, best[0], best[1]);
   const parche = new THREE.Mesh(pg, hm.material); parche.position.set(0, .112, .1635); head.add(parche);
