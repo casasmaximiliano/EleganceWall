@@ -2,10 +2,11 @@
 python3 episodios/uniones.py prueba_lugares CACHE hoja SALIDA.jpg [0 1 …]. Usa voces ya guardadas."""
 from eps_26_nuevo import A, CAM, CARA, G, L, MU, WALK, _cast
 from juegos import JUEGO
+from vivos import OBJ
 
 _V = [L("PIPO", "¡Toto, cuidado con el farol!"), L("ZUMBI", "¡Zzzí! ¡Faltan dos, faltan dos!"), L("ABU", "¿Y cuándo fueron valientes en casa?"),
       L("TOTO", "¡Uy! ¡Qué lindo! ¡Ruedo de alegría!"), L("PIPO", "¡El farol brilla otra vez!")]
-UNIONES = [(t, ["🌳"], "TOTO PIPO LULA:happy ZUMBI ABU", _V) for t in ("meadow",) * 5]
+UNIONES = [(t, ["🌳"], "TOTO PIPO LULA:happy ZUMBI ABU", _V) for t in ("meadow",) * 6]
 
 
 def T(tema, vs, pos, *mas):
@@ -23,4 +24,8 @@ STAGE = [
       A("ABU", "sentarse", 1, hasta=2), CARA("TOTO", "verguenza", 0, hasta=3)),
     T("playa", ["general", "izq", "castillo", "orilla", "helados"], [("PIPO", (0.2, 0.6)), ("TOTO", (-2.4, 1.4)), ("LULA", (2.0, 2.0)), ("ZUMBI", (-1.0, 3.0)), ("ABU", (-4.6, 0.6))],
       WALK("PIPO", "orilla", 2), A("TOTO", "saltitos", 1)),
+    # empujar: Bombolín lleva el regalo grande por el piso y Toto espía detrás de la mesita
+    T("room", ["general"] * 5, [("PIPO", (-3.4, -1.6)), ("TOTO", (2.6, 1.2)), ("LULA", (4.4, 1.6)), ("ZUMBI", (-0.6, 2.6)), ("ABU", (4.8, -1.2))],
+      OBJ("regalo", "gift", en=(-1.6, -1.6), alto=1.1, pasa=[("empuja", "PIPO", 1, dict(hacia=(1.6, -1.6), dur=2.6))]),
+      A("TOTO", "asomarse", 3, hasta=4, lado=-1), *[CARA(w, "verguenza", 0, hasta=1) for w in ("TOTO", "PIPO", "ZUMBI", "ABU")]),
 ]

@@ -112,7 +112,7 @@
 ## Mejoras del 26/12 (los 7 puntos)
 
 - **Caras nuevas** (`3d/caras.py`): risa, miedo, enojo y vergüenza, sin cejas ni rasgos nuevos. **Poses** (`3d/poses.py`): Bombolín y Toto sentados (de frente), Abu sentada y dentro del caparazón (`capa_0..8`), Toto rodando (`rodar_00..23`). Abu «sentada» se dibuja con las patas dobladas.
-- **Verbos** (`vivos.py`, `poses` en `episode.py`): SENT (sentarse), CAPA (meterse en el caparazón y salir), RODAR (Toto camina rodando), `("empuja", QUIÉN, frase, dict(hacia=(x, y), dur=))` (falta probarlo). Ejemplo completo: `episodios/uniones_r27.py`.
+- **Verbos** (`vivos.py`, `poses` en `episode.py`): SENT (sentarse), CAPA (meterse en el caparazón y salir), RODAR (Toto camina rodando), `("empuja", QUIÉN, frase, dict(hacia=(x, y), dur=))` (probado el 26/12: el objeto queda pegado a las manos; quien empuja no se corre en pantalla). Ejemplo completo: `episodios/uniones_r27.py`.
 - **Cámara que acompaña:** `CAM(vista, frase, fija=True, abierto=True, sigue="TOTO", zoom=1.4, hasta=)`. Hasta 1,4 para Toto y 1,2 para Bombolín: con más, el del costado queda cortado.
 - **Plaza de juegos:** tema `plaza` (`3d/plaza.py`; vistas general, tobogan, columpio, subibaja, arenero). `JUEGO("tobogan"|"columpio_izq"|"columpio_der"|"subibaja_izq"|"subibaja_der", QUIÉN, frase, hasta=, para=, fuerza=)` en `episodios/juegos.py`: camina, sube, juega y baja solo. Lo que se mueve (hamacas y tabla) es `columpio31` y `tabla31` (`3d/objetos31.py`, girados con `3d/girar.py`). Prueba: `prueba_plaza.py`.
   - Tobogán: el viaje hasta la escalera tarda unos 4 s y no se ve entero desde adelante: cubrirlo con otro plano, y volver a la vista `tobogan` cuando asoma arriba. Con `para=` se queda dudando hasta esa frase.
@@ -122,5 +122,10 @@
 - **Miniatura con el escenario del capítulo:** `episodios/mini_escena.py MODULO CACHE SALIDA.jpg MINUTOS [segundo]` y después el logo arriba. Usa el mismo motor, la misma luz y las mismas bocas.
 - **Recopilación entrelazada:** `herramientas/unir_entrelazada.py`. Comprimir cada capítulo a HEVC con `-preset fast -crf 27` (dos pasadas a 1440p60 tardan 6 horas) y no volver a comprimir al unir.
 - **Correcciones del motor:** quien está fuera del cuadro ya no arrastra al grupo (`separar_cuerpos`); a quien juega no lo corren los postes (`postes`). El brillo de un objeto en el piso: `brillo=(r, g, b, fuerza)`.
-- **Tema nuevo con `armar_una_vez`:** hay que crear a mano `<tema>_h.png` en `BOMBOLIN_BG3D` (la vista general a 1920×1080); si falta, el motor usa el prado viejo sin avisar.
+- **Tema nuevo con `armar_una_vez`:** `<tema>_h.png` ahora lo crea solo `3d/vistas.py`; si falta, el motor usa el prado viejo sin avisar.
 - **Un personaje no arranca pegado a otro:** en el primer cuadro las correcciones los corren y tapan cosas. Mirar siempre el cuadro 0 de cada escena.
+- **Piezas de escenario:** `3d/piezas.py` (torno, tubo curvo, tela, puerta, piso de madera, farolito, arbusto, hongo, flores, lomas, `anochecer()`, `relleno()`). Mirar ahí antes de modelar algo de nuevo.
+- **Vida de afuera:** `episodios/vida.py` (mariposas, humo, luciérnagas, hojas, brillos del mar), `viento.py` (`PLANTAS` y `AGUA`) y, adentro, `hogar.py` (`CASAS`). Un tema nuevo se agrega ahí con sus coordenadas; no cuesta renders.
+- **Codo de Bombolín:** `episodios/codos.py`, solo, según el ángulo del brazo (máximo 36°). Se apaga con `BOMBOLIN_CODOS=0`.
+- **Vergüenza:** ojos abiertos que esquivan la mirada y cuerpo encogido. Con los párpados a media asta parecían pícaros: no usarlo.
+- **Prueba de los escenarios nuevos:** `episodios/prueba_lugares.py` (baño, jardín, bosque, casa de Abu, playa y empujar), con voces ya guardadas.

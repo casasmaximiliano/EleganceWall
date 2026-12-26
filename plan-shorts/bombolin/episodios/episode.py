@@ -1492,7 +1492,7 @@ class Painter:
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
                            walked=walked,
-                           fijo=key in MW.FIJOS or esc._elev_base(it, tt) > 0.05)
+                           fijo=key in MW.FIJOS or esc._elev_base(it, tt) > 0.05 or esc.empujando(it, tt))
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
         esc.limitar(out, px0, V, tt)  # las correcciones en pantalla no lo meten en una pared ni en un mueble
@@ -1833,6 +1833,9 @@ class Painter:
             if emo_ == "risa":
                 sq *= 1 + 0.025 * math.sin(tt * 2 * math.pi * 3.4 + i)
                 tilt += 2.0 * math.sin(tt * 2 * math.pi * 1.7 + i)
+            if emo_ == "verguenza":  # se encoge y se hamaca despacito de un pie al otro
+                sq *= 0.955
+                tilt += 4.0 * math.sin(tt * 2 * math.pi * 0.45 + i)
             if acc:
                 q_ = acc["quieto"]
                 if q_:  # duerme, bosteza, se cae...: sin los saltitos ni el balanceo de hablar
@@ -1931,8 +1934,8 @@ class Painter:
                         gx, gy = gx + (acc["mirada"][0] - gx) * w_, gy + (acc["mirada"][1] - gy) * w_
                     if acc["ojos"]:
                         head *= 0.6
-                if emo_ == "verguenza":  # mira al piso y encoge los brazos
-                    gx, gy, head = gx * 0.3, 0.9, head * 0.3 + 5
+                if emo_ == "verguenza":  # esquiva la mirada (a un costado y abajo), encoge los brazos (con los párpados bajos parecía pícaro)
+                    gx, gy, head = 0.95 * math.tanh(4 * math.sin(tt * 1.5 + i)), 0.45, head * 0.3 + 5
                     ra, rb = max(ra, 24), max(rb, 24)
                 if O is not None:
                     O.ojo = ojo_
@@ -1941,7 +1944,8 @@ class Painter:
                     # hacia adelante; a la izquierda se espeja
                     s2, o_anc, o_sombra, kk, sube, ww = self._dibujo_orient(
                         O, mouth, bl, self._mood_de(c, sg), ciclo, dist, (pl[c]["alto"] if mc else bh * sc_), hh,
-                        der, tt, i, quieto=(ra, rb, head, abs(gx) * 0.6 + 0.1, gy) if quieto else None)
+                        der, tt, i, quieto=(ra, rb, head, abs(gx) * 0.6 + 0.1, gy) if quieto else None,
+                        empuja=(ra, rb) if acc and acc.get("empuja") else None)
                     self._flip[c] = der  # la cabeza de Abu (corrida en x) queda del lado hacia el que mira
                     if sube is not None:  # las piernas dan el paso: el rebote es el del ciclo y se inclina hacia adelante
                         bounce = sube
@@ -2642,7 +2646,7 @@ class Painter:
                 return orients[o]
         return None
 
-    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i, contorno=False, quieto=None):
+    def _dibujo_orient(self, O, mouth, bl, mood, ciclo, dist, alto, hh, der, tt, i, contorno=False, quieto=None, empuja=None):
         """Arma el personaje de costado: (imagen, ancla de los pies, (sombra, ancla), escala, rebote en px o None si
         no tiene piernas, ancho del cuerpo)."""
         if quieto is not None:  # parado mirando hacia un lado: gestos de siempre (brazos, cabeza, mirada) sin caminar
@@ -2658,7 +2662,7 @@ class Painter:
         info = O.cfg.get("ciclos_info", {}).get(ciclo, {})
         amp_b = info.get("brazos_grados_sugerido", 35 if ciclo == "correr" else 18)
         comp = O.compose_o(mouth, bl, mood, ciclo, kf, head=1.5 * math.sin(tt * 3.0 + i),
-                           brazos=amp_b * math.sin(2 * math.pi * fase), wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1,
+                           brazos=empuja or amp_b * math.sin(2 * math.pi * fase), wings=22 * math.sin(tt * 42), gx=0.7, gy=-0.1,
                            cola=6 * math.sin(2 * math.pi * fase))
         con = O.tiene_piernas(ciclo)
         return self._orient_final(O, comp, hh, der, O.sombra(ciclo, kf) if con else None,

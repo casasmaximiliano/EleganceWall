@@ -433,6 +433,7 @@ def pose(estados, ctx):
             fza = 0.75 + 0.25 * math.sin(2 * math.pi * 1.4 * t)
             m["rot"] += -11.0 * side * k * fza
             brazos(78.0, 78.0, k)
+            m["empuja"] = k > 0.02  # las manos van adelante, sobre el objeto, también mientras camina
             m["quieto"] = max(m["quieto"], 0.7 * k)
         elif q == "trepar":
             m["lado3d"] = ("espalda", 1)

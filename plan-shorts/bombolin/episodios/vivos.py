@@ -102,9 +102,12 @@ def _junto(destino, desde, ancho, delante=0.1):
     return (destino[0] + lado * ancho, destino[1] - delante), True
 
 
-def _atras(alto, op):
+ALCANCE = dict(PIPO=0.36, TOTO=0.70, LULA=0.72, ZUMBI=0.42, ABU=0.80)  # del centro del cuerpo a lo que toca el objeto (manos, panza o nariz)
+
+
+def _atras(alto, op, quien=None):
     """A qué distancia del centro del objeto se para quien lo empuja (las manos justo en el borde)."""
-    return op.get("atras", 0.5 + 0.5 * alto * op.get("ancho", 1.0))
+    return op.get("atras", ALCANCE.get(quien, 0.5) + 0.43 * alto * op.get("ancho", 1.0))
 
 
 def expandir(stage):
@@ -194,9 +197,9 @@ def expandir(stage):
             hacia = op["hacia"]
             ux, uy = hacia[0] - lugar[0], hacia[1] - lugar[1]
             d = math.hypot(ux, uy) or 1.0
-            dx, dy = ux / d * _atras(alto, op), uy / d * _atras(alto, op)
-            out.append(dict(mode="walk", who=arg, to=(lugar[0] - dx, lugar[1] - dy), frm=fr, _vivo=it["id"], _e=e, dentro=True))
-            out.append(dict(mode="walk", who=arg, to=(hacia[0] - dx, hacia[1] - dy), frm=fr, _vivo=it["id"], _e2=e, dentro=True,
+            dx, dy = ux / d * _atras(alto, op, arg), uy / d * _atras(alto, op, arg)
+            out.append(dict(mode="walk", who=arg, to=(lugar[0] - dx, lugar[1] - dy), frm=fr, _vivo=it["id"], _e=e, dentro=True, _empuja=True))
+            out.append(dict(mode="walk", who=arg, to=(hacia[0] - dx, hacia[1] - dy), frm=fr, _vivo=it["id"], _e2=e, dentro=True, _empuja=True,
                             dur=op.get("dur") or max(1.2, d / 0.9)))
             out.append(dict(mode="accion", who=arg, que="empujar", frm=fr, hasta=fr, lado=1 if ux >= 0 else -1, _vivo=(it["id"], e)))
             donde[arg] = (hacia[0] - dx, hacia[1] - dy)

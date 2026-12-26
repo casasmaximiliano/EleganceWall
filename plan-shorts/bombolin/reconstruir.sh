@@ -12,8 +12,6 @@ for p in $P; do case $p in
   moviles) (cd 3d; r girar.py $BOMBOLIN_OBJ3D columpio31,tabla31 16) ;;
   objetos) for f in 3d/objetos.py 3d/objetos[0-9]*.py 3d/contenedores.py; do r $f $BOMBOLIN_OBJ3D; done; r 3d/rodar.py $BOMBOLIN_OBJ3D ball ;;
   fondos) r 3d/escenarios.py $BOMBOLIN_BG3D ;;
-  vistas) r 3d/vistas.py $BOMBOLIN_VISTAS ${VISTAS_TEMAS:-}
-    # el fondo plano de la plaza (sin él, el motor usa el prado viejo)
-    python3 -c "from PIL import Image; import os; v=os.environ; Image.open(v['BOMBOLIN_VISTAS']+'/plaza_general.png').convert('RGB').resize((1920,1080)).save(v['BOMBOLIN_BG3D']+'/plaza_h.png')" ;;
+  vistas) r 3d/vistas.py $BOMBOLIN_VISTAS ${VISTAS_TEMAS:-} ;;
   carrera) r 3d/carrera.py $BOMBOLIN_BG3D ;;
 esac; done; echo "== $(date +%H:%M) LISTO"

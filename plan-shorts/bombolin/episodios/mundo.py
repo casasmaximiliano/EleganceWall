@@ -286,6 +286,14 @@ class Vista:
         self.tira = self.Wv / self.Hv > 2.5  # tira ancha (pista «seguimiento», 10240 px): la ventana se mueve
         self.relieve = cfg.get("relieve") or []
 
+    def empujando(self, who, tt):
+        """¿Está empujando un objeto (o recién lo dejó)? Entonces no se lo corre en pantalla: las manos se despegarían."""
+        ult = None
+        for sg in (self.tracks.get(who) or {}).get("segs", []):
+            if tt >= sg["t0"]:
+                ult = sg
+        return bool(ult and (ult.get("wk") or {}).get("_empuja"))
+
     def terreno(self, x, y):
         """Altura del piso en (x, y) por el relieve del JSON (lomas en campana); 0 si es plano."""
         z = 0.0
@@ -985,6 +993,14 @@ class Escena:
             if sg.get("juego") and sg["t0"] <= tt < sg["t1"]:
                 return (*self.plaza.pose(sg["juego"], tt), sg["juego"]["nombre"])
         return None
+
+    def empujando(self, who, tt):
+        """¿Está empujando un objeto (o recién lo dejó)? Entonces no se lo corre en pantalla: las manos se despegarían."""
+        ult = None
+        for sg in (self.tracks.get(who) or {}).get("segs", []):
+            if tt >= sg["t0"]:
+                ult = sg
+        return bool(ult and (ult.get("wk") or {}).get("_empuja"))
 
     def terreno(self, x, y):
         """Altura del piso por el relieve del JSON (la loma de la nieve); 0 si el escenario es plano."""
