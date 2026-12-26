@@ -1113,6 +1113,7 @@ TEMAS["bosque"], TEMAS["casaabu"], TEMAS["playa"] = _bosque.TEMA, _casa_abu.TEMA
 TEMAS["bath"], TEMAS["meadow"] = _banio.TEMA, _jardin.TEMA  # 26/12: baño y jardín nuevos
 # la noche es el mismo prado, más oscuro y con luna
 TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (TEMAS["meadow"]["build"](), _banio.Z.anochecer()), sun="night")  # el jardín nuevo, de noche
+TEMAS["noche_playa"], TEMAS["noche_plaza"] = _playa.TEMA_NOCHE, _plaza.TEMA_NOCHE  # especial de Año Nuevo (31/12)
 TEMAS["noche_bosque"] = _bosque.TEMA_NOCHE  # el bosque de noche, con luna y faroles (día 29)
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).
 # Se llama «cuarto_noche» y no «room_noche»: mundo.temas_disponibles("room") toma todo archivo que empiece con

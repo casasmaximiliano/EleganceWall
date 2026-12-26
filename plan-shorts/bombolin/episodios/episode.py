@@ -355,7 +355,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.82, "Nino": 0.78, "Nino llora": 0.78, "Nino dormido": 0.78, "Lolo": 0.62, "Lolo dormido": 0.62, "Lolo escondido": 0.5, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.82, "Nino": 0.78, "Nino llora": 0.78, "Nino dormido": 0.78, "Añito": 0.72, "Añito dormido": 0.72, "Añito orejeras": 0.72, "Lolo": 0.62, "Lolo dormido": 0.62, "Lolo escondido": 0.5, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -411,7 +411,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
-       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
+       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -927,6 +927,7 @@ class Painter:
         # mundo 3D: escenas con dict(mode="mundo") cuyo tema tiene vistas renderizadas (si no, como siempre)
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
         self.vivos, self._vivo_peg, self._zd_prev = {}, {}, {}
+        self._cielo, self._pirotecnia = None, any(it.get("mode") == "fuegos" for sg in self.segs for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))
         self.zd, self.foot, self._flip = {}, {}, {}
         self.manos = {}
         self._tema_now = ""
@@ -1453,7 +1454,7 @@ class Painter:
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(theme, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
-            if theme in ("night", "xmas", "valle_noche", "noche_bosque"):
+            if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza"):
                 rng = np.random.default_rng(7)
                 dd = ImageDraw.Draw(im)
                 for _ in range(int(W * H / 9000)):
@@ -2448,7 +2449,7 @@ class Painter:
         def P(x, y, z):
             u, v, d = V.project((x, y, V.piso + z), W, H, ox)
             return float(u), float(v), float(d), float(V.ppu(d, W, H)) if d > 0.3 else 0.0
-        if self.mcur["esc"].theme_juego != "plaza":  # en el bosque no hay hamacas ni tabla
+        if self.mcur["esc"].theme_juego not in ("plaza", "noche_plaza"):  # en el bosque no hay hamacas ni tabla
             return []
         for n, x in zip(("columpio_izq", "columpio_der"), JG.HAM_X):
             _, y, z = JG.ham_pt(x, esc.plaza.hamaca(n, t))
@@ -3958,6 +3959,12 @@ class Painter:
                 if STYLE2:
                     self.ambient(fr, theme, tt)
                     fr = vignette_fast(fr)
+                if self._pirotecnia:  # fuegos artificiales sobre el mar (pirotecnia.py, especial de Año Nuevo)
+                    if self._cielo is None:
+                        import pirotecnia
+                        self._cielo = pirotecnia.Cielo(self)
+                    fr = self._cielo.cielo(self, fr, theme, (x0, y0, x1, y1), tt)
+                    layer = self._cielo.alumbrar(layer)
                 if not rapido.ON:
                     fr = fr.convert("RGBA")
             else:

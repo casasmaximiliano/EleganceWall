@@ -36,7 +36,7 @@ FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 # franja de la boca (fracciones del alto desde arriba): para hablar se le tiene que ver la boca
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
 MOUTH_G = (0.30, 0.50)
-MOUTH.update({"Rosaura dormida": (0.6, 0.86), "Rosaura": (0.24, 0.42), "Rorro": (0.4, 0.6), "Nino": (0.38, 0.56), "Lolo": (0.38, 0.6)})
+MOUTH.update({"Rosaura dormida": (0.6, 0.86), "Rosaura": (0.24, 0.42), "Rorro": (0.4, 0.6), "Nino": (0.38, 0.56), "Lolo": (0.38, 0.6), "Añito": (0.52, 0.68), "Añito orejeras": (0.52, 0.68)})
 MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
 META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
 NOMBRE_PLANO = {0: "general", 1: "plano medio", 2: "primer plano", 3: "seguimiento"}
@@ -44,8 +44,8 @@ CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en 
 # invitados gigantes (Rosaura, día 28): nadie los empuja, y tienen su propia cara y su propio ancho
 FIJOS = {"Rosaura", "Rosaura dormida"}
 FACE.update({"Rosaura dormida": ((0.22, 0.86), 0.42, -0.72, (0.25, 0.5)), "Rosaura": ((0.0, 0.44), 0.26, -0.34, (0.02, 0.18)),
-             "Rorro": ((0.12, 0.62), 0.34, 0.0, (0.2, 0.4)), "Nino": ((0.05, 0.56), 0.36, -0.1, (0.24, 0.42)), "Lolo": ((0.0, 0.6), 0.34, 0.0, (0.02, 0.24))})
-ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44, "Rosaura dormida": 2.14, "Rosaura": 1.09, "Rorro": 0.6, "Nino": 0.9, "Nino dormido": 0.9, "Lolo": 0.72, "Lolo dormido": 0.72, "Lolo escondido": 0.85}  # ancho / alto del cuerpo entero
+             "Rorro": ((0.12, 0.62), 0.34, 0.0, (0.2, 0.4)), "Nino": ((0.05, 0.56), 0.36, -0.1, (0.24, 0.42)), "Lolo": ((0.0, 0.6), 0.34, 0.0, (0.02, 0.24)), "Añito": ((0.22, 0.78), 0.4, 0.0, (0.38, 0.52)), "Añito orejeras": ((0.22, 0.78), 0.4, 0.0, (0.38, 0.52))})
+ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44, "Rosaura dormida": 2.14, "Rosaura": 1.09, "Rorro": 0.6, "Nino": 0.9, "Nino dormido": 0.9, "Añito": 0.8, "Añito dormido": 0.8, "Añito orejeras": 0.86, "Lolo": 0.72, "Lolo dormido": 0.72, "Lolo escondido": 0.85}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
 ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)

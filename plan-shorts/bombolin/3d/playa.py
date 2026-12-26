@@ -244,3 +244,64 @@ TEMA = dict(
     lugares={"centro": (0, 1.0), "frente": (0, -2.4), "izquierda": (-4.5, 0.6), "derecha": (4.0, 0.4), "orilla": (0.6, 8.2), "agua": (0.6, 10.6), "sombrilla": (-3.6, 3.0), "toalla": (-3.4, 4.2),
              "castillo": (5.2, 1.3), "junto_castillo": (3.4, 2.4), "bote": (6.4, 6.0), "helados": (-8.6, 4.9), "pelota": (1.7, 4.2)},
 )
+
+
+# ------------------------------------------------------------------ la playa de noche, de fiesta (especial de Año Nuevo, 31/12)
+COLF = [(255, 96, 120), (255, 206, 84), (96, 220, 255), (150, 240, 130), (214, 140, 255)]
+FAROLES = [(-6.2, 3.4), (-10.4, 0.4), (9.6, 0.6), (10.6, 5.4), (-2.2, 9.0), (3.8, 9.2)]
+
+
+def _fiesta():
+    # guirnaldas de luces entre postes altos, atrás de todos
+    madera = mat("poste", (176, 120, 78), 0.7)
+    postes = [(-10.8, 8.2, 4.4), (-4.4, 9.3, 4.7), (4.4, 9.4, 4.7), (11.0, 8.4, 4.4)]
+    for (x, y, h) in postes:
+        cyl((x, y, h / 2), 0.09, h, madera, v=16)
+        sph((x, y, h + 0.08), (0.17,) * 3, mat("luzp", (255, 236, 170), 0.3, emis=1.5), seg=24)
+    k = 0
+    for (a, b) in zip(postes, postes[1:]):
+        n = 15
+        pts = [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n, a[2] + (b[2] - a[2]) * i / n - 1.15 * 4 * (i / n) * (1 - i / n)) for i in range(n + 1)]
+        for p, q in zip(pts, pts[1:]):
+            rod(p, q, 0.018, mat("cable", (60, 50, 80), 0.7), v=6)
+        for p in pts[1:-1]:
+            c = COLF[k % 5]
+            sph((p[0], p[1], p[2] - 0.12), (0.10, 0.10, 0.125), mat(f"guir{k % 5}", c, 0.3, emis=1.6), seg=18)
+            k += 1
+    for (x, y) in FAROLES:   # farolitos de papel clavados en la arena
+        cyl((x, y, 0.45), 0.045, 0.9, madera, v=12)
+        sph((x, y, 1.08), (0.24, 0.24, 0.28), mat("luzfarol", (255, 214, 130), 0.4, emis=1.3), seg=28)
+        for z in (0.82, 1.34):
+            cyl((x, y, z), 0.11, 0.05, mat("tapaf", (150, 80, 60), 0.6), v=18)
+    # la balsa con los cohetes, mar adentro: de ahí salen los fuegos artificiales
+    for i in range(7):
+        rod((-2.4 + 0.8 * i, 25.2, 0.16), (-2.4 + 0.8 * i, 27.6, 0.16), 0.36, madera, v=16)
+    for i in range(6):
+        x = -2.0 + 0.8 * i
+        cyl((x, 26.2, 1.0), 0.2, 1.15, mat(f"tubo{i % 3}", COLF[i % 5], 0.4), v=20)
+        cone((x, 26.2, 1.78), 0.27, 0.0, 0.42, mat("punta", (255, 250, 240), 0.4), v=20)
+
+
+def playa_noche():
+    Z.armando(lambda: (playa_build(), _fiesta()))()
+    Z.anochecer()
+    for o in list(bpy.data.objects):   # la luna, alta y a la derecha; las nubes de día se van
+        n = o.material_slots[0].material.name if o.type == "MESH" and o.material_slots and o.material_slots[0].material else ""
+        if n.startswith("moon"):
+            o.location = (25, 60, 24)
+    for (x, y) in FAROLES:
+        luz((x, y - 0.2, 1.5), 55)
+    for (x, y, z, e) in [(-7.6, 7.4, 3.3, 150), (0, 7.6, 3.4, 190), (7.7, 7.6, 3.3, 150), (0, -5.0, 5.0, 120)]:
+        luz((x, y, z), e, 0.6)
+
+
+def luz(p, e, r=0.35, c=(1.0, 0.72, 0.4)):
+    L = bpy.data.lights.new("farol", "POINT")
+    L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, c, r, False
+    o = bpy.data.objects.new("farol", L)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = p
+
+
+TEMA_NOCHE = dict(TEMA, build=playa_noche, sun="night", vistas=dict(
+    TEMA["vistas"], fiesta=dict(loc=(0, -10.5, 2.0), target=(0, 6, 3.6), lens=25)))   # más cielo: para los fuegos artificiales

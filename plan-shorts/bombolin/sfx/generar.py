@@ -13,7 +13,14 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 
-EFECTOS = {  # nombre: (descripción para la API, duración en s)
+EFECTOS = {
+    # especial de Año Nuevo: suaves, para niños de 2 a 6
+    "pum": ("Soft distant muffled firework pop, gentle low thump with light sparkle tail, cozy, not loud, not scary, no music", 1.8),
+    "silbido": ("Small cute firework rising whistle, soft gentle slide whistle going up, kids cartoon, no explosion, no music", 0.9),
+    "chispitas": ("Gentle firework crackle sparkles falling, soft twinkling crackling glitter, distant, not loud, no music", 1.8),
+    "tictac": ("Small toy alarm clock ticking, cute light tick tock tick tock, close, clean, no music", 1.8),
+    "riing": ("Tiny cute wind-up alarm clock bell ringing briefly, bright and funny, kids cartoon, not loud, no music", 1.3),
+    "campanada": ("Big friendly grandfather clock chime, single warm deep bong, magical, clean, no music", 2.4),  # nombre: (descripción para la API, duración en s)
     "boing": ("Cartoon boing spring jump sound effect, bouncy and funny, for a kids animation, clean, no music", 0.8),
     "plop": ("Cartoon comic fall plop and soft thud, funny bonk for a preschool cartoon, clean, no music", 0.8),
     "whoosh": ("Soft gentle cartoon whoosh swish transition, airy, short, kids animation, no music", 0.7),

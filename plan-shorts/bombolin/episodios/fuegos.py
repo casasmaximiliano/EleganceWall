@@ -99,6 +99,7 @@ def pintar(fuegos, t, W, H, aspecto=None):
     for f in vivos:
         tau = t - f.t0
         cx, cy, R = f.x * W, f.y * H, f.r * H
+        yb = getattr(f, "y0", 0.98) * H   # desde qué altura sale (en los capítulos, la balsa sobre el mar)
         if tau < 0:  # la luz que sube, con su colita de chispas
             u = 1 + tau / f.sube
             for j in range(16):
@@ -107,7 +108,7 @@ def pintar(fuegos, t, W, H, aspecto=None):
                     break
                 e = 1 - (1 - q) ** 2.0
                 x = (f.x0 + (f.x - f.x0) * e) * W + math.sin(q * 26 + f.t0) * 2.2 * esc * (j / 4)
-                y = H * 0.98 + (cy - H * 0.98) * e
+                y = yb + (cy - yb) * e
                 b = (1 - j / 16) ** 1.4
                 cv2.circle(nuc, P(x, y), int((3.6 - 0.15 * j) * esc * (1 << SH)), [float(c * b) for c in (np.array([255, 226, 150]) if j else np.array([255, 250, 235]))], -1, cv2.LINE_AA, SH)
             continue

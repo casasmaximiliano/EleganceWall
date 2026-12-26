@@ -332,3 +332,22 @@ TEMA = dict(
              **{f"borde{k}": _borde(d) for k, d in enumerate(BORDES)}},
     lugares_z={f"borde{k}": round(J.tob_perfil(d) + 0.38, 3) for k, d in enumerate(BORDES)},
 )
+
+
+def plaza_noche():
+    """La plaza de noche con los faroles prendidos (especial de Año Nuevo)."""
+    import piezas as Z
+    plaza_build()
+    Z.anochecer()
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("moon"):
+            o.location, o.scale = (17, 60, 19), [v * 1.4 for v in o.scale]
+    for (x, y, z, e) in [(3.6, 9.4, 2.7, 170), (-9.8, -2.8, 2.7, 130), (10.4, -1.6, 2.7, 130), (-4.4, 2.4, 4.2, 130), (1.0, 2.6, 4.2, 120)]:
+        L = bpy.data.lights.new("farol", "POINT")
+        L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, (1.0, 0.72, 0.4), 0.4, False
+        o = bpy.data.objects.new("farol", L)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (x, y, z)
+
+
+TEMA_NOCHE = dict(TEMA, build=plaza_noche, sun="night")

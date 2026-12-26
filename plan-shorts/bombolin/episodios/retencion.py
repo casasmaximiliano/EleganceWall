@@ -49,7 +49,7 @@ MUSICA = {11: dict(base="cuna", accion="cuna_accion"), 12: dict(base="juego", ac
           27: dict(base="juego", accion="juego_accion"),
           28: dict(base="juego", accion="juego_accion"),
           29: dict(base="juego", accion="juego_accion"), 30: dict(base="juego", accion="juego_accion")}
-MODOS = ("sfx", "mision", "musica", "luz")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
+MODOS = ("sfx", "mision", "musica", "luz", "fuegos")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
 
 DB_LIBRE = -16.0   # música sin voz encima, respecto del nivel de la voz
 DB_DUCK = -24.0    # música mientras alguien habla
@@ -165,6 +165,9 @@ def plan_sfx(segs, events):
         if any(n2 == nom and abs(t - t2) < max(0.6, largo + 0.3) for t2, n2, _ in res[-6:]):
             continue
         res.append((t, nom, vol))
+    if any(it.get("mode") == "fuegos" for sg in segs for it in list(items(sg)) + list(sg.get("stage") or [])):
+        import pirotecnia
+        res = sorted(res + pirotecnia.sonidos(segs, events))
     return res
 
 
