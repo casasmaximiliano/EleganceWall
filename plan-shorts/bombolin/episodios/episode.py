@@ -31,6 +31,7 @@ import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, gua
 import unicodedata  # noqa: E402
 import escena3d as E3  # noqa: E402  (objetos renderizados dentro del escenario, con su luz y su sombra)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
+import bailes as BL  # noqa: E402
 import trabajos as TJ  # noqa: E402  (trabajos con las manos: amasar, recortar, pintar... y el objeto que cambia)
 from eps_1_5 import EPS_A  # noqa: E402
 from eps_6_9 import EPS_B  # noqa: E402
@@ -1783,6 +1784,13 @@ class Painter:
                     beat = tt * sg["dance"] / 60 + (0.5 if i % 2 else 0.0)
                     bounce = abs(math.sin(math.pi * beat)) * 0.035 * H
                     sq = 1 + 0.05 * math.cos(2 * math.pi * beat)
+                    bl_ = BL.paso(c, tt * sg["dance"] / 60)  # cada uno con su baile (bailes.py)
+                    if bl_:
+                        a_ = pl[c]["alto"] * pl[c]["ppu"] if mc else bh * sc_
+                        w_b = 1.0 - (min(1.0, pl[c]["walk"] * 3) if mc else 0.0)  # si camina, solo camina
+                        bounce, sq = bl_["dy"] * a_ * w_b, 1 + (bl_["sq"] - 1) * w_b
+                        if not (mc and pl[c].get("fijo")):
+                            px = px + bl_["dx"] * a_ * w_b
                 st_ = tt - sg.get("t0", 0)
                 # entrada: cada personaje llega saltando desde su lado
                 if st_ < 0.55 and not sg.get("closing") and not sg.get("sin_entrada"):
@@ -1815,6 +1823,8 @@ class Painter:
                 sq *= 1 + 0.012 * math.sin(tt * 2.4 + i * 1.7)
                 if sg.get("dance") and run <= 0.02:
                     tilt = 6.0 * math.sin(math.pi * (tt * sg["dance"] / 60) / 2 + i)
+                    if bl_:
+                        tilt = bl_["tilt"] * w_b
                 wk = pl[c]["walk"] if mc else 0.0
                 if wk > 0.02:  # camina por el mundo: pasitos con rebote, se bambolea y se inclina hacia donde va
                     ph_w = pl[c]["phase"]
@@ -1903,6 +1913,9 @@ class Painter:
                     ra = 35 * abs(math.sin(math.pi * beat))
                     rb = 35 * abs(math.sin(math.pi * beat + math.pi / 2))
                     head = 8 * math.sin(math.pi * beat / 2 + i)
+                    bl_ = BL.paso(c, beat)
+                    if bl_:
+                        ra, rb, head = bl_["ra"], bl_["rb"], bl_["head"]
                 ori, der, ciclo, dist = self._orient(c, sg, pl, run, tt, i, bh * sc_)
                 orients = getattr(rg, "orients", {})
                 gir = self._girando(c, tt) if acc else None
