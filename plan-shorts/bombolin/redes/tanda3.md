@@ -1,6 +1,8 @@
 # Tanda 3 de shorts y reels: planificados desde cero (28/12 al 3/1)
 
 Guiones en `episodios/eps_cortos.py`; armado: `redes/corto.py N VOCES CACHE tiempos|hoja|render`. Objetos: `3d/objetos34.py`. Canción nueva: `canciones/quieto`.
+
+**Ritmo (26/12, segundo análisis):** 2 por día. Faltan escribir otros siete para completar la semana.
 Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikTok, Instagram, Facebook y YouTube Shorts.
 
 | N.º | Día propuesto | Formato | Título (YouTube Shorts) | Dura |

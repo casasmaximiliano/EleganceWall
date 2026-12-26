@@ -75,3 +75,10 @@ Una orden cada 2 s, con su palabra gigante: ¡CAMINA! ¡SALTA! ¡GIRA! ¡QUIETO!
 
 ## 6. Cómo saber si funciona
 Instagram: que se vayan menos de 30 % antes de 3 s y que se mire más de la mitad. Facebook: más de 900. YouTube Shorts: más de 100 vistas a los 3 días. A los 7 días se repite el formato ganador con otro tema y se deja el peor.
+
+## 7. ¿Uno o dos por día? Segundo análisis (26/12, pedido del usuario): corrige lo anterior
+La primera recomendación (uno solo por día) miraba las vistas de CADA reel. Lo que hace crecer es el TOTAL del día. Se midió con `analisis/frecuencia.py`.
+- **52 canales infantiles comparados consigo mismos** (últimos 60 días): los días de 2 o más shorts, cada short rindió casi igual (0,97) que los días de 1. En 49 de 52 el total del día fue mayor. En los 32 canales chicos, lo mismo (0,97; 30 de 32).
+- **Lo nuestro, total por día (mediana):** Facebook 215 con 1 (3 días) y 1 321 con 3 o más (7 días); Instagram 453 con 1 (3 días) y 440 con 3 o más. Son pocos días y cambió el tema.
+- **Entre canales chicos distintos,** publicar más de 2 por día no va con más vistas por short (mediana 34, contra 1 885 en los de 1 por día). No prueba causa: son canales distintos.
+- **Decisión:** 2 por día, los DOS planificados desde cero. Se elimina el tercero (el baile de cámara quieta de las 20:30). Nunca bajar la calidad para llegar a dos.

@@ -50,7 +50,7 @@ Actualizado el 23/12/2026 con tus respuestas. Este documento reúne todas las re
 | Domingo | Recopilación entrelazada de la semana |
 
 3. Nunca dos videos con títulos parecidos el mismo día.
-4. Reels en TikTok, Instagram y Facebook: 2 por día (12:30 y 18:00 de lunes a viernes; 10:00 y 18:00 el fin de semana). Los de baile van a las 20:30.
+4. Reels en TikTok, Instagram, Facebook y YouTube Shorts: 2 por día (12:30 y 18:00 de lunes a viernes; 10:00 y 18:00 el fin de semana), los dos PLANIFICADOS desde cero (`episodios/eps_cortos.py`, `redes/corto.py`), no recortes de capítulos. Desde el 28/12 no hay un tercero de baile a las 20:30: los bailes son juegos con órdenes y ocupan uno de los dos lugares.
 5. Año Nuevo: un solo especial de 20 a 30 minutos, el 31/12, con fuegos artificiales modelados con mucho detalle. Del 2 al 5 de enero, Reyes Magos.
 
 ## 3. Guion del capítulo

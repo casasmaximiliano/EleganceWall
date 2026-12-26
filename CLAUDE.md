@@ -13,7 +13,7 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/bombolin/`,
 - Semana tipo (decidida el 22/12; REGLAS.md: desde el 28/12): lunes, martes, jueves y viernes capítulo; miércoles recopilación de canciones; sábado canción nueva en 3D; domingo recopilación **entrelazada** (como un solo capítulo, con escenas de unión).
 - **Capítulos individuales de 12 a 20 min**, historia y canción nuevas, nada repetido. Medir con `taller.py tiempos` antes de renderizar.
 - **Especial de Año Nuevo, 31/12,** de 20 a 30 min con fuegos artificiales. Del 2 al 5/1, Reyes.
-- **Un short 3D por semana** con una canción. **Reels: 2 por día** (12:30 y 18:00 lun–vie; 10:00 y 18:00 fin de semana; baile 20:30) en TikTok, Instagram y Facebook.
+- **Un short 3D por semana** con una canción. **Reels: 2 por día, planificados desde cero** (no recortes; 12:30 y 18:00 lun–vie; 10:00 y 18:00 fin de semana; desde el 28/12 sin el de baile de las 20:30) en TikTok, Instagram, Facebook y YouTube Shorts.
 
 ## Guion (resumen)
 Problema claro en 30 s y **resuelto recién al final**; algo nuevo cada 60–90 s; nunca más de 40 s solo de diálogo; frases de ≤10 palabras; nunca silencios esperando al niño; vocabulario latinoamericano neutro. Alternar comienzo con canción y con acción. Sin cartel ni «¡Hola!». **Todo lo que se dice se ve.**
