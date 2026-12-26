@@ -7,6 +7,7 @@ VIDA = {
     "night": dict(luciernagas=(-9, 9, 2.5, 12), humo=(3.17, 26.2, 9.0), luces=[(-2.0, 22.8, 2.65, 1.5), (3.25, 22.8, 2.65, 1.5)]),
     "plaza": dict(mariposas=[(-8.4, 9.6), (0.4, 9.8), (8.2, 8.8)]),
     "bosque": dict(mariposas=[(-7.0, 3.6), (6.6, 0.4)], hojas=(-9, 9, 1.0, 11), luces=[(3.32, 4.4, 1.6, 0.8), (5.02, 8.6, 1.6, 0.8), (9.82, 8.9, 1.6, 0.8), (-2.28, 5.82, 3.75, 0.7), (-7.0, 7.1, 3.6, 0.7)]),
+    "noche_bosque": dict(luciernagas=(-9, 6, 1.5, 12), luces=[(3.32, 4.4, 1.6, 1.5), (5.02, 8.6, 1.6, 1.5), (9.82, 8.9, 1.6, 1.5), (-2.28, 5.82, 3.75, 1.3), (-7.0, 7.1, 3.6, 1.3)]),
     "playa": dict(brillos=(-26, 26, 12, 46)),
 }
 
@@ -21,7 +22,7 @@ def vida(P, fr, theme, win, tt, emoji):
     W, H = P.W, P.H
     x0, y0, sx = win
     V, ox, D = P.mcur["V"], P.mcur["ox"], P.mcur["D"]
-    noche = theme == "night"
+    noche = theme in ("night", "noche_bosque")
 
     def punto(x, y, h, tol=0.4):
         u, v, z = V.project((x, y, h), W, H, ox)

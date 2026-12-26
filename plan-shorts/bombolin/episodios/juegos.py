@@ -25,7 +25,7 @@ HAM_T, HAM_A = 2.7, 30.0
 SUB_C, SUB_Z, SUB_L, SUB_A, SUB_T = (6.3, 3.0), 0.72, 1.75, 14.0, 2.4
 ARENERO = (-5.0, -0.2, 1.75)
 
-DESPLIEGUE = {"plaza", "bosque"}
+DESPLIEGUE = {"plaza", "bosque", "noche_bosque"}
 # --- casa del árbol (3d/bosque.py, CASA): escalera en ESC_X, plataforma a ARB_Z
 ESC_X, ESC_Y, ARB_Z, ARB_Y = -2.95, 4.85, 2.05, 6.65
 ARB_LUGAR = {"escalera": (-2.95, 6.75), "balcon": (-5.0, 6.55), "derecha": (-2.75, 7.6)}

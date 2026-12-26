@@ -3,6 +3,8 @@ puente, tronco hueco, hongos y faroles. Las medidas de la casa salen de CASA y l
 import math
 import random
 
+import bpy
+
 import escenarios as S
 import piezas as Z
 import valle as V
@@ -243,3 +245,22 @@ TEMA = dict(
              "detras_tronco": (-7.4, 3.2), "arroyo": (6.0, 2.4), "hongos": (-7.6, 3.6)},
     lugares_z={"casa_arbol": CASA["z"], "balcon": CASA["z"], "puente": 0.57},
 )
+
+
+def de_noche():
+    """El bosque de noche (día 29): luna entre los árboles y luz cálida de los farolitos sobre el pasto."""
+    bosque = Z.armando(bosque_build)
+    bosque()
+    Z.anochecer()
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("moon"):
+            o.location, o.scale = (19.5, 60, 17.5), [v * 1.5 for v in o.scale]
+    for (x, y, z, e, r) in [(3.32, 4.2, 1.7, 90, 0.3), (5.02, 8.4, 1.7, 90, 0.3), (9.82, 8.7, 1.7, 70, 0.3), (-2.28, 5.4, 3.6, 110, 0.3), (-7.0, 6.6, 3.4, 80, 0.3), (-4.6, 5.6, 2.9, 60, 0.4)]:
+        L = bpy.data.lights.new("farol", "POINT")
+        L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, (1.0, 0.70, 0.36), r, False
+        o = bpy.data.objects.new("farol", L)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (x, y, z)
+
+
+TEMA_NOCHE = dict(TEMA, build=de_noche, sun="night")

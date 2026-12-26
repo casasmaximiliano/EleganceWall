@@ -1,0 +1,166 @@
+{
+ "mecanica": "congelados: con «linterna, luz» se baila y con «clic, clac, oscuridad» todos quietos como estatuas; en las estrofas se adivina e imita el ruido de cada animal; el puente es pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "playful surf rock for kids",
+   "twangy guitar with spring reverb",
+   "bouncy drums with tom rolls",
+   "hand claps",
+   "cheerful organ",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "call and response",
+   "stop and freeze moments",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "126 bpm",
+   "major key",
+   "funny"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "horror",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "cumbia",
+   "merengue",
+   "cha-cha-chá",
+   "mariachi",
+   "reggae",
+   "funk",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy twangy surf riff",
+     "music stops completely after the last line, one beat of freeze"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Clic, clic, clic! ¡Linterna, luz!",
+     "¿Quién hace ruido? ¿Eres tú?",
+     "¡Clic, clic, clac! ¡Oscuridad!",
+     "¡Quietos todos en su lugar!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "frog and cricket sound effects",
+     "light groove"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Croa, croa!, en el charquito,",
+     "¡es un sapo chiquitito!",
+     "¡Cri, cri, cri!, suena un violín,",
+     "¡es un grillo en el jardín!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy twangy surf riff",
+     "music stops completely after the last line, one beat of freeze"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Clic, clic, clic! ¡Linterna, luz!",
+     "¿Quién hace ruido? ¿Eres tú?",
+     "¡Clic, clic, clac! ¡Oscuridad!",
+     "¡Quietos todos en su lugar!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "owl hoot",
+     "funny growl"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Uh, uh, uh!, allá en la rama,",
+     "¡es un búho sin pijama!",
+     "¡Grrr, grrr, grrr!, ¡qué gran león!",
+     "¡Es mi panza, qué glotón!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy twangy surf riff",
+     "music stops completely after the last line, one beat of freeze"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Clic, clic, clic! ¡Linterna, luz!",
+     "¿Quién hace ruido? ¿Eres tú?",
+     "¡Clic, clic, clac! ¡Oscuridad!",
+     "¡Quietos todos en su lugar!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "wind whoosh",
+     "knocking on wood"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Fiu, fiu, fiu!, silba el viento,",
+     "baila, baila muy contento.",
+     "¡Toc, toc, toc!, ¿quién tocará?",
+     "¡Un amigo llegará!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "question and answer",
+     "claps",
+     "playful"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Cómo canta el grillo? ¡Cri, cri, cri!",
+     "¿Y el búho? ¡Uh, uh, por aquí!",
+     "¿Y tu panza? ¡Grrr, grrr, grrr!",
+     "¿Y el ratón? ¡Shhh, shhh, shhh!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "biggest energy",
+     "big happy ending",
+     "catchy twangy surf riff"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Clic, clic, clic! ¡Linterna, luz!",
+     "¿Quién hace ruido? ¿Eres tú?",
+     "¡Clic, clic, clac! ¡Oscuridad!",
+     "¡Quietos todos en su lugar!"
+    ]
+   }
+  ]
+ }
+}

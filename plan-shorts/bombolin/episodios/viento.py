@@ -30,7 +30,7 @@ PLAYA = [(x, y, 3.4 * s, 4.4 * s, 0.16 * s) for x, y, s in [(-12.4, 8.4, 1.35), 
 AGUA = {"playa": lambda x, y, z: (y > 9.4 + 0.7 * np.sin(x * 0.22 + 0.6) + 0.35 * np.sin(x * 0.61) - 0.1) & (z < 0.2) & (y < 58),
         "meadow": lambda x, y, z: (((x + 6) / 3.5) ** 2 + ((y - 16) / 1.95) ** 2 < 1) & (z < 0.12)}
 AGUA["night"] = AGUA["meadow"]
-PLANTAS = {"meadow": JARDIN, "night": JARDIN, "plaza": PLAZA, "bosque": BOSQUE, "playa": PLAYA, "valle_dinos": VALLE, "valle_tarde": VALLE, "valle_noche": VALLE}
+PLANTAS = {"meadow": JARDIN, "night": JARDIN, "plaza": PLAZA, "bosque": BOSQUE, "noche_bosque": BOSQUE, "playa": PLAYA, "valle_dinos": VALLE, "valle_tarde": VALLE, "valle_noche": VALLE}
 NOMBRES = ("arbusto", "helecho", "planta", "flor", "palmera", "pino", "arbol", "árbol", "maceta", "junco")
 
 

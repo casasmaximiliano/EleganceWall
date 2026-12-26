@@ -120,6 +120,10 @@ CHAR["Rosaura"] = dict(pivot=(0, 0.1), front=-90, face=None, face_c=(0, 0), feet
 CHAR["Rorro"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
                      cara=_IGUAL, hombro=(0.24, -0.1, 0.62), brazo_aparte=True, drop_lejos={"perfil": {"cheek"}},
                      amp={"caminar": (0.1, 0.09, 18), "correr": (0.16, 0.17, 30)})
+# Nino (día 29): el mapache bebé, fundido como Rorro
+CHAR["Nino"] = dict(pivot=(0, 0), front=-90, face=None, face_c=(0, 0), feet={"foot"}, hip=None, mov={"arm": "arm"}, guest=True,
+                    cara=_IGUAL, hombro=(0.25, -0.04, 0.6), brazo_aparte=True, drop_lejos={"perfil": {"cheek"}},
+                    amp={"caminar": (0.1, 0.09, 18), "correr": (0.16, 0.17, 30)})
 DUTY = {"caminar": 0.5, "correr": 0.375}  # fracción del ciclo con el pie apoyado
 NK = 8
 XF = {}  # matrices del último armado: giro del cuerpo y de la cara

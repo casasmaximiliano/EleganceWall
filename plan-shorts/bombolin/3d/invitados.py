@@ -1967,6 +1967,8 @@ ANIMALS.update({
     "Rosaura rugido": lambda o: rosaura(o, "rugido"), "Rosaura acostada": lambda o: rosaura(o, "acostada"),
     "Rorro": rorro, "Rorro llora": lambda o: rorro(o, "cerrados", True), "Rorro dormido": lambda o: rorro(o, "cerrados"),
 })
+from mapache import nino  # noqa: E402  (día 29)
+ANIMALS.update({"Nino": nino, "Nino llora": lambda o: nino(o, "cerrados", True), "Nino dormido": lambda o: nino(o, "cerrados")})
 
 
 def main():
