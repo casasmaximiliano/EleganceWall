@@ -85,6 +85,8 @@ def centrar_ojos(cfg, name, orient=None):
 
 
 class Rig:
+    enojo = False  # con la cara de enojo, las pupilas se recortan con el párpado bajo (3d/caras.py)
+
     def __init__(self, folder, name, box, full=None):
         self.dir = os.path.join(folder, name)
         self.cfg = centrar_ojos(json.load(open(os.path.join(self.dir, "rig.json"))), name)
@@ -206,7 +208,7 @@ class Rig:
             mov = [tuple(max(-junto, min(junto, v_)) for v_ in mov[0])]
         for (ex, ey), (dx, dy) in zip(c["eyes"], mov):
             lay.alpha_composite(pup, (int(ex * WS + dx - pup.width / 2), int(ey * WS + dy - pup.height / 2)))
-        mask = self.img("eyes_mask.png")
+        mask = (self.img("eyes_mask_enojo.png") if self.enojo else None) or self.img("eyes_mask.png")  # con el párpado
         if mask is not None:
             a = ImageChops.multiply(lay.getchannel("A"), mask.getchannel("A"))
             lay.putalpha(a)
@@ -337,16 +339,43 @@ class Rig:
             out[side] = (x - self.crop[0], y - self.crop[1])
         return out
 
-    def compose(self, m, c, mood=None, head=0.0, arm_l=0.0, arm_r=0.0, wings=0.0, gx=0.0, gy=0.0, pie=None):
+    def toma(self, nombre):
+        """Pose entera ya renderizada (rodar_07, capa_3...; 3d/poses.py), recortada como compose(), o None."""
+        im = self.img(nombre + ".png") if os.path.exists(os.path.join(self.dir, nombre + ".png")) else None
+        return im.crop(self.crop) if im is not None else None
+
+    def _cuerpo_sentado(self, body_f, base, k):
+        """(cuerpo, pies delante, cuánto baja la cabeza en px) sentado, paso k de 1 a 4 (3d/poses.py)."""
+        ab = os.path.join(self.dir, f"body_sent_{k}.png")
+        if os.path.exists(ab):  # Abu dobla las patas y baja
+            return self.img(f"body_sent_{k}.png"), None, self.cfg.get("sentado", {}).get("baja", [0] * 4)[k - 1] * WS
+        if not os.path.exists(os.path.join(self.dir, "body_sinpies.png")):
+            return base, None, 0
+        sp = self.img("body_sinpies.png")
+        if "head" not in self.cfg.get("order", []):  # Toto es todo cara: de la boca para arriba, la cara de siempre
+            y0, y1 = int(0.60 * self.N), int(0.66 * self.N)
+            def mk():
+                import numpy as np
+                r = np.clip((np.arange(self.N) - y0) / (y1 - y0), 0, 1)[:, None, None]
+                a, b = np.asarray(base).astype(np.float32), np.asarray(sp).astype(np.float32)
+                return Image.fromarray((a * (1 - r) + b * r).astype(np.uint8), "RGBA")
+            cu = self._memo(("bodysent", body_f, self.ojo), mk)
+        else:
+            cu = sp
+        return cu, self.img(f"pies_sent_{k}.png"), 0
+
+    def compose(self, m, c, mood=None, head=0.0, arm_l=0.0, arm_r=0.0, wings=0.0, gx=0.0, gy=0.0, pie=None, sentado=0.0):
         cfg = self.cfg
+        self.enojo = mood == "enojo"
         q = lambda v: round(v * 4) / 4  # noqa: E731
         gx, gy = q(gx), q(gy)
         has_head = "head" in cfg.get("order", [])
         body_f = "body.png" if has_head else (f"body_{mood}_m{m}_c{c}.png" if mood and
                                               os.path.exists(os.path.join(self.dir, f"body_{mood}_m{m}_c{c}.png"))
                                               else f"body_m{m}_c{c}.png")
-        pie_lay = None
-        if pie and pie[1] > 0.02 and cfg.get("pies"):  # patada (3d/pies.py): el cuerpo sin ese pie y el pie movido
+        pie_lay, baja = None, 0
+        ks = min(4, int(round(sentado * 4)))
+        if pie and not ks and pie[1] > 0.02 and cfg.get("pies"):  # patada (3d/pies.py): el cuerpo sin ese pie y el pie movido
             s_ = "R" if pie[0] > 0 else "L"
             sin = f"body_sinpie_{s_}.png" if has_head else f"body_sinpie_{s_}_m{min(m, 1)}_c0.png"
             if os.path.exists(os.path.join(self.dir, sin)) and s_ in cfg["pies"]:
@@ -379,6 +408,8 @@ class Rig:
                     lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
                 else:
                     lay = self.img(body_f)
+                if ks:
+                    lay, pie_lay, baja = self._cuerpo_sentado(body_f + f"{gx}{gy}", lay, ks)
             elif name == "head":
                 hf = f"head_m{m}_c{c}.png"
                 if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
@@ -400,7 +431,7 @@ class Rig:
             else:
                 lay = self.img(name + ".png")
             if lay is not None:
-                out.alpha_composite(lay)
+                out.alpha_composite(lay, (0, int(baja)) if name == "head" else (0, 0))
             if name == "body" and pie_lay is not None:
                 out.alpha_composite(pie_lay)
         return out.crop(self.crop)

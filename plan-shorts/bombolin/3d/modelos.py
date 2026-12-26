@@ -169,12 +169,73 @@ def eye(x, y, z, r, iris, closed, skin, lashes=False, look=(0, -1, 0)):
     parts.append(sphere((x + r * 0.07, y - r * 0.84, z - r * 0.05), (r * 0.34, r * 0.2, r * 0.36), mat("pupil", (20, 15, 25), 0.2), name="pupil"))
     parts.append(sphere((x - r * 0.2, y - r * 0.98, z + r * 0.28), (r * 0.18, r * 0.08, r * 0.18), mat("glint", (255, 255, 255), 0.1, emis=2.0), name="glint"))
     parts.append(sphere((x + r * 0.3, y - r * 0.96, z - r * 0.32), (r * 0.08, r * 0.05, r * 0.08), mat("glint", (255, 255, 255), 0.1, emis=2.0), name="glint2"))
+    if EMO == "enojo":  # párpado de arriba a medio bajar (26/12): inclinado hacia la nariz si está enojado
+        a = math.radians(24) * (1 if x < FACE_CX else -1)
+        h = r * 0.34
+        lid = sphere((x, y - r * 0.02, z), (r * 1.09, r * 1.09, r * 1.13), skin, name="lid")
+        corte = (0, 0, z + h)
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.bisect(plane_co=(x, y, corte[2]), plane_no=(math.sin(a), 0, math.cos(a)), clear_inner=True, use_fill=True)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        parts.append(lid)
     if lashes:
         for k in (-1, 0, 1):
             c = cyl((x + k * r * 0.45, y - r * 0.3, z + r * 1.1), r * 0.05, r * 0.45, mat("ink", (40, 35, 55), 0.6),
                     rot=(0, math.radians(-k * 25), 0), name="lash")
             parts.append(c)
     return parts
+
+
+def _trazo(pts, r, m, name):
+    """Línea redondeada que pasa por pts (la misma tinta y grosor que la sonrisa de siempre)."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.use_fill_caps = "3D", r, 6, True
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(pts) - 1)
+    for q, co in zip(sp.points, pts):
+        q.co = (*co, 1)
+    sp.use_endpoint_u, sp.order_u = True, 4
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(o)
+    cu.materials.append(m)
+    return o
+
+
+def boca_nueva(emo, x, y, z, w, open_, tooth, lip):
+    """Bocas del 26/12: risa (media luna grande), miedo (ondita), enojo (apretada) y verguenza (sonrisita de costado)."""
+    tinta, dentro = mat("ink", lip, 0.6), mat("mouth", (95, 20, 40), 0.7)
+    lengua = mat("tongue", (240, 100, 125), 0.5)
+    g = w * 0.075
+    if emo == "risa":
+        k = 1.0 if open_ else 0.72  # al reír la boca va y viene entre grande y mediana
+        m1 = sphere((x, y, z + w * 0.14), (w * 0.6, w * 0.2, w * 0.78 * k), dentro, name="mouth")
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.bisect(plane_co=m1.location, plane_no=(0, 0, -1), clear_inner=True, use_fill=True)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        sphere((x, y - w * 0.1, z + w * (0.14 - 0.55 * k)), (w * 0.32, w * 0.11, w * 0.16 * k), lengua, name="tongue")
+        if tooth:
+            sphere((x, y - w * 0.17, z + w * 0.05), (w * 0.12, w * 0.06, w * 0.12), mat("tooth", (255, 255, 255), 0.3), name="tooth")
+        return m1
+    if emo == "miedo":
+        if open_:  # abierta, ancha y bajita
+            m1 = sphere((x, y, z - w * 0.15), (w * 0.5, w * 0.2, w * 0.24), dentro, name="mouth")
+            sphere((x, y - w * 0.12, z - w * 0.29), (w * 0.26, w * 0.1, w * 0.08), lengua, name="tongue")
+            return m1
+        return _trazo([(x + w * u, y - w * 0.02, z - w * 0.12 + w * 0.13 * math.sin(u * 5 * math.pi))
+                       for u in [i / 24 - 0.5 for i in range(25)]], g, tinta, "smile")
+    if emo == "enojo":
+        if open_:
+            m1 = sphere((x, y, z - w * 0.22), (w * 0.46, w * 0.2, w * 0.2), dentro, name="mouth")
+            return m1
+        return _trazo([(x + w * u, y - w * 0.02, z - w * 0.1 - w * 0.55 * u * u) for u in (-.4, -.27, -.13, 0, .13, .27, .4)],
+                      g, tinta, "smile")
+    if open_:
+        return sphere((x + w * 0.08, y, z - w * 0.15), (w * 0.24, w * 0.18, w * 0.2), dentro, name="mouth")
+    return _trazo([(x + w * u, y - w * 0.02, z - w * 0.12 + w * (0.9 * (u - 0.02) ** 2 + 0.22 * u)) for u in (-.24, -.15, -.05, .05, .15, .24, .32)],
+                  g, tinta, "smile")
 
 
 def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
@@ -191,6 +252,8 @@ def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
                           name="mouth")
         return torus((x, y, z - w * 0.32), w * 0.36, w * 0.075, mat("ink", lip, 0.6), rot=(math.radians(90), 0, 0),
                      name="smile", arc=(0, 0, 1))
+    if EMO in ("risa", "miedo", "enojo", "verguenza"):
+        return boca_nueva(EMO, x, y, z, w, open_, tooth, lip)
     if open_:
         m1 = sphere((x, y, z - w * 0.2), (w * 0.62, w * 0.2, w * 0.38), mat("mouth", (95, 20, 40), 0.7), name="mouth")
         sphere((x, y - w * 0.12, z - w * 0.4), (w * 0.34, w * 0.12, w * 0.14), mat("tongue", (240, 100, 125), 0.5), name="tongue")

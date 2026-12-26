@@ -147,10 +147,16 @@ MISSING_3D = set()  # emojis que se dibujaron sin modelo 3D (la auditoría los l
 # emociones de la cara según lo que se dice (10/12; ver Composer.emo)
 EMO_TRISTE = ("triste", "lo siento", "qué pena", "me rindo", "nada me sale", "me pesa", "lloro", "llorar",
               "no lo encontré", "me siento raro", "extraño", "solito", "buaa")
-EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "¡qué miedo", "¡cuidado", "¡ay!", "¡oh!",
+EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "¡cuidado", "¡ay!", "¡oh!",
                 "¡aaa", "¡guau", "¡mira", "¡miren", "¡sorpresa", "¡achís", "¿eh?")
 
 
+# caras nuevas (26/12, 3d/caras.py): se piden con CARA(quién, "risa" | "miedo" | "enojo" | "verguenza") y salen solas
+# con estas palabras
+EMO_NUEVAS = ("risa", "miedo", "enojo", "verguenza")
+EMO_MIEDO = ("¡qué miedo", "tengo miedo", "me da miedo", "me asust")
+EMO_ENOJO = ("¡grrr", "estoy enojad", "me enojé", "¡es mío", "¡es mía", "¡no es justo", "¡basta")
+EMO_VERGUENZA = ("fue sin querer", "fui yo", "me da vergüenza", "perdón, ", "¡ups")
 EMO_SUENO = ("sueño", "bostez", "aaauh", "me duermo", "a dormir", "cansad", "zzz…")
 EMO_RISA = ("ja, ja", "ji, ji", "je, je", "jo, jo", "ji… ji", "jaja", "jiji")
 
@@ -159,6 +165,9 @@ def emo_texto(txt):
     t = (txt or "").lower()
     if any(k in t for k in EMO_TRISTE):
         return "triste"
+    for e, ks in (("miedo", EMO_MIEDO), ("enojo", EMO_ENOJO), ("verguenza", EMO_VERGUENZA)):
+        if any(k in t for k in ks):
+            return e
     if any(k in t for k in EMO_SORPRESA):
         return "sorpresa"
     return None
@@ -407,8 +416,17 @@ SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95
 
 
 def outline(im, px=7, col=(45, 35, 70)):
-    """Contorno oscuro suave alrededor del personaje: lo separa del fondo (estilo dibujo animado)."""
+    """Sin borde negro (26/12): los objetos e invitados llevan apenas una sombra fina de su propio color, por dentro, y la
+    luz del escenario (_luz), igual que los personajes. BOMBOLIN_CONTORNO=1 vuelve al contorno oscuro de antes."""
     from PIL import ImageFilter
+    if os.environ.get("BOMBOLIN_CONTORNO") != "1":
+        a = im.getchannel("A")
+        g = max(1.5, 0.012 * max(im.size))
+        den = np.asarray(a.filter(ImageFilter.GaussianBlur(g)), np.float32) / 255
+        k = 1 - 0.30 * np.clip(1 - den, 0, 0.6) / 0.6  # 30 % más oscuro justo en el borde
+        arr = np.asarray(im.convert("RGBA")).copy()
+        arr[..., :3] = (arr[..., :3] * k[..., None]).astype(np.uint8)
+        return Image.fromarray(arr, "RGBA")
     a = im.getchannel("A").point(lambda v: 255 if v > 90 else 0)
     big = a.filter(ImageFilter.MaxFilter(px * 2 + 1)).filter(ImageFilter.GaussianBlur(1.5))
     out = Image.new("RGBA", im.size, col + (0,))
@@ -873,7 +891,8 @@ class Painter:
         self.nf = nf
         self.bgs = {}
         rng = np.random.default_rng(ep["n"])
-        self.blink = {c: set(rng.integers(0, nf, max(1, nf // 70))) for c in BASE_H}
+        # parpadeos cada 2,2 a 5 s (26/12): sorteados sueltos caían a veces tres en un segundo
+        self.blink = {c: set((np.cumsum(rng.uniform(2.2, 5.0, int(nf / FPS / 3) + 2)) * FPS).astype(int)) for c in BASE_H}
         self.logo = Image.open(LOGO).convert("RGBA") if os.path.exists(LOGO) else None
         self.prev_last = None
         self.cur_ev = None
@@ -1738,6 +1757,9 @@ class Painter:
                 if acc["camara"]:
                     self._acc_cam = c
             ojo_ = 0.0
+            emo_ = self.emo(c) if STYLE2 and rg_ is not None else None
+            if emo_ == "risa":  # se ríe: ojitos cerrados, la boca va y viene y el cuerpo rebota
+                bl, mouth = 1, 1 if math.sin(tt * 2 * math.pi * 3.4 + i) > -0.2 else 0
             if MEJORAS and mc and rg_ is not None and fi >= FPS:
                 bl, ojo_ = self.gesto_ojos(c, bl, fi)
                 if c == "ABU":  # detrás de los lentes no se deforma nada
@@ -1805,6 +1827,9 @@ class Painter:
                     bounce += abs(math.sin(math.pi * ph)) * 0.035 * H * run * amp
                     tilt += -7.0 * run
                     sq *= 1 + 0.03 * math.cos(2 * math.pi * ph) * run
+            if emo_ == "risa":
+                sq *= 1 + 0.025 * math.sin(tt * 2 * math.pi * 3.4 + i)
+                tilt += 2.0 * math.sin(tt * 2 * math.pi * 1.7 + i)
             if acc:
                 q_ = acc["quieto"]
                 if q_:  # duerme, bosteza, se cae...: sin los saltitos ni el balanceo de hablar
@@ -1883,7 +1908,10 @@ class Painter:
                     O = self._capa_orient(orients, ori) if not acc else None
                 else:
                     ori, der, q_ = yw
-                    O = self._capa_orient(orients, ori) if (not acc or gir is not None or self._giro_de(c, tt)) else None
+                    l3 = acc["lado3d"] if acc and gir is None else None
+                    if l3 and l3[0] in orients:  # empujar (perfil) o trepar (espaldas)
+                        ori, der, q_ = l3[0], l3[1] > 0, l3[0] == "espalda" or pl[c].get("walk", 0) < 0.05
+                    O = self._capa_orient(orients, ori) if (not acc or gir is not None or l3 or self._giro_de(c, tt)) else None
                     if O is not None and gir is not None and "espalda" in orients:
                         self._sin_aplastar(acc, gir)  # la vuelta se ve con sus lados de verdad, no aplastándose
                     quieto = q_ and O is not None
@@ -1900,6 +1928,9 @@ class Painter:
                         gx, gy = gx + (acc["mirada"][0] - gx) * w_, gy + (acc["mirada"][1] - gy) * w_
                     if acc["ojos"]:
                         head *= 0.6
+                if emo_ == "verguenza":  # mira al piso y encoge los brazos
+                    gx, gy, head = gx * 0.3, 0.9, head * 0.3 + 5
+                    ra, rb = max(ra, 24), max(rb, 24)
                 if O is not None:
                     O.ojo = ojo_
                     # de costado (perfil o tres cuartos) o de espalda: piernas del ciclo sincronizadas con lo que
@@ -1947,8 +1978,11 @@ class Painter:
                             else:
                                 ra = max(ra, self._alza + 4 * math.sin(tt * 2.2))
                     rg.ojo = ojo_
-                    comp = rg.compose(m_, bl, mood_, head=head, arm_l=-ra, arm_r=rb,
-                                      wings=22 * math.sin(tt * 42), gx=gx, gy=gy, pie=pie_)
+                    comp = self._toma(rg, c, acc, pl, m_, bl) if acc and acc["toma"] else None
+                    if comp is None:
+                        comp = rg.compose(m_, bl, mood_, head=head, arm_l=-ra, arm_r=rb,
+                                          wings=22 * math.sin(tt * 42), gx=gx, gy=gy, pie=pie_,
+                                          sentado=acc["sentado"] if acc else 0.0)
                     manos_l = rg.manos(-ra, rb)  # para poner en la mano lo que sostiene
                     garras = []
                     if lado_g:
@@ -1977,7 +2011,7 @@ class Painter:
                     hh = s2.height
             lift = LIFT.get(c, 0) * (H if land else 1000) * sc
             if mc:
-                lift = pl[c]["vuelo"] * pl[c]["ppu"]
+                lift = (pl[c]["vuelo"] + (acc["alto"] if acc else 0.0)) * pl[c]["ppu"]
             if STYLE2:
                 # sombra de contacto suave pegada a los pies (más chica y clara cuando salta o vuela)
                 air = min(1.0, (bounce + lift) / (0.12 * uH))
@@ -2107,11 +2141,17 @@ class Painter:
                     return "triste"
                 if e["que"] in ("temblar", "caer"):
                     return "sorpresa"
+                if e["que"] == "carcajada":
+                    return "risa"
         fr = self._frases_de(si)
         cur = [f for f in fr if f[0] <= tt]
         if cur:
             t0, dur, sp, txt = cur[-1]
             if sp == c and tt <= t0 + dur + 0.25:
+                low = (txt or "").lower()
+                k_ = [k for k in EMO_RISA if k in low]
+                if k_ and tt >= t0 + dur * min(low.find(k) for k in k_) / max(1, len(low)):
+                    return "risa"
                 return emo_texto(txt)
             if MEJORAS and sp != c and sp != "ALL":  # los que escuchan también reaccionan, cada uno a su tiempo
                 e_ = emo_texto(txt)
@@ -2146,8 +2186,9 @@ class Painter:
         """El «mood» que se le pasa al rig: Lula usa el color de la escena (o «sad» si está triste); los demás, la
         cara con emoción (o la de siempre)."""
         e = self.emo(c) if STYLE2 else None
-        if c == "LULA":
-            return "sad" if e == "triste" else sg.get("mood", "calm")
+        if c == "LULA":  # el enojo y la vergüenza de Lula son sus colores de siempre
+            return {"triste": "sad", "enojo": "angry", "verguenza": "shy", "risa": "risa", "miedo": "miedo"}.get(
+                e, sg.get("mood", "calm"))
         return e
 
     def acc_estados(self, who, tt):
@@ -2267,6 +2308,9 @@ class Painter:
         dirx, tdx, mira, detras, puntos = {}, {}, {}, {}, {}
         for e in est:
             it = e["it"]
+            if it["que"] == "trepar" and "_dura" not in it:
+                w_ = AC.ventana(it, self._evs_de(self._si))
+                it["_dura"] = max(0.8, w_[1] - w_[0]) if w_ else 2.0
             h = self._hacia(who, it.get("hacia"), pl)
             if not h or h[2] == "propio":
                 continue
@@ -2297,9 +2341,26 @@ class Painter:
                     mira[id(it)] = (max(-1.0, min(1.0, (tp[0] - px) / (0.2 * W))),
                                     max(-1.0, min(1.0, (tp[1] - hy) / (0.2 * H))))
         m = AC.pose(est, dict(hh=hh, tt=self.now, dirx=dirx, tdx=tdx, mira=mira, detras=detras,
-                              con_brazos=con_brazos))
+                              con_brazos=con_brazos, quien=who))
         m["puntos"] = puntos
         return m
+
+    def _toma(self, rg, c, acc, pl, m, bl):
+        """Pose entera renderizada (3d/poses.py): Toto rodando según lo que avanza; Abu guardándose en el caparazón."""
+        que, u, it = acc["toma"]
+        if que == "rodar":
+            o = pl.get(c) if pl else None
+            if o and o.get("walk", 0) > 0.02:  # sin patinar: una vuelta cada 2·pi·radio recorridos
+                sg_ = 1 if o.get("dirx", 0) >= 0 else -1
+                v = sg_ * o.get("walked", 0.0) / (math.pi * 0.95 * o["alto"])
+                self._vuelta_t = v
+            else:
+                v = it.get("vueltas", 1) * AC.suave(min(1.0, u / 0.9)) * (it.get("lado") or 1)
+            return rg.toma(f"rodar_{int(round(v * 24)) % 24:02d}")
+        k = min(8, int(round(u * 8)))
+        if k == 4 and it.get("asoma"):
+            return rg.toma("capa_4_c1" if bl else ("capa_4_m1" if m else "capa_4"))
+        return rg.toma(f"capa_{k}")
 
     def brazo_apunta(self, rg, flip, kk, px, top, rig_pad, s2w, x, y):
         """Ángulos (arm_l, arm_r) para que una mano de Bombolín apunte a (x, y) de la capa (el brazo del lado del
@@ -2421,6 +2482,8 @@ class Painter:
                     y = esc.hacia_deg(c, p, V, tt)
             elif not quieto:
                 y = anda
+            elif self.emo(c) in EMO_NUEVAS:
+                y = 0.0  # la cara con emoción se ve de frente
             elif tt < 1.0 or sg.get("dance") or sg.get("clip") or "leve" not in orients or \
                     self.acc_estados(c, tt) or self.acc_estados(c, tt + 0.25):
                 y = 0.0
@@ -2777,6 +2840,15 @@ class Painter:
         u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return  # detrás de la cámara en esta vista
+        if it.get("brillo"):  # luz propia (farol, vela): brillo=(r, g, b, fuerza 0..255), late despacito
+            *col_, fz = it["brillo"]
+            alto_ = hw * V.ppu(z, W, H)
+            d_ = int(min(1.6 * H, alto_ * 2.6))
+            yy, xx = np.mgrid[-1:1:96j, -1:1:96j]
+            q_ = np.clip(1.0 - np.hypot(xx, yy), 0, 1) ** 1.8 * fz * (0.93 + 0.07 * math.sin(2.1 * tt))
+            hal = Image.new("RGBA", (d_, d_), tuple(col_) + (0,))
+            hal.putalpha(Image.fromarray(q_.astype(np.uint8)).resize((d_, d_), Image.BICUBIC))
+            self._put(layer, hal, (int(u - d_ / 2), int(v - 0.5 * alto_ - d_ / 2)), float(z) + 0.02, eps=99)
         trab = it.get("_trab")
         if trab is not None:  # trabajo con las manos: la etapa de ahora, aplastada en cada golpe (trabajos.py)
             sp_, sx_, sy_, rot_, pop_ = TJ.estado_obj(trab, self._evs_de(self._si), tt)

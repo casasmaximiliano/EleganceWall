@@ -35,6 +35,16 @@ abrazar). Tipos:
 - "aplaudir":     brazos que van y vienen al compás con un rebote chiquito (¡plas, plas!).
 - "balancearse":  se mece de un lado al otro al compás (despacito, canción de cuna).
 
+- "sentarse":     se sienta (Bombolín, Toto, Abu: pies para adelante, 3d/poses.py; las que vuelan bajan un poco). Sigue
+                  hablando y mirando. alto=unidades del mundo: sentado sobre algo (cama, banco, hamaca).
+- "rodar":        Toto rueda como una pelota (con WALK: avanza rodando; quieto: una vuelta en el lugar).
+- "caparazon":    Abu se guarda en el caparazón; asoma=True: queda asomada y puede hablar.
+- "empujar":      de perfil, inclinado contra «hacia» y con los brazos adelante (el objeto se mueve con el verbo
+                  "empuja" de vivos.py).
+- "trepar":       de espaldas, sube una escalera alternando brazos y pies; alto=unidades que sube (con hasta=).
+- "asomarse":     sale de costado desde atrás de algo, espía y vuelve (lado=+1 derecha, −1 izquierda).
+- "carcajada":    se ríe con todo el cuerpo: se echa para atrás y rebota.
+
 palabra=n (opcional): la acción empieza en la palabra n de la frase frm (0 = la primera), con los tiempos de cada
 palabra (las canciones los tienen por la alineación); sin tiempos, empieza con la frase.
 
@@ -64,6 +74,13 @@ TIPOS = {
     "estornudar": (1.5, 0.0, 0.0),  # se echa para atrás y ¡achís!: se sacude hacia adelante y queda temblequeando
     # para las canciones (11/12): se sostienen mientras dura la frase, al compás (it["bpm"], por defecto 112)
     "saltitos": (None, 0.1, 0.2),
+    "sentarse": (None, 0.45, 0.45),
+    "rodar": (None, 0.15, 0.2),
+    "caparazon": (None, 0.55, 0.6),
+    "empujar": (None, 0.3, 0.3),
+    "trepar": (None, 0.3, 0.3),
+    "asomarse": (None, 0.45, 0.35),
+    "carcajada": (None, 0.25, 0.35),
     "aplaudir": (None, 0.1, 0.2),
     "balancearse": (None, 0.3, 0.4),
 }
@@ -131,7 +148,7 @@ def pose(estados, ctx):
     hh = ctx["hh"]
     m = dict(dx=0.0, dy=0.0, sx=1.0, sy=1.0, rot=0.0, flip=False, ojos=False, boca=None, mirada=None, w_mirada=0.0,
              head=0.0, brazos=None, w_brazos=0.0, quieto=0.0, zzz=0.0, estrellas=0.0, camara=False, detras=None,
-             invertido=False, colgado=0.0, apunta=None)
+             invertido=False, colgado=0.0, apunta=None, sentado=0.0, toma=None, lado3d=None, alto=0.0)
     tt = ctx["tt"]
 
     def brazos(ra, rb, w):
@@ -393,6 +410,52 @@ def pose(estados, ctx):
                 m["dy"] += 0.04 * hh * k
             if it.get("_trab") is not None and q not in ("amasar", "frotar", "atar", "colgar", "morder") and cb:
                 m["apunta"] = (key, k)  # el brazo de Bombolín / Abu agarra la herramienta (va donde va ella)
+        elif q == "sentarse":
+            m["sentado"] = max(m["sentado"], k)
+            m["alto"] += float(it.get("alto") or 0.0) * k
+            m["dy"] += math.sin(math.pi * k) * 0.05 * hh if 0 < k < 1 else 0.0  # saltito para acomodarse
+            if ctx.get("quien") in ("LULA", "ZUMBI"):
+                m["dy"] -= 0.12 * hh * k
+            brazos(22.0, 22.0, 0.5 * k)
+        elif q == "rodar":
+            if ctx.get("quien") == "TOTO":
+                m["toma"] = ("rodar", t, it)
+                m["quieto"] = 1.0
+            else:
+                m["rot"] -= side * 360.0 * t
+        elif q == "caparazon":
+            m["toma"] = ("capa", 0.5 * k if it.get("asoma") else k, it)
+            m["quieto"] = 1.0
+        elif q == "empujar":
+            m["lado3d"] = ("perfil", side)
+            fza = 0.75 + 0.25 * math.sin(2 * math.pi * 1.4 * t)
+            m["rot"] += -11.0 * side * k * fza
+            brazos(78.0, 78.0, k)
+            m["quieto"] = max(m["quieto"], 0.7 * k)
+        elif q == "trepar":
+            m["lado3d"] = ("espalda", 1)
+            paso = t * 1.5
+            sube = min(1.0, t / max(0.5, it.get("_dura") or 2.0))
+            esc = (math.floor(sube * 6) + suave((sube * 6) % 1.0)) / 6
+            m["alto"] += float(it.get("alto") or 1.0) * esc * (1.0 if k > 0 else 0.0)
+            s_ = math.sin(math.pi * paso * 2)
+            brazos(95.0 + 30.0 * s_, 95.0 - 30.0 * s_, k)
+            m["rot"] += 4.0 * s_ * k
+            m["quieto"] = 1.0
+        elif q == "asomarse":
+            sd = it.get("lado") or 1
+            ida = k * (0.85 + 0.15 * math.sin(t * 2.6))
+            m["dx"] += 0.42 * hh * sd * ida
+            m["rot"] += -14.0 * sd * ida
+            mirar(0.6 * sd, 0.0, 0.8 * k)
+        elif q == "carcajada":
+            r_ = abs(math.sin(2 * math.pi * 1.7 * t))
+            m["rot"] += (6.0 + 2.5 * math.sin(2 * math.pi * 1.7 * t)) * k * (it.get("lado") or 1)
+            m["dy"] += 0.035 * hh * r_ * k
+            m["sy"] *= 1 - 0.05 * r_ * k
+            m["sx"] *= 1 + 0.03 * r_ * k
+            brazos(50.0 + 20.0 * r_, 50.0 + 20.0 * r_, k)
+            m["risa"] = k > 0.2
         elif q == "mirar_camara":
             mirar(0.0, 0.0, 1.0 * k)
             m["head"] *= 1 - k
