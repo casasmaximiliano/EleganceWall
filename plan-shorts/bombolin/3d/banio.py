@@ -43,12 +43,13 @@ def barquito(x, y, z, s=1.0, giro=0.3):
 def banera():
     x, y = BAN
     P = [(0.62, 0.17), (0.8, 0.2), (0.92, 0.42), (0.98, 0.8), (1.03, 1.02), (1.07, 1.06), (1.06, 1.12), (1.0, 1.14), (0.95, 1.1), (0.91, 0.98)]
-    torno((x, y, 0), P + [(0.02, 0.95)], LOZA(), esc=(2.15, 1.05), n=96)
+    torno((x, y, 0), P + [(0.02, 0.95)], mat("lozab", (250, 251, 255), 0.18, emis=0.10), esc=(2.15, 1.05), n=96)
     torno((x, y, 0), [(0.985, 0.72), (1.005, 0.74), (1.02, 0.86), (1.0, 0.88)], mat("banfr", (255, 140, 178), 0.3), esc=(2.15, 1.05), n=96)
     for a in (-1.45, 1.45):
         for b in (-0.62, 0.62):
-            sph((x + a, y + b, 0.13), (0.17, 0.17, 0.13), mat("laton", (244, 194, 84), 0.25), seg=32)
-            sph((x + a, y + b, 0.26), (0.12, 0.12, 0.12), mat("laton", (244, 194, 84), 0.25), seg=32)
+            # patas blancas torneadas con una bolita rosa (doradas y apiladas parecían otra cosa)
+            torno((x + a, y + b, 0), [(0.02, 0), (0.15, 0.01), (0.16, 0.05), (0.09, 0.12), (0.07, 0.2), (0.13, 0.36), (0.02, 0.4)], mat("lozab", (250, 251, 255), 0.18, emis=0.10), n=40)
+            sph((x + a, y + b * 1.16, 0.2), (0.085,) * 3, mat("banfr", (255, 140, 178), 0.3), seg=28)
     torno((x, y, 1.0), [(0.93, 0.0), (0.02, 0.012)], mat("aguab", (120, 206, 246), 0.05), esc=(2.15, 1.05), n=96)
     r = random.Random(8)
     for _ in range(74):  # espuma en montoncitos
@@ -242,5 +243,5 @@ TEMA = dict(
              "toallero": (9.2, 1.5), "toalla": (9.2, 1.5), "ventana": (0.6, 6.6), "estante": (-0.6, 7.4), "canasto": (8.6, 5.4),
              "alfombra": (-0.6, 1.9), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5), "fondo": (-0.6, 6.9), "taburete": (3.0, -0.9),
              "detras_taburete": (3.0, 1.1), "sobre_banquito": (-6.2, 6.45), "dentro_banera": (4.3, 6.35)},
-    lugares_z={"dentro_banera": 0.45, "sobre_banquito": 0.43},
+    lugares_z={"dentro_banera": 0.78, "sobre_banquito": 0.43},
 )
