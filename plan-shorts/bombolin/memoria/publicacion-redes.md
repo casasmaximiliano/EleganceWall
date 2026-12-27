@@ -43,3 +43,13 @@
 - **Metricool 23/12:** día 26 ahora id 482264921, título «¡Papá Noel está ENFERMO! 🤧 Capítulo completo de Navidad | Bombolín y sus amigos»; canciones del 24/12 id 482264729 con `Bombolin_Canciones_Navidad_Miniatura_v3.jpg`. Miniatura nueva del día 25 (`mini3d.py … lula_noel`) enviada para que el usuario la cambie a mano.
 - **Tanda 3, lunes 28/12 (programado el 26/12):** 101 «¡Se perdió el 7!» a las 12:30: YouTube 487509657, TikTok 487509869, Instagram 487509922, Facebook 487509964. 111 «El paraguas de Toto» a las 18:00: YouTube 487510024, TikTok 487510063, Instagram 487510095, Facebook 487510126. Videos en `videos-bombolin/redes/Bombolin_Corto_N.mp4`.
 - **Textos sin caracteres invisibles (27/12):** la app de Claude muestra un aviso amarillo («se omiten algunos caracteres») y el usuario no puede aprobar bien si el texto lleva números en cuadrito (1 2 3 con tecla) u otros emojis compuestos. Usar «1) 2) 3)» y emojis simples.
+- **Tanda 3, martes 29/12 a domingo 3/1 (programado el 26 y 27/12).** Orden: YouTube / TikTok / Instagram / Facebook.
+  - 102 truco fuegos, mar 29 12:30: 487595434 / 487595595 / 487596472 / 487596054
+  - 112 helado, mar 29 18:00: 488025945 / 488026214 / 488026272 / 488026315
+  - 103 baile dino, mié 30 12:30: 488030046 / 488030089 / 488030147 / 488030195
+  - 113 quién ronca, mié 30 18:00: 488030378 / 488030421 / 488030456 / 488030492
+  - 104 adivina, jue 31 12:30: 488030548 / 488030597 / 488030631 / 488030662
+  - 115 dientes, vie 1 18:00: 488030799 / 488030862 / 488030928 / 488030966
+  - 106 zapato, sáb 2 10:00: 488030989 / 488031014 / 488031043 / 488031075
+  - 116 arriba abajo, sáb 2 18:00: 488031123 / 488031164 / 488031195 / 488031237
+  - 117 carta, dom 3 18:00: 488031287 / 488031330 / 488031366 / 488031397
