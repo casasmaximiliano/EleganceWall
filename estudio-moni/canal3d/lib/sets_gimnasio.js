@@ -266,7 +266,7 @@ export async function setCorte(M, o = {}) { const K = kit(M), {THREE} = K; await
   // losa: cara cortada con capas
   const tx = K.tex(1024, 256, (g, w, h) => { g.fillStyle = '#b7b2a8'; g.fillRect(0, 0, w, h); const r = rnd(8); for (let i = 0; i < 420; i++) { g.fillStyle = ['#9d978c', '#cfcabf', '#8b8680', '#d9d2c2'][i % 4]; g.beginPath(); g.ellipse(r() * w, r() * h, 4 + r() * 9, 3 + r() * 6, r() * 3, 0, 7); g.fill() } }, 'losa');
   K.bx(12.2, 1.3, D + .1, '#b7b2a8', -.03, -.97, 0, FP); K.panel(12.18, 1.28, tx, -.03, -.97, zf + .056, {...FP, ei: .12}); K.bx(12.2, .3, D + .1, '#8a6a4e', -.03, -1.79, 0, FP); K.rb(wg + .1, .1, .06, '#465069', xg, -.06, zf + .08, {...FP, rad: .01}); K.rb(5.6, .1, .06, '#a5ddd5', xc, -.06, zf + .08, {...FP, rad: .01});
-  K.panel(3.4, .4, texCartel(K, [{t: 'CONCRETE SLAB', col: '#ffffff', trazo: ['#6d685f', 14]}], {w: 1000, h: 130}), 0, -.8, zf + .075, {...FP, alpha: true, ei: .4});
+  if (o.rotulo !== false) K.panel(3.4, .4, texCartel(K, [{t: 'CONCRETE SLAB', col: '#ffffff', trazo: ['#6d685f', 14]}], {w: 1000, h: 130}), 0, -.8, zf + .075, {...FP, alpha: true, ei: .4});
   if (nuevo) { K.rb(3.5, .05, .07, '#ff9f5a', xg + .3, .02, zf + .09, {...FP, rad: .01}); K.rb(3.5, .1, .07, '#939db4', xg + .3, .1, zf + .09, {...FP, rad: .01}) }
   fundir(K, f); fundir(K, s.G);
   // onda: aros que bajan, corren por el hormigón y suben al sillón
