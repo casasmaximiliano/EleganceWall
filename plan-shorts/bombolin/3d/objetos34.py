@@ -221,8 +221,34 @@ def mancha34():
     cam(sc, (0, 0, 0.75), 1.9, height=0.4)
     return sc
 
+
+def brazo34():
+    """Bracito verde de Bombolín doblado hacia arriba con la mano en la oreja (lado izquierdo de la pantalla)."""
+    sc = setup()
+    v = mat("brazo34", (70, 215, 150), 0.5, sss=0.05)
+    for k in range(61):  # del hombro (abajo) al codo (afuera) y a la mano (arriba, hacia adentro)
+        u = k / 60
+        sphere((0.1 - 0.42 * math.sin(math.pi * min(1.0, u * 0.95)) + 0.16 * u, 0, 0.2 + 0.85 * u), (0.17, 0.15, 0.17), v, seg=32)
+    sphere((0.2, -0.12, 1.12), (0.25, 0.2, 0.24), v, seg=48)
+    cam(sc, (0, 0, 0.7), 1.8, height=0.6)
+    return sc
+
+
+def vaso34():
+    """Vaso celeste con agua para enjuagarse los dientes (con una estrellita)."""
+    sc = setup()
+    v = mat("vaso34", (60, 160, 250), 0.25)
+    cyl((0, 0, 0.55), 0.4, 1.1, v)
+    torus((0, 0, 0.04), 0.37, 0.05, v)
+    torus((0, 0, 1.1), 0.43, 0.04, mat("vaso34b", (225, 245, 255), 0.25))
+    sphere((0, 0, 1.08), (0.4, 0.4, 0.05), mat("agua34", (170, 230, 255), 0.08), seg=48)
+    for k, (x, z) in enumerate(((-0.16, 0.7), (0.14, 0.85), (0.1, 0.45), (-0.14, 0.32))):
+        sphere((x, -0.37, z), (0.07, 0.05, 0.07), mat("lunar34", (255, 255, 255), 0.4), seg=24)
+    cam(sc, (0, 0, 0.6), 1.7, height=1.1)
+    return sc
+
 OBJS = dict(siete34=lambda: _siete(False), siete34_z=lambda: _siete(True), zapato34=_zapato, zapatito34=_zapato, nube34=nube34, paraguas34=paraguas34, hoja34=lambda: _hoja(False), hoja34_d=lambda: _hoja(True), sombrero34=sombrero34, sol34=sol34,
-            helado34=helado34, helado34_1=lambda: helado34(1), helado34_2=lambda: helado34(2), mancha34=mancha34)
+            helado34=helado34, helado34_1=lambda: helado34(1), helado34_2=lambda: helado34(2), mancha34=mancha34, brazo34=brazo34, vaso34=vaso34)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():

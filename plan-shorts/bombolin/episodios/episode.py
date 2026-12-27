@@ -246,7 +246,7 @@ MEJORAS = os.environ.get("BOMBOLIN_MEJORAS", "1") != "0"  # las 6 mejoras de ima
 STYLE2 = os.environ.get("BOMBOLIN_ESTILO") == "2"
 OBJ3D_DIR = os.environ.get("BOMBOLIN_OBJ3D")
 # Alto relativo de las variantes 3D (personaje + objeto en una sola imagen) respecto del personaje solo
-VAR_H = {"TOTO-sucio": 1.117, "TOTO-banera": 1.401, "TOTO-cama": 1.62, "TOTO-limpio": 1.131}
+VAR_H = {"TOTO-sucio": 1.117, "TOTO-sucioenojo": 1.117, "TOTO-suciosorpresa": 1.117, "TOTO-banera": 1.401, "TOTO-cama": 1.62, "TOTO-limpio": 1.131}
 _PROPS = {}
 
 
@@ -3477,8 +3477,8 @@ class Painter:
                         x = px + it.get("ancho", 1.1) * ww * (((k * 0.618) % 1.0) - 0.5)
                         y, l_ = y0 + u_ * alto_, 0.05 * hh
                         a_ = int(235 * min(1.0, (1 - u_) / 0.15))
-                        d.line([x, y, x, y + l_], fill=(120, 195, 255, a_), width=max(3, int(0.016 * hh)))
-                        d.ellipse([x - 0.014 * hh, y + l_ - 0.012 * hh, x + 0.014 * hh, y + l_ + 0.018 * hh], fill=(150, 215, 255, a_))
+                        d.line([x, y, x, y + l_], fill=(*it.get("col", (120, 195, 255)), a_), width=max(3, int(0.016 * hh)))
+                        d.ellipse([x - 0.014 * hh, y + l_ - 0.012 * hh, x + 0.014 * hh, y + l_ + 0.018 * hh], fill=(*it.get("col", (150, 215, 255)), a_))
                     continue
                 for k in range(n):
                     x = (W * ((k * 0.618) % 1.0) + tt * 0.05 * W) % (W + 40) - 20
@@ -4007,7 +4007,7 @@ class Painter:
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
             import cancion
             cancion.karaoke(self, d, ev, tt)
-        if ev and sg["kind"] == "scene" and not sg.get("clip") and not sg.get("dance") and R.is_countdown(ev["text"]):
+        if ev and sg["kind"] == "scene" and not sg.get("clip") and not sg.get("dance") and not getattr(self, "corte_seco", False) and R.is_countdown(ev["text"]):
             dur = len(ev["a"]) / SR
             k = int(min(2, (tt - ev["t"]) / (dur / 3)))
             ph = ((tt - ev["t"]) % (dur / 3)) / (dur / 3)

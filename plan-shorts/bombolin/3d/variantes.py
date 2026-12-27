@@ -545,7 +545,18 @@ def v_limpio(mouth_open, closed):
     return sc
 
 
-VARIANTS = dict(sucio=v_sucio, banera=v_banera, cama=v_cama, limpio=v_limpio)
+def _con_cara(emo, fn):
+    def f(m, c):
+        M.EMO = emo
+        try:
+            return fn(m, c)
+        finally:
+            M.EMO = None
+    return f
+
+
+VARIANTS = dict(sucio=v_sucio, banera=v_banera, cama=v_cama, limpio=v_limpio,
+                sucioenojo=_con_cara("enojo", v_sucio), suciosorpresa=_con_cara("sorpresa", v_sucio))
 
 
 # ------------------------------------------------------------------ encuadre y render

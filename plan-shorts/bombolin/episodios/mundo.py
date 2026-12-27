@@ -794,6 +794,8 @@ class Escena:
                 vuela = wk.get("alto") is not None  # vuelo: sube (o baja) despacio en el aire durante la caminata
                 if vuela:
                     ez = float(wk["alto"])
+                    if wk.get("ya") and not segs:  # la escena empieza con él ya arriba (no sube desde el piso)
+                        ecur = elev0[who] = ez
                 libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0
                 for iv in self.hidden.get(who, []):  # sale de su escondite al empezar a caminar
                     iv[1] = min(iv[1], t)

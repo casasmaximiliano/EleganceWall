@@ -147,3 +147,5 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - **Helado que se come**: `helado34`, `helado34_1`, `helado34_2` (con chorritos) y `MANCHA("TOTO", f)` alrededor de la boca.
 - **Abrazo de costado**: `abrazar` se frena solo antes de taparle la cara al otro.
 - **Control vertical**: `python3 redes/revisar_vertical.py VOCES CACHE N` tiene que dar 0 antes de renderizar (tapados, cortados, letras sobre caras, congelados en el aire, planos de más de 4,5 s).
+- **También del 27/12:** `OREJAS(f, h)` (Bombolín se tapa las orejas de verdad con `brazo34`), `vaso34` (vaso de agua), Toto sucio con cara (`sucioenojo`, `suciosorpresa`), gotas de otro color (`GOTAS(f, col=(r, g, b))`), `WALK(..., alto=, ya=True)` (el que vuela empieza arriba, sin subir desde el piso).
+- **Cuidado:** las caras nuevas solo se ven de frente: si el personaje mira a otro, agregar `A(quien, "mirar_camara", f)`. Lula con cara «risa» se vuelve celeste: si tiene que ser rosada, no usarla. El nombre de una variante no puede llevar guion bajo.
