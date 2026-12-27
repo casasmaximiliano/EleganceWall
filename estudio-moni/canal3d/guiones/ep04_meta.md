@@ -16,7 +16,7 @@ Diferencias a propósito con EP01–EP03: el año termina en rojo, la decisión 
 PARES sugeridos: `'ep04': [['HAL', 'TESS'], ['DR. BRANDT', 'KYLE'], ['DIANE']]`. Mudos: el dueño del gimnasio cerrado, los seis levantadores, tu mamá.
 
 ## Títulos (Probar y comparar)
-1. **POV: You Open a Gym With $100,000**
+1. **POV: You Open a Gym With $100,000. Pray Nobody Shows Up**
 2. **Your Life as a Gym Owner (Pray Nobody Shows Up)**
 
 ## Miniaturas (diorama 3D + un número; legible a 160 px)
