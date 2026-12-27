@@ -44,6 +44,12 @@ abrazar). Tipos:
                   "empuja" de vivos.py).
 - "trepar":       de espaldas, sube una escalera alternando brazos y pies; alto=unidades que sube (con hasta=).
 - "asomarse":     sale de costado desde atrás de algo, espía y vuelve (lado=+1 derecha, −1 izquierda).
+Pasos de baile (27/12), al compás (bpm= de la canción; desfase=pulsos para que uno entre después del otro):
+- "paso":         paso al costado: va, junta, vuelve y junta, levantando el pie y con los brazos que acompañan.
+- "meneo":        mueve la cadera de un lado al otro y se aplasta en cada golpe.
+- "palmas":       palmas por encima de la cabeza (sin brazos: se estira y rebota).
+- "ola":          se agacha y sube con los brazos en alto; con desfase= 0, 1, 2… la ola pasa de uno a otro.
+- "bajito":       baila agachado, sin poner cara triste («agacharse» pone cara triste).
 - "carcajada":    se ríe con todo el cuerpo: se echa para atrás y rebota.
 
 palabra=n (opcional): la acción empieza en la palabra n de la frase frm (0 = la primera), con los tiempos de cada
@@ -85,7 +91,10 @@ TIPOS = {
     "carcajada": (None, 0.25, 0.35),
     "aplaudir": (None, 0.1, 0.2),
     "balancearse": (None, 0.3, 0.4),
+    "paso": (None, 0.12, 0.2), "meneo": (None, 0.12, 0.2), "palmas": (None, 0.12, 0.2), "ola": (None, 0.12, 0.2),
+    "bajito": (None, 0.25, 0.25),
 }
+BAILE = ("paso", "meneo", "palmas", "ola", "bajito")
 # trabajos con las manos (20/12, trabajos.py): se sostienen mientras dura la ventana, al ritmo de su golpe
 for _q in ("amasar", "rodillo", "cortar", "recortar", "morder", "pintar", "pegar", "brillantina", "mezclar", "escribir",
            "frotar", "colgar", "atar"):
@@ -231,7 +240,11 @@ def pose(estados, ctx):
         elif q == "abrazar":
             m["dx"] += ctx.get("tdx", {}).get(key, 0.0) * k
             m["rot"] += -5.0 * side * k if ctx.get("tdx", {}).get(key) else 0.0
-            brazos(75.0, 75.0, k)
+            if ctx.get("de_costado", {}).get(key):  # mejilla con mejilla: el brazo de ese lado rodea al otro
+                brazos(98.0 if side < 0 else 40.0, 98.0 if side > 0 else 40.0, k)
+                m["head"] += -7.0 * side * k
+            else:
+                brazos(75.0, 75.0, k)
             m["ojos"] = m["ojos"] or k > 0.7
             m["sy"] *= 1 - 0.03 * k * (0.5 + 0.5 * math.sin(t * 5))
         elif q == "recoger":  # baja, toma o deja el objeto (a la mitad) y se endereza
@@ -375,6 +388,55 @@ def pose(estados, ctx):
             else:
                 m["rot"] += 7.0 * math.sin(math.pi * t / beat) * k
                 m["dx"] += 0.02 * hh * math.sin(math.pi * t / beat) * k
+        elif q in BAILE:
+            b = max(0.0, t * float(it.get("bpm") or 112) / 60 - it.get("desfase", 0.0))  # pulsos desde que empezó
+            fr = b % 1.0
+            golpe = math.exp(-5 * fr)  # 1 en el golpe y se apaga: el paso «cae» en el ritmo
+            m["quieto"] = max(m["quieto"], 0.8 * k)
+            if q == "paso":
+                # recorrido: 0 → +1 → 0 → −1 → 0 …, un pulso por tramo, con arranque y freno suaves
+                ps = (0.0, 1.0, 0.0, -1.0, 0.0)
+                j = int(b) % 4
+                x_ = ps[j] + (ps[j + 1] - ps[j]) * suave(fr / 0.7)
+                sd = 1 if j in (0, 3) else -1  # hacia dónde va
+                sube = math.sin(math.pi * min(1.0, fr / 0.7))
+                m["dx"] += 0.2 * hh * x_ * it.get("amplitud", 1.0) * k
+                m["dy"] += 0.07 * hh * sube * k
+                m["rot"] += -6.0 * sd * sube * k
+                m["sy"] *= 1 - 0.07 * golpe * k
+                m["sx"] *= 1 + 0.05 * golpe * k
+                m["pie"] = (sd, 0.9 * sube * k, "paso")
+                brazos(55.0 + 40.0 * sd * sube, 55.0 - 40.0 * sd * sube, k)
+            elif q == "meneo":
+                s_ = math.sin(math.pi * b)
+                m["rot"] += 11.0 * s_ * k
+                m["dx"] += 0.06 * hh * s_ * k
+                m["sy"] *= 1 - 0.09 * abs(math.cos(math.pi * b)) * k
+                m["sx"] *= 1 + 0.07 * abs(math.cos(math.pi * b)) * k
+                m["head"] += -9.0 * s_ * k
+                brazos(72.0 + 24.0 * s_, 72.0 - 24.0 * s_, k)
+            elif q == "palmas":
+                a_ = 96.0 + 34.0 * abs(math.cos(math.pi * b))
+                brazos(a_, a_, k)
+                m["dy"] += 0.10 * hh * math.sin(math.pi * fr) * k
+                m["sy"] *= 1 + (0.07 * math.sin(math.pi * fr) - 0.10 * golpe) * k
+                m["sx"] *= 1 + (0.08 * golpe - 0.03 * math.sin(math.pi * fr)) * k
+                m["rot"] += 4.0 * math.sin(math.pi * b / 2) * k
+            elif q == "ola":  # cuatro pulsos: baja (1), sube y estira (1), vuelve (2)
+                c_ = b % 4.0
+                baja = math.sin(math.pi * min(1.0, c_)) if c_ < 1 else 0.0
+                alto_ = math.sin(math.pi * min(1.0, (c_ - 0.8) / 1.6)) if 0.8 < c_ < 2.4 else 0.0
+                m["sy"] *= 1 + (0.16 * alto_ - 0.20 * baja) * k
+                m["sx"] *= 1 + (0.14 * baja - 0.07 * alto_) * k
+                m["dy"] += 0.20 * hh * alto_ * k
+                brazos(20.0 + 105.0 * alto_, 20.0 + 105.0 * alto_, k)
+            else:  # bajito
+                s_ = math.sin(math.pi * b)
+                m["sy"] *= 1 - (0.27 + 0.05 * golpe) * k
+                m["sx"] *= 1 + (0.12 + 0.04 * golpe) * k
+                m["rot"] += 5.0 * s_ * k
+                m["dx"] += 0.05 * hh * s_ * k
+                brazos(60.0 + 20.0 * s_, 60.0 - 20.0 * s_, k)
         elif q in TRABAJOS:
             import trabajos as TJ
             p_, _ = TJ.pulso(q, t)

@@ -143,6 +143,7 @@ class Corto:
         self.nf = int(self.total * FPS)
         ep = dict(E.EPISODES[3])
         self.P = E.Painter(W, H, ep, "es", self.segs, self.ev, self.nf + 1, False)
+        self.P.corte_seco = True
         self.luz = RT.Luz(self.segs, self.ev, W, H)
         self.quieto = X.CORTOS[n].get("_quieto", [])
         self.tx, self.y = [], X.CORTOS[n].get("y", 0.115)
@@ -188,7 +189,7 @@ def _uno(a):
     out = []
     for t in ts:
         fi = int(t * FPS)
-        for k in range(max(0, fi - 30), fi):
+        for k in range(max(0, fi - 8), fi):
             c.P.frame(k, None)
         out.append((t, c.cuadro(fi).resize((360, 640), Image.LANCZOS)))
     return out
@@ -229,6 +230,16 @@ def main():
                 if not e.get("mute"):
                     i = int(e["t"] * SR)
                     mix[i:i + len(e["a"])] += e["a"]
+            ref = float(np.sqrt(np.mean(bed ** 2)) + 1e-9)
+            for t, nom, vol in RT.plan_sfx(segs, ev):  # efectos (plaf, pum, ronquido…) por encima de la canción
+                i = int(t * SR)
+                try:
+                    x = RT.sfx(nom) * ref * 0.75 * vol * RT.VOL_SFX.get(nom, 1.0)
+                except FileNotFoundError:
+                    continue
+                if 0 <= i < len(mix):
+                    mix[i:i + len(x)] += x[:len(mix) - i]
+            mix = np.tanh(mix * 1.05) * 0.95
             mix = mix[:int(nf / FPS * SR)]
         else:
             mix = RT.mezclar(n, segs, ev, tot, False)[:int(nf / FPS * SR)]

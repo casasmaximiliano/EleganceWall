@@ -16,6 +16,7 @@ ONLY = sys.argv[2:]
 # emoción de la cara (desde el 10/12): None = la de siempre (contenta); "sorpresa" = boca en O; "triste" = boca hacia
 # abajo. SIN CEJAS (el usuario: los personajes no tienen cejas y no se les agregan); solo cambia la boca (mouth).
 EMO = None
+GRITO = (1.0, 0.0)  # tamaño y altura de la boca de «grito» (caras.py la cambia por personaje)
 FACE_CX = 0.0  # x del centro de la cara (Abu la tiene corrida): las cejas tristes suben hacia adentro
 os.makedirs(OUT, exist_ok=True)
 
@@ -219,6 +220,21 @@ def boca_nueva(emo, x, y, z, w, open_, tooth, lip):
         if tooth:
             sphere((x, y - w * 0.17, z + w * 0.05), (w * 0.12, w * 0.06, w * 0.12), mat("tooth", (255, 255, 255), 0.3), name="tooth")
         return m1
+    if emo == "grito":  # «¡AAAH!» (27/12): enorme y redonda, con la lengua abajo
+        kg, sg = GRITO  # Bombolín: más chica y más arriba, para que no se le salga del mentón
+        k, z = (1.0 if open_ else 0.84) * kg, z + w * sg
+        m1 = sphere((x, y, z - w * 0.34 * k), (w * 0.66 * k, w * 0.2, w * 0.74 * k), dentro, name="mouth")
+        sphere((x, y - w * 0.12, z - w * 0.76 * k), (w * 0.4 * k, w * 0.1, w * 0.24 * k), lengua, name="tongue")
+        if tooth:
+            sphere((x, y - w * 0.17, z + w * 0.22), (w * 0.13, w * 0.06, w * 0.14), mat("tooth", (255, 255, 255), 0.3), name="tooth")
+        return m1
+    if emo == "iih":  # «¡IIIH!» (27/12): estirada de lado a lado
+        k = 1.0 if open_ else 0.92
+        m1 = sphere((x, y, z - w * 0.14), (w * 0.86 * k, w * 0.2, w * 0.27), dentro, name="mouth")
+        sphere((x, y - w * 0.12, z - w * 0.28), (w * 0.5 * k, w * 0.1, w * 0.08), lengua, name="tongue")
+        if tooth:
+            sphere((x, y - w * 0.17, z + w * 0.03), (w * 0.12, w * 0.06, w * 0.12), mat("tooth", (255, 255, 255), 0.3), name="tooth")
+        return m1
     if emo == "miedo":
         if open_:  # abierta, ancha y bajita
             m1 = sphere((x, y, z - w * 0.15), (w * 0.5, w * 0.2, w * 0.24), dentro, name="mouth")
@@ -252,7 +268,7 @@ def mouth(x, y, z, w, open_, tooth=False, lip=(40, 35, 55)):
                           name="mouth")
         return torus((x, y, z - w * 0.32), w * 0.36, w * 0.075, mat("ink", lip, 0.6), rot=(math.radians(90), 0, 0),
                      name="smile", arc=(0, 0, 1))
-    if EMO in ("risa", "miedo", "enojo", "verguenza"):
+    if EMO in ("risa", "miedo", "enojo", "verguenza", "grito", "iih"):
         return boca_nueva(EMO, x, y, z, w, open_, tooth, lip)
     if open_:
         m1 = sphere((x, y, z - w * 0.2), (w * 0.62, w * 0.2, w * 0.38), mat("mouth", (95, 20, 40), 0.7), name="mouth")

@@ -139,3 +139,11 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - Análisis de YouTube: `analisis/*.py`. Guiones viejos reutilizables (90 shorts): `src/data_*.py`.
 - **Nuevo (26/12):** farol de los recuerdos `farol30_0..3` (0 a 3 estrellas encendidas, `3d/objetos30.py`); hamaca y tabla `columpio31`, `tabla31`; escenario `plaza` con cinco vistas.
 - **Nuevo (26/12, shorts y día 29):** `3d/objetos34.py` (número 7 despierto y dormido, zapato, nube, paraguas, hoja y hoja doblada, sombrero, sol); lluvia sobre un solo personaje `dict(mode="rain", who="TOTO")`; canción con un pedazo sacado `cancion=dict(corte=…, mapa=…)` en `redes/corto.py`; plaza de noche (`noche_plaza`, vista general); Nino el mapache, ojos que brillan, piedra, ratón y grillo (`3d/mapache.py`, `3d/objetos29.py`).
+
+## Mejoras de los shorts (27/12)
+- **Pasos de baile al compás** (`acciones.py`): `paso`, `meneo`, `palmas`, `ola` y `bajito`. En los shorts: `*BL("ola", "PIPO", "ZUMBI", "TOTO", d=0.5)` (d = pulsos de retraso entre uno y otro; `bpm=`). `bajito` baila agachado sin cara triste (para «¡Abajo!» y «¡Quieto!»).
+- **Planos cortos con corte seco** (`eps_cortos.py`): `PC("TOTO", frase, desde, hasta)` = cara; `PP((x, y, alto), frase, desde, hasta)` = objeto. desde/hasta van de 0 a 1 dentro de la frase. Un cambio cada ~3 s.
+- **Bocas nuevas**: `CARA("TOTO", "grito", f)` («¡AAAH!») y `"iih"` («¡IIIH!»), modeladas para Toto, Bombolín, Zumbi y Abu (Lula no).
+- **Helado que se come**: `helado34`, `helado34_1`, `helado34_2` (con chorritos) y `MANCHA("TOTO", f)` alrededor de la boca.
+- **Abrazo de costado**: `abrazar` se frena solo antes de taparle la cara al otro.
+- **Control vertical**: `python3 redes/revisar_vertical.py VOCES CACHE N` tiene que dar 0 antes de renderizar (tapados, cortados, letras sobre caras, congelados en el aire, planos de más de 4,5 s).

@@ -1787,20 +1787,29 @@ class Escena:
             cur = self.plan[0]
         return cur
 
-    def seguimiento(self, tt, W, H):
+    def seguimiento(self, tt, W, H, ox=None):
         """Cámara que acompaña (26/12): CAM(vista, frase, fija=True, abierto=True, sigue="TOTO", zoom=1.7). Devuelve (cx, cy, z) o None.
         Va con ese personaje suavizada (promedio de 1,2 s, un poco adelantada hacia donde va) y entra y sale del plano
-        abierto en 0,8 s, sin cortes. hasta=frase para que siga varias frases."""
+        abierto en 0,8 s, sin cortes. hasta=frase para que siga varias frases.
+        PLANO CORTO (27/12): corte=True entra de golpe, como un cambio de plano, y sale igual al terminar la frase;
+        desde=0..1 y fin=0..1: qué parte de la frase dura; cara=0..1: qué altura del cuerpo queda en el centro (0,55; la
+        cara de Bombolín, 0,72); punto=(x, y, alto) en vez de sigue: para mostrar un objeto."""
         p = self.plan_at(tt)
-        its = [c for c in self.cam_items if c.get("sigue")]
+        its = [c for c in self.cam_items if c.get("sigue") or c.get("punto")]
         if not p or not its or not hasattr(self, "_evt"):
             return None
         mejor = None
         for c in its:
             a, b = c.get("frm", 0), c.get("hasta", c.get("frm", 0))
-            if a >= len(self._evt) or c["sigue"] not in self.tracks or c.get("vista") != p["vista"]:
+            if a >= len(self._evt) or not c.get("punto") and c["sigue"] not in self.tracks or c.get("vista") != p["vista"]:
                 continue
             ta, tb = self._evt[a][0] - 0.05, self._evt[min(b, len(self._evt) - 1)][1] + 0.4
+            if c.get("corte"):
+                sg_ = self._evt[min(b + 1, len(self._evt) - 1)][0] - 0.05 if b + 1 < len(self._evt) else tb + 0.6
+                ta, tb = ta + (sg_ - ta) * c.get("desde", 0.0), ta + (sg_ - ta) * c.get("fin", 1.0)
+                if ta <= tt < tb:  # acercamiento lento mientras dura (que el plano nunca quede clavado)
+                    mejor = (c, 1.0 + 0.10 * min(1.0, (tt - ta) / 2.5))
+                continue
             if ta <= tt <= tb:
                 k = min(1.0, (tt - ta) / 0.8) if a > 0 else 1.0
                 mejor = (c, k * k * (3 - 2 * k))
@@ -1809,13 +1818,19 @@ class Escena:
         c, k = mejor
         V, pts = self.vistas[p["vista"]], []
         for i in range(-6, 9):
+            if c.get("punto"):
+                x, y, al = c["punto"]
+                u, v, _ = V.project((x, y, V.piso + al), W, H, ox)
+                pts.append((u, v, 1.0 - abs(i - 1) / 9))
+                continue
             x, y = self.track(c["sigue"], tt + 0.1 * i)[:2]
-            u, v, z = V.project((x, y, V.piso + self.elev(c["sigue"], tt + 0.1 * i)), W, H)
+            u, v, z = V.project((x, y, V.piso + self.elev(c["sigue"], tt + 0.1 * i)), W, H, ox)
             ppu = V.ppu(z, W, H)
             key = c["sigue"][2:] if c["sigue"].startswith("G:") else c["sigue"]
-            pts.append((u, v - (self.vuelo.get(key, 0.0) + 0.55 * self.alto.get(key, 1.3)) * ppu, 1.0 - abs(i - 1) / 9))
+            pts.append((u, v - (self.vuelo.get(key, 0.0) + c.get("cara", 0.55) * self.alto.get(key, 1.3)) * ppu, 1.0 - abs(i - 1) / 9))
         w = sum(q[2] for q in pts)
         z = 1 + (c.get("zoom", 1.6) - 1) * k
+        k = min(1.0, k)
         cx = W / 2 + (sum(q[0] * q[2] for q in pts) / w - W / 2) * k
         cy = H / 2 + (sum(q[1] * q[2] for q in pts) / w - H / 2) * k
         mx, my = W / 2 / z, H / 2 / z

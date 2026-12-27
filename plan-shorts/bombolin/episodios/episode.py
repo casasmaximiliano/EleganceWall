@@ -2333,7 +2333,7 @@ class Painter:
         if not est and jg is None:
             return None
         W, H = self.W, self.H
-        dirx, tdx, mira, detras, puntos = {}, {}, {}, {}, {}
+        dirx, tdx, mira, detras, puntos, costado = {}, {}, {}, {}, {}, {}
         for e in est:
             it = e["it"]
             if it["que"] == "trepar" and "_dura" not in it:
@@ -2359,6 +2359,12 @@ class Painter:
                 w_o = (bp.get(who) or (0, 0, 0.5 * hh))[2] if who in bp else 0.5 * hh
                 if it["que"] == "abrazar":  # hasta tocarlo (los cuerpos apenas se pisan: sin atravesarse)
                     gap = abs(d) - 0.5 * (w_o + w_t) * 0.82
+                    cf = self._cara_px(tgt)
+                    if cf:  # de costado (27/12): se frena antes de taparle la cara al otro
+                        borde = cf[0] if d > 0 else cf[2]
+                        libre = abs(borde - px) - 0.43 * w_o if (borde - px) * d > 0 else 0.0
+                        gap = min(gap, libre)
+                        costado[id(it)] = True
                     tdx[id(it)] = math.copysign(max(0.0, gap), d)
                 else:  # detrás del otro: casi en su mismo lugar (lo tapa el de adelante)
                     tdx[id(it)] = d * 0.85
@@ -2374,11 +2380,22 @@ class Painter:
                     mira[id(it)] = (max(-1.0, min(1.0, (tp[0] - px) / (0.2 * W))),
                                     max(-1.0, min(1.0, (tp[1] - hy) / (0.2 * H))))
         m = AC.pose(est, dict(hh=hh, tt=self.now, dirx=dirx, tdx=tdx, mira=mira, detras=detras,
-                              con_brazos=con_brazos, quien=who))
+                              con_brazos=con_brazos, quien=who, de_costado=costado))
         m["puntos"] = puntos
         if jg is not None:
             self._pose_juego(m, jg)
         return m
+
+    def _cara_px(self, w):
+        """Caja de la cara de w en la capa (x0, y0, x1, y1), con la posición del cuadro anterior; None si no se dibujó."""
+        b_ = (getattr(self, "_box_prev", {}) or {}).get(w)
+        if not b_:
+            return None
+        px, top, _, hh = b_
+        key = w[2:] if w.startswith("G:") else w
+        (f0, f1), hw, xo, _ = MW.FACE.get(key, MW.FACE_G)
+        cx = px + xo * hh * (-1 if FACING.get(key, 0) and self._flip.get(w) else 1)
+        return cx - hw * hh, top + f0 * hh, cx + hw * hh, top + f1 * hh
 
     def _pose_juego(self, m, jg):
         """Cómo se lo ve mientras juega en la plaza (juegos.py): sentado, trepando o con los brazos en alto."""
@@ -3758,7 +3775,7 @@ class Painter:
         W, H = self.W, self.H
         esc = self.mcur["esc"]
         p = esc.plan_at(tt)
-        seg_ = esc.seguimiento(tt, W, H) if not self.mcur["ox"] else None  # la cámara acompaña a alguien (mundo.seguimiento)
+        seg_ = esc.seguimiento(tt, W, H, self.mcur["ox"]) if not self.mcur["ox"] or (W < H and esc.carrera is None) else None  # la cámara acompaña a alguien (mundo.seguimiento)
         if seg_:
             return seg_
         sp = p["sp"] if p else None
@@ -4014,7 +4031,7 @@ class Painter:
                         a = int(200 * (1 - k / 0.5) * (1 if int(k * 20) % 3 else 0.4))
                         d.rectangle([0, 0, W, H], fill=(255, 255, 235, a))
         # transición: en estilo 2, un círculo que se abre desde el centro (como en los dibujos animados)
-        tr_t = st if (si > 0 and st < 0.34) else None
+        tr_t = st if (si > 0 and st < 0.34 and not getattr(self, "corte_seco", False)) else None  # shorts: corte directo
         mcur = self.mcur if sg["kind"] == "scene" else None
         if mcur is not None and mcur["trans"] == "circulo" and 0 <= mcur["since"] < 0.34 and mcur["since"] < st:
             tr_t = mcur["since"]  # cambio de vista dentro de la escena: el mismo círculo que entre escenas

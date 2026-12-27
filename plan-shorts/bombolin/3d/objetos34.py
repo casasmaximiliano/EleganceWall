@@ -179,7 +179,50 @@ def sol34():
     return sc
 
 
-OBJS = dict(siete34=lambda: _siete(False), siete34_z=lambda: _siete(True), zapato34=_zapato, zapatito34=_zapato, nube34=nube34, paraguas34=paraguas34, hoja34=lambda: _hoja(False), hoja34_d=lambda: _hoja(True), sombrero34=sombrero34, sol34=sol34)
+
+def helado34(n=0):
+    """Helado que se derrite (gotas que chorrean por el cono) y se come: n = mordidas (0 entero, 1 sin la punta, 2 casi nada)."""
+    sc = setup()
+    ro, cr = mat("fresa34", (255, 150, 185), 0.28), mat("crema34", (255, 244, 212), 0.28)
+    M.cone((0, 0, 0.45), 0.02, 0.32, 0.9, mat("cono34", (225, 170, 95), 0.8))
+    for a in range(3):  # rejilla del cono
+        torus((0, 0, 0.42 + 0.18 * a), 0.155 + 0.064 * a, 0.012, mat("cono34b", (190, 130, 65), 0.8))
+    if n < 2:
+        sphere((0, 0, 1.0), (0.38, 0.38, 0.33), ro, seg=48)
+    else:  # queda un poquito, con el hueco del mordisco
+        sphere((0, 0, 0.9), (0.33, 0.33, 0.14), ro, seg=48)
+    for x, z, h in ((-0.26, 0.76, 0.17), (-0.05, 0.7, 0.24), (0.17, 0.75, 0.16), (0.29, 0.83, 0.1)):  # chorros
+        y = -math.sqrt(max(0.0, 0.33 ** 2 - x * x))
+        sphere((x, y * 0.92, z), (0.055, 0.05, h), ro, seg=24)
+        sphere((x, y * 0.92 - 0.01, z - h * 0.8), (0.066, 0.06, 0.07), ro, seg=24)
+    if n == 0:
+        sphere((0, 0, 1.45), (0.32, 0.32, 0.29), cr, seg=48)
+        for x, z in ((-0.2, 1.24), (0.1, 1.18), (0.25, 1.28)):
+            sphere((x, -0.25, z), (0.05, 0.05, 0.12), cr, seg=24)
+        sphere((0, -0.05, 1.8), (0.1, 0.1, 0.1), mat("cereza34", (220, 30, 45), 0.2), seg=24)
+    if n == 1:  # la bocha de arriba mordida: queda la mitad, con las marcas del mordisco
+        sphere((-0.1, 0.02, 1.33), (0.27, 0.28, 0.2), cr, seg=48)
+        for x, z in ((0.02, 1.47), (0.14, 1.4), (0.2, 1.3)):
+            sphere((x, -0.12, z), (0.09, 0.09, 0.07), mat("crema34b", (240, 222, 180), 0.5), seg=24)
+    cam(sc, (0, 0, 0.95), 2.2, height=1.0)
+    return sc
+
+
+def mancha34():
+    """Mancha de helado alrededor de la boca (se pega a la cara con ON; el centro queda libre)."""
+    sc = setup()
+    ro, cr = mat("fresa34", (255, 150, 185), 0.25), mat("crema34", (255, 244, 212), 0.25)
+    for k in range(13):
+        t = math.radians(150 + k * 20)
+        r = 0.62 + 0.05 * math.sin(k * 2.3)
+        q = 0.1 + 0.045 * math.sin(k * 1.7 + 1)
+        sphere((r * math.cos(t), 0, 0.9 + 0.62 * r * math.sin(t)), (q * 1.25, 0.05, q), ro if k % 3 else cr, seg=24)
+    sphere((0.42, 0, 0.36), (0.07, 0.05, 0.13), ro, seg=24)
+    cam(sc, (0, 0, 0.75), 1.9, height=0.4)
+    return sc
+
+OBJS = dict(siete34=lambda: _siete(False), siete34_z=lambda: _siete(True), zapato34=_zapato, zapatito34=_zapato, nube34=nube34, paraguas34=paraguas34, hoja34=lambda: _hoja(False), hoja34_d=lambda: _hoja(True), sombrero34=sombrero34, sol34=sol34,
+            helado34=helado34, helado34_1=lambda: helado34(1), helado34_2=lambda: helado34(2), mancha34=mancha34)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():
