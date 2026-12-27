@@ -409,7 +409,7 @@ def guest_img(name, mouth, h):
 
 def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
-SKY = {"plaza_tarde": ((178, 176, 250), (255, 214, 158)), "meadow_tarde": ((178, 176, 250), (255, 214, 158)), "meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
+SKY = {"plaza_tarde": ((255, 204, 190), (255, 226, 170)), "meadow_tarde": ((255, 204, 190), (255, 226, 170)), "meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
        "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
@@ -3924,7 +3924,7 @@ class Painter:
             self._poses = [it for it in stage if it.get("mode") == "pose"]
             self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
-            self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in sg.get("ret") or [])  # cielo de la tarde
+            self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))  # cielo de la tarde
             stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose")]
             # antes de la primera frase (la intro instrumental de un estribillo) ya se ven los objetos de la frase 0:
             # el primer cuadro del programa tiene que ser la miniatura (personaje + objeto)

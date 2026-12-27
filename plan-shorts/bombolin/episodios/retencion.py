@@ -529,6 +529,9 @@ class Luz:
             if on_seg:
                 self.tramos.append((sg["t0"], sg["t1"], False)); self.niveles.append(nv)
             for it in its:
+                if it.get("at") == "escena":  # toda la escena, desde el primer cuadro y sin fundido (también las cantadas)
+                    self.tramos.append((sg["t0"], sg["t1"], False)); self.niveles.append(it.get("nivel", "bajita"))
+                    continue
                 t = t_de(it, fr.get(si, []), "fin")
                 if t is None:
                     continue

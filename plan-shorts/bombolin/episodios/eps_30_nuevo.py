@@ -12,13 +12,13 @@ from juegos import JUEGO, tob_pt
 
 O = "G:Lolo"
 _P = [MU, dict(mode="theme", name="plaza")]
-_T = [*_P, dict(mode="luz", nivel="atardecer", frm=0, at="inicio")]
+_T = [*_P, dict(mode="luz", nivel="atardecer", frm=0, at="escena")]
 AB = lambda v, *f, **k: [CAM(v, i, fija=True, abierto=True, **k) for i in f]  # noqa: E731
 CER = lambda w, *f, z=1.35, v="tobogan": [CAM(v, i, fija=True, abierto=True, sigue=w, zoom=z) for i in f]  # noqa: E731
 CORRE = lambda w, a, f, **k: WALK(w, a, f, correr=True, **k)  # noqa: E731
 TEMB = lambda f, *ws: [A(w, "temblar", f) for w in ws]  # noqa: E731
 TOB = lambda w, f, **k: JUEGO("tobogan", w, f, **k)  # noqa: E731
-MONTE = (-4.7, -3.0)     # la montañita de arena, delante del arenero
+MONTE = (-2.3, -0.7)     # la montañita de arena, a la derecha del arenero
 ARR = dict(ya=True, queda=True)
 AIRE_D, AIRE_I = tob_pt(0.7, 1.95), tob_pt(0.5, -2.0)          # al lado de la torre, volando
 VUELA = lambda w, a, f, z=1.5: WALK(w, a, f, alto=z, libre=True)  # noqa: E731
@@ -272,7 +272,7 @@ S30 = [
 ]
 
 # lugares cómodos en la vista «tobogan» (el tobogán baja en diagonal: su final queda en (−3,4; 2,8))
-P1, P5, PA = (-0.6, 2.1), (-2.0, 3.4), (-6.8, 2.1)     # a la derecha del tobogán (sin taparlo), al lado, y a la izquierda, detrás del arenero
+P1, P5, PA = (-0.9, 2.35), (-2.0, 3.4), (-6.8, 2.1)     # a la derecha del tobogán (sin taparlo), al lado, y a la izquierda, detrás del arenero
 LI, LD, ZE = (-7.4, 2.8), (-2.2, 4.8), tob_pt(-2.1, -2.0)     # Lula a la izquierda o a la derecha, y Zumbi al lado de la escalera
 EN = lambda k: f"borde{k}"  # noqa: E731
 SUBE_LOLO = lambda a, f: WALK(O, EN(a), f, alto=0, libre=True)  # noqa: E731
@@ -290,20 +290,20 @@ STAGE30 = {
     5: [*_P, *AB("escalera", 0), *AB("tobogan", 1, 3, 4, 5, 6), *AB("arriba", 2), *_cast(("ABU", tob_pt(-2.9, -0.8)), ("TOTO", P5), ("PIPO", P1), ("ZUMBI", (-5.9, 0.9)), (O, EN(1))),
         TOB("ABU", 0, para=3), CARA("TOTO", "sorpresa", 1), *FIU(3), A("ZUMBI", "girar", 4), CARA("TOTO", "miedo", 5), A("TOTO", "temblar", 5), A("PIPO", "senalar", 6, hacia="TOTO"), A("ZUMBI", "senalar", 6, hacia="TOTO"), CARA("TOTO", "miedo", 6)],
     6: [*_P, *AB("escalera", 0, 1), *AB("tobogan", 2), *AB("arriba", 3), *_cast(("TOTO", tob_pt(-2.7, -0.9)), ("PIPO", P1), ("LULA", LI), ("ZUMBI", (-5.6, 2.4)), (O, EN(2))),
-        TOB("TOTO", 0, queda=True), CARA("TOTO", "sorpresa", 1), A("PIPO", "aplaudir", 2), CARA("TOTO", "miedo", 3), *TEMB(3, "TOTO"), SFX("suspenso", 3)],
+        TOB("TOTO", 0, sube=8.5, queda=True), CARA("TOTO", "sorpresa", 1), A("PIPO", "aplaudir", 2), CARA("TOTO", "miedo", 3), *TEMB(3, "TOTO"), SFX("suspenso", 3)],
     7: [*_P, *AB("cima", 0, 1, 2), *AB("arriba", 3), *_cast(("PIPO", (-2.0, 0.6)), ("ABU", (-3.9, -0.4)), ("ZUMBI", (-0.8, 1.9)), ("LULA", (-5.6, 0.4))), TOB("TOTO", 0, **ARR),
         A("PIPO", "brazos_arriba", 0), A("ZUMBI", "saltitos", 0), A("ABU", "mirar_camara", 1), A("PIPO", "saltitos", 2), CARA("TOTO", "miedo", 3), *TEMB(3, "TOTO"), SFX("suspenso", 1)],
     8: [*_P, *AB("arriba", 0, 1), *AB("escalera", 2, 3), *CER(O, 4, z=1.7), *_cast(("ZUMBI", AIRE_D), ("PIPO", P1), (O, EN(2))), TOB("TOTO", 0, ya=True, para=2, vuelve=True), VUELA("ZUMBI", AIRE_D, 0),
         A("ZUMBI", "saltitos", 0), CARA("TOTO", "verguenza", 1), VUELA("ZUMBI", ZE, 2, 1.3), WALK(O, EN(3), 4, alto=1.2, libre=True), SFX("whoosh", 4)],
     9: [*_P, *AB("general", 0, 1, 4), *[CAM("general", k) for k in (2, 3, 5, 6)], *_cast(("TOTO", (-1.4, -0.4)), ("PIPO", (0.5, 0.2)), ("ZUMBI", (-3.2, 0.5)), ("LULA", (2.6, 0.6)), ("ABU", (4.5, -0.2))),
         A("TOTO", "agacharse", 1), A("ZUMBI", "girar", 2), CARA("TOTO", "verguenza", 3), A("TOTO", "senalar", 5, hacia="cielo"), A("TOTO", "saltitos", 5), A("ABU", "mirar_camara", 6)],
-    11: [*_P, *AB("general", 0, 1, 2, 5), *[CAM("general", k) for k in (3, 4, 6)], *_cast(("TOTO", (-0.9, -0.2)), ("PIPO", (1.9, 0.3)), ("ZUMBI", (-3.0, 0.6)), ("LULA", (3.4, 0.8))),
+    11: [*_P, *AB("general", 0, 1, 2, 5), *[CAM("general", k) for k in (3, 4, 6)], *_cast(("TOTO", (-0.9, -0.2)), ("PIPO", (3.1, 0.2)), ("ZUMBI", (-3.0, 0.6)), ("LULA", (5.2, 0.9))),
          ON("globo30", "TOTO", 0, 4, at=(0.24, -0.42), w=0.6, magia=True), ON("pop30", "TOTO", 5, 5, at=(0.24, -0.42), w=0.95, magia=True), A("TOTO", "saltitos", 1), A("LULA", "girar", 2), CARA("PIPO", "miedo", 3), A("PIPO", "senalar", 3, hacia="TOTO"), A("TOTO", "saltar_alto", 4),
          SFX("crash", 5), CARA("ZUMBI", "sorpresa", 5), CARA("TOTO", "sorpresa", 5), CARA("TOTO", "verguenza", 6)],
     12: [*_P, *AB("general", 0, 5), *[CAM("general", k) for k in (1, 2, 3, 4)], *_cast(("ABU", (1.4, -0.6)), ("TOTO", (-0.9, 0.0)), ("PIPO", (3.4, 0.4)), ("LULA", (-3.4, 0.6)), ("ZUMBI", (5.0, 0.8))),
          CARA("TOTO", "sorpresa", 1), A("TOTO", "mirar_camara", 1), A("ABU", "agacharse", 2), A("PIPO", "brazos_arriba", 3), A("TOTO", "senalar", 4, hacia="derecha"), CORRE("PIPO", (6.4, 1.2), 5), CORRE("TOTO", (4.2, 1.0), 5)],
-    13: [*_P, *AB("arenero", 0, 1, 2, 3, 4, 5), *_cast(("TOTO", (-6.7, -2.6)), ("PIPO", (-2.0, -1.4)), ("ZUMBI", (-2.6, 0.2)), ("LULA", (-7.6, 0.4))),
-         A("PIPO", "senalar", 0, hacia="izquierda"), A("TOTO", "saltitos", 1), G("monte30", MONTE, 0.8, 0), WALK("TOTO", (MONTE[0], MONTE[1] + 0.05), 1, alto=0.66, libre=True), A("TOTO", "rodar", 2), WALK("TOTO", (-2.9, -3.1), 2), CARA("LULA", "risa", 3), A("LULA", "saltitos", 3), CARA("TOTO", "sorpresa", 4), A("TOTO", "temblar", 4),
+    13: [*_P, *AB("arenero", 0, 1, 2, 3, 4, 5), *_cast(("TOTO", (-4.6, -2.0)), ("PIPO", (-6.9, -1.3)), ("ZUMBI", (-4.0, 1.8)), ("LULA", (-7.6, 0.4))),
+         A("PIPO", "senalar", 0, hacia="derecha"), A("TOTO", "saltitos", 1), G("monte30", MONTE, 0.8, 0, solido=False), WALK("TOTO", (MONTE[0], MONTE[1] - 0.03), 1, alto=0.5, libre=True), A("TOTO", "rodar", 2), WALK("TOTO", (-4.6, -2.1), 2), CARA("LULA", "risa", 3), A("LULA", "saltitos", 3), CARA("TOTO", "sorpresa", 4), A("TOTO", "temblar", 4),
          A("ZUMBI", "girar", 5), CARA("TOTO", "risa", 5)],
     14: [*_P, *AB("subibaja", 0, 1, 2, 3, 4, 5, 6, 7), *_cast(("TOTO", (4.5, 1.7)), ("PIPO", (8.9, 1.2)), ("ZUMBI", (6.3, 4.6))), JUEGO("subibaja_izq", "TOTO", 0, **ARR), JUEGO("subibaja_der", "PIPO", 3, hasta=9),
          CARA("TOTO", "sorpresa", 1), A("ZUMBI", "senalar", 2, hacia="PIPO"), CARA("TOTO", "sorpresa", 4), CARA("TOTO", "risa", 6), VUELA("ZUMBI", (6.3, 4.6), 2, 1.7), A("ZUMBI", "saltitos", 7)],
@@ -319,20 +319,20 @@ STAGE30 = {
          CARA("TOTO", "verguenza", 0, 1), CARA("TOTO", "sorpresa", 3), A("PIPO", "brazos_arriba", 4), WALK("LULA", (-1.9, -0.1), 5), A("LULA", "abrazar", 6, hacia="TOTO")],
     21: [*_P, *AB("general", 0, 3, 5, 6), *[CAM("general", k) for k in (1, 2, 4)], *_cast(("TOTO", (-0.5, -0.4)), ("PIPO", (-2.7, 0.1)), ("LULA", (-4.9, 0.6)), ("ABU", (1.8, -0.6)), ("ZUMBI", (4.4, 0.5))),
          A("LULA", "temblar", 0), SFX("trueno", 0, at="fin"), A("ZUMBI", "temblar", 1), A("PIPO", "agacharse", 2), A("TOTO", "senalar", 3, hacia="ABU"), CARA("ABU", "verguenza", 4), CARA("TOTO", "risa", 5), A("TOTO", "balancearse", 5),
-         WALK("TOTO", (0.3, -0.6), 5), CARA("ABU", "risa", 6), A("ABU", "carcajada", 6), CARA("TOTO", "risa", 6)],
+         WALK("TOTO", (0.3, -0.6), 5), CARA("LULA", "risa", 6), CARA("ABU", "risa", 6), A("ABU", "carcajada", 6), CARA("TOTO", "risa", 6)],
     22: [*_T, *AB("tobogan", 0, 2), *AB("arriba", 1, 3, 4, 5), *_cast((O, EN(8)), ("PIPO", P1), ("TOTO", P5), ("ZUMBI", (-6.4, 1.6)), ("LULA", (-7.2, 3.0))), A("ZUMBI", "senalar", 0, hacia="cielo"), VUELA("ZUMBI", AIRE_D, 0),
          WALK(O, EN(9), 0, alto=2.38, libre=True), A(O, "saltitos", 1), SFX("tada", 1), A("PIPO", "aplaudir", 2), *TEMB(4, O), SFX("suspenso", 4), VUELA("LULA", AIRE_I, 3, 1.4), CARA("LULA", "sorpresa", 5)],
     23: [*_T, POSE(O, "Lolo escondido", 0, 6), *AB("arriba", 0, 1, 2, 3, 4), *AB("tobogan", 5), *AB("arriba", 6), *_cast((O, EN(9)), ("ZUMBI", AIRE_D), ("LULA", AIRE_I), ("PIPO", P1), ("TOTO", P5)), VUELA("ZUMBI", AIRE_D, 0), VUELA("LULA", AIRE_I, 0, 1.4),
          SFX("plop", 0), *TEMB(0, O), VUELA("ZUMBI", tob_pt(0.3, 0.1), 1, 2.1), A("ZUMBI", "temblar", 2), VUELA("ZUMBI", AIRE_D, 3), A("LULA", "estirarse", 3), SFX("whoosh", 3), *TEMB(4, O), A("PIPO", "saltitos", 5)],
-    25: [*_T, POSE(O, "Lolo escondido", 0, 5), *AB("tobogan", 0, 1, 2, 4, 6), *AB("arriba", 3, 5), *_cast(("TOTO", (-2.0, 1.5)), ("PIPO", P1), ("ABU", PA), ("LULA", LD), ("ZUMBI", (-5.2, 3.0)), (O, EN(9))),
+    25: [*_T, POSE(O, "Lolo escondido", 0, 5), *AB("tobogan", 0, 1, 2, 4, 6), *AB("arriba", 3, 5), *_cast(("TOTO", (-2.0, 1.5)), ("PIPO", P1), ("ABU", PA), ("LULA", LD), ("ZUMBI", (-6.5, 3.8)), (O, EN(9))),
          A("TOTO", "mirar_camara", 1), A("TOTO", "senalar", 2, hacia="cielo"), A("TOTO", "brazos_arriba", 4), CORRE("TOTO", tob_pt(-0.9, -2.2), 6)],
-    26: [*_T, *AB("escalera", 0, 1, 2, 3), *_cast(("TOTO", tob_pt(-2.7, -0.9)), ("PIPO", tob_pt(-2.6, -2.4)), ("ZUMBI", ZE), ("LULA", tob_pt(-1.4, 2.4)), ("ABU", tob_pt(-0.4, -3.6))), TOB("TOTO", 1, trepa=False, sube=6.5, queda=True), VUELA("ZUMBI", tob_pt(-1.2, -1.9), 0, 1.7), VUELA("LULA", tob_pt(-1.4, 2.4), 0, 1.6),
+    26: [*_T, *AB("escalera", 0, 1, 2, 3), *_cast(("TOTO", tob_pt(-2.7, -0.9)), ("PIPO", tob_pt(-2.6, -2.4)), ("ZUMBI", ZE), ("LULA", LI), ("ABU", tob_pt(-0.4, -3.6))), TOB("TOTO", 1, trepa=False, sube=11.0, queda=True), VUELA("ZUMBI", tob_pt(-1.2, -1.9), 0, 1.7),
          A("PIPO", "mirar_camara", 0), A("PIPO", "aplaudir", 3)],
     27: [*_T, *AB("arriba", 0, 1, 2, 3, 4), *_cast((O, EN(9)), ("ZUMBI", AIRE_D)), TOB("TOTO", 0, **ARR), VUELA("ZUMBI", AIRE_D, 0), *TEMB(1, O), *TEMB(2, "TOTO"), *TEMB(3, O), CARA("TOTO", "risa", 4)],
     28: [*_T, *AB("cima", 0, 1, 2, 3), *_cast(("PIPO", (-2.0, 0.6)), ("ABU", (-3.9, -0.4)), ("ZUMBI", (-0.8, 1.9)), ("LULA", (-5.6, 0.4)), (O, EN(9))), TOB("TOTO", 0, **ARR), A("PIPO", "brazos_arriba", 1), A("ABU", "saltitos", 1), A("ZUMBI", "girar", 1), A("PIPO", "saltitos", 2), A("LULA", "saltitos", 3)],
-    29: [*_T, *AB("arriba", 0, 2), *AB("tobogan", 1, 3, 4), *_cast(("PIPO", P1), ("LULA", LD), ("ABU", PA), ("ZUMBI", (-5.2, 3.2))), TOB("TOTO", 0, ya=True, para=3),
+    29: [*_T, *AB("arriba", 0, 2), *AB("tobogan", 1, 3, 4), *_cast(("PIPO", P1), ("LULA", LD), ("ABU", PA), ("ZUMBI", (-6.5, 3.8))), TOB("TOTO", 0, ya=True, para=3),
          ON("lolo30", "TOTO", 0, at=(0.0, 0.0), w=0.36, magia=True), A("PIPO", "mirar_camara", 1), *FIU(3), CARA("TOTO", "risa", 4), *[A(w, "saltar_alto", 4) for w in ("ZUMBI", "PIPO", "LULA")], SFX("tada", 4)],
-    30: [*_T, *AB("tobogan", 0, 1, 4), *AB("tobogan", 2, 3, 5), *_cast(("TOTO", (-2.7, 1.6)), (O, (-3.9, 0.7)), ("PIPO", P1), ("ABU", PA), ("LULA", LD), ("ZUMBI", (-5.2, 3.4))),
+    30: [*_T, *AB("tobogan", 0, 1, 4), *AB("tobogan", 2, 3, 5), *_cast(("TOTO", (-2.7, 1.6)), (O, (-3.9, 0.7)), ("PIPO", P1), ("ABU", PA), ("LULA", LD), ("ZUMBI", (-6.5, 3.8))),
          A("PIPO", "brazos_arriba", 0), A("TOTO", "saltar_alto", 1), CARA("TOTO", "risa", 3), A(O, "saltitos", 4), CARA("TOTO", "risa", 5), WALK(O, (-3.7, 0.95), 4)],
     31: [*_T, *AB("tobogan", 0, 1, 2, 4, 5), *AB("arriba", 3), *_cast(("PIPO", tob_pt(-2.7, -0.6)), ("ABU", tob_pt(-3.3, -1.2)), ("ZUMBI", (-6.4, 1.4)), ("LULA", LI), ("TOTO", tob_pt(-3.9, -0.3))), TOB("PIPO", 0, ya=True, para=1), TOB("ABU", 0, para=2), TOB("TOTO", 1, para=4),
          *FIU(1), *FIU(2), *FIU(4), WALK("PIPO", P1, 2), WALK("ABU", (-1.9, 3.6), 3), VUELA("LULA", AIRE_I, 1, 1.4), ON("lolo30", "TOTO", 0, at=(0.0, 0.0), w=0.36), *[A(w, "saltar_alto", 5) for w in ("PIPO", "ZUMBI")]],

@@ -2276,7 +2276,7 @@ def _coro_tobogan(who="PIPO", otro="TOTO", tercero="ZUMBI", lolo=False):
         # «¡Miro abajo y veo mis pies!»
         ("meadow", who, [*_va30("arriba"), *_pos(**{who: (-8.0, 8.0)}), _jg("tobogan", who, ya=True, queda=True), *g, *_emo29("sorpresa", who)]),
         # «¡Bajo, bajo, fiu, fiu, fiu!»
-        ("meadow", f"{who} {otro} {al}", [*_va30("tobogan"), *_pos(**{who: (-8.0, 8.0), otro: (-0.6, 2.1), "LULA": (-7.4, 2.8)}), _jg("tobogan", who, ya=True, para=0), *g, *_emo29("risa", who), _ac(otro, "brazos_arriba")]),
+        ("meadow", f"{who} {otro} {al}", [*_va30("tobogan"), *_pos(**{who: (-8.0, 8.0), otro: (-1.1, 2.5), "LULA": (-7.4, 2.8)}), _jg("tobogan", who, ya=True, para=0), *g, *_emo29("risa", who), _ac(otro, "brazos_arriba")]),
         # «¡Qué cosquillas tienes tú!»
         ("meadow", f"{who} {otro} {tercero} {al}", [*_va30("general", False), *_pos(**{who: (-0.5, -0.5), otro: (-2.6, 0.0), tercero: (1.7, -0.1), "LULA": (3.9, 0.7)}), *g, _ac(who, "mirar_camara"), _ac(who, "saltitos"), _ac(otro, "carcajada"), *_emo29("risa", who, otro)]),
     ]
@@ -2326,7 +2326,7 @@ ESCENAS_TOBOGAN = {
         ("meadow", "PIPO TOTO", [*_va30("general", False), *_pos(PIPO=(-1.4, -0.6), TOTO=(0.9, -0.5)), _ac("PIPO", "abrazar", hacia="TOTO"), *_emo29("risa", "TOTO")]),
     ],
 }
-_TARDE30 = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")     # los pedacitos que caen después de que baja el sol
+_TARDE30 = dict(mode="luz", nivel="atardecer", frm=0, at="escena")     # los pedacitos que caen después de que baja el sol
 _de_tarde = lambda esc: {k: [(a, b, [*c, _TARDE30]) for a, b, c in v] for k, v in esc.items()}  # noqa: E731
 ESCENAS_TOBOGAN_TARDE = _de_tarde(ESCENAS_TOBOGAN)
 ESCENAS_TOBOGAN_FIN = _de_tarde(dict(ESCENAS_TOBOGAN, **{"Final Chorus": _coro_tobogan("TOTO", "PIPO", "ZUMBI", True)}))
@@ -2608,6 +2608,10 @@ def _escena(th, cast, stage, bpm):
     if any(it["mode"] == "quietos" for it in stage):  # congelados: nadie baila en esta escena
         sg["dance"] = 0
         stage = [it for it in stage if it["mode"] != "quietos"]
+    luz = [it for it in stage if it["mode"] == "luz" and it.get("at") == "escena"]  # luz de la tarde en toda la escena cantada
+    if luz:
+        sg["ret"] = luz
+        stage = [it for it in stage if it not in luz]
     sg["stage"] = [it for it in stage if it["mode"] not in ("race", "vertical") + MUNDO_MODES
                    and not it.get("solo25d" if en_mundo else "solo3d")]
     if en_mundo:

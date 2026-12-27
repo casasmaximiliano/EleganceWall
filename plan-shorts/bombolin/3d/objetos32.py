@@ -4,6 +4,7 @@ import math
 import os
 import random
 
+import bpy
 import modelos as M
 from modelos import cyl, mat, sphere
 from objetos import cam, setup
@@ -55,21 +56,54 @@ def pop30():
 
 
 def monte30():
-    """Montañita de arena: loma suave con ondas y granitos, una banderita y una palita clavada."""
-    from rosaura import fundir, piel
+    """Montañita de arena: una loma lisa y mate, con surcos suaves, grano fino y una palita clavada."""
+    from mathutils import noise, Vector
     sc = setup()
-    P = [((0, 0, 0.10), (0.95, 0.80, 0.30), None), ((0.02, 0.05, 0.32), (0.66, 0.58, 0.36), None), ((0.0, 0.06, 0.58), (0.36, 0.34, 0.26), None), ((-0.55, -0.1, 0.05), (0.5, 0.5, 0.16), None), ((0.6, 0.0, 0.04), (0.5, 0.5, 0.15), None)]
-    A1, A2 = (246, 208, 138), (222, 176, 104)
+    NR, NA, R = 70, 160, 1.12
 
-    def color(p, n):
-        k = 0.5 + 0.5 * math.sin(p.z * 34 + 2.2 * math.sin(p.x * 3.1) + p.y * 4)
-        return tuple(a * (1 - 0.35 * k) + b * 0.35 * k for a, b in zip(A1, A2))
-    fundir(P, color, "arena", piel("arena30", 0.95, 0.006, 60), voxel=0.016, suave=6)
-    r = random.Random(5)
-    for _ in range(26):
-        a, d = r.uniform(math.pi, 2 * math.pi), r.uniform(0.95, 1.2)
-        sphere((d * math.cos(a), 0.8 * d * math.sin(a), 0.02), (r.uniform(0.02, 0.045),) * 3, mat("grano", A2, 0.95), name="grano")
-    cam(sc, (0, 0, 0.42), 2.4, height=0.9)
+    def alto(x, y):
+        a, q = math.atan2(y, x), noise.noise(Vector((x * 1.7, y * 1.7, 3.0)))
+        r = math.hypot(x, y) / (R * (1 + 0.07 * noise.noise(Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 7.0)))))
+        if r >= 1:
+            return 0.0
+        h = 0.80 * (0.5 + 0.5 * math.cos(math.pi * r ** 0.86)) ** 0.95
+        lomo = min(1.0, r * 3) * (1 - r)
+        return h + lomo * (0.10 * q + 0.035 * noise.noise(Vector((x * 6, y * 6, 1.0))) + 0.012 * noise.noise(Vector((x * 22, y * 22, 2.0))))
+    vs, fs = [(0, 0, alto(0, 0))], []
+    for i in range(1, NR + 1):
+        for k in range(NA):
+            a, r = 2 * math.pi * k / NA, R * 1.06 * i / NR
+            vs.append((r * math.cos(a), r * math.sin(a), alto(r * math.cos(a), r * math.sin(a)) - (0.02 if i == NR else 0)))
+    fs += [(0, 1 + k, 1 + (k + 1) % NA) for k in range(NA)]
+    for i in range(NR - 1):
+        b, c = 1 + i * NA, 1 + (i + 1) * NA
+        fs += [(b + k, c + k, c + (k + 1) % NA, b + (k + 1) % NA) for k in range(NA)]
+    me = bpy.data.meshes.new("arena")
+    me.from_pydata(vs, [], fs)
+    me.polygons.foreach_set("use_smooth", [True] * len(fs))
+    o = bpy.data.objects.new("arena", me)
+    sc.collection.objects.link(o)
+    m = bpy.data.materials.new("arena")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"][0]
+    b.inputs["Roughness"].default_value = 1.0
+    b.inputs["Specular IOR Level"].default_value = 0.05
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 90, 6
+    ra = nt.nodes.new("ShaderNodeValToRGB")
+    lin = lambda c: tuple((v / 255) ** 2.2 for v in c) + (1,)  # noqa: E731
+    ra.color_ramp.elements[0].position, ra.color_ramp.elements[0].color = 0.36, lin((214, 166, 98))
+    ra.color_ramp.elements[1].position, ra.color_ramp.elements[1].color = 0.62, lin((240, 200, 132))
+    bu = nt.nodes.new("ShaderNodeBump")
+    bu.inputs["Strength"].default_value, bu.inputs["Distance"].default_value = 0.35, 0.02
+    nt.links.new(n.outputs[0], ra.inputs[0]); nt.links.new(ra.outputs[0], b.inputs["Base Color"])
+    nt.links.new(n.outputs[0], bu.inputs["Height"]); nt.links.new(bu.outputs[0], b.inputs["Normal"])
+    me.materials.append(m)
+    # palita azul clavada al costado
+    tube([(0.62, -0.42, 0.16), (0.71, -0.45, 0.39), (0.80, -0.48, 0.62)], 0.035, mat("palita", (58, 128, 226), 0.35))
+    sphere((0.81, -0.483, 0.65), (0.10, 0.05, 0.05), mat("palita", (58, 128, 226), 0.35), name="mango")
+    cam(sc, (0, 0, 0.38), 2.5, height=0.9)
     return sc
 
 
