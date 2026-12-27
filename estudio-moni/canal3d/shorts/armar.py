@@ -5,7 +5,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.
 from datos import SHORTS
 from pocketsphinx import Decoder
 FPS, SR, COLA = 24, 48000, 1.5
-FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav', 'ep03': 'out/ep03/mezcla_en.wav'}   # la mezcla ya trae voz_gan y fondo_gan
+SECO = {'ep04'}   # terminan en el remate: sin cola de música ni placa final
+FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav', 'ep03': 'out/ep03/mezcla_en.wav', 'ep04': 'out/ep04/mezcla_en.wav'}   # la mezcla ya trae voz_gan y fondo_gan
 AJ = json.load(open('shorts/encuadres.json')) if os.path.exists('shorts/encuadres.json') else {}
 def leer(f, sr, ch):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(sr), '-ac', str(ch), '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -30,7 +31,7 @@ def cola_limpia(A, corte, ep):
     B[corte:] = m[idx(h, h + n)] * gan; B[corte - f:corte] = A[corte - f:corte] * (1 - r) + m[idx(h - f, h)] * gan * r
     print(f'   cola: {t}, correlación {q:.2f}, ganancia {gan:.2f}, corte {corte / SR:.2f} s de {len(A) / SR:.2f}'); return B
 DEC = {None: Decoder(samprate=16000, lm=None, loglevel='FATAL'), 1e-120: Decoder(samprate=16000, lm=None, loglevel='FATAL', beam=1e-120, wbeam=1e-100, pbeam=1e-120)}
-EXTRA = {"rent's": 'R EH N T S', 'unjam': 'AH N JH AE M'}
+EXTRA = {"rent's": 'R EH N T S', 'brandt': 'B R AE N T', 'soundproof': 'S AW N D P R UW F', 'politest': 'P AH L AY T AH S T', 'pm': 'P IY EH M', 'unjam': 'AH N JH AE M'}
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 def palabras(s): return [w for w in (norm(x) for x in re.split(r'[\s\-]+', s)) if w]
 def casar(seg, ws):
@@ -52,7 +53,7 @@ def casar(seg, ws):
     return out
 def alinear(ep, l):
     """[(palabra, t0, t1)] relativo al episodio. Prueba varios márgenes y haces de búsqueda; si nada sirve, reparte por largo."""
-    ws = palabras(l['texto']); t0, t1 = l['t0'], l['t1']; err = ''; mejor = None
+    ws = palabras(re.sub(r'\b202([456])\b', lambda m: 'twenty twenty-' + {'4': 'four', '5': 'five', '6': 'six'}[m.group(1)], l['texto'])); t0, t1 = l['t0'], l['t1']; err = ''; mejor = None
     for beam in (None, 1e-120):
         for m0, m1 in ((.1, .15), (.0, .05), (.25, .3), (.05, .4)):
             a = max(0, t0 - m0); pcm = M16[ep][int(a * 16000):int((t1 + m1) * 16000)].tobytes()
@@ -94,7 +95,7 @@ for sid, S in SHORTS.items():
         a = l['t0'] - .08; b = min(prox - .08, l['t1'] + .45)
         if segs and segs[-1]['ult'] == i - 1 and a - segs[-1]['b'] < .3: segs[-1]['b'] = b; segs[-1]['ult'] = i; segs[-1]['ls'].append((l, txt, big))
         else: segs.append({'a': max(0, a), 'b': b, 'ult': i, 'ls': [(l, txt, big)]})
-    segs[-1]['b'] = segs[-1]['ls'][-1][0]['t1'] + COLA
+    if ep not in SECO: segs[-1]['b'] = segs[-1]['ls'][-1][0]['t1'] + COLA
     for k, s in enumerate(segs):
         fa = round(s['a'] * FPS); n = round((s['b'] - s['a']) * FPS); base = g / FPS - fa / FPS; fb = fa + n
         E = EDL[ep]; ini = [round(t['t0'] * FPS) for t in E] + [10**9]
@@ -105,7 +106,7 @@ for sid, S in SHORTS.items():
             if k == len(segs) - 1 and y < fb and fb - y < 1.6 * FPS and y >= fin_real - 12: y = fb          # la cola se queda en la última toma
             tomas.append({'i': j, 'k': E[j]['k'], 'p': E[j]['p'], 'dur': (ini[j + 1] - ini[j]) / FPS if j + 1 < len(E) else E[j]['dur'], 'l0': x - ini[j], 'n': y - x, 'g': g + x - fa}); x = y
         A = MIX[ep][round(fa / FPS * SR):round(fb / FPS * SR)].copy()
-        if k == len(segs) - 1 and s['ult'] + 1 < len(L): A = cola_limpia(A, round((L[s['ult'] + 1]['t0'] - .1 - fa / FPS) * SR), ep)
+        if ep not in SECO and k == len(segs) - 1 and s['ult'] + 1 < len(L): A = cola_limpia(A, round((L[s['ult'] + 1]['t0'] - .1 - fa / FPS) * SR), ep)
         f = int(.05 * SR); r = np.linspace(0, 1, f)[:, None]; A[:f] *= r; A[-f:] *= r[::-1]
         audio.append(A)
         for l, txt, big in s['ls']:
@@ -145,8 +146,8 @@ for sid, S in SHORTS.items():
     tomas = lar
     for a, b in zip(bigs, bigs[1:]): a['t1'] = min(a['t'] + 2.2, b['t'] - .1)
     if bigs: bigs[-1]['t1'] = min(bigs[-1]['t'] + 2.2, g / FPS)
-    A = np.concatenate(audio); f = int(.4 * SR); A[-f:] *= np.linspace(1, 0, f)[:, None]
+    A = np.concatenate(audio); f = int((.12 if ep in SECO else .4) * SR); A[-f:] *= np.linspace(1, 0, f)[:, None]
     d = f'out/shorts/{sid}'; os.makedirs(d, exist_ok=True)
     w = wave.open(d + '/audio.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.clip(A, -32767, 32767).astype(np.int16).tobytes()); w.close()
-    json.dump({'id': sid, 'ep': ep, 'n': g, 'fps': FPS, 'gancho': S['gancho'], 'tomas': tomas, 'caps': caps, 'bigs': bigs, 'fin': segs[-1]['ls'][-1][0]['t1'] - segs[-1]['b'] + g / FPS}, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump({'id': sid, 'ep': ep, 'n': g, 'fps': FPS, 'gancho': S['gancho'], 'tomas': tomas, 'caps': caps, 'bigs': bigs, 'fin': 1e9 if ep in SECO else segs[-1]['ls'][-1][0]['t1'] - segs[-1]['b'] + g / FPS}, open(d + '/plan.json', 'w'), ensure_ascii=False, indent=1)
     print(sid, f'{g / FPS:.1f}s', len(tomas), 'tomas', g, 'cuadros')
