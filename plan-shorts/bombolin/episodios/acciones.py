@@ -235,7 +235,7 @@ def pose(estados, ctx):
             m["rot"] += 5.0 * k
             m["boca"] = 0 if m["boca"] is None else m["boca"]
             m["quieto"] = max(m["quieto"], k)
-            m["zzz"] = max(m["zzz"], k)
+            m["zzz"] = max(m["zzz"], k if it.get("zetas", True) else 0.0)   # zetas=False: solo cierra los ojos
             brazos(0.0, 0.0, 0.6 * k)
         elif q == "abrazar":
             m["dx"] += ctx.get("tdx", {}).get(key, 0.0) * k

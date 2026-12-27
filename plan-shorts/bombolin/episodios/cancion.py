@@ -2268,15 +2268,15 @@ def _jg(nombre, who, **k):
 
 
 def _coro_tobogan(who="PIPO", otro="TOTO", tercero="ZUMBI", lolo=False):
-    g = [dict(sp="lolo30", em="•", mode="on", who=who, at=(0.0, 1.02), w=0.36, frm=0)] if lolo else []
+    g = [dict(sp="lolo30", em="•", mode="on", who=who, at=(0.0, 0.0), w=0.36, frm=0)] if lolo else []
     al = "LULA:happy"
     return [
         # «¡Subo, subo, un, dos, tres!»
-        ("meadow", f"{who} {tercero}", [*_va30("escalera"), *_pos(**{who: (-8.0, 8.0), tercero: (-9.0, 4.6)}), _jg("tobogan", who, trepa=True), *g, _ac(tercero, "saltitos")]),
+        ("meadow", f"{who} {tercero}", [*_va30("escalera"), *_pos(**{who: (-8.0, 8.0), tercero: (-8.8, 7.4)}), _jg("tobogan", who, trepa=True), *g, _ac(tercero, "saltitos")]),
         # «¡Miro abajo y veo mis pies!»
         ("meadow", who, [*_va30("arriba"), *_pos(**{who: (-8.0, 8.0)}), _jg("tobogan", who, ya=True, queda=True), *g, *_emo29("sorpresa", who)]),
         # «¡Bajo, bajo, fiu, fiu, fiu!»
-        ("meadow", f"{who} {otro} {al}", [*_va30("tobogan"), *_pos(**{who: (-8.0, 8.0), otro: (-1.6, 0.8), "LULA": (-0.3, 2.6)}), _jg("tobogan", who, ya=True, para=0), *g, *_emo29("risa", who), _ac(otro, "brazos_arriba")]),
+        ("meadow", f"{who} {otro} {al}", [*_va30("tobogan"), *_pos(**{who: (-8.0, 8.0), otro: (-0.6, 2.1), "LULA": (-7.4, 2.8)}), _jg("tobogan", who, ya=True, para=0), *g, *_emo29("risa", who), _ac(otro, "brazos_arriba")]),
         # «¡Qué cosquillas tienes tú!»
         ("meadow", f"{who} {otro} {tercero} {al}", [*_va30("general", False), *_pos(**{who: (-0.5, -0.5), otro: (-2.6, 0.0), tercero: (1.7, -0.1), "LULA": (3.9, 0.7)}), *g, _ac(who, "mirar_camara"), _ac(who, "saltitos"), _ac(otro, "carcajada"), *_emo29("risa", who, otro)]),
     ]
@@ -2309,7 +2309,7 @@ ESCENAS_TOBOGAN = {
         ("meadow", f"{_LOL} LULA:happy", [dict(mode="mundo", tema="plaza"), dict(mode="cam", vista="tobogan", frm=0, fija=True, abierto=True, sigue=_LOL, zoom=1.7), *_pos(**{_LOL: "borde3", "LULA": (-6.8, 1.6)}),
                                           dict(mode="walk", who=_LOL, to="borde4", frm=0, alto=1.55, libre=True), _ac("LULA", "balancearse")]),
         # «voy subiendo hasta el sol.»
-        ("meadow", f"{_LOL} PIPO", [*_va30("tobogan"), *_pos(**{_LOL: "borde5", "PIPO": (-1.8, 0.8)}), dict(mode="walk", who=_LOL, to="borde6", frm=0, alto=2.0, libre=True), _ac("PIPO", "senalar", hacia=_LOL)]),
+        ("meadow", f"{_LOL} PIPO", [*_va30("tobogan"), *_pos(**{_LOL: "borde5", "PIPO": (-0.7, 2.1)}), dict(mode="walk", who=_LOL, to="borde6", frm=0, alto=2.0, libre=True), _ac("PIPO", "senalar", hacia=_LOL)]),
         # «Rapidito, como un tren,»
         ("meadow", "PIPO TOTO ZUMBI", [*_va30("general"), *_pos(PIPO=(-2.0, 0.0), TOTO=(-4.4, 0.0), ZUMBI=(-6.6, 0.2)), *[dict(mode="walk", who=w, to=q, frm=0, correr=True) for w, q in (("PIPO", (4.4, 0.0)), ("TOTO", (2.0, 0.0)), ("ZUMBI", (-0.4, 0.2)))]]),
         # «¡chucu, chucu, ven, ven, ven!»
@@ -2326,7 +2326,10 @@ ESCENAS_TOBOGAN = {
         ("meadow", "PIPO TOTO", [*_va30("general", False), *_pos(PIPO=(-1.4, -0.6), TOTO=(0.9, -0.5)), _ac("PIPO", "abrazar", hacia="TOTO"), *_emo29("risa", "TOTO")]),
     ],
 }
-ESCENAS_TOBOGAN_FIN = dict(ESCENAS_TOBOGAN, **{"Final Chorus": _coro_tobogan("TOTO", "PIPO", "ZUMBI", True)})
+_TARDE30 = dict(mode="luz", nivel="atardecer", frm=0, at="inicio")     # los pedacitos que caen después de que baja el sol
+_de_tarde = lambda esc: {k: [(a, b, [*c, _TARDE30]) for a, b, c in v] for k, v in esc.items()}  # noqa: E731
+ESCENAS_TOBOGAN_TARDE = _de_tarde(ESCENAS_TOBOGAN)
+ESCENAS_TOBOGAN_FIN = _de_tarde(dict(ESCENAS_TOBOGAN, **{"Final Chorus": _coro_tobogan("TOTO", "PIPO", "ZUMBI", True)}))
 
 
 # ---- 24/12: «¡Navidad, Navidad!» (canciones/navidad, marcha navideña 120 bpm, acumulativa de instrumentos) en la

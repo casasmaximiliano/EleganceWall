@@ -21,6 +21,7 @@ from PIL import Image
 import solidos as SO
 
 # carpeta de vistas: BOMBOLIN_VISTAS o $SCRATCH/vistas
+A_PEDIDO = {"arriba", "cima", "escalera"}   # tomas especiales de la plaza: la cámara automática nunca las elige sola
 VISTAS_DIR = os.environ.get("BOMBOLIN_VISTAS") or (os.path.join(os.environ["SCRATCH"], "vistas")
                                                     if os.environ.get("SCRATCH") else None)
 CHARS = ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")
@@ -1371,7 +1372,7 @@ class Escena:
             if solo:
                 lis = None
             cand = []
-            for vn in [req] if fija else [req, prev_v, "general"] + sorted(self.vistas):
+            for vn in [req] if fija else [req, prev_v, "general"] + [v for v in sorted(self.vistas) if v not in A_PEDIDO]:
                 if vn in self.vistas and vn not in cand:
                     cand.append(vn)
             best, bsc, chosen, sin_bordes = None, -1.0, None, None
@@ -1462,7 +1463,7 @@ class Escena:
                 def zneed(vn):
                     return need / max(1.0, self._alto_px(sp, vn, tm))
                 if zneed(chosen) > Z_MAX * 1.1 and not fija:
-                    alt = [vn for vn in self.vistas if vn != chosen and zneed(vn) < zneed(chosen) * 0.8 and
+                    alt = [vn for vn in self.vistas if vn != chosen and vn not in A_PEDIDO and zneed(vn) < zneed(chosen) * 0.8 and
                            min(self.face_vis(sp, vn, t, boca=True) for t in ts) >= VIS_MIN and
                            (kind != 1 or not lis or min(self.face_vis(lis, vn, t) for t in ts) >= VIS_MIN)]
                     if alt:
@@ -1472,7 +1473,7 @@ class Escena:
             conj = None
             if objs:
                 # «que se vea lo que se dice»: el que habla y los objetos que nombra, enteros y legibles
-                orden = [chosen] + [vn for vn in cand if vn != chosen] + [vn for vn in self.vistas if vn not in cand]
+                orden = [chosen] + [vn for vn in cand if vn != chosen] + [vn for vn in self.vistas if vn not in cand and vn not in A_PEDIDO]
                 for vn in orden:
                     conj = self._conjunto(vn, sp, objs, ts)
                     if conj:

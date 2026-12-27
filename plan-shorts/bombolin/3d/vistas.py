@@ -1263,6 +1263,11 @@ def render_views_once(tema, cfg, nombres, carpeta):
         cam.data.sensor_width = SENSOR
         cam.data.sensor_fit = "HORIZONTAL"
         cam.rotation_euler = look_euler(vc["loc"], vc["target"])
+        rel = None
+        if vc.get("relleno"):  # vista a contraluz: un sol suave desde la cámara, sin sombra, solo para esta toma
+            rel = bpy.data.objects.new("relleno", bpy.data.lights.new("relleno", "SUN"))
+            rel.data.energy, rel.data.use_shadow, rel.rotation_euler = vc["relleno"], False, cam.rotation_euler
+            sc.collection.objects.link(rel)
         cam.data.clip_start, cam.data.clip_end = cfg["near"], 400.0
         tmp = base + "_tmpz"
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1275,6 +1280,8 @@ def render_views_once(tema, cfg, nombres, carpeta):
             exr = glob.glob(tmp + "/*.exr")[0]
             write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
         shutil.rmtree(tmp, ignore_errors=True)
+        if rel is not None:
+            bpy.data.objects.remove(rel, do_unlink=True)
         print("OK", tema, v, flush=True)
 
 

@@ -409,7 +409,7 @@ def guest_img(name, mouth, h):
 
 def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
-SKY = {"meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
+SKY = {"plaza_tarde": ((178, 176, 250), (255, 214, 158)), "meadow_tarde": ((178, 176, 250), (255, 214, 158)), "meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
        "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
@@ -926,6 +926,7 @@ class Painter:
             self.race[si] = dict(f0=f0, v=np.array(vs), off=np.array(offs), start=start, end=off, cfg=r)
         # mundo 3D: escenas con dict(mode="mundo") cuyo tema tiene vistas renderizadas (si no, como siempre)
         self.mundo, self.mcur, self._mbg, self._mground = {}, None, {}, {}
+        self._seg_luz = False
         self.vivos, self._vivo_peg, self._zd_prev = {}, {}, {}
         self._cielo, self._pirotecnia = None, any(it.get("mode") == "fuegos" for sg in self.segs for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))
         self.zd, self.foot, self._flip = {}, {}, {}
@@ -1425,16 +1426,17 @@ class Painter:
     def mundo_bg(self, theme, vn, V, ox):
         """Color de la vista escalado a la salida, con el cielo de siempre, colores vivos, desenfoque suave y viñeta
         (en caché: se arma una vez por vista)."""
+        cielo = theme + "_tarde" if theme in ("plaza", "meadow") and self._seg_luz else theme
         if V.tira or (ox and V.angosta(self.W, self.H) and self.mcur is not None and self.mcur["esc"].sigue(V)):
             # la tira entera (o la vista en vertical) se arma una vez (cielo, color, desenfoque) y cada cuadro
             # recorta su ventana
-            kt = (theme, vn, "tira")
+            kt = (cielo, vn, "tira")
             if kt not in self._mbg:
                 from PIL import ImageEnhance, ImageFilter
                 ks = max(1.0, min(1.6, V.Hv / self.H))
                 W, H = round(self.W * ks), round(self.H * ks)
                 full = V.color_tira(W, H)
-                c1, c2 = SKY.get(theme, SKY["meadow"])
+                c1, c2 = SKY.get(cielo, SKY["meadow"])
                 im = vgrad(full.width, H, c1, c2).convert("RGBA")
                 im.alpha_composite(full)
                 im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
@@ -1445,14 +1447,14 @@ class Painter:
             W, H = round(self.W * ks), round(self.H * ks)
             x0 = V._tira_x0(W, H, ox)
             return im.crop((-x0, 0, -x0 + W, H)), ks
-        k = (theme, vn, round(ox))
+        k = (cielo, vn, round(ox))
         if k not in self._mbg:
             # se arma más grande que la salida (hasta la resolución de la vista, ×1,6 como mucho): así el zoom de
             # los planos medio y primer plano recorta el render de 2560 en vez de agrandar uno chico
             ks = max(1.0, min(1.6, V.Wv / self.W))
             W, H = round(self.W * ks), round(self.H * ks)
             from PIL import ImageEnhance, ImageFilter
-            c1, c2 = SKY.get(theme, SKY["meadow"])
+            c1, c2 = SKY.get(cielo, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
             if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza"):
                 rng = np.random.default_rng(7)
@@ -3922,6 +3924,7 @@ class Painter:
             self._poses = [it for it in stage if it.get("mode") == "pose"]
             self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
+            self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in sg.get("ret") or [])  # cielo de la tarde
             stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose")]
             # antes de la primera frase (la intro instrumental de un estribillo) ya se ven los objetos de la frase 0:
             # el primer cuadro del programa tiene que ser la miniatura (personaje + objeto)

@@ -562,8 +562,8 @@ class Luz:
             centro = np.array([238, 212, 178], np.float32)   # cálido (la lucecita)
             borde = np.array([118, 112, 178], np.float32)    # azul-violeta de noche
             if nv == "atardecer":  # tarde: todo más naranja y apenas más oscuro en los bordes
-                centro = np.array([255, 226, 190], np.float32)
-                borde = np.array([235, 160, 130], np.float32)
+                centro = np.array([255, 238, 214], np.float32)
+                borde = np.array([242, 184, 156], np.float32)
             m = centro * (1 - f[..., None]) + borde * f[..., None]
             m = 255 - (255 - m) * a
             mul = Image.fromarray(m.astype(np.uint8), "RGB").resize((W, H), Image.BILINEAR)

@@ -319,10 +319,10 @@ TEMA = dict(
         "columpio": dict(loc=(1.6, -3.8, 1.9), target=(0.8, 5.6, 1.55), lens=30),
         "subibaja": dict(loc=(5.4, -5.0, 1.9), target=(6.3, 3.2, 1.15), lens=32),
         "arenero": dict(loc=(-3.6, -7.4, 2.5), target=(-5.0, 0.4, 0.8), lens=30),
-        # día 30: arriba de todo (de cerca), lo que ve quien está por tirarse, y la escalera de costado
+        # día 30: arriba de todo (de cerca), lo que ve quien está por tirarse, y la escalera por detrás
         "arriba": dict(loc=(*J.tob_pt(4.5, 0.5), 3.0), target=(*J.tob_pt(-0.4), 2.72), lens=31),
-        "cima": dict(loc=(*J.tob_pt(0.12), J.TOB_Z + 1.25), target=(*J.tob_pt(6.4, -0.3), 0.2), lens=23),
-        "escalera": dict(loc=(*J.tob_pt(-0.6, -4.6), 1.9), target=(*J.tob_pt(-0.75), 1.55), lens=27),
+        "cima": dict(loc=(*J.tob_pt(0.12), J.TOB_Z + 1.25), target=(*J.tob_pt(6.4, -0.3), 0.2), lens=23, relleno=1.3),
+        "escalera": dict(loc=(*J.tob_pt(-6.0, 2.6), 2.1), target=(*J.tob_pt(-1.5, -0.45), 1.8), lens=29, relleno=2.4),   # por detrás: nada tapa la cara de quien sube
     },
     caminable=[[-12.0, -6.0], [12.0, -6.0], [12.0, 10.2], [-12.0, 10.2]],
     obstaculos=_obst(),
