@@ -412,6 +412,7 @@ EPS_C.append(dict(
     ten="The Giant Slide!",
     sticker="🛝", ces="¿Me animo?", cen="Will I dare?",
     les="puedo tener miedo y animarme igual",
+    manana="¡Mañana, una aventura nueva!",        # el 30 no va el capítulo 31 (es el especial del jueves)
     len="I can be scared and still try",
     dato_es="Los caracoles se pegan tan fuerte que pueden caminar por la pared.",
     dato_en="Snails stick so well that they can walk on walls.",

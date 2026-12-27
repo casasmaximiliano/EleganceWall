@@ -101,7 +101,7 @@ def audit(n, vdir, cache):
 if __name__ == "__main__":
     S = os.environ.get("BOMBOLIN_SCRATCH", ".")
     for d in sys.argv[1:]:
-        falta, where = audit(int(d), os.path.join(S, "voices"), os.path.join(S, "audit_cache"))
+        falta, where = audit(int(d), os.path.join(S, "voices"), os.environ.get("BOMBOLIN_CACHE") or os.path.join(S, "audit_cache"))
         print(f"== Día {d}: {len(falta)} cosas todavía sin modelo 3D, mal encuadradas en el mundo 3D o acciones que "
               f"no se ven")
         for ch, c in falta.most_common():

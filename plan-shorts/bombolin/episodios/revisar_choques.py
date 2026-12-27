@@ -105,7 +105,7 @@ if __name__ == "__main__":
     import programa as P
     S = os.environ.get("BOMBOLIN_SCRATCH", ".")
     for d in [a for a in sys.argv[1:] if a.isdigit()]:
-        segs, events, _ = P.build_program(int(d), os.path.join(S, "voices"), os.path.join(S, "audit_cache"))
+        segs, events, _ = P.build_program(int(d), os.path.join(S, "voices"), os.environ.get("BOMBOLIN_CACHE") or os.path.join(S, "audit_cache"))
         av = revisar(segs, events)
         print(f"== Día {d}: {len(av)} choques")
         for a in av:

@@ -296,7 +296,7 @@ STAGE30 = {
     9: [*_P, *AB("general", 0, 1, 4), *[CAM("general", k) for k in (2, 3, 5, 6)], *_cast(("TOTO", (-1.4, -0.4)), ("PIPO", (0.5, 0.2)), ("ZUMBI", (-3.2, 0.5)), ("LULA", (2.6, 0.6)), ("ABU", (4.5, -0.2))),
         A("TOTO", "agacharse", 1), A("ZUMBI", "girar", 2), CARA("TOTO", "verguenza", 3), A("TOTO", "senalar", 5, hacia="cielo"), A("TOTO", "saltitos", 5), A("ABU", "mirar_camara", 6)],
     11: [*_P, *AB("general", 0, 1, 2, 5), *[CAM("general", k) for k in (3, 4, 6)], *_cast(("TOTO", (-0.9, -0.2)), ("PIPO", (1.3, 0.3)), ("ZUMBI", (-3.0, 0.6)), ("LULA", (3.4, 0.8))),
-         ON("globo30", "TOTO", 0, 4, at=(0.45, 1.0), w=0.6, magia=True), ON("pop30", "TOTO", 5, 5, at=(0.45, 1.0), w=0.95), A("TOTO", "saltitos", 1), A("LULA", "girar", 2), CARA("PIPO", "miedo", 3), A("PIPO", "senalar", 3, hacia="TOTO"), A("TOTO", "saltar_alto", 4),
+         ON("globo30", "TOTO", 0, 4, at=(0.45, 1.0), w=0.6, magia=True), ON("pop30", "TOTO", 5, 5, at=(0.45, 1.0), w=0.95, magia=True), A("TOTO", "saltitos", 1), A("LULA", "girar", 2), CARA("PIPO", "miedo", 3), A("PIPO", "senalar", 3, hacia="TOTO"), A("TOTO", "saltar_alto", 4),
          SFX("crash", 5), CARA("ZUMBI", "sorpresa", 5), CARA("TOTO", "sorpresa", 5), CARA("TOTO", "verguenza", 6)],
     12: [*_P, *AB("general", 0, 5), *[CAM("general", k) for k in (1, 2, 3, 4)], *_cast(("ABU", (1.4, -0.6)), ("TOTO", (-0.9, 0.0)), ("PIPO", (3.4, 0.4)), ("LULA", (-3.4, 0.6)), ("ZUMBI", (5.0, 0.8))),
          CARA("TOTO", "sorpresa", 1), A("TOTO", "mirar_camara", 1), A("ABU", "agacharse", 2), A("PIPO", "brazos_arriba", 3), A("TOTO", "senalar", 4, hacia="derecha"), CORRE("PIPO", (6.4, 1.2), 5), CORRE("TOTO", (4.2, 1.0), 5)],

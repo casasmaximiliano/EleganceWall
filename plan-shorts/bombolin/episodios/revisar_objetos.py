@@ -27,7 +27,7 @@ VERBOS = [
     (_W + r"(agarro|agarra|agarran|agarré|agarró|tomo|toma|tomé|tomó|levanto|levanta|levanté|levantó|recojo|recoge|"
           r"recogí|recogió)" + _E, {"agarra", "saca"}, "agarra"),
     (_W + r"(saco|saca|sacamos|saqué|sacó)" + _E, {"saca"}, "saca"),
-    (_W + r"(pateo|patea|pateé|pateó|tiro|tira|tiré|tiró|lanzo|lanza|lancé|lanzó)" + _E, {"tira", "patea"}, "tira"),
+    (_W + r"(?<!me )(?<!te )(?<!se )(?:)(pateo|patea|pateé|pateó|tiro|tira|tiré|tiró|lanzo|lanza|lancé|lanzó)" + _E, {"tira", "patea"}, "tira"),
     (_W + r"(te doy|le doy|te lo doy|se lo doy|te la doy|se la doy|te paso|le paso|le da|te da|le dio|te di|le di)"
           + _E, {"da"}, "da"),
     (_W + r"(dejo|deja|dejé|dejó|suelto|suelta|solté|soltó)" + _E, {"suelta", "guarda", "da"}, "deja"),
@@ -92,7 +92,7 @@ if __name__ == "__main__":
     S = os.environ.get("BOMBOLIN_SCRATCH", ".")
     P.R.set_lang("es")
     for d in sys.argv[1:]:
-        segs, events, _ = P.build_program(int(d), os.path.join(S, "voices"), os.path.join(S, "audit_cache"))
+        segs, events, _ = P.build_program(int(d), os.path.join(S, "voices"), os.environ.get("BOMBOLIN_CACHE") or os.path.join(S, "audit_cache"))
         av = revisar(segs, int(d) if int(d) >= DESDE else DESDE)
         print(f"== Día {d}: {len(av)} avisos de objetos")
         for a in av:
