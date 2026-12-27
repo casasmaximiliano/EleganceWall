@@ -68,6 +68,9 @@ const EP = {
   ep03: {titulo: 'POV: You Open a Laundromat With $60,000', variantes: [
     {out: 'ep03_mini_A.png', escena: 'mini_lavanderia?toma=A', t: .5, numero: '$60,000', color: 'oro', lado: 'izq', sello: {texto: '−$440,000', x: 60, y: 590, rot: -7}},
     {out: 'ep03_mini_B.png', escena: 'mini_lavanderia?toma=B', t: .2, numero: '$3.63/h', color: 'oro', palabras: 'PASSIVE?', lado: 'izq', numMaxW: 600, titulo: 'Your Life as a Laundromat Owner (Every Real Dollar)'},
+    {out: 'ep03_mini_C.png', escena: 'mini_lavanderia?toma=C', t: .5, numero: '$440,000', color: 'oro', lado: 'izq', numMaxW: 600, vineta: .25,
+      etiquetas: [{texto: 'YOU', x: 40, y: 215, rot: -6}, {texto: 'It runs itself!', x: 770, y: 70, rot: 3, tipo: 'globo'}],
+      flecha: {x: 125, y: 335, rot: 38, largo: 85}, titulo: 'POV: You Buy a $440,000 Laundromat. “It Runs Itself,” He Said'},
   ]},
 };
 

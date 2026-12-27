@@ -33,6 +33,10 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
 .sello { font: 900 62px/1 Nunito, sans-serif; color: var(--rojo); text-transform: uppercase; letter-spacing: 4px; padding: 10px 26px 14px;
   border: 9px solid var(--rojo); border-radius: 16px; background: rgba(255,246,239,.92); box-shadow: 0 0 0 7px var(--tinta), 0 10px 0 7px var(--tinta) }
 .sello.oro { color: var(--tinta); border-color: var(--oro); background: var(--oro) }
+.etq { position: absolute; font: 900 54px/1 Nunito, sans-serif; text-transform: uppercase; white-space: nowrap; border: 7px solid var(--tinta); box-shadow: 0 8px 0 var(--tinta) }
+.etq.tag { background: var(--rojo); color: #fff; padding: 6px 24px 12px; border-radius: 18px; font-size: 70px }
+.etq.globo { background: #fff; color: var(--tinta); padding: 16px 26px 20px; border-radius: 34px }
+.etq.globo::after { content: ''; position: absolute; left: 46%; bottom: -30px; width: 36px; height: 36px; background: #fff; border-right: 7px solid var(--tinta); border-bottom: 7px solid var(--tinta); transform: rotate(45deg) skew(8deg, 8deg); margin-bottom: 8px }
 #guias { position: absolute; inset: 0; display: none; pointer-events: none }
 </style></head>
 <body><div id="lienzo">
@@ -75,5 +79,7 @@ window.armar = async (d) => {
       <polygon points="${L + 30},6 ${L - 28},-40 ${L - 16},44" fill="#E4513F" stroke="#E4513F" stroke-width="4" stroke-linejoin="round"/></g>` }
   if (d.sello) { const s = d.sello, el = $('sello'); el.innerHTML = `<div class="sello ${s.color === 'oro' ? 'oro' : ''}">${s.texto}</div>`;
     el.style.left = s.x + 'px'; el.style.top = s.y + 'px'; el.style.transform = `rotate(${s.rot ?? -8}deg)` }
+  for (const e of d.etiquetas || []) { const el = document.createElement('div'); el.className = 'etq ' + (e.tipo || 'tag'); el.textContent = e.texto;
+    el.style.left = e.x + 'px'; el.style.top = e.y + 'px'; el.style.transform = `rotate(${e.rot || 0}deg)`; $('lienzo').appendChild(el) }
   window.listo = true };
 </script></body></html>
