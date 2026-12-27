@@ -255,8 +255,54 @@ def armar():
                 p["brazos"] = [(n if x == o else x, a, b) for x, a, b in p["brazos"]]
             Zu["alas"] = [(n if x == o else x, a) for x, a in Zu["alas"]]
             bpy.data.objects.remove(o, do_unlink=True)
+    for p in (P, T, L_, Zu):
+        p["pegar"] = rasgos(p)
+    A["pegar"] = []
     sc.render.use_border, sc.render.use_crop_to_border = True, False
     return sc, (P, T, A, L_, Zu, nums)
+
+
+def rasgos(p):
+    """Cuánto está separado del cuerpo cada rasgo de la cara (ojos, boca, mejillas): de frente no se nota, pero de perfil
+    quedaban flotando en el aire. Devuelve [(objeto, lugar, corrimiento)]: se pegan al cuerpo cuando el personaje gira."""
+    bpy.context.view_layer.update()
+    hijos = [o for o in p["e"].children if o.type == "MESH"]
+    cara = [o for k in ("cerrada", "abierta", "ojos", "dormidos") for o in p[k] if o.parent == p["e"]]
+    mej = [o for o in hijos if o.name.startswith("cheek")]
+    cuerpo = [o for o in hijos if o not in cara and o not in mej and not o.name.startswith(("arm", "wing", "horn", "ant", "rain"))]
+
+    def frente(x, z):
+        ys = []
+        for o in cuerpo:
+            inv = o.matrix_world.inverted()
+            a, b = inv @ Vector((x, -4, z)), inv @ Vector((x, 4, z))
+            ok, loc, _, _ = o.ray_cast(a, (b - a).normalized())
+            if ok:
+                ys.append((o.matrix_world @ loc).y)
+        return min(ys) if ys else None
+
+    grupos = [[o for o in p[k]] for k in ("cerrada", "abierta")] + [[o] for o in mej]
+    for k in ("ojos", "dormidos"):
+        for s in (-1, 1):
+            grupos.append([o for o in p[k] if o.matrix_world.translation.x * s > 0])
+    out = []
+    for g in grupos:
+        ms = [ob for o in g for ob in [o, *o.children_recursive] if ob.type == "MESH"]
+        if not ms:
+            continue
+        v = [ob.matrix_world @ Vector(c) for ob in ms for c in ob.bound_box]
+        lo, hi = [min(q[i] for q in v) for i in range(3)], [max(q[i] for q in v) for i in range(3)]
+        y0 = frente((lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2)
+        if y0 is None:
+            print("RASGO sin cuerpo detrás", p["e"].name, g[0].name, flush=True)
+            continue
+        medio, r = (lo[1] + hi[1]) / 2, (hi[1] - lo[1]) / 2
+        d = max(0.0, y0 + 0.15 * r - medio)
+        if g[0] in p["dormidos"]:     # el párpado es una bola de piel: se hunde para que no salga de la silueta
+            d = max(d, y0 + 0.6 * r - medio)
+        print("RASGO", p["e"].name, g[0].name, "medio", round(medio, 3), "cuerpo", round(y0, 3), "grosor", round(r, 3), "se pega", round(d, 3), flush=True)
+        out += [(o, o.location.copy(), Vector((0, d, 0))) for o in g]
+    return out
 
 
 # ---------------------------------------------------------------- animación (función pura del tiempo)
@@ -373,6 +419,10 @@ def aplicar(t, sc, P, T, A, L_, Zu, nums):
         q, yaw, rx, ry, sz, br = pose(t, i)
         e = p["e"]
         e.location, e.rotation_euler, e.scale = q, Euler((rx, ry, yaw), "XYZ"), (p["k"] * (1 + (1 - sz) * 0.45),) * 2 + (p["k"] * sz,)
+        g = abs((yaw + math.pi) % (2 * math.pi) - math.pi)     # de perfil o de espaldas: la cara, pegada al cuerpo
+        w = suave((g - math.radians(24)) / math.radians(26))
+        for o, l0, d in p["pegar"]:
+            o.location = l0 + d * w
         ab, ce = canta(t), parpadea(t, i)
         for k, v in (("abierta", not ab), ("cerrada", ab), ("ojos", ce), ("dormidos", not ce)):
             for o in p[k]:
