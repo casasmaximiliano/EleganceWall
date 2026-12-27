@@ -145,7 +145,7 @@ class Corto:
         self.P = E.Painter(W, H, ep, "es", self.segs, self.ev, self.nf + 1, False)
         self.luz = RT.Luz(self.segs, self.ev, W, H)
         self.quieto = X.CORTOS[n].get("_quieto", [])
-        self.tx = []
+        self.tx, self.y = [], X.CORTOS[n].get("y", 0.115)
         for fr, t, col in X.CORTOS[n]["texto"]:
             e = self.ev[fr]
             a, b = e["t"], e["t"] + len(e["a"]) / SR
@@ -165,7 +165,7 @@ class Corto:
         im = self.luz.aplicar(self.P.frame(fi, None), t).convert("RGB")
         for a, b, x, col in self.tx:
             if a <= t < b:
-                _letra(im, x, col, t - a)
+                _letra(im, x, col, t - a, self.y)
         return im
 
 

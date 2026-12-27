@@ -94,7 +94,7 @@ TRABAJOS = ("amasar", "rodillo", "cortar", "recortar", "morder", "pintar", "pega
             "escribir", "frotar", "colgar", "atar")
 # brazos de Bombolín (grados; 0 = colgando, 90 = de costado, 120 = arriba; más de 140 se meten detrás del cuerpo)
 ARRIBA = 120.0
-TAPARSE = 128.0
+TAPARSE = 150.0
 
 
 def suave(x):
