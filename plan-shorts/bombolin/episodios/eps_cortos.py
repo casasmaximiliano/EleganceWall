@@ -50,10 +50,10 @@ CORTOS = {
         texto=[(0, "¿Y EL 7?", "oro"), (3, "¡NO!", "rojo"), (5, "¡NO!", "rojo"), (6, "¡AHÍ!", "verde"), (8, "7 6 5 4 3 2 1", "cuenta"), (9, "¡FELIZ 2027!", "oro")]),
 
     102: dict(id="truco_fuegos", titulo="El truco para que no le asusten los fuegos artificiales 🎇", s=[
-        ("night", ["💥"], "LULA:shy ABU", [
+        ("night", ["💥"], "LULA:calm ABU", [
             L("LULA", "¡AY! ¡Qué ruido tan fuerte!"),
             L("ABU", "Ven, mi cielo. Tengo un truco.")]),
-        ("night", ["🙉"], "ABU LULA:shy PIPO", [
+        ("night", ["🙉"], "ABU LULA:calm PIPO", [
             L("ABU", "Uno: nos tapamos las orejas."),
             L("ABU", "Dos: un abrazo bien fuerte."),
             L("ABU", "Tres: gritamos PUM nosotros.")]),
@@ -62,10 +62,10 @@ CORTOS = {
             L("LULA", "¡Lo hice yo! ¡Yo hice PUM!")]),
         ("night", ["🎇"], "TOTO PIPO", [
             L("TOTO", "¡Ahora yo! ¡PUUUM!")])],
-        st={0: [PC("LULA", 0, 0.45), PC("ABU", 1, 0.45), *PN, *F("general", 0, 1, todo=True), *_cast(("LULA", (0.0, 0.4)), ("ABU", (1.35, -0.7))), FG("peonia", "rojo", 0, x=0.5, z=10, r=5.0, sube=0.15), SFX("pum", 0), CARA("LULA", "miedo", 0, 1), A("LULA", "temblar", 0, hasta=1), A("LULA", "saltar_alto", 0), A("ABU", "mirar_camara", 1)],
+        st={0: [PC("LULA", 0, 0.45, z=2.2), PC("ABU", 1, 0.45), *PN, *F("general", 0, 1, todo=True), *_cast(("LULA", (0.0, 0.4)), ("ABU", (1.35, -0.7))), FG("peonia", "rojo", 0, x=0.5, z=10, r=5.0, sube=0.15), SFX("pum", 0), CARA("LULA", "miedo", 0, 1), A("LULA", "temblar", 0, hasta=1), A("LULA", "saltar_alto", 0), A("ABU", "mirar_camara", 1)],
             1: [PC("PIPO", 0, 0.35, z=2.3), PP((1.35, -0.6, 1.25), 1, 0.25, 0.75, z=1.3), *OREJAS(0, 0), PC("LULA", 2, 0.5), *PN, *F("general", 0, 1, 2, todo=True), *_cast(("PIPO", (-0.2, -0.9)), ("ABU", (1.95, -0.5)), ("LULA", (0.45, 0.9))), WALK("LULA", (1.2, 0.9), 0, alto=0.75, libre=True, ya=True), A("PIPO", "taparse", 0, hasta=0), CARA("LULA", "miedo", 0, 0), A("PIPO", "abrazar", 1, hacia="ABU"), CARA("LULA", "risa", 1, 2), A("PIPO", "brazos_arriba", 2)],
             2: [PC("LULA", 1, 0.0, 0.6), *PN, *F("general", 0, 1, todo=True), *_cast(("PIPO", (-0.2, -0.9)), ("ABU", (1.95, -0.5)), ("LULA", (0.4, 0.9))), WALK("LULA", (0.6, 0.88), 0, alto=0.55, libre=True, ya=True), FG("peonia", "dorado", 0, x=0.5, z=10, r=6.0, sube=0.8, at="fin"), *[A(w, "saltar_alto", 0, at="fin") for w in ("LULA", "PIPO")], SFX("pum", 0, at="fin"), CARA("PIPO", "risa", 0, 1), CARA("LULA", "risa", 1), A("LULA", "saltitos", 1)],
-            3: [PC("TOTO", 0, 0.0, 0.5), CARA("TOTO", "grito", 0), *PN, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.5))), dict(mode="fuegos", show="gran", frm=0), A("TOTO", "saltar_alto", 0), A("TOTO", "caer", 0, at="fin"), CARA("PIPO", "risa", 0), A("PIPO", "aplaudir", 0)]},
+            3: [PC("TOTO", 0, 0.0, 0.5), CARA("TOTO", "grito", 0), *PN, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.5))), FG("peonia", "dorado", 0, x=0.3, z=10, r=6.0, sube=1.05), FG("peonia", "rojo", 0, x=1.6, z=9, r=5.0, sube=1.5), FG("estrella", "dorado", 0, x=0.6, z=8, r=4.0, sube=1.9), SFX("pum", 0, at="fin"), A("TOTO", "caer", 0, delay=1.0), CARA("PIPO", "risa", 0), A("PIPO", "aplaudir", 0)]},
         texto=[(0, "¡PUM!", "rojo"), (1, "EL TRUCO DE ABU", "verde"), (2, "1. OREJAS TAPADAS", "oro"), (3, "2. ABRAZO FUERTE", "oro"), (4, "3. GRITAMOS ¡PUM!", "oro"), (5, "¡PUM!", "rojo"), (7, "¡PUUUM!", "rojo")]),
 
     103: dict(id="baila_dino", titulo="Baila como un dino… ¡y QUIETO! 🦖 Juego para niños", cancion=dict(id="quieto", desde=3.70, pausas=[(11.96, 1.0), (19.96, 1.0)]), s=[
