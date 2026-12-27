@@ -45,7 +45,7 @@ Uso en guion: `("SONG", id)` entera o `("SONGCLIP", id, a, b)` un pedacito (cort
 | `bath` (`3d/banio.py`) | general, izq, der, detalle, banera | baño 3D nuevo (26/12): dentro_banera, sobre_banquito; vapor, sol y cortinas |
 | `meadow` (`3d/jardin.py`) | general, izq, der, detalle, casa, huerta | jardín 3D nuevo (26/12): casa de Bombolín, huerta y estanque; viento y humito |
 | `night` | las del meadow | el mismo jardín de noche: farolitos y luciérnagas |
-| `plaza` (`3d/plaza.py`) | general, tobogan, columpio, subibaja, arenero | juegos con `JUEGO(...)` (26/12) |
+| `plaza` (`3d/plaza.py`) | general, tobogan, columpio, subibaja, arenero; a pedido: arriba (cara de quien está por tirarse), cima (lo que ve desde arriba), escalera (por detrás, se ve subir) | juegos con `JUEGO(...)` (26/12). Con luz `atardecer`, cielo durazno propio (27/12) |
 | `bosque` (`3d/bosque.py`) | general, izq, der, casa, puente, tronco | casa del árbol: `JUEGO("casa_arbol", QUIÉN, frase, hasta=, lugar="escalera"|"balcon"|"derecha")` trepa de espaldas (para hablar, `escalera`: sin baranda delante de la cara), camina arriba y baja |
 | `casaabu` (`3d/casa_abu.py`) | general, izq, der, sillon, chimenea | casa de Abu: fuego, reloj de péndulo, tejido, té; lugar `en_sillon` |
 | `playa` (`3d/playa.py`) | general, izq, der, castillo, orilla, helados | mar que se mueve, palmeras, faro y castillo |
@@ -157,3 +157,6 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - Bucle: canción cortada en compases (0–8 y 12–20 s), poses y cámara periódicas, estrellas con vueltas enteras, y el efecto del final forma el primer cuadro.
 - Blender rápido: solo la luz principal con sombra, nube y letras convertidas a malla, recorte a la franja con personajes. Tres procesos con cuadros salteados.
 - Letras 3D gordas: usar `contorno()` de `3d/short_anio.py` (la fuente trae microvueltas que sacan puntas en el 8, el 6 y el 9).
+- **Nuevo (27/12, día 30):** invitado **Lolo**, el caracol (`3d/caracol30.py`, `G:Lolo`, seis lados; pose «Lolo escondido» dentro del caparazón); `lolo30` (Lolo para llevar en la cabeza: `ON("lolo30", "TOTO", 0, at=(0.0, 0.0), w=0.36)`), `globo30`, `pop30` y `monte30` (montañita de arena; con `solido=False` se puede pisar) en `3d/objetos32.py`. Canción `canciones/tobogan` («¡Subo, subo, un, dos, tres!»).
+- **Puesta en escena en la plaza (lugares que no tapan el tobogán en la vista `tobogan`):** (-0,9; 2,35), (-2,0; 3,4), Lula (-7,4; 2,8), Abu (-6,8; 2,1), Zumbi (-6,5; 3,8). Volando al lado de la torre, alto 1,4 a 1,5.
+- **Motor (27/12):** `dict(mode="luz", nivel="atardecer", frm=0, at="escena")` vale desde el primer cuadro y también en canciones; `A(x, "dormir", n, zetas=False)` solo cierra los ojos; en `3d/vistas.py`, `relleno=N` suma luz desde la cámara a las vistas a contraluz.

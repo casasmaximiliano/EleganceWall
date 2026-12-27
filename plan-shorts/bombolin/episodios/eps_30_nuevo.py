@@ -326,7 +326,7 @@ STAGE30 = {
          SFX("plop", 0), *TEMB(0, O), VUELA("ZUMBI", tob_pt(0.3, 0.1), 1, 2.1), A("ZUMBI", "temblar", 2), VUELA("ZUMBI", AIRE_D, 3), A("LULA", "estirarse", 3), SFX("whoosh", 3), *TEMB(4, O), A("PIPO", "saltitos", 5)],
     25: [*_T, POSE(O, "Lolo escondido", 0, 5), *AB("tobogan", 0, 1, 2, 4, 6), *AB("arriba", 3, 5), *_cast(("TOTO", (-2.0, 1.5)), ("PIPO", P1), ("ABU", PA), ("LULA", LD), ("ZUMBI", (-6.5, 3.8)), (O, EN(9))),
          A("TOTO", "mirar_camara", 1), A("TOTO", "senalar", 2, hacia="cielo"), A("TOTO", "brazos_arriba", 4), CORRE("TOTO", tob_pt(-0.9, -2.2), 6)],
-    26: [*_T, *AB("escalera", 0, 1, 2, 3), *_cast(("TOTO", tob_pt(-2.7, -0.9)), ("PIPO", tob_pt(-2.6, -2.4)), ("ZUMBI", ZE), ("LULA", LI), ("ABU", tob_pt(-0.4, -3.6))), TOB("TOTO", 1, trepa=False, sube=11.0, queda=True), VUELA("ZUMBI", tob_pt(-1.2, -1.9), 0, 1.7),
+    26: [*_T, *AB("escalera", 0, 1, 2, 3), *_cast(("TOTO", tob_pt(-2.7, -0.9)), ("PIPO", tob_pt(-2.6, -2.4)), ("ZUMBI", ZE), ("LULA", LI), ("ABU", tob_pt(-0.4, -3.6))), TOB("TOTO", 1, trepa=False, sube=13.5, queda=True), VUELA("ZUMBI", tob_pt(-1.2, -1.9), 0, 1.7),
          A("PIPO", "mirar_camara", 0), A("PIPO", "aplaudir", 3)],
     27: [*_T, *AB("arriba", 0, 1, 2, 3, 4), *_cast((O, EN(9)), ("ZUMBI", AIRE_D)), TOB("TOTO", 0, **ARR), VUELA("ZUMBI", AIRE_D, 0), *TEMB(1, O), *TEMB(2, "TOTO"), *TEMB(3, O), CARA("TOTO", "risa", 4)],
     28: [*_T, *AB("cima", 0, 1, 2, 3), *_cast(("PIPO", (-2.0, 0.6)), ("ABU", (-3.9, -0.4)), ("ZUMBI", (-0.8, 1.9)), ("LULA", (-5.6, 0.4)), (O, EN(9))), TOB("TOTO", 0, **ARR), A("PIPO", "brazos_arriba", 1), A("ABU", "saltitos", 1), A("ZUMBI", "girar", 1), A("PIPO", "saltitos", 2), A("LULA", "saltitos", 3)],
