@@ -7,13 +7,13 @@
 | 01 | POV: You Open an Ice Cream Shop With $60,000 | Publicado | sáb 19/12 |
 | 02 | POV: You Open a Food Truck With $75,000 | Publicado (youtube V2S3CapN08o) | mié 23/12 18:00 |
 | 03 | POV: You Buy a $440,000 Laundromat. Then the Machines Start Dying | Programado con miniatura C (Metricool 487524590) | objetivo dom 27/12 18:00 |
-| 04 | POV: You Open a Gym With $100,000. Pray Nobody Shows Up | Aprobado y programado (Metricool 488162198); faltan los Shorts | mié 30/12 18:00 |
+| 04 | POV: You Open a Gym With $100,000. Pray Nobody Shows Up | Aprobado y programado (Metricool 488162198); Shorts programados del 31/12 al 3/1 | mié 30/12 18:00 |
 
 **Shorts:** 5 del EP01 y 4 del EP02. El primero se publicó el 22/12; los otros 8 están programados hasta el dom 27/12 (detalle en `publicar/shorts/metricool.json`).
 
 ## EP03
 - Video final, miniaturas A y B y descripción en `publicar/ep03/`. Aprobado en el segundo control (26/12).
-- Shorts del EP03: 6 programados del lun 28 13:00 al jue 31 13:00 (Metricool 487003789, 487003870, 487003960, 487004048, 487004154, 487004249). La cola ya no trae voz de la línea siguiente.
+- Shorts del EP03: 6 programados del lun 28 13:00 al jue 31 13:00 (Metricool 488208257, 488208308, 488208371, 488208421, 488208488, 488208563; descripciones con el título nuevo del EP03). La cola ya no trae voz de la línea siguiente.
 - Shorts ep01_s2 (sáb 26 20:00) y ep02_s2 (dom 27 13:00): reemplazados en Metricool por `_v2` con el final corregido (487303027, 487303556).
 - Detalles menores sin tocar: tubos de luz sin techo en la vista general; tabla blanca sobre el pelo de Marcus (8:33).
 
@@ -25,5 +25,6 @@
 
 ## EP04
 - Video, miniaturas A y B y descripción en `publicar/ep04/`. QA aprobado (27/12). El mp4 se recomprimió (CRF 21) a 367 MB: Metricool no llega a bajar archivos de 528 MB.
-- Shorts del EP04: desde el jue 31/12, siempre después del largo.
+- Shorts del EP04: 7 programados del jue 31/12 20:00 al dom 3/1 20:00 (Metricool 488777524, 488777784, 488777890, 488777981, 488778079, 488778147, 488778227). Encuadres corregidos tras el control.
+- Antes del 3/1: volver a verificar que siga sin haber regla federal de "click to cancel" (lo afirma ep04_s6).
 - Miniaturas, fórmula nueva: TÚ + antagonista + papel + número grande (`escenas/mini_gimnasio.js`).
