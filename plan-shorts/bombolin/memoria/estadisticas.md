@@ -7,6 +7,7 @@
 
 | Video | Fecha de la toma | Vistas | Clics | Promedio |
 |---|---|---|---|---|
+| **Día 28 «¡SHHH! No despiertes al T-REX» (26/12)** | 27/12 08:03 (14 h 56 min) | **1 623** | 3,7 % | 1:59 de 13:42 |
 | Canciones de Navidad (24/12) | 25/12 | 1 488 | 3,7 % | 1:53 |
 | Día 26 Papá Noel enfermo | 25/12 | 886 | 4,0 % | 1:26 |
 | Día 25 Lula y Papá Noel | 25/12 | 741 | 2,4 % | 1:53 |
@@ -124,3 +125,6 @@ Canal: 28 días 39 423 vistas y 60 suscriptores (22/12); me gusta 67,6 % (25/12)
 
 - **Reels del 14 al 25/12 (Metricool, 26/12):** Instagram, vistas / s mirados / se van antes de 3 s: pelota 554 / 21,2 / 30 %; jarrón 453 / 20,5 / 30 %; Lula enojada 295 / 13,1 / 31 %; luces 222 / 16,3 / 44 %; bailes 85 a 199 / 4 a 7 / 45 a 71 %. Facebook: figurita 4 668; bola de nieve 2 076; sombra 974; harina 960; pijama 924; luces 893; Lula enojada 888; cinco regalos 859; el resto cerca de 200; bailes 170 a 274. TikTok: muñeco 333; el resto 45 a 127. Compartidos y guardados: 0 a 1.
 - **Pedido del usuario (26/12):** los shorts y reels dejan de ser recortes de capítulos: se planifican desde cero, con guion propio y calidad nueva; los bailes, mejorados. El capítulo del martes y el especial quedan en pausa hasta que avise.
+
+- **T-Rex («¡SHHH! No despiertes al T-REX», publicado el 26/12 17:00; toma del 27/12 08:03, 14 h 56 min):** 1 623 vistas (753 más de lo habitual), 1.º de 10, 1 400 vistas interesadas, 59,9 h (29,9 más de lo habitual), 35 000 impresiones, 3,7 % de clics, 1:59 de promedio de 13:42 (casi igual a lo habitual). Fuentes: 96,9 % sugeridos, 2,5 % otras funciones, 0,4 % exploración, 0,1 % búsqueda. La prueba empezó ~5 h después de publicar, duró unas 2 h y después quedó plana. Los pocos que llegaron más tarde miraron mucho más (picos de 7 a 11 min). El usuario felicitó: «Funcionó muy bien este video… hay que seguir así».
+  - Lectura: dinosaurio gigante + «no lo despiertes» (tensión sencilla) + miniatura con dos personajes en situación = más impresiones y clics normales. Falta subir la retención del comienzo.

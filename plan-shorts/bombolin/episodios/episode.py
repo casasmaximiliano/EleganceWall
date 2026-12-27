@@ -3043,7 +3043,8 @@ class Painter:
             self._put(layer, e, (int(u - e.width / 2), int(v - e.height / 2)), float(z), eps=eps)
             return
         shd = soft_shadow(max(8, int(e.width * (0.50 - 0.14 * min(1.0, salto)))), 0.6)
-        self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+        if it.get("sp") != "footprints":  # pintadas en el piso: sin sombra
+            self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
         base = e.height * 0.92
         if abs(apl) > 0.002:
             e = e.resize((max(1, round(e.width * (1 + 0.7 * apl))), max(1, round(e.height * (1 - apl)))), Image.LANCZOS)
@@ -4034,7 +4035,7 @@ class Painter:
         # transición: en estilo 2, un círculo que se abre desde el centro (como en los dibujos animados)
         tr_t = st if (si > 0 and st < 0.34 and not getattr(self, "corte_seco", False)) else None  # shorts: corte directo
         mcur = self.mcur if sg["kind"] == "scene" else None
-        if mcur is not None and mcur["trans"] == "circulo" and 0 <= mcur["since"] < 0.34 and mcur["since"] < st:
+        if mcur is not None and mcur["trans"] == "circulo" and not getattr(self, "corte_seco", False) and 0 <= mcur["since"] < 0.34 and mcur["since"] < st:
             tr_t = mcur["since"]  # cambio de vista dentro de la escena: el mismo círculo que entre escenas
         if STYLE2 and tr_t is not None and sg["kind"] != "end":
             k = min(1.0, max(0.0, tr_t / 0.34))  # (un cuadro puede caer apenas antes del comienzo de la escena)
