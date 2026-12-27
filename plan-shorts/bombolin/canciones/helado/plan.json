@@ -1,0 +1,72 @@
+{
+ "mecanica": "short cantado «algo anda mal» (tanda 3, mar 29/12): el helado de Toto se derrite; dos intentos que empeoran, a comerlo y vuelve a pasar",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "fast bouncy tropical ska for kids",
+   "ukulele and steel drums",
+   "hand claps",
+   "cartoon percussion",
+   "128 bpm",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "major key",
+   "funny",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "slow ballad",
+   "instrumental intro",
+   "long outro"
+  ],
+  "sections": [
+   {
+    "section_name": "Problem",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "surprised and funny"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 6500,
+    "lines": [
+     "¡Plop, plop, plop! ¡Se derrite el helado!",
+     "¡Rápido, Toto, por este lado!"
+    ]
+   },
+   {
+    "section_name": "Tries",
+    "positive_local_styles": [
+     "short comic stop after each line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9500,
+    "lines": [
+     "¡Sopla, sopla! ¡Gotea más!",
+     "¡Zumbi aletea! ¡Se va a volar!",
+     "¡Cae en el gorro, plaf, qué risa!"
+    ]
+   },
+   {
+    "section_name": "Solution",
+    "positive_local_styles": [
+     "happy and triumphant, then a funny surprised ending"
+    ],
+    "negative_local_styles": [
+     "fade out"
+    ],
+    "duration_ms": 7000,
+    "lines": [
+     "¡Ñam, ñam, ñam! ¡Cómelo deprisa!",
+     "¡Otro helado! ¡Uy, uy, uy!"
+    ]
+   }
+  ]
+ }
+}

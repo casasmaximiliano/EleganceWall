@@ -14,6 +14,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 
 EFECTOS = {
+    # shorts planificados (tanda 3)
+    "burbujas": ("Funny cartoon gargling water bubbles, glug glug glug, cute small character rinsing mouth, clean, no music", 1.6),
+    "plaf": ("Cartoon wet splat, ice cream dropping on a soft hat, short funny squishy splat, clean, no music", 0.8),
     # especial de Año Nuevo: suaves, para niños de 2 a 6
     "pum": ("Soft distant muffled firework pop, gentle low thump with light sparkle tail, cozy, not loud, not scary, no music", 1.8),
     "silbido": ("Small cute firework rising whistle, soft gentle slide whistle going up, kids cartoon, no explosion, no music", 0.9),

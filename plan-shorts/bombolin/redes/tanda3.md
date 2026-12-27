@@ -31,3 +31,20 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 - **Lo aprendido al encuadrar en vertical:** entran unas 3 unidades de ancho: dos personajes adelante (x de −0,4 a 1,75) y un objeto grande atrás; `todo=True` en `CAM` evita que la cámara se acerque en las frases de todos; el objeto chico va adelante y abajo (y = −2) para no tapar bocas. Los shorts 102 a 107 todavía tienen las posiciones viejas: revisar igual.
 - Faltan seis guiones más (112 a 117, turno de las 18:00 de martes a domingo), la mitad cantados.
 - Toda canción de short: escucharla con `generar_cancion.py stt` y, si hay duda, con Gemini.
+
+## Turno de las 18:00 (escritos el 27/12)
+| N.º | Día | Formato | Título | Dura |
+|---|---|---|---|---|
+| 112 | mar 29/12 | ¡Algo anda mal!, cantado (`canciones/helado`) | ¡El helado de Toto se DERRITE! 🍦 ¡Rápido! | 21 s |
+| 113 | mié 30/12 | ¿Quién es? | ¿Quién RONCA tan fuerte? 😴 Encuéntralo | 24 s |
+| 114 | jue 31/12 | Cantado (`canciones/anonuevo`): es el short cantado de Año Nuevo | ¡10, 9, 8… Feliz AÑO NUEVO! 🎆 Canción para niños | 16 s |
+| 115 | vie 1/1 | El truco de Abu | El truco para lavarse los dientes SIN pelear 🪥 | 24 s |
+| 116 | sáb 2/1 | Baile-juego (`canciones/arriba`) | ¡Arriba, abajo, rápido y LENTO! 🕺 Juego para bailar | 21 s |
+| 117 | dom 3/1 | ¡Algo anda mal! | ¡La carta de Toto es LARGUÍSIMA! 📜 Reyes Magos | 21 s |
+
+- **112:** 🍦 ¡Se derrite el helado de Toto! ¿Soplar? ¿Con las alas de Zumbi? ¡Mira dónde cae! 😂 ¿De qué sabor lo quiere tu peque? #helado #cancionesinfantiles #dibujosanimados #niños
+- **113:** 😴 Alguien ronca MUY fuerte… ¿Tu peque lo encontró antes que Toto? ¿Quién ronca así en tu casa? 😂 #dondeesta #juegosparaniños #dibujosanimados #niños
+- **114:** 🎆 ¡Diez, nueve, ocho…! La canción para contar juntos esta noche. ¡Feliz Año Nuevo, familia! 💛 #añonuevo #cuentaregresiva #cancionesinfantiles #niños
+- **115:** 🪥 ¿No se quiere lavar los dientes? El truco de Abu: 1) boca de león, 2) boca de cocodrilo, 3) agua y a escupir. Pruébalo hoy y mándaselo a otra mamá 💛 #lavarselosdientes #crianza #mamás #dibujosanimados
+- **116:** 🕺 ¡Arriba, abajo, rápido… y leeento! ¿Quién se durmió primero? 😂 #bailar #juegosparaniños #cancionesinfantiles #niños
+- **117:** 📜 Toto quiere una pelota… ¡y otra, y otra, y otra! ¿Qué le va a pedir tu peque a los Reyes? 👑 #reyesmagos #6deenero #dibujosanimados #niños

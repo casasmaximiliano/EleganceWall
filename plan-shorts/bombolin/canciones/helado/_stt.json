@@ -1,0 +1,520 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "\"Plop, plop, plop\", se derrite el helado. Rápido, Toto, por este lado. Sopla, sopla, gotea más. Zumbia, aletea, se va a volarte en el gorro. Pero qué risa. Ñam, ñam, ñam, cómelo deprisa. Otro helado. ¡Uy, uy!",
+ "words": [
+  {
+   "text": "\"Plop,",
+   "start": 0.1,
+   "end": 0.34,
+   "type": "word",
+   "logprob": -0.09
+  },
+  {
+   "text": " ",
+   "start": 0.34,
+   "end": 0.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plop,",
+   "start": 0.58,
+   "end": 0.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.82,
+   "end": 1.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "plop\",",
+   "start": 1.04,
+   "end": 1.34,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 1.34,
+   "end": 1.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 1.5,
+   "end": 1.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.68,
+   "end": 1.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "derrite",
+   "start": 1.74,
+   "end": 2.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.36,
+   "end": 2.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "el",
+   "start": 2.54,
+   "end": 2.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.68,
+   "end": 2.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "helado.",
+   "start": 2.74,
+   "end": 3.58,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.58,
+   "end": 3.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Rápido,",
+   "start": 3.86,
+   "end": 4.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.42,
+   "end": 4.56,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "Toto,",
+   "start": 4.56,
+   "end": 4.88,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 4.88,
+   "end": 5.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "por",
+   "start": 5.04,
+   "end": 5.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.26,
+   "end": 5.32,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "este",
+   "start": 5.32,
+   "end": 5.6,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 5.6,
+   "end": 5.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "lado.",
+   "start": 5.74,
+   "end": 6.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.44,
+   "end": 6.68,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Sopla,",
+   "start": 7.6,
+   "end": 8.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.3,
+   "end": 8.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sopla,",
+   "start": 8.54,
+   "end": 8.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.98,
+   "end": 9.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "gotea",
+   "start": 9.26,
+   "end": 9.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.86,
+   "end": 9.96,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más.",
+   "start": 9.96,
+   "end": 10.3,
+   "type": "word",
+   "logprob": -0.21
+  },
+  {
+   "text": " ",
+   "start": 10.3,
+   "end": 10.44,
+   "type": "spacing",
+   "logprob": -0.33
+  },
+  {
+   "text": "Zumbia,",
+   "start": 10.44,
+   "end": 11.06,
+   "type": "word",
+   "logprob": -0.59
+  },
+  {
+   "text": " ",
+   "start": 11.06,
+   "end": 11.14,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "aletea,",
+   "start": 11.14,
+   "end": 12.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.04,
+   "end": 12.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 12.32,
+   "end": 12.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.52,
+   "end": 12.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va",
+   "start": 12.76,
+   "end": 12.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 12.84,
+   "end": 12.86,
+   "type": "spacing",
+   "logprob": -0.02
+  },
+  {
+   "text": "a",
+   "start": 12.86,
+   "end": 12.92,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 12.92,
+   "end": 13.0,
+   "type": "spacing",
+   "logprob": -0.7
+  },
+  {
+   "text": "volarte",
+   "start": 13.02,
+   "end": 13.8,
+   "type": "word",
+   "logprob": -0.3
+  },
+  {
+   "text": " ",
+   "start": 13.8,
+   "end": 13.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "en",
+   "start": 13.84,
+   "end": 13.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.94,
+   "end": 14.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "el",
+   "start": 14.0,
+   "end": 14.1,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.1,
+   "end": 14.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "gorro.",
+   "start": 14.18,
+   "end": 14.52,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 14.52,
+   "end": 14.62,
+   "type": "spacing",
+   "logprob": -0.97
+  },
+  {
+   "text": "Pero",
+   "start": 14.62,
+   "end": 14.78,
+   "type": "word",
+   "logprob": -0.97
+  },
+  {
+   "text": " ",
+   "start": 14.78,
+   "end": 14.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "qué",
+   "start": 14.86,
+   "end": 15.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.06,
+   "end": 15.16,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "risa.",
+   "start": 15.16,
+   "end": 15.82,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.82,
+   "end": 16.04,
+   "type": "spacing",
+   "logprob": -0.09
+  },
+  {
+   "text": "Ñam,",
+   "start": 16.04,
+   "end": 16.219,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 16.219,
+   "end": 16.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ñam,",
+   "start": 16.28,
+   "end": 16.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.46,
+   "end": 16.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ñam,",
+   "start": 16.54,
+   "end": 16.84,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 16.84,
+   "end": 17.0,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "cómelo",
+   "start": 17.0,
+   "end": 17.62,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 17.62,
+   "end": 17.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "deprisa.",
+   "start": 17.72,
+   "end": 18.6,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 18.6,
+   "end": 18.86,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "Otro",
+   "start": 18.94,
+   "end": 19.18,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 19.18,
+   "end": 19.2,
+   "type": "spacing",
+   "logprob": -0.15
+  },
+  {
+   "text": "helado.",
+   "start": 19.2,
+   "end": 19.8,
+   "type": "word",
+   "logprob": -0.08
+  },
+  {
+   "text": " ",
+   "start": 19.8,
+   "end": 20.26,
+   "type": "spacing",
+   "logprob": -0.24
+  },
+  {
+   "text": "¡Uy,",
+   "start": 20.26,
+   "end": 20.7,
+   "type": "word",
+   "logprob": -0.2
+  },
+  {
+   "text": " ",
+   "start": 20.7,
+   "end": 20.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uy!",
+   "start": 20.84,
+   "end": 21.1,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "CqM0928d8FACjNcZo5o5",
+ "audio_duration_secs": 23.066125
+}
