@@ -3955,7 +3955,7 @@ class Painter:
             if STYLE2 and ev is not None and ev["text"].strip().endswith("!") and speaking in self.heads:
                 self.sparkles(layer, self.heads[speaking], tt - ev["t"], ev["t"])
             cx, cy, z = self.camera(si, sg, st, tt, ev, speaking)
-            if STYLE2 and ev is not None:
+            if STYLE2 and ev is not None and not getattr(self, "corte_seco", False):  # (en los shorts daba un cuadro suelto)
                 since = tt - (ev["t"] - 0.05)
                 if 0 <= since < 0.35:
                     z *= 1 + 0.03 * (1 - since / 0.35)

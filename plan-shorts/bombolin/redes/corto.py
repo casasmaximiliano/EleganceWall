@@ -143,7 +143,7 @@ class Corto:
         self.nf = int(self.total * FPS)
         ep = dict(E.EPISODES[3])
         self.P = E.Painter(W, H, ep, "es", self.segs, self.ev, self.nf + 1, False)
-        self.P.corte_seco = True
+        self.P.corte_seco = E.MW.CORTE_SECO = True
         self.luz = RT.Luz(self.segs, self.ev, W, H)
         self.quieto = X.CORTOS[n].get("_quieto", [])
         self.tx, self.y = [], X.CORTOS[n].get("y", 0.115)

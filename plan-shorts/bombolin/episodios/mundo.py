@@ -37,6 +37,7 @@ FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
 MOUTH_G = (0.30, 0.50)
 MOUTH.update({"Rosaura dormida": (0.6, 0.86), "Rosaura": (0.24, 0.42), "Rorro": (0.4, 0.6), "Nino": (0.38, 0.56), "Lolo": (0.38, 0.6), "Añito": (0.52, 0.68), "Añito orejeras": (0.52, 0.68)})
+CORTE_SECO = False  # shorts (redes/corto.py): sin transiciones; el plano vale desde el primer cuadro de la escena
 MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
 META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
 NOMBRE_PLANO = {0: "general", 1: "plano medio", 2: "primer plano", 3: "seguimiento"}
@@ -1785,7 +1786,7 @@ class Escena:
         for p in self.plan:
             if p["t"] - 0.05 <= tt:
                 cur = p
-        if cur is None and self.plan and getattr(self, "desde_inicio", False):
+        if cur is None and self.plan and (getattr(self, "desde_inicio", False) or CORTE_SECO):
             cur = self.plan[0]
         return cur
 
@@ -1809,6 +1810,8 @@ class Escena:
             if c.get("corte"):
                 sg_ = self._evt[min(b + 1, len(self._evt) - 1)][0] - 0.05 if b + 1 < len(self._evt) else tb + 0.6
                 ta, tb = ta + (sg_ - ta) * c.get("desde", 0.0), ta + (sg_ - ta) * c.get("fin", 1.0)
+                if c.get("frm", 0) == 0 and not c.get("desde"):
+                    ta = min(ta, tt)  # desde el primer cuadro de la escena (si no, se veía un cuadro del plano general)
                 if ta <= tt < tb:  # acercamiento lento mientras dura (que el plano nunca quede clavado)
                     mejor = (c, 1.0 + 0.10 * min(1.0, (tt - ta) / 2.5))
                 continue
