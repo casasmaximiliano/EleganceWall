@@ -3006,7 +3006,8 @@ class Painter:
                 e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
             eps = MW.EPS_OCL + 0.6 * e.width / max(1e-6, V.ppu(z, W, H))
             shd = soft_shadow(int(e.width * 0.50), 0.6)
-            self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+            if it.get("sp") != "footprints":  # las huellas están pintadas en el piso: sin sombra
+                self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
             self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z), eps=eps)
             if pop_ > 0:  # nubecita del cambio de etapa (tapa el cambio: nunca de golpe)
                 pf = Image.new("RGBA", (int(e.width * 1.8) + 4, int(e.height * 1.4) + 4), (0, 0, 0, 0))
