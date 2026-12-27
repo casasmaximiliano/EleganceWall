@@ -31,7 +31,7 @@ class Fuego:
         self.tipo, self.t0, self.x, self.y, self.r, self.sube = tipo, t0, x, y, r, sube
         self.c = np.array(COL.get(col, col), np.float32)
         self.c2 = np.array(COL.get(col2, col2) if col2 else self.c, np.float32)
-        rng = np.random.default_rng(int(1000 * t0) + 7 * semilla + int(997 * x))
+        rng = np.random.default_rng(abs(int(1000 * t0) + 7 * semilla + int(997 * x)))
         self.x0 = x + rng.uniform(-0.03, 0.03) if desde is None else desde
         self.vida, self.k, self.g = VIDA[tipo], ROCE.get(tipo, 3.1), CAIDA.get(tipo, 0.14)
         esp = 1.0

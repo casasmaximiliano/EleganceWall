@@ -150,3 +150,10 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - **También del 27/12:** `OREJAS(f, h)` (Bombolín se tapa las orejas de verdad con `brazo34`), `vaso34` (vaso de agua), Toto sucio con cara (`sucioenojo`, `suciosorpresa`), gotas de otro color (`GOTAS(f, col=(r, g, b))`), `WALK(..., alto=, ya=True)` (el que vuela empieza arriba, sin subir desde el piso).
 - **Cuidado:** las caras nuevas solo se ven de frente: si el personaje mira a otro, agregar `A(quien, "mirar_camara", f)`. Lula con cara «risa» se vuelve celeste: si tiene que ser rosada, no usarla. El nombre de una variante no puede llevar guion bajo.
 - **Parpadeo en los cortes (27/12, corregido):** en los shorts, el primer cuadro de cada escena salía con otra cámara. `redes/parpadeos.py N VOCES CACHE` lo comprueba sin renderizar (tiene que dar 0).
+
+## Fuegos artificiales de alta calidad y shorts en bucle (27/12)
+- `episodios/fuegos_hd.py`: 11 tipos (peonia, crisantemo, sauce, palmera, anillo, corazon, estrella, cruz, crepita, letras, junta). `luz(fuegos, t, W, H, T)` + `mezclar(cielo, luz)`; con `T` todo se repite (bucle). «letras» escribe un texto en el cielo; «junta» forma un texto con chispas sueltas. Hoja: `python3 episodios/fuegos_hd.py HOJA.jpg`. **Usarlo en el especial de Año Nuevo.**
+- `redes/anio_fuegos.py` (lista de fuegos) + `3d/short_anio.py` (cinco personajes en 3D, playa de noche; la luz de los fuegos cae de verdad sobre ellos) + `redes/short_anio_post.py` (cielo, reflejo en el mar, letra, sonido de explosiones que da la vuelta). 
+- Bucle: canción cortada en compases (0–8 y 12–20 s), poses y cámara periódicas, estrellas con vueltas enteras, y el efecto del final forma el primer cuadro.
+- Blender rápido: solo la luz principal con sombra, nube y letras convertidas a malla, recorte a la franja con personajes. Tres procesos con cuadros salteados.
+- Letras 3D gordas: usar `contorno()` de `3d/short_anio.py` (la fuente trae microvueltas que sacan puntas en el 8, el 6 y el 9).
