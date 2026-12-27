@@ -263,7 +263,7 @@ CORTOS = {
         ("forest", ["😴"], "TOTO PIPO", [L("ALL", "¡Lento, lento, ya me dormí!")])],
         st={0: [*BO, *F("general", 0, todo=True), *_cast(("PIPO", (-0.1, -0.9)), ("TOTO", (1.7, -0.6))), A("PIPO", "estirarse", 0), *BL("palmas", "TOTO", bpm=122)],
             1: [*BO, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6))), *BL("bajito", "TOTO", "PIPO", bpm=122)],
-            2: [PC("ZUMBI", 0, 0.0, 0.45, z=2.2), *BO, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.4, 0.9))), WALK("ZUMBI", (0.9, 0.9), 0, alto=0.6, libre=True, ya=True), A("TOTO", "girar", 0), A("PIPO", "girar", 0, delay=0.4), SFX("silbido", 0)],
+            2: [PC("ZUMBI", 0, 0.0, 0.45, z=2.2), *BO, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.4, 0.9))), WALK("ZUMBI", (0.9, 0.9), 0, alto=1.15, libre=True, ya=True), A("TOTO", "girar", 0), A("PIPO", "girar", 0, delay=0.4), SFX("silbido", 0)],
             3: [PC("ABU", 0, 0.5, z=1.5), *BO, *F("general", 0, todo=True), *_cast(("ABU", (1.9, -0.6)), ("TOTO", (-0.2, -0.9))), *BL("meneo", "TOTO", "ABU", bpm=61)],
             4: [*BO, *F("general", 0, todo=True), *_cast(("PIPO", (-0.1, -0.9)), ("TOTO", (1.7, -0.6)), ("ZUMBI", (0.85, 1.6))), WALK("ZUMBI", (0.85, 1.5), 0, alto=1.2, libre=True, ya=True), *[A(w, "saltar_alto", 0, palabra=k) for w in ("PIPO", "TOTO") for k in (0, 1, 4)]],
             5: [*BO, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6))), *BL("bajito", "TOTO", "PIPO", bpm=122, d=1)],
@@ -272,7 +272,7 @@ CORTOS = {
         texto=[(0, "¡ARRIBA!", "oro"), (1, "¡ABAJO!", "verde"), (2, "¡RÁPIDO!", "rojo"), (3, "¡LENTO!", "celeste"), (4, "¡ARRIBA!", "oro"), (5, "¡ABAJO!", "verde"), (6, "¡RÁPIDO!", "rojo"), (7, "¡LENTO!", "celeste")]),
 
     117: dict(id="carta_larga", titulo="¡La carta de Toto es LARGUÍSIMA! 📜 Reyes Magos", s=[
-        ("casaabu", ["📜"], "TOTO PIPO", [L("TOTO", "Reyes: ¡quiero una pelota!"), L("TOTO", "¡Y otra! ¡Y otra! ¡Y otra!"), L("PIPO", "¡Toto! ¡Esa carta no termina!")]),
+        ("casaabu", ["📜"], "TOTO PIPO", [L("TOTO", "¡Queridos Reyes! ¡Quiero una pelota!"), L("TOTO", "¡Y otra! ¡Y otra! ¡Y otra!"), L("PIPO", "¡Toto! ¡Esa carta no termina!")]),
         ("casaabu", ["💛"], "TOTO ABU", [L("ABU", "¿Y para tus amigos, mi cielo?"), L("TOTO", "Mmm… ¡Un abrazo!"), L("ABU", "¡Ese es el mejor regalo!")]),
         ("casaabu", ["✉️"], "TOTO PIPO", [L("PIPO", "¡Qué linda! ¡Y qué cortita!"), L("TOTO", "¡Y mil pizzas, por favor!"), L("PIPO", "¡Toooto! ¡Otra vez!")])],
         st={0: [PC("TOTO", 0, 0.4), PC("PIPO", 2, 0.35), *CA, *F("general", 0, 1, 2, todo=True), *_cast(("TOTO", (-0.3, -0.7)), ("PIPO", (1.7, -0.5))), G("letter20", (0.75, -1.9), 0.55, 0, hasta=0), G("letter20_long", (0.75, 0.9), 2.6, 1), G("ball", (0.75, -1.9), 0.5, 1), SFX("plop", 1), A("TOTO", "saltitos", 1), CARA("TOTO", "risa", 0, 1), CARA("PIPO", "sorpresa", 1, 2)],

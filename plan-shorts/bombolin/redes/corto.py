@@ -128,8 +128,9 @@ def _letra(im, texto, col, k, y=0.115):
     e = min(1.0, k / 0.12)
     e = e * (1 + 0.18 * max(0.0, 1 - abs(k - 0.14) / 0.1))
     tam = 170
-    while E.font(E.F700, tam).getlength(texto) > W * 0.86 and tam > 60:
+    while E.font(E.F700, tam).getlength(texto) > W * 0.84 and tam > 60:
         tam -= 6
+    e = min(e, max(1.0, (W * 0.97 - 40) / max(1.0, E.font(E.F700, tam).getlength(texto))))  # el rebote nunca toca los bordes
     f = E.font(E.F700, max(8, int(tam * max(0.05, e))))
     d = ImageDraw.Draw(im)
     c = (W // 2, int(H * y))
