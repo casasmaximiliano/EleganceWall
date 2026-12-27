@@ -2,7 +2,7 @@
 
 Guiones en `episodios/eps_cortos.py`; armado: `redes/corto.py N VOCES CACHE tiempos|hoja|render`. Objetos: `3d/objetos34.py`. Canción nueva: `canciones/quieto`.
 
-**Ritmo (26/12, segundo análisis):** 2 por día. Faltan escribir otros siete para completar la semana.
+**Estado (27/12): los 14 están terminados y programados en las 4 redes** (números en `memoria/publicacion-redes.md`). 2 por día. Los otros siete (111 a 117): 111 lun, 112 mar, 113 mié, 114 jue y 115 vie a las 18:00; 116 sáb y 117 dom a las 18:00. Los 106 y 107 van a las 10:00; los demás de la primera serie, a las 12:30.
 Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikTok, Instagram, Facebook y YouTube Shorts.
 
 | N.º | Día propuesto | Formato | Título (YouTube Shorts) | Dura |
