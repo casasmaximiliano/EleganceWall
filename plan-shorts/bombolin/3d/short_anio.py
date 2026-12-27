@@ -356,7 +356,7 @@ def pose(t, quien):
             k = suave((c1 - 4.0) / 0.9)
             sz, z, br = 1 - 0.24 * k, 0.0, 0.0
             rx = math.radians(5) * k
-        elif c1 < 6.1:                     # ¡pum, pum, pum!: tres saltos, el último con vuelta
+        elif c1 < 6.18:                     # ¡pum, pum, pum!: tres saltos, el último con vuelta
             for j, (d, h) in enumerate(((0.30, 0.45), (0.26, 0.55), (0.62, 1.15))):
                 p0 = (5.06, 5.36, 5.62)[j] - 0.06
                 if p0 <= c1 < p0 + d:
@@ -364,7 +364,7 @@ def pose(t, quien):
                     sz = 1 + 0.10 * math.sin(math.pi * (c1 - p0) / d)
                     if j == 2:
                         yaw = 2 * math.pi * suave((c1 - p0) / d) * s
-            br = 1.0
+            br = suave((c1 - 5.0) / 0.12)
         else:                              # ¡Año Nuevo, ya llegaste tú!: brazos arriba, de lado a lado
             z = 0.16 * reb
             ry = math.radians(13) * math.sin(math.pi * (b - 12) / 2)
@@ -376,12 +376,13 @@ def pose(t, quien):
         yaw = math.radians(20) * mira * s
         br = 0.55 * mira
         if 2.6 <= v < 3.2:                 # estalla: salto de sorpresa
-            z, br = brinco(v, 2.6, 0.6, 0.6), 1.0
+            z, br = brinco(v, 2.6, 0.6, 0.6), max(br, suave((v - 2.6) / 0.12))
         elif 3.2 <= v < 4.4:
             ry = math.radians(11) * math.sin(math.pi * b / 2) * s * suave((v - 3.2) / 0.22) * (1 - suave((v - 4.15) / 0.25))
+            br = 1 - suave((v - 3.2) / 0.2)
         elif v >= 6.0:                     # llueven estrellas: giran con los brazos abiertos
             yaw = 2 * math.pi * suave((v - 6.05) / 1.5) * s
-            z, br = 0.12 * reb, suave((v - 6.0) / 0.2) * (1 - suave((v - 7.72) / 0.28))     # baja los brazos: así une con el comienzo
+            z, br = 0.12 * reb, max(0.55 * mira, suave((v - 6.0) / 0.2)) * (1 - suave((v - 7.72) / 0.28))     # baja los brazos: así une con el comienzo
     if 0 < u < 1:                          # al cruzar mira para donde va
         yaw += math.radians(42) * math.sin(math.pi * u) * s
     yaw += math.radians(9) * s * (1 - 2 * u)
