@@ -2731,6 +2731,10 @@ def clip(sid, a=None, b=None, escenas=None):
         b = lt[n_before - 1][-1][1] + 1.6  # fin del primer estribillo
         first = next(x for x in lt if x)
         a = max(0.0, first[0][0] - 3.0)
+    # nunca una cola muda al final del pedacito (día 30: 2,8 s sin sonido antes de la escena siguiente)
+    fuerte = np.nonzero(np.abs(song[int(a * SR):int(b * SR)]) > 0.01)[0]
+    if len(fuerte):
+        b = float(min(b, a + fuerte[-1] / SR + 0.6))
     out = []
     for si_, sg in enumerate(segs):
         t0, t1 = max(sg["t0"], a), min(sg["t1"], b)

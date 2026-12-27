@@ -1435,7 +1435,7 @@ def fondo_plano(tema):
     d, g = os.environ.get("BOMBOLIN_BG3D"), os.path.join(OUT, f"{tema}_general.png")
     if d and os.path.isdir(d) and os.path.exists(g) and not os.path.exists(os.path.join(d, f"{tema}_h.png")):
         from PIL import Image
-        Image.open(g).convert("RGB").resize((1920, 1080), Image.LANCZOS).save(os.path.join(d, f"{tema}_h.png"))
+        Image.open(g).convert("RGBA").resize((1920, 1080), Image.LANCZOS).save(os.path.join(d, f"{tema}_h.png"))
 
 
 if __name__ == "__main__":

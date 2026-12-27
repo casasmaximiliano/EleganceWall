@@ -106,6 +106,8 @@
   - `mundo.separar` empuja hacia el borde a los que quedan fuera del cuadro y los amontona: ubicarlos más al centro.
   - Las espaldas de Lula se tiñen según la emoción (`tenir_nube` en `rig.py`).
   - `detectar_saltos.py` marca como «GRANDE» el golpe de cámara al ritmo de la canción (uno cada 32 cuadros) y el rebote de los personajes: mirar los cuadros antes de corregir.
+  - **Mirar SIEMPRE la pantalla final y buscar silencios antes de subir** (27/12): el cierre del día 29 y el 30 salía con el cielo NEGRO (`3d/vistas.py` guardaba los fondos planos en RGB, sin transparencia; corregido) y quedaban 2,8 s mudos después de cada canción (`cancion.clip()` ahora recorta sola la cola). Control: `ffmpeg -i VIDEO -vn -af silencedetect=n=-45dB:d=1.2 -f null -` debe dar 0.
+  - Para corregir solo un pedacito de un capítulo ya renderizado: rehacer ese tramo con `taller._parte_job`, alinear el cuadro del empalme comparando imágenes y recomprimir solo los tramos tocados.
   - **Una canción entera dentro del capítulo deja 2,3 s de silencio al final:** se tapó con `sfx/brillito.mp3`, y los picos se bajaron con `alimiter=limit=0.84:level=0`. Falta recortarlo en `programa.py`.
   - Pendiente: cuando coinciden sorpresa, salto y cambio de plano, el personaje parpadea 3 veces en un segundo; espaciar los parpadeos.
 
