@@ -73,11 +73,11 @@ CORTOS = {
         st={0: [*PD, *F("general", 0, todo=True), *_cast(("PIPO", (-1.2, -0.8)), ("TOTO", (-3.2, -0.5))), WALK("PIPO", (1.6, -0.6), 0), WALK("TOTO", (-0.3, -0.9), 0)],
             1: [*PD, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.8, 0.9))), *[A(w, "saltar_alto", 0, palabra=k) for w in ("TOTO", "PIPO", "ZUMBI") for k in (0, 2)]],
             2: [*PD, *F("general", 0, todo=True), *_cast(("PIPO", (-0.1, -0.9)), ("TOTO", (1.7, -0.6))), *[A(w, "girar", 0, palabra=k) for w in ("PIPO", "TOTO") for k in (0, 3)]],
-            3: [*PD, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.8, 0.9))), A("PIPO", "brazos_arriba", 0), A("ZUMBI", "saltitos", 0), A("TOTO", "saltar_alto", 0, palabra=3), CARA("TOTO", "sorpresa", 0)],
+            3: [*PD, *F("general", 0, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.8, 0.9))), A("PIPO", "brazos_arriba", 0), A("TOTO", "agacharse", 0), CARA("TOTO", "sorpresa", 0)],
             4: [*PD, *F("general", 0, todo=True), *_cast(("PIPO", (-0.2, -1.0)), ("TOTO", (1.7, -0.5))), *[A(w, "balancearse", 0) for w in ("PIPO", "TOTO")], A("PIPO", "girar", 0, palabra=4)],
             5: [*PD, *F("general", 0, todo=True), *_cast(("TOTO", (-1.6, -1.2)), ("PIPO", (1.7, -0.1))), A("TOTO", "rodar", 0), WALK("TOTO", (0.3, -1.2), 0), CARA("PIPO", "risa", 0), A("PIPO", "aplaudir", 0)],
             6: [*PD, *F("general", 0, todo=True), *_cast(("PIPO", (-0.2, -0.9)), ("TOTO", (1.7, -0.7)), ("ZUMBI", (0.75, 0.9))), *[A(w, "saltar_alto", 0, palabra=k) for w in ("PIPO", "TOTO", "ZUMBI") for k in (0, 3)]],
-            7: [*PD, *F("general", 0, 1, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.8, 0.9))), A("PIPO", "brazos_arriba", 0), A("TOTO", "saltitos", 0), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 1), CARA("PIPO", "risa", 1), SFX("boing", 1)]},
+            7: [*PD, *F("general", 0, 1, todo=True), *_cast(("TOTO", (-0.2, -0.9)), ("PIPO", (1.7, -0.6)), ("ZUMBI", (0.8, 0.9))), A("PIPO", "brazos_arriba", 0), A("TOTO", "agacharse", 0), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 1), CARA("PIPO", "risa", 1), SFX("boing", 1)]},
         texto=[(0, "¡CAMINA!", "verde"), (1, "¡SALTA!", "oro"), (2, "¡GIRA!", "celeste"), (3, "¡QUIETO!", "rojo"), (4, "¡MUEVE!", "rosa"), (5, "¡RUEDA!", "verde"), (6, "¡SALTA!", "oro"), (7, "¡QUIETO!", "rojo")]),
 
     104: dict(id="adivina_fuego", y=0.065, titulo="¿Qué forma tiene? 🎆 Adivina el fuego artificial", s=[
