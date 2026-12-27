@@ -1,13 +1,13 @@
 # Estado del canal (actualizar al cerrar cada fase)
 
-Última actualización: 26/12/2026. Fechas en hora de Argentina.
+Última actualización: 27/12/2026. Fechas en hora de Argentina.
 
 | Ep. | Título | Estado | Fecha |
 |---|---|---|---|
 | 01 | POV: You Open an Ice Cream Shop With $60,000 | Publicado | sáb 19/12 |
 | 02 | POV: You Open a Food Truck With $75,000 | Publicado (youtube V2S3CapN08o) | mié 23/12 18:00 |
-| 03 | POV: You Open a Laundromat With $60,000 | **Terminado** y aprobado; programado dom 27/12 18:00 (Metricool 486739990) | objetivo dom 27/12 18:00 |
-| 04 | POV: You Open a Gym With $100,000 | **En producción**: voces listas; fase 3, tomas | mié 30/12 18:00 |
+| 03 | POV: You Buy a $440,000 Laundromat. Then the Machines Start Dying | Programado con miniatura C (Metricool 487524590) | objetivo dom 27/12 18:00 |
+| 04 | POV: You Open a Gym With $100,000. Pray Nobody Shows Up | Aprobado y programado (Metricool 488162198); faltan los Shorts | mié 30/12 18:00 |
 
 **Shorts:** 5 del EP01 y 4 del EP02. El primero se publicó el 22/12; los otros 8 están programados hasta el dom 27/12 (detalle en `publicar/shorts/metricool.json`).
 
@@ -22,3 +22,8 @@
 
 ## Defectos conocidos que quedaron publicados
 - EP01: panel del técnico que titila y un poste que tapa un precio. Ya corregidos en el código; el video no se reemplaza.
+
+## EP04
+- Video, miniaturas A y B y descripción en `publicar/ep04/`. QA aprobado (27/12). El mp4 se recomprimió (CRF 21) a 367 MB: Metricool no llega a bajar archivos de 528 MB.
+- Shorts del EP04: desde el jue 31/12, siempre después del largo.
+- Miniaturas, fórmula nueva: TÚ + antagonista + papel + número grande (`escenas/mini_gimnasio.js`).
