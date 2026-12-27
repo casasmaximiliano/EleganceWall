@@ -351,7 +351,7 @@ def pose(t, quien):
             v = suave((c1 - 2.0 - 0.9 * quien) / 0.95)
             yaw = 2 * math.pi * v * s
             ry = math.radians(9) * math.sin(math.pi * b / 2) * s
-            br = 0.6
+            br = 0.6 * suave((c1 - 2.0) / 0.16) * (1 - suave((c1 - 3.84) / 0.16))
         elif c1 < 5.0:                     # 3, 2, 1: se agachan de a poco
             k = suave((c1 - 4.0) / 0.9)
             sz, z, br = 1 - 0.24 * k, 0.0, 0.0
@@ -368,7 +368,7 @@ def pose(t, quien):
         else:                              # ¡Año Nuevo, ya llegaste tú!: brazos arriba, de lado a lado
             z = 0.16 * reb
             ry = math.radians(13) * math.sin(math.pi * (b - 12) / 2)
-            br = 1.0
+            br = 1 - suave((c1 - 7.75) / 0.25)
     else:
         v = t - 8.0
         mira = suave((v - 0.5) / 0.5) * (1 - suave((v - 2.55) / 0.15)) + suave((v - 4.4) / 0.4) * (1 - suave((v - 6.0) / 0.15))
@@ -378,10 +378,10 @@ def pose(t, quien):
         if 2.6 <= v < 3.2:                 # estalla: salto de sorpresa
             z, br = brinco(v, 2.6, 0.6, 0.6), 1.0
         elif 3.2 <= v < 4.4:
-            ry = math.radians(11) * math.sin(math.pi * b / 2) * s
+            ry = math.radians(11) * math.sin(math.pi * b / 2) * s * suave((v - 3.2) / 0.22) * (1 - suave((v - 4.15) / 0.25))
         elif v >= 6.0:                     # llueven estrellas: giran con los brazos abiertos
             yaw = 2 * math.pi * suave((v - 6.05) / 1.5) * s
-            z, br = 0.12 * reb, 1.0
+            z, br = 0.12 * reb, suave((v - 6.0) / 0.2) * (1 - suave((v - 7.72) / 0.28))     # baja los brazos: así une con el comienzo
     if 0 < u < 1:                          # al cruzar mira para donde va
         yaw += math.radians(42) * math.sin(math.pi * u) * s
     yaw += math.radians(9) * s * (1 - 2 * u)
