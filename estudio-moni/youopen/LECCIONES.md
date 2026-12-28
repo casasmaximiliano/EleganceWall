@@ -5,7 +5,8 @@ Una línea por lección: fecha · dato que la respalda · qué hacer distinto. M
 
 ## De nuestros números
 - 28/12 · Shorts 450-1.300 vistas, largos 3-12; 3 vistas por "video relacionado" contra 3.739 del feed → cada Short tiene que llevar al largo (video relacionado puesto en Studio).
-- 28/12 · Shorts: se miran 7-13 s de 24-41 (datos de 4) → conflicto y cifra en los primeros 2 s, y más cortos (25-30 s) si la historia lo permite.
+- 28/12 · Shorts (Windsor): se mira el 53-83 %. La caída fuerte es entre los segundos 4 y 12 → segundo gancho (dato o giro) cerca del segundo 4-5.
+- 28/12 · El Short peor retenido (¿vendés?) pierde casi todo en los últimos segundos → terminar en el remate, sin placa ni despedida.
 
 ## Del radar del nicho
 - 28/12 · Lo que más rinde: "POV: el jefe/dueño te hizo X — vos Y" (hasta 900.000 vistas) → poner a una persona contra VOS en título, miniatura y primera frase.

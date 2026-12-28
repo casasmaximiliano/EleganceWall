@@ -18,7 +18,7 @@
 - Detalles menores sin tocar: tubos de luz sin techo en la vista general; tabla blanca sobre el pelo de Marcus (8:33).
 
 ## Analítica
-- Vistas en vivo: `investigacion/scripts/yoab_videos.py` (Metricool va atrasado). Windsor tiene conectado Bombolín, no este canal: falta que Maxi conecte YOAB para ver retención. Clics de miniatura: solo por captura de Studio.
+- Vistas en vivo: `investigacion/scripts/yoab_videos.py` (Metricool va atrasado). Retención: Windsor, conector youtube, cuenta 287118 (You open a business); trae % visto y curva por video (con pocas vistas no hay curva). La cuenta 265919 es Bombolín, no usarla. Clics de miniatura: solo por captura de Studio.
 
 ## Pendiente de Maxi
 - YouTube Studio: video relacionado de cada Short; en el EP02, miniatura B y título alternativo "Your Life as a Food Truck Owner (Every Real Dollar)" en Probar y comparar; verificar el teléfono.
