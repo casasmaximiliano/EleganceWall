@@ -128,6 +128,7 @@ Actualizado el 23/12/2026 con tus respuestas. Este documento reúne todas las re
 10. La esquina de abajo a la derecha queda libre, porque YouTube pone ahí la duración.
 11. Toto puede aparecer, pero no en todas.
 12. **Se arma con el mismo motor, escenario, luz y personajes del capítulo** (idea del usuario, 26/12), con los personajes acomodados para la miniatura. Sin borde blanco de calcomanía.
+13. Se parece lo más posible a lo que se ve al abrir el capítulo, fuegos artificiales incluidos (28/12). Si se puede, el protagonista no es Toto. Pies apoyados en el piso.
 
 ## 8. Títulos, descripción y listas
 

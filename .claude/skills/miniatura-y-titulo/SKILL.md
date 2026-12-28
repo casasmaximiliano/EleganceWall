@@ -13,7 +13,9 @@ Norma: REGLAS.md §7 y §8. Porqués: `memoria/miniaturas.md`. Rutas relativas a
 - Bocas de los capítulos (no inventar sonrisas). Nada cruza una cara; nadie tapa a nadie ni ocupa más de media imagen.
 - Distinta de las últimas 5: personaje, lugar, lado, cámara, pose y color. Personaje de color distinto del fondo. Esquina inferior derecha libre.
 - El primer cuadro del video se le parece.
-- Para revisarla, mírala reducida a 640 px (así se ve en el celular).
+- **Nunca `3d/mini3d.py`** (retirado: no arranca). Los fuegos, la luz y el fondo son los del capítulo.
+- Armar 3 encuadres distintos, mirarlos juntos a 320 px y elegir el que se entiende más rápido. Que el protagonista no sea siempre Toto.
+- Antes de mostrarla: `herramientas/ojo.py MINIATURA.jpg --debe "qué pasa"` y mirarla en grande: pies apoyados con su sombra, nada cortado, ojos al otro personaje.
 
 ## Título
 - «Personaje + problema en 3–6 palabras + emoji | Capítulo completo | Bombolín y sus amigos».

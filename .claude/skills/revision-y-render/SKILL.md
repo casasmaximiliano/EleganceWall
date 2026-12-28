@@ -13,6 +13,8 @@ Rutas relativas a `plan-shorts/bombolin/`. Primero: `. ./env_motor.sh`. Si el co
 3. Con voces ya hechas: `HTTPS_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 BOMBOLIN_SOLO_CACHE=1`.
 4. `taller.py hoja DIA VOCES CACHE hoja.jpg` y mirarla una vez. Para un arreglo, `cuadros` con esos segundos (BOMBOLIN_FRASES para solo unas frases).
 
+5. **Personaje, objeto o movimiento nuevo:** antes de usarlo en el capítulo, pedacito de 5 a 8 s, mirarlo cuadro por cuadro y `herramientas/ojo.py CLIP.mp4 --tipo movimiento --debe "…"`. Recién entonces mostrarlo. Lo que marque el usuario se suma a la lista de `ojo.py`.
+
 ## Render
 - `BOMBOLIN_RES=1440 python3 episodios/taller.py partes DIA VOCES CACHE SALIDA_DIR 8` con `run_in_background` (tope 2 h: se retoma y saltea tramos hechos). Si cambió el guion, carpeta nueva.
 - Mientras renderiza: nada pesado (ni hoja, ni cuadros, ni Blender) y **no sondear**: esperar el aviso de fin.

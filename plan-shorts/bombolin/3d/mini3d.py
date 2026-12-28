@@ -11,6 +11,9 @@ import os
 import sys
 import time
 
+if os.environ.get("BOMBOLIN_MINI3D_VIEJO") != "1":   # pedido del usuario (26/12 y 28/12): la miniatura sale del motor del capítulo
+    sys.exit("RETIRADO: las miniaturas se arman con el motor, la luz y los fuegos del capítulo → episodios/mini_escena.py (ver mini30.py, mini31.py)")
+
 T0 = time.time()
 
 AQUI = os.path.dirname(os.path.abspath(__file__))

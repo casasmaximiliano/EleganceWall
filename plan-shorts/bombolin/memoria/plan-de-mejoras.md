@@ -39,3 +39,11 @@ Falta mejorar:
 
 Procesos (`../analisis/procesos_28-12.md`): 7 habilidades instaladas en `.claude/skills/` (guion, revision-y-render, miniatura-y-titulo, publicacion, recopilacion, reels, estadisticas) y comandos `herramientas/revisar.py`, `verificar_video.py`, `preparar_publicacion.py`, `mapa.py`. `revisar.py` completo y `verificar_video.py` con un video real: falta probarlos.
 Especial (31/12): 7 frases sin su acción (escenas 4, 5, 12, 13, 15 y 31), se ven con `revisar.py 31 --solo-guion`.
+
+## 28/12, noche: control temprano (video del usuario sobre un «equipo de agentes»)
+El video muestra: tendencias con alarma (un video 10 veces por encima de lo normal), guion, voz, animación, 10 miniaturas, publicación y un analista que avisa al guionista dónde se va la gente. Es una publicidad animada: sus números (90 videos, 11 millones de vistas) no están comprobados.
+- **Ya teníamos:** búsqueda diaria, guion, voz, animación, publicación.
+- **Aplicado hoy:** `herramientas/ojo.py` (otro modelo mira miniaturas y movimientos antes que el usuario); `mini3d.py` retirado con freno (la regla estaba escrita y aun así se usó); 3 encuadres por miniatura; prueba corta obligatoria de todo movimiento nuevo.
+- **Propuesto:** analista diario con Windsor (retención por video, 2 días de atraso) que compare con lo habitual, busque el segundo de la caída y anote qué escena había; alarma «10 veces» en la búsqueda diaria. Impresiones y clics no se pueden leer: solo en YouTube Studio.
+- **Cuidado:** Windsor trae también otro canal del usuario; filtrar por la cuenta de Bombolín.
+- **Error propio del 28/12:** la miniatura del 30/12 (recopilación de canciones) también salió de `mini3d.py`.
