@@ -24,7 +24,16 @@ largo = lambda i: next(iter(glob.glob(os.path.join(out, f"*_parte{i // (K // 8)}
 
 
 def libre():
-    return int(next(x for x in open("/proc/meminfo") if x.startswith("MemAvailable")).split()[1]) / 1024
+    """MB libres de verdad: la sesión tiene un tope propio de 14 GB, menor que la memoria de la máquina (16 GB)."""
+    m = int(next(x for x in open("/proc/meminfo") if x.startswith("MemAvailable")).split()[1]) / 1024
+    try:
+        g = next(x for x in open("/proc/self/cgroup") if ":memory:" in x).strip().split(":", 2)[2]
+        d = "/sys/fs/cgroup/memory" + g
+        st = dict(x.split() for x in open(d + "/memory.stat"))
+        m = min(m, (int(st["hierarchical_memory_limit"]) - int(st["total_rss"]) - int(st["total_shmem"])) / 1048576)
+    except Exception:
+        m -= 2000
+    return m
 
 
 def main():
@@ -39,8 +48,8 @@ def main():
     cola, corre, fallos = [i for i in quiero if not os.path.exists(nom(i)) and not largo(i)], {}, {}
     ult = 0
     while cola or corre:
-        # cada proceso crece hasta unos 3,3 GB: solo arranca otro si hay lugar, y con 90 s de diferencia para verlo crecer
-        if cola and len(corre) < J and libre() > 4200 and time.time() - ult > 90:
+        # cada proceso crece hasta unos 2,8 GB con su ffmpeg: solo arranca otro si hay lugar, y con 90 s de diferencia para verlo crecer
+        if cola and len(corre) < J and libre() > 3300 and time.time() - ult > 90:
             ult = time.time()
             i = cola.pop(0)
             corre[i] = (subprocess.Popen([sys.executable, __file__, *map(str, (dia, voces, cache, out, K, J)), "--uno", str(i)], stdout=subprocess.DEVNULL, stderr=open(nom(i) + ".log", "w")), time.time())

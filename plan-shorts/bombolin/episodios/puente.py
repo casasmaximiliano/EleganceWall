@@ -64,16 +64,16 @@ def _capas(P, theme, big, ks):
     d0 = np.asarray(mc["D"], np.float32)
     try:
         V.base = base0 + "_sinpuente"
-        V._cache = {}
+        V._cache.clear()
         im = cielo_noche(vgrad(BW, BH, *SKY.get(theme, SKY["meadow"])).convert("RGBA"))
         im.alpha_composite(V.color(BW, BH, ox))
         d1 = np.asarray(V.depth(P.W, P.H, ox), np.float32)
         V.base = base0 + "_solopuente"
-        V._cache = {}
+        V._cache.clear()
         cap = np.asarray(V.color(BW, BH, ox)).astype(np.float32)
     finally:
         V.base = base0
-        V._cache = {}
+        V._cache.clear()
     f = ImageFilter.GaussianBlur(1.2 * BW / ks / 1920 * ks)
     im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12).filter(f)
     al = cap[..., 3:] / 255

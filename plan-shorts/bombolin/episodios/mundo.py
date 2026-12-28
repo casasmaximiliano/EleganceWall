@@ -12,6 +12,7 @@ Coordenadas: mundo de Blender (z arriba, piso en piso_z). Ángulos en radianes. 
 las vistas se escalan a la salida «cubriendo» el cuadro (en vertical se recorta a lo ancho).
 """
 import json
+from collections import OrderedDict
 import math
 import os
 
@@ -265,6 +266,44 @@ def vista(theme, name):
     return _VISTAS[k]
 
 
+class _CacheVista(dict):
+    """Lo ya calculado de una vista (imagen, profundidad, máscaras), con un tope para todas juntas (28/12): antes no se soltaba nunca y en un
+    especial de 48 escenas cada proceso pasaba los 3,5 GB. Se vacían las vistas que hace más que no se usan; si vuelven, se recalculan."""
+    TOPE = float(os.environ.get("BOMBOLIN_VISTAS_MB") or 700) * 1e6
+    orden, peso = OrderedDict(), {}
+
+    def __hash__(self):
+        return id(self)
+
+    def __eq__(self, o):
+        return self is o
+
+    def _toca(self):
+        _CacheVista.orden[id(self)] = self
+        _CacheVista.orden.move_to_end(id(self))
+
+    def clear(self):
+        dict.clear(self)
+        _CacheVista.peso.pop(id(self), None)
+
+    def __getitem__(self, k):
+        self._toca()
+        return dict.__getitem__(self, k)
+
+    def __setitem__(self, k, v):
+        dict.__setitem__(self, k, v)
+        self._toca()
+        w = getattr(v, "nbytes", None)
+        if w is None:
+            w = v.width * v.height * len(v.getbands()) if hasattr(v, "getbands") else 0
+        pe = _CacheVista.peso
+        pe[id(self)] = pe.get(id(self), 0) + w
+        while sum(pe.values()) > self.TOPE and len(_CacheVista.orden) > 2:  # la de ahora y la anterior (transición) quedan siempre
+            i, o = _CacheVista.orden.popitem(last=False)
+            dict.clear(o)
+            pe.pop(i, None)
+
+
 class Vista:
     def __init__(self, path):
         self.cfg = cfg = json.load(open(path))
@@ -285,7 +324,7 @@ class Vista:
         self.caminable_mundo = [tuple(p) for p in cfg.get("caminable_mundo") or cfg.get("caminable", [])]
         self.alto = dict(ALTO_DEF, **cfg.get("alto_personajes", {}))
         self.vuelo = dict(VUELO_DEF, **cfg.get("vuelo", {}))
-        self._cache = {}
+        self._cache = _CacheVista()
         self.ox0 = 0.0  # corrimiento de la ventana en uso (lo pone la Escena en cada instante; en una tira, sigue)
         self.tira = self.Wv / self.Hv > 2.5  # tira ancha (pista «seguimiento», 10240 px): la ventana se mueve
         self.relieve = cfg.get("relieve") or []
