@@ -463,9 +463,10 @@ NUEVAS = [
         L("LULA", "¡Yo te seco! ¡Fuuuu!"),
         L("TOTO", "¡Ja, ja! ¡Quedé esponjoso!"),
         L("PIPO", "¡Rápido! ¡Llegó a la plaza!")]),
-     [*BOS, *AB("puente", 0, 2, 3, 4), *AB("der", 1, 5, 6, 7), *_cast((Y, "puente"), ("TOTO", (3.0, 1.4)), ("ZUMBI", (1.4, 0.8)), ("LULA", (-0.4, 0.8)), ("PIPO", (0.4, -0.6))),
-      A(Y, "saltar_alto", 0), SFX("boing", 0), A("ZUMBI", "senalar", 1, hacia="derecha"), WALK("TOTO", "junto_puente", 2), A(Y, "saltar_alto", 3), SFX("boing", 3), A("TOTO", "caer", 4), SFX("plaf", 4), CORRE(Y, (9.6, 5.0), 4),
-      WALK("TOTO", (3.4, 0.8), 5), dict(mode="rafaga", who="LULA", frm=5, lado=1), A("LULA", "saltitos", 5), *TEMB(5, "TOTO"), *RISA(6, "TOTO"), A("TOTO", "girar", 6), CORRE("PIPO", (4.6, -0.6), 7)]),
+     [*BOS, *AB("puente", 0, 2, 3, 4), *AB("der", 1, 5, 6, 7), *_cast((Y, "puente"), ("TOTO", (1.0, 3.4)), ("ZUMBI", (1.4, 0.8)), ("LULA", (-0.4, 0.8)), ("PIPO", (0.4, -0.6))),
+      dict(mode="puente", golpes=[(0, 0.22), (2, 0.12), (3, 0.40)]), A(Y, "saltar_alto", 0), SFX("boing", 0), A("ZUMBI", "senalar", 1, hacia="derecha"), WALK("TOTO", "puente_izq", 2), CARA("TOTO", "miedo", 2, 3), WALK(Y, "puente_der", 2), A(Y, "saltar_alto", 3), SFX("boing", 3), SFX("boing", 2),
+      WALK("TOTO", "agua", 4, cae=True, dur=0.95, sube=1.1), *SORP(4, "TOTO"), dict(mode="chapuzon", at=(7.35, 5.15), frm=4, dt=0.9, fuerza=1.25), dict(mode="cuerpo", who="TOTO", como="mojado", frm=4, dt=0.92, hasta=5, dt_fin=1.5), SFX("splash", 4, at=0.88),
+      WALK("TOTO", (3.4, 0.8), 5), dict(mode="rafaga", who="LULA", frm=5, lado=1), A("LULA", "saltitos", 5), dict(mode="cuerpo", who="TOTO", como="esponjoso", frm=5, dt=1.5), *RISA(6, "TOTO"), A("TOTO", "girar", 6), CORRE("PIPO", (4.6, -0.6), 7)]),
     # la trampa de la galleta
     (10, ("night", ["🍪"], f"PIPO TOTO ZUMBI {Y}", [
         L("PIPO", "¡Una trampa! ¡Con esta galleta!"),
@@ -502,7 +503,8 @@ NUEVAS = [
         L("ZUMBI", "¡Zzzí! ¡Dobló a la izquierda!"),
         L(RS, "¡Con cuidado! ¡Es hora de dormir!"),
         L("PIPO", "¡Perdón, Rosaura! ¡Vamos en puntitas!")]),
-     [*VAL, *AB("nido", 0, 1, 2, 3), *AB("general", 4, 5, 6), *CO_("general", 7), *_cast((RR, (6.0, 0.4)), ("TOTO", (7.0, -0.2)), ("PIPO", (4.8, 0.2)), (Y, (8.0, 3.9)), (RS, ROS), ("ZUMBI", (-2.0, 1.0))),
+     [*VAL, *AB("nido", 0, 1, 2, 3), *AB("general", 4, 5, 6), *CO_("general", 7), *_cast((RR, (6.2, 0.7)), ("TOTO", (8.8, 0.4)), ("PIPO", (4.8, 0.2)), (Y, "en_nido"), (RS, ROS), ("ZUMBI", (-2.0, 1.0))),
+      dict(OBJ("huevo_a", "egg28", en=(9.05, 3.25, 0.24), alto=0.85), solido=False), dict(OBJ("huevo_b", "egg28", en=(10.15, 3.25, 0.24), alto=0.85), solido=False), dict(mode="cuerpo", who=Y, como="huevo", frm=0, ojos=3, hasta=6, dt_fin=0.3), dict(mode="chapuzon", at=(-5.0, -0.4), frm=6, dt=0.3, de="cascara", fuerza=0.6),
       A(RR, "saltitos", 0), A("TOTO", "agacharse", 1), *SORP(1, "TOTO"), A("PIPO", "brazos_arriba", 2), A(Y, "saltar_alto", 3), SFX("riing", 3), CORRE(Y, (2.0, -0.6), 4), A("TOTO", "saltar_alto", 4), CORRE("TOTO", (3.4, -0.2), 4), CORRE("PIPO", (0.2, 0.0), 4), CORRE(Y, (-5.0, -0.4), 5),
       A("ZUMBI", "girar", 5), CARA("PIPO", "verguenza", 7), WALK("PIPO", (-1.2, -0.3), 7)]),
     # la bola de nieve gigante
@@ -516,9 +518,10 @@ NUEVAS = [
         L(CO, "¡Hola, primo! ¡Qué guapo estás!"),
         L(Y, "¡Ja, ja! ¡Toto es un muñeco!")]),
      [*NIE, *AB("general", 0, 1, 2, 3, 4, 7), *CO_("general", 5, 6), *_cast(("TOTO", (-5.6, -0.2)), ("PIPO", (-2.8, 1.6)), (CO, (1.6, 1.8)), ("ZUMBI", (3.6, 1.6)), (Y, (5.4, 1.4))),
-      OBJ("bola", "snowball19", en=(-4.4, -0.3), alto=0.7, pasa=[("empuja", "TOTO", 0, dict(hacia=(-2.0, -0.4), dur=2.4, rueda=True)), ("empuja", "TOTO", 1, dict(hacia=(0.4, -0.5), dur=2.2, rueda=True)), ("empuja", "TOTO", 2, dict(hacia=(3.0, -0.6), dur=2.0, rueda=True))]),
-      *SORP(1, "PIPO"), CARA("TOTO", "miedo", 2), A(CO, "brazos_arriba", 3), CORRE("ZUMBI", (4.6, 2.2), 4), SFX("whoosh", 2), SFX("crash", 4), A("TOTO", "caer", 4), A("TOTO", "estornudar", 5), WALK(CO, (0.4, 0.4), 6), A(CO, "saltitos", 6),
-      *RISA(7, Y), A(Y, "saltitos", 7), *RISA(7, "PIPO")]),
+      dict(OBJ("bola", "snowball19", en=(-4.4, -0.3), alto=0.7, pasa=[("empuja", "TOTO", 0, dict(hacia=(-2.4, -0.4), dur=2.0, rueda=True, crece=(0.7, 1.0))), ("empuja", "TOTO", 1, dict(hacia=(-0.4, -0.5), dur=1.9, rueda=True, crece=(1.0, 1.4))), ("empuja", "TOTO", 2, dict(hacia=(1.8, -0.6), dur=1.8, rueda=True, crece=(1.4, 1.8))), ("empuja", "TOTO", 3, dict(hacia=(4.0, -0.8), dur=1.6, rueda=True, crece=(1.8, 2.2)))]), fuera=(4, 0.4)),
+      CORRE("TOTO", (3.6, -0.8), 4, dentro=True), dict(mode="chapuzon", at=(3.9, -0.8), frm=4, dt=0.4, de="nieve", fuerza=1.5), dict(mode="cuerpo", who="TOTO", como="nevado", frm=4, dt=0.5),
+      *SORP(1, "PIPO"), CARA("TOTO", "miedo", 2), A(CO, "brazos_arriba", 3), CORRE("ZUMBI", (4.6, 2.2), 4), SFX("whoosh", 2), SFX("plaf", 4, at=0.38), *SORP(4, "TOTO"), A("TOTO", "estornudar", 5), WALK(CO, (0.4, 0.4), 6), A(CO, "saltitos", 6),
+      A("TOTO", "mirar_camara", 7), *RISA(7, Y), A(Y, "saltitos", 7), *RISA(7, "PIPO")]),
     # camina como pingüino, o te resbalas
     (17, ("snow", ["🐧"], f"{PI} TOTO PIPO ZUMBI {Y}", [
         L(PI, "¡Alto! ¡En el hielo se camina así!"),
@@ -608,9 +611,9 @@ NUEVAS = [
         L(YO, "¡Y ahora mi nombre! ¡AÑITO!"),
         L("TOTO", "¡Guau! ¡El cielo sabe letras!")]),
      [*MAR, *CO_("general", 0), *AB("fiesta", 1, 2, 3, 4, 5, 6), *_cast(("PIPO", (-0.9, -0.5)), ("TOTO", (-2.6, -0.2)), ("ZUMBI", (4.2, 0.4)), (RR, (2.4, -0.3)), ("LULA", (-4.6, 0.5)), (YO, (0.7, -0.7))),
-      A("PIPO", "brazos_arriba", 0), FUEGO("anillo", 1, col="dorado", x=0, z=12.2, r=5.8), FUEGO("anillo", 1, col="rosa", x=0, z=12.2, r=3.2), FUEGO("flor", 2, col="violeta", col2="dorado", x=-4.5, z=12.4, r=4.8), FUEGO("flor", 2, col="celeste", col2="blanco", x=4.5, z=12.4, r=4.8),
-      FUEGO("letras", 3, texto="RORRO", x=0, z=12.2, r=6.0, vida=3.0, at="mitad"), FUEGO("doble", 4, col="celeste", col2="rosa", x=-3, z=12.6, r=5.4), FUEGO("doble", 4, col="verde", col2="naranja", x=4, z=12.2, r=5.0, at="mitad"), FUEGO("letras", 5, texto="AÑITO", x=0, z=12.2, r=6.0, vida=3.4, at="mitad"),
-      FUEGO("lluvia", 6, x=-4, z=13, r=6.5), FUEGO("lluvia", 6, x=4, z=13, r=6.5), A("TOTO", "saltitos", 1), A("ZUMBI", "girar", 2), A(RR, "saltar_alto", 3), A("LULA", "balancearse", 4), A(YO, "saltar_alto", 5), *RISA(5, YO), *SORP(6, "TOTO")]),
+      A("PIPO", "brazos_arriba", 0), FUEGO("rosquilla", 1, col="rosa", col2="dorado", x=0, z=12.2, r=6.4, sube=0.7), FUEGO("flor", 2, col="violeta", col2="dorado", x=-4.5, z=12.4, r=4.8), FUEGO("flor", 2, col="celeste", col2="blanco", x=4.5, z=12.4, r=4.8),
+      FUEGO("letras", 3, texto="RORRO", x=0, z=12.0, r=10.5, vida=2.6, sube=0.5), FUEGO("arcoiris", 4, x=0, z=12.4, r=6.2, sube=0.5, vida=2.5), FUEGO("letras", 5, texto="AÑITO", x=0, z=12.0, r=10.5, vida=9, sube=0.5),
+      A("TOTO", "saltitos", 1), A("ZUMBI", "girar", 2), A(RR, "saltar_alto", 3), A("LULA", "balancearse", 4), A(YO, "saltar_alto", 5), *RISA(5, YO), *SORP(6, "TOTO")]),
 ]
 
 

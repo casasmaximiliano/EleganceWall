@@ -20,7 +20,7 @@ COL = dict(rojo=(1, .10, .10), dorado=(1, .62, .16), verde=(.16, 1, .34), azul=(
 #            vida  roce  caída  estela  n
 P = dict(peonia=(2.0, 3.0, .10, .30, 460), crisantemo=(2.5, 2.5, .16, .55, 330), sauce=(3.0, 2.2, .25, 1.25, 380), palmera=(2.3, 2.1, .30, .75, 0),
          anillo=(1.9, 3.0, .08, .20, 0), corazon=(2.0, 3.6, .05, .16, 0), estrella=(2.0, 3.6, .05, .16, 0), cruz=(1.9, 3.2, .10, .32, 0),
-         crepita=(2.3, 2.9, .12, .30, 400), letras=(2.6, 5.0, .03, .10, 0), junta=(1.5, 0, 0, .16, 0))
+         crepita=(2.3, 2.9, .12, .30, 400), rosquilla=(3.2, 5.0, .03, .10, 0), arcoiris=(3.4, 2.6, .07, .34, 460), letras=(2.6, 5.0, .03, .10, 0), junta=(1.5, 0, 0, .16, 0))
 FONT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "branding", "fonts", "fredoka-latin-700-normal.woff")
 
 
@@ -67,7 +67,19 @@ class Fuego:
         self.vida = vida or self.vida
         self.x0 = x + rng.uniform(-.05, .05) if desde is None else desde
         c = None
-        if tipo in ("peonia", "crepita"):
+        if tipo == "rosquilla":                          # de frente: masa dorada, glaseado rosa que chorrea y granitos de colores
+            n = 1500
+            a, q = rng.uniform(0, math.tau, n), np.sqrt(rng.uniform(.38 ** 2, 1, n))
+            borde = .86 + .06 * np.sin(5 * a) + .03 * np.sin(11 * a + 1)
+            gl = (q < borde) & (q > .47)
+            c = np.where(gl[:, None], self.c[None], self.c2[None])
+            v = np.stack([q * np.cos(a), q * np.sin(a), 0 * a], 1)
+            o = np.concatenate([np.stack([R_ * np.cos(np.arange(170) * math.tau / 170), R_ * np.sin(np.arange(170) * math.tau / 170), np.zeros(170)], 1) for R_ in (1.0, .37)])
+            an, qn = np.arange(18) * 2.399, .55 + .24 * ((np.arange(18) * .618) % 1)
+            g = np.concatenate([np.stack([qn * np.cos(an) + d * .016 * np.cos(an * 3), qn * np.sin(an) + d * .016 * np.sin(an * 3), 0 * an], 1) for d in range(-3, 4)])
+            pal = np.array([COL[x_] for x_ in ("celeste", "verde", "dorado", "blanco")], np.float32)
+            v, c = np.concatenate([v, o, g, g]), np.concatenate([c, np.repeat(self.c2[None], 340, 0), np.tile(pal[np.arange(18) % 4], (14, 1))])
+        elif tipo in ("peonia", "crepita", "arcoiris"):
             v = np.concatenate([esfera(n, rng), esfera(110, rng) * .42])            # corazón de otro color
             c = np.repeat(np.stack([self.c, self.c2]), (n, 110), 0)
         elif tipo in ("crisantemo", "sauce"):
@@ -145,12 +157,12 @@ class Fuego:
             m = np.maximum(s - .42, 0)
             m = 1 - np.exp(-4.5 * m)
             x, y = x + self.parte[:, :1] * m, y + self.parte[:, 1:] * m
-        y = y + self.g * s ** 2 * .9
+        y = y + self.g * (np.minimum(s, 1.6) if self.tipo in ("letras", "rosquilla") else s) ** 2 * .9     # lo escrito en el cielo casi no cae
         y = y + .16 * a ** 2                             # las chispas que quedan atrás caen despacio
         x, y = x + self.nz[:, :1] * .012 * a, y + self.nz[:, 1:] * .012 * a
         u = tau / self.vida
         viva = np.clip(1.25 - (u / self.dur) ** 2.4 * 1.25, 0, 1)
-        if self.tipo == "letras":
+        if self.tipo in ("letras", "rosquilla"):
             viva = np.clip((1.02 - u / self.dur * .98) * 5, 0, 1) * (.8 + .2 * np.sin(self.fase + 11 * t))
             y = y + np.maximum(0, u - .72) ** 2 * 1.3 * self.w[:, None] ** 3
         if self.tipo in ("crepita", "sauce", "crisantemo") and u > .4:
@@ -161,6 +173,11 @@ class Fuego:
             cola = cola * (.55 + .75 * (np.sin(self.fase[:, None] * 5 + np.arange(J)[None] * 2.4 + 17 * t) > 0))
         b = viva[:, None] * cola
         c = np.repeat(self.cp[:, None], J, 1)
+        if self.tipo == "arcoiris":                      # todo el fuego va cambiando de color
+            f_ = (tau * 1.7) % 6
+            pal = [np.array(COL[q_], np.float32) for q_ in ("rosa", "dorado", "verde", "celeste", "violeta", "naranja")]
+            m_ = min(1.0, max(0.0, (f_ % 1 - .6) / .4))
+            c = np.broadcast_to(pal[int(f_)] * (1 - m_) + pal[(int(f_) + 1) % 6] * m_, c.shape).copy()
         if self.tipo in ("crisantemo", "sauce", "palmera", "cruz"):    # la cola se enfría hacia el naranja
             f = (a / self.largo)[..., None] * .45
             c = c * (1 - f) + np.array([1, .34, .06], np.float32) * f

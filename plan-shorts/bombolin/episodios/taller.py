@@ -227,7 +227,7 @@ def main():
     elif cmd == "hoja":
         hoja(n, vdir, cache, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 4)
     elif cmd == "cuadros":
-        hoja(n, vdir, cache, sys.argv[5], 4, [float(x) for x in sys.argv[6].split(",")])
+        hoja(n, vdir, cache, sys.argv[5], int(os.environ.get("BOMBOLIN_JOBS", 4)), [float(x) for x in sys.argv[6].split(",")])
     elif cmd == "partes":
         partes(n, vdir, cache, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 4)
     else:

@@ -189,9 +189,35 @@ def volcan(x, y, R, H):
             f.material_index = 2
         else:
             t = j / k
-            lav = any(abs(((i / n * 360 - (270 + g + 7 * math.sin(j / k * 14 + g)) + 180) % 360) - 180) < an * (0.45 + 0.55 * t) and t > 1 - la
-                      for g, la, an in ((-34, 0.42, 9), (4, 0.62, 10), (40, 0.34, 8)))
-            f.material_index = 2 if lav else (1 if t > 0.55 else 0)
+            f.material_index = 1 if t > 0.55 else 0
+    # la lava: ríos con relieve, borde curvo y punta redonda, apoyados sobre la ladera (28/12: antes eran caras pintadas y se veían escalones)
+    def ladera(a, t, alza):
+        rr = R * (0.17 + 0.83 * (1 - t) ** 1.7)
+        w = 1 + (0.05 * math.sin(7 * a + ond[0]) + 0.035 * math.sin(13 * a + ond[1])) * (1 - 0.5 * t)
+        q = rr * w + alza
+        return (x + q * math.cos(a), y + q * math.sin(a), -1 + (H + 1) * t + 0.4 * alza)
+    for g, la, an in ((-34, 0.42, 9), (4, 0.62, 10), (40, 0.34, 8)):
+        for kk, (an_, alto_, m_) in enumerate(((1.0, 0.035, ma[2]), (0.52, 0.06, ma[3]))):
+            nt, na, V_, F_ = 90, 14, [], []
+            for j in range(nt + 1):
+                u = j / nt
+                t = 1 - la * (0.94 if kk else 1.0) + la * (0.94 if kk else 1.0) * u
+                an2 = math.radians(an * an_ * (0.45 + 0.55 * t)) * min(1.0, math.sqrt(max(0.0, 1 - (1 - min(1, u / 0.10)) ** 2)) + 0.02) * (1 + 0.16 * math.sin(17 * t + g))
+                c_ = math.radians(270 + g + 7 * math.sin(t * 14 + g))
+                for i in range(na + 1):
+                    v_ = 2 * i / na - 1
+                    V_.append(ladera(c_ + v_ * an2, t, R * (alto_ * math.sqrt(max(0.0, 1 - v_ * v_)) + (0.012 if kk else -0.004))))
+            for j in range(nt):
+                for i in range(na):
+                    q = j * (na + 1) + i
+                    F_.append((q, q + 1, q + na + 2, q + na + 1))
+            ml = bpy.data.meshes.new("rio")
+            ml.from_pydata(V_, [], F_)
+            ml.update()
+            for f in ml.polygons:
+                f.use_smooth = True
+            ml.materials.append(m_)
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new("rio", ml))
     H2 = mat("humo", (255, 250, 252), 0.95, emis=0.35)
     for (dx, dz, r) in [(0.0, 0.3, 0.9), (0.5, 1.2, 1.2), (1.4, 2.2, 1.6), (0.3, 2.3, 1.1), (2.9, 3.2, 1.9), (1.7, 3.6, 1.4), (4.6, 3.9, 1.6)]:
         q = sph((x + dx * R * 0.12, y, H + dz * H * 0.09), (r * H * 0.075,) * 3, H2, seg=32)
@@ -337,12 +363,34 @@ TEMA = dict(
                 dict(c=[NIDO[0], NIDO[1]], r=1.3, nombre="nido", alto=0.45), dict(c=[-11.8, 0.4], r=0.8, nombre="helecho", alto=0.8),
                 dict(c=[12.0, -0.6], r=0.8, nombre="helecho", alto=0.8), dict(c=[11.2, -2.6], r=0.7, nombre="roca", alto=0.6)],
     lugares={"centro": (-0.6, 0.6), "frente": (0, -2.6), "izquierda": (-4.0, 0.2), "derecha": (4.0, 0.2), "fondo": (-1.4, 7.0),
-             "cabeza": (1.5, 2.6), "rosaura": ROSA, "arbusto": (-5.4, 1.6), "detras_arbusto": (-5.6, 4.75), "nido": (7.9, 2.0),
+             "cabeza": (1.5, 2.6), "rosaura": ROSA, "arbusto": (-5.4, 1.6), "detras_arbusto": (-5.6, 4.75), "nido": (7.9, 2.0), "en_nido": (9.6, 3.0),
              "huellas": (-1.2, 6.4), "volcan": (-1.6, 7.4), "palmera": (-7.6, 6.9)},
+    lugares_z={"en_nido": 0.24},
 )
 
 
 HONGOS_LUZ = [(-3.5, 3.4, 0.62), (-3.1, 3.8, 0.4), (2.2, 9.6, 0.6), (2.6, 9.9, 0.4), (-7.0, 5.4, 0.7), (-3.6, 9.6, 0.6), (11.0, 1.1, 0.6)]
+
+
+def hongo_luz(Z, x, y, h, k):
+    """Hongo de cuento que alumbra suave: tallo gordito con volado, sombrero con borde, lunares en relieve y láminas abajo."""
+    R = 0.62 * h
+    cap = mat(("luzh1", "luzh2")[k], ((28, 150, 200), (214, 60, 150))[k], 0.35, emis=0.32)
+    lun = mat(("luzl1", "luzl2")[k], ((196, 246, 255), (255, 222, 240))[k], 0.4, emis=0.55)
+    lam = mat(("luzm1", "luzm2")[k], ((120, 226, 240), (255, 160, 210))[k], 0.5, emis=0.5)
+    ta = mat("tallo", (236, 226, 206), 0.7)
+    Z.torno((x, y, 0), [(0.30 * h, 0), (0.25 * h, 0.06 * h), (0.15 * h, 0.3 * h), (0.13 * h, 0.7 * h), (0.16 * h, 0.95 * h)], ta, n=40)
+    Z.torno((x, y, 0.60 * h), [(0.13 * h, 0.06 * h), (0.24 * h, 0.0), (0.25 * h, 0.02 * h), (0.13 * h, 0.12 * h)], ta, n=40)
+    n = 18
+    perf = [(R * 0.93, 0.0), (R, 0.05 * h)] + [(R * math.cos(a), 0.05 * h + 0.62 * h * math.sin(a)) for a in [math.pi / 2 * j / n for j in range(1, n)]] + [(0.012, 0.67 * h)]
+    Z.torno((x, y, 0.84 * h), perf, cap, n=64)
+    Z.torno((x, y, 0.84 * h), [(0.14 * h, 0.10 * h), (R * 0.95, 0.012 * h)], lam, n=64)
+    for j in range(26):
+        a = 2 * math.pi * j / 26
+        rod((x + 0.16 * h * math.cos(a), y + 0.16 * h * math.sin(a), 0.92 * h), (x + 0.92 * R * math.cos(a), y + 0.92 * R * math.sin(a), 0.845 * h), 0.012 * h, lun)
+    for a, e, r in [(-1.57, .55, .17), (-.7, .35, .12), (-2.45, .38, .13), (-1.2, 1.0, .13), (-2.2, .95, .1), (.2, .7, .15), (1.4, .5, .16), (2.6, .7, .14), (-.35, .95, .1), (0, 1.5, .15), (-1.75, .16, .08), (-1.1, .14, .07)]:
+        nx, ny, nz = math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)
+        sph((x + R * nx, y + R * ny, 0.89 * h + 0.62 * h * nz), (r * h, r * h, r * h * 0.55), lun, seg=28).rotation_euler = (0, math.pi / 2 - e, a)
 
 
 def valle_noche():
@@ -350,8 +398,7 @@ def valle_noche():
     import piezas as Z
     valle_build()
     for i, (x, y, h) in enumerate(HONGOS_LUZ):
-        cyl((x, y, h / 2), 0.07, h, mat("tallo", (236, 226, 206), 0.7))
-        sph((x, y, h), (0.3 * h / 0.5, 0.3 * h / 0.5, 0.2 * h / 0.5), mat(("luzh1", "luzh2")[i % 2], ((120, 236, 255), (255, 170, 236))[i % 2], 0.4, emis=0.75))
+        hongo_luz(Z, x, y, h, i % 2)
     Z.anochecer(luces=("lava", "luzh"))
     Z.luna((15, 60, 19), 1.4)
     Z.faroles([(-6.5, 36, 13.5, 3400), (-6.5, 35, 5.0, 900)], (1.0, 0.45, 0.18), 1.5)

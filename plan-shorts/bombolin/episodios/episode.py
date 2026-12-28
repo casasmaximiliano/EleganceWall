@@ -1169,6 +1169,16 @@ class Painter:
         h_ = self._mbg[key]
         return None if h_ is None else (h_, -int(round(x0)), -int(round(y0)))
 
+    def _bola_suave_rgba(self, r, col, a):
+        """La misma mancha suave, como imagen suelta."""
+        r = int(max(2, r))
+        if getattr(self, "_bola", None) is None:
+            self._bola_suave(Image.new("RGB", (4, 4)), 0, 0, 2, (0, 0, 0), 9)
+        m = self._bola.resize((2 * r, 2 * r), Image.BILINEAR).point([int(k * min(a, 255) / 255) for k in range(256)])
+        o = Image.new("RGBA", m.size, tuple(col) + (0,))
+        o.putalpha(m)
+        return o
+
     def _bola_suave(self, fr, px, py, r, col, a):
         """Mancha de luz o de humo con borde suave sobre el cuadro."""
         r = int(max(2, min(r, 0.6 * self.H)))
@@ -1517,7 +1527,7 @@ class Painter:
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
                            walked=walked,
-                           fijo=key in MW.FIJOS or esc._elev_base(it, tt) > 0.05 or esc.empujando(it, tt))
+                           fijo=key in MW.FIJOS or abs(esc._elev_base(it, tt)) > 0.05 or esc.empujando(it, tt))
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
         esc.limitar(out, px0, V, tt)  # las correcciones en pantalla no lo meten en una pared ni en un mueble
@@ -1694,7 +1704,12 @@ class Painter:
                         if mc:
                             if MEJORAS and up < 0.05 * e.height:
                                 self._sombra_sol(frame, s2, px, by_, zc, 0.0, sg.get("theme"))
-                            self._put(frame, self._luz(s2, sg.get("theme")), xy, zc)
+                            s2 = self._luz(s2, sg.get("theme"))
+                            if self._todo_stage:
+                                import cuerpos
+                                self._huevo_corre = pl[it]["walk"] > 0.05
+                                s2, xy = cuerpos.cuerpo(self, it, s2, xy, tt)
+                            self._put(frame, s2, xy, zc)
                             self.zd[it], self.foot[it] = zc, by_
                         else:
                             frame.alpha_composite(s2, (max(0, xy[0]), max(0, xy[1])))
@@ -1736,7 +1751,12 @@ class Painter:
                     if mc:
                         if MEJORAS and by_ - top - e.height < 0.05 * e.height:
                             self._sombra_sol(frame, e, px, by_, zc, 0.0, sg.get("theme"))
-                        self._put(frame, self._luz(e, sg.get("theme")), (px - e.width // 2, top), zc)
+                        e_, xy_ = self._luz(e, sg.get("theme")), (px - e.width // 2, top)
+                        if self._todo_stage:
+                            import cuerpos
+                            self._huevo_corre = pl[it]["walk"] > 0.05
+                            e_, xy_ = cuerpos.cuerpo(self, it, e_, xy_, tt)
+                        self._put(frame, e_, xy_, zc)
                         self.zd[it], self.foot[it] = zc, by_
                     else:
                         frame.alpha_composite(e, (px - e.width // 2, max(0, top)))
@@ -2129,6 +2149,10 @@ class Painter:
                 self.cbox[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
             if mc:
                 s2 = self._luz(s2, sg.get("theme"))
+                if self._todo_stage:
+                    import cuerpos
+                    self._huevo_corre = pl[c]["walk"] > 0.05
+                    s2, xy = cuerpos.cuerpo(self, c, s2, xy, tt)
                 self._put(frame, s2, xy, zc, paste=True)
             else:
                 frame.paste(s2, xy, s2)
@@ -3830,6 +3854,7 @@ class Painter:
 
     def frame(self, fi, hook=None):
         self.variant = {}
+        self._todo_stage = []
         self.mcur = None
         self._stage_items, self._hechos, self._grounds = [], set(), []
         self._fi = fi
@@ -3946,7 +3971,13 @@ class Painter:
             self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
             self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))  # cielo de la tarde
-            stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose")]
+            self._todo_stage = [it for it in stage if it.get("mode") in ("puente", "cuerpo", "chapuzon")]  # puente.py y cuerpos.py
+            stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose", "puente", "cuerpo", "chapuzon")]
+            if self.mcur is not None and self._todo_stage:
+                import puente
+                self._tema_now_p = theme
+                self.mcur["esc"].P = self
+                puente.profundidad(self, tt)
             # antes de la primera frase (la intro instrumental de un estribillo) ya se ven los objetos de la frase 0:
             # el primer cuadro del programa tiene que ser la miniatura (personaje + objeto)
             items = [it for it in stage if max(li, 0) >= it.get("frm", 0) and self._a_tiempo(it, si, tt)]
@@ -3973,6 +4004,10 @@ class Painter:
             if self.mcur is not None and getattr(self.mcur["esc"], "plaza", None):  # hamacas y subibaja (juegos.py)
                 self._grounds += [(z_, dict(mode="_vivo", fn=fn)) for z_, fn in self._juegos_z()]
                 self._grounds.sort(key=lambda g: -g[0])
+            if self.mcur is not None and any(i["mode"] == "chapuzon" for i in self._todo_stage):
+                import cuerpos
+                self._grounds += [(z_, dict(mode="_vivo", fn=fn)) for z_, fn in cuerpos.salpicaduras(self, tt)]
+                self._grounds.sort(key=lambda g: -g[0])
             if items:
                 self.stage_back(layer, items, tt)
             pos = self.draw_cast(layer, sg, fi, tt, speaking)
@@ -3993,6 +4028,9 @@ class Painter:
             bx, by = W / 2 + (cx - W / 2) * 0.55, H / 2 + (cy - H / 2) * 0.55
             if self.mcur is not None:  # mundo 3D: fondo y personajes juntos (si no, la oclusión no coincide)
                 big, ks = self.mundo_bg(theme, self.mcur["vn"], self.mcur["V"], self.mcur["ox"])
+                if self._todo_stage:
+                    import puente
+                    big = puente.fondo(self, theme, big, ks, tt)
                 x0, y0, x1, y1 = self.mcur["esc"].ventana(max(1.0, z), cx, cy)
                 rec = big.crop(tuple(int(round(v_ * ks)) for v_ in (x0, y0, x1, y1)))
                 hog = self._hogar(theme, big, ks) if MEJORAS else None

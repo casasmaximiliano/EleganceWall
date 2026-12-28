@@ -798,7 +798,7 @@ class Escena:
                     ez = float(wk["alto"])
                     if wk.get("ya") and not segs:  # la escena empieza con él ya arriba (no sube desde el piso)
                         ecur = elev0[who] = ez
-                libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0
+                libre = wk.get("libre", False) or wk.get("escondido", False) or ez > 0 or ez < -0.05  # (adentro del arroyo)
                 for iv in self.hidden.get(who, []):  # sale de su escondite al empezar a caminar
                     iv[1] = min(iv[1], t)
                 tgt = self._pt(wk.get("to"), libre)
@@ -841,6 +841,10 @@ class Escena:
                     salto = (tw, hop)
                 elif ez != ecur:
                     dur += 0.35
+                if wk.get("cae"):  # sale volando y cae (del puente al agua): derecho y todo por el aire
+                    path, dur = [cur, tgt], wk.get("dur", 0.95)
+                    L = [0.0, math.hypot(tgt[0] - cur[0], tgt[1] - cur[1])]
+                    salto = (0.0, dur)
                 segs.append(dict(t0=t, t1=t + dur, path=np.array(path), L=np.array(L), e0=ecur, e1=ez, salto=salto,
                                  correr=bool(wk.get("correr")), wk=wk, vuela=vuela))
                 ecur = ez
@@ -1025,6 +1029,14 @@ class Escena:
     def elev(self, who, tt):
         """Altura de los pies: la del relieve donde está parado más la de los lugares altos (bañera, hielo)."""
         e = self._elev_base(who, tt)
+        P = getattr(self, "P", None)
+        if P is not None and getattr(P, "_todo_stage", None):
+            import puente
+            sg = next((g for g in (self.tracks.get(who) or {}).get("segs", []) if g["t0"] <= tt < g["t1"]), None)
+            if e > 0.05 and not (sg and sg["wk"] and (sg["wk"].get("cae") or sg["wk"].get("alto"))):
+                h = puente.alto(P, *self.track(who, tt)[:2], tt)
+                if h is not None:
+                    return h
         if self.relieve is not None:
             x, y = self.track(who, tt)[:2]
             e += self.terreno(x, y)
@@ -1063,6 +1075,8 @@ class Escena:
             if f >= 1:
                 return e1
             k = f * f * (3 - 2 * f)
+            if (sg.get("wk") or {}).get("cae"):  # tiro con su peso: sube y cae cada vez más rápido
+                return e0 + (e1 - e0) * f * f + sg["wk"].get("sube", 1.0) * 4 * f * (1 - f)
             return e0 + (e1 - e0) * k + (0.35 + 0.3 * abs(e1 - e0)) * 4 * f * (1 - f)
         return e
 

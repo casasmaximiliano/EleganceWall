@@ -197,8 +197,10 @@ def expandir(stage):
             hacia = op["hacia"]
             ux, uy = hacia[0] - lugar[0], hacia[1] - lugar[1]
             d = math.hypot(ux, uy) or 1.0
-            dx, dy = ux / d * _atras(alto, op, arg), uy / d * _atras(alto, op, arg)
-            out.append(dict(mode="walk", who=arg, to=(lugar[0] - dx, lugar[1] - dy), frm=fr, _vivo=it["id"], _e=e, dentro=True, _empuja=True))
+            h0, h1 = op.get("crece", (alto, alto))  # crece=(alto al empezar, alto al llegar): la bola de nieve (28/12)
+            dx, dy = ux / d * _atras(h1, op, arg), uy / d * _atras(h1, op, arg)
+            ax, ay = ux / d * _atras(h0, op, arg), uy / d * _atras(h0, op, arg)
+            out.append(dict(mode="walk", who=arg, to=(lugar[0] - ax, lugar[1] - ay), frm=fr, _vivo=it["id"], _e=e, dentro=True, _empuja=True))
             out.append(dict(mode="walk", who=arg, to=(hacia[0] - dx, hacia[1] - dy), frm=fr, _vivo=it["id"], _e2=e, dentro=True, _empuja=True,
                             dur=op.get("dur") or max(1.2, d / 0.9)))
             out.append(dict(mode="accion", who=arg, que="empujar", frm=fr, hasta=fr, lado=1 if ux >= 0 else -1, _dir=(tuple(lugar), tuple(hacia)), _vivo=(it["id"], e)))
@@ -299,7 +301,7 @@ class Vivos:
                     if acc is not None:
                         acc["delay"] = max(0.0, sg["t0"] - 0.25 - evs[fr]["t"])
                         acc["_dura"] = sg["t1"] - sg["t0"] + 0.3
-                    o["segs"].append(dict(t0=sg["t0"], t1=sg["t1"], a=lug, b=fin, v=v, arco=0.0, giro=0.0, quien=arg, rueda=op.get("rueda")))
+                    o["segs"].append(dict(t0=sg["t0"], t1=sg["t1"], a=lug, b=fin, v=v, arco=0.0, giro=0.0, quien=arg, rueda=op.get("rueda"), crece=op.get("crece")))
                     lug, quien, t_prev = fin, None, sg["t1"]
                     continue
                 else:
@@ -327,6 +329,8 @@ class Vivos:
                 x, y = self.esc._pt(en, True) if en is not None else (m[0], m[1])
                 return ("piso", x, y, m[2])
         x, y = self.esc._pt(en, True)
+        if isinstance(en, tuple) and len(en) == 3:  # (x, y, altura): adentro del nido
+            return ("piso", x, y, float(en[2]))
         return ("piso", x, y)
 
     def _llega(self, who, e):
@@ -461,6 +465,11 @@ class Dibujo:
         for o in self.vv.objs:
             if not self.vv.visible(o, self.li):
                 continue
+            q_ = o["it"].get("fuera")  # fuera=(frase, segundos): desaparece ahí (la bola que se deshace)
+            if q_:
+                ev_ = self.P._evs_de(self.P._si)
+                if q_[0] < len(ev_) and self.tt >= ev_[q_[0]]["t"] + q_[1]:
+                    continue
             peg = self._peg(o)
             if peg is not None:  # pegado a un personaje: la posición se calcula recién al dibujarlo (su mano de ahora)
                 def f(layer, o=o):
@@ -591,6 +600,10 @@ class Dibujo:
 
     def _objeto(self, o):
         P, tt = self.P, self.tt
+        for sg_ in o["segs"]:  # crece mientras la empujan
+            if sg_.get("crece") and tt >= sg_["t0"]:
+                c0, c1 = sg_["crece"]
+                o["it"]["alto"] = c0 + (c1 - c0) * _ease(min(1.0, (tt - sg_["t0"]) / max(0.1, sg_["t1"] - sg_["t0"])))
         st, k = self.vv.estado(o, tt)
         if k is None:  # quieto
             lug = st
@@ -643,7 +656,7 @@ class Dibujo:
             u, v, z, ppu = self.proy(ax + (bx - ax) * q, ay + (by - ay) * q, 0.0)
             rot = 0.8 * math.sin(tt * 13)
             if s.get("rueda"):  # opción rueda=True: da vueltas enteras mientras la empujan (llega como salió)
-                n = max(1, round(math.hypot(bx - ax, by - ay) / (math.pi * o["it"]["alto"])))
+                n = max(1, round(math.hypot(bx - ax, by - ay) / (math.pi * (sum(s["crece"]) / 2 if s.get("crece") else o["it"]["alto"]))))
                 rot = -math.copysign(360.0 * n * q, self.proy(bx, by, 0.0)[0] - self.proy(ax, ay, 0.0)[0])
             return z, None, self._f(o, u, v, z, o["it"]["alto"] * ppu, rot=rot, sombra=True)
         if s["v"] == "come":
