@@ -3030,6 +3030,10 @@ class Painter:
         W, H = self.W, self.H
         V, ox = self.mcur["V"], self.mcur["ox"]
         fx, fy, hw = self._ground_world(it)
+        if it.get("con"):  # se mueve con quien lo arrastra: su profundidad es la de ahora, no la del comienzo
+            who, dx, dy = it["con"]
+            q = self.mcur["esc"].track(who, self._tt_z)
+            fx, fy = q[0] + dx, q[1] + dy
         u, v, z = V.project((fx, fy, V.piso + self.mcur["esc"].terreno(fx, fy) + it.get("_zb", 0.0)), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return None
@@ -4007,7 +4011,7 @@ class Painter:
             self.hide = {it["who"]: it.get("hide", 0.0) for it in items if it["mode"] == "front" and it.get("hide")
                          and not self.variant.get(it["who"])}
             self._stage_items, self._hechos = items, set()
-            self._grounds = []
+            self._grounds, self._tt_z = [], tt
             if self.mcur is not None:
                 for it in items:
                     if it["mode"] == "ground":

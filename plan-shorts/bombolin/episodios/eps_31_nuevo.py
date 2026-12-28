@@ -315,7 +315,7 @@ BOCA = (-5.9, 1.3)
 
 def _al_carro(w, dx, z):
     """Sube de un salto al carrito que arrastra Rosaura (frase 1) y viaja adentro, a la misma velocidad que ella (frase 3 en adelante)."""
-    return [WALK(w, (ROS[0] - 3.0 + dx, ROS[1]), 2, alto=z, libre=True, dur=1.1, junto="carro"), WALK(w, (ROS[0] - 9.2 + dx, ROS[1]), 3, alto=z, libre=True, dur=16.5, junto="carro")]
+    return [WALK(w, (ROS[0] - 3.0 + dx, ROS[1]), 2, alto=z, libre=True, dur=1.1, junto="carro"), WALK(w, (ROS[0] - 7.7 + dx, ROS[1]), 3, alto=z, libre=True, dur=16.5, junto="carro")]
 
 
 STAGE31 = {
@@ -355,11 +355,11 @@ STAGE31 = {
          A(Y, "saltar_alto", 6), *SORP(6, Y), SFX("riing", 6), A("ZUMBI", "senalar", 7, hacia=Y)],
     14: [*VAL, *AB("general", 0, 3, 4, 6), *CO_("general", 1, 2), *AB("general", 5), *_cast((RS, ROS), (Y, (0.6, -0.3)), ("PIPO", (-1.4, -0.2)), ("TOTO", (-3.4, 0.1)), (RR, (2.6, -0.9))),
          A(Y, "mirar_camara", 1), A("PIPO", "agacharse", 2), CARA(Y, "verguenza", 3), A(Y, "balancearse", 3), A(RR, "saltar_alto", 4), SFX("pum", 4, at="mitad"), CARA(Y, "miedo", 4, 5), *TEMB(4, Y), CORRE(Y, (-9.6, 0.4), 5), *SORP(6, "PIPO"), A("PIPO", "mirar_camara", 6)],
-    15: [*VAL, *AB("general", 0, 1, 3, 4, 5, 6), *CO_("general", 2), *_cast((RS, (ROS[0] - 3.0, ROS[1])), ("PIPO", (4.6, 0.2)), ("TOTO", (2.4, 0.2)), ("ZUMBI", (-1.4, 0.8)), ("LULA", (-5.0, 0.6))),
-         dict(G("carrito31", (4.3, 2.3), 1.24, 0, con=(RS, 3.0, -0.25), mostrar=False), solido=False),
+    15: [*VAL, *AB("general", 0, 1, 3, 4, 5, 6), *CO_("general", 2), *_cast((RS, (ROS[0] - 3.0, ROS[1])), ("PIPO", (4.6, 0.2)), ("TOTO", (2.4, 0.2)), ("ZUMBI", (-1.4, 0.8)), ("LULA", (-4.3, 0.6))),
+         dict(G("carrito31", (4.3, 2.3), 1.24, 0, con=(RS, 3.0, -0.55), mostrar=False), solido=False),
          A("ZUMBI", "senalar", 0, hacia="izquierda"), CARA("TOTO", "verguenza", 1), A("TOTO", "agacharse", 1),
-         *_al_carro("TOTO", 3.0, 0.52), *_al_carro("PIPO", 4.15, 0.36), VUELA("ZUMBI", (-4.4, 1.0), 2, 1.3), WALK(RS, (ROS[0] - 3.01, ROS[1]), 0, dur=0.3, libre=True, junto="carro"), WALK(RS, (ROS[0] - 9.2, ROS[1]), 3, dur=16.5, libre=True, junto="carro"), *[SFX("pum", 3, at=0.4 + 1.0 * k) for k in range(4)],
-         *RISA(3, "PIPO"), WALK("LULA", (-6.4, 0.9), 4), CARA("LULA", "miedo", 4), A("TOTO", "mirar_camara", 5), *RISA(6, "TOTO")],
+         *_al_carro("TOTO", 3.0, 0.52), *_al_carro("PIPO", 4.15, 0.36), VUELA("ZUMBI", (-4.0, 1.0), 2, 1.3), WALK("ZUMBI", (1.6, 3.6), 4, alto=3.4, libre=True, dur=2.0), WALK(RS, (ROS[0] - 3.01, ROS[1]), 0, dur=0.3, libre=True, junto="carro"), WALK(RS, (ROS[0] - 7.7, ROS[1]), 3, dur=16.5, libre=True, junto="carro"), *[SFX("pum", 3, at=0.4 + 1.0 * k) for k in range(4)],
+         *RISA(3, "PIPO"), WALK("LULA", (6.4, 3.4), 2, alto=1.5, libre=True, dur=2.2), WALK("LULA", (4.4, 3.4), 3, alto=1.5, libre=True, dur=16.5), CARA("LULA", "miedo", 4), A("TOTO", "mirar_camara", 5), *RISA(6, "TOTO")],
     17: [*NIE, *AB("general", 0, 3, 5, 6), *CO_("general", 1, 2), *AB("lago", 4), *_cast((CO, (0.4, 0.8)), ("PIPO", (-1.6, -0.2)), ("ZUMBI", (2.6, 0.2)), ("TOTO", (5.6, 10.2)), (Y, (3.6, 3.6))),
          A(CO, "brazos_arriba", 0), A("ZUMBI", "temblar", 1), WALK("PIPO", (-1.0, -0.4), 2), A(CO, "senalar", 3, hacia="derecha"), SFX("whoosh", 3), WALK("TOTO", (8.0, 11.9), 4), A("TOTO", "girar", 4), WALK("TOTO", (4.0, -0.2), 5, correr=True),
          A("TOTO", "caer", 5, at="fin"), *RISA(6, Y, "PIPO"), CORRE(Y, (2.2, 1.8), 6), A(Y, "saltitos", 6)],

@@ -40,4 +40,5 @@ En proceso: volver a dibujar el valle con la lava suave (`volcan`) y los hongos 
 ## Arreglado el 28/12 a la noche (mirado en la hoja)
 Campana que tapa los ojos, manta sobre Zumbi, Abu y Añito juntos, huerta con la vista «huerta», tronco sin Bombolín delante, huellitas, Toto bajando el tobogán, arbusto para esconderse, Añito sentado en el columpio y en el nido, nieve de noche, Toto sobre la nube de Lula, orejeras, hielo, charquito, montaña de galletas, números de la cuenta regresiva, deseos (galletas, arcoíris, luna), Lolo entero.
 **Pedido del usuario:** Rosaura llevaba a los dos en el lomo y quedaba raro → ahora tira de un carrito (`carrito31`) y ellos van adentro; las patas de Rosaura y las ruedas se mueven de verdad (48 cuadros del paso).
-**Falta:** ver la caminata en movimiento, `revisar.py 31` completo, miniatura, render, programar.
+**Hecho (28/12, 18:05):** caminata, ruedas y soga miradas en movimiento; `revisar.py 31` sin choques; miniatura con el motor del capítulo (`episodios/mini31.py`: Añito y Rosaura).
+**Falta:** render, control del video terminado, programar jueves 31/12 17:00.

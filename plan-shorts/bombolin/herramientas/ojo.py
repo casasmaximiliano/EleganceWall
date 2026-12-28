@@ -1,6 +1,7 @@
 """El ojo de afuera (28/12): otro modelo (Gemini) mira una miniatura, una hoja o un pedacito de video ANTES de que lo vea el usuario,
 y busca los errores que él ya tuvo que marcar. Solo se mandan imágenes de nuestros personajes.
 Uso: python3 herramientas/ojo.py ARCHIVO [--tipo miniatura|escena|movimiento] [--debe "lo que se tiene que ver"]
+Si dice NO PUDO MIRAR (la versión gratis se satura), lo mira otro agente con esta misma lista.
 Termina con 1 si hay CUALQUIER error (el 28/12 llamó «leve» a unos pies que no apoyaban, y el usuario lo marcó) o si no pudo mirar. No reemplaza mirar la hoja: es un segundo par de ojos.
 Cada error que marque el usuario se agrega a LISTA, para que no lo tenga que decir dos veces."""
 import argparse
