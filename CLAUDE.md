@@ -62,4 +62,4 @@ Bombolín (dino bebé verde menta, gorrito de cascarón con lunares azules), Tot
 - Recopilaciones largas (sobre todo de canciones) suman horas en TV; canciones sueltas retienen ~0:20.
 - Muchos estrenos no reciben prueba de impresiones (común en canales chicos).
 - Emociones y rutinas es el tema elegido y sí funciona; dinosaurios y Navidad tienen mucha demanda.
-- Meta: monetizar (1 000 suscriptores y 4 000 h en 12 meses).
+- Meta: monetizar. **Desde el 1/2/2027 pide 1 000 suscriptores y 8 000 h en 12 meses** (antes 4 000 h). El freno son los suscriptores.
