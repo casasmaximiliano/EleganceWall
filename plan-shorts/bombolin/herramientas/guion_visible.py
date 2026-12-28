@@ -84,7 +84,7 @@ def escenas(dia, solo=None):
             if isinstance(w, str) and w not in gente and w != "ALL":
                 malos.append((i, it.get("frm", 0), f"{nom(w)} actúa ({describe(it)}) pero no está en la lista de la escena: no se dibuja"))
         for k, (sp, _) in enumerate(sg["lines"]):
-            if sp not in gente and sp != "ALL":
+            if sp not in gente and sp != "ALL" and not sp.endswith(" eco"):  # el eco es una voz que viene de lejos
                 malos.append((i, k, f"{nom(sp)} habla y no está en la lista de la escena: no se dibuja"))
         its = [it for it in its if it.get("mode") not in ("luz", "ritmo", "cam")]
         otros = {q: v for q, v in mu.items() if q not in ("pos", "walk", "cam", "theme", "name") and v}
