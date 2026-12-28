@@ -339,7 +339,54 @@ def caparazon_tambor():
     return sc
 
 
-ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel", "regalo_monstruo", "shhh_rex", "caparazon_tambor")}
+def fuego(loc, r, col, col2, n=26, mira=None):
+    """Fuego artificial de verdad para la miniatura: rayos de chispas que se afinan hacia el centro."""
+    import random
+    al = random.Random(int(loc[0] * 100 + r * 10))
+    m1 = M.mat(f"chispa{col}", col, 0.5, emis=2.2)
+    m2 = M.mat(f"chispa{col2}", col2, 0.5, emis=2.6)
+
+    def geo():
+        for k in range(n):
+            a = 2 * math.pi * k / n + al.uniform(-0.05, 0.05)
+            R = r * (1.0 if k % 2 else 0.68)
+            for j in range(17):
+                t = (0.26 + 0.74 * j / 16)
+                q = (R * t * math.cos(a), 0.0, R * t * math.sin(a) - 0.10 * R * t * t)
+                M.sphere(q, (r * (0.012 + 0.030 * t),) * 3, m2 if j == 16 else m1, seg=12, name="chispa")
+        M.sphere((0, 0, 0), (r * 0.07,) * 3, m2, seg=20, name="chispa")
+    return poner(grupo(geo)[0], loc)
+
+
+def escapa_anio():
+    """Especial de Año Nuevo: Añito se escapa corriendo hacia la cámara y Toto, asustado, lo corre de atrás; fuegos gigantes."""
+    import anito as AN
+    sc = escenario("valle_noche")
+    sc.view_settings.exposure = 0.35
+    cielo((10, 16, 78), (86, 70, 176))
+    anio, ao = grupo(lambda: AN.anito_geo(1))
+    for o in ao:   # corre: una pierna adelante y la otra atrás, brazos abiertos
+        if o.name.startswith(("leg", "foot")):
+            s_ = 1 if o.location.x > 0 else -1
+            o.location.y += -0.26 * s_
+            o.location.z += 0.05 if s_ > 0 else 0.10
+    poner(anio, (1.42, -1.5, 0.12), giro=-14, inclina=(8, 13), k=1.62)
+
+    def susto():
+        M.EMO = "sorpresa"
+        M.toto(True, False)
+        M.EMO = None
+    toto, _ = grupo(susto)
+    poner(toto, (-1.52, -0.9, 0.14), giro=36, inclina=(10, 10), k=1.22)
+    for loc, r, c1, c2 in (((-3.4, 9.0, 6.0), 2.1, (255, 70, 130), (255, 190, 215)), ((0.9, 10.0, 7.1), 2.4, (255, 200, 40), (255, 240, 170)),
+                           ((1.0, 9.0, 3.5), 1.15, (60, 215, 255), (200, 250, 255))):
+        fuego(loc, r, c1, c2)
+    luces((0.1, -0.9, 1.1), 0.62)
+    camara((0.0, -6.4, 0.95), (0.05, 0, 1.5), lente=29, ladeo=-4, foco=(0.6, -1.3, 1.1), f=5)
+    return sc
+
+
+ESCENAS = {k: v for k, v in globals().items() if callable(v) and k in ("banda_navidad", "lula_noel", "regalo_monstruo", "shhh_rex", "caparazon_tambor", "escapa_anio")}
 
 if __name__ == "__main__":
     sc = ESCENAS[ESC]()

@@ -6,7 +6,7 @@ P=${*:-"sprites invitados rig caras objetos moviles fondos vistas carrera"}
 r() { echo "== $(date +%H:%M) $*"; python3 "$@" || echo "!! FALLÓ: $*"; }
 for p in $P; do case $p in
   sprites) r 3d/modelos.py $BOMBOLIN_SPRITES3D; r 3d/variantes.py $BOMBOLIN_SPRITES3D ;;
-  invitados) r 3d/invitados.py $BOMBOLIN_GUESTS3D ;;
+  invitados) r 3d/invitados.py $BOMBOLIN_GUESTS3D; r 3d/rosaura.py $BOMBOLIN_GUESTS3D 0-47 ;;
   rig) r 3d/partes.py $BOMBOLIN_RIG; r 3d/perfiles.py $BOMBOLIN_RIG; r 3d/pies.py $BOMBOLIN_RIG ;;
   caras) export BOMBOLIN_HD=160; r 3d/caras.py $BOMBOLIN_RIG; r 3d/poses.py $BOMBOLIN_RIG ;;
   moviles) (cd 3d; r girar.py $BOMBOLIN_OBJ3D columpio31,tabla31 16) ;;
