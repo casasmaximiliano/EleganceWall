@@ -23,3 +23,16 @@
 5. Baño y jardín al nivel del cuarto y la cocina.
 6. Cámara que acompaña, y personajes en distintas profundidades.
 7. Después: playa, bosque con casa del árbol, casa de Abu; codos de Bombolín.
+
+## Revisión de calidad del 28/12 (antes del especial, pedido del usuario)
+**Regla:** el especial del 31/12 se termina DESPUÉS de esta revisión.
+Hecho y mirado en la escena de la playa de noche (`cancion.py anonuevo … --cuadros`):
+- Fuegos: en TV salían quemados (mancha blanca) y cortados arriba. `fuegos_hd.py` ajusta brillo y grosor al tamaño; `pirotecnia.py` los hace entrar enteros en el cielo.
+- Cielo de noche: estrellas de distinto tamaño y vía láctea (`episode.cielo_noche`); sirve para todos los temas de noche.
+- Canciones: corte seco entre versos (el círculo amarillo tapaba la palabra cantada).
+Programado, falta renderizar las vistas en Blender y mirarlas (cuando termine el render de 4 procesos):
+- Arroyo del bosque (el agua salía rota), nubes y mar de noche demasiado claros, sombras con grano (40 muestras en vez de 20).
+- Vista «fiesta» de la playa (más cielo), «reloj», «tobogan» y «columpio»; Añito y sus objetos.
+Falta mejorar:
+- Cámaras del especial: 141 de 211 tomas (67 %) usan la vista «general». Meta: menos de 45 %.
+- Caras risa, miedo, enojo y vergüenza: según `reutilizable.md`, solo se ven de frente. Hacerlas también en tres cuartos.
