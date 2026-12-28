@@ -25,7 +25,7 @@ S31 = [
         L("ABU", "¡Toto! ¿Abriste la puertita?"),
         L("TOTO", "¡Uy, uy, uy! ¡Solo un poquitito!"),
         L("ZUMBI", "¡Zzzí! ¡Se ESCAPÓ el Año Nuevo!")]),
-    ("SONGCLIP", "anonuevo", 0, 8.2),
+    ("SONGCLIP", "anonuevo", 0, 12.0, "ESCENAS_ANONUEVO_CASA"),
     # 2 · el problema
     ("room", ["🕛"], "ABU PIPO LULA:shy ZUMBI TOTO", [
         L("ABU", "Es Añito, el Año Nuevo bebé."),
@@ -83,7 +83,7 @@ S31 = [
         L("TOTO", "¿Alguien dijo galletas?"),
         L("ZUMBI", "¡Zzzí! ¡Toto! ¡Primero, Añito!"),
         L("LULA", "¡Miren! ¡Sus huellitas van a la plaza!")]),
-    ("SONGCLIP", "anonuevo", 12.1, 24.1),
+    ("SONGCLIP", "anonuevo", 59.9, 72.0, "ESCENAS_ANONUEVO_BOSQUE"),
     # ---------------------------------------------------------------- ACTO 3 · la plaza de noche
     # 9 · el tobogán
     ("night", ["🛝"], f"{Y} PIPO TOTO ZUMBI", [
@@ -149,7 +149,7 @@ S31 = [
         L("LULA", "¡Shhh! ¡Sin decir PUM! ¡Se asusta!"),
         L("TOTO", "¿Y cómo digo PUM sin decir PUM?"),
         L("PIPO", "¡Di… PIM! ¡Bajito! ¡Pim, pim, pim!")]),
-    ("SONGCLIP", "anonuevo", 35.8, 44.3),
+    ("SONGCLIP", "anonuevo", 35.8, 48.0, "ESCENAS_ANONUEVO_VALLE"),
     # ---------------------------------------------------------------- ACTO 5 · la nieve
     # 17 · Copito y el patinaje
     ("snow", ["⛄"], f"{CO} PIPO TOTO ZUMBI {Y}", [

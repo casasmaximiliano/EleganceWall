@@ -1,0 +1,159 @@
+{
+ "mecanica": "eco y horas: uno dice TIC y el niño contesta TAC; cada hora tiene su gesto (saltito, agacharse, vuelta); la estrofa 3 es lenta y después rápida; puente de pregunta y respuesta",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "playful Latin mambo for kids",
+   "woodblock clock tic-tac percussion",
+   "bright brass section",
+   "congas and timbales",
+   "upright bass",
+   "call and response",
+   "hand claps",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "festive"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "christmas bells",
+   "cumbia",
+   "merengue",
+   "mariachi",
+   "reggae",
+   "rock",
+   "disco",
+   "electronic"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "clock woodblock tic-tac on every beat",
+     "kids answer «tac»"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Tic, tac, tic, tac, un, dos, tres!",
+     "¡Muevo, muevo, muevo los pies!",
+     "¡Tic, tac, tic, tac, din, don, dan!",
+     "¡La campanita viene y va!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "light groove, one sound effect per line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "A la una, un saltito: ¡hop!",
+     "A las dos, me agacho: ¡plop!",
+     "A las tres, doy vueltas: ¡fiu!",
+     "¡A las cuatro bailas tú!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "clock woodblock tic-tac on every beat",
+     "kids answer «tac»"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Tic, tac, tic, tac, un, dos, tres!",
+     "¡Muevo, muevo, muevo los pies!",
+     "¡Tic, tac, tic, tac, din, don, dan!",
+     "¡La campanita viene y va!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "playful, last two lines soft and whispered"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Es la hora de comer:",
+     "¡ñam, ñam, ñam!, ¡qué rico es!",
+     "Es la hora de dormir:",
+     "¡shhh, shhh, shhh!, me quedo así."
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "bursts back loud",
+     "clock woodblock tic-tac on every beat",
+     "kids answer «tac»"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¡Tic, tac, tic, tac, un, dos, tres!",
+     "¡Muevo, muevo, muevo los pies!",
+     "¡Tic, tac, tic, tac, din, don, dan!",
+     "¡La campanita viene y va!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "first two lines slow and heavy, last two lines fast and bouncy"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "Lento, lento, caracol,",
+     "tic… tac…, camina el sol.",
+     "¡Rapidito, como un tren!",
+     "¡Tiqui, taca, ven, ven, ven!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "question and answer, percussion only"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 8000,
+    "lines": [
+     "¿Quién hace tic? ¡Yo hago tic!",
+     "¿Quién hace tac? ¡Yo hago tac!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "biggest energy",
+     "big happy ending with a bell"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 13000,
+    "lines": [
+     "¡Tic, tac, tic, tac, un, dos, tres!",
+     "¡Muevo, muevo, muevo los pies!",
+     "¡Tic, tac, tic, tac, din, don, dan!",
+     "¡La campanita viene y va!"
+    ]
+   }
+  ]
+ }
+}

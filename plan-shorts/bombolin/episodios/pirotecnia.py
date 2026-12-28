@@ -6,24 +6,28 @@ En la puesta de una escena (hablada o de canción):
   dict(mode="fuegos", tipo="corazon", col="rosa", frm=2, x=0, z=12, r=5, at="inicio")   # uno solo, en una frase
 
 Los tapa todo lo que está adelante (palmeras, guirnaldas, personajes), se reflejan en el agua y alumbran la arena y a los
-personajes. Las partículas salen de fuegos.py. El sonido lo agrega retencion.plan_sfx con `sonidos()` (suave: es para niños de 2 a 6).
+personajes. Las partículas salen de fuegos_hd.py (tipo="letras", texto="10": lo escribe en el cielo; dt=segundos de corrimiento; vida=cuánto dura). El sonido lo agrega retencion.plan_sfx con `sonidos()` (suave: es para niños de 2 a 6).
 """
 import math
 
 import cv2
 import numpy as np
 
-import fuegos as F
+import fuegos_hd as F       # 28/12: los de alta calidad del short (estelas, centro blanco, humo alumbrado, letras)
 
 Y0 = 34.0                    # distancia (y del mundo) a la que estallan, detrás de la balsa de los cohetes
 BALSA = (0.0, 26.2, 1.8)
 ESC = 0.6                    # se pintan más chicos y se agrandan: es luz, no se nota, y tarda la mitad
 GRAN = [("peonia", "rojo", "dorado"), ("crisantemo", "dorado", None), ("doble", "celeste", "rosa"), ("palmera", "dorado", None), ("anillo", "violeta", "blanco"),
         ("flor", "rosa", "dorado"), ("peonia", "verde", None), ("doble", "naranja", "celeste"), ("lluvia", "dorado", None), ("chispas", "blanco", None),
-        ("corazon", "rosa", None), ("peonia", "azul", None), ("estrella", "dorado", None), ("flor", "celeste", "blanco"), ("palmera", "verde", None)]
+        ("corazon", "rosa", None), ("cruz", "celeste", None), ("peonia", "azul", "blanco"), ("estrella", "dorado", None), ("flor", "celeste", "blanco"), ("palmera", "verde", None)]
 FONDO = [i for i, g in enumerate(GRAN) if g[0] in ("peonia", "flor", "doble", "anillo")]
 PASO = dict(gran=0.62, fondo=2.3)
 XS = (-9.5, 6.5, -2.0, 10.5, -6.0, 2.5, 8.5, -11.0, 0.0, 5.0)
+
+
+# nombres de antes → tipo de fuegos_hd
+TIPO = dict(doble="peonia", flor="peonia", lluvia="sauce", chispas="crepita")
 
 
 def _items(sg):
@@ -38,10 +42,10 @@ def plan(segs, events):
     for si, sg in enumerate(segs):
         for it in _items(sg):
             evs = fr.get(si, [])
-            t = RT.t_de(it, evs) if (it.get("frm") or it.get("tipo")) and evs else sg["t0"]
+            t = (RT.t_de(it, evs) if (it.get("frm") or it.get("tipo")) and evs else sg["t0"]) + it.get("dt", 0.0)
             if it.get("tipo"):
                 r = it.get("r", 4.5)
-                out.append(dict(t0=t + it.get("sube", 0.8), tipo=it["tipo"], col=it.get("col", "dorado"), col2=it.get("col2"), x=it.get("x", 0.0), z=it.get("z", 11.0), r=r, sube=it.get("sube", 0.8), vol=it.get("vol", 0.6)))
+                out.append(dict(t0=t + it.get("sube", 0.8), tipo=it["tipo"], col=it.get("col", "dorado"), col2=it.get("col2"), x=it.get("x", 0.0), z=it.get("z", 11.0), r=r, sube=it.get("sube", 0.8), vol=it.get("vol", 0.6), texto=it.get("texto", ""), vida=it.get("vida"), fuerza=it.get("fuerza", 1.0)))
             else:
                 show = it.get("show", "gran")
                 if tramos and tramos[-1][2] == show and t - tramos[-1][1] < 0.4:
@@ -79,7 +83,7 @@ class Cielo:
     def __init__(self, P):
         self.lista = []
         for f in plan(P.segs, P.events):
-            self.lista.append((f, F.Fuego(f["tipo"], f["t0"], 0.5, 0.5, 0.2, f["col"], f["col2"], f["sube"], desde=0.5, semilla=int(f["x"] * 10))))
+            self.lista.append((f, F.Fuego(TIPO.get(f["tipo"], f["tipo"]), f["t0"], 0.5, 0.5, 0.2, f["col"], f["col2"], f["sube"], desde=0.5, semilla=int(f["x"] * 10), texto=f.get("texto", ""), vida=f.get("vida"), fuerza=f.get("fuerza", 1.0))))
         self.luz = (0.0, np.array([255, 240, 220], np.float32))
         self.mascaras = {}
 
@@ -123,9 +127,9 @@ class Cielo:
             u, v, z = V.project((f["x"], Y0, f["z"]), W, H, ox)
             o.x, o.y, o.r = float((u - x0) * sx / W), float((v - y0) * sx / H), float(f["r"] * V.ppu(z, W, H) * sx / H)
             u, _, _ = V.project((max(-2.0, min(2.0, f["x"] * 0.25)), BALSA[1], BALSA[2]), W, H, ox)
-            o.x0, o.y0 = float((u - x0) * sx / W), by
+            o.x0, o.suelo = float((u - x0) * sx / W), by
         w, h = int(W * ESC), int(H * ESC)
-        capa = F.pintar([o for _, o in act], tt, w, h)
+        capa = F.luz([o for _, o in act], tt, w, h)
         ci, ag = self._mascara(P, theme)
         kx, ky = ci.shape[1] / W, ci.shape[0] / H
         M = np.float32([[x1 * kx - x0 * kx, 0, x0 * kx], [0, y1 * ky - y0 * ky, y0 * ky]]) @ np.float32([[1 / w, 0, 0], [0, 1 / h, 0], [0, 0, 1]])
@@ -146,7 +150,7 @@ class Cielo:
         a = np.asarray(fr.convert("RGB"), np.float32)
         tierra = cv2.resize(1 - ci, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
         a = a * (1 + tierra * (0.42 * k) * (col / 255.0)) + tierra * (9 * k) * (col / 255.0)
-        a += cv2.resize(suma, (W, H), interpolation=cv2.INTER_LINEAR)
+        a = F.mezclar(np.clip(a, 0, 255), cv2.resize(suma, (W, H), interpolation=cv2.INTER_LINEAR))
         return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
     def alumbrar(self, layer):

@@ -728,7 +728,7 @@ def board_box(W, H):
 # ------------------------------------------------------------------ armado del episodio (audio + línea de tiempo)
 def parse_cast(cast):
     chars, guests, mood = [], [], "calm"
-    for tok in cast.split():
+    for tok in cast.replace("Añito orejeras", "Añito_orejeras").split():
         if tok.startswith("G:"):
             guests.append(tok[2:].replace("_", " "))
         else:

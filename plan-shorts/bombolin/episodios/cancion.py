@@ -806,8 +806,8 @@ def _coro_tortuga(grande=False):
     chispa = [dict(mode="sparkle", who="LULA")] if grande else []
     return [
         # «¡Me escondo, me escondo, como la tortuga!»
-        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), *[_ac(w, "agacharse") for w in
-                                                                     ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")]]),
+        ("meadow", _TODOS, [_MU, *_pos(**_TPOS), _cam("general"), _ac("ABU", "caparazon"), *[_ac(w, "agacharse") for w in
+                                                                     ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
         # «¡Uno, dos, tres, respiro despacito!»
         ("meadow", "PIPO LULA:calm", [_MU, *_pos(PIPO="centro", LULA="izquierda"), dict(_cam("izq"), grupo=True),
                                       _ac("PIPO", "mirar_camara")]),
@@ -831,12 +831,12 @@ ESCENAS_TORTUGA = {
         # «¡pero Toto pasó corriendo y pum, barro!»
         ("meadow", "TOTO LULA:happy", [_MU, *_pos(TOTO="hongos", LULA="derecha"), _cam("general"),
                                        dict(_CUADRO_SUCIO, mostrar=True),
-                                       dict(mode="walk", who="TOTO", to=(1.2, -0.5), frm=0, correr=True)]),
+                                       dict(mode="walk", who="TOTO", to=(-0.3, -0.7), frm=0, correr=True)]),
         # «Lula se puso roja, ¡truenos y relámpagos!»
         ("meadow", "LULA:angry", [_MU, *_pos(LULA="centro"), dict(_cam("izq"), grupo=True), _RAYO,
                                   _ac("LULA", "temblar")]),
         # «¿Qué hacemos con el enojo? ¡Escucha a Abu!»
-        ("meadow", "ABU PIPO", [_MU, *_pos(ABU="centro", PIPO="frente"), _cam("general"), _ac("ABU", "mirar_camara")]),
+        ("meadow", "ABU PIPO", [_MU, *_pos(ABU=(-1.4, -0.3), PIPO=(2.2, -0.6)), _cam("general"), _ac("ABU", "mirar_camara")]),
     ],
     "Verse 2": [
         # «Aprieto las manos fuerte, fuerte, fuerte,»
@@ -1052,8 +1052,8 @@ def _coro_pedacito(etapa=None, grande=False):
                             *[_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]]),
         # «¡Pegamento y una mano: clic, clic, clac!»
         ("room", "ABU TOTO", [_MU, *_pos(ABU=(-3.1, -1.2), TOTO=(-0.4, -1.4)), dict(_cam("izq"), grupo=True),
-                              *_j17(etapa), dict(sp="glue", em="•", mode="on", who="ABU", at=(0.45, 0.55), w=0.3),
-                              _ac("ABU", "agacharse"), _ac("TOTO", "brazos_arriba")]),
+                              *_j17(etapa), dict(sp="glue", em="•", mode="ground", at=(-1.75, -1.6), alto=0.7, frm=0, mostrar=True),
+                              _ac("ABU", "balancearse"), _ac("TOTO", "brazos_arriba")]),
         # «¡Digo «lo siento» y doy un abrazo así!»
         ("room", "TOTO ZUMBI LULA:happy", [_MU, *_pos(TOTO=(0.2, -1.4), ZUMBI=(1.6, -1.2), LULA=(-1.4, -1.2)),
                                            dict(_cam("general"), grupo=True), _ac("TOTO", "abrazar", hacia="ZUMBI"),
@@ -2426,6 +2426,166 @@ ESCENAS_NAVIDAD = {
 }
 
 
+# ---- 31/12: «¡Diez, nueve, ocho…!» (canciones/anonuevo, disco infantil 120 bpm) en la playa de noche. Los números de la
+# cuenta y todo lo que se canta lo escriben o dibujan los fuegos artificiales (pirotecnia.py).
+_YO, _YY = "G:Añito orejeras", "G:Añito"
+
+
+def _fu(tipo, x=0.0, z=12.0, r=5.0, at=0.0, **k):
+    return dict(mode="fuegos", tipo=tipo, frm=0, x=x, z=z, r=r, at=at, **k)
+
+
+def _num(txt, at, x=0.0, r=3.0, z=11.5, vida=0.75, col="dorado"):
+    """un número escrito en el cielo, justo cuando se canta"""
+    return _fu("letras", x, z, r, at, texto=txt, vida=vida, sube=0.1, vol=0.0, col=col)
+
+
+def _va31(vista="fiesta", fija=True):
+    return [dict(mode="mundo", tema="noche_playa"), dict(mode="cam", vista=vista, frm=0, **(dict(fija=True, abierto=True) if fija else {}))]
+
+
+_T31 = {"PIPO": (-1.5, -0.4), "TOTO": (2.2, -0.3), "ABU": (4.5, 0.1), "LULA": (-3.8, 0.5), "ZUMBI": (-5.6, 0.6), _YO: (0.4, -0.7)}
+_TODOS31 = f"PIPO TOTO ABU LULA:happy ZUMBI {_YO}"
+
+
+def _coro_31(n=0, final=False):
+    a, b, c = (("PIPO", "TOTO", "LULA"), ("ZUMBI", "ABU", "PIPO"), ("TOTO", _YO, "ABU"), ("LULA", "PIPO", "TOTO"))[n]
+    sal = ("PIPO", "TOTO", "LULA", "ZUMBI", _YO)
+    todo = [_fu("peonia", -6, 12, 5.4, 1.1, col="rojo", col2="dorado", sube=0.7), _fu("peonia", 6, 12.5, 5.4, 1.37, col="celeste", col2="blanco", sube=0.7), _fu("peonia", 0, 14, 6.4, 1.62, col="verde", col2="dorado", sube=0.7)]
+    lleno = [_fu("sauce", -7, 13.5, 6.5, 0.3, sube=0.8), _fu("sauce", 7, 13.5, 6.5, 0.6, sube=0.8)] if final else [_fu(("crisantemo", "palmera", "anillo", "sauce")[n], -7.5, 11.5, 4.6, 0.4, col=("dorado", "verde", "violeta", "dorado")[n]), _fu(("cruz", "corazon", "estrella", "sauce")[n], 7.5, 11.5, 4.6, 1.0, col=("celeste", "rosa", "dorado", "dorado")[n])]
+    return [
+        # «¡Diez, nueve, ocho, siete, seis!»
+        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), *[_num(q, t, vida=0.62) for q, t in (("10", 0.05), ("9", 0.38), ("8", 0.70), ("7", 1.20), ("6", 1.70))], *[_ac(w, "palmas", bpm=120) for w in ("PIPO", "TOTO", _YO)], _ac("ABU", "meneo", bpm=120)]),
+        # «¡Cinco, cuatro, todos lo ven!»
+        ("beach", f"{a} {b} {c}".replace("LULA", "LULA:happy"), [*_va31(), *_pos(**{a: (-2.2, -0.4), b: (0.3, -0.6), c: (2.7, -0.2)}), _num("5", 0.05), _num("4", 0.62), _ac(a, "senalar", hacia="cielo"), _ac(b, "mirar_camara"), _ac(c, "saltitos"), *_emo29("sorpresa", c)]),
+        # «¡Tres, dos, uno! ¡Pum, pum, pum!»
+        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), _num("3", 0.05, vida=0.42), _num("2", 0.40, vida=0.42), _num("1", 0.72, vida=0.42), *todo, *[_ac(w, "saltar_alto") for w in sal]]),
+        # «¡Año Nuevo, ya llegaste tú!»
+        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), _fu("letras", 0, 11.6, 6.2, 0.35, texto="2027", vida=3.4, sube=0.5, vol=0.0), *lleno, *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ABU")], _ac(_YO, "girar"), *_emo29("risa", "PIPO", "TOTO", _YO), dict(mode="sparkle", who=_YO)]),
+    ]
+
+
+ESCENAS_ANONUEVO = {
+    "Chorus": _coro_31(0), "Chorus 2": _coro_31(1), "Chorus 3": _coro_31(2), "Final Chorus": _coro_31(3, True),
+    "Verse 1": [
+        # «Una luz sube: ¡fiu, fiu, fiu!,»
+        ("beach", "PIPO ZUMBI", [*_va31(), *_pos(PIPO=(-1.6, -0.5), ZUMBI=(1.6, 0.2)), dict(mode="walk", who="ZUMBI", to=(1.8, 0.2), frm=0, alto=2.0, libre=True), _ac("PIPO", "senalar", hacia="cielo"), _fu("peonia", 0.5, 12, 4.6, 1.45, col="blanco", sube=1.3)]),
+        # «¡pinta de rojo el cielo azul!»
+        ("beach", f"TOTO LULA:happy {_YO}", [*_va31(), *_pos(**{"TOTO": (2.2, -0.3), "LULA": (-2.6, 0.5), _YO: (0.0, -0.6)}), *_emo29("sorpresa", "TOTO", _YO), _fu("peonia", -4, 12.5, 6.0, 0.4, col="rojo", sube=0.4), _fu("peonia", 4.5, 12, 6.0, 0.75, col="rojo", sube=0.5), _fu("peonia", 0, 14.5, 6.0, 1.1, col="rojo", sube=0.6)]),
+        # «Otra luz sube, mira qué bien,»
+        ("beach", "ABU PIPO", [*_va31(), *_pos(ABU=(1.3, -0.3), PIPO=(-1.4, -0.5)), _ac("PIPO", "senalar", hacia="cielo"), _ac("ABU", "mirar_camara"), _fu("estrella", 0, 12.5, 5.8, 1.1, col="dorado", sube=1.0)]),
+        # «¡llueven estrellas, cuento cien!»
+        ("beach", f"LULA:happy ZUMBI TOTO {_YO}", [*_va31(), *_pos(**{"LULA": (-3.4, 0.4), "ZUMBI": (3.6, 0.3), "TOTO": (1.4, -0.4), _YO: (-0.8, -0.6)}), *_emo29("risa", "TOTO", _YO), _ac("LULA", "girar"), _fu("sauce", -4.5, 13.5, 6.6, 0.2, sube=0.4), _fu("sauce", 4.5, 13.5, 6.6, 0.5, sube=0.6), _num("100", 1.35, r=4.4, vida=1.7)]),
+    ],
+    "Verse 2": [
+        # «Chau, año viejo, chau, chau, chau,»
+        ("beach", "PIPO ABU", [*_va31("general", False), *_pos(PIPO=(-1.3, -0.5), ABU=(1.2, -0.3)), _ac("PIPO", "ola"), _ac("ABU", "balancearse"), _fu("letras", -5.5, 10.5, 3.6, 0.3, texto="2026", vida=1.9, sube=0.2, vol=0.0, col="celeste")]),
+        # «gracias por todo, ¡miau, miau, miau!»
+        ("beach", "TOTO ZUMBI", [*_va31("general", False), *_pos(TOTO=(-0.8, -0.5), ZUMBI=(1.5, 0.0)), _ac("TOTO", "saltitos"), _ac("ZUMBI", "girar"), *_emo29("risa", "TOTO")]),
+        # «Hola, año nuevo, ven a jugar,»
+        ("beach", f"PIPO LULA:happy {_YO}", [*_va31("general", False), *_pos(**{"PIPO": (-1.6, -0.5), "LULA": (2.6, 0.4), _YO: (3.4, -0.6)}), dict(mode="walk", who=_YO, to=(0.5, -0.6), frm=0, correr=True), _ac("PIPO", "brazos_arriba")]),
+        # «¡dame un abrazo para empezar!»
+        ("beach", f"PIPO TOTO {_YO}", [*_va31("general", False), *_pos(**{"PIPO": (-1.3, -0.5), "TOTO": (2.0, -0.4), _YO: (0.3, -0.6)}), _ac("PIPO", "abrazar", hacia=_YO), _ac("TOTO", "abrazar", hacia=_YO), dict(mode="heart", who=_YO, frm=0), _fu("corazon", 5.5, 11, 4.4, 1.0, col="rosa")]),
+    ],
+    "Verse 3": [
+        # «Salto bajito: ¡pim, pim, pim!,»
+        ("beach", f"PIPO {_YO}", [*_va31("general", False), *_pos(**{"PIPO": (-1.3, -0.5), _YO: (0.9, -0.6)}), _ac("PIPO", "saltitos"), _ac(_YO, "saltitos"), _fu("flor", -4.5, 9, 1.9, 0.9, col="rosa", vol=0.15, sube=0.4), _fu("flor", 0, 9, 1.9, 1.15, col="dorado", vol=0.15, sube=0.4), _fu("flor", 4.5, 9, 1.9, 1.4, col="celeste", vol=0.15, sube=0.4)]),
+        # «soy un cohete chiquitín.»
+        ("beach", "ZUMBI TOTO", [*_va31(), *_pos(ZUMBI=(-1.2, 0.2), TOTO=(1.4, -0.4)), dict(mode="walk", who="ZUMBI", to=(-0.6, 0.2), frm=0, alto=2.3, libre=True), _ac("TOTO", "brazos_arriba"), dict(mode="sparkle", who="ZUMBI")]),
+        # «Salto muy alto: ¡pam, pam, pam!,»
+        ("beach", "TOTO PIPO LULA:happy", [*_va31(), *_pos(TOTO=(1.8, -0.4), PIPO=(-0.4, -0.5), LULA=(-3.0, 0.4)), *[_ac(w, "saltar_alto") for w in ("TOTO", "PIPO", "LULA")], _fu("peonia", -6, 13, 5.8, 1.0, col="violeta", col2="dorado", sube=0.6), _fu("peonia", 6, 13, 5.8, 1.25, col="naranja", col2="blanco", sube=0.6), _fu("peonia", 0, 14, 6.4, 1.5, col="azul", col2="blanco", sube=0.6)]),
+        # «¡soy una estrella, mira, mamá!»
+        ("beach", f"G:Rorro G:Rosaura {_YO}", [*_va31("general"), *_pos(**{"G:Rorro": (-1.2, -0.4), "G:Rosaura": (2.6, 6.6), _YO: (0.9, -0.6)}), _ac("G:Rorro", "saltar_alto"), _ac("G:Rosaura", "saltitos"), _fu("estrella", -4.5, 12, 5.4, 0.5, col="dorado", sube=0.6)]),
+    ],
+}
+
+
+def _pedacito31(tema, vista, lineas):
+    return [(tema, cast, [dict(mode="mundo", tema=tema), dict(mode="cam", vista=vista, frm=0, fija=True, abierto=True), *_pos(**pos), *mas]) for cast, pos, mas in lineas]
+
+
+# antes de medianoche no hay fuegos ni playa: cada pedacito pasa donde está la historia
+ESCENAS_ANONUEVO_CASA = dict(ESCENAS_ANONUEVO, Chorus=_pedacito31("casaabu", "general", [
+    ("PIPO TOTO ZUMBI", dict(PIPO=(-1.6, 0.0), TOTO=(1.0, 0.0), ZUMBI=(3.4, 0.6)), [_ac("PIPO", "palmas", bpm=120), _ac("TOTO", "paso", bpm=120), _ac("ZUMBI", "saltitos")]),
+    ("PIPO ABU LULA:happy", dict(PIPO=(-2.6, 0.0), ABU=(0.6, 0.0), LULA=(3.6, 0.8)), [_ac("PIPO", "mirar_camara"), _ac("ABU", "meneo", bpm=120), _ac("LULA", "balancearse")]),
+    ("PIPO TOTO LULA:happy ZUMBI ABU", dict(PIPO=(-0.8, -0.2), TOTO=(1.6, 0.0), LULA=(-3.4, 0.8), ZUMBI=(-5.2, 0.8), ABU=(4.6, 0.4)), [_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]),
+    (f"TOTO PIPO {_YY}", {"TOTO": (-3.6, 0.0), "PIPO": (-1.4, 0.0), _YY: (1.4, 0.0)}, [dict(mode="walk", who=_YY, to=(5.4, 0.0), frm=0, correr=True), *_emo29("risa", _YY), dict(mode="walk", who="TOTO", to=(-0.4, -0.2), frm=0, correr=True), dict(mode="walk", who="PIPO", to=(1.8, 0.2), frm=0, correr=True)]),
+]))
+ESCENAS_ANONUEVO_BOSQUE = dict(ESCENAS_ANONUEVO, **{"Verse 3": _pedacito31("noche_bosque", "general", [
+    ("PIPO TOTO", dict(PIPO=(-1.2, -0.3), TOTO=(1.2, -0.2)), [_ac("PIPO", "saltitos"), _ac("TOTO", "saltitos")]),
+    ("ZUMBI LULA:happy", dict(ZUMBI=(-1.2, 0.2), LULA=(1.8, 0.5)), [dict(mode="walk", who="ZUMBI", to=(-0.6, 0.2), frm=0, alto=2.0, libre=True), _ac("LULA", "balancearse"), dict(mode="sparkle", who="ZUMBI")]),
+    ("TOTO PIPO LULA:happy", dict(TOTO=(1.8, -0.2), PIPO=(-0.4, -0.3), LULA=(-3.0, 0.5)), [_ac(w, "saltar_alto") for w in ("TOTO", "PIPO", "LULA")]),
+    ("PIPO TOTO ZUMBI LULA:happy", dict(PIPO=(-1.4, -0.3), TOTO=(1.0, -0.2), ZUMBI=(3.0, 0.4), LULA=(-3.6, 0.6)), [_ac("TOTO", "girar"), _ac("PIPO", "mirar_camara"), dict(mode="sparkle", who="TOTO")]),
+])})
+ESCENAS_ANONUEVO_VALLE = dict(ESCENAS_ANONUEVO, **{"Verse 2": _pedacito31("valle_noche", "general", [
+    ("PIPO LULA:happy", dict(PIPO=(-1.4, -0.3), LULA=(1.8, 0.6)), [_ac("PIPO", "ola"), _ac("LULA", "balancearse")]),
+    ("TOTO ZUMBI", dict(TOTO=(-0.8, -0.3), ZUMBI=(1.6, 0.2)), [_ac("TOTO", "saltitos"), _ac("ZUMBI", "girar"), *_emo29("risa", "TOTO")]),
+    (f"PIPO TOTO G:Rosaura", {"PIPO": (-1.6, -0.3), "TOTO": (0.8, -0.2), "G:Rosaura": (4.2, 2.6)}, [_ac("PIPO", "brazos_arriba"), _ac("TOTO", "saltitos"), _ac("G:Rosaura", "saltitos")]),
+    ("PIPO TOTO LULA:happy", dict(PIPO=(-0.9, -0.3), TOTO=(1.2, -0.3), LULA=(-3.2, 0.6)), [_ac("PIPO", "abrazar", hacia="TOTO"), dict(mode="heart", who="PIPO", frm=0)]),
+])})
+
+
+# ---- 31/12: «¡Tic, tac!» (canciones/tictac, mambo infantil 120 bpm): bailan en la nieve para que Añito entre en calor. El
+# puente salió confuso y se cortó (cancion_original.mp3).
+def _va31n(vista="general", fija=True):
+    return [dict(mode="mundo", tema="snow"), dict(mode="cam", vista=vista, frm=0, **(dict(fija=True, abierto=True) if fija else {}))]
+
+
+def _coro_tt(n=0, final=False):
+    a, b = (("PIPO", "TOTO"), ("TOTO", "ZUMBI"), ("PIPO", "ZUMBI"), ("PIPO", "TOTO"))[n]
+    pos = {"PIPO": (-1.5, -0.4), "TOTO": (2.2, -0.2), "LULA": (-3.8, 0.7), "ZUMBI": (4.2, 0.6), _YY: (0.4, -0.6)}
+    todos = f"PIPO TOTO LULA:happy ZUMBI {_YY}"
+    if final:
+        pos["G:Copito"] = (-0.6, 1.4)
+        todos += " G:Copito"
+    paso = ("paso", "meneo", "paso", "palmas")[n]
+    return [
+        # «¡Tic, tac, tic, tac, ¡guau!»
+        ("snow", todos, [*_va31n(), *_pos(**pos), *[_ac(w, paso, bpm=120) for w in ("PIPO", "TOTO", _YY)], _ac("LULA", "balancearse"), _ac("ZUMBI", "balancearse"), *_emo29("sorpresa", _YY)]),
+        # «¡Muevo, muevo los pies!»
+        ("snow", f"{a} {b} {_YY}", [*_va31n("general", False), *_pos(**{a: (-1.7, -0.4), b: (2.1, -0.3), _YY: (0.2, -0.6)}), *[_ac(w, "saltitos") for w in (a, b, _YY)], *_emo29("risa", a, _YY)]),
+        # «¡Tic, tac, tic, tac, din, don, dan!»
+        ("snow", f"G:Copito LULA:happy {_YY}", [*_va31n("general", False), *_pos(**{"G:Copito": (-1.8, 0.0), "LULA": (2.6, 0.5), _YY: (0.4, -0.5)}), _ac("G:Copito", "balancearse"), _ac("LULA", "balancearse"), _ac(_YY, "saltar_alto")]),
+        # «¡La campanita viene y va!»
+        ("snow", todos, [*_va31n(), *_pos(**pos), *[_ac(w, "ola", bpm=120, desfase=k) for k, w in enumerate(("LULA", "PIPO", _YY, "TOTO", "ZUMBI"))], dict(mode="sparkle", who=_YY)]),
+    ]
+
+
+ESCENAS_TICTAC = {
+    "Chorus": _coro_tt(0), "Chorus 2": _coro_tt(1), "Chorus 3": _coro_tt(2), "Final Chorus": _coro_tt(3, True),
+    "Verse 1": [
+        # «A la una, un saltito: ¡hop!»
+        ("snow", f"PIPO {_YY}", [*_va31n("general", False), *_pos(**{"PIPO": (-1.2, -0.4), _YY: (1.0, -0.5)}), _ac("PIPO", "saltar_alto", palabra=5), _ac(_YY, "saltar_alto", palabra=5)]),
+        # «A las dos, me agacho: ¡plop!»
+        ("snow", "TOTO ZUMBI", [*_va31n("general", False), *_pos(TOTO=(-0.8, -0.4), ZUMBI=(1.6, 0.2)), _ac("TOTO", "bajito", bpm=120), _ac("ZUMBI", "bajito", bpm=120)]),
+        # «A las tres, doy vueltas: ¡fiu!»
+        ("snow", "LULA:happy PIPO", [*_va31n("izq"), *_pos(LULA=(-3.2, 0.4), PIPO=(-0.9, -0.2)), _ac("LULA", "girar"), _ac("PIPO", "girar")]),
+        # «¡A las cuatro bailas tú!»
+        ("snow", f"TOTO {_YY} PIPO", [*_va31n("general", False), *_pos(**{"TOTO": (2.3, -0.2), _YY: (0.3, -0.5), "PIPO": (-1.6, -0.4)}), _ac("PIPO", "mirar_camara"), _ac("TOTO", "paso", bpm=120), _ac(_YY, "paso", bpm=120)]),
+    ],
+    "Verse 2": [
+        # «Es la hora de comer:»
+        ("snow", "TOTO G:Copito", [*_va31n("general", False), *_pos(**{"TOTO": (-0.9, -0.4), "G:Copito": (1.6, 0.0)}), dict(sp="cookie", em="•", mode="on", who="TOTO", at=(0.5, 0.42), w=0.36, frm=0), *_emo29("sorpresa", "TOTO"), _ac("G:Copito", "saltitos")]),
+        # «¡ñam, ñam, ñam!, ¡qué rico es!»
+        ("snow", f"TOTO PIPO {_YY}", [*_va31n("general", False), *_pos(**{"TOTO": (0.4, -0.5), "PIPO": (-1.9, -0.3), _YY: (2.6, -0.4)}), _ac("TOTO", "saltitos"), *_emo29("risa", "TOTO", _YY), _ac("PIPO", "palmas", bpm=120)]),
+        # «Es la hora de dormir:»
+        ("snow", f"{_YY} LULA:calm", [*_va31n("general", False), *_pos(**{_YY: (-0.4, -0.5), "LULA": (1.9, 0.4)}), _ac(_YY, "bostezar"), _ac("LULA", "balancearse")]),
+        # «¡shhh, shhh!, me quedo así.»
+        ("snow", "PIPO TOTO ZUMBI", [*_va31n(), *_pos(PIPO=(-1.4, -0.4), TOTO=(1.2, -0.3), ZUMBI=(3.4, 0.5)), *[_ac(w, "dormir") for w in ("PIPO", "TOTO", "ZUMBI")], dict(mode="quietos")]),
+    ],
+    "Verse 3": [
+        # «Lento, lento, caracol,»
+        ("snow", "TOTO PIPO", [*_va31n("general", False), *_pos(TOTO=(-1.8, -0.3), PIPO=(1.0, -0.4)), dict(mode="walk", who="TOTO", to=(-0.9, -0.3), frm=0), _ac("PIPO", "balancearse")]),
+        # «tic… tac…, camina el sol.»
+        ("snow", f"LULA:calm {_YY}", [*_va31n("general", False), *_pos(**{"LULA": (-1.8, 0.5), _YY: (1.0, -0.4)}), _ac("LULA", "senalar", hacia="cielo"), _ac(_YY, "balancearse")]),
+        # «¡Rapidito, como un tren!»
+        ("snow", f"PIPO TOTO {_YY}", [*_va31n(), *_pos(**{"PIPO": (-2.0, -0.2), "TOTO": (-4.2, 0.0), _YY: (-0.2, -0.4)}), *[dict(mode="walk", who=w, to=q, frm=0, correr=True) for w, q in ((_YY, (5.6, -0.4)), ("PIPO", (3.6, -0.2)), ("TOTO", (1.3, 0.0)))]]),
+        # «¡Tiqui, taca, ven, ven, ven!»
+        ("snow", f"PIPO TOTO ZUMBI LULA:happy {_YY}", [*_va31n(), *_pos(**{"PIPO": (-1.5, -0.4), "TOTO": (2.2, -0.2), "LULA": (-3.8, 0.7), "ZUMBI": (4.2, 0.6), _YY: (0.4, -0.6)}), *[_ac(w, "saltitos") for w in ("PIPO", "TOTO", _YY)], _ac("ZUMBI", "girar"), _ac("LULA", "girar"), *_emo29("risa", "PIPO", _YY)]),
+    ],
+}
+
+
 SONGS = {
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -2485,6 +2645,8 @@ SONGS = {
     # día 27: chachachá; adivinanza con gestos; al puente se le cortó un compás (cancion_original.mp3)
     # día 29: surf rock infantil, juego de estatuas; el estribillo 3 salió sin voz y es copia del 2 (cancion_original.mp3)
     "linterna": dict(escenas=ESCENAS_LINTERNA, bpm=126, titulo="¡CLIC, CLIC! ¡LINTERNA, LUZ!", nombre="¡Clic, clic, clic! ¡Linterna, luz!", rotar=False),
+    "anonuevo": dict(escenas=ESCENAS_ANONUEVO, bpm=120, titulo="¡DIEZ, NUEVE, OCHO!", nombre="¡Diez, nueve, ocho…!", rotar=False),
+    "tictac": dict(escenas=ESCENAS_TICTAC, bpm=120, titulo="¡TIC, TAC!", nombre="¡Tic, tac!", rotar=False),
     "tobogan": dict(escenas=ESCENAS_TOBOGAN, bpm=116, titulo="¡SUBO, SUBO, UN, DOS, TRES!", nombre="¡Subo, subo, un, dos, tres!", rotar=False),
     "shhh": dict(escenas=ESCENAS_SHHH, bpm=112, titulo="¡SHHH, SHHH, SHHH!", nombre="¡Shhh! ¡No hagas ruido!", rotar=False),
     "grr": dict(escenas=ESCENAS_GRR, bpm=118, titulo="¡GRRR, GRRR! ¿QUIÉN SERÁ?", nombre="¡Grrr, grrr! ¿Quién será?",
@@ -2597,7 +2759,7 @@ def _escena(th, cast, stage, bpm):
     """Escena del video musical. Con dict(mode="mundo", tema=...) y las vistas de ese tema renderizadas, va en el
     mundo 3D (lugares, cámaras y, con race3d, la carrera por los carriles de la pista); si no, como siempre (y con
     dict(mode="race"), la pista 2.5D que se mueve). solo3d / solo25d: objetos que van solo en uno de los dos modos."""
-    chars, guests, mood = E.parse_cast(cast)
+    chars, guests, mood = E.parse_cast(cast.replace("Añito orejeras", "Añito_orejeras"))
     sg = dict(kind="scene", theme=th, props=[], chars=chars, guests=guests, mood=mood, idx=0, dance=bpm)
     mu = next((it for it in stage if it["mode"] == "mundo"), None)
     tema = (mu or {}).get("tema", th)
@@ -2918,7 +3080,7 @@ def main():
         _wav(a.song, audio)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",
            "-ss", str(a.desde), "-t", str((f1 - f0) / E.FPS), "-i", a.song,
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-g", "120", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-g", "120", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", a.out]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for fi in range(f0, f1):
