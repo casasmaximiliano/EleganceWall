@@ -36,3 +36,6 @@ Programado, falta renderizar las vistas en Blender y mirarlas (cuando termine el
 Falta mejorar:
 - Cámaras del especial: 141 de 211 tomas (67 %) usan la vista «general». Meta: menos de 45 %.
 - Caras risa, miedo, enojo y vergüenza: según `reutilizable.md`, solo se ven de frente. Hacerlas también en tres cuartos.
+
+Procesos (`../analisis/procesos_28-12.md`): 7 habilidades instaladas en `.claude/skills/` (guion, revision-y-render, miniatura-y-titulo, publicacion, recopilacion, reels, estadisticas) y comandos `herramientas/revisar.py`, `verificar_video.py`, `preparar_publicacion.py`, `mapa.py`. `revisar.py` completo y `verificar_video.py` con un video real: falta probarlos.
+Especial (31/12): 7 frases sin su acción (escenas 4, 5, 12, 13, 15 y 31), se ven con `revisar.py 31 --solo-guion`.
