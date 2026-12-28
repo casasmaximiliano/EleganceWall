@@ -176,3 +176,6 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - **Objetos:** `hielo31`, `charco31` (plano=True), `galletas31` (montaña), `bush28` (para esconderse), `orejeras33`.
 - **Fondos de noche:** `valle_noche`, `noche_plaza`, `noche_nieve`, `noche_playa`, `noche_bosque`, `night` (la vista «huerta» sirve para escenas de cerca).
 - **Error repetido:** si un personaje habla o actúa pero no está en la lista de la escena, no se dibuja (pasó con Añito en el nido). Controlarlo siempre.
+
+## Caras de los invitados (28/12)
+Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada en pantalla. Ahora `3d/caras_invitados.py RIG INVITADO leve,tres4,perfil miedo,risa,sorpresa,verguenza` (de costado, ~1 min por dibujo) y `BOMBOLIN_CARA=miedo 3d/invitados.py GUESTS3D INVITADO` (de frente). Hechas: Añito y Añito orejeras (miedo, risa, vergüenza; Añito también sorpresa), Nino (risa), Copito (risa, solo de frente), Lolo y Rorro (sorpresa). Si falta una, el motor usa la de siempre y `guion_visible.py` avisa «CARA SIN DIBUJO».

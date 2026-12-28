@@ -1650,6 +1650,9 @@ class Painter:
                         gm = acc["boca"]
                     if acc and acc["ojos"] and gm == 0:
                         gm = "c1"  # ojos cerrados si el modelo los tiene (Koala_c1.png); si no, el de siempre
+                    em_ = self.emo(it) if STYLE2 and gm != "c1" else None  # cara con emoción, si está dibujada (3d/caras_invitados.py)
+                    if em_ and GUEST3D_DIR and os.path.exists(os.path.join(GUEST3D_DIR, f"{GUEST_ALIAS.get(g, (g, 1.0))[0]}_{em_}_{gm}.png")):
+                        gm = f"{em_}_{gm}"
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
                     ps = self._pose_de(it)
                     giga = g in MW.FIJOS
@@ -1684,7 +1687,7 @@ class Painter:
                     if O is not None:
                         talking_m = 1 if (talking and int(tt * 8) % 2 == 0) else 0
                         alto_g = pl[it]["alto"] if mc else e.height
-                        s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, None, ciclo, dist, alto_g,
+                        s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, self.emo(it) if STYLE2 else None, ciclo, dist, alto_g,
                                                                          e.height, der, tt, i, contorno=True,
                                                                          quieto=(8 + 10 * w_t * math.sin(tt * 5),
                                                                                  8 + 8 * w_t * math.sin(tt * 4.2),

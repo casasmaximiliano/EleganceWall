@@ -40,6 +40,10 @@ Bombolín (dino bebé verde menta, gorrito de cascarón con lunares azules), Tot
 - **Después:** `detectar_saltos.py` y `tirones.py` (mirar los cuadros marcados), `comprimir.py` con **SSIM ≥ 0,96** (ningún segundo < 0,90).
 - **Al programar:** comprobar título, miniatura, fecha y hora en Metricool, y decirle al usuario a qué lista va.
 
+## Autonomía (pedido del usuario, 28/12)
+- Guion, miniatura, retención, calidad y ahorro: **mejorar sin esperar su aprobación**; su opinión es la decisión final. Sí se pregunta por gastos nuevos, calendario, borrar o reemplazar lo publicado y conectar cuentas.
+- Antes de armar un capítulo, leer y aplicar `analisis/diario/por_aplicar.md` (lo llena la revisión diaria de las 5:13).
+
 ## Equipo de agentes (pedido del usuario, 25/12)
 - El que coordina reparte; cada agente recibe UNA tarea detallada, sus archivos propios (nadie toca los de otro) y entrega un informe corto en español.
 - Modelo según la tarea: **Haiku** para listar y contar; **Sonnet** para buscar datos, ordenar textos, redes, revisar hojas y modelar objetos simples; **Opus** para guion, motor y decisiones de calidad.

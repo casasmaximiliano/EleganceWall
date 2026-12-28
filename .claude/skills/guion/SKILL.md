@@ -8,6 +8,7 @@ description: Escribir o corregir el guion de un capítulo, especial o canción d
 Norma: `plan-shorts/bombolin/REGLAS.md` §3, §5 y §6 (si algo de aquí la contradice, vale REGLAS.md). Rutas relativas a `plan-shorts/bombolin/`.
 
 ## Antes
+0. Lee y aplica `analisis/diario/por_aplicar.md` (lo llena la revisión diaria con la curva de nuestros videos).
 1. Tema: mira la tabla de `memoria/episodios.md` (no repetir tema ni título).
 2. Piezas: `memoria/reutilizable.md` (escenarios, objetos, invitados, poses). Primero lo que ya existe y se usó poco.
 3. Molde: el último `episodios/eps_N_nuevo.py`; no leas el motor entero (`herramientas/mapa.py ARCHIVO PALABRA`).
@@ -22,7 +23,8 @@ Norma: `plan-shorts/bombolin/REGLAS.md` §3, §5 y §6 (si algo de aquí la cont
 
 ## Cierre
 1. Mientras escribes: `python3 herramientas/revisar.py DIA --solo-guion` (gratis).
-2. Voces solo cuando el guion esté cerrado; después `taller.py tiempos` para confirmar la duración.
-3. Anota en `memoria/episodios.md`.
+2. `python3 herramientas/guion_visible.py DIA` (gratis, medio minuto): una IA de Google lee cada frase junto con lo que está programado que se vea y marca lo que falta. Marca de más y se le escapan cosas (10 de 15 errores plantados): lee la lista entera, arregla lo que valga y, en un especial, léela también tú con `--texto`. «CARA SIN DIBUJO» y «SIN DIBUJAR» se arreglan siempre. Antes de las voces: ahí corregir es gratis.
+3. Voces solo cuando el guion esté cerrado; después `taller.py tiempos` para confirmar la duración.
+4. Anota en `memoria/episodios.md`.
 
 **Primeros 3 minutos:** cumplir la sección «Primeros 3 minutos» de REGLAS.md (8 acciones por minuto, 4 lugares, un corte cada 3 a 4 s, nunca más de 5 s con todos parados hablando).

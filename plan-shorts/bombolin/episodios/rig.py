@@ -582,7 +582,7 @@ class Orient(Rig):
         gx, gy = q(gx), q(gy)
         order = list(cfg.get("order", ["body", "legs", "head"]))
         has_head = "head" in order and os.path.exists(os.path.join(self.dir, f"head_m{m}_c{c}.png"))
-        cands = ([f"body_{mood}_m{m}_c{c}.png"] if mood else []) + [f"body_m{m}_c{c}.png", f"body_m{m}.png",
+        cands = ([f"body_{mood}_m{m}_c{c}.png", f"body_{mood}_m{m}.png"] if mood else []) + [f"body_m{m}_c{c}.png", f"body_m{m}.png",
                                                                      "body_m0.png", "body.png"]
         body_f = next((f for f in cands if os.path.exists(os.path.join(self.dir, f))), "body.png")
         ojos = bool(cfg.get("eyes")) and self.img("eyes_mask.png") is not None and self.img("pupil.png") is not None

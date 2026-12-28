@@ -1980,9 +1980,11 @@ def main():
     for name in (ONLY or list(ANIMALS)):  # en el orden pedido
         fn = ANIMALS[name]
         for o in ((0, 1) if BOTH else (0,)):
-            p = os.path.join(OUT, f"{name}_{o}.png")
+            emo = os.environ.get("BOMBOLIN_CARA")  # BOMBOLIN_CARA=miedo: la misma figura con otra boca (28/12), «Añito_miedo_0.png»
+            p = os.path.join(OUT, f"{name}_{emo}_{o}.png" if emo else f"{name}_{o}.png")
             if os.path.exists(p):
                 continue
+            M.EMO = emo
             sc = fn(o)
             if TEST:  # prueba rápida: mitad de resolución
                 sc.render.resolution_x = sc.render.resolution_y = 450
