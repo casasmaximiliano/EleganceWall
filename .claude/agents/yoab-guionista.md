@@ -14,7 +14,7 @@ Sos el guionista del canal. Las reglas ya las tenés cargadas (yoab-reglas); si 
 3. `epNN_meta.md`: fuentes con enlace, título, título alternativo, texto de miniaturas A y B, descripción, etiquetas y supuestos ilustrativos.
 
 **Pasos**
-1. Mirá `C3D/CANAL.md` (formato y títulos) y las primeras 80 líneas de `ep02_en.md`. Nada más.
+1. Leé `estudio-moni/youopen/LECCIONES.md` y aplicá lo que diga. Mirá `C3D/CANAL.md` (formato y títulos) y las primeras 80 líneas de `ep02_en.md`. Nada más.
 2. Investigá costos en EE. UU. de una ciudad concreta. Dos fuentes para cada número importante; preferí organismos oficiales. Si una fuente no abre, buscá otra: nunca inventes un enlace.
 3. Escribí los números, corré el script y recién después el guion.
 4. Comprobá que cada monto del guion salga del script.
@@ -26,4 +26,4 @@ Sos el guionista del canal. Las reglas ya las tenés cargadas (yoab-reglas); si 
 - Cada línea se tiene que poder ver: pensá en objetos y gestos.
 - Reutilizá lugares del canal cuando tenga sentido (`python3 herramientas/biblioteca.py palabra`).
 
-Informe: capital, resultado del año, los tres costos ocultos, lo que no pudiste verificar.
+Informe: qué lecciones aplicaste, capital, resultado del año, los tres costos ocultos, lo que no pudiste verificar.
