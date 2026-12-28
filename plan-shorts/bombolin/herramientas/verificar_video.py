@@ -18,6 +18,7 @@ E = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "e
 
 
 def run(cmd):
+    cmd = cmd[:1] + ["-nostdin"] + cmd[1:] if cmd[0] == "ffmpeg" else cmd
     return subprocess.run(["nice"] + cmd, capture_output=True, text=True)
 
 
@@ -48,26 +49,32 @@ def main():
     if not audio:
         mal.append("no tiene audio")
     else:
-        t = run(["ffmpeg", "-v", "info", "-nostats", "-i", a.video, "-vn", "-af", "silencedetect=n=-45dB:d=1.2",
+        t = run(["ffmpeg", "-v", "info", "-nostats", "-i", a.video, "-map", "0:a:0", "-af", "silencedetect=n=-45dB:d=1.2",
                  "-f", "null", "-"]).stderr
         sil = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", t)]
         if sil:
             mal.append(f"{len(sil)} silencios en los segundos {[round(x, 1) for x in sil[:8]]}")
-    t = run(["ffmpeg", "-v", "info", "-nostats", "-i", a.video, "-an", "-vf", "scale=320:-2,blackdetect=d=0.3:pix_th=0.10",
+    # el video grande se abre UNA vez: los demás controles usan una copia de 640x360 (antes, 45 minutos por video)
+    chico = os.path.join(tempfile.mkdtemp(prefix="verif_", dir=os.path.dirname(os.path.abspath(a.video))), "chico.mp4")
+    r = run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-an", "-vf", "scale=640:360:flags=area", "-c:v", "libx264", "-preset", "ultrafast",
+             "-crf", "8", "-g", "60", "-bf", "0", chico])
+    if r.returncode:
+        sys.exit("No se pudo hacer la copia chica: " + r.stderr.strip()[-200:])
+    t = run(["ffmpeg", "-v", "info", "-nostats", "-i", chico, "-an", "-vf", "blackdetect=d=0.3:pix_th=0.10",
              "-f", "null", "-"]).stderr
     negro = [float(x) for x in re.findall(r"black_start:([\d.]+)", t)]
     if negro:
         mal.append(f"pantalla negra en {[round(x, 1) for x in negro[:8]]} s")
         marcas += negro
     if not a.sin_movimiento:
-        r = run([sys.executable, os.path.join(E, "detectar_saltos.py"), a.video])
+        r = run([sys.executable, os.path.join(E, "detectar_saltos.py"), chico])
         g = [seg(m) for m in re.findall(r"^(\d+):([\d.]+).*GRANDE$", r.stdout, re.M)]
         tot = re.search(r"TOTAL (\d+) saltos \((\d+) grandes", r.stdout)
         print("parpadeos:", f"{tot[1]} ({tot[2]} grandes)" if tot else "NO SE PUDO MEDIR " + r.stderr[-200:])
         if g or not tot:
             mal.append(f"saltos grandes en {[round(x, 1) for x in g[:10]]} s")
             marcas += g
-        r = run([sys.executable, os.path.join(E, "tirones.py"), a.video])
+        r = run([sys.executable, os.path.join(E, "tirones.py"), chico])
         ti = [(eje, seg((m, s))) for eje, m, s in re.findall(r"^([xy]) (\d+):([\d.]+)", r.stdout, re.M)]
         x = [s for eje, s in ti if eje == "x"]
         print(f"tirones: {len(x)} de costado (mirar), {len(ti) - len(x)} verticales (suelen ser el golpe de zoom)")
@@ -87,6 +94,8 @@ def main():
                 run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(td, "%02d.png"), "-vf",
                      f"tile=3x{(n + 2) // 3}", "-frames:v", "1", "-q:v", "4", a.hoja])
                 print("hoja:", a.hoja, "segundos:", [round(s, 1) for s in ts])
+    os.remove(chico)
+    os.rmdir(os.path.dirname(chico))
     print("PASA" if not mal else "PARA MIRAR:")
     for m in mal:
         print(" -", m)

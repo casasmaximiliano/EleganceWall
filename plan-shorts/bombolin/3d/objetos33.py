@@ -59,7 +59,24 @@ def orejeras33():
     return sc
 
 
-OBJS = dict(puerta33=puerta33, orejeras33=orejeras33)
+def sandia33():
+    """Sandía redonda con rayas onduladas y rabito (Toto la trae creyendo que es el reloj grande)."""
+    sc = setup()
+    sphere((0, 0, 0.6), (0.62, 0.6, 0.58), mat("sandia", (72, 178, 84), 0.3), seg=96, name="sandia")
+    raya = mat("sandia2", (28, 112, 58), 0.32)
+    for k in range(10):
+        a = 2 * math.pi * k / 10 + 0.2
+        for i in range(26):
+            u = math.pi * (0.07 + 0.86 * i / 25)
+            b = a + 0.09 * math.sin(i * 1.5 + k)
+            r = 0.052 * math.sin(u) + 0.012
+            sphere((0.60 * math.sin(u) * math.cos(b), 0.58 * math.sin(u) * math.sin(b), 0.6 + 0.56 * math.cos(u)), (r * 1.25,) * 3, raya, seg=18, name="raya")
+    torus((0.07, 0, 1.2), 0.075, 0.03, mat("rabito", (116, 92, 48), 0.7), rot=(math.pi / 2, 0, 0), name="rabito")
+    cam(sc, (0, 0, 0.62), 1.6, height=0.75)
+    return sc
+
+
+OBJS = dict(puerta33=puerta33, orejeras33=orejeras33, sandia33=sandia33)
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():

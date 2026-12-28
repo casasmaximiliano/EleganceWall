@@ -14,7 +14,7 @@ from juegos import JUEGO, tob_pt
 from vivos import OBJ
 
 Y, YE, YO = "G:Añito", "G:Añito eco", "G:Añito orejeras"   # YE: adentro del tronco (se oye y no se ve); YO: con las orejeras de nube
-BU = "G:Búho"
+BU, PI = "G:Búho", "G:Pingüino"
 N, O, RS, RR, CO, RA = "G:Nino", "G:Lolo", "G:Rosaura", "G:Rorro", "G:Copito", "G:Reno"
 
 S31 = [
@@ -224,9 +224,7 @@ S31 = [
         L("PIPO", "¡Quedó en tu casa! ¡Está lejísimos!"),
         L("TOTO", "¡Uy, uy, uy! ¿Y ahora qué?"),
         L(YO, "¿Sin reloj… no hay Año Nuevo?"),
-        L("PIPO", "¡Esperen! ¿Qué hace un reloj grande?"),
-        L("ZUMBI", "¡Zzzí! ¡Hace TIC y hace TAC!"),
-        L("PIPO", "¡Eso! ¡NOSOTROS somos el reloj!")]),
+        L("ZUMBI", "¡Zzzí! ¡No llegamos volando!")]),
     # 25 · el reloj de amigos
     ("beach", ["🕰"], f"TOTO LULA:happy {RS} PIPO {YO}", [
         L("TOTO", "¡Yo soy el TIC!"),
@@ -372,8 +370,8 @@ STAGE31 = {
          A("PIPO", "senalar", 3, hacia="cielo"), A("TOTO", "saltar_alto", 6), *RISA(7, Y), A(Y, "saltitos", 7)],
     23: [*MAR, *CO_("general", 0, 1, 2, 3, 4), *AB("general", 5, 6), *_cast((N, (-3.6, -0.2)), (CO, (-0.6, 0.6)), (RR, (3.4, -0.2)), ("TOTO", (5.4, 0.1)), ("PIPO", (1.4, -0.5))),
          A(N, "saltitos", 0), *RISA(1, CO), *SORP(2, "PIPO"), A("PIPO", "senalar", 2, hacia=CO), A(CO, "saltitos", 3), A(RR, "saltar_alto", 4), ON("cookie", RR, 4, 5, at=(0.5, 0.45), w=0.42, magia=True), A("TOTO", "saltar_alto", 5), *RISA(6, "PIPO", "TOTO")],
-    24: [*MAR, *CO_("general", 0, 1, 2, 3, 4, 5, 6), *AB("general", 7), *_cast(("ZUMBI", (-3.8, 0.4)), ("ABU", (2.6, 0.0)), ("PIPO", (-1.7, -0.4)), ("TOTO", (4.9, 0.2)), (YO, (0.4, -0.5))),
-         A("ZUMBI", "girar", 0), *SORP(1, "ABU"), A("PIPO", "senalar", 2, hacia="izquierda"), CARA("TOTO", "miedo", 3), CARA(YO, "verguenza", 4), A("PIPO", "mirar_camara", 5), A("ZUMBI", "saltitos", 6), SFX("tictac", 6), A("PIPO", "saltar_alto", 7), *SORP(7, "TOTO", YO), SFX("tada", 7)],
+    24: [*MAR, *CO_("general", 0, 1, 2, 3, 4, 5), *_cast(("ZUMBI", (-3.8, 0.4)), ("ABU", (2.6, 0.0)), ("PIPO", (-1.7, -0.4)), ("TOTO", (4.9, 0.2)), (YO, (0.4, -0.5))),
+         A("ZUMBI", "girar", 0), *SORP(1, "ABU"), A("PIPO", "senalar", 2, hacia="izquierda"), CARA("TOTO", "miedo", 3), CARA(YO, "verguenza", 4), A("ZUMBI", "girar", 5)],
     25: [*MAR, *AB("general", 2, 5), *CO_("general", 0, 1, 3, 4, 6), *_cast(("TOTO", (-3.4, -0.2)), ("LULA", (-5.6, 0.5)), (RS, (2.4, 6.6)), ("PIPO", (-1.4, -0.4)), (YO, (0.8, -0.5))),
          A("TOTO", "saltitos", 0), A("LULA", "saltitos", 1), SFX("campanada", 2, at="mitad"), A(RS, "saltitos", 2), *SORP(3, "TOTO"), A("PIPO", "mirar_camara", 4), *TODOS("balancearse", 5, "PIPO", "TOTO", "LULA", YO), SFX("tictac", 5), *RISA(6, YO), A(YO, "temblar", 6)],
     26: [*MAR, *AB("general", 0), *CO_("general", 1, 2, 3, 4, 5, 6), *_cast(("ABU", (0.2, 0.3)), ("PIPO", (-1.8, -0.4)), ("TOTO", (3.8, 0.0)), ("LULA", (-4.0, 0.5)), ("ZUMBI", (5.8, 0.6)), (YO, (2.0, -0.7))),
@@ -430,6 +428,18 @@ NUEVAS = [
       A("ZUMBI", "senalar", 0, hacia="derecha"), OBJ("zana", "carrot", en=(5.6, 0.2), alto=0.5, pasa=[("agarra", "TOTO", 1), ("tira", (7.4, -0.6), 2)]), A("TOTO", "caer", 2), SFX("plop", 1, at="fin"), SFX("crash", 2),
       A("PIPO", "brazos_arriba", 3), A(Y, "saltar_alto", 4), SFX("riing", 4), CORRE(Y, (0.4, 1.4), 5), dict(mode="rain", who="TOTO", frm=5, hasta=6), A("LULA", "saltitos", 5), *TEMB(6, "TOTO"), CARA("TOTO", "enojo", 6),
       *RISA(6, "PIPO"), CORRE("PIPO", (-1.6, 0.4), 7), CORRE("TOTO", (1.6, -0.6), 7), CORRE(Y, (-4.0, 2.4), 7)]),
+    # sube uno, baja el otro: la casa del árbol
+    (5, ("night", ["🌳"], f"{Y} TOTO PIPO ZUMBI", [
+        L(Y, "¡Desde aquí arriba veo todo! ¡Yuju!"),
+        L("TOTO", "¡Yo subo! ¡Ahora sí te tengo!"),
+        L(Y, "¡Y yo bajo! ¡Adiós!"),
+        L("TOTO", "¡Llegué! ¿Eh? ¿Dónde está?"),
+        L("PIPO", "¡Abajo, Toto! ¡Está abajo!"),
+        L("TOTO", "¡No te muevas! ¡Ya bajo!"),
+        L("ZUMBI", "¡Zzzay! ¡Así no terminamos nunca!")]),
+     [*BOS, *AB("izq", 0, 1, 2, 3, 4, 5, 6), *_cast((Y, (-5.0, 6.55)), ("TOTO", (-2.6, 2.6)), ("PIPO", (-0.6, 1.0)), ("ZUMBI", (0.8, 1.8))),
+      WALK(Y, (-5.0, 6.5), 0, alto=2.05, libre=True, ya=True), *RISA(0, Y), A(Y, "saltitos", 0), JUEGO("casa_arbol", "TOTO", 1, hasta=4, lugar="escalera"), WALK(Y, (-6.4, 2.0), 2, libre=True), SFX("boing", 2), *SORP(3, "TOTO"),
+      A("PIPO", "senalar", 4, hacia=Y), A("PIPO", "saltitos", 4), *RISA(4, Y), CORRE(Y, (-8.4, 0.2), 5), A("ZUMBI", "girar", 6), CARA("ZUMBI", "enojo", 6)]),
     # el búho contesta en lugar de Añito
     (6, ("night", ["🦉"], f"PIPO TOTO {BU} ZUMBI {Y}", [
         L("PIPO", "¡Todos juntos! ¡Fuerte! ¡TIC!"),
@@ -509,6 +519,19 @@ NUEVAS = [
       OBJ("bola", "snowball19", en=(-4.4, -0.3), alto=0.7, pasa=[("empuja", "TOTO", 0, dict(hacia=(-2.0, -0.4), dur=2.4, rueda=True)), ("empuja", "TOTO", 1, dict(hacia=(0.4, -0.5), dur=2.2, rueda=True)), ("empuja", "TOTO", 2, dict(hacia=(3.0, -0.6), dur=2.0, rueda=True))]),
       *SORP(1, "PIPO"), CARA("TOTO", "miedo", 2), A(CO, "brazos_arriba", 3), CORRE("ZUMBI", (4.6, 2.2), 4), SFX("whoosh", 2), SFX("crash", 4), A("TOTO", "caer", 4), A("TOTO", "estornudar", 5), WALK(CO, (0.4, 0.4), 6), A(CO, "saltitos", 6),
       *RISA(7, Y), A(Y, "saltitos", 7), *RISA(7, "PIPO")]),
+    # camina como pingüino, o te resbalas
+    (17, ("snow", ["🐧"], f"{PI} TOTO PIPO ZUMBI {Y}", [
+        L(PI, "¡Alto! ¡En el hielo se camina así!"),
+        L("PIPO", "¡Como pingüinos! ¡Pasito, pasito!"),
+        L("TOTO", "¡Yo voy corriendo! ¡Es más rápido!"),
+        L("TOTO", "¡Uy, uy, uyyyyy!"),
+        L("ZUMBI", "¡Zzzí! ¡Yo voy volando! ¡Ja, ja!"),
+        L(PI, "¡Pasito, pasito! ¡Muy bien, naranjita!"),
+        L("TOTO", "Pasito… pasito… ¡soy un pingüino!"),
+        L(Y, "¡Y yo una bolita! ¡Fiuuuu!")]),
+     [*NIE, *CO_("general", 0, 5), *AB("general", 1, 2, 3, 4, 6, 7), *_cast((PI, (0.6, 0.2)), ("PIPO", (-1.4, -0.2)), ("TOTO", (-3.6, 0.0)), ("ZUMBI", (2.8, 0.6)), (Y, (4.8, 1.4))),
+      A(PI, "brazos_arriba", 0), A(PI, "balancearse", 1), A("PIPO", "balancearse", 1), WALK("PIPO", (-0.8, -0.5), 1), CORRE("TOTO", (3.0, -0.8), 2), SFX("whoosh", 2), A("TOTO", "caer", 3), SFX("crash", 3), *RISA(4, "ZUMBI"), VUELA("ZUMBI", (3.4, 1.0), 4, 1.7),
+      A(PI, "saltitos", 5), WALK("TOTO", (1.8, -0.8), 6), A("TOTO", "balancearse", 6), A(Y, "girar", 7), CORRE(Y, (-2.6, 1.4), 7), SFX("silbido", 7)]),
     # la canción del tic, tac: bailan para que Añito entre en calor
     (18, ("SONG", "tictac"), None),
     # el atajo de Ramito: de panza por la loma
@@ -537,6 +560,32 @@ NUEVAS = [
      [*MAR, *AB("fiesta", 0, 1, 2), *CO_("general", 3, 4, 6, 7), *AB("general", 5), *_cast(("PIPO", (-1.7, -0.4)), (YO, (0.5, -0.5)), ("TOTO", (3.4, 0.0)), ("ABU", (5.4, 0.3)), ("LULA", (-4.0, 0.6))),
       A("PIPO", "brazos_arriba", 0), FUEGO("palmera", 1, col="verde", x=-1.0, z=10.5, r=4.4, vol=0.4), FUEGO("doble", 1, col="rosa", col2="dorado", x=4.0, z=11.0, r=4.2, vol=0.35, at="mitad"), *TODOS("saltar_alto", 1, "PIPO", "TOTO"),
       *TEMB(2, YO), CARA(YO, "miedo", 2), WALK("TOTO", (1.9, -0.3), 3), *TEMB(3, "TOTO"), A("TOTO", "abrazar", 4, hacia=YO), A("ABU", "estirarse", 4), *TODOS("bajito", 5, "PIPO", "TOTO", "ABU"), A("PIPO", "agacharse", 6), A(YO, "balancearse", 7)]),
+    # el globo que hace pum: Añito se asusta, pero esta vez vuelve
+    (23, ("beach", ["🎈"], f"{RR} TOTO {YO} PIPO ABU", [
+        L(RR, "¡Traje un globo para Toto!"),
+        L("TOTO", "¡Qué lindo! ¡Es mío, mío, mío!"),
+        L("PIPO", "¡Toto! ¡Cuidado con tus cuernitos!"),
+        L("TOTO", "¡Uy! ¡Perdón, perdón! ¡Se rompió!"),
+        L(YO, "¡AAAH! ¡El PUM! ¡Me escondo!"),
+        L("ABU", "¡Ya pasó! ¡Orejas y fuuuu!"),
+        L(YO, "Fuuuu… ¡Ya pasó! ¡Volví solito!"),
+        L("PIPO", "¡Qué valiente! ¡Choca la patita!")]),
+     [*MAR, *AB("general", 0, 1, 3, 4), *CO_("general", 2, 5, 6, 7), *_cast((RR, (4.2, -0.2)), ("TOTO", (2.0, -0.3)), (YO, (0.0, -0.6)), ("PIPO", (-1.9, -0.4)), ("ABU", (-4.2, 0.2))),
+      ON("globo30", RR, 0, 0, at=(0.3, -0.42), w=0.6, magia=True), ON("globo30", "TOTO", 1, 2, at=(0.24, -0.42), w=0.6, magia=True), ON("pop30", "TOTO", 3, 3, at=(0.24, -0.42), w=0.95, magia=True), A(RR, "saltitos", 0), A("TOTO", "saltitos", 1), A("PIPO", "senalar", 2, hacia="TOTO"),
+      SFX("pum", 3), CARA("TOTO", "verguenza", 3), A("TOTO", "saltar_alto", 3), CARA(YO, "miedo", 4), CORRE(YO, (-3.0, 1.6), 4), A(YO, "esconderse", 4), A("ABU", "taparse", 5), CORRE(YO, (0.0, -0.7), 6), *RISA(6, YO), A("PIPO", "aplaudir", 7), A(YO, "saltar_alto", 7)]),
+    # Toto va a buscar el reloj grande… y vuelve con otra cosa
+    (24, ("beach", ["🏃"], f"TOTO ZUMBI PIPO ABU {YO}", [
+        L("TOTO", "¡Yo traigo el reloj! ¡Soy rapidísimo!"),
+        L("ZUMBI", "¡Zzzí! ¡Corre, Toto, corre!"),
+        L("PIPO", "¡Ahí vuelve! ¡Trae algo grande!"),
+        L("TOTO", "¡Uf! ¡Aquí está! ¡Pesa muchísimo!"),
+        L("ABU", "¡Toto! ¡Eso es una sandía!"),
+        L("TOTO", "¡Ah! ¡Por eso no hacía tictac!"),
+        L(YO, "¡Ja, ja, ja! ¡Pero está rica!"),
+        L("PIPO", "¡Tengo una idea! ¡NOSOTROS somos el reloj!")]),
+     [*MAR, *AB("general", 0, 1, 2, 3, 7), *CO_("general", 4, 5, 6), *_cast(("TOTO", (1.6, -0.3)), ("ZUMBI", (-3.8, 0.6)), ("PIPO", (-1.8, -0.4)), ("ABU", (3.8, 0.0)), (YO, (0.0, -0.6))),
+      CORRE("TOTO", (9.4, -0.4), 0), SFX("whoosh", 0), A("ZUMBI", "saltitos", 1), A("PIPO", "senalar", 2, hacia="derecha"), CORRE("TOTO", (1.8, -0.5), 2), ON("sandia33", "TOTO", 2, 7, at=(0.0, -0.40), w=0.95, magia=True), *SORP(4, "ABU"), CARA("TOTO", "verguenza", 5),
+      *RISA(6, YO, "PIPO"), A("PIPO", "saltar_alto", 7), SFX("tada", 7), *TODOS("saltitos", 7, "ZUMBI", YO)]),
     # doce saltos, uno por mes
     (26, ("beach", ["🗓"], f"ZUMBI PIPO TOTO LULA:happy ABU {YO}", [
         L("ZUMBI", "¡Zzzí! ¡Un salto por cada mes!"),
