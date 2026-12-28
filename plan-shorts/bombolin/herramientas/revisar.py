@@ -19,11 +19,14 @@ B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIPOS = ("ACCION", "OBJETO", "CHOQUE", "AVISO")
 
 
-def entorno():
+def entorno(dia=None):
     """Variables de env_motor.sh + ElevenLabs bloqueado."""
     r = subprocess.run(["bash", "-c", f". {B}/env_motor.sh; env -0"], capture_output=True, check=True)
     env = dict(x.split("=", 1) for x in r.stdout.decode().split("\0") if "=" in x)
     env.update(HTTPS_PROXY="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9", BOMBOLIN_SOLO_CACHE="1")
+    real = os.path.join(os.path.dirname(env["BOMBOLIN_BASE"]), f"cache{dia}")  # voces ya grabadas del capítulo
+    if os.path.isdir(real):
+        env.setdefault("BOMBOLIN_CACHE", real)
     return env
 
 
@@ -37,7 +40,7 @@ def main():
     script = "revisar_acciones.py" if a.solo_guion else "auditoria.py"
     log = a.log or os.path.join(os.environ.get("TMPDIR", "/tmp"), f"revisar_dia{a.dia}.log")
     r = subprocess.run(["nice", sys.executable, script, str(a.dia)], cwd=os.path.join(B, "episodios"),
-                       env=entorno(), capture_output=True, text=True)
+                       env=entorno(a.dia), capture_output=True, text=True)
     salida = r.stdout + r.stderr
     open(log, "w").write(salida)
     cab = [l for l in r.stdout.splitlines() if l.startswith("== Día")]

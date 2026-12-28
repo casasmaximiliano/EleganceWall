@@ -186,7 +186,7 @@ S31 = [
         L(RA, "¡Yo sé un atajo! ¡Síganme!"),
         L("TOTO", "¡Ramito! ¡Qué suerte verte!"),
         L(Y, "¿Me das la patita, Toto?"),
-        L("TOTO", "¡Te doy las dos! ¡Vamos!")]),
+        L("TOTO", "¡Claro! ¡Las dos! ¡Vamos!")]),
     # ---------------------------------------------------------------- ACTO 6 · la playa
     # 21 · el truco de Abu
     ("beach", ["🏖"], f"ABU PIPO {Y} TOTO LULA:happy", [
@@ -416,7 +416,7 @@ STAGE31[15].append(dict(mode="walk", who="G:Rosaura", to=(2.6, 2.4), frm=2))
 NUEVAS = [
     # la huerta: la zanahoria, la regadera que se ríe y la lluvia que moja a quien no era
     (4, ("night", ["🥕"], f"ZUMBI TOTO PIPO {Y} LULA:happy", [
-        L("ZUMBI", "¡Zzzí! ¡Se metió entre las verduras!"),
+        L("ZUMBI", "¡Zzzí! ¡Está entre las verduras!"),
         L("TOTO", "¡Veo una colita naranja! ¡La agarro!"),
         L("TOTO", "¡Uf! ¡Era una zanahoria!"),
         L("PIPO", "¡Esa planta se ríe! ¡TIC!"),
@@ -510,7 +510,7 @@ NUEVAS = [
         L("TOTO", "¡Yo lo freno! ¡Con esta bola!"),
         L("PIPO", "¡Toto! ¡Cada vez es más grande!"),
         L("TOTO", "¡Uy, uy, uy! ¡No puedo pararla!"),
-        L(CO, "¡Cuidado! ¡Bola suelta!"),
+        L(CO, "¡Cuidado! ¡Bola gigante!"),
         L("ZUMBI", "¡Zzzay! ¡Abran paso!"),
         L("TOTO", "¡Achís! ¡Tengo nieve en la nariz!"),
         L(CO, "¡Hola, primo! ¡Qué guapo estás!"),
@@ -565,7 +565,7 @@ NUEVAS = [
         L(RR, "¡Traje un globo para Toto!"),
         L("TOTO", "¡Qué lindo! ¡Es mío, mío, mío!"),
         L("PIPO", "¡Toto! ¡Cuidado con tus cuernitos!"),
-        L("TOTO", "¡Uy! ¡Perdón, perdón! ¡Se rompió!"),
+        L("TOTO", "¡Uy! ¡Perdón! ¡Fue sin querer!"),
         L(YO, "¡AAAH! ¡El PUM! ¡Me escondo!"),
         L("ABU", "¡Ya pasó! ¡Orejas y fuuuu!"),
         L(YO, "Fuuuu… ¡Ya pasó! ¡Volví solito!"),

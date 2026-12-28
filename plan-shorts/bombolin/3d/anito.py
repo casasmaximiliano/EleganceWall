@@ -15,7 +15,7 @@ C = Vector((0, 0, 0.76))
 def anito_geo(o, ojos="abiertos", orejeras=False):
     T, G = mat("turqa", TURQ, 0.28), mat("oroa", ORO, 0.22, metal=0.25)
     # cuerpo: caja redonda, aro dorado y esfera crema apenas abombada
-    sphere((0, 0.05, C.z), (0.50, 0.30, 0.50), T, seg=64, name="body")
+    sphere((0, 0.12, C.z), (0.50, 0.28, 0.50), T, seg=64, name="body")
     torus((0, -0.13, C.z), 0.425, 0.062, G, rot=(math.pi / 2, 0, 0), name="aro")
     sphere((0, -0.13, C.z), (0.42, 0.10, 0.42), mat("esferaa", CREMA, 0.35, emis=0.10), seg=64, name="cara")
     for k in range(12):  # las horas: puntitos, más grandes en las 12, 3, 6 y 9
@@ -58,9 +58,9 @@ def anito_geo(o, ojos="abiertos", orejeras=False):
     # patas de resorte y zapatos
     for s in (-1, 1):
         x = s * 0.2
-        for k in range(46):
-            a = k * 0.62
-            sphere((x + 0.062 * math.cos(a), 0.0 + 0.062 * math.sin(a), 0.12 + 0.19 * k / 45), (0.021,) * 3, G, seg=10, name="leg")
+        for k in range(170):  # resorte de verdad: alambre continuo de cuatro vueltas
+            a = k * 2 * math.pi * 4 / 169
+            sphere((x + 0.062 * math.cos(a), 0.0 + 0.062 * math.sin(a), 0.12 + 0.21 * k / 169), (0.019,) * 3, G, seg=10, name="leg")
         sphere((x, -0.06, 0.07), (0.125, 0.19, 0.082), mat("zapato", ROJO, 0.35), name="foot")
         sphere((x, -0.07, 0.022), (0.130, 0.195, 0.026), mat("suela", (255, 252, 244), 0.5), name="foot")
 
