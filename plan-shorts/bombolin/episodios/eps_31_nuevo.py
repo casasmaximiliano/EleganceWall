@@ -281,7 +281,7 @@ S31 = [
         L("TOTO", "¡Ja, ja! ¡Lolo! ¡Ya empezó el año!"),
         L(O, "¿Ya? ¡Qué año tan rápido!"),
         L(YO, "¡TIC!"),
-        L(O, "¡TAC! ¡Uy! ¡Se me pegó!"),
+        L(O, "¡TAC! ¡Uy! ¡Yo también!"),
         L("PIPO", "¡Ja, ja! ¡Y tú, dilo fuerte! ¡TIC!"),
         L("ALL", "¡TAC!")]),
     # 32 · buenas noches, Añito
@@ -391,3 +391,22 @@ STAGE31 = {
     32: [*MAR, FONDO, *AB("fiesta", 1), *CO_("general", 0, 2, 3), *AB("fiesta", 4), *_cast(("PIPO", (-1.4, -0.4)), ("TOTO", (2.3, -0.3)), (YO, (0.6, -0.7)), ("LULA", (-3.6, 0.4)), ("ZUMBI", (-5.6, 0.6)), ("ABU", (4.6, 0.1))),
          A("PIPO", "mirar_camara", 0), *TODOS("saltar_alto", 1, "PIPO", "TOTO", "ZUMBI"), A(YO, "bostezar", 1), A(YO, "dormir", 2, hasta=4), A("PIPO", "abrazar", 4, hacia=YO), dict(mode="heart", who="PIPO", frm=4)],
 }
+
+
+# ------------------------------------------------------------------ 28/12: lo que se dice se ve (avisos de revisar.py 31 --solo-guion)
+def _cambiar(esc, who, frm, viejo, nuevo):
+    for q in STAGE31[esc]:
+        if q.get("mode") == "accion" and q.get("who") == who and q.get("frm") == frm and q.get("que") == viejo:
+            q["que"] = nuevo
+            q.pop("hacia", None)
+            return
+    raise ValueError(f"escena {esc}: no está {who} {viejo} en la frase {frm}")
+
+
+_cambiar(4, "G:Añito", 4, "saltitos", "saltar_alto")
+_cambiar(5, "G:Nino", 3, "senalar", "esconderse")
+_cambiar(12, "G:Añito", 4, "saltar_alto", "esconderse")
+_cambiar(13, "G:Rorro", 1, "saltitos", "esconderse")
+STAGE31[13].append(dict(mode="accion", who="TOTO", que="esconderse", frm=2))
+STAGE31[15] = [q for q in STAGE31[15] if not (q.get("who") == "G:Rosaura" and q.get("que") == "saltitos")]
+STAGE31[15].append(dict(mode="walk", who="G:Rosaura", to=(2.6, 2.4), frm=2))
