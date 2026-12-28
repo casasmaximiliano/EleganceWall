@@ -17,6 +17,9 @@
 - Shorts ep01_s2 (sáb 26 20:00) y ep02_s2 (dom 27 13:00): reemplazados en Metricool por `_v2` con el final corregido (487303027, 487303556).
 - Detalles menores sin tocar: tubos de luz sin techo en la vista general; tabla blanca sobre el pelo de Marcus (8:33).
 
+## Analítica
+- Vistas en vivo: `investigacion/scripts/yoab_videos.py` (Metricool va atrasado). Windsor tiene conectado Bombolín, no este canal: falta que Maxi conecte YOAB para ver retención. Clics de miniatura: solo por captura de Studio.
+
 ## Pendiente de Maxi
 - YouTube Studio: video relacionado de cada Short; en el EP02, miniatura B y título alternativo "Your Life as a Food Truck Owner (Every Real Dollar)" en Probar y comparar; verificar el teléfono.
 
