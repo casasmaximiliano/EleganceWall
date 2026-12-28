@@ -167,3 +167,12 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - `dict(mode="cuerpo", who=, como="mojado"|"esponjoso"|"nevado"|"huevo", frm=, dt=, hasta=)` y `dict(mode="chapuzon", who= o at=, frm=, dt=, de="agua"|"nieve"|"cascara")` (`episodios/cuerpos.py`).
 - `empuja` con `crece=(alto inicial, alto final)`; objeto con `fuera=(frase, segundos)` desaparece; `en=(x, y, altura)` lo apoya en alto.
 - Fuegos: tipos `rosquilla` y `arcoiris` (cambia de color). Sonido `splash`.
+
+## Agregado el 28/12 a la noche (especial)
+- **Rosaura camina:** `3d/rosaura.py CARPETA 0-47` dibuja 48 cuadros de un paso (`Rosaura camina_NN.png`, van en guests3d); `episodios/andar_gigante.py` elige el cuadro por la distancia recorrida (no patina). Usar con `WALK("G:Rosaura", …, dur=, libre=True)`; conviene cambiar de plano justo antes de que arranque.
+- **Carrito que se arrastra:** `carrito31` + `carrito31_r0..r9` (ruedas girando). `G("carrito31", lugar, 1.24, 0, con=(quién, dx, dy), mostrar=False)` con `solido=False`: sigue a ese personaje. `con=` sirve para cualquier objeto llevado a la rastra.
+- **Viajan juntos:** `WALK(..., junto="nombre")` en los dos: el motor no los separa en la pantalla (en el carrito, uno arriba del otro).
+- **Cuenta regresiva:** `episodios/numeros.py`: si la frase tiene solo números (tres o más), salta cada número gigante cuando se dice. Es automático.
+- **Objetos:** `hielo31`, `charco31` (plano=True), `galletas31` (montaña), `bush28` (para esconderse), `orejeras33`.
+- **Fondos de noche:** `valle_noche`, `noche_plaza`, `noche_nieve`, `noche_playa`, `noche_bosque`, `night` (la vista «huerta» sirve para escenas de cerca).
+- **Error repetido:** si un personaje habla o actúa pero no está en la lista de la escena, no se dibuja (pasó con Añito en el nido). Controlarlo siempre.

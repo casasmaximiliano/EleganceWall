@@ -1117,6 +1117,36 @@ TEMAS["night"] = dict(TEMAS["meadow"], build=_banio.Z.armando(_jardin.jardin_noc
                       obstaculos=TEMAS["meadow"]["obstaculos"] + _jardin.OBST_NOCHE)  # el jardín nuevo, de noche
 TEMAS["noche_playa"], TEMAS["noche_plaza"] = _playa.TEMA_NOCHE, _plaza.TEMA_NOCHE  # especial de Año Nuevo (31/12)
 TEMAS["noche_bosque"] = _bosque.TEMA_NOCHE  # el bosque de noche, con luna y faroles (día 29)
+
+
+# ---- la nieve de noche (especial de Año Nuevo, 28/12): luna, iglú con luz adentro y faroles junto al camino
+FAROLES_NIEVE = [(-2.7, 4.6), (3.4, 6.2), (-1.9, 14.5), (2.5, 14.0)]
+
+
+def nieve_noche():
+    import piezas as Z
+    S.snow(False), snow_extra()
+    for (x, y) in FAROLES_NIEVE:
+        P_, N_ = mat("poste", (96, 74, 62), 0.6), mat("snowpile", (250, 252, 255), 0.6)
+        cyl((x, y, 0.95), 0.06, 1.9, P_)
+        sph((x, y, 0.05), (0.42, 0.42, 0.16), N_, seg=32)
+        sph((x, y, 2.05), (0.22, 0.22, 0.25), mat("farl", (255, 206, 120), 0.3, emis=2.0), seg=32)
+        S.cone((x, y, 2.34), 0.29, 0.03, 0.2, P_)
+        sph((x, y, 2.43), (0.2, 0.2, 0.09), N_, seg=24)
+    Z.anochecer()
+    for m in bpy.data.materials:   # nieve de noche: azul suave, no eléctrico
+        b = m.node_tree and m.node_tree.nodes.get("Principled BSDF")
+        if b and m.name.startswith(("snow", "hill", "mcap", "mount")):
+            r, g, z, _ = b.inputs["Base Color"].default_value
+            gr = (r + g + z) / 3
+            b.inputs["Base Color"].default_value = [(c * 0.45 + gr * 0.55) * 0.92 for c in (r, g, z)] + [1]
+    Z.luna((13, 60, 18), 1.4)
+    Z.faroles([(x, y - 0.4, 2.0, 100) for (x, y) in FAROLES_NIEVE] + [(-5.9, 8.9, 0.8, 90), (-0.5, 0.5, 5.0, 70), (6.0, 1.5, 4.5, 70), (7.4, 11.0, 2.6, 90)])
+    Z.relleno(0.30, (0.74, 0.82, 1.0))
+
+
+TEMAS["noche_nieve"] = dict(TEMAS["snow"], build=nieve_noche, sun="night",
+                            obstaculos=TEMAS["snow"]["obstaculos"] + [dict(c=[x, y], r=0.3, nombre="farol") for (x, y) in FAROLES_NIEVE])
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).
 # Se llama «cuarto_noche» y no «room_noche»: mundo.temas_disponibles("room") toma todo archivo que empiece con
 # «room_», y las vistas de noche se colarían como vistas del cuarto de día.

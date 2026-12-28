@@ -119,6 +119,8 @@ def separar(out, W):
         moved = False
         for i, a in enumerate(vis):
             for b in vis[i + 1:]:
+                if out[a].get("junto") and out[a].get("junto") == out[b].get("junto"):
+                    continue  # viajan juntos a propósito (en el carrito, uno encima del otro)
                 fa, ba = boxes(a)
                 fb, bb = boxes(b)
                 fly_a, fly_b = out[a]["vuelo"] > 0, out[b]["vuelo"] > 0
@@ -1152,7 +1154,7 @@ class Escena:
                 hpx = 1.3 * (alto + vu) * ppu
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
                 out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis,
-                                fijo=who[2:] in FIJOS or self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
+                                junto=self.junto(who, t), fijo=who[2:] in FIJOS or self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
             px0 = {w: o["px"] for w, o in out.items()}
             separar(out, W)
             postes(out, V.depth(W, H), W)
@@ -1161,6 +1163,14 @@ class Escena:
                 self._pc.clear()
             self._pc[k] = out
         return self._pc[k]
+
+    def junto(self, who, tt):
+        """Nombre del grupo con el que viaja (walk con junto="carro"): entre ellos no se corren de lugar en la pantalla."""
+        n = None
+        for sg in self.tracks.get(who, {}).get("segs", []):
+            if sg["t0"] <= tt:
+                n = (sg.get("wk") or {}).get("junto")
+        return n
 
     def sigue(self, V):
         """¿La ventana de esta vista sigue a los personajes? En la tira de seguimiento siempre; en vertical, en las

@@ -2528,7 +2528,7 @@ ESCENAS_ANONUEVO_VALLE = dict(ESCENAS_ANONUEVO, **{"Verse 2": _pedacito31("valle
 # ---- 31/12: «¡Tic, tac!» (canciones/tictac, mambo infantil 120 bpm): bailan en la nieve para que Añito entre en calor. El
 # puente salió confuso y se cortó (cancion_original.mp3).
 def _va31n(vista="general", fija=True):
-    return [dict(mode="mundo", tema="snow"), dict(mode="cam", vista=vista, frm=0, **(dict(fija=True, abierto=True) if fija else {}))]
+    return [dict(mode="mundo", tema="noche_nieve"), dict(mode="cam", vista=vista, frm=0, **(dict(fija=True, abierto=True) if fija else {}))]
 
 
 def _coro_tt(n=0, final=False):

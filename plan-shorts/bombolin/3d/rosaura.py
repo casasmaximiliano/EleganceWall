@@ -200,7 +200,25 @@ def cara_rosaura(c, abre, ojos, piel_m, G, lengua=False, feliz=False):
     return j
 
 
-def rosaura_geo(o, pose):
+PASO, APOYO, ALZA = 0.50, 0.60, 0.34   # medio paso, parte del ciclo con la pata apoyada y cuánto la levanta
+
+
+def paso_rosaura(fase):
+    """Caminata (28/12). fase 0..1 -> (pie de cada lado: corrimiento en y, altura, inclinación), subida del cuerpo, vaivén de la cola.
+    Mira a -Y: la pata apoyada va para atrás pareja con el piso (no patina) y en el aire vuelve adelante con un arco."""
+    pies = {}
+    for s_, f in ((-1, fase % 1.0), (1, (fase + 0.5) % 1.0)):
+        if f < APOYO:
+            pies[s_] = (-PASO + 2 * PASO * f / APOYO, 0.0, 0.0 if f < APOYO * 0.75 else 22 * (f / APOYO - 0.75) / 0.25)
+        else:
+            u = (f - APOYO) / (1 - APOYO)
+            v = u * u * (3 - 2 * u)
+            pies[s_] = (PASO - 2 * PASO * v, ALZA * math.sin(math.pi * u) ** 0.9, 22 * (1 - u) ** 2 - 14 * math.sin(math.pi * u) * u)
+    return pies, -0.045 * math.cos(4 * math.pi * (fase - 0.05)), math.sin(2 * math.pi * fase)
+
+
+def rosaura_geo(o, pose, fase=None):
+    AND, SUBE, VAI = ({-1: (0.0, 0.0, 0.0), 1: (0.0, 0.0, 0.0)}, 0.0, 0.0) if fase is None else paso_rosaura(fase)
     G = mat("garra", GARRA, 0.35)
     Y = mat("rcresta", CRESTA, 0.5)
     B = piel("rosaura")
@@ -210,14 +228,23 @@ def rosaura_geo(o, pose):
     if pose in ("pie", "mimo", "rugido"):
         if pose == "rugido":
             abre = [0.75, 1.0][o]
-        hc = (0, -0.62, 2.75)
-        P = [((0, 0.15, 1.35), (0.72, 0.78, 0.82), None), ((0, 0.05, 1.05), (0.66, 0.68, 0.6), None),
-             ((0, -0.12, 2.0), (0.5, 0.5, 0.62), (14, 0, 0))]
+        hc = (0, -0.62 - 0.4 * SUBE, 2.75 + 1.25 * SUBE)
+        P = [((0, 0.15, 1.35 + SUBE), (0.72, 0.78, 0.82), None), ((0, 0.05, 1.05 + SUBE), (0.66, 0.68, 0.6), None),
+             ((0, -0.12, 2.0 + SUBE), (0.5, 0.5, 0.62), (14, 0, 0))]
         for s in (-1, 1):
-            P += [((s * 0.55, 0.22, 0.86), (0.34, 0.5, 0.52), None), ((s * 0.58, 0.1, 0.42), (0.23, 0.26, 0.34), None),
-                  ((s * 0.6, -0.12, 0.15), (0.28, 0.42, 0.16), None)]
-            P += bolas(lambda t, s=s: (s * (0.5 + 0.2 * t), -0.42 - 0.38 * t, 1.62 - 0.12 * t + 0.1 * t * t), lambda t: 0.13 - 0.03 * t, 8)
-        P += bolas(lambda t: (0.25 * math.sin(t * 2.2), 0.6 + 2.1 * t, 1.05 - 0.75 * t + 0.75 * t * t), lambda t: 0.52 * (1 - t) ** 0.9 + 0.09, 22)
+            dy, dz, inc = AND[s]
+            if fase is None:
+                P += [((s * 0.55, 0.22, 0.86), (0.34, 0.5, 0.52), None), ((s * 0.58, 0.1, 0.42), (0.23, 0.26, 0.34), None),
+                      ((s * 0.6, -0.12, 0.15), (0.28, 0.42, 0.16), None)]
+            else:  # muslo que acompaña, rodilla adelante al levantar y pantorrilla que llega hasta el tobillo
+                cad, tob = (0.22 + 0.22 * dy, 0.88 + SUBE + 0.12 * dz), (0.10 + dy, 0.26 + dz)
+                rod = ((cad[0] + tob[0]) / 2 - 0.10 - 0.55 * dz, (cad[1] + tob[1]) / 2 + 0.25 * dz)
+                P += [((s * 0.55, cad[0], cad[1]), (0.34, 0.5, 0.52), (-14 * dy, 0, 0)), ((s * 0.6, -0.12 + dy, 0.15 + dz), (0.28, 0.42, 0.16), (inc, 0, 0))]
+                P += bolas(lambda t, s=s: (s * (0.56 + 0.03 * t), (1 - t) ** 2 * cad[0] + 2 * t * (1 - t) * rod[0] + t * t * tob[0], (1 - t) ** 2 * (cad[1] - 0.2) + 2 * t * (1 - t) * rod[1] + t * t * tob[1]),
+                           lambda t: 0.33 - 0.10 * t, 9)
+            br = -0.25 * dy * (0 if fase is None else 1)
+            P += bolas(lambda t, s=s: (s * (0.5 + 0.2 * t), -0.42 - 0.38 * t + br * t, 1.62 + SUBE - 0.12 * t + 0.1 * t * t + 0.4 * abs(br) * t), lambda t: 0.13 - 0.03 * t, 8)
+        P += bolas(lambda t: (0.25 * math.sin(t * 2.2) + 0.42 * VAI * t * t, 0.6 + 2.1 * t, 1.05 + SUBE - 0.75 * t + 0.75 * t * t - 1.4 * SUBE * t), lambda t: 0.52 * (1 - t) ** 0.9 + 0.09, 22)
         P += cabeza_rosaura(hc, abre, ojos)
 
         def color(p, n):
@@ -234,8 +261,9 @@ def rosaura_geo(o, pose):
             return c
         cr = [(-0.55, 3.3, 0.17), (-0.2, 3.22, 0.2), (0.08, 2.92, 0.2), (0.28, 2.55, 0.2), (0.45, 2.2, 0.21), (0.75, 1.92, 0.22),
               (1.05, 1.5, 0.2), (1.4, 1.12, 0.17), (1.75, 0.85, 0.14), (2.1, 0.7, 0.11)]
-        pies = [(s * 0.6, -0.12, 0.15) for s in (-1, 1)]
-        manos = [(s * 0.71, -0.82, 1.6) for s in (-1, 1)]
+        cr = [(y - 0.4 * SUBE * (y < 0), z + SUBE * (1.25 if y < 0 else 1.0 - 0.5 * max(0, y - 0.6)), r) for y, z, r in cr]
+        pies = [(s * 0.6, -0.12 + AND[s][0], 0.15 + AND[s][1]) for s in (-1, 1)]
+        manos = [(s * 0.71, -0.82 - 0.25 * AND[s][0], 1.6 + SUBE + 0.1 * abs(AND[s][0])) for s in (-1, 1)]
     else:
         # echada panza abajo: la cabeza apoyada en el piso mirando a cámara, el cuerpo doblado hacia el costado, las
         # patas dobladas y la cola enroscada por delante. FI = giro del cuerpo respecto de la cabeza
@@ -277,7 +305,12 @@ def rosaura_geo(o, pose):
         pies = [rz((s * 1.05, 0.44, 0.15)) for s in (-1, 1)]
         manos = [rz((s * 0.86, -0.66, 0.14)) for s in (-1, 1)]
     fundir(P, color, "body", B, voxel=0.034, suave=9)
-    cresta(cr, Y)
+    if fase is None:
+        cresta(cr, Y)
+    else:  # la cresta sigue el vaivén de la cola
+        for (y, z, r) in cr:
+            t = max(0.0, (y - 0.6) / 2.1)
+            sphere((0.42 * VAI * t * t, y, z), (r * 0.5, r, r), Y, name="crest")
     for (x, y, z) in pies:
         for k in (-1, 0, 1):
             sphere((x + k * 0.15, y - 0.4 + abs(k) * 0.05, z - 0.05), (0.07, 0.12, 0.075), G, seg=24, name="claw")
@@ -390,3 +423,36 @@ def rorro(o, ojos="abiertos", llora=False):
     rorro_geo(o, ojos, llora)
     I.frame(sc)
     return sc
+
+
+def camina(carpeta, fases, n=48, res=900):
+    """Cuadros del paso de Rosaura: carpeta/Rosaura camina_{k}.png (misma cámara y mismo lienzo para todos).
+    Uso: python3 -c "import rosaura" no; python3 rosaura.py CARPETA k0-k1 [n]"""
+    import json
+    import os
+    import invitados as I
+    for k in fases:
+        p = os.path.join(carpeta, f"Rosaura camina_{k:02d}.png")
+        if os.path.exists(p):
+            continue
+        sc = I.setup()
+        rosaura_geo(0, "pie", None)          # el encuadre y las luces se calculan siempre con la pose quieta
+        _luces(sc, -34, pad=1.22, res=res)
+        for ob in [q for q in sc.objects if q.type == "MESH"]:
+            bpy.data.objects.remove(ob, do_unlink=True)
+        for e in [q for q in sc.objects if q.name.startswith("giro")]:
+            bpy.data.objects.remove(e, do_unlink=True)
+        rosaura_geo(0, "pie", k / n)
+        e = girar([q for q in sc.objects if q.type == "MESH"], -52)
+        e.scale = (0.62,) * 3                 # la misma escala que le da _luces
+        bpy.context.view_layer.update()       # más de costado que quieta: se ven los pasos
+        M.render(sc, p)
+        print("OK", k, flush=True)
+
+
+if __name__ == "__main__":
+    import sys
+    a = sys.argv[1:]
+    k0, k1 = (int(q) for q in a[1].split("-"))
+    paso = int(a[3]) if len(a) > 3 else 1
+    camina(a[0], range(k0, k1 + 1, paso), int(a[2]) if len(a) > 2 else 48)

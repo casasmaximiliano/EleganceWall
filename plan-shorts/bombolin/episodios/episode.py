@@ -410,7 +410,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"plaza_tarde": ((255, 204, 190), (255, 226, 170)), "meadow_tarde": ((255, 204, 190), (255, 226, 170)), "meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "pueblo_navidad": ((25, 35, 95), (95, 80, 160)), "pueblo_sinestrella": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
-       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
+       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_nieve": ((18, 28, 88), (92, 96, 178)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -1032,7 +1032,8 @@ class Painter:
         (sin este margen el propio piso la cortaba en línea recta)."""
         if self.mcur is None:
             return None
-        return min(1.6, 0.35 * ancho / max(1e-6, self.mcur["V"].ppu(z or 8.0, self.W, self.H)))
+        m = ancho / max(1e-6, self.mcur["V"].ppu(z or 8.0, self.W, self.H))
+        return min(1.6, 0.35 * m) if m < 1.2 else min(5.0, 1.6 * m)  # la de un gigante (Rosaura) baja mucho más en la pantalla
 
     LUZ = {"tarde": ((255, 190, 110), 0.55), "noche": ((150, 190, 255), 0.45), "": ((255, 246, 205), 0.34)}
 
@@ -1492,7 +1493,7 @@ class Painter:
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(cielo, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
-            if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza"):
+            if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve"):
                 im = cielo_noche(im)
             im.alpha_composite(V.color(W, H, ox))
             im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
@@ -1526,7 +1527,7 @@ class Painter:
             out[it] = dict(px=float(u), by=float(v), z=float(z), ppu=float(ppu), u=float(ppu * ref), vis=vis,
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
-                           walked=walked,
+                           walked=walked, junto=esc.junto(it, tt),
                            fijo=key in MW.FIJOS or abs(esc._elev_base(it, tt)) > 0.05 or esc.empujando(it, tt))
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
@@ -1652,6 +1653,7 @@ class Painter:
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
                     ps = self._pose_de(it)
                     giga = g in MW.FIJOS
+                    paso_g = None
                     if giga:  # Rosaura: enorme y tranquila; dormida respira hondo (más hondo cuando ronca)
                         w_r = self._suave(("ronca", it), 1.0 if talking else 0.0, 0.5, sg.get("t0"))
                         resp = 1 + ((0.014 + 0.022 * w_r) * math.sin(2 * math.pi * tt / 3.4) if "dormida" in g else
@@ -1660,6 +1662,10 @@ class Painter:
                         g3 = guest_img(quien, gm if not ps else (1 if talking and int(tt * 8) % 2 == 0 else 0),
                                        int(gh * POSE_ALTO.get(quien, 1.0)))
                         g3 = g3.resize((g3.width, max(1, round(g3.height * resp))), Image.BILINEAR)
+                        if mc and g == "Rosaura" and not ps and pl[it]["walk"] > 0.01:  # camina de verdad: patas, cola y brazos
+                            import andar_gigante
+                            paso_g = andar_gigante.cuadro(GUEST3D_DIR, pl[it]["walked"], pl[it]["alto"], gh, pl[it]["face"] > 0)
+                            g3 = paso_g if paso_g is not None else g3
                     elif ps:  # una pose modelada aparte (Papá Noel tapándose con el codo, dormido)
                         g3 = guest_img(ps, 0, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t))) or g3
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
@@ -1724,7 +1730,9 @@ class Painter:
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
                     self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=self._eps_piso(shd.width))
-                    if mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
+                    if paso_g is not None:
+                        pass  # el paso ya trae su propio balanceo
+                    elif mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
                         wk, ph_w = pl[it]["walk"], pl[it]["phase"]
                         e = e.rotate(-4 * pl[it]["dirx"] * wk + 3 * math.sin(math.pi * ph_w) * wk,
                                      resample=Image.BICUBIC, expand=True)
@@ -1742,7 +1750,7 @@ class Painter:
                                                                   acc["colgado"] * 0.45 * e.height)
                             if acc["invertido"]:
                                 self._inv[it] = True
-                    if mc and pl[it]["walk"] > 0.02:
+                    if mc and paso_g is None and pl[it]["walk"] > 0.02:
                         top -= int(abs(math.sin(math.pi * pl[it]["phase"])) * 0.03 * uH * pl[it]["walk"])
                     if run > 0.02:  # invitado corriendo (el canguro salta alto)
                         if run > 0.1:
@@ -2931,7 +2939,7 @@ class Painter:
                 r = 0.006 * H
                 d.ellipse([x - r * 2, y - r * 2, x + r * 2, y + r * 2], fill=(255, 240, 120, a // 4))
                 d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 250, 170, a))
-        elif theme == "snow":
+        elif theme in ("snow", "noche_nieve"):
             for k in range(40):
                 x = W * ((k * 0.618) % 1.0) + 30 * math.sin(tt * 1.2 + k)
                 y = (H * ((k * 0.377) % 1.0) + tt * 0.06 * H * (1 + (k % 3) * 0.4)) % H
@@ -3075,7 +3083,7 @@ class Painter:
                 self._put(layer, pf, (int(u - pf.width / 2), int(v - e.height * 0.5 - pf.height / 2)), float(z) - 0.05,
                           eps=eps)
             return
-        if has_prop(it) and not it.get("plano") and not (it.get("brinca") or it.get("desliza")):  # render dentro del escenario (escena3d.py), si ya está hecho
+        if has_prop(it) and not it.get("plano") and not (it.get("brinca") or it.get("desliza") or it.get("con")):  # render dentro del escenario (escena3d.py), si ya está hecho
             dd = E3.dibujables(self, V, ox, it["sp"], fx, fy, zb, hw, it.get("giro", 0.0))
             if dd:
                 for _, fn in dd:
@@ -3083,6 +3091,8 @@ class Painter:
                 return
         sz = max(8, int(hw * V.ppu(z, W, H)))
         sp_ = it["sp"]
+        if it.get("con") and os.path.exists(os.path.join(OBJ3D_DIR, sp_ + "_r9.png")):  # ruedas de 6 rayos en 10 cuadros: giran lo que avanza
+            sp_ = f"{sp_}_r{int(it.get('_rueda', 0.0) / (hw * it.get('radio_rueda', 0.255)) * 57.2958 / 6.0) % 10}"
         if it.get("aletea"):  # aletea=[frases]: usa los cuadros SP_a0..SP_a4 (la sombra gigante mueve las alas)
             evs_ = self._evs_de(self._si)
             if any(k < len(evs_) and evs_[k]["t"] <= tt < evs_[k]["t"] + evs_[k]["dur"] for k in it["aletea"]):
@@ -3113,6 +3123,11 @@ class Painter:
         """Objeto del piso que salta solo (brinca=[(frase, saltos)]) y camina a los saltitos (desliza=[(frase, (x, y))]):
         (altura del salto 0..1, inclinación en grados, aplastamiento, lugar en el piso)."""
         salto = incl = apl = 0.0
+        if it.get("con"):  # con=(quién, dx, dy): lo lleva o lo arrastra ese personaje, siempre a la misma distancia (el carrito, 28/12)
+            who, dx, dy = it["con"]
+            q = self.mcur["esc"].track(who, tt)
+            it["_rueda"] = q[4]
+            return 0.0, 0.35 * float(q[2]) * math.sin(q[4] * 5.0), 0.0, (q[0] + dx, q[1] + dy)
         if not (it.get("brinca") or it.get("desliza")):
             return salto, incl, apl, (fx, fy)
         evs = self._evs_de(self._si)
@@ -4074,6 +4089,9 @@ class Painter:
             else:
                 fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H, Image.BICUBIC))  # más nítido en los acercamientos
                 fr = fr.convert("RGB")
+        if ev and sg["kind"] == "scene" and not sg.get("clip"):  # cuenta regresiva: el número gigante en el cielo
+            import numeros
+            fr = numeros.pintar(W, H, fr, ev, tt, SR, F700)
         d = ImageDraw.Draw(fr, "RGBA")
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
             import cancion
