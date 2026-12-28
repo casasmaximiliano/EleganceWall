@@ -302,7 +302,10 @@ def shhh_rex():
 def caparazon_tambor():
     """Recopilación de canciones del 30/12: en la playa, Bombolín toca la batería en el caparazón de Abu Tortu; notas gigantes."""
     sc = escenario("playa")
-    sc.view_settings.exposure = 0.2
+    sc.view_settings.exposure = 0.0
+    for o in list(bpy.data.objects):   # el sol quedaba justo arriba de la cabeza
+        if o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("sunball"):
+            o.hide_render = True
     cielo((40, 150, 255), (190, 238, 255))
 
     def con(fn, emo=None):
@@ -314,11 +317,11 @@ def caparazon_tambor():
     abu, _ = grupo(con(lambda: M.abu(True, False), "sorpresa"))
     poner(abu, (-0.75, -1.0, 0.03), giro=0, inclina=(0, 0), k=1.2)
     pipo, po = grupo(con(lambda: M.bombolin(True, False)))
-    poner(pipo, (1.75, -0.35, 0.03), giro=-24, inclina=(4, -10), k=1.12)
-    brazo(po, -1, (-0.66, -0.3, 0.98), (0, -62, 0), 0.32)
+    poner(pipo, (1.66, -1.05, 0.03), giro=-6, inclina=(4, -9), k=1.12)
+    brazo(po, -1, (-0.62, -0.32, 1.08), (0, -42, 0), 0.32)
     brazo(po, 1, (0.62, -0.3, 1.05), (0, 40, 0), 0.32)
     madera, punta = M.mat("palillo", (232, 170, 96), 0.45), M.mat("puntap", (255, 90, 90), 0.35)
-    for (x0, z0), (x1, z1) in (((-0.78, 1.02), (-1.36, 1.10)), ((0.74, 1.2), (0.58, 1.86))):   # palillos: uno pega, el otro arriba
+    for (x0, z0), (x1, z1) in (((-0.76, 1.22), (-1.3, 1.3)), ((0.74, 1.2), (0.58, 1.86))):   # palillos: uno pega, el otro arriba
         def palo():
             a_, b_ = Vector((x0, -0.42, z0)), Vector((x1, -0.42, z1))
             bpy.ops.mesh.primitive_cylinder_add(radius=0.045, depth=(b_ - a_).length, location=(a_ + b_) / 2, vertices=24)
@@ -328,8 +331,8 @@ def caparazon_tambor():
             M.sphere(tuple(b_), (0.115,) * 3, punta, name="punta")
         g_, _ = grupo(palo)
         g_.parent = pipo
-    for col, dob, loc, g_, ang, k in (((255, 60, 110), True, (-2.05, 0.7, 2.3), 10, -14, 0.62), ((255, 205, 30), False, (-0.55, 0.9, 2.62), -8, 10, 0.62),
-                                      ((150, 90, 255), True, (0.75, 1.1, 2.75), -6, 10, 0.6)):
+    for col, dob, loc, g_, ang, k in (((255, 60, 110), True, (-2.7, 0.7, 2.5), 10, -14, 0.6), ((255, 205, 30), False, (-0.55, 0.9, 2.62), -8, 10, 0.62),
+                                      ((150, 90, 255), True, (0.85, 1.1, 2.85), -6, 10, 0.6)):
         poner(nota(col, dob), loc, giro=g_, inclina=(0, ang), k=k)
     luces((0.2, -0.6, 1.0))
     camara((0.0, -6.2, 1.15), (0.1, 0, 1.42), lente=30, ladeo=3, foco=(0.2, -0.9, 1.1), f=4)
