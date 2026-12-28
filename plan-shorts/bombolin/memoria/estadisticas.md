@@ -7,12 +7,13 @@
 
 | Video | Fecha de la toma | Vistas | Clics | Promedio |
 |---|---|---|---|---|
-| **Día 28 «¡SHHH! No despiertes al T-REX» (26/12)** | 27/12 08:03 (14 h 56 min) | **1 623** | 3,7 % | 1:59 de 13:42 |
+| **Recopilación «¡Se apagó el FAROL!» 38 min (27/12)** | 28/12 12:24 (19 h 18 min) | **1 153** | 3,2 % | 3:07 de 38:21 |
+| **Día 28 «¡SHHH! No despiertes al T-REX» (26/12)** | 28/12 12:25 (43 h) | **1 650** | 3,7 % | 2:01 de 13:42 |
 | Canciones de Navidad (24/12) | 25/12 | 1 488 | 3,7 % | 1:53 |
 | Día 26 Papá Noel enfermo | 25/12 | 886 | 4,0 % | 1:26 |
 | Día 25 Lula y Papá Noel | 25/12 | 741 | 2,4 % | 1:53 |
 | Día 24 estrella chueca | 25/12 | 11 | 7,0 % | 3:47 |
-| Short 3D «¡Jo, jo, jo!» | 25/12 | 351 | (90 % búsqueda) | 0:12 de 0:36 |
+| Short 3D «¡Jo, jo, jo!» (22/12) | 28/12 12:23 (5 d 23 h) | **621** | 64 % se quedan | 0:12 de 0:36 |
 | Día 22 galleta | 25/12 | 1 800 | 3,0 % (17/12–21/12) | 1:06 |
 | Día 21 luces | 25/12 | 467 | 3,8 % (21/12) | 1:07 |
 | Día 23 Ramito volar | 25/12 | 32 | 16,8 % (21/12) | 1:06 |
@@ -128,3 +129,10 @@ Canal: 28 días 39 423 vistas y 60 suscriptores (22/12); me gusta 67,6 % (25/12)
 
 - **T-Rex («¡SHHH! No despiertes al T-REX», publicado el 26/12 17:00; toma del 27/12 08:03, 14 h 56 min):** 1 623 vistas (753 más de lo habitual), 1.º de 10, 1 400 vistas interesadas, 59,9 h (29,9 más de lo habitual), 35 000 impresiones, 3,7 % de clics, 1:59 de promedio de 13:42 (casi igual a lo habitual). Fuentes: 96,9 % sugeridos, 2,5 % otras funciones, 0,4 % exploración, 0,1 % búsqueda. La prueba empezó ~5 h después de publicar, duró unas 2 h y después quedó plana. Los pocos que llegaron más tarde miraron mucho más (picos de 7 a 11 min). El usuario felicitó: «Funcionó muy bien este video… hay que seguir así».
   - Lectura: dinosaurio gigante + «no lo despiertes» (tensión sencilla) + miniatura con dos personajes en situación = más impresiones y clics normales. Falta subir la retención del comienzo.
+
+## 28/12, 12:23 a 12:26 (tres grabaciones)
+- **Short «¡Jo, jo, jo!»**: 621 vistas, +1 suscriptor, 253 usuarios únicos, 1,4 h. Origen total: búsqueda 53,6 % («jojojo santa claus»), feed de Shorts 36,4 %, sugeridos 7,9 %. **Últimas 48 h: 240 vistas, 175 del feed de Shorts** (recién ahora lo reparte). Se quedan 63,7 %, descartan 36,3 %. Retención: 41 % a 0:09, 28 % a 0:15, 18 % a 0:23. Celular 91,7 %. México 25 %, Chile 5,6 %, Guatemala 4,8 %.
+- **Farol (38 min)**: 1 153 vistas, 27 900 impresiones, 3,2 %, **68,2 h** (38 más de lo habitual), 3:07, **+2 suscriptores**, me gusta 100 %. Sugeridos 97 %. Vienen de dibujos de dinosaurios, Bearee, Bluey, Wolfoo, Paw Patrol, Plim Plim. Retención sin datos todavía.
+- **T-Rex**: 1 650 vistas, 36 100 impresiones, 3,7 %, **61,3 h**, 2:01, 0 suscriptores, 1 300 únicos (97 % nuevos). Retención: 44 % a 0:30 (habitual), 31 % a 0:58, **16 % a 2:54 (debajo de lo habitual)**, 11 % a 6:30, 8 % a 9:57, 6 % a 13:33. TV 58 % de las horas, celular 36 %. México 23,4 %, Argentina 12,4 %, Perú 11,1 %. Sugeridos 96,5 %, repartido en ~9 h y después se frenó.
+- **Suscriptores cada 1 000 vistas:** short 1,6 · farol 1,7 · T-Rex 0. Muestra muy chica: no prueba que un formato gane.
+- **Lectura:** el farol, con 30 % menos de vistas, dio más horas y más suscriptores que el T-Rex. La caída fuerte del T-Rex está entre 0:30 y 2:54.

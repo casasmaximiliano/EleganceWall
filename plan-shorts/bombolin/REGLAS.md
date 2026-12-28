@@ -169,7 +169,7 @@ Las reglas 2 a 6 salen del análisis del 23/12 (351 canales infantiles en españ
 4. Reels de baile: 1 o 2 personajes de cuerpo entero, un paso fácil de imitar y final que se une con el comienzo.
 5. No repetir frases ni estribillos entre clips.
 6. Texto distinto por red: corto con 5 etiquetas en TikTok; para mamás y papás en Instagram; hasta 400 caracteres en Facebook.
-7. Invitar a suscribirse solo con una frase corta. Nunca un cierre largo.
+7. Invitar a suscribirse solo con una frase corta. Nunca un cierre largo. Frase elegida (28/12): «¡Suscríbanse para otra aventura!»; en los capítulos va después de resolver el problema.
 8. En Facebook no se suben capítulos largos horizontales: la prueba del 16/12 no funcionó.
 
 ## 11. Controles antes de publicar
