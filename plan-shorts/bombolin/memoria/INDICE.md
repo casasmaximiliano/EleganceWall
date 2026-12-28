@@ -19,3 +19,4 @@
 | `../analisis/estudio_shorts_26-12.md` | Estudio de shorts, reels, TikTok y Facebook: qué funciona, fórmula nueva y 7 guiones (tanda 3). Antes de hacer un short o reel. |
 | `plan-de-mejoras.md` | Qué falta mejorar en movimientos, caras, escenarios, objetos y cámara (26/12). |
 | `archivo-completo-25-12.md` | Copia exacta de la memoria vieja (125 000 caracteres). Solo si falta un dato en las demás. |
+- `analisis/primeros_3_minutos_28-12.md`: qué hacen por dentro los videos que funcionan. `analisis/diario/`: búsqueda de cada día y aprendizajes confirmados. Herramienta: `analisis/mirar_videos.py`.

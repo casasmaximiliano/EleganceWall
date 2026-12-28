@@ -24,3 +24,5 @@ Norma: `plan-shorts/bombolin/REGLAS.md` §3, §5 y §6 (si algo de aquí la cont
 1. Mientras escribes: `python3 herramientas/revisar.py DIA --solo-guion` (gratis).
 2. Voces solo cuando el guion esté cerrado; después `taller.py tiempos` para confirmar la duración.
 3. Anota en `memoria/episodios.md`.
+
+**Primeros 3 minutos:** cumplir la sección «Primeros 3 minutos» de REGLAS.md (8 acciones por minuto, 4 lugares, un corte cada 3 a 4 s, nunca más de 5 s con todos parados hablando).

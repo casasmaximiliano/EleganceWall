@@ -150,6 +150,17 @@ Las reglas 2 a 6 salen del análisis del 23/12 (351 canales infantiles en españ
 | ¡La pelota es MÍA! ¿Bombolín aprenderá a compartir? | Bombolín NO quiere compartir su pelota ⚽ Capítulo completo |
 | ¡Bombolín NO tiene sueño! La rutina de dormir | Bombolín NO puede dormir 😴 Capítulo completo |
 
+## Primeros 3 minutos (decidido el 28/12, estudio en `analisis/primeros_3_minutos_28-12.md`)
+
+1. **Se tiene que entender y divertir sin sonido.** Prueba: mirar la hoja de control sin leer las frases y poder contar la historia.
+2. **8 acciones físicas grandes por minuto** (agarrar y usar algo, correr, caer, trepar, comer, asustarse, festejar). Hablar, parpadear y balancearse no cuentan.
+3. **Nunca más de 5 s seguidos con todos parados hablando**, y no más de 15 s en total. Lo que haya que explicar se explica haciéndolo.
+4. **Un corte cada 3 a 4 s** y ningún plano de más de 8 s.
+5. **4 lugares o más.**
+6. **Hasta 45 palabras habladas por minuto.**
+7. **Vueltas de 20 a 30 s:** problema a la vista, intento con un objeto, accidente gracioso, y otra vuelta con otro personaje o lugar.
+8. Cada acción grande lleva su efecto de sonido.
+
 ## 9. Recopilación semanal entrelazada
 
 1. **Tiene que sentirse como un solo capítulo largo**, no como capítulos pegados.
