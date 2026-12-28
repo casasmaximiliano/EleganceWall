@@ -1537,6 +1537,8 @@ class Painter:
         tag = (id(esc), self.mcur["vn"])
         for k, o in out.items():
             o["px"] = px0[k] + self._suave(("sep", k), o["px"] - px0[k], 0.15, tag)
+            if esc._elev_base(k, tt) < -0.05 or any((g.get("wk") or {}).get("cae") and g["t0"] <= tt < g["t1"] for g in esc.tracks[k]["segs"]):
+                o["px"] = px0[k]  # cae al arroyo o está adentro: justo donde salpica
         return out
 
     def _separar(self, out):
@@ -2153,6 +2155,11 @@ class Painter:
                     import cuerpos
                     self._huevo_corre = pl[c]["walk"] > 0.05
                     s2, xy = cuerpos.cuerpo(self, c, s2, xy, tt)
+                    s2, hundido = cuerpos.en_agua(self, c, s2, xy, tt)
+                    if hundido:
+                        self._put(frame, s2, xy, zc, eps=2.0)
+                        cuerpos.espuma(self, c, frame, tt)
+                        s2 = Image.new("RGBA", (2, 2))
                 self._put(frame, s2, xy, zc, paste=True)
             else:
                 frame.paste(s2, xy, s2)

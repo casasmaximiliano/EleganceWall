@@ -180,6 +180,44 @@ def cuerpo(P, who, im, xy, tt):
     return im, xy
 
 
+def _linea(P, who, tt):
+    """La línea del agua alrededor de quien está metido en el arroyo: (cu, cv, a, b) en píxeles, o None si no está hundido."""
+    esc, V, ox, W, H = P.mcur["esc"], P.mcur["V"], P.mcur["ox"], P.W, P.H
+    if esc._elev_base(who, tt) > -0.05:
+        return None
+    x, y = esc.track(who, tt)[:2]
+    R = 0.40 * V.alto.get(who, 1.5)
+    q = [V.project((x + R * math.cos(k), y + R * math.sin(k), V.piso + 0.02), W, H, ox)[:2] for k in np.linspace(0, math.tau, 24, endpoint=False)]
+    q = np.array(q, float)
+    return float(q[:, 0].mean()), float((q[:, 1].max() + q[:, 1].min()) / 2), float(np.ptp(q[:, 0]) / 2), float(np.ptp(q[:, 1]) / 2)
+
+
+def en_agua(P, who, im, xy, tt):
+    """Corta el cuerpo por la línea curva del agua (lo de abajo queda sumergido)."""
+    li = _linea(P, who, tt)
+    if li is None:
+        return im, False
+    cu, cv, a, b = li
+    n = np.asarray(im).copy()
+    u = np.arange(n.shape[1]) + int(xy[0]) - cu
+    corte = cv + b * np.sqrt(np.clip(1 - (u / a) ** 2, 0, 1)) - int(xy[1])
+    m = np.clip(corte[None] - np.arange(n.shape[0])[:, None], 0, 1)
+    n[..., 3] = (n[..., 3] * m).astype(np.uint8)
+    return Image.fromarray(n, "RGBA"), True
+
+
+def espuma(P, who, layer, tt):
+    """Espumita que rodea el cuerpo en la línea del agua."""
+    cu, cv, a, b = _linea(P, who, tt)
+    W, H = P.W, P.H
+    o = np.zeros((H, W, 4), np.uint8)
+    o[..., :3] = (232, 246, 255)
+    for k, (e, al, g) in enumerate(((1.02, 230, .055), (1.16, 120, .03), (1.34, 70, .02))):
+        e += 0.03 * math.sin(3.2 * tt + k)
+        cv2.ellipse(o, (int(cu), int(cv)), (int(a * e), int(b * e)), 0, 5 - 8 * k, 175 + 8 * k, (232, 246, 255, al), max(1, int(g * a)), cv2.LINE_AA)
+    layer.alpha_composite(Image.fromarray(o, "RGBA"))
+
+
 def salpicaduras(P, tt):
     """[(z, función(layer))]: gotas que vuelan con su peso, corona, espuma y ondas en el agua; o nieve que estalla."""
     out = []
@@ -190,10 +228,10 @@ def salpicaduras(P, tt):
         s = tt - _t(P, it)
         if not 0 <= s < 2.4:
             continue
-        x, y = it["at"]
+        x, y = P.mcur["esc"].track(it["who"], max(tt, _t(P, it) + 0.05))[:2] if it.get("who") else it["at"]
         de, F = it.get("de", "agua"), it.get("fuerza", 1.0)
         z0 = it.get("z", 0.02 if de == "agua" else 0.35)
-        rng = np.random.default_rng(int(abs(x * 97 + y * 31)) + 5)
+        rng = np.random.default_rng(5)
         n = 110
         an, vr, vz, r0 = rng.uniform(0, math.tau, n), rng.uniform(.5, 2.0, n) * F, rng.uniform(2.2, 5.4, n) * F ** .5, rng.uniform(.03, .10, n)
         partes = []

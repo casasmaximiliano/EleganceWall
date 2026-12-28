@@ -465,7 +465,7 @@ NUEVAS = [
         L("PIPO", "¡Rápido! ¡Llegó a la plaza!")]),
      [*BOS, *AB("puente", 0, 2, 3, 4), *AB("der", 1, 5, 6, 7), *_cast((Y, "puente"), ("TOTO", (1.0, 3.4)), ("ZUMBI", (1.4, 0.8)), ("LULA", (-0.4, 0.8)), ("PIPO", (0.4, -0.6))),
       dict(mode="puente", golpes=[(0, 0.22), (2, 0.12), (3, 0.40)]), A(Y, "saltar_alto", 0), SFX("boing", 0), A("ZUMBI", "senalar", 1, hacia="derecha"), WALK("TOTO", "puente_izq", 2), CARA("TOTO", "miedo", 2, 3), WALK(Y, "puente_der", 2), A(Y, "saltar_alto", 3), SFX("boing", 3), SFX("boing", 2),
-      WALK("TOTO", "agua", 4, cae=True, dur=0.95, sube=1.1), *SORP(4, "TOTO"), dict(mode="chapuzon", at=(7.35, 5.15), frm=4, dt=0.9, fuerza=1.25), dict(mode="cuerpo", who="TOTO", como="mojado", frm=4, dt=0.92, hasta=5, dt_fin=1.5), SFX("splash", 4, at=0.88),
+      WALK("TOTO", "agua", 4, cae=True, dur=0.95, sube=1.1), *SORP(4, "TOTO"), dict(mode="chapuzon", who="TOTO", frm=4, dt=0.9, fuerza=1.25), dict(mode="cuerpo", who="TOTO", como="mojado", frm=4, dt=0.92, hasta=5, dt_fin=1.5), SFX("splash", 4, at=0.88),
       WALK("TOTO", (3.4, 0.8), 5), dict(mode="rafaga", who="LULA", frm=5, lado=1), A("LULA", "saltitos", 5), dict(mode="cuerpo", who="TOTO", como="esponjoso", frm=5, dt=1.5), *RISA(6, "TOTO"), A("TOTO", "girar", 6), CORRE("PIPO", (4.6, -0.6), 7)]),
     # la trampa de la galleta
     (10, ("night", ["🍪"], f"PIPO TOTO ZUMBI {Y}", [
@@ -504,7 +504,7 @@ NUEVAS = [
         L(RS, "¡Con cuidado! ¡Es hora de dormir!"),
         L("PIPO", "¡Perdón, Rosaura! ¡Vamos en puntitas!")]),
      [*VAL, *AB("nido", 0, 1, 2, 3), *AB("general", 4, 5, 6), *CO_("general", 7), *_cast((RR, (6.2, 0.7)), ("TOTO", (8.8, 0.4)), ("PIPO", (4.8, 0.2)), (Y, "en_nido"), (RS, ROS), ("ZUMBI", (-2.0, 1.0))),
-      dict(OBJ("huevo_a", "egg28", en=(9.05, 3.25, 0.24), alto=0.85), solido=False), dict(OBJ("huevo_b", "egg28", en=(10.15, 3.25, 0.24), alto=0.85), solido=False), dict(mode="cuerpo", who=Y, como="huevo", frm=0, ojos=3, hasta=6, dt_fin=0.3), dict(mode="chapuzon", at=(-5.0, -0.4), frm=6, dt=0.3, de="cascara", fuerza=0.6),
+      dict(OBJ("huevo_a", "egg28", en=(9.05, 3.25, 0.24), alto=0.85), solido=False), dict(OBJ("huevo_b", "egg28", en=(10.15, 3.25, 0.24), alto=0.85), solido=False), dict(mode="cuerpo", who=Y, como="huevo", frm=0, ojos=3, hasta=6, dt_fin=0.3), dict(mode="chapuzon", who=Y, frm=6, dt=0.3, de="cascara", fuerza=0.6),
       A(RR, "saltitos", 0), A("TOTO", "agacharse", 1), *SORP(1, "TOTO"), A("PIPO", "brazos_arriba", 2), A(Y, "saltar_alto", 3), SFX("riing", 3), CORRE(Y, (2.0, -0.6), 4), A("TOTO", "saltar_alto", 4), CORRE("TOTO", (3.4, -0.2), 4), CORRE("PIPO", (0.2, 0.0), 4), CORRE(Y, (-5.0, -0.4), 5),
       A("ZUMBI", "girar", 5), CARA("PIPO", "verguenza", 7), WALK("PIPO", (-1.2, -0.3), 7)]),
     # la bola de nieve gigante

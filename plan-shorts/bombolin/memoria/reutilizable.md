@@ -160,3 +160,10 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 - **Nuevo (27/12, día 30):** invitado **Lolo**, el caracol (`3d/caracol30.py`, `G:Lolo`, seis lados; pose «Lolo escondido» dentro del caparazón); `lolo30` (Lolo para llevar en la cabeza: `ON("lolo30", "TOTO", 0, at=(0.0, 0.0), w=0.36)`), `globo30`, `pop30` y `monte30` (montañita de arena; con `solido=False` se puede pisar) en `3d/objetos32.py`. Canción `canciones/tobogan` («¡Subo, subo, un, dos, tres!»).
 - **Puesta en escena en la plaza (lugares que no tapan el tobogán en la vista `tobogan`):** (-0,9; 2,35), (-2,0; 3,4), Lula (-7,4; 2,8), Abu (-6,8; 2,1), Zumbi (-6,5; 3,8). Volando al lado de la torre, alto 1,4 a 1,5.
 - **Motor (27/12):** `dict(mode="luz", nivel="atardecer", frm=0, at="escena")` vale desde el primer cuadro y también en canciones; `A(x, "dormir", n, zetas=False)` solo cierra los ojos; en `3d/vistas.py`, `relleno=N` suma luz desde la cámara a las vistas a contraluz.
+
+## Efectos de cuerpo, agua y puente (28/12)
+- `dict(mode="puente", golpes=[(frase, fuerza)])`: el puente del bosque de noche rebota y lleva a los que están arriba. Lugares: `puente`, `puente_izq`, `puente_der`, `agua`.
+- `WALK(quien, "agua", frase, cae=True, dur=0.95, sube=1.1)`: sale volando y cae adentro del arroyo.
+- `dict(mode="cuerpo", who=, como="mojado"|"esponjoso"|"nevado"|"huevo", frm=, dt=, hasta=)` y `dict(mode="chapuzon", who= o at=, frm=, dt=, de="agua"|"nieve"|"cascara")` (`episodios/cuerpos.py`).
+- `empuja` con `crece=(alto inicial, alto final)`; objeto con `fuera=(frase, segundos)` desaparece; `en=(x, y, altura)` lo apoya en alto.
+- Fuegos: tipos `rosquilla` y `arcoiris` (cambia de color). Sonido `splash`.

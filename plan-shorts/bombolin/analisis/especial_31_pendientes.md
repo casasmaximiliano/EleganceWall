@@ -10,3 +10,7 @@
 | Todos los lados | | Búho, Pingüino, Copito y Rosaura solo tienen frente | Hacer sus lados si caminan o giran |
 
 Después de esto: mirar TODAS las escenas en la hoja con la misma pregunta («¿se ve lo que se dice?»). El revisor automático dio 0 y no lo detectó.
+
+## Estado (28/12, 19:00 UTC)
+Hechos y mirados: puente que rebota (`episodios/puente.py`, capas de `3d/capa_puente.py`; falta la capa de la vista «der»), caída al arroyo, salpicadura, mojado y esponjoso (`episodios/cuerpos.py`), huevos en el nido y huevo con patitas, bola que crece (`crece=(a, b)` en `empuja`), Toto nevado, rosquilla de frente, fuego que cambia de color y nombres a tiempo.
+En proceso: volver a dibujar el valle con la lava suave (`volcan`) y los hongos nuevos (`hongo_luz`). Falta mirar «esponjoso» y la hoja completa.
