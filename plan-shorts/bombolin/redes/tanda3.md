@@ -37,7 +37,7 @@ Estudio y fórmula: `analisis/estudio_shorts_26-12.md`. Un mismo video va a TikT
 |---|---|---|---|---|
 | 112 | mar 29/12 | ¡Algo anda mal!, cantado (`canciones/helado`) | ¡El helado de Toto se DERRITE! 🍦 ¡Rápido! | 21 s |
 | 113 | mié 30/12 | ¿Quién es? | ¿Quién RONCA tan fuerte? 😴 Encuéntralo | 24 s |
-| 114 | jue 31/12 | Cantado (`canciones/anonuevo`): es el short cantado de Año Nuevo | ¡10, 9, 8… Feliz AÑO NUEVO! 🎆 Canción para niños | 16 s |
+| 114 | jue 31/12 | Cantado (`canciones/anonuevo`), en bucle: del «10» de fuego vuelve al «10» del comienzo (`3d/short_anio.py` + `redes/short_anio_post.py`) | ¡10, 9, 8… Feliz AÑO NUEVO! 🎆 Canción para niños | 16 s |
 | 115 | vie 1/1 | El truco de Abu | El truco para lavarse los dientes SIN pelear 🪥 | 24 s |
 | 116 | sáb 2/1 | Baile-juego (`canciones/arriba`) | ¡Arriba, abajo, rápido y LENTO! 🕺 Juego para bailar | 21 s |
 | 117 | dom 3/1 | ¡Algo anda mal! | ¡La carta de Toto es LARGUÍSIMA! 📜 Reyes Magos | 21 s |

@@ -53,7 +53,7 @@
   - 106 zapato, sáb 2 10:00: 488030989 / 488031014 / 488031043 / 488031075
   - 116 arriba abajo, sáb 2 18:00: 488031123 / 488031164 / 488031195 / 488031237
   - 117 carta, dom 3 18:00: 488031287 / 488031330 / 488031366 / 488031397
-  - 114 Año Nuevo, jue 31 18:00: 488082394 / 488082571 / 488082630 / 488082683
+  - 114 Año Nuevo, jue 31 18:00: 488776995 / 489034731 / 489035039 / 489035175 (reemplazado el 27/12 por `redes/Bombolin_Corto_114b.mp4`: en bucle, fuegos artificiales nuevos; portada en 7,3 s)
   - 105 baño, vie 1 12:30: 488082821 / 488082880 / 488082933 / 488082982
   - 107 Lula escondida, dom 3 10:00: 488083109 / 488083175 / 488083221 / 488083273
 - **Si se reinicia la sesión mientras se programa:** mirar primero `getScheduledPosts` y reenviar solo lo que falta, en tandas de 3 o 4.
