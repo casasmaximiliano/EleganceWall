@@ -118,7 +118,6 @@ def library_segments(sid):
         out.append(dict(kind="scene", theme=th, props=props, chars=chars or ["PIPO"], guests=guests,
                         mood=R.lula_mood(x, vis), lines=lines, idx=-2, line_props=line_props))
     return out
-R.GUESTS["Reno"] = ("🦌", "GM")
 R.LABEL_EN["Reno"] = "Reindeer"
 FPS, SR = 24, R.SR
 F700 = os.path.join(ROOT, "branding", "fonts", "fredoka-latin-700-normal.woff")

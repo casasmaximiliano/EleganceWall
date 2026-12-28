@@ -334,15 +334,34 @@ TEMA = dict(
 )
 
 
+def guirnalda_noche():
+    """Lucecitas de fiesta de árbol a árbol, detrás de los juegos (28/12)."""
+    cols = [(255, 214, 90), (255, 110, 130), (110, 220, 255), (150, 240, 130), (210, 150, 255)]
+    n = 0
+    for (x0, x1, z0, z1, y) in [(-15.0, -7.0, 4.4, 4.8, 12.4), (-7.0, 2.6, 4.8, 4.8, 12.4), (2.6, 14.5, 4.8, 4.4, 12.4)]:
+        k = max(6, int((x1 - x0) / 0.72))
+        for i in range(k):
+            u = (i + 0.5) / k
+            z = z0 + (z1 - z0) * u - 4 * 0.75 * u * (1 - u)
+            c = cols[n % 5]
+            n += 1
+            sph((x0 + (x1 - x0) * u, y, z), (0.13, 0.13, 0.16), mat(f"guirn{c}", c, 0.3, emis=1.6), seg=20)
+            if i:
+                rod(ant, (x0 + (x1 - x0) * u, y, z + 0.16), 0.018, mat("cable", (60, 66, 96), 0.7), v=6)
+            ant = (x0 + (x1 - x0) * u, y, z + 0.16)
+
+
 def plaza_noche():
     """La plaza de noche con los faroles prendidos (especial de Año Nuevo)."""
     import piezas as Z
     plaza_build()
-    Z.anochecer()
+    guirnalda_noche()
+    Z.anochecer(("casav", "vent", "luz", "farl", "globol", "guir"))
+    Z.relleno(0.32, (0.62, 0.74, 1.0))
     for o in list(bpy.data.objects):
         if o.type == "MESH" and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("moon"):
             o.location, o.scale = (17, 60, 19), [v * 1.4 for v in o.scale]
-    for (x, y, z, e) in [(3.6, 9.4, 2.7, 170), (-9.8, -2.8, 2.7, 130), (10.4, -1.6, 2.7, 130), (-4.4, 2.4, 4.2, 130), (1.0, 2.6, 4.2, 120)]:
+    for (x, y, z, e) in [(3.6, 9.2, 2.7, 190), (-9.8, -2.8, 2.7, 160), (10.4, -1.6, 2.7, 160), (-4.4, 2.4, 4.4, 230), (1.0, 2.6, 4.4, 200), (7.0, 1.8, 4.2, 170), (-1.0, 9.6, 3.2, 150)]:
         L = bpy.data.lights.new("farol", "POINT")
         L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, (1.0, 0.72, 0.4), 0.4, False
         o = bpy.data.objects.new("farol", L)

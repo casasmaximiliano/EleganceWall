@@ -222,7 +222,7 @@ def anochecer(luces=("casav", "luz", "farl", "globol", "guir")):
                 for e in n.color_ramp.elements:
                     e.color = [e.color[k] * (0.42, 0.50, 0.78)[k] for k in range(3)] + [1]
         if prende:
-            c = (1.0, 0.72, 0.28, 1) if m.name.startswith("casav") else tuple(b.inputs["Base Color"].default_value)
+            c = (1.0, 0.72, 0.28, 1) if m.name.startswith(("casav", "vent")) else tuple(b.inputs["Base Color"].default_value)
             b.inputs["Base Color"].default_value = c
             b.inputs["Emission Color"].default_value = c
             b.inputs["Emission Strength"].default_value = max(1.3, b.inputs["Emission Strength"].default_value)
