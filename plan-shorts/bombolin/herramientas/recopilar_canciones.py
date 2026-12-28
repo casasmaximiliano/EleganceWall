@@ -24,8 +24,9 @@ def comp(c):
     if not os.path.exists(h):
         t = h[:-4] + "_t.mp4"
         sp.run(["nice", "ffmpeg", "-nostdin", "-v", "error", "-y", *ent, "-an", "-frames:v", str(n), "-c:v", "libx265", "-preset", "fast", "-crf", "23", "-g", "120", "-x265-params", "log-level=error:pools=2:open-gop=0", "-tag:v", "hvc1", "-pix_fmt", "yuv420p", t], check=True); os.rename(t, h)
+    # «-t»: sin él seguía leyendo el capítulo entero y llenó la memoria (13 GB, 28/12)
     st = f"{D}/ss_{c['id']}.txt"
-    sp.run(["ffmpeg", "-nostdin", "-v", "error", "-i", h, *ent, "-lavfi", f"[0:v]setpts=N/60/TB,scale=1280:-2[a];[1:v]trim=end_frame={n},setpts=N/60/TB,scale=1280:-2[b];[a][b]ssim=stats_file={st}:shortest=1", "-f", "null", "-"], check=True)
+    sp.run(["ffmpeg", "-nostdin", "-v", "error", "-i", h, "-t", f"{n / 60 + 0.1:.3f}", *ent, "-lavfi", f"[0:v]setpts=N/60/TB,scale=1280:-2[a];[1:v]trim=end_frame={n},setpts=N/60/TB,scale=1280:-2[b];[a][b]ssim=stats_file={st}:shortest=1", "-f", "null", "-"], check=True)
     v = [float(q) for q in re.findall(r"All:([\d.]+)", open(st).read())]; s = [np.mean(v[k:k + 60]) for k in range(0, len(v), 60)]
     print(c["id"], "SSIM %.3f peor %.3f (s %d)" % (np.mean(v), min(s), int(np.argmin(s))), "MB %.1f" % (os.path.getsize(h) / 1e6), nf(h), n, flush=True)
 def unir():
