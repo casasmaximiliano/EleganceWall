@@ -174,8 +174,8 @@ def bosque_build():
     Z.lomas(((158, 214, 186), (136, 204, 150), (116, 194, 124)))
     CA = [(0.0, -8), (0.3, 0), (1.6, 5.2), (4.6, 7.1), (7.1, 7.2), (10.5, 7.8), (16, 10)]
     S.strip_on(g, CA, lambda t: 2.0 - 0.6 * t, mat("caminob", (232, 200, 150), 0.95))
-    S.strip_on(g, ARROYO, lambda t: 2.5, mat("orillab", (226, 204, 160), 0.95))
-    S.strip_on(g, ARROYO, lambda t: 1.9, mat("aguar", (92, 194, 240), 0.05)).location.z += 0.02
+    S.strip_on(g, ARROYO, lambda t: 2.5, mat("orillab", (226, 204, 160), 0.95), lift=0.06)
+    S.strip_on(g, ARROYO, lambda t: 1.9, mat("aguar", (92, 194, 240), 0.05), lift=0.10)   # 28/12: con 0,02 de diferencia el agua salía rota
     r = random.Random(6)
     for i in range(len(ARROYO) - 1):
         a, b = ARROYO[i], ARROYO[i + 1]

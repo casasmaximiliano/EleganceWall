@@ -726,6 +726,33 @@ def board_box(W, H):
 
 
 # ------------------------------------------------------------------ armado del episodio (audio + línea de tiempo)
+def cielo_noche(im):
+    """Estrellas de distinto tamaño, color y brillo con halo, y una franja suave de vía láctea (28/12; antes, puntos iguales)."""
+    W, H = im.size
+    a = np.asarray(im.convert("RGB"), np.float32)
+    rng = np.random.default_rng(7)
+    lz, k = np.zeros((H, W, 3), np.float32), H / 1440
+    tonos = np.array([(255, 250, 225), (215, 230, 255), (255, 226, 196), (240, 220, 255)], np.float32)
+    for n, r0, r1, b0, b1 in ((520, 0.6, 1.0, 0.25, 0.7), (150, 1.2, 1.9, 0.5, 0.95), (26, 2.4, 3.4, 0.9, 1.0)):
+        for _ in range(n):
+            x, y = int(rng.integers(0, W)), int(H * 0.62 * rng.random() ** 1.25)
+            r, b, c = float(rng.uniform(r0, r1)) * k * 1.25, float(rng.uniform(b0, b1)), tonos[rng.integers(0, 4)]
+            m = int(r * 6) + 2
+            x0, x1, y0, y1 = max(0, x - m), min(W, x + m + 1), max(0, y - m), min(H, y + m + 1)
+            gy, gx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+            d2 = (gx - x) ** 2 + (gy - y) ** 2
+            lz[y0:y1, x0:x1] += (np.exp(-d2 / (2 * r * r)) * b + np.exp(-d2 / (2 * (2.6 * r) ** 2)) * b * 0.22)[..., None] * c
+    import cv2
+    n = np.zeros((H // 8, W // 8), np.float32)
+    for q, w in ((3, 1.0), (7, 0.6), (15, 0.35)):
+        n += cv2.resize(rng.random((q, q * 2)).astype(np.float32), (W // 8, H // 8), interpolation=cv2.INTER_CUBIC) * w
+    n = np.clip((n - n.min()) / (n.max() - n.min()) * 1.5 - 0.35, 0, 1)
+    gy, gx = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32)
+    d = (gy / (H // 8) - (0.42 - 0.34 * gx / (W // 8))) / 0.15
+    lz += cv2.resize(n * np.exp(-d * d), (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * np.array([58, 50, 92], np.float32)
+    return Image.fromarray(np.clip(a + lz, 0, 255).astype(np.uint8)).convert("RGBA")
+
+
 def parse_cast(cast):
     chars, guests, mood = [], [], "calm"
     for tok in cast.replace("Añito orejeras", "Añito_orejeras").split():
@@ -1457,12 +1484,7 @@ class Painter:
             c1, c2 = SKY.get(cielo, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
             if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza"):
-                rng = np.random.default_rng(7)
-                dd = ImageDraw.Draw(im)
-                for _ in range(int(W * H / 9000)):
-                    x, y = rng.integers(0, W), rng.integers(0, int(H * 0.5))
-                    r = rng.integers(2, 5)
-                    dd.ellipse([x, y, x + r, y + r], fill=(255, 250, 210, 255))
+                im = cielo_noche(im)
             im.alpha_composite(V.color(W, H, ox))
             im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
             if STYLE2:  # desenfoque más leve que el de siempre: los bordes de los muebles tapan a los personajes
@@ -4040,6 +4062,9 @@ class Painter:
         mcur = self.mcur if sg["kind"] == "scene" else None
         if mcur is not None and mcur["trans"] == "circulo" and not getattr(self, "corte_seco", False) and 0 <= mcur["since"] < 0.34 and mcur["since"] < st:
             tr_t = mcur["since"]  # cambio de vista dentro de la escena: el mismo círculo que entre escenas
+        # dentro de una canción, corte seco: el círculo amarillo tapaba justo la palabra que se canta (28/12)
+        if tr_t is not None and si > 0 and "sec" in sg and (mcur is not None and tr_t != st or ("sec" in self.segs[si - 1] and not (sg.get("clip") or {}).get("first"))):
+            tr_t = None
         if STYLE2 and tr_t is not None and sg["kind"] != "end":
             k = min(1.0, max(0.0, tr_t / 0.34))  # (un cuadro puede caer apenas antes del comienzo de la escena)
             r = max(1, int((0.05 + 0.95 * (1 - (1 - k) ** 3)) * math.hypot(W, H) / 2))

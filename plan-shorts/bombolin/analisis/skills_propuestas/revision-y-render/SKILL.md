@@ -1,0 +1,23 @@
+---
+name: revision-y-render
+description: Revisar un capítulo antes de renderizar, renderizarlo por tramos y controlar el video terminado. Usar para «renderizar», «revisar el capítulo», «hoja de control» o «retomar el render».
+---
+
+# Revisión y render
+
+Rutas relativas a `plan-shorts/bombolin/`. Primero: `. ./env_motor.sh`. Si el contenedor es nuevo: `reconstruir.sh`.
+
+## Antes
+1. `python3 herramientas/revisar.py DIA` → 0 avisos (ya incluye acciones, objetos y choques: no correrlos aparte).
+2. `python3 episodios/taller.py tiempos DIA VOCES CACHE` (genera voces que falten: gasta ElevenLabs).
+3. Con voces ya hechas: `HTTPS_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 BOMBOLIN_SOLO_CACHE=1`.
+4. `taller.py hoja DIA VOCES CACHE hoja.jpg` y mirarla una vez. Para un arreglo, `cuadros` con esos segundos (BOMBOLIN_FRASES para solo unas frases).
+
+## Render
+- `BOMBOLIN_RES=1440 python3 episodios/taller.py partes DIA VOCES CACHE SALIDA_DIR 8` con `run_in_background` (tope 2 h: se retoma y saltea tramos hechos). Si cambió el guion, carpeta nueva.
+- Mientras renderiza: nada pesado (ni hoja, ni cuadros, ni Blender) y **no sondear**: esperar el aviso de fin.
+
+## Después
+1. `python3 herramientas/verificar_video.py VIDEO --hoja marcas.jpg`; mirar solo esa hoja.
+2. Más de ~440 MB: `episodios/comprimir.py ORIGINAL SALIDA --max-mb 440` (SSIM ≥ 0,96).
+3. Anotar lo aprendido en `memoria/motor-y-herramientas.md` (dos líneas).

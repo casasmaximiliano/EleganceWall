@@ -125,7 +125,12 @@ class Cielo:
         hor = float((vh - y0) * sx / H)
         for f, o in act:
             u, v, z = V.project((f["x"], Y0, f["z"]), W, H, ox)
-            o.x, o.y, o.r = float((u - x0) * sx / W), float((v - y0) * sx / H), float(f["r"] * V.ppu(z, W, H) * sx / H)
+            rr = f["r"] * V.ppu(z, W, H)                      # que entre entero en el cielo de la vista (28/12: salían cortados arriba)
+            alto = rr * (0.42 if o.tipo in ("letras", "junta") else 1.0)
+            if alto > 0.42 * vh:
+                rr, alto = rr * 0.42 * vh / alto, 0.42 * vh
+            v = max(v, 0.03 * H + alto)
+            o.x, o.y, o.r = float((u - x0) * sx / W), float((v - y0) * sx / H), float(rr * sx / H)
             u, _, _ = V.project((max(-2.0, min(2.0, f["x"] * 0.25)), BALSA[1], BALSA[2]), W, H, ox)
             o.x0, o.suelo = float((u - x0) * sx / W), by
         w, h = int(W * ESC), int(H * ESC)
@@ -144,7 +149,7 @@ class Cielo:
             ola = (1.2 + 0.05 * d) * np.sin(yy * (90 / max(20.0, h / 2)) * 4 + tt * 3.1 + np.sin(xx * 0.03 + tt) * 1.3) * (h / 324)
             ch = cv2.GaussianBlur(cv2.resize(capa, (w // 2, h // 2), interpolation=cv2.INTER_AREA), (0, 0), 1.2 + h / 220, sigmaY=4 + h / 60)
             rf = cv2.remap(ch, xx + ola, hy - d * 1.7, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-            suma += cv2.resize(rf, (w, h)) * (ag * 0.62)[..., None]
+            suma += cv2.resize(rf, (w, h)) * (ag * 0.45)[..., None]
         k, col = F.destello([o for _, o in act], tt)
         self.luz = (k, col)
         a = np.asarray(fr.convert("RGB"), np.float32)

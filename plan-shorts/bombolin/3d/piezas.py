@@ -227,6 +227,8 @@ def anochecer(luces=("casav", "luz", "farl", "globol", "guir")):
             b.inputs["Emission Color"].default_value = c
             b.inputs["Emission Strength"].default_value = max(1.3, b.inputs["Emission Strength"].default_value)
             continue
+        if m.name.startswith(("cloud", "mar")):   # nubes y mar traían luz propia de día (28/12)
+            b.inputs["Emission Strength"].default_value *= 0.22 if m.name.startswith("cloud") else 0.45
         for q in socks + [b.inputs["Emission Color"]]:
             q.default_value = [q.default_value[k] * (0.42, 0.50, 0.78)[k] + (0.004, 0.007, 0.02)[k] for k in range(3)] + [1]
     for o in list(bpy.data.objects):

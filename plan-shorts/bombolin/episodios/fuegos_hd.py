@@ -189,8 +189,14 @@ class Fuego:
         return x[None], y[None], np.concatenate([b, np.full(cab, .9)])[None], np.concatenate([c, np.repeat(self.c[None] * .5 + .5, cab, 0)])[None]
 
 
+def _gr(W, H):
+    """grosor de las chispas: en horizontal (TV) el fuego ocupa menos cuadro y necesita puntos más gordos"""
+    return 1.8 if W > H else 1.0
+
+
 def _sumar(capa, x, y, b, c):
     H, W = capa.shape[:2]
+    b = b * (H * _gr(W, H) / 1920) ** 2 * (1.9 if W > H else 1)      # el mismo brillo por superficie en cualquier tamaño (calibrado a 1920 de alto)
     x, y, b, c = x.ravel(), y.ravel(), b.ravel(), c.reshape(-1, 3)
     m = (b > .004) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2)
     x, y, b, c = x[m], y[m], b[m], c[m]
@@ -228,18 +234,22 @@ def luz(fuegos, t, W, H, T=None):
         if tau < 0:
             _sumar(capa, *f.cohete(tau, W, H, t))
             continue
-        _sumar(capa, *f.trazos(tau, W, H, t))
+        x_, y_, b_, c_ = f.trazos(tau, W, H, t)
+        if W > H and f.tipo in ("letras", "junta"):          # al nacer, las chispas están todas juntas: se prenden de a poco para que se lea
+            b_ = b_ * (0.12 + 0.88 * min(1.0, tau / 0.45) ** 1.5)
+        _sumar(capa, x_, y_, b_, c_)
         if f.tipo in ("letras", "junta"):
             continue
         R = f.r * H
         d2 = ((gx - f.x * W) ** 2 + (gy - f.y * H) ** 2) / (R * R)
-        q8 += (np.exp(-d2 * 60) * 3.4 * math.exp(-tau * 14) + np.exp(-d2 * 1.6) * .34 * math.exp(-tau * 3.4) * min(1, tau / .04))[..., None] * (f.c * .8 + .2) * f.fuerza   # fogonazo
+        q8 += (np.exp(-d2 * 60) * (1.5 if W > H else 3.4) * math.exp(-tau * 14) + np.exp(-d2 * 1.6) * .34 * math.exp(-tau * 3.4) * min(1, tau / .04))[..., None] * (f.c * .8 + .2) * f.fuerza   # fogonazo
         if tau > .1:                                     # humo alumbrado, que se agranda y se va
             z = 256 / (R * (1.5 + .35 * tau))
             h = cv2.remap(_ruido(), (gx - f.x * W) * z + 128 + 9 * tau, (gy - f.y * H - 26 * tau * esc) * z + 128, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
             q8 += (h * np.exp(-d2 * 2.4) * .115 * min(1, (tau - .1) / .3) * math.exp(-tau * 1.15))[..., None] * (f.c * .55 + .22) * f.fuerza
     if not alg:
         return capa
+    esc *= _gr(W, H)
     nuc = cv2.GaussianBlur(capa, (0, 0), 1.15 * esc) * 7.0
     out = nuc + cv2.GaussianBlur(capa, (0, 0), 3.0 * esc) * 6.0
     c2 = cv2.resize(capa, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
@@ -252,6 +262,9 @@ def luz(fuegos, t, W, H, T=None):
 def mezclar(base, L):
     """base 0..255 + luz: la luz se comprime como en una película (centro blanco, borde de color)."""
     lum = L.max(2, keepdims=True)
+    if L.shape[1] > L.shape[0]:                          # TV: varios fuegos juntos no se queman en una mancha blanca
+        L = L * np.where(lum > 1.2, (1.2 + 0.75 * np.log1p(np.maximum(lum - 1.2, 0))) / np.maximum(lum, 1e-3), 1)
+        lum = L.max(2, keepdims=True)
     L = L + np.maximum(lum - 1.1, 0) * .30               # lo muy brillante se va al blanco
     k = 1 - np.exp(-np.maximum(L, 0) * 1.15)
     return base + (255 - base) * k
