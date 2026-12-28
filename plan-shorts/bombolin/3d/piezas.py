@@ -239,6 +239,23 @@ def anochecer(luces=("casav", "luz", "farl", "globol", "guir")):
     sph((-12, 40, 14), (2.0,) * 3, mat("moon", (255, 245, 200), 0.5, emis=2.5))
 
 
+def luna(loc, k):
+    """Mueve y agranda la luna que puso `anochecer`."""
+    for o in list(bpy.data.objects):
+        if o.type == "MESH" and o.material_slots and o.material_slots[0].material and o.material_slots[0].material.name.startswith("moon"):
+            o.location, o.scale = loc, [v * k for v in o.scale]
+
+
+def faroles(puntos, col=(1.0, 0.72, 0.4), r=0.4):
+    """Luces cálidas sin sombra: puntos = [(x, y, z, fuerza)]."""
+    for (x, y, z, e) in puntos:
+        L = bpy.data.lights.new("farol", "POINT")
+        L.energy, L.color, L.shadow_soft_size, L.use_shadow = e, col, r, False
+        o = bpy.data.objects.new("farol", L)
+        bpy.context.scene.collection.objects.link(o)
+        o.location = (x, y, z)
+
+
 def relleno(e=0.8, col=(0.86, 0.94, 1.0), rot=(1.15, 0, -0.5)):
     """Luz suave de frente y sin sombra: las caras a contraluz no quedan negras."""
     L = bpy.data.lights.new("relleno", "SUN")

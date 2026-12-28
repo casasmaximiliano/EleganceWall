@@ -1107,12 +1107,14 @@ TEMAS["cocina"] = _cocina.TEMA_DIA  # 26/12: la misma cocina sin Navidad, con ja
 import valle as _valle  # noqa: E402
 TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
 import plaza as _plaza  # noqa: E402
+TEMAS["valle_noche"] = _valle.TEMA_NOCHE  # 28/12: antes era una copia teñida del día
 TEMAS["plaza"] = _plaza.TEMA  # 26/12: la plaza de juegos (episodios/juegos.py)
 import banio as _banio, bosque as _bosque, casa_abu as _casa_abu, jardin as _jardin, playa as _playa  # noqa: E401,E402
 TEMAS["bosque"], TEMAS["casaabu"], TEMAS["playa"] = _bosque.TEMA, _casa_abu.TEMA, _playa.TEMA  # 26/12
 TEMAS["bath"], TEMAS["meadow"] = _banio.TEMA, _jardin.TEMA  # 26/12: baño y jardín nuevos
 # la noche es el mismo prado, más oscuro y con luna
-TEMAS["night"] = dict(TEMAS["meadow"], build=lambda: (TEMAS["meadow"]["build"](), _banio.Z.anochecer()), sun="night")  # el jardín nuevo, de noche
+TEMAS["night"] = dict(TEMAS["meadow"], build=_banio.Z.armando(_jardin.jardin_noche), sun="night",
+                      obstaculos=TEMAS["meadow"]["obstaculos"] + _jardin.OBST_NOCHE)  # el jardín nuevo, de noche
 TEMAS["noche_playa"], TEMAS["noche_plaza"] = _playa.TEMA_NOCHE, _plaza.TEMA_NOCHE  # especial de Año Nuevo (31/12)
 TEMAS["noche_bosque"] = _bosque.TEMA_NOCHE  # el bosque de noche, con luna y faroles (día 29)
 # el cuarto de noche: misma geometría, cámaras y lugares que room (más la mesa de luz y «en_cama», sobre el colchón).

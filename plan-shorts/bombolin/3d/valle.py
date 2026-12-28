@@ -340,3 +340,25 @@ TEMA = dict(
              "cabeza": (1.5, 2.6), "rosaura": ROSA, "arbusto": (-5.4, 1.6), "detras_arbusto": (-5.6, 4.75), "nido": (7.9, 2.0),
              "huellas": (-1.2, 6.4), "volcan": (-1.6, 7.4), "palmera": (-7.6, 6.9)},
 )
+
+
+HONGOS_LUZ = [(-3.5, 3.4, 0.62), (-3.1, 3.8, 0.4), (2.2, 9.6, 0.6), (2.6, 9.9, 0.4), (-7.0, 5.4, 0.7), (-3.6, 9.6, 0.6), (11.0, 1.1, 0.6)]
+
+
+def valle_noche():
+    """El valle de noche (28/12): luna, lava que alumbra el volcán y hongos de luz junto al camino."""
+    import piezas as Z
+    valle_build()
+    for i, (x, y, h) in enumerate(HONGOS_LUZ):
+        cyl((x, y, h / 2), 0.07, h, mat("tallo", (236, 226, 206), 0.7))
+        sph((x, y, h), (0.3 * h / 0.5, 0.3 * h / 0.5, 0.2 * h / 0.5), mat(("luzh1", "luzh2")[i % 2], ((120, 236, 255), (255, 170, 236))[i % 2], 0.4, emis=1.3))
+    Z.anochecer(luces=("lava", "luzh"))
+    Z.luna((15, 60, 19), 1.4)
+    Z.faroles([(-6.5, 36, 13.0, 9000), (-6.5, 34, 6.0, 5000)], (1.0, 0.45, 0.18), 1.5)
+    Z.faroles([(-3.3, 2.9, 1.3, 55), (2.2, 9.0, 1.5, 60), (-7.0, 4.8, 1.6, 60), (10.9, 0.5, 1.5, 55)], (0.55, 0.85, 1.0))
+    Z.faroles([(-0.5, 7.5, 4.5, 130), (7.6, 1.0, 3.6, 110), (3.0, 2.5, 4.5, 100)], (1.0, 0.78, 0.5))
+    Z.relleno(0.32, (0.62, 0.74, 1.0))
+
+
+TEMA_NOCHE = dict(TEMA, build=valle_noche, sun="night",
+                  obstaculos=TEMA["obstaculos"] + [dict(c=[x, y], r=0.3, nombre="hongo de luz", alto=0.6) for (x, y, _) in HONGOS_LUZ])

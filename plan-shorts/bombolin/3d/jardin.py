@@ -203,3 +203,22 @@ TEMA = dict(
              "detras_hongos": (-3.7, 2.6), "detras_piedras": (3.9, 3.8), "junto_arbol": (-6.8, 8.2), "izquierda": (-4.5, 0.5), "derecha": (4.5, 0.5),
              "huerta": (9.0, 2.4), "puerta_casa": (0.6, 20.6)},
 )
+
+
+def jardin_noche():
+    """El jardín de noche (28/12): luna grande, faroles junto al camino y luz cálida que sale de la casa."""
+    import piezas as Z
+    jardin_build()
+    for (x, y) in FAROLES:
+        cyl((x, y, 0.95), 0.05, 1.9, mat("poste", (96, 74, 62), 0.6))
+        sph((x, y, 0.06), (0.17, 0.17, 0.09), mat("poste", (96, 74, 62), 0.6))
+        sph((x, y, 2.05), (0.21, 0.21, 0.24), mat("farl", (255, 214, 130), 0.3, emis=2.0))
+        cone((x, y, 2.33), 0.27, 0.03, 0.18, mat("poste", (96, 74, 62), 0.6))
+    Z.anochecer()
+    Z.luna((13, 60, 21), 1.4)
+    Z.faroles([(x, y - 0.35, 1.95, 110) for (x, y) in FAROLES] + [(0.6, 19.5, 3.6, 260), (-6.8, 3.2, 3.8, 120), (8.6, 1.5, 3.8, 120), (0.3, 0.5, 5.5, 130)])
+    Z.relleno(0.32, (0.62, 0.74, 1.0))
+
+
+FAROLES = [(-2.0, 7.4), (3.6, 9.0), (-1.4, 18.0), (2.7, 18.0)]
+OBST_NOCHE = [dict(c=[x, y], r=0.25, nombre="farol") for (x, y) in FAROLES]
