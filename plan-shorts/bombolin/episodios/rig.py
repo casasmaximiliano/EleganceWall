@@ -403,7 +403,7 @@ class Rig:
             return base, None, 0
         sp = self.img("body_sinpies.png")
         if "head" not in self.cfg.get("order", []):  # Toto es todo cara: de la boca para arriba, la cara de siempre
-            y0, y1 = int(0.60 * self.N), int(0.66 * self.N)
+            y0, y1 = int(0.735 * self.N), int(0.765 * self.N)  # debajo de la boca más abierta (0,73) y arriba de los pies (0,77)
             def mk():
                 import numpy as np
                 r = np.clip((np.arange(self.N) - y0) / (y1 - y0), 0, 1)[:, None, None]
