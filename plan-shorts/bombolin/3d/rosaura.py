@@ -446,6 +446,12 @@ def camina(carpeta, fases, n=48, res=900):
         e = girar([q for q in sc.objects if q.type == "MESH"], -52)
         e.scale = (0.62,) * 3                 # la misma escala que le da _luces
         bpy.context.view_layer.update()       # más de costado que quieta: se ven los pasos
+        cam = sc.camera.data                  # lienzo 20 % más grande a la MISMA escala: la cola no se corta al balancearse (29/12)
+        if cam.type == "ORTHO":
+            cam.ortho_scale *= 1.2
+        else:
+            cam.lens /= 1.2
+        sc.render.resolution_x = sc.render.resolution_y = round(res * 1.2)
         M.render(sc, p)
         print("OK", k, flush=True)
 

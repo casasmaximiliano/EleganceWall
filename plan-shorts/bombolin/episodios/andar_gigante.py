@@ -19,6 +19,10 @@ def _cuadros(carpeta):
     ims, cajas = [], []
     for p in ps:
         im = Image.open(p).convert("RGBA")
+        if im.width == 900:  # cuadro viejo: se centra en el lienzo nuevo (misma escala)
+            l_ = Image.new("RGBA", (1080, 1080))
+            l_.paste(im, (90, 90))
+            im = l_
         a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)
         im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
         im.putalpha(a)
@@ -26,6 +30,8 @@ def _cuadros(carpeta):
         cajas.append(a.point(lambda v: 255 if v > 40 else 0).getbbox())
     alto = sorted(b[3] - b[1] for b in cajas)[N // 2]
     x0, y0, x1, y1 = min(b[0] for b in cajas), min(b[1] for b in cajas), max(b[2] for b in cajas), max(b[3] for b in cajas)
+    m = max(559 - x0, x1 - 559)  # centro de siempre: la cola entera no corre el cuerpo ni la soga del carrito
+    x0, x1 = 559 - m, 559 + m
     return [E.outline(im.crop((x0, y0, x1, y1))) for im in ims], alto
 
 
