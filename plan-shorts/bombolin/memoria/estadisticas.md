@@ -7,7 +7,8 @@
 
 | Video | Fecha de la toma | Vistas | Clics | Promedio |
 |---|---|---|---|---|
-| **Recopilación «¡Se apagó el FAROL!» 38 min (27/12)** | 28/12 12:24 (19 h 18 min) | **1 153** | 3,2 % | 3:07 de 38:21 |
+| **Recopilación «¡Se apagó el FAROL!» 38 min (27/12)** | 29/12 08:56 (39 h) | **1 164** | 3,2 % | 3:12 de 38:21 |
+| **Día 29 «Zumbi oyó un RUIDO en la oscuridad» (28/12)** | 29/12 08:55 (15 h) | **73** | 5,0 % | 1:37 |
 | **Día 28 «¡SHHH! No despiertes al T-REX» (26/12)** | 28/12 12:25 (43 h) | **1 650** | 3,7 % | 2:01 de 13:42 |
 | Canciones de Navidad (24/12) | 25/12 | 1 488 | 3,7 % | 1:53 |
 | Día 26 Papá Noel enfermo | 25/12 | 886 | 4,0 % | 1:26 |
@@ -163,3 +164,8 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 - **Shorts:** 49 % de búsqueda, 31 % del feed. Los que se ven enteros: «¿De quién es esta sombra? ¡Adivina el dinosaurio!» 108 %, lluvia 104 %, «¿Qué quiere decir dinosaurio?» 97 %, dinosaurio de Argentina 87 % (13 a 113 vistas).
 - **Público:** 25 a 34 años 47 %, 35 a 44 24 %; mujeres 63 %. Son las cuentas de los padres.
 - **Meta:** 68 de 1 000 suscriptores, unas 1 800 h de 4 000 (8 000 desde el 1/2/2027). A este ritmo sobran horas y faltan suscriptores.
+
+## 29/12, 08:55 (dos grabaciones de YouTube Studio)
+- **Zumbi oyó un RUIDO (lunes 28/12), 15 h:** 73 vistas (237 menos de lo habitual), 71 interesadas, **1 152 impresiones** (casi todas en las primeras 8 h; después se frenan), **5,0 % de clics**, 2,1 h, promedio 1:37 (igual a lo habitual), 0 suscriptores, me gusta 100 %. Curva de retención todavía no disponible. Origen: sugeridos 90,4 %, exploración 8,2 %, búsqueda 1,4 % («zombies para niños»). Desde: Bumpy encuentra 10 cajas, Un elefante se columpiaba, PAW Patrol, Los tres cerditos, Bebé mono BonBon. Horas: TV 42 %, celular 37,4 %, tablet 19,3 %. Suscritos 10,4 % de las horas.
+- **¡Se apagó el FAROL! (domingo 27/12), 39 h:** 1 164 vistas (204 más de lo habitual; 4.º de 10), 945 usuarios únicos, **27 900 impresiones**, 3,2 % de clics, **71,4 h** (41,4 más de lo habitual), promedio 3:12 (8,4 %; 1:17 más de lo habitual), +2 suscriptores, me gusta 100 %. **66 % sigue a los 0:30** (sobre lo habitual). Leído del gráfico, aproximado: 33 % cerca del minuto 1:30 y 15 % cerca del 4. TV 73,2 %, celular 21,2 %. México 25,3 %, Perú 9,9 %, EE. UU. 9,8 %. 25 a 34 años 70,2 %. Sugeridos 96,8 %. Las impresiones se cortaron cerca de las 9 h: de 28/12 a 29/12 sumó solo 11 vistas.
+- **Lectura:** al Zumbi no le faltaron clics, le faltaron impresiones: 24 veces menos que el farol. Con pocas impresiones, el 5 % es una muestra chica (unos 58 clics). No cambiar la miniatura por esto. El comienzo del farol (Toto rueda, ¡PUUUM! y se apaga el farol, sin canción antes) es el que mejor retuvo a los 0:30.
