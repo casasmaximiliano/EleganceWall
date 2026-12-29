@@ -13,17 +13,20 @@ NARRADOR = 'Charon'
 VOCES = {'RUTH': 'Gacrux', 'DANI': 'Leda', 'LA INSPECTORA': 'Kore', 'WALT': 'Algenib', 'EL HOMBRE DE LA OFERTA': 'Sadaltager',
          'ROSA': 'Leda', 'LA INSPECTORA DE BOMBEROS': 'Kore', 'GRANT': 'Sadaltager',
          'FRANK': 'Algenib', 'DENISE': 'Aoede', 'LA OFICIAL DEL BANCO': 'Kore', 'MARCUS': 'Sadaltager',
-         'HAL': 'Umbriel', 'TESS': 'Zephyr', 'DR. BRANDT': 'Erinome', 'KYLE': 'Puck', 'DIANE': 'Vindemiatrix'}
+         'HAL': 'Umbriel', 'TESS': 'Zephyr', 'DR. BRANDT': 'Erinome', 'KYLE': 'Puck', 'DIANE': 'Vindemiatrix',
+         'RUSS': 'Orus', 'COREY': 'Fenrir', 'DOT': 'Sulafat', 'JUNE': 'Laomedeia', 'RAY': 'Iapetus'}
 NOMBRE = {'RUTH': 'Ruth', 'DANI': 'Dani', 'LA INSPECTORA': 'Inspector', 'WALT': 'Walt', 'EL HOMBRE DE LA OFERTA': 'Buyer',
           'ROSA': 'Rosa', 'LA INSPECTORA DE BOMBEROS': 'Inspector', 'GRANT': 'Grant',
           'FRANK': 'Frank', 'DENISE': 'Denise', 'LA OFICIAL DEL BANCO': 'Officer', 'MARCUS': 'Marcus',
-          'HAL': 'Hal', 'TESS': 'Tess', 'DR. BRANDT': 'Brandt', 'KYLE': 'Kyle', 'DIANE': 'Diane'}
+          'HAL': 'Hal', 'TESS': 'Tess', 'DR. BRANDT': 'Brandt', 'KYLE': 'Kyle', 'DIANE': 'Diane',
+          'RUSS': 'Russ', 'COREY': 'Corey', 'DOT': 'Dot', 'JUNE': 'June', 'RAY': 'Ray'}
 # tandas del narrador: índices de secciones
 TANDAS_NARR = [[0, 1, 2], [3, 4], [5, 6], [7], [8, 9, 10]]
 PARES = {'ep01': [['RUTH', 'DANI'], ['LA INSPECTORA', 'WALT'], ['EL HOMBRE DE LA OFERTA']],
          'ep02': [['ROSA', 'LA INSPECTORA DE BOMBEROS'], ['GRANT']],
          'ep03': [['FRANK', 'DENISE'], ['LA OFICIAL DEL BANCO', 'MARCUS']],
-         'ep04': [['HAL', 'TESS'], ['DR. BRANDT', 'KYLE'], ['DIANE']]}[EP]
+         'ep04': [['HAL', 'TESS'], ['DR. BRANDT', 'KYLE'], ['DIANE']],
+         'ep05': [['RUSS', 'RAY'], ['DOT', 'JUNE'], ['COREY']]}[EP]
 MODELOS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']
 
 secs = json.load(open(f'{D}/bloques.json'))
@@ -54,7 +57,7 @@ def guardar(raw, out):
 
 tandas = []
 for idx in TANDAS_NARR:
-    lin = [{'sec': i, 'n': j, **l} for i in idx for j, l in enumerate(secs[i]['lineas']) if l['quien'] == 'NARRADOR']
+    lin = [{'sec': i, 'n': j, **l} for i in idx if i < len(secs) for j, l in enumerate(secs[i]['lineas']) if l['quien'] == 'NARRADOR']
     tandas.append({'tipo': 'narrador', 'lineas': lin})
 for par in PARES:
     lin = [{'sec': i, 'n': j, **l} for i, s in enumerate(secs) for j, l in enumerate(s['lineas']) if l['quien'] in par]

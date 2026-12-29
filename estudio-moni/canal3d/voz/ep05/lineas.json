@@ -1,0 +1,1047 @@
+[
+ {
+  "sec": 0,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "At six oh two on a Monday, your boss hands your keys to his son.",
+  "wav": "lineas/s00_l00.wav",
+  "dur": 3.904,
+  "oido": "At six o'two on a Monday, your boss hands your keys to his son.",
+  "sim": 0.98
+ },
+ {
+  "sec": 0,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Then he asks you to train him.",
+  "wav": "lineas/s00_l01.wav",
+  "dur": 1.227,
+  "oido": "Then he asks you to train him.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "For fifteen dollars an hour. Yesterday you made seventeen.",
+  "wav": "lineas/s00_l02.wav",
+  "dur": 3.241,
+  "oido": "for fifteen dollars an hour. Yesterday you made seventeen",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Across the street, there's an empty store.",
+  "wav": "lineas/s00_l03.wav",
+  "dur": 1.51,
+  "oido": "Across the street, there's an empty store.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "So you put eighty thousand dollars into a coffee shop, twenty steps from his.",
+  "wav": "lineas/s00_l04.wav",
+  "dur": 3.83,
+  "oido": "So you put eighty thousand dollars into a coffee shop twenty steps from his",
+  "sim": 1.0,
+  "revisada": true
+ },
+ {
+  "sec": 0,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Three hidden costs are waiting in there. The first one is a sink.",
+  "wav": "lineas/s00_l05.wav",
+  "dur": 3.284,
+  "oido": "three hidden costs are waiting in there The first one is a sink.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "One year in, your old boss walks through your door holding those keys.",
+  "wav": "lineas/s00_l06.wav",
+  "dur": 3.343,
+  "oido": "One year in, your old boss walks through your door holding those keys.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "For six years, you were Russ's coffee shop. You opened it. You ordered the beans. You knew who took oat milk and who was pretending to.",
+  "wav": "lineas/s01_l00.wav",
+  "dur": 6.552,
+  "oido": "For six years you were Rus's coffee shop. You open the You ordered the beans. You knew who took oat milk and who was pretending to.",
+  "sim": 0.98
+ },
+ {
+  "sec": 1,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "In this story, you sold a hundred and ninety orders on a normal day.",
+  "wav": "lineas/s01_l01.wav",
+  "dur": 2.6,
+  "oido": "In this story you sold one hundred ninety orders on a normal day.",
+  "sim": 0.94
+ },
+ {
+  "sec": 1,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Dot, a retired mail carrier, has not had to say her order since her second week.",
+  "wav": "lineas/s01_l02.wav",
+  "dur": 3.342,
+  "oido": "dot, a retired mail carrier, has not had to say her order since her second week.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Russ isn't a villain. He's sixty-one. His cardiologist gave him a speech. And Corey is twenty-nine, out of work, with a six-week-old baby.",
+  "wav": "lineas/s01_l03.wav",
+  "dur": 7.57,
+  "oido": "Ros isn't a villain. sixty-one, his cardiologist gave him a speech and Corey is twenty nine out of work with a six week old baby.",
+  "sim": 0.97
+ },
+ {
+  "sec": 1,
+  "n": 4,
+  "quien": "RUSS",
+  "texto": "He's my son. He's got a baby and no health insurance. I can't pay two managers. What would you do?",
+  "wav": "lineas/s01_l04.wav",
+  "dur": 6.969,
+  "oido": "He's my son. He's got a baby and no health insurance. I can't pay two managers. What would you do?",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "And that's the worst part. You don't have a good answer to that.",
+  "wav": "lineas/s01_l05.wav",
+  "dur": 1.92,
+  "oido": "and that's the worst part. You don't have a good answer to that.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "As manager, you made thirty-nine thousand seven hundred eighty dollars a year. Now he wants you to take two dollars less an hour and teach the new manager how to do your job.",
+  "wav": "lineas/s01_l06.wav",
+  "dur": 7.683,
+  "oido": "As manager, you made $39,780 a year. Now he wants you to take two dollars less an hour and teach the new manager how to do your job.",
+  "sim": 0.82
+ },
+ {
+  "sec": 1,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You fold your apron. You're very polite about it. You'll be furious on the sidewalk.",
+  "wav": "lineas/s01_l07.wav",
+  "dur": 4.187,
+  "oido": "You fold your apron You're very polite about it. You'll be furious on the sidewalk.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Of the hundred biggest cities in America, Pittsburgh has the most coffee shops per person. That's an actual ranking from twenty twenty-six.",
+  "wav": "lineas/s01_l08.wav",
+  "dur": 5.91,
+  "oido": "Of the one hundred biggest cities in America, Pittsburgh has the most coffee shops per person. That's an actual ranking from twenty twenty-six.",
+  "sim": 0.99
+ },
+ {
+  "sec": 1,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "You're about to add one.",
+  "wav": "lineas/s01_l09.wav",
+  "dur": 0.771,
+  "oido": "You're about to add one.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "I'll number the hidden costs as they hit. Every number is real or marked as part of the story, and the sources are below.",
+  "wav": "lineas/s01_l10.wav",
+  "dur": 5.209,
+  "oido": "or number the hidden costs as they hit. Every number is real or marked as part of the story and the sources are below.",
+  "sim": 0.98
+ },
+ {
+  "sec": 2,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "First, the money.",
+  "wav": "lineas/s02_l00.wav",
+  "dur": 0.755,
+  "oido": "First the money.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "You have thirty thousand dollars. That's six years of tips and one roommate who never leaves. A government-backed microloan adds fifty thousand, the most that program lends.",
+  "wav": "lineas/s02_l01.wav",
+  "dur": 8.038,
+  "oido": "You have thirty thousand dollars that six years of tips and one roommate who never leaves. A government-backed micro loan adds fifty thousand. the most that program lends",
+  "sim": 0.99
+ },
+ {
+  "sec": 2,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "In this story, at eleven percent over six years. Nine hundred fifty-two dollars a month, starting whether you sell coffee or not.",
+  "wav": "lineas/s02_l02.wav",
+  "dur": 5.958,
+  "oido": "in the story at eleven percent over six years nine hundred fifty two dollars a month starting whether you sell coffee or not",
+  "sim": 0.99
+ },
+ {
+  "sec": 2,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The store is nine hundred square feet, two thousand a month. First month and deposit, four thousand. A used two-group espresso machine, nine thousand. A new one starts around eleven thousand.",
+  "wav": "lineas/s02_l03.wav",
+  "dur": 9.853,
+  "oido": "The store is nine hundred square feet. two thousand a month first month and deposit four thousand I used two group espresso machine nine thousand. a new one starts",
+  "sim": 0.93
+ },
+ {
+  "sec": 2,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Two grinders, forty-two hundred. Fridges, ice machine and brewer, eight thousand. Counter, furniture and paint you do yourself, eighty-eight hundred.",
+  "wav": "lineas/s02_l04.wav",
+  "dur": 9.179,
+  "oido": "two grinders forty two hundred fridges ice machine and brewer eight thousand counter furniture and paint you do yourself eight thousand",
+  "sim": 0.96
+ },
+ {
+  "sec": 2,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "A sign, sixteen hundred. A register, nine hundred. First stock, twenty-five hundred. Paperwork, a thousand.",
+  "wav": "lineas/s02_l05.wav",
+  "dur": 8.582,
+  "oido": "a sign sixteen hundred register nine hundred first stock twenty-five hundred paperwork one thousand",
+  "sim": 0.97
+ },
+ {
+  "sec": 2,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Forty thousand dollars exactly. Which leaves you forty thousand sitting in the bank. You actually laugh out loud.",
+  "wav": "lineas/s02_l06.wav",
+  "dur": 6.362,
+  "oido": "forty thousand dollars exactly which leaves you forty thousand sitting in the bank. You actually laugh out loud.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Look at the napkin again. There's no line for water.",
+  "wav": "lineas/s02_l07.wav",
+  "dur": 3.177,
+  "oido": "look at the napkin again There's no line for water.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "February. Your plumber, Ray, walks the whole store looking for something. He checks behind the counter. He checks the back.",
+  "wav": "lineas/s03_l00.wav",
+  "dur": 6.444,
+  "oido": "February Your plumber Ray walks the whole store looking for something. He checks behind the counter. He checks the back.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 1,
+  "quien": "RAY",
+  "texto": "This was a phone repair place. Phones don't need a sink.",
+  "wav": "lineas/s03_l01.wav",
+  "dur": 4.042,
+  "oido": "this was a phone repair place. phones don't need a sink",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Turning a phone store into a food business is called a change of use. The county health department has to approve your drawings before anyone starts building.",
+  "wav": "lineas/s03_l02.wav",
+  "dur": 7.562,
+  "oido": "turning a phone store into a food business is called a change of use The county health department has to approve your drawings before anyone starts building.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "And it says the review takes at least six to eight weeks.",
+  "wav": "lineas/s03_l03.wav",
+  "dur": 2.459,
+  "oido": "and it says the review takes at least six to eight weeks.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "You need a hand sink, a three-compartment sink, a mop sink, and a grease trap. For a coffee shop.",
+  "wav": "lineas/s03_l04.wav",
+  "dur": 6.428,
+  "oido": "You need a hand sink. three compartment sink a mop stick and a grease trap. four a coffee shop",
+  "sim": 0.97
+ },
+ {
+  "sec": 3,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "New pipes and a bigger electrical line, fourteen thousand five hundred. The grease trap, thirty-five hundred.",
+  "wav": "lineas/s03_l05.wav",
+  "dur": 5.668,
+  "oido": "new pipes and a bigger electrical line fourteen thousand the grease trap thirty-five hundred",
+  "sim": 0.93
+ },
+ {
+  "sec": 3,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Drawings, twenty-five hundred. Permits and fees, fourteen hundred.",
+  "wav": "lineas/s03_l06.wav",
+  "dur": 4.37,
+  "oido": "drawings twenty five hundred permits and fees fourteen hundred",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "And while you wait, you pay rent on a room where you can't sell a single cup. Two extra months: four thousand.",
+  "wav": "lineas/s03_l07.wav",
+  "dur": 5.639,
+  "oido": "and while you wait you pay rent on a room where you two extra months four thousand",
+  "sim": 0.88
+ },
+ {
+  "sec": 3,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Twenty-five thousand nine hundred dollars. Almost three espresso machines, spent on things no customer will ever see.",
+  "wav": "lineas/s03_l08.wav",
+  "dur": 5.836,
+  "oido": "twenty five thousand nine almost three espresso machines spend on things no customer will ever see.",
+  "sim": 0.92
+ },
+ {
+  "sec": 3,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "Your forty thousand cushion is now fourteen thousand one hundred.",
+  "wav": "lineas/s03_l09.wav",
+  "dur": 2.708,
+  "oido": "Your forty thousand cushion is now fourteen thousand one hundred.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "One cold afternoon, Russ crosses the street. He hands you a coffee.",
+  "wav": "lineas/s03_l10.wav",
+  "dur": 3.742,
+  "oido": "One cold afternoon, rust crosses the street he hands you a coffee.",
+  "sim": 0.98
+ },
+ {
+  "sec": 3,
+  "n": 11,
+  "quien": "RUSS",
+  "texto": "You look frozen. You know you could've just stayed.",
+  "wav": "lineas/s03_l11.wav",
+  "dur": 3.13,
+  "oido": "you look frozen. You know, you could have just stayed.",
+  "sim": 0.97
+ },
+ {
+  "sec": 3,
+  "n": 12,
+  "quien": "NARRADOR",
+  "texto": "The coffee is good. It's the blend you picked.",
+  "wav": "lineas/s03_l12.wav",
+  "dur": 2.415,
+  "oido": "The coffee is good. It's the Blendy pick.",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "May first. At six oh two, Dot stops in the middle of the street. She looks at his door. She looks at yours.",
+  "wav": "lineas/s04_l00.wav",
+  "dur": 6.528,
+  "oido": "May first At six oh two, dot stops in the middle of the street. She looks at his door, She looks at yours",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 1,
+  "quien": "DOT",
+  "texto": "I've had my coffee over there for six years. I'm not leaving him, hon. I'm just going to start drinking twice.",
+  "wav": "lineas/s04_l01.wav",
+  "dur": 7.197,
+  "oido": "I've had my coffee over there for six years. I'm not leaving him, hon. I'm just going to start drinking twice.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "You've hired June, a college student who does math for fun, plus a part-timer. Fourteen dollars an hour, sixty hours a week between them.",
+  "wav": "lineas/s04_l02.wav",
+  "dur": 7.339,
+  "oido": "You've hired June. a college student who does math for fun plus a part-timer fourteen dollars an hour sixty hours a week between them.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Here's what fools everyone. A latte sells for five twenty-five, and the coffee, milk and cup cost you about a dollar five.",
+  "wav": "lineas/s04_l03.wav",
+  "dur": 6.841,
+  "oido": "Here is what fools everyone. A latte sells for five twenty-five. the coffee, milk and cup costs you",
+  "sim": 0.87
+ },
+ {
+  "sec": 4,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "But your average order, pastry included, is seven dollars. Ingredients take two ten. When they tap a card, the reader takes thirty-three cents.",
+  "wav": "lineas/s04_l04.wav",
+  "dur": 7.757,
+  "oido": "your average order pastry included is seven dollars. Ingredients take two ten when they tap a card, the reader takes thirty three cents.",
+  "sim": 0.99
+ },
+ {
+  "sec": 4,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Not everyone taps, so on average you keep four sixty-two.",
+  "wav": "lineas/s04_l05.wav",
+  "dur": 2.7,
+  "oido": "Not everyone tax, so on average you keep four hundred sixty two.",
+  "sim": 0.91,
+  "revisada": true
+ },
+ {
+  "sec": 4,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Then the month arrives. Rent, staff, the loan, utilities, insurance, supplies. Eight thousand seven hundred six dollars.",
+  "wav": "lineas/s04_l06.wav",
+  "dur": 9.637,
+  "oido": "Then the month arrives, rent Staff lone utilities insurance supplies eight thousand seven hundred six dollars",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "June writes a number on the chalkboard. Sixty-three. That's how many orders you need every single day, seven days a week, just to make zero.",
+  "wav": "lineas/s04_l07.wav",
+  "dur": 7.512,
+  "oido": "Junior writes a number on the chalkboard. sixty three That's how many orders you need every single day. seven days a week just to make zero",
+  "sim": 0.99
+ },
+ {
+  "sec": 4,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "In May, you average fifty-five. You lose one thousand eighty-four dollars.",
+  "wav": "lineas/s04_l08.wav",
+  "dur": 4.032,
+  "oido": "In May, you averaged fifty five. you lose one thousand eighty four dollars",
+  "sim": 0.99
+ },
+ {
+  "sec": 4,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "June: seventy a day, plus nine hundred ninety-five. July: seventy-four, plus fifteen hundred forty-nine.",
+  "wav": "lineas/s04_l09.wav",
+  "dur": 7.716,
+  "oido": "June seventy a day plus nine hundred ninety-five July seventy-four plus fifteen hundred forty-nine",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 10,
+  "quien": "JUNE",
+  "texto": "I counted their door yesterday. A hundred and ten. You did a hundred and ninety in there.",
+  "wav": "lineas/s04_l10.wav",
+  "dur": 6.313,
+  "oido": "I counted their door yesterday, one hundred and ten. You did one hundred and ninety in there.",
+  "sim": 0.95,
+  "revisada": true
+ },
+ {
+  "sec": 5,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "A Saturday in August, eight forty in the morning. Twelve people in line. Your best line ever.",
+  "wav": "lineas/s05_l00.wav",
+  "dur": 6.325,
+  "oido": "a Saturday in August eight forty in the morning twelve people in line You're best line ever.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "And your used espresso machine makes a noise like a kettle giving up.",
+  "wav": "lineas/s05_l01.wav",
+  "dur": 3.493,
+  "oido": "And your used espresso machine makes a noise like a kettle giving up.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Scale. Minerals from the water, baked inside the boiler by years of mornings you weren't there for.",
+  "wav": "lineas/s05_l02.wav",
+  "dur": 5.375,
+  "oido": "scale minerals from the water baked inside the boiler by years of morning you weren't there for.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Six hours of a technician at a hundred thirty-five dollars an hour, plus eight hundred forty in parts. Sixteen hundred fifty dollars. And the parts aren't coming until next week.",
+  "wav": "lineas/s05_l03.wav",
+  "dur": 9.848,
+  "oido": "six hours of a technician at one hundred thirty five dollars an hour was eight hundred forty in parts. sixteen hundred fifty dollars And the parts aren't coming until next week.",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Then the bell rings. It's Russ, hugging a one-group machine to his chest, breathing way too hard for a man with his cardiologist.",
+  "wav": "lineas/s05_l04.wav",
+  "dur": 6.961,
+  "oido": "Then the bell rings. It's Ross. hugging a one group machine to his chest breathing way too hard for a man with his cardiologist.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 5,
+  "quien": "RUSS",
+  "texto": "You made me buy this. You said one day something would die on a Saturday.",
+  "wav": "lineas/s05_l05.wav",
+  "dur": 4.386,
+  "oido": "You made me buy this. You said one day something would die on a Saturday.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "It still has your handwriting on it.",
+  "wav": "lineas/s05_l06.wav",
+  "dur": 1.345,
+  "oido": "it still has your handwriting on it.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "One group head means half the speed and half your line walking. August: sixty-two orders a day, and you lose one thousand seven hundred sixty-four dollars.",
+  "wav": "lineas/s05_l07.wav",
+  "dur": 9.415,
+  "oido": "One group head means half the speed and half your line walking. August sixty-two orders a day and you lose one thousand seven hundred sixty-four dollars.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Your second red month. You're down to thirteen thousand seven hundred ninety-six dollars.",
+  "wav": "lineas/s05_l08.wav",
+  "dur": 4.573,
+  "oido": "your second red month you're down to thirteen thousand seven hundred ninety-six dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Then September happens. Students, sweaters, a wall of mugs with names on them. Dot's is the ugly one.",
+  "wav": "lineas/s06_l00.wav",
+  "dur": 6.707,
+  "oido": "Then September happens: students, sweaters, a wall of mugs with names on them. Dots is the ugly one.",
+  "sim": 1.0,
+  "revisada": true
+ },
+ {
+  "sec": 6,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Eighty-four orders a day, then ninety-eight. October makes four thousand eight hundred seventy-five. December, five thousand four hundred thirty.",
+  "wav": "lineas/s06_l01.wav",
+  "dur": 7.8,
+  "oido": "eighty-four orders a day ninety-eight October makes four thousand eight hundred seventy five. December 5,430",
+  "sim": 0.83
+ },
+ {
+  "sec": 6,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Then January. Exactly one year after the keys. Corey tapes a poster in the window across the street. Any drink, two dollars.",
+  "wav": "lineas/s06_l02.wav",
+  "dur": 8.418,
+  "oido": "January exactly one year after the keys Cora taped a poster in the window across the street. Any drink. two dollars",
+  "sim": 0.96
+ },
+ {
+  "sec": 6,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Your line walks across the road. Even Dot.",
+  "wav": "lineas/s06_l03.wav",
+  "dur": 2.507,
+  "oido": "your line walks across the road even dot",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 4,
+  "quien": "DOT",
+  "texto": "Two dollars, hon. I love you, but I was a government employee.",
+  "wav": "lineas/s06_l04.wav",
+  "dur": 5.037,
+  "oido": "two dollars hun I love you, but I was a government employee.",
+  "sim": 0.98
+ },
+ {
+  "sec": 6,
+  "n": 5,
+  "quien": "JUNE",
+  "texto": "Do we match it?",
+  "wav": "lineas/s06_l05.wav",
+  "dur": 1.038,
+  "oido": "Do we match it?",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Do the math first. At two dollars, after the coffee, the milk, the cup and the card reader, you keep seventy-eight cents on a latte.",
+  "wav": "lineas/s06_l06.wav",
+  "dur": 8.224,
+  "oido": "do the math first at two dollars after the coffee the milk the cup and the card reader, you keep seventy-eight cents on a latte.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You'd need three hundred seventy-three customers a day. Russ's place has never seen that. Nobody on this street has.",
+  "wav": "lineas/s06_l07.wav",
+  "dur": 6.225,
+  "oido": "You'd need three hundred seventy-three customers a day. rust is places never seen that Nobody on this street has",
+  "sim": 0.97
+ },
+ {
+  "sec": 6,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "So you don't match it. You keep your prices and you learn more names.",
+  "wav": "lineas/s06_l08.wav",
+  "dur": 4.23,
+  "oido": "zero zero You keep your prices. And you learn more names.",
+  "sim": 0.81
+ },
+ {
+  "sec": 6,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "January: sixty-six orders a day. You clear four hundred forty-one dollars. For a month.",
+  "wav": "lineas/s06_l09.wav",
+  "dur": 5.945,
+  "oido": "January sixty-six orders a day you cleared four hundred forty one dollars four months",
+  "sim": 0.96
+ },
+ {
+  "sec": 6,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "One night at nine, someone knocks on your glass. It's Corey.",
+  "wav": "lineas/s06_l10.wav",
+  "dur": 3.216,
+  "oido": "One night at nine someone knocks on your glass. It's corny.",
+  "sim": 0.98
+ },
+ {
+  "sec": 6,
+  "n": 11,
+  "quien": "COREY",
+  "texto": "How are you making money at two dollars? Because I'm not.",
+  "wav": "lineas/s06_l11.wav",
+  "dur": 3.506,
+  "oido": "How are you making money at two dollars? Because I'm not.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 12,
+  "quien": "COREY",
+  "texto": "He gave me the keys and the books on the same day. I can't read the books.",
+  "wav": "lineas/s06_l12.wav",
+  "dur": 5.066,
+  "oido": "He gave me the keys and the books on the same day. I can't read the books.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 13,
+  "quien": "NARRADOR",
+  "texto": "You could let him drown. It would take about three more months.",
+  "wav": "lineas/s06_l13.wav",
+  "dur": 2.829,
+  "oido": "you could let him drown It'll take about three more months.",
+  "sim": 0.95
+ },
+ {
+  "sec": 6,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "Instead, you pull out a napkin and show him the seventy-eight cents. For free. Russ was going to pay you fifteen an hour for this.",
+  "wav": "lineas/s06_l14.wav",
+  "dur": 7.294,
+  "oido": "instead You pull out a napkin. and show him the seventy eight cents. preferir Russell was going to pay you fifteen an hour for this.",
+  "sim": 0.95
+ },
+ {
+  "sec": 6,
+  "n": 15,
+  "quien": "NARRADOR",
+  "texto": "The poster is gone by morning.",
+  "wav": "lineas/s06_l15.wav",
+  "dur": 1.2,
+  "oido": "The poster is gone by morning.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "February, seventy-two a day. March, ninety-four. April, a hundred and eight orders a day, your best month: six thousand two hundred sixty-one dollars.",
+  "wav": "lineas/s07_l00.wav",
+  "dur": 9.533,
+  "oido": "February seventy-two a day March ninety four April, one hundred and eight orders a day, your best month $6,261",
+  "sim": 0.8
+ },
+ {
+  "sec": 7,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Twelve months. The account says forty-three thousand nine hundred twenty-nine.",
+  "wav": "lineas/s07_l01.wav",
+  "dur": 3.91,
+  "oido": "twelve months the accountant says forty-three thousand nine hundred twenty-nine",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 2,
+  "quien": "JUNE",
+  "texto": "Cute. You still owe the bank forty-three thousand seven hundred sixty-eight.",
+  "wav": "lineas/s07_l02.wav",
+  "dur": 4.746,
+  "oido": "cute You still owe the bank forty three thousand seven hundred and sixty eight",
+  "sim": 0.97
+ },
+ {
+  "sec": 7,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The two piles are almost the same height.",
+  "wav": "lineas/s07_l03.wav",
+  "dur": 1.986,
+  "oido": "the two piles are almost the same height.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Then June asks who's been taking taxes out of your pay. Nobody has. There is no pay. There's just whatever's left.",
+  "wav": "lineas/s07_l04.wav",
+  "dur": 6.766,
+  "oido": "and June asks who's been taking taxes out of your pay? Nobody asked. There is no pay. there's just whatever's left.",
+  "sim": 0.96
+ },
+ {
+  "sec": 7,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "For taxes, your accountant writes your equipment off slowly, adds back what you paid down on the loan, and calls your profit twenty-four thousand nine hundred forty-seven.",
+  "wav": "lineas/s07_l05.wav",
+  "dur": 8.344,
+  "oido": "for taxes Your accountant writes your equipment off slowly, adds back what you paid down on the loan. and calls your profit twenty-four thousand nine hundred forty-seven.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "Social Security and Medicare for the self-employed take fifteen point three percent of a little over ninety-two cents on each of those dollars. Three thousand five hundred twenty-five.",
+  "wav": "lineas/s07_l06.wav",
+  "dur": 9.266,
+  "oido": "Social Security and Medicare for the self-employed take fifteen point three percent of a little over ninety two cents on each of those dollars. three thousand five hundred twenty-five",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Pennsylvania takes three point zero seven percent: seven hundred sixty-six. Pittsburgh takes three percent: seven hundred forty-eight.",
+  "wav": "lineas/s07_l07.wav",
+  "dur": 7.249,
+  "oido": "Pennsylvania takes three point zero seven percent seven hundred sixty-six Pittsburgh takes three percent. seven hundred forty-eight",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Five thousand thirty-nine dollars, before federal income tax.",
+  "wav": "lineas/s07_l08.wav",
+  "dur": 3.851,
+  "oido": "five thousand thirty- before a federal income tax",
+  "sim": 0.87
+ },
+ {
+  "sec": 7,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "And here's the insult. The six thousand two hundred thirty-two you paid down on the loan isn't an expense. You owe tax on money the bank already has.",
+  "wav": "lineas/s07_l09.wav",
+  "dur": 7.978,
+  "oido": "And here's the insult. The six thousand two hundred thirty two you paid down on the loan isn't an expense You owe tax on money the bank already has.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "One year. Twenty-nine thousand four hundred thirty orders. Two hundred six thousand and ten dollars in sales.",
+  "wav": "lineas/s08_l00.wav",
+  "dur": 5.956,
+  "oido": "one year twenty-nine thousand four hundred thirty orders two hundred six thousand and ten dollars in sales",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Ingredients take sixty-one thousand eight hundred three. The card reader takes eight thousand two hundred fifty-six.",
+  "wav": "lineas/s08_l01.wav",
+  "dur": 5.21,
+  "oido": "Ingredients take sixty-one thousand eight hundred three. The card reader takes eight thousand two hundred fifty-six.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Your two people, forty-eight thousand forty-eight. Rent, twenty-four thousand. The loan, eleven thousand four hundred twenty-four.",
+  "wav": "lineas/s08_l02.wav",
+  "dur": 6.334,
+  "oido": "You two people, forty-eight thousand forty-eight. Rent, twenty-four thousand. The loan, eleven thousand four hundred twenty-four.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Utilities, insurance and everything else, twenty-one thousand. The dead machine, sixteen hundred fifty. What's left for you: twenty-nine thousand eight hundred twenty-nine.",
+  "wav": "lineas/s08_l03.wav",
+  "dur": 8.564,
+  "oido": "utilities, insurance and everything else, twenty-one thousand. the debt machine sixteen hundred fifty What's left for you? twenty-nine thousand eight hundred twenty-nine",
+  "sim": 0.99
+ },
+ {
+  "sec": 8,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "You worked sixty-eight hours a week. That's eight dollars and forty-four cents an hour. June makes fourteen. Russ paid you seventeen.",
+  "wav": "lineas/s08_l04.wav",
+  "dur": 6.253,
+  "oido": "you worked sixty-eight hours a week. that eight dollars and forty-four cents an hour Loomex four respect due seventeenth",
+  "sim": 0.87
+ },
+ {
+  "sec": 8,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "You are the lowest-paid person in your own coffee shop.",
+  "wav": "lineas/s08_l05.wav",
+  "dur": 2.152,
+  "oido": "You're the lowest paid person in your own coffee shop.",
+  "sim": 0.98
+ },
+ {
+  "sec": 8,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "After Social Security, state and city taxes, your old job paid thirty-four thousand three hundred twenty-two. Your shop paid twenty-four thousand seven hundred ninety.",
+  "wav": "lineas/s08_l06.wav",
+  "dur": 7.849,
+  "oido": "After social security, state and city taxes, your old job paid thirty four thousand three hundred twenty two. your shop ate twenty-four thousand seven hundred ninety.",
+  "sim": 0.98
+ },
+ {
+  "sec": 8,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "And you still like unlocking that door.",
+  "wav": "lineas/s08_l07.wav",
+  "dur": 1.502,
+  "oido": "and you still like unlocking that door?",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "The next Monday. Six oh two. Russ walks in and sets your old keys on your counter.",
+  "wav": "lineas/s09_l00.wav",
+  "dur": 4.306,
+  "oido": "the next Monday six zero two Ross-Simons Zen and Seduce your Old Keys on Your Counter",
+  "sim": 0.85
+ },
+ {
+  "sec": 9,
+  "n": 1,
+  "quien": "RUSS",
+  "texto": "Corey's a good kid. He's not a manager. My doctor wants me out from behind that counter.",
+  "wav": "lineas/s09_l01.wav",
+  "dur": 5.633,
+  "oido": "Cory's a good kid. He's not a manager. My doctor wants me out from behind that counter.",
+  "sim": 0.99
+ },
+ {
+  "sec": 9,
+  "n": 2,
+  "quien": "RUSS",
+  "texto": "Run mine too. Thirty-six thousand a year, Corey works under you. Or I lock the door in June.",
+  "wav": "lineas/s09_l02.wav",
+  "dur": 7.15,
+  "oido": "run mine two thirty-six thousand a year Cory works under you where I lock the door in June",
+  "sim": 0.96
+ },
+ {
+  "sec": 9,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Option one. You take the keys. He pays you thirty-six thousand. You spend twenty-eight thousand twenty-eight on someone to cover your own shop. You're up seven thousand nine hundred seventy-two a year, running two places, and Corey keeps his job and his insurance.",
+  "wav": "lineas/s09_l03.wav",
+  "dur": 12.322,
+  "oido": "option one You take the keys. He pays you thirty-six thousand. You spend twenty-eight thousand twenty-eight on someone to cover your own shop. three point five seven thousand nine hundred seventy two a year running two places court. He said, \"Job and his insurance.\"",
+  "sim": 0.79,
+  "revisada": true
+ },
+ {
+  "sec": 9,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Option two. You say no. His door closes, and in this story thirty of his regulars cross the street every day. After one more helper, that's twenty-nine thousand eight hundred seventy-one more a year. And his sign comes down.",
+  "wav": "lineas/s09_l04.wav",
+  "dur": 10.767,
+  "oido": "Option two zero zero his door closes and in this story thirty of his regulars cross the street every day after one more helper that's twenty-nine thousand eight hundred seventy-one more year and inside comes down",
+  "sim": 0.88
+ },
+ {
+  "sec": 9,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "The difference is almost twenty-two thousand dollars a year. That's what it costs to save the man who replaced you.",
+  "wav": "lineas/s09_l05.wav",
+  "dur": 4.656,
+  "oido": "The difference is almost twenty-two thousand dollars a year. That's what he calls to save the man who",
+  "sim": 0.89
+ },
+ {
+  "sec": 9,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "So would you? One, you take the keys. Two, you let that door close. Put your number in the comments.",
+  "wav": "lineas/s09_l06.wav",
+  "dur": 5.163,
+  "oido": "So would you one you take the keys too. You let that door close. put your number in the comments",
+  "sim": 0.99
+ },
+ {
+  "sec": 9,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Before you answer, Corey sticks his head in.",
+  "wav": "lineas/s09_l07.wav",
+  "dur": 1.835,
+  "oido": "Before you answer, Corey sticks his head in,",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 8,
+  "quien": "COREY",
+  "texto": "Either way... will you train me?",
+  "wav": "lineas/s09_l08.wav",
+  "dur": 2.348,
+  "oido": "Either way, will you train me?",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "You look at him for a long time.",
+  "wav": "lineas/s09_l09.wav",
+  "dur": 1.211,
+  "oido": "You look at him for a long time.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "Sure. Fifteen dollars an hour. This time, you're paying.",
+  "wav": "lineas/s09_l10.wav",
+  "dur": 4.192,
+  "oido": "Sure. fifteen dollars an hour this time You're paying.",
+  "sim": 1.0
+ }
+]

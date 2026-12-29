@@ -2,7 +2,8 @@
 1) fronteras en las pausas del audio con programación dinámica (peso por largo de la línea);
 2) verificación: transcribe cada recorte con Gemini (flash-lite) y compara con el texto. Las dudosas se listan.
 Salida: voz/epNN/lineas/sSS_lLL.wav (sin silencio al borde) y voz/epNN/lineas.json [{sec, n, quien, texto, wav, dur, sim}]
-Uso: python3 alinear_ep.py ep01 [--sin-verificar]
+Uso: python3 alinear_ep.py ep01 [--sin-verificar] [--tandas 0,2] [--fino]
+--fino: si una línea queda pegada a otra porque el audio no tiene pausa, parte los tramos largos en pausas mínimas.
 """
 import json, sys, re, os, subprocess, base64, urllib.request, difflib, time, glob
 
@@ -73,7 +74,7 @@ def transcribir(p):
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' '))
 
 
-def segmentos(wav):
+def segmentos(wav, fino=False):
     """tramos de habla separados por pausas >= 0.16 s"""
     dur = dur_de(wav)
     sil = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-38dB:d=0.16', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -83,7 +84,20 @@ def segmentos(wav):
         if s0 - a > .12: segs.append([a, s0])
         a = s1
     if dur - a > .12: segs.append([a, dur])
+    if fino:   # tramos largos (lectura sin pausas): se vuelven a partir en las pausas mínimas
+        finos = []
+        for x, y in segs:
+            if y - x > 6:
+                for s0, s1 in S_fino(wav):
+                    if x + .4 < s0 and s1 < y - .4: finos.append([x, s0]); x = s1
+            finos.append([x, y])
+        segs = finos
     return segs
+
+
+def S_fino(wav):
+    sil = subprocess.run(['ffmpeg', '-i', wav, '-af', 'silencedetect=noise=-35dB:d=0.06', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return [(float(x), float(y)) for x, y in zip(re.findall(r'silence_start: ([\d.]+)', sil), re.findall(r'silence_end: ([\d.]+)', sil))]
 
 
 def asignar(trs, textos):
@@ -93,7 +107,7 @@ def asignar(trs, textos):
     best = [[INF] * (m + 1) for _ in range(n + 1)]; prev = [[0] * (m + 1) for _ in range(n + 1)]; best[0][0] = 0
     for i in range(1, n + 1):
         for b in range(1, m + 1):
-            for a in range(max(0, b - 14), b):
+            for a in range(max(0, b - 24), b):
                 if best[i - 1][a] == INF: continue
                 v = best[i - 1][a] + sim(i - 1, a, b) * len(norm(textos[i - 1]))
                 if v > best[i][b]: best[i][b] = v; prev[i][b] = a
@@ -106,8 +120,12 @@ def asignar(trs, textos):
 SOLO = [int(x) for x in sys.argv[sys.argv.index('--tandas') + 1].split(',')] if '--tandas' in sys.argv else None
 previo = {(r['sec'], r['n']): r for r in json.load(open(f'{D}/lineas.json'))} if os.path.exists(f'{D}/lineas.json') else {}
 res = []
+# ajustes a mano (voz/epNN/ajustes.json): {"fino": [tandas], "cortes": {"s00_l03": [t0, t1]}, "revisadas": ["s03_l09"]}
+AJ = json.load(open(f'{D}/ajustes.json')) if os.path.exists(f'{D}/ajustes.json') else {}
+FINO = '--fino' in sys.argv
+parecido = lambda a, b: round(difflib.SequenceMatcher(None, norm(a), norm(b)).ratio(), 2)
 for tj in sorted(glob.glob(f'{D}/tanda_*.json'), key=lambda p: int(re.findall(r'(\d+)\.json', p)[0])):
-    kt = int(re.findall(r'(\d+)\.json', tj)[0]); t = json.load(open(tj)); wav = tj.replace('.json', '.wav'); segs = segmentos(wav); trs = []
+    kt = int(re.findall(r'(\d+)\.json', tj)[0]); t = json.load(open(tj)); wav = tj.replace('.json', '.wav'); segs = segmentos(wav, FINO or kt in AJ.get('fino', [])); trs = []
     if SOLO is not None and kt not in SOLO:
         res += [previo[(l['sec'], l['n'])] for l in t['lineas'] if (l['sec'], l['n']) in previo]; continue
     cache = f'{D}/trans_{kt}.json'; viejo = json.load(open(cache)) if os.path.exists(cache) else {}
@@ -138,16 +156,25 @@ for tj in sorted(glob.glob(f'{D}/tanda_*.json'), key=lambda p: int(re.findall(r'
     cortes_ = [(i, i + 1) for i in range(len(segs))] if t['tipo'] == 'personajes' else asignar(trs, textos)
     for (a, b), l in zip(cortes_, t['lineas']):
         t0, t1 = max(0, segs[a][0] - .04), segs[b - 1][1] + .06
-        o = f"{D}/lineas/s{l['sec']:02d}_l{l['n']:02d}.wav"
+        clave_l = f"s{l['sec']:02d}_l{l['n']:02d}"
+        t0, t1 = AJ.get('cortes', {}).get(clave_l, (t0, t1))
+        o = f"{D}/lineas/{clave_l}.wav"
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', wav, o], check=True)
         oido = ' '.join(trs[a:b])
         r = {'sec': l['sec'], 'n': l['n'], 'quien': l['quien'], 'texto': l['texto'], 'wav': os.path.relpath(o, D), 'dur': round(t1 - t0, 3),
-             'oido': oido, 'sim': round(difflib.SequenceMatcher(None, norm(oido), norm(l['texto'])).ratio(), 2)}
+             'oido': oido, 'sim': parecido(oido, l['texto'])}
+        if VERIF and (r['sim'] < .8 or clave_l in AJ.get('cortes', {})):   # segunda escucha: la línea entera, no los trozos
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', o, '-ac', '1', '-ar', '16000', SEG], check=True)
+            otra = transcribir(SEG)
+            if parecido(otra, l['texto']) > r['sim'] or clave_l in AJ.get('cortes', {}):
+                r['oido'], r['sim'] = otra, parecido(otra, l['texto'])
+        if clave_l in AJ.get('revisadas', []):
+            r['revisada'] = True
         print(f"s{l['sec']:02d}_l{l['n']:02d} {r['dur']:5.1f}s {r['sim']} | {l['texto'][:48]:48} | {oido[:48]}", flush=True)
         res.append(r)
 res.sort(key=lambda r: (r['sec'], r['n']))
 json.dump(res, open(f'{D}/lineas.json', 'w'), ensure_ascii=False, indent=1)
-mal = [r for r in res if r.get('sim', 1) < .8]
+mal = [r for r in res if r.get('sim', 1) < .8 and not r.get('revisada')]
 print('líneas', len(res), 'dudosas', len(mal))
 for r in mal:
     print('  DUDOSA', r['wav'], r['sim'], '|', r['texto'][:60], '|', r.get('oido', '')[:60])
