@@ -1,0 +1,3406 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "0": {
+   "musica": "tema_apertura",
+   "musica_gan": -3
+  },
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -5
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5a_gota",
+    "p": {},
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "receipt",
+      "sub": {
+       "en": "THE NAPKIN · JANUARY",
+       "es": "LA SERVILLETA · ENERO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5a_piletas",
+    "p": {
+     "v": "triple"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "repair",
+      "sub": {
+       "en": "HIDDEN COST #1 · THE SINK",
+       "es": "COSTO OCULTO #1 · LA PILETA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s00_l00": {
+   "toma": [
+    {
+     "k": "e5a_reloj",
+     "en": 0
+    },
+    {
+     "k": "e5a_llaves",
+     "en": 0.3074
+    },
+    {
+     "k": "e5a_llaves",
+     "p": {
+      "v": "entrega"
+     },
+     "en": 0.5635
+    },
+    {
+     "k": "e5a_trio",
+     "en": 0.7684
+    }
+   ],
+   "sub": [
+    {
+     "en": "Monday, 6:02 a.m.",
+     "es": "Lunes, 6:02 de la mañana",
+     "desde": 0
+    },
+    {
+     "en": "Your keys. To his son.",
+     "es": "Tus llaves. Para el hijo.",
+     "desde": 0.4065
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "MONDAY",
+     "sub": {
+      "en": "6:02 AM",
+      "es": "6:02 DE LA MAÑANA"
+     },
+     "icon": "clock",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.9
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -8,
+     "hasta": 1.2
+    },
+    {
+     "s": "whoosh",
+     "en": 0.4194,
+     "mas": -0.2,
+     "gan": -9
+    },
+    {
+     "s": "monedas",
+     "en": 0.4194,
+     "mas": 0.15,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9516,
+     "mas": -0.1,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l01": {
+   "toma": [
+    {
+     "k": "e5a_nave",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Train him.”",
+    "es": "“Enseñale.”"
+   },
+   "caja": [
+    {
+     "v": 80000,
+     "en": 0,
+     "reset": true
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": -0.1,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -8
+    }
+   ]
+  },
+  "s00_l02": {
+   "toma": [
+    {
+     "k": "e5a_trio",
+     "p": {
+      "v": "senala"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_sueldo",
+     "en": 0.2623
+    },
+    {
+     "k": "e5a_sueldo",
+     "p": {
+      "v": "ayer"
+     },
+     "en": 0.6059
+    }
+   ],
+   "sub": [
+    {
+     "en": "Train him for…",
+     "es": "Enseñale por…",
+     "desde": 0
+    },
+    {
+     "en": "$15 an hour",
+     "es": "$15 la hora",
+     "desde": 0.0429
+    },
+    {
+     "en": "Yesterday: $17",
+     "es": "Ayer: $17",
+     "desde": 0.6214
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0583,
+     "mas": 0.05,
+     "hasta": 2.6,
+     "at": {
+      "x": 1270,
+      "y": 720
+     },
+     "dx": 90,
+     "dy": -90,
+     "icon": "down",
+     "text": "$17 → $15",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ hour",
+      "es": "/ hora"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.0583,
+     "mas": -0.1,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.6368,
+     "mas": -0.1,
+     "gan": -9
+    },
+    {
+     "s": "sello",
+     "en": 1,
+     "mas": -0.1,
+     "gan": -10
+    }
+   ]
+  },
+  "s00_l03": {
+   "toma": [
+    {
+     "k": "e5a_cuelga",
+     "en": 0
+    },
+    {
+     "k": "e5a_cruza",
+     "en": 0.5298
+    }
+   ],
+   "sub": {
+    "en": "An empty store. Across the street.",
+    "es": "Un local vacío. Cruzando la calle."
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7179,
+     "mas": -0.6,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l04": {
+   "toma": [
+    {
+     "k": "e5a_montaje",
+     "en": 0
+    },
+    {
+     "k": "e5a_montaje",
+     "p": {
+      "v": "toldo"
+     },
+     "en": 0.2611
+    },
+    {
+     "k": "e5a_montaje",
+     "p": {
+      "v": "frente"
+     },
+     "en": 0.5091
+    },
+    {
+     "k": "e5a_montaje",
+     "p": {
+      "v": "pasos"
+     },
+     "en": 0.7702
+    }
+   ],
+   "sub": [
+    {
+     "en": "So you put…",
+     "es": "Así que ponés…",
+     "desde": 0
+    },
+    {
+     "en": "$80,000",
+     "es": "$80,000",
+     "desde": 0.1336
+    },
+    {
+     "en": "20 steps from his.",
+     "es": "A 20 pasos del de él.",
+     "desde": 0.7069
+    }
+   ],
+   "hud": [
+    {
+     "c": "gancho",
+     "en": 0.1467,
+     "mas": 0.05,
+     "hasta": 2.0,
+     "amount": 80000,
+     "icon": "key",
+     "then": [
+      "arrow",
+      "store",
+      "question"
+     ],
+     "y": 470
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1467,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "whoosh",
+     "en": 0.56,
+     "mas": -0.2,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.72,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s00_l05": {
+   "toma": [
+    {
+     "k": "e5a_destello",
+     "en": 0
+    },
+    {
+     "k": "e5a_destello",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0.2741
+    },
+    {
+     "k": "e5a_destello",
+     "p": {
+      "v": "impuestos"
+     },
+     "en": 0.5329
+    },
+    {
+     "k": "e5a_destello",
+     "p": {
+      "v": "sink"
+     },
+     "en": 0.7613
+    }
+   ],
+   "sub": [
+    {
+     "en": "3 hidden costs",
+     "es": "3 costos ocultos",
+     "desde": 0
+    },
+    {
+     "en": "#1: a sink.",
+     "es": "#1: una pileta.",
+     "desde": 0.6197
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [],
+     "y": 60
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.05,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.2063,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.3651,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 3.0
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9365,
+     "mas": -0.1,
+     "gan": -8
+    }
+   ]
+  },
+  "s00_l06": {
+   "toma": [
+    {
+     "k": "e5a_anio",
+     "en": 0
+    },
+    {
+     "k": "e5a_anio",
+     "p": {
+      "v": "invierno"
+     },
+     "en": 0.1855
+    },
+    {
+     "k": "e5a_vuelve",
+     "en": 0.3889
+    },
+    {
+     "k": "e5a_vuelve",
+     "p": {
+      "v": "llaves"
+     },
+     "en": 0.7329
+    }
+   ],
+   "sub": [
+    {
+     "en": "One year in…",
+     "es": "Un año después…",
+     "desde": 0
+    },
+    {
+     "en": "Guess who walks in.",
+     "es": "Adiviná quién entra.",
+     "desde": 0.1615
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0,
+     "mas": 0.05,
+     "hasta": 2.6,
+     "at": {
+      "x": 960,
+      "y": 330
+     },
+     "dx": 0,
+     "dy": -150,
+     "icon": "calendar",
+     "text": {
+      "en": "ONE YEAR LATER",
+      "es": "UN AÑO DESPUÉS"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0.0588,
+     "mas": 0.2,
+     "gan": -10
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.1765,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "monedas",
+     "en": 0.7353,
+     "mas": -0.1,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -8
+    }
+   ]
+  },
+  "s01_l00": {
+   "toma": [
+    {
+     "k": "e5a_antes",
+     "en": 0
+    },
+    {
+     "k": "e5a_antes",
+     "p": {
+      "v": "abre"
+     },
+     "en": 0.29
+    },
+    {
+     "k": "e5a_antes",
+     "p": {
+      "v": "granos"
+     },
+     "en": 0.4579
+    },
+    {
+     "k": "e5a_antes",
+     "p": {
+      "v": "avena"
+     },
+     "en": 0.6487
+    },
+    {
+     "k": "e5a_antes",
+     "p": {
+      "v": "finge"
+     },
+     "en": 0.8318
+    }
+   ],
+   "sub": [
+    {
+     "en": "Six years: you WERE the shop.",
+     "es": "Seis años: vos ERAS el café.",
+     "desde": 0
+    },
+    {
+     "en": "You opened it.",
+     "es": "Abrías.",
+     "desde": 0.3558
+    },
+    {
+     "en": "You ordered the beans.",
+     "es": "Pedías el café.",
+     "desde": 0.502
+    },
+    {
+     "en": "You knew who took oat milk…",
+     "es": "Sabías quién tomaba leche de avena…",
+     "desde": 0.6824
+    },
+    {
+     "en": "…and who was pretending to.",
+     "es": "…y quién hacía como que sí.",
+     "desde": 0.8433
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "6 YEARS EARLIER",
+     "sub": {
+      "en": "…to last week",
+      "es": "…hasta la semana pasada"
+     },
+     "icon": "calendar",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.03,
+     "hasta": 3.14
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.3634,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5096,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.69,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.851,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s01_l01": {
+   "toma": [
+    {
+     "k": "e5a_fila",
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "In this story…",
+     "es": "En esta historia…",
+     "desde": 0
+    },
+    {
+     "en": "190 orders a day",
+     "es": "190 pedidos por día",
+     "desde": 0.3596
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3788,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 900,
+      "y": 520
+     },
+     "dx": 320,
+     "dy": -270,
+     "icon": "cash",
+     "text": {
+      "en": "190 orders/day",
+      "es": "190 pedidos/día"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.3788,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "e5a_dot",
+     "en": 0
+    },
+    {
+     "k": "e5a_dot",
+     "p": {
+      "v": "monedas"
+     },
+     "en": 0.3591
+    },
+    {
+     "k": "e5a_dot",
+     "p": {
+      "v": "taza"
+     },
+     "en": 0.7181
+    }
+   ],
+   "sub": [
+    {
+     "en": "Dot, retired mail carrier",
+     "es": "Dot, cartera jubilada",
+     "desde": 0
+    },
+    {
+     "en": "She hasn’t said her order…",
+     "es": "No dice su pedido…",
+     "desde": 0.3357
+    },
+    {
+     "en": "…since week two.",
+     "es": "…desde la segunda semana.",
+     "desde": 0.7123
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DOT",
+     "sub": {
+      "en": "REGULAR",
+      "es": "CLIENTA FIJA"
+     },
+     "icon": "star",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.03,
+     "hasta": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.3506,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l03": {
+   "toma": [
+    {
+     "k": "e5a_russ",
+     "en": 0
+    },
+    {
+     "k": "e5a_russ",
+     "p": {
+      "v": "cardio"
+     },
+     "en": 0.3065
+    },
+    {
+     "k": "e5a_corey",
+     "en": 0.5152
+    },
+    {
+     "k": "e5a_corey",
+     "p": {
+      "v": "sinTrabajo"
+     },
+     "en": 0.6869
+    },
+    {
+     "k": "e5a_corey",
+     "p": {
+      "v": "bebe"
+     },
+     "en": 0.8454
+    }
+   ],
+   "sub": [
+    {
+     "en": "Russ isn’t a villain. He’s 61.",
+     "es": "Russ no es un villano. Tiene 61.",
+     "desde": 0
+    },
+    {
+     "en": "His cardiologist gave him a speech.",
+     "es": "El cardiólogo le dio un discurso.",
+     "desde": 0.3136
+    },
+    {
+     "en": "Corey: 29, out of work…",
+     "es": "Corey: 29, sin trabajo…",
+     "desde": 0.5891
+    },
+    {
+     "en": "…with a 6-week-old baby.",
+     "es": "…y un bebé de 6 semanas.",
+     "desde": 0.8343
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.3202,
+     "mas": 0.0,
+     "gan": -12,
+     "hasta": 2.0
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.5957,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.8409,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": [
+    {
+     "k": "e5a_habla",
+     "en": 0
+    },
+    {
+     "k": "e5a_habla",
+     "p": {
+      "v": "bebe"
+     },
+     "en": 0.1957
+    },
+    {
+     "k": "e5a_habla",
+     "p": {
+      "v": "seguro"
+     },
+     "en": 0.3415
+    },
+    {
+     "k": "e5a_habla",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.5995
+    },
+    {
+     "k": "e5a_habla",
+     "p": {
+      "v": "vos"
+     },
+     "en": 0.8695
+    }
+   ],
+   "sub": [
+    {
+     "en": "“He’s my son.”",
+     "es": "“Es mi hijo.”",
+     "desde": 0
+    },
+    {
+     "en": "“He’s got a baby…”",
+     "es": "“Tiene un bebé…”",
+     "desde": 0.2028
+    },
+    {
+     "en": "“…and no health insurance.”",
+     "es": "“…y no tiene obra social.”",
+     "desde": 0.3702
+    },
+    {
+     "en": "“I can’t pay two managers.”",
+     "es": "“No puedo pagar dos encargados.”",
+     "desde": 0.6067
+    },
+    {
+     "en": "“What would you do?”",
+     "es": "“¿Qué harías vos?”",
+     "desde": 0.8767
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "RUSS",
+     "sub": {
+      "en": "YOUR BOSS",
+      "es": "TU JEFE"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3774,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.6139,
+     "mas": 0.5,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": [
+    {
+     "k": "e5a_dudas",
+     "en": 0
+    },
+    {
+     "k": "e5a_dudas",
+     "p": {
+      "v": "bebe"
+     },
+     "en": 0.5729
+    }
+   ],
+   "sub": {
+    "en": "You don’t have a good answer.",
+    "es": "No tenés una buena respuesta."
+   },
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 1.0,
+     "gan": -14,
+     "rampa": 0.2
+    }
+   ]
+  },
+  "s01_l06": {
+   "toma": [
+    {
+     "k": "e5a_trato",
+     "en": 0
+    },
+    {
+     "k": "e5a_trato",
+     "p": {
+      "v": "menos"
+     },
+     "en": 0.4455
+    },
+    {
+     "k": "e5a_trato",
+     "p": {
+      "v": "ensena"
+     },
+     "en": 0.7614
+    },
+    {
+     "k": "e5a_trato",
+     "p": {
+      "v": "corey"
+     },
+     "en": 0.9046
+    }
+   ],
+   "sub": [
+    {
+     "en": "As manager…",
+     "es": "Como encargada…",
+     "desde": 0
+    },
+    {
+     "en": "$39,780 a year",
+     "es": "$39,780 al año",
+     "desde": 0.1076
+    },
+    {
+     "en": "Now: $2 less an hour",
+     "es": "Ahora: $2 menos por hora",
+     "desde": 0.452
+    },
+    {
+     "en": "…and teach the new manager…",
+     "es": "…y enseñarle al nuevo encargado…",
+     "desde": 0.74
+    },
+    {
+     "en": "…how to do YOUR job.",
+     "es": "…a hacer TU trabajo.",
+     "desde": 0.8898
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1141,
+     "mas": 0.05,
+     "hasta": 2.0,
+     "at": {
+      "x": 1010,
+      "y": 800
+     },
+     "dx": 300,
+     "dy": -330,
+     "icon": "staff",
+     "text": {
+      "en": "$39,780 / year",
+      "es": "$39,780 al año"
+     },
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.6025,
+     "mas": 0.05,
+     "hasta": 2.2,
+     "at": {
+      "x": 1130,
+      "y": 640
+     },
+     "dx": 330,
+     "dy": -100,
+     "icon": "down",
+     "text": "$17 → $15",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ hour",
+      "es": "/ hora"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.1141,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.6025,
+     "mas": -0.2,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.8963,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l07": {
+   "toma": [
+    {
+     "k": "e5a_delantal",
+     "en": 0
+    },
+    {
+     "k": "e5a_delantal",
+     "p": {
+      "v": "barra"
+     },
+     "en": 0.3224
+    },
+    {
+     "k": "e5a_delantal",
+     "p": {
+      "v": "sale"
+     },
+     "en": 0.621
+    },
+    {
+     "k": "e5a_vereda",
+     "en": 0.8479
+    }
+   ],
+   "sub": [
+    {
+     "en": "You fold your apron.",
+     "es": "Doblás el delantal.",
+     "desde": 0
+    },
+    {
+     "en": "Very politely.",
+     "es": "Con mucha educación.",
+     "desde": 0.3935
+    },
+    {
+     "en": "You’ll be furious…",
+     "es": "La furia…",
+     "desde": 0.7114
+    },
+    {
+     "en": "…on the sidewalk.",
+     "es": "…es en la vereda.",
+     "desde": 0.8584
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.4054,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.7233,
+     "mas": 0.2,
+     "gan": -8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8703,
+     "mas": 0.3,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l08": {
+   "toma": [
+    {
+     "k": "e5a_mapa",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_mapa",
+     "en": 0.2369
+    },
+    {
+     "k": "e5a_mapa",
+     "p": {
+      "v": "tazas"
+     },
+     "en": 0.4484
+    },
+    {
+     "k": "e5a_mapa",
+     "p": {
+      "v": "puesto"
+     },
+     "en": 0.6684
+    }
+   ],
+   "sub": [
+    {
+     "en": "Of the 100 biggest U.S. cities…",
+     "es": "De las 100 ciudades más grandes de EE. UU.…",
+     "desde": 0
+    },
+    {
+     "en": "Pittsburgh: most coffee shops per person",
+     "es": "Pittsburgh: la que más cafés tiene por habitante",
+     "desde": 0.2952
+    },
+    {
+     "en": "Actual 2026 ranking",
+     "es": "Ranking real de 2026",
+     "desde": 0.7175
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.6593,
+     "hasta": "fin",
+     "bottom": 950,
+     "text": {
+      "en": "Source in description · 2026 ranking",
+      "es": "Fuente en la descripción · ranking 2026"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.1111,
+     "mas": -0.4,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.4815,
+     "mas": -0.2,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 0.6593,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l09": {
+   "toma": [
+    {
+     "k": "e5a_mapa",
+     "p": {
+      "v": "uno"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "You’re about to add one.",
+    "es": "Vos estás por sumar uno."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0,
+     "mas": 0.05,
+     "hasta": 1.8,
+     "at": {
+      "x": 960,
+      "y": 640
+     },
+     "dx": 340,
+     "dy": -220,
+     "icon": "store",
+     "text": "+1",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.4,
+     "gan": -9
+    }
+   ],
+   "pausa": 1.2
+  },
+  "s01_l10": {
+   "toma": [
+    {
+     "k": "e5a_tapados",
+     "en": 0
+    },
+    {
+     "k": "e5a_tapados",
+     "p": {
+      "v": "golpe"
+     },
+     "en": 0.24
+    },
+    {
+     "k": "e5a_tapados",
+     "p": {
+      "v": "historia"
+     },
+     "en": 0.4415
+    },
+    {
+     "k": "e5a_tapados",
+     "p": {
+      "v": "fuentes"
+     },
+     "en": 0.7679
+    }
+   ],
+   "sub": [
+    {
+     "en": "I’ll number the hidden costs…",
+     "es": "Voy a numerar los costos ocultos…",
+     "desde": 0
+    },
+    {
+     "en": "Real, or marked as story.",
+     "es": "Real, o marcado como parte de la historia.",
+     "desde": 0.3323
+    },
+    {
+     "en": "Sources below ↓",
+     "es": "Fuentes abajo ↓",
+     "desde": 0.7767
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.45,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.8,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.2393,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "impresora",
+     "en": 0.7863,
+     "mas": -0.2,
+     "gan": -15
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": [
+    {
+     "k": "e5a_lata",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "First, the money.",
+    "es": "Primero, la plata."
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l01": {
+   "toma": [
+    {
+     "k": "e5a_noche",
+     "en": 0
+    },
+    {
+     "k": "e5a_noche",
+     "p": {
+      "v": "propinas"
+     },
+     "en": 0.1804
+    },
+    {
+     "k": "e5a_noche",
+     "p": {
+      "v": "roomie"
+     },
+     "en": 0.3421
+    },
+    {
+     "k": "e5a_noche",
+     "p": {
+      "v": "prestamo"
+     },
+     "en": 0.5138
+    },
+    {
+     "k": "e5a_noche",
+     "p": {
+      "v": "tope"
+     },
+     "en": 0.8211
+    }
+   ],
+   "sub": [
+    {
+     "en": "You have $30,000.",
+     "es": "Tenés $30,000.",
+     "desde": 0
+    },
+    {
+     "en": "6 years of tips…",
+     "es": "6 años de propinas…",
+     "desde": 0.1627
+    },
+    {
+     "en": "…and one roommate who never leaves.",
+     "es": "…y un compañero de cuarto que no se va nunca.",
+     "desde": 0.2855
+    },
+    {
+     "en": "A government-backed microloan…",
+     "es": "Un microcrédito con respaldo estatal…",
+     "desde": 0.5201
+    },
+    {
+     "en": "Microloan: +$50,000",
+     "es": "Microcrédito: +$50,000",
+     "desde": 0.7158
+    },
+    {
+     "en": "The program’s maximum.",
+     "es": "El máximo del programa.",
+     "desde": 0.8563
+    }
+   ],
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0.5263,
+     "mas": 0.4,
+     "hasta": 2.9,
+     "x": 1500,
+     "y": 430,
+     "w": 520,
+     "h": 540,
+     "items": [
+      {
+       "v": 30000,
+       "icon": "piggy",
+       "color": "#2FAE74"
+      },
+      {
+       "v": 50000,
+       "icon": "loan",
+       "color": "#F5B83D"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.1689,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ding",
+     "en": 0.722,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.722,
+     "mas": 0.3,
+     "gan": -14
+    },
+    {
+     "s": "sello",
+     "en": 0.8626,
+     "mas": 0.6,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l02": {
+   "toma": [
+    {
+     "k": "e5a_cuota",
+     "en": 0
+    },
+    {
+     "k": "e5a_cuota",
+     "p": {
+      "v": "sobre"
+     },
+     "en": 0.4586
+    },
+    {
+     "k": "e5a_cuota",
+     "p": {
+      "v": "vacio"
+     },
+     "en": 0.7041
+    }
+   ],
+   "sub": [
+    {
+     "en": "11% over 6 years (in this story)",
+     "es": "11% a 6 años (en esta historia)",
+     "desde": 0
+    },
+    {
+     "en": "$952 a month",
+     "es": "$952 por mes",
+     "desde": 0.4669
+    },
+    {
+     "en": "Coffee sold or not.",
+     "es": "Vendas café o no.",
+     "desde": 0.7293
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4753,
+     "mas": 0.05,
+     "hasta": 2.4,
+     "at": {
+      "x": 960,
+      "y": 700
+     },
+     "dx": 390,
+     "dy": -300,
+     "icon": "loan",
+     "text": "−$952",
+     "color": "#E4513F",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "drain",
+     "en": 0.4753,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.7377,
+     "mas": 0.3,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l03": {
+   "toma": [
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "local"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "deposito"
+     },
+     "en": 0.3027
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "usada"
+     },
+     "en": 0.5881
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "nueva"
+     },
+     "en": 0.8138
+    }
+   ],
+   "sub": [
+    {
+     "en": "900 sq ft",
+     "es": "900 pies cuadrados (unos 84 m²)",
+     "desde": 0
+    },
+    {
+     "en": "900 sq ft · $2,000 a month",
+     "es": "900 pies² · $2,000 por mes",
+     "desde": 0.1562
+    },
+    {
+     "en": "First month + deposit: $4,000",
+     "es": "Primer mes + depósito: $4,000",
+     "desde": 0.3078
+    },
+    {
+     "en": "Used espresso machine: $9,000",
+     "es": "Máquina de espresso usada: $9,000",
+     "desde": 0.5931
+    },
+    {
+     "en": "New: about $11,000",
+     "es": "Nueva: unos $11,000",
+     "desde": 0.8188
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1613,
+     "mas": 0.05,
+     "hasta": 2.4,
+     "at": {
+      "x": 800,
+      "y": 830
+     },
+     "dx": -260,
+     "dy": -450,
+     "icon": "key",
+     "text": "$2,000",
+     "color": "#F5B83D",
+     "unit": {
+      "en": "/ month",
+      "es": "/ mes"
+     }
+    },
+    {
+     "c": "recibo",
+     "id": "e5a_serv",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "receipt",
+     "no": "0601",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "The napkin",
+      "es": "La servilleta"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 120,
+       "s": 0.66
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv",
+     "icon": "key",
+     "label": {
+      "en": "Deposit",
+      "es": "Depósito"
+     },
+     "amount": -4000,
+     "en": 0.5467,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv",
+     "icon": "supplies",
+     "label": {
+      "en": "Espresso machine",
+      "es": "Máquina"
+     },
+     "amount": -9000,
+     "en": 0.7233,
+     "mas": 0.05
+    },
+    {
+     "c": "callout",
+     "en": 0.9323,
+     "mas": 0.05,
+     "hasta": 1.9,
+     "at": {
+      "x": 900,
+      "y": 640
+     },
+     "dx": -330,
+     "dy": -340,
+     "icon": "cash",
+     "text": "≈ $11,000",
+     "color": "#5AA9E6"
+    }
+   ],
+   "caja": [
+    {
+     "v": 76000,
+     "en": 0.5467,
+     "mas": 0.1
+    },
+    {
+     "v": 67000,
+     "en": 0.7233,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "sello",
+     "en": 0.5467,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.7233,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.9323,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.7
+  },
+  "s02_l04": {
+   "toma": [
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "molinillos"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "frio"
+     },
+     "en": 0.2603
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "mostrador"
+     },
+     "en": 0.5448
+    },
+    {
+     "k": "e5a_serv",
+     "p": {
+      "v": "anota",
+      "n0": 4,
+      "n1": 5
+     },
+     "en": 0.7844
+    }
+   ],
+   "sub": [
+    {
+     "en": "2 grinders: $4,200",
+     "es": "2 molinillos: $4,200",
+     "desde": 0
+    },
+    {
+     "en": "Fridges, ice, brewer: $8,000",
+     "es": "Heladeras, hielo y cafetera: $8,000",
+     "desde": 0.2657
+    },
+    {
+     "en": "Counter & paint (DIY): $8,800",
+     "es": "Mostrador y pintura (vos): $8,800",
+     "desde": 0.5503
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_serv2",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "receipt",
+     "no": "0601",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "The napkin",
+      "es": "La servilleta"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 120,
+       "s": 0.66
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv2",
+     "icon": "key",
+     "label": {
+      "en": "Deposit",
+      "es": "Depósito"
+     },
+     "amount": -4000,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv2",
+     "icon": "supplies",
+     "label": {
+      "en": "Espresso machine",
+      "es": "Máquina"
+     },
+     "amount": -9000,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv2",
+     "icon": "supplies",
+     "label": {
+      "en": "Grinders",
+      "es": "Molinillos"
+     },
+     "amount": -4200,
+     "en": 0.0759,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv2",
+     "icon": "fridge",
+     "label": {
+      "en": "Cold & brew",
+      "es": "Frío y café"
+     },
+     "amount": -8000,
+     "en": 0.5085,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv2",
+     "icon": "build",
+     "label": {
+      "en": "Counter, paint",
+      "es": "Mostrador"
+     },
+     "amount": -8800,
+     "en": 0.9132,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 62800,
+     "en": 0.0759,
+     "mas": 0.1
+    },
+    {
+     "v": 54800,
+     "en": 0.5085,
+     "mas": 0.1
+    },
+    {
+     "v": 46000,
+     "en": 0.9132,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.0759,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5085,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.9132,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l05": {
+   "toma": [
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "caja"
+     },
+     "en": 0.2516
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "stock"
+     },
+     "en": 0.5132
+    },
+    {
+     "k": "e5a_compra",
+     "p": {
+      "v": "papeles"
+     },
+     "en": 0.8234
+    }
+   ],
+   "sub": [
+    {
+     "en": "Sign: $1,600",
+     "es": "Cartel: $1,600",
+     "desde": 0
+    },
+    {
+     "en": "Register: $900",
+     "es": "Caja: $900",
+     "desde": 0.2574
+    },
+    {
+     "en": "First stock: $2,500",
+     "es": "Primera mercadería: $2,500",
+     "desde": 0.519
+    },
+    {
+     "en": "Paperwork: $1,000",
+     "es": "Trámites: $1,000",
+     "desde": 0.8292
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_serv3",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "receipt",
+     "no": "0601",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "The napkin",
+      "es": "La servilleta"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 120,
+       "s": 0.66
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "supplies",
+     "label": {
+      "en": "Grinders",
+      "es": "Molinillos"
+     },
+     "amount": -4200,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "fridge",
+     "label": {
+      "en": "Cold & brew",
+      "es": "Frío y café"
+     },
+     "amount": -8000,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "build",
+     "label": {
+      "en": "Counter, paint",
+      "es": "Mostrador"
+     },
+     "amount": -8800,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "ads",
+     "label": {
+      "en": "Sign",
+      "es": "Cartel"
+     },
+     "amount": -1600,
+     "en": 0.1048,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "cash",
+     "label": {
+      "en": "Register",
+      "es": "Caja"
+     },
+     "amount": -900,
+     "en": 0.3651,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "milk",
+     "label": {
+      "en": "First stock",
+      "es": "Mercadería"
+     },
+     "amount": -2500,
+     "en": 0.6092,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "check",
+     "label": {
+      "en": "Paperwork",
+      "es": "Trámites"
+     },
+     "amount": -1000,
+     "en": 0.9498,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 44400,
+     "en": 0.1048,
+     "mas": 0.1
+    },
+    {
+     "v": 43500,
+     "en": 0.3651,
+     "mas": 0.1
+    },
+    {
+     "v": 41000,
+     "en": 0.6092,
+     "mas": 0.1
+    },
+    {
+     "v": 40000,
+     "en": 0.9498,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.2633,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.5249,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "sello",
+     "en": 0.835,
+     "mas": 0.3,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": [
+    {
+     "k": "e5a_serv",
+     "p": {
+      "v": "total"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_lata",
+     "p": {
+      "v": "queda"
+     },
+     "en": 0.3692
+    },
+    {
+     "k": "e5a_noche",
+     "p": {
+      "v": "rie"
+     },
+     "en": 0.7964
+    }
+   ],
+   "sub": [
+    {
+     "en": "Total: $40,000",
+     "es": "Total: $40,000",
+     "desde": 0
+    },
+    {
+     "en": "$40,000 left in the bank",
+     "es": "$40,000 quedan en el banco",
+     "desde": 0.3771
+    },
+    {
+     "en": "You laugh out loud.",
+     "es": "Te reís en voz alta.",
+     "desde": 0.8043
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_tot",
+     "en": 0,
+     "hasta": 2.25,
+     "icon": "receipt",
+     "no": "0601",
+     "max": 2,
+     "width": 520,
+     "title": {
+      "en": "The napkin",
+      "es": "La servilleta"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1640,
+       "y": 120,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_tot",
+     "icon": "receipt",
+     "label": {
+      "en": "9 lines",
+      "es": "9 renglones"
+     },
+     "amount": -40000,
+     "en": 0,
+     "mas": 0.05
+    },
+    {
+     "c": "callout",
+     "en": 0.4899,
+     "mas": 0.05,
+     "hasta": 1.85,
+     "at": {
+      "x": 1000,
+      "y": 700
+     },
+     "dx": 340,
+     "dy": -340,
+     "icon": "piggy",
+     "text": "$40,000",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "ding",
+     "en": 0.4899,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l07": {
+   "toma": [
+    {
+     "k": "e5a_serv",
+     "p": {
+      "v": "falta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_gota",
+     "en": 0.6312
+    }
+   ],
+   "sub": [
+    {
+     "en": "Look at the napkin again.",
+     "es": "Mirá la servilleta otra vez.",
+     "desde": 0
+    },
+    {
+     "en": "No line for water.",
+     "es": "No hay renglón para el agua.",
+     "desde": 0.6784
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6941,
+     "mas": 0.4,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": [
+    {
+     "k": "e5a_febrero",
+     "en": 0
+    },
+    {
+     "k": "e5a_ray",
+     "en": 0.2095
+    },
+    {
+     "k": "e5a_ray",
+     "p": {
+      "v": "mostrador"
+     },
+     "en": 0.6052
+    },
+    {
+     "k": "e5a_ray",
+     "p": {
+      "v": "atras"
+     },
+     "en": 0.8147
+    }
+   ],
+   "sub": [
+    {
+     "en": "February",
+     "es": "Febrero",
+     "desde": 0
+    },
+    {
+     "en": "Ray, your plumber, looks for…",
+     "es": "Ray, tu plomero, busca…",
+     "desde": 0.1875
+    },
+    {
+     "en": "Behind the counter…",
+     "es": "Atrás del mostrador…",
+     "desde": 0.6862
+    },
+    {
+     "en": "…and in the back.",
+     "es": "…y al fondo.",
+     "desde": 0.8965
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "RAY",
+     "sub": {
+      "en": "PLUMBER",
+      "es": "PLOMERO"
+     },
+     "icon": "repair",
+     "at": {
+      "x": 90,
+      "y": 130
+     },
+     "en": 0.1952,
+     "hasta": 3.01
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.1952,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "click_luz",
+     "en": 0.6939,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.9043,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "e5a_ray",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_ray",
+     "p": {
+      "v": "telefonos"
+     },
+     "en": 0.6207
+    }
+   ],
+   "sub": [
+    {
+     "en": "“This was a phone repair place.”",
+     "es": "“Esto era un local de celulares.”",
+     "desde": 0
+    },
+    {
+     "en": "“Phones don’t need a sink.”",
+     "es": "“Los celulares no necesitan pileta.”",
+     "desde": 0.6331
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": [
+    {
+     "k": "e5a_uso",
+     "en": 0
+    },
+    {
+     "k": "e5a_uso",
+     "p": {
+      "v": "sello"
+     },
+     "en": 0.4099
+    },
+    {
+     "k": "e5a_uso",
+     "p": {
+      "v": "planos"
+     },
+     "en": 0.6083
+    },
+    {
+     "k": "e5a_uso",
+     "p": {
+      "v": "freno"
+     },
+     "en": 0.7868
+    }
+   ],
+   "sub": [
+    {
+     "en": "Phone store → food business",
+     "es": "De celulares a comida",
+     "desde": 0
+    },
+    {
+     "en": "“Change of use”",
+     "es": "“Cambio de uso”",
+     "desde": 0.3713
+    },
+    {
+     "en": "County health has to approve…",
+     "es": "Salud del condado tiene que aprobar…",
+     "desde": 0.5495
+    },
+    {
+     "en": "…your drawings…",
+     "es": "…tus planos…",
+     "desde": 0.774
+    },
+    {
+     "en": "…before anyone builds.",
+     "es": "…antes de que alguien construya.",
+     "desde": 0.8454
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3779,
+     "mas": 0.05,
+     "hasta": 2.6,
+     "at": {
+      "x": 960,
+      "y": 500
+     },
+     "dx": 340,
+     "dy": -270,
+     "icon": "store",
+     "text": {
+      "en": "CHANGE OF USE",
+      "es": "CAMBIO DE USO"
+     },
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.3779,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.7398,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.852,
+     "mas": 0.3,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": [
+    {
+     "k": "e5a_almanaque",
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "And it says the review takes…",
+     "es": "Y dice que la revisión tarda…",
+     "desde": 0
+    },
+    {
+     "en": "6 to 8 weeks. At least.",
+     "es": "De 6 a 8 semanas. Mínimo.",
+     "desde": 0.6582
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.6786,
+     "mas": 0.05,
+     "hasta": 1.8,
+     "at": {
+      "x": 1180,
+      "y": 720
+     },
+     "dx": 300,
+     "dy": -120,
+     "icon": "calendar",
+     "text": {
+      "en": "6–8 weeks",
+      "es": "6–8 semanas"
+     },
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 2.4
+    }
+   ],
+   "pausa": 1.4
+  },
+  "s03_l04": {
+   "toma": [
+    {
+     "k": "e5a_piletas",
+     "en": 0
+    },
+    {
+     "k": "e5a_piletas",
+     "p": {
+      "v": "triple"
+     },
+     "en": 0.2085
+    },
+    {
+     "k": "e5a_piletas",
+     "p": {
+      "v": "trapeador"
+     },
+     "en": 0.4408
+    },
+    {
+     "k": "e5a_piletas",
+     "p": {
+      "v": "grasa"
+     },
+     "en": 0.6245
+    },
+    {
+     "k": "e5a_piletas",
+     "p": {
+      "v": "todas"
+     },
+     "en": 0.8357
+    }
+   ],
+   "sub": [
+    {
+     "en": "1. Hand sink",
+     "es": "1. Lavamanos",
+     "desde": 0
+    },
+    {
+     "en": "2. Three-compartment sink",
+     "es": "2. Pileta de tres bachas",
+     "desde": 0.2163
+    },
+    {
+     "en": "3. Mop sink",
+     "es": "3. Pileta para trapeador",
+     "desde": 0.4485
+    },
+    {
+     "en": "4. Grease trap",
+     "es": "4. Trampa de grasa",
+     "desde": 0.6323
+    },
+    {
+     "en": "For a coffee shop.",
+     "es": "Para un café.",
+     "desde": 0.8434
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0854,
+     "mas": -0.1,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.2241,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.4563,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.6401,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": -0.2,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": [
+    {
+     "k": "e5a_cano",
+     "en": 0
+    },
+    {
+     "k": "e5a_cano",
+     "p": {
+      "v": "cable"
+     },
+     "en": 0.2823
+    },
+    {
+     "k": "e5a_cano",
+     "p": {
+      "v": "trampa"
+     },
+     "en": 0.6647
+    }
+   ],
+   "sub": [
+    {
+     "en": "New pipes…",
+     "es": "Caños nuevos…",
+     "desde": 0
+    },
+    {
+     "en": "…and a bigger electrical line:",
+     "es": "…y una línea eléctrica más grande:",
+     "desde": 0.1093
+    },
+    {
+     "en": "Pipes + power: $14,500",
+     "es": "Caños + luz: $14,500",
+     "desde": 0.3242
+    },
+    {
+     "en": "Grease trap: $3,500",
+     "es": "Trampa de grasa: $3,500",
+     "desde": 0.6735
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_obra",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "repair",
+     "no": "0602",
+     "max": 3,
+     "width": 520,
+     "title": {
+      "en": "Hidden cost #1",
+      "es": "Costo oculto #1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 130,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra",
+     "icon": "repair",
+     "label": {
+      "en": "Pipes + power",
+      "es": "Caños + luz"
+     },
+     "amount": -14500,
+     "en": 0.333,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra",
+     "icon": "supplies",
+     "label": {
+      "en": "Grease trap",
+      "es": "Trampa de grasa"
+     },
+     "amount": -3500,
+     "en": 0.8662,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 25500,
+     "en": 0.333,
+     "mas": 0.1
+    },
+    {
+     "v": 22000,
+     "en": 0.8662,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.333,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.8662,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": [
+    {
+     "k": "e5a_papeles",
+     "en": 0
+    },
+    {
+     "k": "e5a_papeles",
+     "p": {
+      "v": "permisos"
+     },
+     "en": 0.5824
+    }
+   ],
+   "sub": [
+    {
+     "en": "Drawings: $2,500",
+     "es": "Planos: $2,500",
+     "desde": 0
+    },
+    {
+     "en": "Permits & fees: $1,400",
+     "es": "Permisos y tasas: $1,400",
+     "desde": 0.5939
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_obra2",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "repair",
+     "no": "0602",
+     "max": 4,
+     "width": 520,
+     "title": {
+      "en": "Hidden cost #1",
+      "es": "Costo oculto #1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 130,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra2",
+     "icon": "repair",
+     "label": {
+      "en": "Pipes + power",
+      "es": "Caños + luz"
+     },
+     "amount": -14500,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra2",
+     "icon": "supplies",
+     "label": {
+      "en": "Grease trap",
+      "es": "Trampa de grasa"
+     },
+     "amount": -3500,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra2",
+     "icon": "build",
+     "label": {
+      "en": "Drawings",
+      "es": "Planos"
+     },
+     "amount": -2500,
+     "en": 0.2678,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra2",
+     "icon": "check",
+     "label": {
+      "en": "Permits",
+      "es": "Permisos"
+     },
+     "amount": -1400,
+     "en": 0.8501,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 19500,
+     "en": 0.2678,
+     "mas": 0.1
+    },
+    {
+     "v": 18100,
+     "en": 0.8501,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.2678,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.6053,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.8501,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l07": {
+   "toma": [
+    {
+     "k": "e5a_balde",
+     "en": 0
+    },
+    {
+     "k": "e5a_balde",
+     "p": {
+      "v": "cero"
+     },
+     "en": 0.2883
+    },
+    {
+     "k": "e5a_balde",
+     "p": {
+      "v": "renta"
+     },
+     "en": 0.6594
+    }
+   ],
+   "sub": [
+    {
+     "en": "And while you wait, rent.",
+     "es": "Y mientras esperás, alquiler.",
+     "desde": 0
+    },
+    {
+     "en": "Not one cup sold.",
+     "es": "Sin vender un solo vaso.",
+     "desde": 0.2972
+    },
+    {
+     "en": "2 extra months: $4,000",
+     "es": "2 meses extra: $4,000",
+     "desde": 0.9019
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5a_obra3",
+     "en": 0,
+     "hasta": "fin",
+     "icon": "repair",
+     "no": "0602",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "Hidden cost #1",
+      "es": "Costo oculto #1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 130,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra3",
+     "icon": "repair",
+     "label": {
+      "en": "Pipes + power",
+      "es": "Caños + luz"
+     },
+     "amount": -14500,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra3",
+     "icon": "supplies",
+     "label": {
+      "en": "Grease trap",
+      "es": "Trampa de grasa"
+     },
+     "amount": -3500,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra3",
+     "icon": "build",
+     "label": {
+      "en": "Drawings",
+      "es": "Planos"
+     },
+     "amount": -2500,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra3",
+     "icon": "check",
+     "label": {
+      "en": "Permits",
+      "es": "Permisos"
+     },
+     "amount": -1400,
+     "en": 0,
+     "mas": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_obra3",
+     "icon": "key",
+     "label": {
+      "en": "2 months rent",
+      "es": "2 meses alquiler"
+     },
+     "amount": -4000,
+     "en": 0.9108,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 14100,
+     "en": 0.9108,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.9108,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l08": {
+   "toma": [
+    {
+     "k": "e5a_total",
+     "en": 0
+    },
+    {
+     "k": "e5a_total",
+     "p": {
+      "v": "maquinas"
+     },
+     "en": 0.3996
+    },
+    {
+     "k": "e5a_total",
+     "p": {
+      "v": "tapado"
+     },
+     "en": 0.6923
+    }
+   ],
+   "sub": [
+    {
+     "en": "$25,900",
+     "es": "$25,900",
+     "desde": 0
+    },
+    {
+     "en": "Almost 3 espresso machines…",
+     "es": "Casi 3 máquinas de espresso…",
+     "desde": 0.4082
+    },
+    {
+     "en": "…no customer will ever see.",
+     "es": "…que ningún cliente va a ver.",
+     "desde": 0.7009
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0,
+     "mas": 0.05,
+     "hasta": 2.23,
+     "at": {
+      "x": 960,
+      "y": 640
+     },
+     "dx": 340,
+     "dy": -340,
+     "icon": "repair",
+     "text": "−$25,900",
+     "color": "#E4513F"
+    },
+    {
+     "c": "barras",
+     "en": 0.4168,
+     "mas": 0.5,
+     "hasta": 1.9,
+     "x": 1690,
+     "y": 340,
+     "w": 380,
+     "h": 440,
+     "items": [
+      {
+       "v": 25900,
+       "icon": "repair",
+       "color": "#E4513F"
+      },
+      {
+       "v": 9000,
+       "icon": "supplies",
+       "color": "#F5B83D"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.9,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.4168,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7094,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": [
+    {
+     "k": "e5a_total",
+     "p": {
+      "v": "colchon"
+     },
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your $40,000 cushion…",
+     "es": "Tu colchón de $40,000…",
+     "desde": 0
+    },
+    {
+     "en": "…is now $14,100.",
+     "es": "…ahora es de $14,100.",
+     "desde": 0.5284
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0781,
+     "mas": 0.05,
+     "hasta": 1.07,
+     "at": {
+      "x": 960,
+      "y": 640
+     },
+     "dx": 360,
+     "dy": -320,
+     "icon": "piggy",
+     "text": "$40,000",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.5469,
+     "mas": 0.05,
+     "hasta": 1.9,
+     "at": {
+      "x": 900,
+      "y": 700
+     },
+     "dx": 420,
+     "dy": -380,
+     "icon": "piggy",
+     "text": "$14,100",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.5469,
+     "mas": -0.3,
+     "gan": -9
+    }
+   ],
+   "pausa": 1.4
+  },
+  "s03_l10": {
+   "toma": [
+    {
+     "k": "e5a_russ_cafe",
+     "en": 0
+    },
+    {
+     "k": "e5a_russ_cafe",
+     "p": {
+      "v": "da"
+     },
+     "en": 0.7314
+    }
+   ],
+   "sub": {
+    "en": "One cold afternoon, Russ crosses the street.",
+    "es": "Una tarde fría, Russ cruza la calle."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.7848,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l11": {
+   "toma": [
+    {
+     "k": "e5a_russ_cafe",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_russ_cafe",
+     "p": {
+      "v": "agujero"
+     },
+     "en": 0.5119
+    }
+   ],
+   "sub": [
+    {
+     "en": "“You look frozen.”",
+     "es": "“Estás congelada.”",
+     "desde": 0
+    },
+    {
+     "en": "“You could’ve just stayed.”",
+     "es": "“Podrías haberte quedado.”",
+     "desde": 0.5279
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "RUSS",
+     "sub": {
+      "en": "ACROSS THE STREET",
+      "es": "ENFRENTE"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.03,
+     "hasta": 2.2
+    }
+   ]
+  },
+  "s03_l12": {
+   "toma": [
+    {
+     "k": "e5a_russ_cafe",
+     "p": {
+      "v": "toma"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5a_russ_cafe",
+     "p": {
+      "v": "blend"
+     },
+     "en": 0.5373
+    }
+   ],
+   "sub": [
+    {
+     "en": "The coffee is good.",
+     "es": "El café está bueno.",
+     "desde": 0
+    },
+    {
+     "en": "It’s the blend you picked.",
+     "es": "Es la mezcla que elegiste vos.",
+     "desde": 0.6201
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  }
+ }
+}

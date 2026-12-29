@@ -1,0 +1,2618 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "4": {
+   "musica": "tema_verano",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5b_mayo",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 3,
+      "icon": "store",
+      "sub": {
+       "en": "MAY 1",
+       "es": "1 DE MAYO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "5": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5b_averia",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 4,
+      "icon": "repair",
+      "sub": {
+       "en": "HIDDEN COST #2 · THE MACHINE",
+       "es": "COSTO OCULTO #2 · LA MÁQUINA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "6": {
+   "musica": "tema_invierno",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5b_otono",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 5,
+      "icon": "coins",
+      "sub": {
+       "en": "THE TWO DOLLAR WAR",
+       "es": "LA GUERRA DE LOS 2 DÓLARES"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s04_l00": {
+   "toma": [
+    {
+     "k": "e5b_mayo",
+     "p": {
+      "v": "llega",
+      "ev": [
+       1.82
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_mayo",
+     "p": {
+      "v": "cenital"
+     },
+     "en": 0.3558
+    },
+    {
+     "k": "e5b_mayo",
+     "p": {
+      "v": "su"
+     },
+     "en": 0.6872
+    },
+    {
+     "k": "e5b_mayo",
+     "p": {
+      "v": "tuya"
+     },
+     "en": 0.8749
+    }
+   ],
+   "sub": [
+    {
+     "en": "May 1, 6:02. Dot stops in the street.",
+     "es": "1 de mayo, 6:02. Dot frena en la calle.",
+     "desde": 0
+    },
+    {
+     "en": "She looks at his door…",
+     "es": "Mira la puerta de él…",
+     "desde": 0.6949
+    },
+    {
+     "en": "…and at yours.",
+     "es": "…y la tuya.",
+     "desde": 0.8825
+    }
+   ],
+   "caja": [
+    {
+     "v": 14100,
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -18
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7025,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ]
+  },
+  "s04_l01": {
+   "toma": [
+    {
+     "k": "e5b_dot",
+     "p": {
+      "v": "su"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_dot",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.4576
+    },
+    {
+     "k": "e5b_dot",
+     "p": {
+      "v": "dos",
+      "ev": [
+       1.2
+      ]
+     },
+     "en": 0.7538
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Six years over there.”",
+     "es": "“Seis años ahí enfrente.”",
+     "desde": 0
+    },
+    {
+     "en": "“I’m not leaving him, hon.”",
+     "es": "“No lo voy a dejar, querida.”",
+     "desde": 0.4646
+    },
+    {
+     "en": "“I’ll just drink twice.”",
+     "es": "“Voy a tomar el doble.”",
+     "desde": 0.7607
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DOT",
+     "sub": {
+      "en": "retired mail carrier",
+      "es": "cartera jubilada"
+     },
+     "icon": "heart",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.8
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.9686,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s04_l02": {
+   "toma": [
+    {
+     "k": "e5b_june",
+     "p": {
+      "v": "calculadora"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_june",
+     "p": {
+      "v": "equipo"
+     },
+     "en": 0.4298
+    },
+    {
+     "k": "e5b_june",
+     "p": {
+      "v": "horas",
+      "ev": [
+       0.1,
+       1.31
+      ]
+     },
+     "en": 0.6434
+    }
+   ],
+   "sub": [
+    {
+     "en": "You’ve hired June",
+     "es": "Contrataste a June",
+     "desde": 0
+    },
+    {
+     "en": "+ a part-timer",
+     "es": "+ alguien part-time",
+     "desde": 0.4366
+    },
+    {
+     "en": "$14 an hour",
+     "es": "$14 la hora",
+     "desde": 0.6502
+    },
+    {
+     "en": "$14/h · 60 h a week",
+     "es": "$14/h · 60 h por semana",
+     "desde": 0.8152
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "JUNE",
+     "sub": {
+      "en": "barista",
+      "es": "barista"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.95
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6571,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.822,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s04_l03": {
+   "toma": [
+    {
+     "k": "e5b_latte",
+     "p": {
+      "v": "taza"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_latte",
+     "p": {
+      "v": "precio",
+      "ev": [
+       1.04
+      ]
+     },
+     "en": 0.2639
+    },
+    {
+     "k": "e5b_latte",
+     "p": {
+      "v": "costo",
+      "ev": [
+       0.48,
+       0.81,
+       1.24,
+       1.86
+      ]
+     },
+     "en": 0.5966
+    }
+   ],
+   "sub": [
+    {
+     "en": "Here’s what fools everyone",
+     "es": "Acá está lo que engaña a todos",
+     "desde": 0
+    },
+    {
+     "en": "A latte: $5.25",
+     "es": "Un latte: $5.25",
+     "desde": 0.4018
+    },
+    {
+     "en": "Coffee, milk, cup: $1.05",
+     "es": "Café, leche y vaso: $1.05",
+     "desde": 0.8608
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.4091,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.8681,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s04_l04": {
+   "toma": [
+    {
+     "k": "e5b_ticket",
+     "p": {
+      "v": "entero",
+      "ev": [
+       0.56
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_ticket",
+     "p": {
+      "v": "insumos",
+      "ev": [
+       0.79
+      ]
+     },
+     "en": 0.4315
+    },
+    {
+     "k": "e5b_ticket",
+     "p": {
+      "v": "tarjeta",
+      "ev": [
+       1.45
+      ]
+     },
+     "en": 0.6853
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your average order…",
+     "es": "Tu pedido promedio…",
+     "desde": 0
+    },
+    {
+     "en": "Average order: $7.00",
+     "es": "Pedido promedio: $7.00",
+     "desde": 0.2569
+    },
+    {
+     "en": "Ingredients: −$2.10",
+     "es": "Ingredientes: −$2.10",
+     "desde": 0.5393
+    },
+    {
+     "en": "Card reader: −$0.33",
+     "es": "Lector de tarjeta: −$0.33",
+     "desde": 0.9039
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2633,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.5457,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.6982,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "monedas",
+     "en": 0.9103,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s04_l05": {
+   "toma": [
+    {
+     "k": "e5b_ticket",
+     "p": {
+      "v": "queda",
+      "ev": [
+       1.3
+      ]
+     },
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "Not everyone taps…",
+     "es": "No todos pagan con tarjeta…",
+     "desde": 0
+    },
+    {
+     "en": "You keep $4.62 per order",
+     "es": "Te quedan $4.62 por pedido",
+     "desde": 0.7269
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.7455,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s04_l06": {
+   "toma": [
+    {
+     "k": "e5b_mes",
+     "p": {
+      "v": "caen",
+      "ev": [
+       1.88,
+       2.53,
+       3.43,
+       4.42,
+       5.51,
+       6.48
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_mes",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.4356
+    },
+    {
+     "k": "e5b_mes",
+     "p": {
+      "v": "pila",
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.8083
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then the month arrives",
+     "es": "Entonces llega el mes",
+     "desde": 0
+    },
+    {
+     "en": "Fixed costs: −$8,706 a month",
+     "es": "Costos fijos: −$8,706 por mes",
+     "desde": 0.8134
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5b_mes",
+     "en": 0.1823,
+     "mas": -0.4,
+     "hasta": "fin",
+     "icon": "calendar",
+     "no": "0501",
+     "max": 5,
+     "width": 560,
+     "title": {
+      "en": "One month",
+      "es": "Un mes"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1560,
+       "y": 110,
+       "s": 0.72
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5b_mes",
+     "icon": "house",
+     "label": {
+      "en": "Rent",
+      "es": "Alquiler"
+     },
+     "amount": -2000,
+     "en": 0.1823,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5b_mes",
+     "icon": "staff",
+     "label": {
+      "en": "Staff",
+      "es": "Sueldos"
+     },
+     "amount": -4004,
+     "en": 0.2501,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5b_mes",
+     "icon": "loan",
+     "label": {
+      "en": "Loan",
+      "es": "Préstamo"
+     },
+     "amount": -952,
+     "en": 0.3435,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5b_mes",
+     "icon": "power",
+     "label": {
+      "en": "Utilities",
+      "es": "Servicios"
+     },
+     "amount": -750,
+     "en": 0.446,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5b_mes",
+     "icon": "supplies",
+     "label": {
+      "en": "Everything else",
+      "es": "Todo lo demás"
+     },
+     "amount": -1000,
+     "en": 0.8186,
+     "mas": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.1823,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.5
+    },
+    {
+     "s": "pop",
+     "en": 0.2501,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.3435,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.446,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.559,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.6605,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8186,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s04_l07": {
+   "toma": [
+    {
+     "k": "e5b_pizarra",
+     "p": {
+      "v": "june",
+      "ev": [
+       2.21
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_pizarra",
+     "p": {
+      "v": "rodea",
+      "ev": [
+       0.46
+      ]
+     },
+     "en": 0.4852
+    },
+    {
+     "k": "e5b_pizarra",
+     "p": {
+      "v": "semana",
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.7522
+    },
+    {
+     "k": "e5b_pizarra",
+     "p": {
+      "v": "cero",
+      "ev": [
+       0.43
+      ]
+     },
+     "en": 0.8944
+    }
+   ],
+   "sub": [
+    {
+     "en": "June writes on the chalkboard",
+     "es": "June escribe en la pizarra",
+     "desde": 0
+    },
+    {
+     "en": "63",
+     "es": "63",
+     "desde": 0.2853
+    },
+    {
+     "en": "63 orders a day",
+     "es": "63 pedidos por día",
+     "desde": 0.4919
+    },
+    {
+     "en": "63 a day, 7 days a week",
+     "es": "63 por día, los 7 días",
+     "desde": 0.7588
+    },
+    {
+     "en": "…just to make zero",
+     "es": "…solo para empatar",
+     "desde": 0.9011
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -17,
+     "hasta": 1.8
+    },
+    {
+     "s": "sello",
+     "en": 0.292,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9783,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s04_l08": {
+   "toma": [
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "ancho",
+      "mes": "MAY",
+      "a": 55,
+      "n": 3,
+      "ev": [
+       0.94
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "ancho",
+      "de": 14100,
+      "a": 13016,
+      "ev": [
+       0.24
+      ]
+     },
+     "en": 0.5938
+    }
+   ],
+   "sub": [
+    {
+     "en": "May: 55 orders a day",
+     "es": "Mayo: 55 pedidos por día",
+     "desde": 0
+    },
+    {
+     "en": "May: −$1,084",
+     "es": "Mayo: −$1,084",
+     "desde": 0.69
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.7024,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1190,
+      "y": 640
+     },
+     "dx": 250,
+     "dy": -150,
+     "icon": "calendar",
+     "value": -1084
+    }
+   ],
+   "caja": [
+    {
+     "v": 13016,
+     "en": 0.7024,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.6187,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.7024,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s04_l09": {
+   "toma": [
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "fila",
+      "mes": "JUNE",
+      "de": 55,
+      "a": 70,
+      "n": 7,
+      "ev": [
+       1.07
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "ancho",
+      "de": 13016,
+      "a": 14011,
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.2913
+    },
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "larga",
+      "mes": "JULY",
+      "de": 70,
+      "a": 74,
+      "n": 10,
+      "ev": [
+       0.59
+      ]
+     },
+     "en": 0.5149
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "tu",
+      "de": 14011,
+      "a": 15560,
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.7693
+    }
+   ],
+   "sub": [
+    {
+     "en": "June: 70 a day…",
+     "es": "Junio: 70 por día…",
+     "desde": 0
+    },
+    {
+     "en": "June: +$995",
+     "es": "Junio: +$995",
+     "desde": 0.2978
+    },
+    {
+     "en": "July: 74 a day…",
+     "es": "Julio: 74 por día…",
+     "desde": 0.5214
+    },
+    {
+     "en": "July: +$1,549",
+     "es": "Julio: +$1,549",
+     "desde": 0.7758
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3042,
+     "mas": 0.05,
+     "hasta": 1.53,
+     "at": {
+      "x": 1190,
+      "y": 640
+     },
+     "dx": 250,
+     "dy": -150,
+     "icon": "calendar",
+     "value": 995
+    },
+    {
+     "c": "callout",
+     "en": 0.7823,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1170,
+      "y": 700
+     },
+     "dx": 260,
+     "dy": -170,
+     "icon": "calendar",
+     "value": 1549
+    }
+   ],
+   "caja": [
+    {
+     "v": 14011,
+     "en": 0.3042,
+     "mas": 0.1
+    },
+    {
+     "v": 15560,
+     "en": 0.7823,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.3042,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.7823,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.5279,
+     "mas": 0.0,
+     "gan": -16
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s04_l10": {
+   "toma": [
+    {
+     "k": "e5b_espia",
+     "p": {
+      "v": "june"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_espia",
+     "p": {
+      "v": "lente",
+      "ev": [
+       0.4
+      ]
+     },
+     "en": 0.3487
+    },
+    {
+     "k": "e5b_antes",
+     "p": {
+      "v": "adentro",
+      "ev": [
+       1.21
+      ]
+     },
+     "en": 0.688
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I counted their door.”",
+     "es": "“Conté su puerta.”",
+     "desde": 0
+    },
+    {
+     "en": "“A hundred and ten.”",
+     "es": "“Ciento diez.”",
+     "desde": 0.3566
+    },
+    {
+     "en": "“You did 190 in there.”",
+     "es": "“Vos hacías 190 ahí.”",
+     "desde": 0.6959
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3645,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8799,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s05_l00": {
+   "toma": [
+    {
+     "k": "e5b_sabado",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_sabado",
+     "p": {
+      "v": "reloj"
+     },
+     "en": 0.2648
+    },
+    {
+     "k": "e5b_sabado",
+     "p": {
+      "v": "fila"
+     },
+     "en": 0.553
+    },
+    {
+     "k": "e5b_sabado",
+     "p": {
+      "v": "palanca"
+     },
+     "en": 0.8328
+    }
+   ],
+   "sub": [
+    {
+     "en": "A Saturday in August",
+     "es": "Un sábado de agosto",
+     "desde": 0
+    },
+    {
+     "en": "8:40 a.m.",
+     "es": "8:40 de la mañana",
+     "desde": 0.2727
+    },
+    {
+     "en": "12 people in line",
+     "es": "12 personas en la fila",
+     "desde": 0.561
+    },
+    {
+     "en": "Your best line ever",
+     "es": "Tu mejor fila",
+     "desde": 0.8407
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.2806,
+     "mas": 0.0,
+     "gan": -12,
+     "hasta": 1.6
+    },
+    {
+     "s": "ding",
+     "en": 0.8487,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ],
+   "pausa": 0.3
+  },
+  "s05_l01": {
+   "toma": [
+    {
+     "k": "e5b_averia",
+     "p": {
+      "v": "tose",
+      "ev": [
+       1.82
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_averia",
+     "p": {
+      "v": "manometro",
+      "ev": [
+       0.05
+      ]
+     },
+     "en": 0.6331
+    },
+    {
+     "k": "e5b_tu_cara",
+     "p": {
+      "v": "cara"
+     },
+     "en": 1.0163
+    }
+   ],
+   "sub": {
+    "en": "Your used machine gives up",
+    "es": "Tu máquina usada se rinde"
+   },
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.5735,
+     "mas": 0.0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "build"
+      },
+      {
+       "n": 2,
+       "icon": "repair",
+       "linea": "s05_l01",
+       "en": 0.7647,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.5735,
+     "mas": 0.0,
+     "gan": -6
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.6618,
+     "mas": 0.0,
+     "gan": -5
+    },
+    {
+     "s": "click_luz",
+     "en": 0.7647,
+     "mas": 0.3,
+     "gan": -8
+    }
+   ],
+   "pausa": 1.3
+  },
+  "s05_l02": {
+   "toma": [
+    {
+     "k": "e5b_tecnico",
+     "p": {
+      "v": "pieza",
+      "ev": [
+       0.27
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_caldera",
+     "p": {
+      "v": "agua"
+     },
+     "en": 0.2018
+    },
+    {
+     "k": "e5b_caldera",
+     "p": {
+      "v": "anios"
+     },
+     "en": 0.6222
+    }
+   ],
+   "sub": [
+    {
+     "en": "Scale.",
+     "es": "Sarro.",
+     "desde": 0
+    },
+    {
+     "en": "Minerals from the water…",
+     "es": "Minerales del agua…",
+     "desde": 0.2111
+    },
+    {
+     "en": "…years of mornings",
+     "es": "…años de mañanas",
+     "desde": 0.6316
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -12
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.6409,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.5
+    }
+   ]
+  },
+  "s05_l03": {
+   "toma": [
+    {
+     "k": "e5b_factura",
+     "p": {
+      "v": "horas",
+      "ev": [
+       1.15
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_factura",
+     "p": {
+      "v": "partes",
+      "ev": [
+       0.28
+      ]
+     },
+     "en": 0.337
+    },
+    {
+     "k": "e5b_factura",
+     "p": {
+      "v": "total",
+      "ev": [
+       1.16
+      ]
+     },
+     "en": 0.569
+    },
+    {
+     "k": "e5b_factura",
+     "p": {
+      "v": "semana",
+      "ev": [
+       1.2
+      ]
+     },
+     "en": 0.8347
+    }
+   ],
+   "sub": [
+    {
+     "en": "6 hours of a technician…",
+     "es": "6 horas de técnico…",
+     "desde": 0
+    },
+    {
+     "en": "6 h × $135",
+     "es": "6 h × $135",
+     "desde": 0.1198
+    },
+    {
+     "en": "+ $840 in parts",
+     "es": "+ $840 en repuestos",
+     "desde": 0.3659
+    },
+    {
+     "en": "Total: −$1,650",
+     "es": "Total: −$1,650",
+     "desde": 0.574
+    },
+    {
+     "en": "Parts: next week",
+     "es": "Los repuestos: la semana que viene",
+     "desde": 0.8398
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 1.8
+    },
+    {
+     "s": "pop",
+     "en": 0.1249,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "monedas",
+     "en": 0.371,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.5791,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9668,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s05_l04": {
+   "toma": [
+    {
+     "k": "e5b_russ",
+     "p": {
+      "v": "campana",
+      "ev": [
+       0.36
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_russ",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0.1788
+    },
+    {
+     "k": "e5b_russ",
+     "p": {
+      "v": "jadea"
+     },
+     "en": 0.6176
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then the bell rings",
+     "es": "Entonces suena la campanita",
+     "desde": 0
+    },
+    {
+     "en": "It’s Russ, with a machine",
+     "es": "Es Russ, con una máquina",
+     "desde": 0.1859
+    },
+    {
+     "en": "…and a cardiologist",
+     "es": "…y un cardiólogo",
+     "desde": 0.6248
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.0482,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "whoosh",
+     "en": 0.1931,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ],
+   "pausa": 0.4
+  },
+  "s05_l05": {
+   "toma": [
+    {
+     "k": "e5b_russ",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_russ",
+     "p": {
+      "v": "habla2"
+     },
+     "en": 0.3947
+    }
+   ],
+   "sub": [
+    {
+     "en": "“You made me buy this.”",
+     "es": "“Vos me hiciste comprar esto.”",
+     "desde": 0
+    },
+    {
+     "en": "“Something would die on a Saturday.”",
+     "es": "“Algo se iba a morir un sábado.”",
+     "desde": 0.4061
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "RUSS",
+     "sub": {
+      "en": "your old boss",
+      "es": "tu ex jefe"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.2
+    }
+   ]
+  },
+  "s05_l06": {
+   "toma": [
+    {
+     "k": "e5b_etiqueta",
+     "p": {
+      "v": "etiqueta"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Your handwriting",
+    "es": "Tu letra"
+   },
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.5143,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s05_l07": {
+   "toma": [
+    {
+     "k": "e5b_chica",
+     "p": {
+      "v": "june"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_chica",
+     "p": {
+      "v": "mitad",
+      "ev": [
+       0.2
+      ]
+     },
+     "en": 0.2023
+    },
+    {
+     "k": "e5b_chica",
+     "p": {
+      "v": "agosto",
+      "ev": [
+       0.1,
+       1.04
+      ]
+     },
+     "en": 0.4189
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "cerca",
+      "de": 15560,
+      "a": 13796,
+      "ev": [
+       0.34
+      ]
+     },
+     "en": 0.709
+    }
+   ],
+   "sub": [
+    {
+     "en": "One group head",
+     "es": "Una sola boca",
+     "desde": 0
+    },
+    {
+     "en": "Half the speed",
+     "es": "La mitad de velocidad",
+     "desde": 0.1544
+    },
+    {
+     "en": "Half your line walks",
+     "es": "Media fila se va",
+     "desde": 0.2076
+    },
+    {
+     "en": "August: 62 a day",
+     "es": "Agosto: 62 por día",
+     "desde": 0.4242
+    },
+    {
+     "en": "August: −$1,764",
+     "es": "Agosto: −$1,764",
+     "desde": 0.761
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.7663,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1150,
+      "y": 620
+     },
+     "dx": 260,
+     "dy": -120,
+     "icon": "calendar",
+     "value": -1764
+    }
+   ],
+   "caja": [
+    {
+     "v": 13796,
+     "en": 0.7663,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0.2129,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "drain",
+     "en": 0.7663,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s05_l08": {
+   "toma": [
+    {
+     "k": "e5b_rojos",
+     "p": {
+      "ev": [
+       0.44,
+       0.44
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "tu",
+      "de": 15560,
+      "a": 13796,
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.385
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your second red month",
+     "es": "Tu segundo mes en rojo",
+     "desde": 0
+    },
+    {
+     "en": "$13,796 left",
+     "es": "Te quedan $13,796",
+     "desde": 0.5257
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.0568,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.5366,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s06_l00": {
+   "toma": [
+    {
+     "k": "e5b_otono",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_otono",
+     "p": {
+      "v": "buzos"
+     },
+     "en": 0.2373
+    },
+    {
+     "k": "e5b_jarros",
+     "p": {
+      "v": "pared"
+     },
+     "en": 0.4251
+    },
+    {
+     "k": "e5b_jarros",
+     "p": {
+      "v": "feo"
+     },
+     "en": 0.7636
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then September happens",
+     "es": "Entonces llega septiembre",
+     "desde": 0
+    },
+    {
+     "en": "Students, sweaters…",
+     "es": "Estudiantes, buzos…",
+     "desde": 0.2447
+    },
+    {
+     "en": "A wall of named mugs",
+     "es": "Una pared de jarros con nombre",
+     "desde": 0.4326
+    },
+    {
+     "en": "Dot’s is the ugly one",
+     "es": "El de Dot es el feo",
+     "desde": 0.7711
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.2522,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.4401,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.9114,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s06_l01": {
+   "toma": [
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "mostrador",
+      "mes": "SEPTEMBER",
+      "de": 62,
+      "a": 84,
+      "n": 10,
+      "ev": [
+       0.17
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "ancho",
+      "mes": "OCTOBER",
+      "de": 84,
+      "a": 98,
+      "n": 12,
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.2019
+    },
+    {
+     "k": "e5b_ganancia",
+     "p": {
+      "v": "oct",
+      "ev": [
+       0.17
+      ]
+     },
+     "en": 0.3777
+    },
+    {
+     "k": "e5b_ganancia",
+     "p": {
+      "v": "dic",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.7325
+    }
+   ],
+   "sub": [
+    {
+     "en": "84 orders a day…",
+     "es": "84 pedidos por día…",
+     "desde": 0
+    },
+    {
+     "en": "…then 98",
+     "es": "…después 98",
+     "desde": 0.2344
+    },
+    {
+     "en": "October: +$4,875",
+     "es": "Octubre: +$4,875",
+     "desde": 0.463
+    },
+    {
+     "en": "December: +$5,430",
+     "es": "Diciembre: +$5,430",
+     "desde": 0.7935
+    }
+   ],
+   "caja": [
+    {
+     "v": 16731,
+     "en": 0.2147,
+     "mas": 0.1
+    },
+    {
+     "v": 21606,
+     "en": 0.4694,
+     "mas": 0.1
+    },
+    {
+     "v": 26204,
+     "en": 0.7454,
+     "mas": 0.1
+    },
+    {
+     "v": 31634,
+     "en": 0.7999,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.4694,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.7999,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l02": {
+   "toma": [
+    {
+     "k": "e5b_poster",
+     "p": {
+      "v": "nieve"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_poster",
+     "p": {
+      "v": "llaves"
+     },
+     "en": 0.1618
+    },
+    {
+     "k": "e5b_poster",
+     "p": {
+      "v": "pega",
+      "ev": [
+       0.64
+      ]
+     },
+     "en": 0.4658
+    },
+    {
+     "k": "e5b_poster",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.798
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then January",
+     "es": "Entonces, enero",
+     "desde": 0
+    },
+    {
+     "en": "One year after the keys",
+     "es": "Un año después de las llaves",
+     "desde": 0.1677
+    },
+    {
+     "en": "Corey tapes a poster",
+     "es": "Corey pega un cartel",
+     "desde": 0.4717
+    },
+    {
+     "en": "ANY DRINK $2",
+     "es": "CUALQUIER BEBIDA $2",
+     "desde": 0.9217
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "COREY",
+     "sub": {
+      "en": "the boss’s son",
+      "es": "el hijo del jefe"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.4777,
+     "hasta": 6.52,
+     "mas": 0.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.542,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9276,
+     "mas": 0.0,
+     "gan": -7
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l03": {
+   "toma": [
+    {
+     "k": "e5b_cruzan",
+     "p": {
+      "v": "salen"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_cruzan",
+     "p": {
+      "v": "dot"
+     },
+     "en": 0.7801
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your line crosses the road",
+     "es": "Tu fila cruza la calle",
+     "desde": 0
+    },
+    {
+     "en": "Even Dot.",
+     "es": "Hasta Dot.",
+     "desde": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.82,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s06_l04": {
+   "toma": [
+    {
+     "k": "e5b_dot",
+     "p": {
+      "v": "nieve"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_dot",
+     "p": {
+      "v": "gob"
+     },
+     "en": 0.4378
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Two dollars, hon. I love you…”",
+     "es": "“Dos dólares, querida. Te quiero…”",
+     "desde": 0
+    },
+    {
+     "en": "“…but I was a government employee.”",
+     "es": "“…pero fui empleada pública.”",
+     "desde": 0.4478
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6676,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s06_l05": {
+   "toma": [
+    {
+     "k": "e5b_match",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Do we match it?”",
+    "es": "“¿Lo igualamos?”"
+   },
+   "pausa": 1.0
+  },
+  "s06_l06": {
+   "toma": [
+    {
+     "k": "e5b_cuenta",
+     "p": {
+      "v": "precio",
+      "ev": [
+       1.97
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_cuenta",
+     "p": {
+      "v": "resta",
+      "ev": [
+       0.32,
+       2.09,
+       2.74
+      ]
+     },
+     "en": 0.3299
+    },
+    {
+     "k": "e5b_cuenta",
+     "p": {
+      "v": "queda"
+     },
+     "en": 0.7382
+    }
+   ],
+   "sub": [
+    {
+     "en": "Do the math first",
+     "es": "Primero, la cuenta",
+     "desde": 0
+    },
+    {
+     "en": "At $2.00…",
+     "es": "A $2.00…",
+     "desde": 0.2183
+    },
+    {
+     "en": "− $1.05 coffee, milk, cup",
+     "es": "− $1.05 café, leche, vaso",
+     "desde": 0.336
+    },
+    {
+     "en": "− $0.17 card reader",
+     "es": "− $0.17 tarjeta",
+     "desde": 0.5895
+    },
+    {
+     "en": "You keep $0.78",
+     "es": "Te quedan $0.78",
+     "desde": 0.7443
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2244,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.3804,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "sello",
+     "en": 0.5956,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "monedas",
+     "en": 0.7504,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l07": {
+   "toma": [
+    {
+     "k": "e5b_373",
+     "p": {
+      "v": "mar",
+      "ev": [
+       1.19
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_373",
+     "p": {
+      "v": "russ",
+      "ev": [
+       0.71
+      ]
+     },
+     "en": 0.5025
+    },
+    {
+     "k": "e5b_373",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0.812
+    }
+   ],
+   "sub": [
+    {
+     "en": "You’d need…",
+     "es": "Necesitarías…",
+     "desde": 0
+    },
+    {
+     "en": "373 customers a day",
+     "es": "373 clientes por día",
+     "desde": 0.0638
+    },
+    {
+     "en": "Russ's place has never seen that",
+     "es": "Lo de Russ nunca vio eso",
+     "desde": 0.5106
+    },
+    {
+     "en": "Nobody on this street has",
+     "es": "Nadie en esta calle",
+     "desde": 0.82
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.0718,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "pop",
+     "en": 0.6163,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s06_l08": {
+   "toma": [
+    {
+     "k": "e5b_borra",
+     "p": {
+      "v": "borra",
+      "ev": [
+       0.57
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_borra",
+     "p": {
+      "v": "saluda"
+     },
+     "en": 0.4652
+    }
+   ],
+   "sub": [
+    {
+     "en": "So you don’t match it",
+     "es": "Así que no lo igualás",
+     "desde": 0
+    },
+    {
+     "en": "Same prices, more names",
+     "es": "Los mismos precios, más nombres",
+     "desde": 0.4771
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.45,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.8183,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s06_l09": {
+   "toma": [
+    {
+     "k": "e5b_dia",
+     "p": {
+      "v": "fila",
+      "mes": "JANUARY",
+      "de": 98,
+      "a": 66,
+      "n": 4,
+      "ev": [
+       0.91
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_frasco",
+     "p": {
+      "v": "cerca",
+      "frio": 1,
+      "de": 31634,
+      "a": 32075,
+      "ev": [
+       0.35
+      ]
+     },
+     "en": 0.4803
+    }
+   ],
+   "sub": [
+    {
+     "en": "January: 66 a day",
+     "es": "Enero: 66 por día",
+     "desde": 0
+    },
+    {
+     "en": "January: +$441",
+     "es": "Enero: +$441",
+     "desde": 0.5644
+    },
+    {
+     "en": "+$441. For a month.",
+     "es": "+$441. En todo un mes.",
+     "desde": 0.9095
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5728,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1150,
+      "y": 620
+     },
+     "dx": 260,
+     "dy": -120,
+     "icon": "calendar",
+     "value": 441
+    }
+   ],
+   "caja": [
+    {
+     "v": 32075,
+     "en": 0.5728,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.5728,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s06_l10": {
+   "toma": [
+    {
+     "k": "e5b_corey",
+     "p": {
+      "v": "reloj"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_corey",
+     "p": {
+      "v": "toca"
+     },
+     "en": 0.4042
+    }
+   ],
+   "sub": [
+    {
+     "en": "One night at nine…",
+     "es": "Una noche, a las nueve…",
+     "desde": 0
+    },
+    {
+     "en": "It’s Corey.",
+     "es": "Es Corey.",
+     "desde": 0.8485
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 0.8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.2301,
+     "mas": 0.2,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.5242,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l11": {
+   "toma": [
+    {
+     "k": "e5b_corey",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“How do you make money at $2?”",
+    "es": "“¿Cómo ganás plata a $2?”"
+   }
+  },
+  "s06_l12": {
+   "toma": [
+    {
+     "k": "e5b_corey",
+     "p": {
+      "v": "libros"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_corey",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.6893
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Keys and books, same day.”",
+     "es": "“Las llaves y los libros, el mismo día.”",
+     "desde": 0
+    },
+    {
+     "en": "“I can’t read the books.”",
+     "es": "“No entiendo los libros.”",
+     "desde": 0.6992
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s06_l13": {
+   "toma": [
+    {
+     "k": "e5b_puerta",
+     "p": {
+      "v": "duda"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_puerta",
+     "p": {
+      "v": "meses"
+     },
+     "en": 0.4746
+    }
+   ],
+   "sub": [
+    {
+     "en": "You could let him drown",
+     "es": "Podrías dejar que se hunda",
+     "desde": 0
+    },
+    {
+     "en": "About three more months",
+     "es": "Unos tres meses más",
+     "desde": 0.4923
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0.5099,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 1.4
+    }
+   ],
+   "pausa": 1.3
+  },
+  "s06_l14": {
+   "toma": [
+    {
+     "k": "e5b_puerta",
+     "p": {
+      "v": "abre",
+      "ev": [
+       0.32
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e5b_napkin",
+     "p": {
+      "v": "dibuja",
+      "ev": [
+       0.35
+      ]
+     },
+     "en": 0.2056
+    },
+    {
+     "k": "e5b_napkin",
+     "p": {
+      "v": "corey"
+     },
+     "en": 0.5496
+    },
+    {
+     "k": "e5b_napkin",
+     "p": {
+      "v": "gratis"
+     },
+     "en": 0.7175
+    },
+    {
+     "k": "e5b_napkin",
+     "p": {
+      "v": "russ",
+      "ev": [
+       0.15
+      ]
+     },
+     "en": 0.8573
+    }
+   ],
+   "sub": [
+    {
+     "en": "Instead…",
+     "es": "Pero no…",
+     "desde": 0
+    },
+    {
+     "en": "You pull out a napkin",
+     "es": "Sacás una servilleta",
+     "desde": 0.1047
+    },
+    {
+     "en": "The 78 cents",
+     "es": "Los 78 centavos",
+     "desde": 0.3289
+    },
+    {
+     "en": "For free.",
+     "es": "Gratis.",
+     "desde": 0.5564
+    },
+    {
+     "en": "Russ offered $15 an hour for this",
+     "es": "Russ te ofrecía $15 la hora por esto",
+     "desde": 0.8641
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -12
+    },
+    {
+     "s": "whoosh",
+     "en": 0.1116,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "ding",
+     "en": 0.5633,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.871,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l15": {
+   "toma": [
+    {
+     "k": "e5b_arranca",
+     "p": {
+      "ev": [
+       0.37
+      ]
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "The poster is gone by morning",
+    "es": "A la mañana, el cartel no está"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -11
+    },
+    {
+     "s": "ding",
+     "en": 0.7586,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.6
+  }
+ }
+}

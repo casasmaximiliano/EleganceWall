@@ -1,0 +1,2166 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "caja_fuera_al_final": true
+ },
+ "secciones": {
+  "7": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5c_buzon",
+    "p": {},
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 6,
+      "icon": "receipt",
+      "sub": {
+       "en": "HIDDEN COST #3",
+       "es": "COSTO OCULTO #3"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     },
+     {
+      "s": "sello",
+      "mas": 0.75,
+      "gan": -9
+     }
+    ]
+   }
+  },
+  "8": {
+   "musica": "tema_apertura",
+   "musica_gan": -6
+  },
+  "9": {
+   "musica": "tema_cierre",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e5c_lunes",
+    "p": {
+     "v": "calle"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 7,
+      "icon": "key",
+      "sub": {
+       "en": "THE OFFER",
+       "es": "LA OFERTA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s07_l00": {
+   "toma": [
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "mesas"
+     },
+     "en": 0.1242
+    },
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "fila"
+     },
+     "en": 0.2133
+    },
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "mejor"
+     },
+     "en": 0.3104
+    },
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "calle"
+     },
+     "en": 0.6305
+    },
+    {
+     "k": "e5c_primavera",
+     "p": {
+      "v": "mejor"
+     },
+     "en": 0.7357
+    }
+   ],
+   "sub": [
+    {
+     "en": "February: 72 orders a day",
+     "es": "Febrero: 72 pedidos por día",
+     "desde": 0
+    },
+    {
+     "en": "March: 94 a day",
+     "es": "Marzo: 94 por día",
+     "desde": 0.2238
+    },
+    {
+     "en": "April: 108 a day",
+     "es": "Abril: 108 por día",
+     "desde": 0.3209
+    },
+    {
+     "en": "Best month: +$6,261",
+     "es": "El mejor mes: +$6,261",
+     "desde": 0.7462
+    }
+   ],
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0.7462,
+     "mas": -0.95,
+     "hasta": "fin",
+     "x": 1500,
+     "y": 400,
+     "w": 700,
+     "h": 540,
+     "items": [
+      {
+       "v": 1272,
+       "icon": "flower",
+       "label": "FEB",
+       "color": "#5AA9E6"
+      },
+      {
+       "v": 4321,
+       "icon": "flower",
+       "label": "MAR",
+       "color": "#2FAE74"
+      },
+      {
+       "v": 6261,
+       "icon": "star",
+       "label": "APR",
+       "color": "#F5B83D"
+      }
+     ]
+    }
+   ],
+   "caja": [
+    {
+     "v": 33347,
+     "en": 0.0
+    },
+    {
+     "v": 37668,
+     "en": 0.2238
+    },
+    {
+     "v": 43929,
+     "en": 0.7462
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.2238
+    },
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.7462
+    }
+   ]
+  },
+  "s07_l01": {
+   "toma": [
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "cuenta",
+      "ev": 0.86
+     },
+     "en": 0.296
+    }
+   ],
+   "sub": [
+    {
+     "en": "Twelve months",
+     "es": "Doce meses",
+     "desde": 0
+    },
+    {
+     "en": "In the account: $43,929",
+     "es": "En la cuenta: $43,929",
+     "desde": 0.5041
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "gan": -12,
+     "en": 0.5041
+    }
+   ]
+  },
+  "s07_l02": {
+   "toma": [
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "june"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "deuda",
+      "ev": 1.33
+     },
+     "en": 0.2216
+    },
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "nada"
+     },
+     "en": 0.6978
+    }
+   ],
+   "sub": [
+    {
+     "en": "Cute.",
+     "es": "Qué tierna.",
+     "desde": 0
+    },
+    {
+     "en": "You still owe the bank",
+     "es": "Todavía le debés al banco",
+     "desde": 0.2426
+    },
+    {
+     "en": "You owe: $43,768",
+     "es": "Debés: $43,768",
+     "desde": 0.4916
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JUNE",
+      "es": "JUNE"
+     },
+     "icon": "staff",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s07_l03": {
+   "toma": [
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "pilas"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_cierre",
+     "p": {
+      "v": "shock"
+     },
+     "en": 0.5495
+    }
+   ],
+   "sub": {
+    "en": "$43,929 vs $43,768",
+    "es": "$43,929 contra $43,768"
+   },
+   "pausa": 1.3,
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -10,
+     "en": 0.6998
+    }
+   ]
+  },
+  "s07_l04": {
+   "toma": [
+    {
+     "k": "e5c_sobre",
+     "p": {
+      "v": "desliza"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_sobre",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.4727
+    },
+    {
+     "k": "e5c_sobre",
+     "p": {
+      "v": "recibo"
+     },
+     "en": 0.628
+    },
+    {
+     "k": "e5c_sobre",
+     "p": {
+      "v": "sobra"
+     },
+     "en": 0.7907
+    }
+   ],
+   "sub": [
+    {
+     "en": "Who takes taxes out of your pay?",
+     "es": "¿Quién te retiene los impuestos?",
+     "desde": 0
+    },
+    {
+     "en": "Nobody has.",
+     "es": "Nadie.",
+     "desde": 0.4874
+    },
+    {
+     "en": "There is no pay.",
+     "es": "No hay sueldo.",
+     "desde": 0.6428
+    },
+    {
+     "en": "Just whatever's left.",
+     "es": "Solo lo que sobra.",
+     "desde": 0.8055
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.2268,
+     "hasta": 2.6,
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 60,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "build"
+      },
+      {
+       "n": 2,
+       "t": 0,
+       "icon": "repair"
+      },
+      {
+       "n": 3,
+       "linea": "s07_l04",
+       "en": 0.2268,
+       "icon": "receipt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "stinger_costo",
+     "en": 0.2268,
+     "gan": -8
+    }
+   ]
+  },
+  "s07_l05": {
+   "toma": [
+    {
+     "k": "e5c_contador",
+     "p": {
+      "v": "sello",
+      "ev": 1.29
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_contador",
+     "p": {
+      "v": "maquina",
+      "ev": 1.16
+     },
+     "en": 0.173
+    },
+    {
+     "k": "e5c_contador",
+     "p": {
+      "v": "suma",
+      "ev": 0.88
+     },
+     "en": 0.3448
+    },
+    {
+     "k": "e5c_contador",
+     "p": {
+      "v": "total",
+      "ev": 1.17
+     },
+     "en": 0.6092
+    }
+   ],
+   "sub": [
+    {
+     "en": "For taxes, your accountant…",
+     "es": "Para los impuestos, tu contador…",
+     "desde": 0
+    },
+    {
+     "en": "writes the equipment off slowly",
+     "es": "descuenta los equipos de a poco",
+     "desde": 0.185
+    },
+    {
+     "en": "adds back the loan you paid: $6,232",
+     "es": "suma lo que pagaste del préstamo: $6,232",
+     "desde": 0.3568
+    },
+    {
+     "en": "Taxable profit: $24,947",
+     "es": "Ganancia imponible: $24,947",
+     "desde": 0.7436
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -9,
+     "en": 0.1341
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.3568
+    },
+    {
+     "s": "pop",
+     "gan": -9,
+     "en": 0.7436
+    }
+   ]
+  },
+  "s07_l06": {
+   "toma": [
+    {
+     "k": "e5c_dolar",
+     "p": {
+      "v": "dolar"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_dolar",
+     "p": {
+      "v": "quince",
+      "ev": 0.39
+     },
+     "en": 0.2472
+    },
+    {
+     "k": "e5c_dolar",
+     "p": {
+      "v": "noventa",
+      "ev": 0.96
+     },
+     "en": 0.4176
+    },
+    {
+     "k": "e5c_dolar",
+     "p": {
+      "v": "frascos"
+     },
+     "en": 0.5931
+    },
+    {
+     "k": "e5c_dolar",
+     "p": {
+      "v": "monto",
+      "ev": 0.2
+     },
+     "en": 0.7888
+    }
+   ],
+   "sub": [
+    {
+     "en": "Social Security + Medicare",
+     "es": "Seguridad Social + Medicare",
+     "desde": 0
+    },
+    {
+     "en": "15.3%",
+     "es": "15,3%",
+     "desde": 0.2838
+    },
+    {
+     "en": "…of a little over 92¢ of each dollar",
+     "es": "…de un poco más de 92 ¢ de cada dólar",
+     "desde": 0.4284
+    },
+    {
+     "en": "−$3,525",
+     "es": "−$3,525",
+     "desde": 0.7996
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5c_tax",
+     "en": 0.7996,
+     "mas": -0.3,
+     "hasta": "linea:s07_l09",
+     "icon": "receipt",
+     "no": "0509",
+     "max": 4,
+     "width": 640,
+     "title": {
+      "en": "THE TAX BILL",
+      "es": "LOS IMPUESTOS"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1640,
+       "y": 40,
+       "s": 0.62
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_tax",
+     "icon": "percent",
+     "label": {
+      "en": "Self-employment 15.3%",
+      "es": "Autónomos 15,3%"
+     },
+     "amount": -3525,
+     "en": 0.7996
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "gan": -13,
+     "en": 0.7996
+    }
+   ]
+  },
+  "s07_l07": {
+   "toma": [
+    {
+     "k": "e5c_estado",
+     "p": {
+      "v": "pa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_estado",
+     "p": {
+      "v": "pafajo",
+      "ev": 0.2
+     },
+     "en": 0.3539
+    },
+    {
+     "k": "e5c_estado",
+     "p": {
+      "v": "pgh"
+     },
+     "en": 0.5872
+    },
+    {
+     "k": "e5c_estado",
+     "p": {
+      "v": "pghfajo",
+      "ev": 0.2
+     },
+     "en": 0.8289
+    }
+   ],
+   "sub": [
+    {
+     "en": "Pennsylvania: 3.07%",
+     "es": "Pennsylvania: 3,07%",
+     "desde": 0
+    },
+    {
+     "en": "−$766",
+     "es": "−$766",
+     "desde": 0.3676
+    },
+    {
+     "en": "Pittsburgh: 3%",
+     "es": "Pittsburgh: 3%",
+     "desde": 0.601
+    },
+    {
+     "en": "−$748",
+     "es": "−$748",
+     "desde": 0.8427
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e5c_tax",
+     "icon": "house",
+     "label": {
+      "en": "Pennsylvania 3.07%",
+      "es": "Pennsylvania 3,07%"
+     },
+     "amount": -766,
+     "en": 0.3676
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_tax",
+     "icon": "store",
+     "label": {
+      "en": "Pittsburgh 3%",
+      "es": "Pittsburgh 3%"
+     },
+     "amount": -748,
+     "en": 0.8427
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.3676
+    },
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.8427
+    }
+   ]
+  },
+  "s07_l08": {
+   "toma": [
+    {
+     "k": "e5c_total",
+     "p": {
+      "v": "cae",
+      "ev": 0.2
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_total",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.5363
+    }
+   ],
+   "sub": [
+    {
+     "en": "Total: −$5,039",
+     "es": "Total: −$5,039",
+     "desde": 0
+    },
+    {
+     "en": "before federal income tax",
+     "es": "antes del impuesto federal",
+     "desde": 0.5623
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -10,
+     "en": 0.0
+    }
+   ]
+  },
+  "s07_l09": {
+   "toma": [
+    {
+     "k": "e5c_retrato",
+     "p": {
+      "v": "mira",
+      "ev": 0.72
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_retrato",
+     "p": {
+      "v": "manda",
+      "ev": 0.2
+     },
+     "en": 0.1693
+    },
+    {
+     "k": "e5c_retrato",
+     "p": {
+      "v": "gasto",
+      "ev": 0.54
+     },
+     "en": 0.5517
+    },
+    {
+     "k": "e5c_retrato",
+     "p": {
+      "v": "banco",
+      "ev": 1.02
+     },
+     "en": 0.6817
+    }
+   ],
+   "sub": [
+    {
+     "en": "And here's the insult.",
+     "es": "Y acá viene el insulto.",
+     "desde": 0
+    },
+    {
+     "en": "$6,232 paid on the loan",
+     "es": "$6,232 pagados del préstamo",
+     "desde": 0.1818
+    },
+    {
+     "en": "isn't an expense",
+     "es": "no son un gasto",
+     "desde": 0.5643
+    },
+    {
+     "en": "You pay tax on money the bank has",
+     "es": "Pagás impuesto por plata del banco",
+     "desde": 0.6942
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -8,
+     "en": 0.6136
+    },
+    {
+     "s": "whoosh",
+     "gan": -13,
+     "en": 0.6942
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s08_l00": {
+   "toma": [
+    {
+     "k": "e5c_anio",
+     "p": {
+      "v": "barra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_anio",
+     "p": {
+      "v": "tazas",
+      "ev": 1.94
+     },
+     "en": 0.1779
+    },
+    {
+     "k": "e5c_anio",
+     "p": {
+      "v": "ventas",
+      "ev": 0.2
+     },
+     "en": 0.6213
+    }
+   ],
+   "sub": [
+    {
+     "en": "One year.",
+     "es": "Un año.",
+     "desde": 0
+    },
+    {
+     "en": "29,430 orders",
+     "es": "29,430 pedidos",
+     "desde": 0.1947
+    },
+    {
+     "en": "Sales: $206,010",
+     "es": "Ventas: $206,010",
+     "desde": 0.6381
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5c_pyl",
+     "en": 0.6381,
+     "mas": -0.3,
+     "hasta": "linea:s08_l04",
+     "icon": "receipt",
+     "no": "0509",
+     "max": 6,
+     "width": 640,
+     "title": {
+      "en": "YEAR ONE",
+      "es": "AÑO UNO"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1680,
+       "y": 30,
+       "s": 0.56
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "income",
+     "label": {
+      "en": "Sales",
+      "es": "Ventas"
+     },
+     "amount": 206010,
+     "en": 0.6381
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -11,
+     "en": 0.6381
+    }
+   ]
+  },
+  "s08_l01": {
+   "toma": [
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "granos",
+      "ev": 0.86
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "tarjeta",
+      "ev": 1.01
+     },
+     "en": 0.5384
+    }
+   ],
+   "sub": [
+    {
+     "en": "Ingredients",
+     "es": "Ingredientes",
+     "desde": 0
+    },
+    {
+     "en": "Ingredients: −$61,803",
+     "es": "Ingredientes: −$61,803",
+     "desde": 0.1326
+    },
+    {
+     "en": "Card reader: −$8,256",
+     "es": "Tarjetas: −$8,256",
+     "desde": 0.7218
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "supplies",
+     "label": {
+      "en": "Ingredients",
+      "es": "Ingredientes"
+     },
+     "amount": -61803,
+     "en": 0.1326
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "percent",
+     "label": {
+      "en": "Card fees",
+      "es": "Comisiones"
+     },
+     "amount": -8256,
+     "en": 0.7218
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1326
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7218
+    }
+   ]
+  },
+  "s08_l02": {
+   "toma": [
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "equipo",
+      "ev": 1.11
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "alquiler",
+      "ev": 0.64
+     },
+     "en": 0.3849
+    },
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "prestamo",
+      "ev": 0.51
+     },
+     "en": 0.6689
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your two people",
+     "es": "Tus dos empleados",
+     "desde": 0
+    },
+    {
+     "en": "Staff: −$48,048",
+     "es": "Personal: −$48,048",
+     "desde": 0.1486
+    },
+    {
+     "en": "Rent: −$24,000",
+     "es": "Alquiler: −$24,000",
+     "desde": 0.4782
+    },
+    {
+     "en": "Loan: −$11,424",
+     "es": "Préstamo: −$11,424",
+     "desde": 0.7412
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "staff",
+     "label": {
+      "en": "Staff",
+      "es": "Personal"
+     },
+     "amount": -48048,
+     "en": 0.1486
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "key",
+     "label": {
+      "en": "Rent",
+      "es": "Alquiler"
+     },
+     "amount": -24000,
+     "en": 0.4782
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "bank",
+     "label": {
+      "en": "Loan",
+      "es": "Préstamo"
+     },
+     "amount": -11424,
+     "en": 0.7412
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1486
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.4782
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7412
+    }
+   ]
+  },
+  "s08_l03": {
+   "toma": [
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "luz",
+      "ev": 1.97
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "maquina",
+      "ev": 0.93
+     },
+     "en": 0.3792
+    },
+    {
+     "k": "e5c_gasto",
+     "p": {
+      "v": "queda",
+      "ev": 1.12
+     },
+     "en": 0.6553
+    }
+   ],
+   "sub": [
+    {
+     "en": "Utilities, insurance, everything else",
+     "es": "Servicios, seguro y todo lo demás",
+     "desde": 0
+    },
+    {
+     "en": "Everything else: −$21,000",
+     "es": "Todo lo demás: −$21,000",
+     "desde": 0.2103
+    },
+    {
+     "en": "Dead machine: −$1,650",
+     "es": "La máquina muerta: −$1,650",
+     "desde": 0.4823
+    },
+    {
+     "en": "Left for you: $29,829",
+     "es": "Te quedan: $29,829",
+     "desde": 0.7806
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "power",
+     "label": {
+      "en": "Utilities",
+      "es": "Servicios"
+     },
+     "amount": -9000,
+     "en": 0.2103
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "supplies",
+     "label": {
+      "en": "Other",
+      "es": "Otros"
+     },
+     "amount": -12000,
+     "en": 0.2103
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_pyl",
+     "icon": "repair",
+     "label": {
+      "en": "Dead machine",
+      "es": "Máquina"
+     },
+     "amount": -1650,
+     "en": 0.4823
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2103
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -13,
+     "en": 0.4823
+    },
+    {
+     "s": "ding",
+     "gan": -9,
+     "en": 0.7806
+    }
+   ]
+  },
+  "s08_l04": {
+   "toma": [
+    {
+     "k": "e5c_horas",
+     "p": {
+      "v": "reloj",
+      "ev": 0.6
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_horas",
+     "p": {
+      "v": "tu",
+      "ev": 0.36
+     },
+     "en": 0.2724
+    },
+    {
+     "k": "e5c_horas",
+     "p": {
+      "v": "june",
+      "ev": 0.6
+     },
+     "en": 0.6273
+    },
+    {
+     "k": "e5c_horas",
+     "p": {
+      "v": "russ",
+      "ev": 0.72
+     },
+     "en": 0.827
+    }
+   ],
+   "sub": [
+    {
+     "en": "68 hours a week",
+     "es": "68 horas por semana",
+     "desde": 0
+    },
+    {
+     "en": "You: $8.44 an hour",
+     "es": "Vos: $8.44 la hora",
+     "desde": 0.3215
+    },
+    {
+     "en": "June: $14",
+     "es": "June: $14",
+     "desde": 0.6433
+    },
+    {
+     "en": "Russ paid you: $17",
+     "es": "Russ te pagaba: $17",
+     "desde": 0.843
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "gan": -14,
+     "en": 0
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -8,
+     "en": 0.3215
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7152
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.9337
+    }
+   ]
+  },
+  "s08_l05": {
+   "toma": [
+    {
+     "k": "e5c_recibo_june",
+     "p": {
+      "v": "muestra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_recibo_june",
+     "p": {
+      "v": "tu"
+     },
+     "en": 0.5044
+    }
+   ],
+   "sub": {
+    "en": "Lowest paid in your own shop",
+    "es": "La peor paga de tu propio local"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "gan": -15,
+     "en": 0
+    }
+   ]
+  },
+  "s08_l06": {
+   "toma": [
+    {
+     "k": "e5c_comparar",
+     "p": {
+      "v": "viejo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_comparar",
+     "p": {
+      "v": "pilavieja",
+      "ev": 0.2
+     },
+     "en": 0.3392
+    },
+    {
+     "k": "e5c_comparar",
+     "p": {
+      "v": "pilas",
+      "ev": 0.8
+     },
+     "en": 0.6739
+    }
+   ],
+   "sub": [
+    {
+     "en": "After Social Security, state and city taxes",
+     "es": "Después de Seguridad Social, estado y ciudad",
+     "desde": 0
+    },
+    {
+     "en": "Old job: $34,322",
+     "es": "Trabajo viejo: $34,322",
+     "desde": 0.352
+    },
+    {
+     "en": "Your shop paid…",
+     "es": "Tu local te pagó…",
+     "desde": 0.6867
+    },
+    {
+     "en": "Your shop: $24,790",
+     "es": "Tu local: $24,790",
+     "desde": 0.7689
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.352
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -11,
+     "en": 0.7689
+    }
+   ]
+  },
+  "s08_l07": {
+   "toma": [
+    {
+     "k": "e5c_puerta",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_puerta",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0.6633
+    }
+   ],
+   "pausa": 2.0,
+   "sfx": [
+    {
+     "s": "click_luz",
+     "gan": -10,
+     "en": 0.4667
+    }
+   ]
+  },
+  "s09_l00": {
+   "toma": [
+    {
+     "k": "e5c_lunes",
+     "p": {
+      "v": "reloj",
+      "ev": 1.39
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_lunes",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0.5119
+    },
+    {
+     "k": "e5c_lunes",
+     "p": {
+      "v": "apoya",
+      "ev": 0.49
+     },
+     "en": 0.7124
+    }
+   ],
+   "sub": [
+    {
+     "en": "The next Monday. 6:02.",
+     "es": "El lunes siguiente. 6:02.",
+     "desde": 0
+    },
+    {
+     "en": "Russ walks in…",
+     "es": "Entra Russ…",
+     "desde": 0.5351
+    },
+    {
+     "en": "and sets your old keys down",
+     "es": "y deja tus llaves viejas",
+     "desde": 0.6571
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "gan": -9,
+     "en": 0.2834
+    },
+    {
+     "s": "monedas",
+     "gan": -10,
+     "en": 0.814
+    }
+   ]
+  },
+  "s09_l01": {
+   "toma": [
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "corey"
+     },
+     "en": 0.3306
+    },
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "medico",
+      "ev": 0.29
+     },
+     "en": 0.5829
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "RUSS",
+      "es": "RUSS"
+     },
+     "icon": "you",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s09_l02": {
+   "toma": [
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "ofrece"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "sueldo",
+      "ev": 0.2
+     },
+     "en": 0.2226
+    },
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "mando",
+      "ev": 0.92
+     },
+     "en": 0.4817
+    },
+    {
+     "k": "e5c_russ",
+     "p": {
+      "v": "candado",
+      "ev": 1.41
+     },
+     "en": 0.7708
+    }
+   ],
+   "sub": [
+    {
+     "en": "Run mine too.",
+     "es": "Manejá el mío también.",
+     "desde": 0
+    },
+    {
+     "en": "$36,000 a year",
+     "es": "$36,000 por año",
+     "desde": 0.2366
+    },
+    {
+     "en": "Corey works under you",
+     "es": "Corey trabaja a tu cargo",
+     "desde": 0.4957
+    },
+    {
+     "en": "Or I lock the door in June",
+     "es": "O cierro en junio",
+     "desde": 0.7848
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "RUSS",
+      "es": "RUSS"
+     },
+     "icon": "you",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s09_l03": {
+   "toma": [
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "llaves",
+      "ev": 1.76
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "cobra",
+      "ev": 0.61
+     },
+     "en": 0.1695
+    },
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "cubre",
+      "ev": 0.51
+     },
+     "en": 0.3003
+    },
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "resta",
+      "ev": 0.52
+     },
+     "en": 0.5752
+    },
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.762
+    },
+    {
+     "k": "e5c_uno",
+     "p": {
+      "v": "corey",
+      "ev": 1.56
+     },
+     "en": 0.8415
+    }
+   ],
+   "sub": [
+    {
+     "en": "Option 1: you take the keys",
+     "es": "Opción 1: agarrás las llaves",
+     "desde": 0
+    },
+    {
+     "en": "He pays you $36,000",
+     "es": "Te paga $36,000",
+     "desde": 0.2152
+    },
+    {
+     "en": "Extra staff: −$28,028",
+     "es": "Personal extra: −$28,028",
+     "desde": 0.3379
+    },
+    {
+     "en": "You're up $7,972 a year",
+     "es": "Ganás $7,972 más por año",
+     "desde": 0.6133
+    },
+    {
+     "en": "running two places",
+     "es": "manejando dos locales",
+     "desde": 0.7701
+    },
+    {
+     "en": "Corey keeps his job and insurance",
+     "es": "Corey conserva trabajo y seguro",
+     "desde": 0.8496
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5c_op1",
+     "en": 0.2152,
+     "mas": -0.3,
+     "hasta": "linea:s09_l04",
+     "icon": "key",
+     "no": "0509",
+     "max": 6,
+     "width": 640,
+     "title": {
+      "en": "OPTION 1",
+      "es": "OPCIÓN 1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 40,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_op1",
+     "icon": "income",
+     "label": {
+      "en": "Salary",
+      "es": "Sueldo"
+     },
+     "amount": 36000,
+     "en": 0.2152
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_op1",
+     "icon": "staff",
+     "label": {
+      "en": "Extra staff",
+      "es": "Personal extra"
+     },
+     "amount": -28028,
+     "en": 0.3379
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.2152
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.3379
+    },
+    {
+     "s": "ka_ching",
+     "gan": -11,
+     "en": 0.6133
+    }
+   ]
+  },
+  "s09_l04": {
+   "toma": [
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "no"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "cierra"
+     },
+     "en": 0.1803
+    },
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "cruzan",
+      "ev": 0.2
+     },
+     "en": 0.3161
+    },
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "ayuda",
+      "ev": 0.67
+     },
+     "en": 0.569
+    },
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "pila",
+      "ev": 0.36
+     },
+     "en": 0.6396
+    },
+    {
+     "k": "e5c_dos",
+     "p": {
+      "v": "cartel",
+      "ev": 0.48
+     },
+     "en": 0.8993
+    }
+   ],
+   "sub": [
+    {
+     "en": "Option 2: you say no",
+     "es": "Opción 2: decís que no",
+     "desde": 0
+    },
+    {
+     "en": "His door closes",
+     "es": "Su puerta cierra",
+     "desde": 0.1896
+    },
+    {
+     "en": "In this story: 30 regulars cross daily",
+     "es": "En esta historia: cruzan 30 habituales por día",
+     "desde": 0.2535
+    },
+    {
+     "en": "One more helper",
+     "es": "Un ayudante más",
+     "desde": 0.5783
+    },
+    {
+     "en": "+$29,871 a year",
+     "es": "+$29,871 por año",
+     "desde": 0.6682
+    },
+    {
+     "en": "And his sign comes down",
+     "es": "Y su cartel se baja",
+     "desde": 0.9086
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e5c_op2",
+     "en": 0.3254,
+     "mas": -0.3,
+     "hasta": "linea:s09_l05",
+     "icon": "flag",
+     "no": "0509",
+     "max": 6,
+     "width": 640,
+     "title": {
+      "en": "OPTION 2",
+      "es": "OPCIÓN 2"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 40,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_op2",
+     "icon": "income",
+     "label": {
+      "en": "30 orders/day",
+      "es": "30 pedidos/día"
+     },
+     "amount": 49891,
+     "en": 0.3254
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5c_op2",
+     "icon": "staff",
+     "label": {
+      "en": "Extra staff",
+      "es": "Personal extra"
+     },
+     "amount": -20020,
+     "en": 0.6682
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "gan": -13,
+     "en": 0.1896
+    },
+    {
+     "s": "puerta_campanita",
+     "gan": -13,
+     "en": 0.4173
+    },
+    {
+     "s": "ka_ching",
+     "gan": -11,
+     "en": 0.6682
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -8,
+     "en": 0.9388
+    }
+   ]
+  },
+  "s09_l05": {
+   "toma": [
+    {
+     "k": "e5c_dif",
+     "p": {
+      "v": "numero",
+      "ev": 1.07
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_dif",
+     "p": {
+      "v": "mira"
+     },
+     "en": 0.5566
+    },
+    {
+     "k": "e5c_dif",
+     "p": {
+      "v": "vidrio"
+     },
+     "en": 0.778
+    }
+   ],
+   "sub": [
+    {
+     "en": "The difference…",
+     "es": "La diferencia…",
+     "desde": 0
+    },
+    {
+     "en": "$21,899 a year",
+     "es": "$21,899 por año",
+     "desde": 0.1938
+    },
+    {
+     "en": "the price of saving your replacement",
+     "es": "el precio de salvar a tu reemplazo",
+     "desde": 0.578
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -9,
+     "en": 0.1938
+    }
+   ]
+  },
+  "s09_l06": {
+   "toma": [
+    {
+     "k": "e5c_eleccion",
+     "p": {
+      "v": "llaves"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_eleccion",
+     "p": {
+      "v": "uno"
+     },
+     "en": 0.1951
+    },
+    {
+     "k": "e5c_eleccion",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.3547
+    },
+    {
+     "k": "e5c_eleccion",
+     "p": {
+      "v": "numero"
+     },
+     "en": 0.77
+    }
+   ],
+   "hud": [
+    {
+     "c": "pregunta",
+     "en": 0.7893,
+     "mas": -0.1,
+     "hasta": "fin",
+     "y": 350,
+     "icon": "key",
+     "q": {
+      "en": "Would you take the keys?",
+      "es": "¿Agarrarías las llaves?"
+     },
+     "disclaimer": false,
+     "options": [
+      {
+       "icon": "check",
+       "color": "#2FAE74"
+      },
+      {
+       "icon": "x",
+       "color": "#E4513F"
+      }
+     ]
+    }
+   ],
+   "sub": [
+    {
+     "en": "So would you?",
+     "es": "¿Vos qué harías?",
+     "desde": 0
+    },
+    {
+     "en": "1: take the keys",
+     "es": "1: agarrás las llaves",
+     "desde": 0.2145
+    },
+    {
+     "en": "2: let the door close",
+     "es": "2: dejás que cierre",
+     "desde": 0.374
+    },
+    {
+     "en": "Comment 1 or 2",
+     "es": "Comentá 1 o 2",
+     "desde": 0.7893
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2145
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.374
+    },
+    {
+     "s": "ding",
+     "gan": -10,
+     "en": 0.7893
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s09_l07": {
+   "toma": [
+    {
+     "k": "e5c_corey",
+     "p": {
+      "v": "asoma"
+     },
+     "en": 0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "gan": -8,
+     "en": 0
+    }
+   ]
+  },
+  "s09_l08": {
+   "toma": [
+    {
+     "k": "e5c_corey",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_corey",
+     "p": {
+      "v": "bebe"
+     },
+     "en": 0.5221
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "COREY",
+      "es": "COREY"
+     },
+     "icon": "you",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s09_l09": {
+   "toma": [
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "larga"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "june"
+     },
+     "en": 1.083
+    },
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "descuelga"
+     },
+     "en": 1.826
+    },
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "vuela",
+      "ev": 0.65
+     },
+     "en": 2.652
+    }
+   ],
+   "pausa": 3.2,
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 1.0,
+     "mas": 2.25,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 2.7,
+     "gan": -8
+    }
+   ],
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.1,
+     "hasta": "fin",
+     "bottom": 170,
+     "text": {
+      "en": "Illustrative story · Not financial advice",
+      "es": "Historia ilustrativa · No es asesoramiento financiero"
+     }
+    }
+   ]
+  },
+  "s09_l10": {
+   "toma": [
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "sonrisa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "quince",
+      "ev": 0.2
+     },
+     "en": 0.1657
+    },
+    {
+     "k": "e5c_final",
+     "p": {
+      "v": "mano"
+     },
+     "en": 0.5758
+    }
+   ],
+   "sub": [
+    {
+     "en": "Sure.",
+     "es": "Claro.",
+     "desde": 0
+    },
+    {
+     "en": "$15 an hour.",
+     "es": "$15 la hora.",
+     "desde": 0.1896
+    },
+    {
+     "en": "This time, you're paying.",
+     "es": "Esta vez pagás vos.",
+     "desde": 0.5996
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -9,
+     "en": 0.916
+    },
+    {
+     "s": "puerta_campanita",
+     "gan": -12,
+     "en": 0.916
+    }
+   ],
+   "pausa": -0.9
+  }
+ }
+}
