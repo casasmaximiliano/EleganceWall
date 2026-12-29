@@ -3683,11 +3683,10 @@ class Painter:
         rh = (by1 - by0 - 60) / rows
         page0 = (self.ep["n"] - 1) // 16 * 16 + 1
         nuevo = None
-        for n in range(page0, page0 + 16):
-            if n not in EPISODES:
-                continue
+        hechos = [n for n in range(page0, page0 + 16) if n in EPISODES]  # seguidos: un número salteado no deja hueco (29/12)
+        for k in range(16):
+            n = hechos[k] if k < len(hechos) else 10 ** 6
             # se llena primero la página izquierda (2 columnas x 4 filas) y después la derecha
-            k = n - page0
             pg, kk = divmod(k, 8)
             r, c = divmod(kk, 2)
             c += 2 * pg
