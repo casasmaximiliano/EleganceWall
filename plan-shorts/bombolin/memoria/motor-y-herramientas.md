@@ -133,3 +133,4 @@
 - **Prueba de los escenarios nuevos:** `episodios/prueba_lugares.py` (baño, jardín, bosque, casa de Abu, playa y empujar), con voces ya guardadas.
 - **Bailes propios:** `episodios/bailes.py`: dos pasos por personaje que se turnan cada 8 pulsos (Bombolín palmas y brazos arriba, Toto se hamaca y rebota, Lula flota, Zumbi hace un ocho, Abu tranquila). Salen solos en las canciones.
 - **Volver a renderizar una vista:** `3d/vistas.py` se salta las que ya existen; hay que apartar antes los archivos `<tema>_*` de `BOMBOLIN_VISTAS`.
+- **Ojos bizcos (28/12, lo vio el usuario en el capítulo del lunes):** de costado se movía solo la pupila móvil (la otra viene pintada) y de frente cada iris descansaba corrido distinto (Bombolín, 15 px hacia la nariz). Arreglado en `rig.py`: `_centrar` y `_with_pupils`. Revisar siempre ampliando las caras, no en la hoja chica. El capítulo del 28/12 y anteriores quedaron con el defecto.

@@ -44,6 +44,16 @@ def main():
         W, H = T._res()
         r = T._parte_job((dia, voces, cache, round(nf * uno / K), round(nf * (uno + 1) / K), nom(uno), W, H))
         return r[1] or 0
+    os.makedirs(out, exist_ok=True)
+    if not glob.glob(os.path.join(out, "*.wav")):  # el sonido entero, una sola vez, en un proceso aparte (después libera la memoria)
+        subprocess.run([sys.executable, "-c", f"""
+import sys, wave; sys.path.insert(0, {os.path.join(B, 'episodios')!r})
+import numpy as np, taller as T
+segs, ev, tot = T._armar({dia}, {voces!r}, {cache!r})
+mix = T.RT.mezclar({dia}, segs, ev, tot, False)
+mix = T.E.mix_audio(segs, ev, tot, False) if mix is None else mix
+w = wave.open({os.path.join(out, f'Bombolin_Dia{dia}.wav')!r}, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(T.PG.SR)
+w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()"""], check=True, stdout=subprocess.DEVNULL)
     quiero = [i for p in (solo or f"0-{K - 1}").split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
     cola, corre, fallos = [i for i in quiero if not os.path.exists(nom(i)) and not largo(i)], {}, {}
     ult = 0

@@ -69,22 +69,23 @@ def _cajas(carpeta, files):
     return {n: d[n][1] for n in files}
 
 
-OJOS_JUNTOS = 4.0  # diferencia máxima entre las dos pupilas, en px de 900 (más se ve bizco)
-
-# corrimiento de cada pupila en reposo (px de 900): Bombolín las tenía metidas hacia la nariz (bizco aun quieto)
-REPOSO = {("PIPO", None): (-6.0, 14.0), ("PIPO", "leve"): (-14.0,), ("PIPO", "tres4"): (-12.0,), ("TOTO", None): (0.0, 6.0),
-          ("TOTO", "tres4"): (-7.0,), ("ABU", None): (0.0, 4.0)}
+# corrimiento de la pupila móvil en reposo, de costado (px de 900); de frente se centra sola (Rig._centrar)
+REPOSO = {("PIPO", "leve"): (-14.0,), ("PIPO", "tres4"): (-12.0,), ("TOTO", "tres4"): (-7.0,)}
 
 
 def centrar_ojos(cfg, name, orient=None):
     """Mueve el reposo de las pupilas (y su recorrido, para que el tope del blanco siga en el mismo lugar)."""
     for i, d in enumerate(REPOSO.get((name, orient), ())):
         if i < len(cfg.get("eyes") or []):
-            cfg["eyes"][i][0] += d
-            per = cfg.get("pupil_range_per_eye") or []
-            if i < len(per):
-                per[i]["x"], per[i]["-x"] = max(4, per[i]["x"] - d), max(4, per[i]["-x"] + d)
+            _correr(cfg, i, d)
     return cfg
+
+
+def _correr(cfg, i, d):
+    cfg["eyes"][i][0] += d
+    per = cfg.get("pupil_range_per_eye") or []
+    if i < len(per):
+        per[i]["x"], per[i]["-x"] = max(4, per[i]["x"] - d), max(4, per[i]["-x"] + d)
 
 
 class Rig:
@@ -94,6 +95,7 @@ class Rig:
         self.dir = os.path.join(folder, name)
         self.cfg = centrar_ojos(json.load(open(os.path.join(self.dir, "rig.json"))), name)
         self.N = int(900 * WS)
+        self._centrar()
         # recorte: el cuadro del sprite normal (box, en px de 900) con margen arriba y a los costados para brazos y cabeza
         x0, y0, x1, y1 = box
         mx, my = (x1 - x0) * 0.18, (y1 - y0) * 0.14
@@ -161,6 +163,25 @@ class Rig:
             self._ejes[base] = codos.eje(im, (pivot[0] * WS, pivot[1] * WS)) if im is not None else None
         return (self._ejes[base], b) if self._ejes[base] else None
 
+    def _centrar(self):
+        """De frente: cada iris en reposo queda en el centro de su ojo (28/12). Los modelos los traían corridos distinto en cada ojo
+        (Bombolín, 15 px hacia la nariz en los dos) y se veían bizcos aun quietos. Un ojo que se ve angosto lleva el iris angosto."""
+        self.ancho_iris = [1.0] * len(self.cfg.get("eyes") or [])
+        m, pup = self.img("eyes_mask.png"), self.img("pupil.png")
+        if len(self.ancho_iris) != 2 or m is None or pup is None:
+            return
+        import numpy as np
+        a = np.asarray(m.getchannel("A")) > 60
+        bb = pup.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+        medio = int(sum(e[0] for e in self.cfg["eyes"]) / 2 * WS)
+        for i in (0, 1):
+            col = np.nonzero((a[:, :medio] if i == 0 else a[:, medio:]).any(0))[0] + (0 if i == 0 else medio)
+            if not len(col):
+                return
+            x0, x1 = col[0], col[-1] + 1
+            _correr(self.cfg, i, (x0 + x1) / 2 / WS - self.cfg["eyes"][i][0])
+            self.ancho_iris[i] = min(1.0, max(0.7, (x1 - x0) / (1.12 * (bb[2] - bb[0]))))
+
     def _eye_data(self):
         """Por ojo: máscara del blanco (solo ese ojo) y área visible del iris en reposo (A0)."""
         if not hasattr(self, "_eyes_d"):
@@ -210,8 +231,10 @@ class Rig:
         if ed is None:
             print("AVISO rig: sin eyes_mask/pupil, pupilas sin control", self.dir, flush=True)
         lay = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
-        # los dos ojos miran juntos (25/12): antes cada uno frenaba por su cuenta en su borde y, en las capas giradas
-        # (un solo ojo con pupila móvil; la del otro viene pintada), una pupila se movía y la otra no: quedaban bizcos
+        # los dos ojos miran juntos (25/12 y 28/12): de frente se mueven EXACTAMENTE igual (manda el que menos puede moverse);
+        # de costado hay una sola pupila móvil y la del otro ojo viene pintada: si una se mueve y la otra no, queda bizco
+        if len(c["eyes"]) < 2:
+            gx = gy = 0.0
         mov = []
         for i, (ex, ey) in enumerate(c["eyes"]):
             rr = per[i] if per and i < len(per) else rx
@@ -226,14 +249,12 @@ class Rig:
                     t -= 0.05
                 dx, dy = dx * max(0.0, t), dy * max(0.0, t)
             mov.append((dx, dy))
-        junto = OJOS_JUNTOS * WS
         if len(mov) > 1:
-            mx, my = min((m_[0] for m_ in mov), key=abs), min((m_[1] for m_ in mov), key=abs)
-            mov = [(mx + max(-junto, min(junto, x_ - mx)), my) for x_, _ in mov]
-        elif mov:
-            mov = [tuple(max(-junto, min(junto, v_)) for v_ in mov[0])]
-        for (ex, ey), (dx, dy) in zip(c["eyes"], mov):
-            lay.alpha_composite(pup, (int(ex * WS + dx - pup.width / 2), int(ey * WS + dy - pup.height / 2)))
+            mov = [(min((m_[0] for m_ in mov), key=abs), min((m_[1] for m_ in mov), key=abs))] * len(mov)
+        for i, ((ex, ey), (dx, dy)) in enumerate(zip(c["eyes"], mov)):
+            q = getattr(self, "ancho_iris", None)
+            pu = pup if not q or q[i] > 0.99 else pup.resize((max(1, round(pup.width * q[i])), pup.height), Image.LANCZOS)
+            lay.alpha_composite(pu, (int(ex * WS + dx - pu.width / 2), int(ey * WS + dy - pu.height / 2)))
         mask = (self.img("eyes_mask_enojo.png") if self.enojo else None) or self.img("eyes_mask.png")  # con el párpado
         if mask is not None:
             a = ImageChops.multiply(lay.getchannel("A"), mask.getchannel("A"))
