@@ -140,3 +140,17 @@ Canal: 28 días 39 423 vistas y 60 suscriptores (22/12); me gusta 67,6 % (25/12)
 ## 28/12, 20:50 UTC (Windsor, 25 al 28/12; los últimos 2 días todavía incompletos)
 Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá Noel 125 / 1:51 / 15,1 % · 50 minutos de Navidad 91 / 2:29 / 4,7 % · Monstruo en el regalo 51 / 2:04 / 15,6 % · Canciones de Navidad 35 / 4:38 / 26,9 % (+1 suscriptor) · short Jo, jo, jo 102 / 0:09 / 28,9 %.
 - **Curva del T-Rex leída sola (Windsor, 13:42 de duración; campos elapsed_video_time_ratio, audience_watch_ratio, relative_retention_performance, filtro video eq zHqeqbv4TWo, cuenta 265919):** 75 % a 0:16, 60 % a 0:25, 50 % a 0:33, 39 % a 0:49, 29 % a 1:22, 14 % a 4:07, 11 % a 6:50, 6,5 % al final. Comparado con videos de igual duración (0 peor, 1 mejor): **lo peor es 0:33 (0,19)**; desde 7:00 mejora y termina en 0,55. Lectura: el que pasa el primer minuto se queda; lo que hay que arreglar es de 0:08 a 0:40.
+
+## 29/12, 08:20 (Metricool y YouTube Data API): primeros shorts planificados desde cero
+| Short (28/12) | Instagram: vistas / s mirados / se van antes de 3 s | Facebook | TikTok | YouTube (público) |
+|---|---|---|---|---|
+| «¡Se perdió el 7!» 0:32, a las 20 h | **682** / 24,1 / 29 % | 965 | **279** | 0 |
+| «El paraguas llueve POR DENTRO» 0:23, a las 14 h | 183 / 13,2 / 36 % | 249 | 167 | 0 |
+| Recortes de capítulos, 18 al 27/12 (mediana de 21) | 139 / 10,7 / 44 % | 899 | 95 | – |
+| Bailes, 18 al 27/12 (mediana de 9) | 122 / 5,8 / 67 % | 194 | 109 | – |
+
+- **Lectura:** los dos primeros superan a los recortes en Instagram y TikTok y con menos horas publicados; «el 7» es el mejor de Instagram y de TikTok desde el 18/12. En Facebook no hay ventaja: 965 es lo normal y ahí manda la prueba que hace Facebook (picos: figurita 4 676, enojo de la tortuga 4 655, bola de nieve 2 086). Son solo 2 videos y uno tiene tema de fecha: falta confirmarlo con los 5 que quedan.
+- **YouTube Shorts en 0:** públicos y procesados. El «¡Jo, jo, jo!» también estuvo en 0 casi 2 días y llegó a 653. Decidir recién con 3 a 5 días.
+- **Los bailes confirman que no funcionan:** 2 de cada 3 se van antes del segundo 3. Ya se quitaron desde el 28/12.
+- Interacciones casi nulas (0 a 6): 0 compartidos, el dato más flojo.
+- **vidIQ (29/12):** conectado, 140 de 150 créditos por mes, 5 por consulta. Falta que el usuario conecte el canal de YouTube en app.vidiq.com. Impresiones, clics y «se quedaron / deslizaron» de Shorts piden además la extensión de navegador de vidIQ abierta en una computadora.
