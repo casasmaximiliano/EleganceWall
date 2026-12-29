@@ -154,3 +154,12 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 - **Los bailes confirman que no funcionan:** 2 de cada 3 se van antes del segundo 3. Ya se quitaron desde el 28/12.
 - Interacciones casi nulas (0 a 6): 0 compartidos, el dato más flojo.
 - **vidIQ (29/12):** conectado, 140 de 150 créditos por mes, 5 por consulta. Falta que el usuario conecte el canal de YouTube en app.vidiq.com. Impresiones, clics y «se quedaron / deslizaron» de Shorts piden además la extensión de navegador de vidIQ abierta en una computadora.
+
+## 29/12, 08:50: auditoría de vidIQ (27/11 al 26/12; canal ya conectado; costó 10 créditos, quedan 130)
+- **Videos largos:** 44 100 vistas, 1 778 h, 2:16 de promedio (17,9 %), +52 suscriptores y −2. **Últimos 14 días contra los 14 anteriores: vistas +1 % (20 600), horas +49 % (61 400 min), suscriptores 23 contra 22.** O sea: retienen más, pero no llega más gente.
+- **De dónde vienen (vistas interesadas):** sugeridos **92,4 %**, inicio y suscripciones 1,6 %, listas 0,7 %. Si YouTube no lo sugiere, el video no existe: 13, 34, 60 y 73 vistas (estrella, Ramito, monstruo, Zumbi) contra 860 a 3 100 de los que sí.
+- **Retención a la mitad del video, contra videos de igual duración:** jarrón mejor que el 25 %, T-Rex mejor que el 32 %, estrella mejor que el 39 %. Lo habitual es 50 %.
+- **Suscriptores por cada 1 000 vistas:** largos 1,2 (52 de 44 100); shorts 5,5 (6 de 1 100). Los shorts convierten más, con muestra muy chica.
+- **Shorts:** 49 % de búsqueda, 31 % del feed. Los que se ven enteros: «¿De quién es esta sombra? ¡Adivina el dinosaurio!» 108 %, lluvia 104 %, «¿Qué quiere decir dinosaurio?» 97 %, dinosaurio de Argentina 87 % (13 a 113 vistas).
+- **Público:** 25 a 34 años 47 %, 35 a 44 24 %; mujeres 63 %. Son las cuentas de los padres.
+- **Meta:** 68 de 1 000 suscriptores, unas 1 800 h de 4 000 (8 000 desde el 1/2/2027). A este ritmo sobran horas y faltan suscriptores.
