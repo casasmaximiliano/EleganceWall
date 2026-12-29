@@ -144,3 +144,5 @@
   - Para rehacer pocos segundos: `render_tramos.py … 96 4 --solo 36-39` en otra carpeta (con el .wav enlazado); los trozos 4N a 4N+3 de 96 son iguales a la parte N de 24 y se juntan con `ffmpeg -f concat -c copy`.
   - Un especial de 20 min tarda unas 5 h de render: empezar el día anterior por la tarde.
   - Para comprimir un especial de 20 min: `episodios/comprimir_partes.py` (por partes, retoma si se corta). `comprimir.py` hace dos pasadas y no entra en las 2 h de una tarea.
+
+- **Gasto de Claude medido (25 al 29/12):** 1 704 pasos de la conversación principal, todos con Opus; cada paso relee unos 246 000 tokens de conversación. Los agentes son cerca del 5 % de lo leído. Conclusión: lo que más ahorra es empezar conversaciones nuevas y mandar a los agentes las lecturas largas y las hojas de imágenes (Bash y Read son lo que más llena la conversación). Falta para poder cambiar de conversación sin perder tiempo: que `reconstruir.sh` recupere todo lo del scratchpad.

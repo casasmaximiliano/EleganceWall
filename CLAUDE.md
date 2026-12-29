@@ -47,6 +47,8 @@ Bombolín (dino bebé verde menta, gorrito de cascarón con lunares azules), Tot
 ## Equipo de agentes (pedido del usuario, 25/12)
 - El que coordina reparte; cada agente recibe UNA tarea detallada, sus archivos propios (nadie toca los de otro) y entrega un informe corto en español.
 - Modelo según la tarea: **Haiku** para listar y contar; **Sonnet** para buscar datos, ordenar textos, redes, revisar hojas y modelar objetos simples; **Opus** para guion, motor y decisiones de calidad.
+- Agentes fijos en `.claude/agents/` (29/12): `Explore` (Haiku, lee y busca), `programador` (Sonnet), `revisor-visual` (Sonnet: primera mirada de las hojas; lo marcado y la aprobación final los mira el que coordina).
+- **Una conversación por trabajo:** lo que más gasta es releer una conversación larga. Al terminar un capítulo, dejar todo guardado en el repositorio y proponer una nueva.
 - Otro agente verifica lo que hizo el primero. No usar agentes para lo que se hace en uno o dos pasos (arrancan de cero y gastan).
 
 ## Datos fijos
