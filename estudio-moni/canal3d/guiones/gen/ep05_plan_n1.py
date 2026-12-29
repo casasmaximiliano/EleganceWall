@@ -125,7 +125,7 @@ V += [('supplies', S('Grinders', 'Molinillos'), -4200), ('fridge', S('Cold & bre
 k = 's02_l05'; linea(k, P_('compra', v='cartel'), ('A register', P_('compra', v='caja')), ('First stock', P_('compra', v='stock')), ('Paperwork', P_('compra', v='papeles')),
     sub=SUBS(k, (None, 'Sign: $1,600', 'Cartel: $1,600'), ('A register', 'Register: $900', 'Caja: $900'), ('First stock', 'First stock: $2,500', 'Primera mercadería: $2,500'), ('Paperwork', 'Paperwork: $1,000', 'Trámites: $1,000')),
     caja=[CAJA(k, 44400, 'sixteen'), CAJA(k, 43500, 'nine hundred'), CAJA(k, 41000, 'twenty-five'), CAJA(k, 40000, 'a thousand')],
-    hud=recibo_sigue('e5a_serv3', V[-3:]) + [RL(k, 'e5a_serv3', 'sixteen', 'ads', S('Sign', 'Cartel'), -1600), RL(k, 'e5a_serv3', 'nine hundred', 'cash', S('Register', 'Caja'), -900), RL(k, 'e5a_serv3', 'twenty-five', 'milk', S('First stock', 'Mercadería'), -2500), RL(k, 'e5a_serv3', 'a thousand', 'check', S('Paperwork', 'Trámites'), -1000)],
+    hud=recibo_sigue('e5a_serv3', V) + [RL(k, 'e5a_serv3', 'sixteen', 'ads', S('Sign', 'Cartel'), -1600), RL(k, 'e5a_serv3', 'nine hundred', 'cash', S('Register', 'Caja'), -900), RL(k, 'e5a_serv3', 'twenty-five', 'milk', S('First stock', 'Mercadería'), -2500), RL(k, 'e5a_serv3', 'a thousand', 'check', S('Paperwork', 'Trámites'), -1000)],
     sfx=[FX(k, 'pop', gan=-11), FX(k, 'ka_ching', 'A register', -13), FX(k, 'pop', 'First stock', -11), FX(k, 'sello', 'Paperwork', -10, mas=.3)])
 k = 's02_l06'; linea(k, P_('serv', v='total'), ('Which', P_('lata', v='queda')), ('You actually', P_('noche', v='rie')),
     sub=SUBS(k, (None, 'Total: $40,000', 'Total: $40,000'), ('Which', '$40,000 left in the bank', '$40,000 quedan en el banco'), ('You actually', 'You laugh out loud.', 'Te reís en voz alta.')),

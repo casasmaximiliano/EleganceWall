@@ -2084,6 +2084,32 @@
     {
      "c": "recibo_linea",
      "id": "e5a_serv3",
+     "icon": "key",
+     "label": {
+      "en": "Deposit",
+      "es": "Depósito"
+     },
+     "amount": -4000,
+     "en": 0,
+     "mas": 0.0,
+     "ya": true
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
+     "icon": "supplies",
+     "label": {
+      "en": "Espresso machine",
+      "es": "Máquina"
+     },
+     "amount": -9000,
+     "en": 0,
+     "mas": 0.0,
+     "ya": true
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e5a_serv3",
      "icon": "supplies",
      "label": {
       "en": "Grinders",
