@@ -37,6 +37,10 @@ def revisar_ficha(f, sin_red=False, hoy=None):
         mal.append(f"hora {hora}: lo largo va a las 17:00")
     if dt.date.fromisoformat(f["fecha"]) < (hoy or dt.date.today()):
         mal.append("la fecha ya pasó")
+    if not 8 <= len(f.get("etiquetas", [])) <= 15:
+        mal.append("faltan etiquetas (campo «etiquetas»: de 10 a 13; el 29/12 había dos videos programados sin ninguna)")
+    if not re.search(r"dibujos animados|canci[oó]n|canciones|para niños|infantil", t, re.I):
+        mal.append("el título no dice qué es («Dibujos animados para niños», «Canciones infantiles»…); ver analisis/por_que_no_se_muestra_29-12.md")
     if not re.search(r"^0:00 ", d, re.M):
         mal.append("la descripción no tiene capítulos desde 0:00")
     if re.search("[\u20e3\u200b\u200d\ufe0f]", t + d):

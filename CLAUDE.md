@@ -19,7 +19,7 @@ Este repositorio tiene una app React (wallpapers) y, en `plan-shorts/bombolin/`,
 Problema claro en 30 s y **resuelto recién al final**; algo nuevo cada 60–90 s; nunca más de 40 s solo de diálogo; frases de ≤10 palabras; nunca silencios esperando al niño; vocabulario latinoamericano neutro. Alternar comienzo con canción y con acción. Sin cartel ni «¡Hola!». **Todo lo que se dice se ve.**
 
 ## Títulos y miniaturas
-- Título de **100 caracteres como máximo** (contar con `len()`), sin repetir otro del canal. Forma: «Personaje + problema en 3–6 palabras + emoji | Capítulo completo | Bombolín y sus amigos». **Nunca «¡!» junto con «¿?».** Shorts: palabras que la gente busca.
+- Título de **100 caracteres como máximo** (contar con `len()`), sin repetir otro del canal. Forma: «Tema que cualquiera conoce + problema en 3–6 palabras + emoji | **Dibujos animados para niños** (o «Canciones infantiles», «Dinosaurios para niños») | Bombolín y sus amigos» (29/12; ya no «Capítulo completo»). Siempre con 10 a 13 etiquetas. **Nunca «¡!» junto con «¿?».** Shorts: palabras que la gente busca.
 - Miniatura: **3D, sin texto** (logo chico y sello de minutos), **situación entre dos personajes** en su lugar, **bocas de los capítulos** (no inventar sonrisas), **nadie tapa a nadie**, nada cruza la cara, distinta de las últimas 5, esquina inferior derecha libre.
 
 ## Personajes

@@ -137,7 +137,7 @@ Las reglas 2 a 6 salen del análisis del 23/12 (351 canales infantiles en españ
 1. Máximo 100 caracteres, contados antes de subir. Si se pasa, el video no se publica.
 2. **Forma nueva:** «Personaje + problema en 3 a 6 palabras + emoji | lo que buscan los padres | Bombolín y sus amigos».
 3. **No juntar «¡exclamación!» y «¿pregunta?» en el mismo título.** Era nuestra fórmula, y en los otros canales esos títulos rindieron menos que los demás.
-4. La segunda parte dice qué es el video: «Capítulo completo», «Canción del miedo a la oscuridad», «Dibujos animados». Solo se pone lo que el video de verdad tiene.
+4. La segunda parte dice qué es el video con palabras que la gente busca: «Dibujos animados para niños», «Canciones infantiles», «Dinosaurios para niños» (cambio del 29/12: ya no «Capítulo completo»; ver `analisis/por_que_no_se_muestra_29-12.md`). Solo se pone lo que el video de verdad tiene.
 5. El problema tiene que ser de la vida del niño y entenderse en un segundo: no puede dormir, no quiere compartir, está enfermo, tiene miedo, está enojado.
 6. Una o dos palabras en mayúscula como máximo.
 7. No repetir el título de otro video del canal.

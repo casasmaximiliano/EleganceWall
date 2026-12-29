@@ -18,7 +18,7 @@ Norma: REGLAS.md §7 y §8. Porqués: `memoria/miniaturas.md`. Rutas relativas a
 - Antes de mostrarla: `herramientas/ojo.py MINIATURA.jpg --debe "qué pasa"` y mirarla en grande: pies apoyados con su sombra, nada cortado, ojos al otro personaje.
 
 ## Título
-- «Personaje + problema en 3–6 palabras + emoji | Capítulo completo | Bombolín y sus amigos».
+- «Tema que cualquiera conoce + problema en 3–6 palabras + emoji | Dibujos animados para niños | Bombolín y sus amigos» (29/12; ya no «Capítulo completo»; también «Canciones infantiles» o «Dinosaurios para niños» si es verdad). Los nombres Zumbi, Lula o Ramito no los conoce nadie todavía: no van primeros.
 - 100 caracteres como máximo (contar con `len()`). Nunca «¡!» con «¿?». 1–2 palabras en mayúscula como máximo.
 - No repetir uno del canal ni publicar dos parecidos el mismo día.
 - Entregar 3 opciones en un solo mensaje, con la recomendada.
