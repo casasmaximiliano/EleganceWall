@@ -1,7 +1,7 @@
 """Valida y arma los datos de una publicación larga de YouTube para Metricool. No publica nada.
 
 Uso: python3 herramientas/preparar_publicacion.py FICHA.json [--sin-red]
-FICHA.json: {"titulo", "descripcion", "fecha": "AAAA-MM-DD", "hora": "17:00" (opcional),
+FICHA.json: {"titulo", "descripcion", "fecha": "AAAA-MM-DD", "etiquetas": [10 a 13], "hora": "17:00" (opcional),
              "video": NOMBRE_EN_videos-bombolin, "miniatura": NOMBRE, "lfs": true|false, "lista", "usados": []}
 Comprueba: título ≤ 100 caracteres, sin «¡!» junto con «¿?», no repetido (busca en la memoria y en "usados"),
 hora 17:00, fecha no pasada, descripción con capítulos desde 0:00, sin caracteres compuestos invisibles y que
@@ -60,7 +60,7 @@ def revisar_ficha(f, sin_red=False, hoy=None):
     info = dict(autoPublish=True, draft=False, descendants=[], firstCommentText="", hasNotReadNotes=False,
                 media=[urls[0]], videoThumbnailUrl=urls[1], mediaAltText=[], providers=[{"network": "youtube"}],
                 publicationDate=dict(dateTime=fecha, timezone="America/Argentina/Cordoba"), shortener=False, text=d,
-                youtubeData=dict(title=t, type="video", privacy="public", madeForKids=True, category="FILM_ANIMATION"))
+                youtubeData=dict(title=t, type="video", privacy="public", madeForKids=True, category="FILM_ANIMATION", tags=f["etiquetas"]))
     return mal, dict(blogId="8387546", date=fecha + "-03:00", info=json.dumps(info, ensure_ascii=False))
 
 
