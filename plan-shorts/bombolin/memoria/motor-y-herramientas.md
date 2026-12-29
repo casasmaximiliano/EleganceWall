@@ -143,3 +143,4 @@
   - Lo que arrastra Rosaura va a 3.22 de ella (antes 3.0: la cola rozaba a Toto).
   - Para rehacer pocos segundos: `render_tramos.py … 96 4 --solo 36-39` en otra carpeta (con el .wav enlazado); los trozos 4N a 4N+3 de 96 son iguales a la parte N de 24 y se juntan con `ffmpeg -f concat -c copy`.
   - Un especial de 20 min tarda unas 5 h de render: empezar el día anterior por la tarde.
+  - Para comprimir un especial de 20 min: `episodios/comprimir_partes.py` (por partes, retoma si se corta). `comprimir.py` hace dos pasadas y no entra en las 2 h de una tarea.
