@@ -16,10 +16,10 @@ Rutas relativas a `plan-shorts/bombolin/`. Primero: `. ./env_motor.sh`. Si el co
 5. **Personaje, objeto o movimiento nuevo:** antes de usarlo en el capítulo, pedacito de 5 a 8 s, mirarlo cuadro por cuadro y `herramientas/ojo.py CLIP.mp4 --tipo movimiento --debe "…"`. Recién entonces mostrarlo. Lo que marque el usuario se suma a la lista de `ojo.py`.
 
 ## Render
-- `BOMBOLIN_RES=1440 python3 episodios/taller.py partes DIA VOCES CACHE SALIDA_DIR 8` con `run_in_background` (tope 2 h: se retoma y saltea tramos hechos). Si cambió el guion, carpeta nueva.
+- `BOMBOLIN_RES=1440 BOMBOLIN_RIG_MB=350 python3 herramientas/render_tramos.py DIA VOCES CACHE SALIDA_DIR 24 4 --unir` con `run_in_background` (tope 2 h: se retoma con el mismo comando y saltea lo hecho; reintenta solo). Si cambió el guion, carpeta nueva. No usar `taller.py partes`: con tramos largos se queda sin memoria.
 - Mientras renderiza: nada pesado (ni hoja, ni cuadros, ni Blender) y **no sondear**: esperar el aviso de fin.
 
 ## Después
-1. `python3 herramientas/verificar_video.py VIDEO --hoja marcas.jpg`; mirar solo esa hoja.
+1. `python3 herramientas/verificar_video.py VIDEO --hoja marcas.jpg`; mirar esa hoja y, además, 9 caras **ampliadas** (ojos y boca, incluido alguien sentado).
 2. Más de ~440 MB: `episodios/comprimir.py ORIGINAL SALIDA --max-mb 440` (SSIM ≥ 0,96).
 3. Anotar lo aprendido en `memoria/motor-y-herramientas.md` (dos líneas).

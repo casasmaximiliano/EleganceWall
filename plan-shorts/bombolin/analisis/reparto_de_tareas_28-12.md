@@ -36,3 +36,7 @@ Límites: en el plan gratis Google puede usar lo que se manda para mejorar sus p
 - **Kaggle:** máquinas gratis con placa de video. Serviría para Blender, no para el render final (usa procesador). Falta confirmar si sus reglas permiten este uso.
 - **Render:** `herramientas/render_tramos.py` (tramos cortos, cuida la memoria, reintenta). Con 4 procesos y tramos largos el sistema mató uno por falta de memoria.
 - La revisión diaria corre con Sonnet (aceptado por el usuario si la calidad alcanza): si sus informes salen flojos, volver al modelo de siempre.
+
+## Pendiente al 29/12
+- **OpenAI:** la clave está guardada como secreto del entorno y responde, pero la cuenta no tiene crédito. Cuando tenga: prueba de los 15 errores plantados contra Gemini antes de darle tareas.
+- **El repositorio es público:** nunca guardar claves ni datos personales. Falta que el usuario decida si se separa lo privado de los videos.

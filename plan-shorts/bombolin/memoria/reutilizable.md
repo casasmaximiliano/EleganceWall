@@ -179,3 +179,6 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 
 ## Caras de los invitados (28/12)
 Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada en pantalla. Ahora `3d/caras_invitados.py RIG INVITADO leve,tres4,perfil miedo,risa,sorpresa,verguenza` (de costado, ~1 min por dibujo) y `BOMBOLIN_CARA=miedo 3d/invitados.py GUESTS3D INVITADO` (de frente). Hechas: Añito y Añito orejeras (miedo, risa, vergüenza; Añito también sorpresa), Nino (risa), Copito (risa, solo de frente), Lolo y Rorro (sorpresa). Si falta una, el motor usa la de siempre y `guion_visible.py` avisa «CARA SIN DIBUJO».
+
+## Render con poca memoria (28/12)
+- `herramientas/render_tramos.py`: 24 tramos cortos, un proceso nuevo por tramo, reintentos y control de la memoria real (tope de la sesión: 14 GB). `BOMBOLIN_VISTAS_MB` (700) limita las vistas guardadas sin cambiar la imagen.
