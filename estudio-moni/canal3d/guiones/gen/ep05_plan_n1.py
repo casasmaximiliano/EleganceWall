@@ -24,7 +24,7 @@ def LAB(n, sub, icon, y=690, **a): return {'c': 'etiqueta', 'mode': 'lower', 'na
 def REC(i, no, icon, titulo, n, x=1650, y=130, s=.6, h='fin', w=520): return {'c': 'recibo', 'id': i, 'en': 0, 'hasta': h, 'icon': icon, 'no': no, 'max': n, 'width': w, 'title': titulo, 'states': [{'t': 0, 'mode': 'big', 'x': x, 'y': y, 's': s}]}
 def RL(k, i, w, icon, label, amount, mas=.05): return {'c': 'recibo_linea', 'id': i, 'icon': icon, 'label': label, 'amount': amount, **(at(k, w, mas) if w else {'en': 0, 'mas': mas})}
 def CAJA(k, v, w, mas=.1): return {'v': v, **at(k, w, mas)}
-OCU = {'c': 'ocultos', 'en': 0, 'hasta': 'fin', 'ts': [], 'y': 60}
+OCU = {'c': 'ocultos', 'en': 0, 'hasta': 'fin', 'ts': [], 'y': 8}
 nivel = lambda n, icon, en, es, toma, p: {'dur': 2.4, 'toma': 'e5a_' + toma, 'p': p, 'hud': [{'c': 'nivel', 'n': n, 'icon': icon, 'sub': S(en, es), 'of': 7}], 'sfx': [{'s': 'whoosh'}, {'s': 'stinger_nivel', 'mas': .1}]}
 
 secciones = {
@@ -38,6 +38,7 @@ def linea(k, *tomas, sub=None, hud=(), sfx=(), caja=(), **a):
     l[k] = {'toma': T(k, *tomas), **({'sub': sub if isinstance(sub, list) else S(*sub)} if sub else {}), **({'hud': list(hud)} if hud else {}), **({'caja': list(caja)} if caja else {}), **({'sfx': list(sfx)} if sfx else {}), **a}
 
 # ---------------- 0 · COLD OPEN
+BAJA = lambda g: [{'en': 0, 'dur': 'fin', 'gan': g, 'rampa': .25}]
 k = 's00_l00'; linea(k, P_('reloj'), (1.2, P_('llaves')), (2.2, P_('llaves', v='entrega')), (3.0, P_('trio')),
     sub=SUBS(k, (None, 'Monday, 6:02 a.m.', 'Lunes, 6:02 de la mañana'), ('your boss', 'Your keys. To his son.', 'Tus llaves. Para el hijo.')),
     hud=[LAB('MONDAY', S('6:02 AM', '6:02 DE LA MAÑANA'), 'clock', hasta=2.9)],
@@ -46,16 +47,16 @@ k = 's00_l01'; linea(k, P_('nave'), sub=('“Train him.”', '“Enseñale.”')
     sfx=[FX(k, 'click_luz', gan=-8), FX(k, 'whoosh', gan=-10, mas=-.1), FIN(k, 'pop', -8)])
 k = 's00_l02'; linea(k, P_('trio', v='senala'), (.85, P_('sueldo')), ('Yesterday', P_('sueldo', v='ayer')),
     sub=SUBS(k, (None, 'Train him for…', 'Enseñale por…'), ('fifteen', '$15 an hour', '$15 la hora'), ('Yesterday', 'Yesterday: $17', 'Ayer: $17')),
-    hud=[CO(k, 'fifteen', (1270, 720), 90, -90, 'down', '$17 → $15', ROJO, h=2.6, unit=S('/ hour', '/ hora'))],
-    sfx=[FX(k, 'drain', 'fifteen', -9, mas=-.1), FX(k, 'pop', 'Yesterday', -9, mas=-.1), FIN(k, 'sello', -10, -.1)])
-k = 's00_l03'; linea(k, P_('cuelga'), (.8, P_('cruza')), sub=('An empty store. Across the street.', 'Un local vacío. Cruzando la calle.'), sfx=[FX(k, 'puerta_campanita', gan=-12), FX(k, 'whoosh', 'empty', -9, mas=-.6)])
+    hud=[CO(k, 'fifteen', (1270, 300), 80, -170, 'down', '$17 → $15', ROJO, h=2.6, unit=S('/ hour', '/ hora'))],
+    sfx=[FX(k, 'drain', 'fifteen', -9, mas=-.1), FX(k, 'pop', 'Yesterday', -9, mas=-.1), FIN(k, 'sello', -10, -.1)], fondo_gan=BAJA(-5))
+k = 's00_l03'; linea(k, P_('cuelga'), (.8, P_('cruza')), sub=('An empty store. Across the street.', 'Un local vacío. Cruzando la calle.'), sfx=[FX(k, 'puerta_campanita', gan=-12), FX(k, 'whoosh', 'empty', -9, mas=-.6)], fondo_gan=BAJA(-3))
 k = 's00_l04'; linea(k, P_('montaje'), (1.0, P_('montaje', v='toldo')), (1.95, P_('montaje', v='frente')), (2.95, P_('montaje', v='pasos')),
     sub=SUBS(k, (None, 'So you put…', 'Así que ponés…'), ('eighty', '$80,000', '$80,000'), ('twenty', '20 steps from his.', 'A 20 pasos del de él.')),
     hud=[{'c': 'gancho', **at(k, 'eighty', .05), 'hasta': 2.0, 'amount': 80000, 'icon': 'key', 'then': ['arrow', 'store', 'question'], 'y': 470}],
-    sfx=[FX(k, 'golpe_grave', 'eighty', -7, mas=.0), FX(k, 'whoosh', 'coffee', -10, mas=-.2), FX(k, 'pop', 'twenty', -10), FIN(k, 'ding', -10)])
+    sfx=[FX(k, 'golpe_grave', 'eighty', -7, mas=.0), FX(k, 'whoosh', 'coffee', -10, mas=-.2), FX(k, 'pop', 'twenty', -10), FIN(k, 'ding', -10)], fondo_gan=BAJA(-5))
 k = 's00_l05'; linea(k, P_('destello'), (.9, P_('destello', v='maquina')), (1.75, P_('destello', v='impuestos')), (2.5, P_('destello', v='sink')),
     sub=SUBS(k, (None, '3 hidden costs', '3 costos ocultos'), ('The first', '#1: a sink.', '#1: una pileta.')), hud=[OCU],
-    sfx=[FX(k, 'pop', gan=-8, mas=.05), FX(k, 'pop', 'costs', -8), FX(k, 'pop', 'waiting', -8), FX(k, 'tic_tac', gan=-13, hasta=3.0), FX(k, 'golpe_grave', 'sink', -8, mas=-.1)])
+    sfx=[FX(k, 'pop', gan=-8, mas=.05), FX(k, 'pop', 'costs', -8), FX(k, 'pop', 'waiting', -8), FX(k, 'tic_tac', gan=-13, hasta=3.0), FX(k, 'golpe_grave', 'sink', -8, mas=-.1)], fondo_gan=BAJA(-5))
 k = 's00_l06'; linea(k, P_('anio'), (.62, P_('anio', v='invierno')), (1.3, P_('vuelve')), (2.45, P_('vuelve', v='llaves')),
     sub=SUBS(k, (None, 'One year in…', 'Un año después…'), ('your old', 'Guess who walks in.', 'Adiviná quién entra.')),
     hud=[CO(k, 'One', (960, 330), 0, -150, 'calendar', S('ONE YEAR LATER', 'UN AÑO DESPUÉS'), ORO, h=2.6)],
@@ -70,7 +71,7 @@ k = 's01_l01'; linea(k, P_('fila'), pausa=0.9, sub=SUBS(k, (None, 'In this story
     hud=[CO(k, 'hundred', (900, 520), 320, -270, 'cash', S('190 orders/day', '190 pedidos/día'), ORO)], sfx=[FX(k, 'puerta_campanita', gan=-13), FX(k, 'ding', 'hundred', -10)])
 k = 's01_l02'; linea(k, P_('dot'), (1.2, P_('dot', v='monedas')), (2.4, P_('dot', v='taza')),
     sub=SUBS(k, (None, 'Dot, retired mail carrier', 'Dot, cartera jubilada'), ('has not', 'She hasn’t said her order…', 'No dice su pedido…'), ('since', '…since week two.', '…desde la segunda semana.')),
-    hud=[LAB('DOT', S('REGULAR', 'CLIENTA FIJA'), 'star', y=250, hasta=2.4)], sfx=[FX(k, 'monedas', 'has not', -10), FIN(k, 'pop', -10)])
+    hud=[LAB('DOT', S('REGULAR', 'CLIENTA FIJA'), 'star', y=690, hasta=2.4)], sfx=[FX(k, 'monedas', 'has not', -10), FIN(k, 'pop', -10)])
 k = 's01_l03'; linea(k, P_('russ'), (2.32, P_('russ', v='cardio')), (3.9, P_('corey')), (5.2, P_('corey', v='sinTrabajo')), (6.4, P_('corey', v='bebe')),
     sub=SUBS(k, (None, 'Russ isn’t a villain. He’s 61.', 'Russ no es un villano. Tiene 61.'), ('His cardio', 'His cardiologist gave him a speech.', 'El cardiólogo le dio un discurso.'), ('And Corey', 'Corey: 29, out of work…', 'Corey: 29, sin trabajo…'), ('with a', '…with a 6-week-old baby.', '…y un bebé de 6 semanas.')),
     sfx=[FX(k, 'tic_tac', 'His cardio', -12, hasta=2.0), FX(k, 'puerta_campanita', 'And Corey', -10), FX(k, 'pop', 'with a', -11)])
@@ -81,7 +82,7 @@ k = 's01_l05'; linea(k, P_('dudas'), (1.1, P_('dudas', v='bebe')), sub=('You don
 k = 's01_l06'; linea(k, P_('trato'), ('Now he', P_('trato', v='menos')), (5.85, P_('trato', v='ensena')), (6.95, P_('trato', v='corey')),
     sub=SUBS(k, (None, 'As manager…', 'Como encargada…'), ('thirty', '$39,780 a year', '$39,780 al año'), ('Now he', 'Now: $2 less an hour', 'Ahora: $2 menos por hora'), ('and teach', '…and teach the new manager…', '…y enseñarle al nuevo encargado…'), ('how to do', '…how to do YOUR job.', '…a hacer TU trabajo.')),
     hud=[CO(k, 'thirty', (1010, 800), 300, -330, 'staff', S('$39,780 / year', '$39,780 al año'), VERDE, h=2.0),
-         CO(k, 'two', (1130, 640), 330, -100, 'down', '$17 → $15', ROJO, h=2.2, unit=S('/ hour', '/ hora'))],
+         CO(k, 'two', (1150, 720), 330, -100, 'down', '$17 → $15', ROJO, h=round(5.85 - seg(k, 'two') - .15, 2), unit=S('/ hour', '/ hora'))],
     sfx=[FX(k, 'ka_ching', 'thirty', -11), FX(k, 'drain', 'two', -10, mas=-.2), FX(k, 'pop', 'how to', -10)])
 k = 's01_l07'; linea(k, P_('delantal'), (1.35, P_('delantal', v='barra')), (2.6, P_('delantal', v='sale')), (3.55, P_('vereda')),
     sub=SUBS(k, (None, 'You fold your apron.', 'Doblás el delantal.'), ('very', 'Very politely.', 'Con mucha educación.'), ("You'll be", 'You’ll be furious…', 'La furia…'), ('on the', '…on the sidewalk.', '…es en la vereda.')),
@@ -113,7 +114,7 @@ k = 's02_l03'; linea(k, P_('compra', v='local'), ('First month', P_('compra', v=
          CO(k, 'eleven', (900, 640), -330, -340, 'cash', '≈ $11,000', AZUL, h=1.9)],
     sfx=[FX(k, 'whoosh', gan=-13), FX(k, 'sello', 'four thousand', -11), FX(k, 'ka_ching', 'nine thousand', -12), FX(k, 'pop', 'eleven', -10)])
 def recibo_sigue(i, previas, icon='receipt'):   # el mismo recibo con lo ya gastado impreso
-    return [REC(i, '0601', 'receipt', S('The napkin', 'La servilleta'), 5, x=1650, y=120, s=.66)] + [RL(None, i, None, ic, la, a, .0) for ic, la, a in previas]
+    return [REC(i, '0601', 'receipt', S('The napkin', 'La servilleta'), 5, x=1650, y=120, s=.66)] + [{**RL(None, i, None, ic, la, a, .0), 'ya': True} for ic, la, a in previas]
 V = [('key', S('Deposit', 'Depósito'), -4000), ('supplies', S('Espresso machine', 'Máquina'), -9000)]
 k = 's02_l04'; linea(k, P_('compra', v='molinillos'), ('Fridges', P_('compra', v='frio')), ('Counter', P_('compra', v='mostrador')), (7.2, P_('serv', v='anota', n0=4, n1=5)),
     sub=SUBS(k, (None, '2 grinders: $4,200', '2 molinillos: $4,200'), ('Fridges', 'Fridges, ice, brewer: $8,000', 'Heladeras, hielo y cafetera: $8,000'), ('Counter', 'Counter & paint (DIY): $8,800', 'Mostrador y pintura (vos): $8,800')),
@@ -137,7 +138,7 @@ k = 's02_l07'; linea(k, P_('serv', v='falta'), ("There's", P_('gota'), -.1), sub
 # ---------------- 3 · LEVEL 2 · THE SINK
 k = 's03_l00'; linea(k, P_('febrero'), (1.35, P_('ray')), (3.9, P_('ray', v='mostrador')), (5.25, P_('ray', v='atras')),
     sub=SUBS(k, (None, 'February', 'Febrero'), ('Your plumber', 'Ray, your plumber, looks for…', 'Ray, tu plomero, busca…'), ('He checks behind', 'Behind the counter…', 'Atrás del mostrador…'), ('He checks the', '…and in the back.', '…y al fondo.')),
-    hud=[LAB('RAY', S('PLUMBER', 'PLOMERO'), 'repair', y=130, en=fr(k, seg(k, 'Your plumber')), hasta=hasta(k, 'Your plumber', 'He checks behind'))],
+    hud=[LAB('RAY', S('PLUMBER', 'PLOMERO'), 'repair', at={'x': 1540, 'y': 760}, en=fr(k, seg(k, 'Your plumber')), hasta=hasta(k, 'Your plumber', 'He checks behind'))],
     sfx=[FX(k, 'whoosh', gan=-12), FX(k, 'puerta_campanita', 'Your plumber', -10), FX(k, 'click_luz', 'He checks behind', -11), FX(k, 'pop', 'He checks the', -12)])
 k = 's03_l01'; linea(k, P_('ray', v='habla'), ('Phones', P_('ray', v='telefonos')), sub=SUBS(k, (None, '“This was a phone repair place.”', '“Esto era un local de celulares.”'), ('Phones', '“Phones don’t need a sink.”', '“Los celulares no necesitan pileta.”')), sfx=[FIN(k, 'golpe_grave', -12)])
 k = 's03_l02'; linea(k, P_('uso'), (3.1, P_('uso', v='sello')), (4.6, P_('uso', v='planos')), (5.95, P_('uso', v='freno')),
@@ -155,7 +156,7 @@ k = 's03_l05'; linea(k, P_('cano'), (1.6, P_('cano', v='cable')), ('The grease',
     hud=[REC('e5a_obra', '0602', 'repair', S('Hidden cost #1', 'Costo oculto #1'), 3), RL(k, 'e5a_obra', 'fourteen', 'repair', S('Pipes + power', 'Caños + luz'), -14500), RL(k, 'e5a_obra', 'thirty-five', 'supplies', S('Grease trap', 'Trampa de grasa'), -3500)],
     sfx=[FX(k, 'whoosh', gan=-13), FX(k, 'ka_ching', 'fourteen', -11), FX(k, 'ka_ching', 'thirty-five', -11)])
 O = [('repair', S('Pipes + power', 'Caños + luz'), -14500), ('supplies', S('Grease trap', 'Trampa de grasa'), -3500)]
-def obra_sigue(i, previas, n=3, **a): return [REC(i, '0602', 'repair', S('Hidden cost #1', 'Costo oculto #1'), n, **a)] + [RL(None, i, None, ic, la, v, .0) for ic, la, v in previas]
+def obra_sigue(i, previas, n=3, **a): return [REC(i, '0602', 'repair', S('Hidden cost #1', 'Costo oculto #1'), n, **a)] + [{**RL(None, i, None, ic, la, v, .0), 'ya': True} for ic, la, v in previas]
 k = 's03_l06'; linea(k, P_('papeles'), ('Permits', P_('papeles', v='permisos')), sub=SUBS(k, (None, 'Drawings: $2,500', 'Planos: $2,500'), ('Permits', 'Permits & fees: $1,400', 'Permisos y tasas: $1,400')),
     caja=[CAJA(k, 19500, 'twenty-five'), CAJA(k, 18100, 'fourteen')],
     hud=obra_sigue('e5a_obra2', O, 4) + [RL(k, 'e5a_obra2', 'twenty-five', 'build', S('Drawings', 'Planos'), -2500), RL(k, 'e5a_obra2', 'fourteen', 'check', S('Permits', 'Permisos'), -1400)],

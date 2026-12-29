@@ -38,7 +38,7 @@ L = {}
 k = 's07_l00'
 L[k] = {"toma": cortes(k, (None, 'primavera', 'calle'), ('a day', 'primavera', 'mesas'), ('March', 'primavera', 'fila'), ('April', 'primavera', 'mejor'), ('your best', 'primavera', 'calle'), ('six thousand', 'primavera', 'mejor')),
     "sub": SUBS(k, (None, 'February: 72 orders a day', 'Febrero: 72 pedidos por día'), ('March', 'March: 94 a day', 'Marzo: 94 por día'), ('April', 'April: 108 a day', 'Abril: 108 por día'), ('six thousand', 'Best month: +$6,261', 'El mejor mes: +$6,261')),
-    "hud": [{"c": "barras", "en": at(k, 'six thousand'), "mas": -.95, "hasta": "fin", "x": 1500, "y": 400, "w": 700, "h": 540,
+    "hud": [{"c": "barras", "en": at(k, 'six thousand'), "mas": -.95, "hasta": "fin", "x": 1590, "y": 265, "w": 540, "h": 430,
              "items": [{"v": 1272, "icon": "flower", "label": "FEB", "color": AZ}, {"v": 4321, "icon": "flower", "label": "MAR", "color": VERDE}, {"v": 6261, "icon": "star", "label": "APR", "color": ORO}]}],
     "caja": [{"v": 33347, "en": at(k, 'February')}, {"v": 37668, "en": at(k, 'March')}, {"v": 43929, "en": at(k, 'six thousand')}],
     "sfx": [sfx("monedas", k, 'March'), sfx("ka_ching", k, 'six thousand', -10)]}
@@ -55,7 +55,7 @@ L[k] = {"toma": cortes(k, (None, 'cierre', 'pilas'), ('the same', 'cierre', 'sho
 k = 's07_l04'
 L[k] = {"toma": cortes(k, (None, 'sobre', 'desliza'), ('Nobody', 'sobre', 'tu'), ('There is no', 'sobre', 'recibo'), ("There's just", 'sobre', 'sobra')),
     "sub": SUBS(k, (None, 'Who takes taxes out of your pay?', '¿Quién te retiene los impuestos?'), ('Nobody', 'Nobody has.', 'Nadie.'), ('There is no', 'There is no pay.', 'No hay sueldo.'), ("There's just", "Just whatever's left.", 'Solo lo que sobra.')),
-    "hud": [{"c": "ocultos", "en": at(k, 'taxes'), "hasta": 2.6, "ts": [0, 0, 0], "y": 60, "revela": [{"n": 1, "t": 0, "icon": "build"}, {"n": 2, "t": 0, "icon": "repair"}, {"n": 3, "linea": k, "en": at(k, 'taxes'), "icon": "receipt"}]}],
+    "hud": [{"c": "ocultos", "en": at(k, 'taxes'), "hasta": 2.6, "ts": [0, 0, 0], "y": 16, "dx": 600, "revela": [{"n": 1, "t": 0, "icon": "build"}, {"n": 2, "t": 0, "icon": "repair"}, {"n": 3, "linea": k, "en": at(k, 'taxes'), "icon": "receipt"}]}],
     "sfx": [{"s": "stinger_costo", "en": at(k, 'taxes'), "gan": -8}]}
 k = 's07_l05'
 L[k] = {"toma": cortes(k, (None, 'contador', 'sello', 'accountant'), ('writes', 'contador', 'maquina', 'slowly'), ('adds back', 'contador', 'suma', 'you paid'), ('and calls', 'contador', 'total', 'twenty-four')),
@@ -153,7 +153,7 @@ k = 's09_l09'
 P9, D9 = 3.2, LIN[k]['dur']
 L[k] = {"toma": [T('final', 'larga'), T('final', 'june', round((D9 + .1) / D9, 3)), T('final', 'descuelga', round((D9 + 1.0) / D9, 3)), T('final', 'vuela', round((D9 + 2.0) / D9, 3), ev=.65)],
     "pausa": P9, "sfx": [{"s": "whoosh", "en": 1.0, "mas": 2.25, "gan": -9}, {"s": "pop", "en": 1.0, "mas": 2.7, "gan": -8}],
-    "hud": [{"c": "fuentes", "en": .1, "hasta": "fin", "bottom": 170, "text": sub('Illustrative story · Not financial advice', 'Historia ilustrativa · No es asesoramiento financiero')}]}
+    "hud": [{"c": "fuentes", "en": .1, "hasta": "linea:s09_l10", "bottom": 70, "text": sub('Illustrative story · Not financial advice', 'Historia ilustrativa · No es asesoramiento financiero')}]}
 k = 's09_l10'
 L[k] = {"toma": cortes(k, (None, 'final', 'sonrisa'), ('Fifteen', 'final', 'quince', 'Fifteen'), ('This time', 'final', 'mano')),
     "sub": SUBS(k, (None, 'Sure.', 'Claro.'), ('Fifteen', '$15 an hour.', '$15 la hora.'), ('This time', "This time, you're paying.", 'Esta vez pagás vos.')),

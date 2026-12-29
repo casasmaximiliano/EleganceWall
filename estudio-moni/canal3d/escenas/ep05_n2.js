@@ -63,7 +63,7 @@ export const TOMAS = {
     if (v === 'calculadora') return va(M, p, [.6, 2.25, 2.2], [-.1, 2.05, 1.2], [-1.0, 1.5, -2.2], [-1.05, 1.5, -2.2], {fov: 32});
     if (v === 'cara') return va(M, p, [-.5, 2.0, .3], [-.8, 1.92, -.1], [x, 1.55, -2.35], [x, 1.57, -2.35], {fov: 30});
     const c = await CLIENTE(M, 7, {x: -.3, y: YB, z: -2.4, ry: -.2, expr: 'feliz'});
-    if (v === 'horas') { const a = placa(K, [{t: '$14 / HOUR', col: CAFE.turquesaOsc}], {w: 1.5, h: .42, x: -1.55, y: 2.55, z: -2.0}); pop(K, a, ev(p, 0, .3)); const b = placa(K, ['60 HOURS A WEEK'], {w: 1.7, h: .36, x: .55, y: 2.55, z: -2.0}); pop(K, b, ev(p, 1, 1.5)) }
+    if (v === 'horas') { const a = placa(K, [{t: '$14 / HOUR', col: CAFE.turquesaOsc}], {w: 1.5, h: .42, x: -1.3, y: 2.32, z: -2.0}); pop(K, a, ev(p, 0, .3)); const b = placa(K, ['60 HOURS A WEEK'], {w: 1.7, h: .36, x: .6, y: 2.34, z: -2.0}); pop(K, b, ev(p, 1, 1.5)) }
     return va(M, p, [1.5, 2.3, 2.6], [.6, 2.15, 2.0], [0, 1.65, -2.3], [-.1, 1.65, -2.3], {fov: 34}) },
   // inserto del latte. p.v: 'precio' (etiqueta $5.25 en p.ev[0]) | 'costo' (café, leche y vaso caen en p.ev; total $1.05) | 'taza' (primer plano de la espuma)
   async e5b_latte(M, p) { const v = p.v ?? 'precio', K = await mesa(M, {fondo: '#9bd6c8'});
@@ -120,17 +120,17 @@ export const TOMAS = {
     await TU(M, {...s.marcas.barista, x: -1.5, y: YB, tramos: [[0, 'interact-right']]}); const j = await JUNE(M, {...s.marcas.caja, x: -.1, y: YB, expr: 'feliz'});
     const g = await fila(M, n, {expr: n < 5 ? ['neutra', 'feliz'] : ['feliz', 'canchera', 'wow']});
     const mk = marcador(K, {w: 1.5, h: .5, x: .6, y: 3.02, z: -1.2}); placa(K, [p.mes ?? 'MAY', {t: 'ORDERS A DAY', s: .6}], {w: .9, h: .42, x: -.8, y: 3.02, z: -1.2});
-    K.tick(t => mk.poner(String(cuenta(t, ev(p, 0, .3), p.de ?? 0, p.a ?? 55))));
+    K.tick(t => mk.poner(String(cuenta(t, 0, p.de ?? 0, p.a ?? 55, .3))));
     if (v === 'fila') return va(M, p, [4.6, 3.9, 5.8], [4.0, 3.7, 5.2], [.3, 1.4, -.8], [.0, 1.45, -1], {fov: 40});
     if (v === 'mostrador') return va(M, p, [2.6, 3.4, 3.0], [1.8, 3.2, 2.6], [-.3, 1.7, -1.8], [-.3, 1.7, -1.8], {fov: 40});
     if (v === 'larga') return va(M, p, [-3.6, 3.8, 5.0], [-2.6, 3.7, 5.4], [1.2, 1.4, 0], [1.0, 1.5, -.2], {fov: 42});
     return va(M, p, [1.4, 2.8, 7.2], [.5, 2.7, 6.4], [0, 1.7, -1], [0, 1.75, -1], {fov: 36}) },
   // el frasco de la plata del banco (p.de → p.a en p.ev[0]); rojo si baja. p.v: 'ancho' | 'cerca' (caen fajos o salen volando) | 'tu' (TÚ al lado)
-  async e5b_frasco(M, p) { const v = p.v ?? 'ancho', K = await mesa(M, {fondo: p.frio ? '#a9c4e8' : '#ffd27a'}), de = p.de ?? 14100, a = p.a ?? 13016, t0 = ev(p, 0, .7), baja = a < de;
+  async e5b_frasco(M, p) { const v = p.v ?? 'ancho', K = await mesa(M, {fondo: p.frio ? '#a9c4e8' : '#ffd27a'}), de = p.de ?? 14100, a = p.a ?? 13016, t0 = ev(p, 0, .7), fijo = a === de, baja = a < de || fijo;
     const g = K.grupo(0, .76, 0), Hh = 1.35; K.cy(.5, Hh, K.mat('#dff3ff', {op: .14, r: .3}), 0, Hh / 2, 0, {parent: g, open: true, cast: false, seg: 36}); K.cy(.5, .04, '#cfe6f2', 0, .02, 0, {parent: g, seg: 36}); K.to(.5, .03, '#dff3ff', 0, Hh, 0, {parent: g, rx: PI / 2});
     const r = rnd(9), B = []; for (let i = 0; i < 36; i++) { const b = K.grupo((r() - .5) * .14, .05 + i * .035, (r() - .5) * .14, {parent: g, ry: r() * 3}); PR.pilaBilletes(K, {parent: b, alto: .032, w: .56, d: .26, banda: i % 3 === 0}); B.push(b) }
-    const mk = marcador(K, {w: 1.25, h: .42, x: 0, y: 2.55, z: 0}); K.tick(t => { const val = cuenta(t, t0, de, a, 1), q = val / 1000; B.forEach((b, i) => { b.visible = i < q }); mk.poner('$' + val.toLocaleString('en-US'), baja && t > t0 ? '#ff8a7e' : !baja && t > t0 ? '#7fe0a0' : '#ffd66b') });
-    for (let i = 0; i < 5; i++) { const b = K.grupo(0, 0, 0); PR.pilaBilletes(K, {parent: b, alto: .05, w: .45, d: .22}); K.tick(t => { const u = u01(t, t0 + i * .15, t0 + i * .15 + .9), k = baja ? u : 1 - u, lado = i % 2 ? 1 : -1; b.visible = baja ? u > 0 && u < 1 : u > 0 && u < .97; b.position.set(lado * k * (1.3 + i * .12), .76 + Hh + .05 + Math.sin(k * PI) * .2 - k * k * 1.1 * (baja ? 1 : 0), .15); b.rotation.set(k * 3, k * 2, lado * k * 2) }) }
+    const mk = marcador(K, {w: 1.25, h: .42, x: 0, y: 2.55, z: 0}); K.tick(t => { const val = cuenta(t, t0, de, a, 1), q = val / 1000; B.forEach((b, i) => { b.visible = i < q }); mk.poner('$' + val.toLocaleString('en-US'), fijo || baja && t > t0 ? '#ff8a7e' : !baja && t > t0 ? '#7fe0a0' : '#ffd66b') });
+    for (let i = 0; i < 5; i++) { const b = K.grupo(0, 0, 0); PR.pilaBilletes(K, {parent: b, alto: .05, w: .45, d: .22}); K.tick(t => { const u = u01(t, t0 + i * .15, t0 + i * .15 + .9), k = baja ? u : 1 - u, lado = i % 2 ? 1 : -1; b.visible = !fijo && (baja ? u > 0 && u < 1 : u > 0 && u < .97); b.position.set(lado * k * (1.3 + i * .12), .76 + Hh + .05 + Math.sin(k * PI) * .2 - k * k * 1.1 * (baja ? 1 : 0), .15); b.rotation.set(k * 3, k * 2, lado * k * 2) }) }
     if (v === 'tu') { await TU(M, {x: -1.25, y: .75, z: -.5, ry: .45, expr: baja ? 'preocupada' : 'feliz'}); return va(M, p, [-.3, 2.4, 5.0], [-.15, 2.3, 4.4], [-.4, 1.6, 0], [-.35, 1.65, 0], {fov: 32}) }
     if (v === 'cerca') return va(M, p, [.8, 2.6, 3.7], [.3, 2.4, 3.4], [0, 1.8, 0], [0, 1.8, 0], {fov: 34});
     return va(M, p, [.5, 2.4, 5.4], [.15, 2.25, 4.7], [0, 1.65, 0], [0, 1.65, 0], {fov: 32}) },
@@ -173,13 +173,13 @@ export const TOMAS = {
     if (v === 'muestra') { const K = await mesa(M, {fondo: '#c9d6e8'}), g = sarro(K, {x: 0, y: 1.45, z: 0, s: 2.6}); K.tick(t => { g.rotation.x = t * .55; g.rotation.y = .3 + Math.sin(t * .8) * .25 }); for (let i = 0; i < 26; i++) { const r = rnd(40 + i), m = K.sp(.015 + r() * .02, '#f3f1e6', -.5 + r(), .78, -.1 + r() * .5, {seg: 6}); cae(K, m, .3 + i * .1, .6, .5) }
       placa(K, ['SCALE'], {w: .8, h: .3, x: 0, y: 2.3, z: -.3}); return va(M, p, [.6, 2.1, 4.4], [.1, 1.9, 3.7], [0, 1.45, 0], [0, 1.45, 0], {fov: 32}) }
     const s = await setTuLocal(M, cafeSin({reloj: [8, 55], hora: 'mediodia'})), K = kit(M);
-    const tc = await TECNICO(M, {x: -1.0, y: .46, z: -2.42, expr: 'neutra', tramos: [[0, 'idle']]}); // boca arriba a lo largo del pasillo: la cabeza hacia la máquina
+    const tc = await TECNICO(M, {x: -1.0, y: .46, z: -2.42, expr: 'neutra', quitar: ['11,3'], tramos: [[0, 'idle']]}); // boca arriba a lo largo del pasillo: la cabeza hacia la máquina
     suma(tc, t => { tc.rotation.order = 'YXZ'; tc.rotation.set(-PI / 2, PI / 2, 0); tc.position.set(-.45, .5 + .008 * Math.sin(t * 3), -2.42) });
     K.rb(.6, .34, .04, '#1e2430', -2.15, .62, -2.79, {rad: .02}); PR.cajaCarton(K, {x: .7, y: .3, z: -2.4, w: .4, h: .24}); K.sp(.05, K.mat('#fff6c0', {e: '#ffe27a', ei: 2}), -1.75, .42, -2.15);
     const luzL = new M.THREE.PointLight('#ffe9a8', 2.2, 2.4); luzL.position.set(-1.8, .8, -2.2); M.S.add(luzL);
-    if (v === 'pieza') { const g = sarro(K, {x: -2.0, y: .65, z: -2.45, s: .9}); K.tick(t => { const u = ease(u01(t, t0, t0 + .9)); g.position.set(lerp(-2.15, -1.55, u), lerp(.6, 1.35, u), lerp(-2.7, -2.05, u)); g.rotation.y = .9 + t * .5 });
-      return va(M, p, [1.0, 2.1, -1.9], [.4, 1.95, -2.0], [-1.6, 1.0, -2.4], [-1.65, 1.05, -2.35], {fov: 34}) }
-    return va(M, p, [.6, 3.5, -.5], [0, 3.2, -.8], [-1.35, .55, -2.45], [-1.45, .55, -2.45], {fov: 34}) },
+    if (v === 'pieza') { const g = sarro(K, {x: -2.0, y: .65, z: -2.45, s: .9}); K.tick(t => { const u = ease(u01(t, t0, t0 + .9)); g.position.set(lerp(-2.15, -.3, u), lerp(.6, 1.25, u), lerp(-2.7, -2.1, u)); g.rotation.y = .9 + t * .5 });
+      return va(M, p, [.5, 2.8, -.7], [.2, 2.5, -1.0], [-1.3, .85, -2.4], [-1.35, .85, -2.4], {fov: 34}) }
+    return va(M, p, [.6, 2.9, -.6], [.1, 2.6, -.9], [-1.3, .65, -2.45], [-1.4, .65, -2.45], {fov: 34}) },
   // corte de la caldera: el sarro va tapando el caño con cada mañana. p.v: 'agua' (entran las gotas) | 'anios' (contador de mañanas)
   async e5b_caldera(M, p) { const v = p.v ?? 'agua', K = await mesa(M, {fondo: '#9bd6c8'}), r = rnd(21);
     const g = K.grupo(0, 1.6, 0); K.to(.72, .12, '#b87333', 0, 0, 0, {parent: g, m: .7, r: .35}); K.cy(.72, .12, '#8fd4ff', 0, 0, -.14, {parent: g, rx: PI / 2, seg: 48}); K.cy(.82, .1, '#8a5626', 0, 0, -.28, {parent: g, rx: PI / 2, seg: 48});
@@ -235,7 +235,7 @@ export const TOMAS = {
     await TU(M, {...s.marcas.caja, x: -.1, y: YB, expr: 'preocupada'});
     const g = await fila(M, 12, {expr: ['feliz', 'neutra', 'preocupada']});
     if (v === 'mitad' || v === 'agosto') { g.lista.forEach((q, i) => { if (i < 6) return; const [x, z] = FILA[i], td = t0 + (11 - i) * .12; K.tick(t => { const d = (t - td) * 2.2; if (v === 'agosto') { q.o.visible = false; return } if (d < 0) return; const bx = 4.6, bz = 1.8, L = Math.hypot(bx - x, bz - z), u = Math.min(1, d / L); poner(q, {x: lerp(x, bx, u), z: lerp(z, bz, u), ry: Math.atan2(bx - x, bz - z), anim: 'walk'}); if (d > L + .2) q.o.visible = false }) }) }
-    if (v === 'agosto') { const mk = marcador(K, {w: 1.5, h: .5, x: .6, y: 3.02, z: -1.2}); placa(K, ['AUGUST', {t: 'ORDERS A DAY', s: .6}], {w: .9, h: .42, x: -.8, y: 3.02, z: -1.2}); K.tick(t => mk.poner(String(cuenta(t, ev(p, 1, .3), 74, 62)), '#ff8a7e')); return va(M, p, [1.4, 2.8, 7.0], [.5, 2.7, 6.3], [0, 1.7, -1], [0, 1.75, -1], {fov: 36}) }
+    if (v === 'agosto') { const mk = marcador(K, {w: 1.5, h: .5, x: .6, y: 3.02, z: -1.2}); placa(K, ['AUGUST', {t: 'ORDERS A DAY', s: .6}], {w: .9, h: .42, x: -.8, y: 3.02, z: -1.2}); K.tick(t => mk.poner(String(cuenta(t, 0, 74, 62, .3)), '#ff8a7e')); return va(M, p, [1.4, 2.8, 7.0], [.5, 2.7, 6.3], [0, 1.7, -1], [0, 1.75, -1], {fov: 36}) }
     if (v === 'mitad') return va(M, p, [-1.8, 3.6, 6.4], [-.9, 3.4, 5.8], [1.6, .8, .5], [1.6, .9, .4], {fov: 38});
     return va(M, p, [-.3, 2.3, .4], [-.7, 2.15, -.2], [-1.6, 1.55, -2.7], [-1.7, 1.55, -2.7], {fov: 36}) },
   // los meses en rojo en la pared: cada mes una hoja. p.v: 'dos' (MAY y AUGUST se tiñen de rojo en p.ev)
@@ -339,7 +339,7 @@ export const TOMAS = {
   // TÚ decide. p.v: 'cerradura' (inserto de la llave y la mano) | 'meses' (tres hojas de calendario que se apagan) | 'duda' (TÚ del lado de adentro) | 'abre' (la puerta se abre)
   async e5b_puerta(M, p) { const v = p.v ?? 'cerradura';
     if (v === 'meses') { const K = await mesa(M, {fondo: '#5b6a94', preset: 'interiorNoche'}); ['FEB', 'MAR', 'APR'].forEach((n, i) => { const g = placa(K, [{t: n}, {t: 'COREY', s: .5}], {w: .85, h: .95, x: -1.05 + i * 1.05, y: 1.75, z: 0}); const t0 = .5 + i * .55; K.tick(t => { const u = ease(u01(t, t0, t0 + .7)); g.position.y = 1.75 - u * .55; g.rotation.z = u * (i - 1.2) * .5; g.rotation.x = -u * .9 }) }); return va(M, p, [.4, 2.1, 5.2], [.1, 1.9, 4.5], [0, 1.4, 0], [0, 1.35, 0], {fov: 32}) }
-    if (v === 'duda') { const s = await setTuLocal(M, cafeSin({hora: 'interiorNoche', reloj: [9, 1]})); await TU(M, {x: 3.8, y: 0, z: 1.9, ry: 1.0, expr: 'preocupada'}); return va(M, p, [5.1, 1.75, 3.6], [4.9, 1.65, 3.1], [3.8, .95, 1.9], [3.8, .97, 1.9], {fov: 32}) }
+    if (v === 'duda') { const s = await setTuLocal(M, cafeSin({hora: 'interiorNoche', reloj: [9, 1]})); await TU(M, {x: 3.1, y: 0, z: 1.9, ry: 1.0, expr: 'preocupada'}); const calida = new M.THREE.PointLight('#ffd9b0', 7, 4.5, 1.4); calida.position.set(4.2, 1.9, 2.9); M.S.add(calida); return va(M, p, [4.55, 1.8, 3.75], [4.35, 1.72, 3.35], [3.1, .98, 1.9], [3.1, 1.0, 1.9], {fov: 32}) }
     const K = await mesa(M, {fondo: '#2c3a5c', preset: 'interiorNoche'}), abre = v === 'abre', t0 = ev(p, 0, .8);
     const L = new M.THREE.PointLight('#ffd9a0', 8, 5); L.position.set(-.6, 2.4, 1.4); M.S.add(L);
     const g = K.grupo(-.8, 1.6, 0); K.rb(1.6, 1.9, .1, CAFE.turquesa, .8, 0, 0, {parent: g, rad: .03}); K.rb(1.2, .9, .03, '#24344f', .8, .35, .05, {parent: g, rad: .02}); K.cy(.11, .05, P.acero, 1.35, -.35, .08, {parent: g, rx: PI / 2, m: .8, r: .25}); K.bx(.025, .08, .02, P.tinta, 1.35, -.36, .115, {parent: g});

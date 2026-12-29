@@ -104,7 +104,7 @@ k = 's05_l06'; linea(k, P_('etiqueta', 'etiqueta'), sub=('Your handwriting', 'Tu
 k = 's05_l07'; linea(k, P_('chica', 'june'), ('half your line', P_('chica', 'mitad', ev=W('half your line', mas=.1))), ('August', P_('chica', 'agosto', ev=W('August', 'sixty-two'))), ('you lose', P_('frasco', 'cerca', de=CAJ['Jul'], a=CAJ['Aug'], ev=W('one thousand', mas=-.2))),
   sub=SUBS(k, (None, 'One group head', 'Una sola boca'), ('speed', 'Half the speed', 'La mitad de velocidad'), ('half your line', 'Half your line walks', 'Media fila se va'), ('August', 'August: 62 a day', 'Agosto: 62 por día'), ('one thousand', 'August: −$1,764', 'Agosto: −$1,764')),
   caja=[CJ(k, 'Aug', 'one thousand')], hud=[CO(k, 'one thousand', (1150, 620), 260, -120, 'calendar', value=G['Aug'])], sfx=[FX(k, 'whoosh', 'half your line', -13), FX(k, 'drain', 'one thousand', -10)])
-k = 's05_l08'; linea(k, P_('rojos', ev=W('red', 'red', mas=-.3)), ("You're down", P_('frasco', 'tu', de=CAJ['Jul'], a=CAJ['Aug'], ev=W(.1))),
+k = 's05_l08'; linea(k, P_('rojos', ev=W('red', 'red', mas=-.3)), ("You're down", P_('frasco', 'tu', de=CAJ['Aug'], a=CAJ['Aug'], ev=W(.1))),
   sub=SUBS(k, (None, 'Your second red month', 'Tu segundo mes en rojo'), ('thirteen thousand', '$13,796 left', 'Te quedan $13,796')), sfx=[FX(k, 'sello', 'second', -10), FX(k, 'golpe_grave', 'thirteen', -11)], pausa=1.0)
 
 # ---------------- SECCIÓN 6 · la guerra de los dos dólares

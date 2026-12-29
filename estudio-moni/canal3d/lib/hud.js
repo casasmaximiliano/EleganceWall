@@ -137,7 +137,7 @@ function recibo(hud, p) {
     let i = 0; while (i + 1 < states.length && t >= states[i + 1].t) i++;
     let P = modo(states[i]);
     if (i > 0) { const A = modo(states[i - 1]), u = E.inOutCubic(k01(t, states[i].t, states[i].t + .8)); P = {x: lerp(A.x, P.x, u), y: lerp(A.y, P.y, u), s: lerp(A.s, P.s, u), r: lerp(A.r, P.r, u)} }
-    const ei = E.outCubic(e.i), eo = E.inCubic(e.o);
+    const ei = p.fijo ? 1 : E.outCubic(e.i), eo = E.inCubic(e.o);
     let total = 0, bump = 0, feed = 0;
     rows.forEach((r, k) => {
       const tl = r.L.t, a = k01(t, tl, tl + .35), nx = rows[k + max], c = nx ? E.inOutCubic(k01(t, nx.L.t, nx.L.t + .4)) : 0;
@@ -200,7 +200,7 @@ function caja(hud, p) {
   const w = el('div', 'abs', hud.root);
   const pill = el('div', 'card mb-pill', w, chip(ic, {size: 96, bg: COL.verde, fg: COL.crema}) + `<div><div class="num mb-val"></div><div class="mb-track"><div class="mb-fill"></div></div></div>`);
   const val = pill.querySelector('.mb-val'), fill = pill.querySelector('.mb-fill'), chp = pill.querySelector('.chip');
-  const popsN = pops ? keys.slice(1).map((k, i) => { const d = k.v - keys[i].v; const n = el('div', 'abs num mb-pop', w, money(d, {sign: true})); n.style.background = d < 0 ? COL.rojo : COL.verde; return {k, d, n} }) : [];
+  const popsN = pops ? keys.slice(1).map((k, i) => { const d = k.v - keys[i].v; const n = el('div', 'abs num mb-pop', w, money(d, {sign: true})); n.style.background = d < 0 ? COL.rojo : COL.verde; return {k, d, n} }).filter(q => q.d || (q.n.remove(), false)) : [];
   return hud.add(t => {
     const e = env(t, t0, t1, .55, .4); if (!show(w, e.on)) return;
     const v = animVal(keys, t), neg = clamp(-v / Math.max(150, ref * .01));

@@ -42,13 +42,13 @@ export default async function () {
     D.caja.forEach(c => { if (c.reset && tramos.at(-1).length) tramos.push([]); tramos.at(-1).push(c) });
     tramos.forEach((ks, i) => hud.caja({t0: ks[0].t, t1: i + 1 < tramos.length ? tramos[i + 1][0].t - .02 : D.caja_hasta ?? D.dur, keys: ks, ref})) }
   const recibos = {};
-  for (const e of ev.filter(e => e.c === 'recibo_linea')) (recibos[e.id] ??= []).push({t: e.t0, icon: e.icon, label: e.label, amount: e.amount});
+  for (const e of ev.filter(e => e.c === 'recibo_linea')) (recibos[e.id] ??= []).push({t: e.ya ? -99 : e.t0, icon: e.icon, label: e.label, amount: e.amount});
   for (const e of ev) {
     const {c, ...a} = e;
     if (c === 'sub' || c === 'recibo_linea') continue;
     if (c === 'ocultos') { if (!a.ts?.length) a.ts = [0, 1, 2].map(i => a.t0 + .15 + i * (a.t1 - a.t0) / 3); ocultos(hud, a); continue }
     if (c === 'fuentes') { fuentes(hud, a); continue }
-    if (c === 'recibo') { const {id, ...r} = a; hud.recibo({...r, lines: recibos[id] || []}); continue }
+    if (c === 'recibo') { const {id, ...r} = a, lines = recibos[id] || []; hud.recibo({...r, lines, fijo: lines.some(l => l.t < 0)}); continue }   // fijo: el recibo que sigue no vuelve a entrar
     if (c === 'etiqueta' && a.mode === 'lower' && !a.at) a.at = {x: 90, y: 830};
     if (!hud[c]) throw new Error('componente HUD? ' + c);
     hud[c](a);

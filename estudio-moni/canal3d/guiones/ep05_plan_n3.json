@@ -150,10 +150,10 @@
      "en": 0.7462,
      "mas": -0.95,
      "hasta": "fin",
-     "x": 1500,
-     "y": 400,
-     "w": 700,
-     "h": 540,
+     "x": 1590,
+     "y": 265,
+     "w": 540,
+     "h": 430,
      "items": [
       {
        "v": 1272,
@@ -395,7 +395,8 @@
       0,
       0
      ],
-     "y": 60,
+     "y": 16,
+     "dx": 600,
      "revela": [
       {
        "n": 1,
@@ -2097,8 +2098,8 @@
     {
      "c": "fuentes",
      "en": 0.1,
-     "hasta": "fin",
-     "bottom": 170,
+     "hasta": "linea:s09_l10",
+     "bottom": 70,
      "text": {
       "en": "Illustrative story · Not financial advice",
       "es": "Historia ilustrativa · No es asesoramiento financiero"
