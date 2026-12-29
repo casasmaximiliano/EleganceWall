@@ -137,3 +137,9 @@
 - **Boca de Toto sentado (29/12):** `rig.py`, `_cuerpo_sentado` pegaba el cuerpo sin pies (con la sonrisa pintada) entre 0,60 y 0,66 del alto, sobre la boca: se veía un resto de sonrisa debajo de otra expresión. Ahora une entre 0,735 y 0,765 (la boca más abierta termina en 0,73; los pies empiezan en 0,77).
 - **Rehacer solo algunos tramos:** `render_tramos.py` saltea los que existen; se apartan los `tNNde24.mp4` que cambian y se repite el comando con `--unir`. El guion tiene que durar lo mismo que en los tramos que quedan.
 - **El .wav dura 1 s más que la imagen:** es la cola que se apaga; `-shortest` la recorta. No es desfase.
+
+- **29/12, especial (lo aprendido):**
+  - Rosaura caminando salía con la punta de la cola cortada (lienzo chico). `3d/rosaura.py` dibuja ahora con un lienzo 20 % más grande a la misma escala. Al crear cuadros de movimiento: comprobar que ningún píxel toque el borde, en TODOS los cuadros y no solo en el primero.
+  - Lo que arrastra Rosaura va a 3.22 de ella (antes 3.0: la cola rozaba a Toto).
+  - Para rehacer pocos segundos: `render_tramos.py … 96 4 --solo 36-39` en otra carpeta (con el .wav enlazado); los trozos 4N a 4N+3 de 96 son iguales a la parte N de 24 y se juntan con `ffmpeg -f concat -c copy`.
+  - Un especial de 20 min tarda unas 5 h de render: empezar el día anterior por la tarde.
