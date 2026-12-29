@@ -1,0 +1,45 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "RUSS",
+  "RAY"
+ ],
+ "lineas": [
+  {
+   "sec": 1,
+   "n": 4,
+   "quien": "RUSS",
+   "texto": "He's my son. He's got a baby and no health insurance. I can't pay two managers. What would you do?"
+  },
+  {
+   "sec": 3,
+   "n": 1,
+   "quien": "RAY",
+   "texto": "This was a phone repair place. Phones don't need a sink."
+  },
+  {
+   "sec": 3,
+   "n": 11,
+   "quien": "RUSS",
+   "texto": "You look frozen. You know you could've just stayed."
+  },
+  {
+   "sec": 5,
+   "n": 5,
+   "quien": "RUSS",
+   "texto": "You made me buy this. You said one day something would die on a Saturday."
+  },
+  {
+   "sec": 9,
+   "n": 1,
+   "quien": "RUSS",
+   "texto": "Corey's a good kid. He's not a manager. My doctor wants me out from behind that counter."
+  },
+  {
+   "sec": 9,
+   "n": 2,
+   "quien": "RUSS",
+   "texto": "Run mine too. Thirty-six thousand a year, Corey works under you. Or I lock the door in June."
+  }
+ ]
+}

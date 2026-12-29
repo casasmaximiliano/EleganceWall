@@ -1,0 +1,26 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "COREY"
+ ],
+ "lineas": [
+  {
+   "sec": 6,
+   "n": 11,
+   "quien": "COREY",
+   "texto": "How are you making money at two dollars? Because I'm not."
+  },
+  {
+   "sec": 6,
+   "n": 12,
+   "quien": "COREY",
+   "texto": "He gave me the keys and the books on the same day. I can't read the books."
+  },
+  {
+   "sec": 9,
+   "n": 8,
+   "quien": "COREY",
+   "texto": "Either way... will you train me?"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "DOT",
+  "JUNE"
+ ],
+ "lineas": [
+  {
+   "sec": 4,
+   "n": 1,
+   "quien": "DOT",
+   "texto": "I've had my coffee over there for six years. I'm not leaving him, hon. I'm just going to start drinking twice."
+  },
+  {
+   "sec": 4,
+   "n": 10,
+   "quien": "JUNE",
+   "texto": "I counted their door yesterday. A hundred and ten. You did a hundred and ninety in there."
+  },
+  {
+   "sec": 6,
+   "n": 4,
+   "quien": "DOT",
+   "texto": "Two dollars, hon. I love you, but I was a government employee."
+  },
+  {
+   "sec": 6,
+   "n": 5,
+   "quien": "JUNE",
+   "texto": "Do we match it?"
+  },
+  {
+   "sec": 7,
+   "n": 2,
+   "quien": "JUNE",
+   "texto": "Cute. You still owe the bank forty-three thousand seven hundred sixty-eight."
+  }
+ ]
+}
