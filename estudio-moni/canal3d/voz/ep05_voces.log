@@ -1,0 +1,10 @@
+0 narrador    25 líneas  415 palabras →  136.6 s (182 ppm) gemini-3.8-flash-tts 30s
+1 narrador    20 líneas  341 palabras →  128.2 s (160 ppm) gemini-3.8-flash-tts 28s
+2 narrador    20 líneas  339 palabras →  124.3 s (164 ppm) gemini-3.8-flash-tts 28s
+3 narrador     9 líneas  170 palabras →   63.4 s (161 ppm) gemini-3.8-flash-tts 15s
+4 narrador    16 líneas  297 palabras →   94.3 s (189 ppm) gemini-3.8-flash-tts 22s
+  falló gemini-3.8-flash-tts 400 b'{\n  "error": {\n    "code": 400,\n    "message": "Multi-speaker generation requests must specify speech_metadata.speaker for each text part in the contents.",\n   '
+5 personajes   6 líneas   96 palabras →   34.6 s (166 ppm) gemini-3.1-flash-tts-preview 12s
+  falló gemini-3.8-flash-tts 400 b'{\n  "error": {\n    "code": 400,\n    "message": "Multi-speaker generation requests must specify speech_metadata.speaker for each text part in the contents.",\n   '
+6 personajes   5 líneas   70 palabras →   27.1 s (155 ppm) gemini-3.1-flash-tts-preview 10s
+7 personajes   3 líneas   34 palabras →   12.9 s (159 ppm) gemini-3.8-flash-tts 4s
