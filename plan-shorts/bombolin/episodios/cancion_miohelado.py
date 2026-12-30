@@ -87,7 +87,7 @@ ESCENAS_MIOHELADO = {
     ],
     "Chorus 2": [
         P(Y, "general", {RR: (3.2, 0.2), "TOTO": (5.0, 0.4), "ZUMBI": (6.4, 1.0)}, H(4), GO("TOTO", "rosa"), corre(RR, (-1.6, 0.0)), corre("TOTO", (0.8, 0.2)), corre("ZUMBI", (2.4, 0.8), alto=0.8, libre=True), CARA(RR, "risa", 0), SFX("whoosh", 0)),
-        P(Y, "helados", {RR: (-5.4, 2.4), "ABU": (-7.8, 4.4)}, H(4), corre(RR, (-7.4, 2.8)), A("ABU", "girar", 0), CARA("ABU", "sorpresa", 0)),
+        P(Y, "helados", {RR: (-6.2, 4.2), "ABU": (-9.2, 4.4)}, H(4), corre(RR, (-7.5, 3.5)), A("ABU", "girar", 0), CARA("ABU", "sorpresa", 0)),
         P(Y, "castillo", {RR: (4.6, 0.6)}, H(4), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
         P(Y, "castillo", {RR: (4.0, 0.6), "PIPO": (5.8, 0.9)}, H(4), A(RR, "saltitos", 0), A("PIPO", "alcanzar", 0), SFX("boing", 0), SFX("boing", 0, at="mitad")),
     ],
@@ -103,7 +103,7 @@ ESCENAS_MIOHELADO = {
         P(PL, "general", {"ZUMBI": (0.4, 0.0), "TOTO": (-2.0, 0.2)}, GO("TOTO", "rosa"), GO("ZUMBI", "verde"), A("ZUMBI", "girar", 0), CARA("ZUMBI", "sorpresa", 0), CARA("TOTO", "risa", 0), A("TOTO", "saltitos", 0), SFX("plop", 0), sigue="ZUMBI", zoom=1.4),
     ],
     "Chorus 3": [
-        P(PL, "columpio", {RR: (-1.4, 2.6), "TOTO": (-2.8, 2.4)}, H(3), GO("TOTO", "rosa"), corre(RR, (3.0, 2.2)), corre("TOTO", (1.0, 2.0)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
+        P(PL, "columpio", {RR: (-1.4, 2.6), "TOTO": (-2.8, 2.4)}, H(3), GO("TOTO", "rosa"), corre(RR, (3.4, 2.2)), corre("TOTO", (0.4, 2.0)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
         P(PL, "general", {RR: (2.4, 0.0), "PIPO": (-0.2, 0.0)}, H(3), corre("PIPO", (1.0, -0.1)), corre(RR, (-1.6, -0.6)), CARA("PIPO", "sorpresa", 0), SFX("boing", 0, at="mitad")),
         P(PL, "tobogan", {RR: (-1.4, 1.6)}, H(3), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
         P(PL, "tobogan", {RR: (-1.8, 1.8), "TOTO": (-0.2, 1.2)}, H(3), GO("TOTO", "rosa"), A(RR, "saltitos", 0), A(RR, "senalar", 0, hacia="cielo"), CARA("TOTO", "sorpresa", 0), SFX("boing", 0)),
@@ -112,13 +112,13 @@ ESCENAS_MIOHELADO = {
         # «¡Tres sabores! Subo así…» trepa la escalera del tobogán
         P(PL, "escalera", {RR: (-7.6, 9.4), "PIPO": (-5.0, 9.0)}, H(3, tambalea=7.0), JUEGO("tobogan", RR, 0, sube=4.4, trepa=True), CARA("PIPO", "sorpresa", 0), SFX("pasos", 0), SFX("suspenso", 0, at="mitad")),
         # «¡plof!, el azul cayó de aquí.»
-        P(PL, "arriba", {RR: (-6.6, 7.6), "LULA": (-3.6, 5.6)}, H(2), JUEGO("tobogan", RR, 0, ya=True, queda=True), WALK("LULA", (-4.0, 5.4), 0, alto=0.9, libre=True, ya=True), CARA(RR, "miedo", 0),
+        P(PL, "arriba", {RR: (-6.6, 7.6), "LULA": (-4.2, 8.0)}, H(2), JUEGO("tobogan", RR, 0, ya=True, queda=True), WALK("LULA", (-4.4, 7.8), 0, alto=0.9, libre=True, ya=True), CARA(RR, "miedo", 0),
           _vuela("bola36_azul", 0, [dict(who=RR, dx=0.03, dy=-0.12), dict(who=RR, dx=0.10, dy=-0.16), dict(who="LULA", dy=-0.02)], 1, 0.10, gira=160), SFX("pegote", 0, at="fin")),
         # «Lula prueba: ¡qué frescor!»
         P(PL, "general", {"LULA": (0.2, 0.2), "ZUMBI": (2.4, 0.2)}, GO("ZUMBI", "verde"), A("LULA", "mirar_camara", 0), A("LULA", "balancearse", 0), A("ZUMBI", "senalar", 0, hacia="LULA"), SFX("nam", 0), sigue="LULA", zoom=1.3),
         # «¡Se le cambia el color!»
-        ("plaza", "LULA:calm PIPO ZUMBI", [dict(mode="quietos"), dict(mode="mundo", tema=PL), dict(mode="cam", vista="general", frm=0, fija=True, abierto=True), *[dict(mode="pos", who=w, at=a) for w, a in (("LULA", (0.2, 0.2)), ("PIPO", (-2.0, 0.0)), ("ZUMBI", (2.4, 0.2)))],
-                                           GO("ZUMBI", "verde"), A("LULA", "girar", 0), dict(mode="sparkle", who="LULA"), CARA("PIPO", "sorpresa", 0), *saltan("PIPO"), SFX("brillito", 0)]),
+        ("plaza", "LULA:happy PIPO ZUMBI", [dict(mode="quietos"), dict(mode="mundo", tema=PL), dict(mode="cam", vista="general", frm=0, fija=True, abierto=True), *[dict(mode="pos", who=w, at=a) for w, a in (("LULA", (0.2, 0.2)), ("PIPO", (-2.0, 0.0)), ("ZUMBI", (2.4, 0.2)))],
+                                           GO("ZUMBI", "verde"), A("LULA", "girar", 0), dict(mode="sparkle", who="LULA"), CARA("LULA", "verguenza", 0), CARA("PIPO", "sorpresa", 0), *saltan("PIPO"), SFX("brillito", 0)]),
     ],
     "Verse 4": [
         # «¡Dos sabores! ¡Qué calor!» (el helado se inclina cada vez más)
@@ -173,8 +173,8 @@ ESCENAS_MIOHELADO_VALLE = dict(ESCENAS_MIOHELADO, Chorus=[
 
 # Final: todos con su gorro de sabor
 ESCENAS_MIOHELADO_FIN = dict(ESCENAS_MIOHELADO, **{"Final Chorus": [
-    P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (3.6, 0.3), "ABU": (-4.0, 0.2)}, *_hats, *[A(w, "paso", 0, bpm=132) for w in ("TOTO", "PIPO")], A(RR, "saltitos", 0), A("ABU", "meneo", 0, bpm=132), *caras("risa", RR, "TOTO", "PIPO")),
+    P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (0.9, 2.1), "ABU": (-4.0, 0.2)}, *_hats, *[A(w, "paso", 0, bpm=132) for w in ("TOTO", "PIPO")], A(RR, "saltitos", 0), A("ABU", "meneo", 0, bpm=132), *caras("risa", RR, "TOTO", "PIPO")),
     P(VT, "der", {RR: (2.4, 1.0), "TOTO": (0.8, 1.2), "PIPO": (4.0, 1.2)}, *_hats, A(RR, "girar", 0), A("TOTO", "girar", 0), A("PIPO", "girar", 0), *caras("risa", RR, "TOTO", "PIPO"), SFX("nam", 0)),
     P(VT, "general", {RR: (0.0, -0.6)}, GO(RR, "choco"), A(RR, "mirar_camara", 0), A(RR, "saltitos", 0), CARA(RR, "risa", 0), sigue=RR, zoom=1.9),
-    P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (3.6, 0.3), "ABU": (-4.0, 0.2), "G:Rosaura": (4.8, 3.2)}, *_hats, *saltan(RR, "TOTO", "PIPO", "ZUMBI"), POSE("G:Rosaura", "Rosaura mimo", 0), *caras("risa", RR, "TOTO", "PIPO"), dict(sp="confetti", em="•", mode="rain", confeti=True, n=50, frm=0), SFX("tada", 0)),
+    P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (0.9, 2.1), "ABU": (-4.0, 0.2), "G:Rosaura": (4.8, 3.2)}, *_hats, *saltan(RR, "TOTO", "PIPO", "ZUMBI"), POSE("G:Rosaura", "Rosaura mimo", 0), *caras("risa", RR, "TOTO", "PIPO"), dict(sp="confetti", em="•", mode="rain", confeti=True, n=50, frm=0), SFX("tada", 0)),
 ]})

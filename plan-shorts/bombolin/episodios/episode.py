@@ -1720,6 +1720,7 @@ class Painter:
                                 import cuerpos
                                 self._huevo_corre = pl[it]["walk"] > 0.05
                                 s2, xy = cuerpos.cuerpo(self, it, s2, xy, tt)
+                            cola_ = self._detras_cola(frame, it, tt, (px, int(by_ - e.height - up), gw, e.height), zc)
                             self._put(frame, s2, xy, zc)
                             self.zd[it], self.foot[it] = zc, by_
                         else:
@@ -1728,7 +1729,7 @@ class Painter:
                         self.heads[it] = (px, top + e.height * 0.3)
                         self.box[it] = (px, top, gw, e.height)
                         pos[it] = px
-                        self._pegados(frame, it, tt, None)
+                        self._pegados(frame, it, tt, "despues" if mc and cola_ else None)
                         continue
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
@@ -1769,6 +1770,7 @@ class Painter:
                             import cuerpos
                             self._huevo_corre = pl[it]["walk"] > 0.05
                             e_, xy_ = cuerpos.cuerpo(self, it, e_, xy_, tt)
+                        cola_ = self._detras_cola(frame, it, tt, (px, top, e.width, e.height), zc)
                         self._put(frame, e_, xy_, zc)
                         self.zd[it], self.foot[it] = zc, by_
                     else:
@@ -1779,7 +1781,7 @@ class Painter:
                         self.heads[it] = (px + int(xo_ * e.height), top + e.height * 0.5 * (f0_ + f1_))
                     self.box[it] = (px, top, e.width, e.height)
                     pos[it] = px
-                    self._pegados(frame, it, tt, None)
+                    self._pegados(frame, it, tt, "despues" if mc and cola_ else None)
                     if acc:
                         self.acc_fx(frame, "zzz", acc["zzz"], px, top + 0.2 * e.height, e.height, zc, tt)
                         self.acc_fx(frame, "estrellas", acc["estrellas"], px, self.heads[it][1], e.height, zc, tt)
@@ -3174,6 +3176,14 @@ class Painter:
 
     PEGADOS = ("on", "front")  # (lo que vuela alrededor va al final: tiene que conocer todas las caras)
 
+    def _detras_cola(self, frame, who, tt, caja, zc):
+        """Invitado que lleva algo agarrado con la cola (cola=True): se dibuja antes que el cuerpo cuando queda detrás."""
+        if not any(it.get("cola") and it.get("who") == who for it in getattr(self, "_stage_items", [])):
+            return False
+        self.box[who], self.zd[who] = caja, zc
+        self._pegados(frame, who, tt, "antes")
+        return True
+
     def _pegados(self, frame, who, tt, fase):
         """Objetos pegados a un personaje, dibujados junto con él (no en una capa final): así el que está delante
         los tapa y no atraviesan a nadie. fase «antes» = los que sostiene por detrás; «despues» = el resto."""
@@ -3250,6 +3260,11 @@ class Painter:
                 if it.get("adelante"):  # siempre del lado hacia el que mira (el helado de Rorro, día 32); de fábrica, la izquierda
                     ya_ = self._yaw_obj.get(who, 0)
                     dx = abs(dx) * (1 if ya_ > 5 else -1)
+                atras_ = None
+                if it.get("cola"):  # agarrado con la cola: da la vuelta alrededor del cuerpo cuando gira (día 32)
+                    gi_ = self._girando(who, tt)
+                    an_ = math.radians(360 * AC.suave(gi_) if gi_ is not None else self._yaw_obj.get(who, 0) or it.get("lado", 60))
+                    dx, atras_ = -abs(dx) * math.sin(an_), math.cos(an_) > 0
                 if FACING.get(who) and who == "ABU" and not it.get("fijo"):
                     # lo que lleva Abu va ADELANTE, del lado de la cabeza (antes quedaba en la cola): de fábrica
                     # mira a la izquierda; espejada (_flip), a la derecha
@@ -3290,7 +3305,7 @@ class Painter:
                 x0e, x1e = px + dx * ww - e.width / 2, px + dx * ww + e.width / 2
                 bx0, bx1 = px - 0.35 * ww, px + 0.35 * ww
                 ov = max(0.0, min(x1e, bx1) - max(x0e, bx0)) * max(0.0, min(y + e.height, top + hh) - max(y, top + 0.1 * hh))
-                detras = it.get("detras")
+                detras = it.get("detras") if atras_ is None else atras_
                 if detras is None:
                     # solo lo LARGO (un palo, un mástil) va detrás del cuerpo; lo redondo o compacto (una pelota, un
                     # osito) va delante: detrás parecía pegado a la espalda
@@ -3555,6 +3570,17 @@ class Painter:
                                    for u_, v_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
                                   fill=[(255, 80, 120), (255, 205, 40), (70, 200, 255), (110, 220, 110), (180, 110, 255)][k % 5] + (255,))
                     continue
+                if it.get("sabores"):  # llueven bochitas de helado de colores (día 32)
+                    evs = self._evs_de(getattr(self, "_si", -1))
+                    t0 = evs[it.get("frm", 0)]["t"] if it.get("frm", 0) < len(evs) else 0.0
+                    for k in range(n):
+                        s_ = tt - t0 - 2.2 * ((k * 0.377) % 1.0)
+                        if s_ < 0:
+                            continue
+                        y = -0.06 * H + ((0.42 + 0.05 * (k % 3)) * H * s_) % (1.12 * H)
+                        e = prop_img("bola36_" + ("rosa", "verde", "azul", "amarilla", "choco")[k % 5], h=int((0.035 + 0.008 * (k % 3)) * H))
+                        layer.alpha_composite(e, (int(W * ((k * 0.618) % 1.0) - e.width / 2), max(0, int(y))))
+                    continue
                 if it.get("who") in self.box:  # llueve solo sobre un personaje (el paraguas que llueve por dentro)
                     px, top, ww, hh = self.box[it["who"]]
                     y0, alto_ = top - it.get("sube", 0.35) * hh, (1.0 + it.get("sube", 0.35)) * hh
@@ -3740,7 +3766,7 @@ class Painter:
                 frame.paste(g, (int(px - rr), int(py - rr)), g)
             e = emoji(EPISODES[self.ep["n"]]["sticker"], int(sz))
             frame.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
-        if self.ep["n"] % 16 == 0 and st > 3.2:  # ¡álbum completo! confeti y cartel
+        if self.ep["n"] % 16 == 0 and len(hechos) == 16 and st > 3.2:  # ¡álbum completo! confeti y cartel
             rng = np.random.default_rng(16)
             cols = [(255, 95, 95), (255, 200, 60), (90, 200, 120), (90, 160, 255), (190, 120, 240)]
             for i in range(90):

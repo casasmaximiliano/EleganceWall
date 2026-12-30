@@ -379,9 +379,10 @@ def rorro_geo(o, ojos="abiertos", llora=False):
         sphere((s * 0.07, -0.527, 1.0), (0.018, 0.012, 0.014), mat("rosan", (150, 30, 50), 0.6), name="nostril")
         if llora:
             sphere((s * 0.26, -0.45, 0.98), (0.04, 0.03, 0.06), mat("lagrima", (120, 205, 255), 0.1), name="tear")
-    M.EMO = "triste" if llora else None
-    M.mouth(0, -0.54, 0.9, 0.2 if not llora else 0.28, o, tooth=bool(o))
-    M.EMO = None
+    emo0 = M.EMO  # la cara pedida de afuera (BOMBOLIN_CARA, caras_invitados.py): antes se pisaba con None y las cinco caras salían iguales (30/12)
+    M.EMO = "triste" if llora else emo0
+    M.mouth(0, -0.54, 0.9, 0.27 if M.EMO else 0.2, o, tooth=bool(o))
+    M.EMO = emo0
     # cascarón de pañal con el borde roto en picos
     n = 72
     vs, fs = [], []
