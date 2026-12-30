@@ -103,7 +103,7 @@ ESCENAS_MIOHELADO = {
         P(PL, "general", {"ZUMBI": (0.4, 0.0), "TOTO": (-2.0, 0.2)}, GO("TOTO", "rosa"), GO("ZUMBI", "verde"), A("ZUMBI", "girar", 0), CARA("ZUMBI", "sorpresa", 0), CARA("TOTO", "risa", 0), A("TOTO", "saltitos", 0), SFX("plop", 0), sigue="ZUMBI", zoom=1.4),
     ],
     "Chorus 3": [
-        P(PL, "columpio", {RR: (-1.4, 2.6), "TOTO": (-2.8, 2.4)}, H(3), GO("TOTO", "rosa"), corre(RR, (3.4, 2.2)), corre("TOTO", (0.4, 2.0)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
+        P(PL, "columpio", {RR: (0.2, 2.4), "TOTO": (-3.0, 2.4)}, H(3), GO("TOTO", "rosa"), corre(RR, (3.8, 2.2)), corre("TOTO", (0.2, 2.0)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
         P(PL, "general", {RR: (2.4, 0.0), "PIPO": (-0.2, 0.0)}, H(3), corre("PIPO", (1.0, -0.1)), corre(RR, (-1.6, -0.6)), CARA("PIPO", "sorpresa", 0), SFX("boing", 0, at="mitad")),
         P(PL, "tobogan", {RR: (-1.4, 1.6)}, H(3), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
         P(PL, "tobogan", {RR: (-1.8, 1.8), "TOTO": (-0.2, 1.2)}, H(3), GO("TOTO", "rosa"), A(RR, "saltitos", 0), A(RR, "senalar", 0, hacia="cielo"), CARA("TOTO", "sorpresa", 0), SFX("boing", 0)),
@@ -165,7 +165,7 @@ ESCENAS_MIOHELADO = {
 
 # De la plaza al valle: la misma pregunta de siempre, con Abu que llega última
 ESCENAS_MIOHELADO_VALLE = dict(ESCENAS_MIOHELADO, Chorus=[
-    P(PL, "general", {RR: (-1.0, -0.2), "TOTO": (-3.0, 0.0), "PIPO": (-4.6, 0.4)}, H(2), GO("TOTO", "rosa"), corre(RR, (4.6, 0.0)), corre("TOTO", (2.2, 0.2)), corre("PIPO", (0.4, 0.4)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
+    P(PL, "general", {RR: (-1.0, -0.2), "TOTO": (-3.0, 0.0), "PIPO": (-5.6, 0.4)}, H(2), GO("TOTO", "rosa"), corre(RR, (4.6, 0.0)), corre("TOTO", (2.2, 0.2)), corre("PIPO", (-1.0, 0.4)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
     P(VA, "izq", {RR: (-4.6, 1.0), "TOTO": (-6.4, 1.4), "ZUMBI": (-7.2, 2.4)}, H(2), *_h, corre(RR, (-0.6, -0.6)), corre("TOTO", (-2.8, 0.0)), corre("ZUMBI", (-4.0, 1.2), alto=0.8, libre=True), SFX("whoosh", 0)),
     P(VA, "general", {RR: (0.0, -0.4)}, H(2), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
     P(VA, "general", {RR: (0.6, -0.4), "TOTO": (-1.6, 0.0), "PIPO": (2.8, 0.2), "ABU": (-6.0, 1.0)}, H(2), GO("TOTO", "rosa"), A(RR, "saltitos", 0), WALK("ABU", (-4.4, 0.6), 0), caras("sorpresa", "TOTO", "PIPO"), SFX("boing", 0), SFX("boing", 0, at="mitad")),
