@@ -74,9 +74,17 @@ def revisar(segs, dia):
             if it.get("mode") == "vivo":
                 for e in it.get("pasa", []):
                     hechos.setdefault(int(e[2]), set()).add(e[0])
+        for it in st:  # hecho a mano (día 32): un objeto que sale volando en esa frase se tira o se cae; uno que pasa a manos de alguien, se agarra o se saca
+            if it.get("mode") == "vuela":
+                for f_ in range(max(0, int(it.get("frm", 0)) - 2), int(it.get("frm", 0)) + 1):  # «¡Lo tiro alto!» (uno, dos, tres) y sale volando
+                    hechos.setdefault(f_, set()).update(("tira", "rompe", "cae"))
+            if it.get("mode") == "accion" and it.get("que") in ("caer", "alcanzar"):  # se tropieza con él; estira el brazo para sacarlo
+                hechos.setdefault(int(it.get("frm", 0)), set()).update(("rompe",) if it["que"] == "caer" else ("saca",))
+            if it.get("mode") == "on" and it.get("who") and it.get("adelante") is not None:
+                hechos.setdefault(int(it.get("frm", 0)), set()).update(("da", "agarra", "saca"))
         for i, txt in enumerate(_frases(sg)):
             t = _norm(txt)
-            if "?" in t:
+            if "sacó" in txt or "?" in t:  # «lo sacó»: cuenta algo que ya pasó
                 continue
             for rx, cubre, corto in VERBOS:
                 if re.search(rx, t) and not (cubre & (hechos.get(i, set()) | hechos.get(i - 1, set()))):

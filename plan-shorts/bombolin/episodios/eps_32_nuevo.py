@@ -29,7 +29,7 @@ CARAS = lambda emo, a, b, *ws: [CARA(w, emo, a, b) for w in ws]  # noqa: E731
 
 def HEL(n, frm=0, hasta=None, who=RR, at=(0.52, 0.72), w=0.52, **k):
     """El helado de n sabores en las manitos de Rorro: del lado hacia el que mira, y se tambalea."""
-    return ON(f"helado36_{n}", who, frm, hasta, at=at, w=w * (0.82 if n == 0 else 1), **{"anchor": "bottom", "mano": False, "detras": False, "fijo": True, "adelante": True, "tambalea": 3.0, **k})
+    return ON(f"helado36_{n}", who, frm, hasta, at=at, w=w * (0.82 if n == 0 else 1), **{"anchor": "bottom", "mano": False, "detras": False, "fijo": True, "adelante": True, "tambalea": 3.0, "magia": True, **k})
 
 
 def GORRO(who, col, frm=0, hasta=None):
@@ -295,7 +295,7 @@ STAGE32 = {
     3: [*_Y, *AB("general", 0, 2, 4), *CER("general", RR, 1, 3, 5, 6, z=1.6), HEL(4), *_cast((RR, (0.2, -0.2)), ("PIPO", (-2.0, 0.0)), ("ZUMBI", (2.4, 0.4)), ("LULA", (3.6, 1.6))),
         WALK("PIPO", (-1.3, -0.1), 0), CORRE(RR, (1.0, -0.6), 1), CARA(RR, "miedo", 1), VUELA("ZUMBI", (2.3, -0.2), 2, 0.9), CORRE(RR, (-0.4, -0.4), 3), A("LULA", "senalar", 4, hacia=RR),
         A(RR, "mirar_camara", 5), A(RR, "estirarse", 5), A(RR, "saltitos", 6), SFX("boing", 6), SFX("boing", 6, at="mitad"), CARA("PIPO", "sorpresa", 6)],
-    4: [*_Y, *AB("orilla", *range(8)), HEL(4, 0, 0), GORRO("TOTO", "rosa"), G("helado36_4", (2.2, 6.0), 1.5, 1, 3, magia=True, solido=False),
+    4: [*_Y, *AB("orilla", 0, 2, 3, 4, 5, 6), *CER("orilla", RR, 1, 7, z=1.35), HEL(4, 0, 0), GORRO("TOTO", "rosa"), G("helado36_4", (2.2, 6.0), 1.5, 1, 3, magia=True, solido=False),
         *_cast((RR, (0.35, 6.2)), ("TOTO", (-1.5, 6.4)), ("ZUMBI", (3.2, 6.6)), ("PIPO", (-1.4, 8.4))),
         A(RR, "agacharse", 0, delay=0.8), A(RR, "mirar_camara", 1), A(RR, "estirarse", 1), A("TOTO", "senalar", 2, hacia="derecha"), CARA("TOTO", "miedo", 2), SFX("suspenso", 2),
         dict(mode="chapuzon", at=(2.2, 6.4), frm=3, dt=0.1, de="agua", fuerza=2.6), SFX("splash", 3), *TODOS("saltar_alto", 3, RR, "TOTO", "PIPO"), *CARAS("sorpresa", 3, 4, "TOTO", "PIPO"), CARA(RR, "miedo", 3, 5),
@@ -303,11 +303,11 @@ STAGE32 = {
         _vuela("helado36_4", 4, [dict(obj=(2.3, 6.4, 0.4)), dict(obj=(3.0, 8.8, 0.3)), dict(obj=(3.6, 10.4, 0.3))], 2, 0.16),
         A("PIPO", "senalar", 4, hacia="derecha"), A(RR, "saltar_alto", 5), VUELA("ZUMBI", (3.5, 9.8), 5, 0.6), HEL(4, 6, 6, who="ZUMBI", at=(0.0, 1.95), w=0.36, tambalea=6.0), VUELA("ZUMBI", (1.6, 6.6), 6, 1.0), SFX("tada", 6),
         HEL(4, 7), A(RR, "saltitos", 7), CARA(RR, "risa", 7)],
-    6: [*_P, *CER("general", "ZUMBI", 0, 1, z=1.7), *AB("columpio", 2, 3, 4), *AB("general", 5), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
+    6: [*_P, *CER("general", "ZUMBI", 0, 1, z=1.7), *AB("columpio", 2, 3, 4), *CER("general", "LULA", 5, z=1.4), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
         *_cast(("ZUMBI", (0.4, 0.4)), ("PIPO", (-1.2, 1.2)), ("TOTO", (1.3, 1.4)), ("LULA", (5.0, 3.4))),
         A("ZUMBI", "temblar", 0), CARA("ZUMBI", "sorpresa", 0), A("PIPO", "senalar", 1, hacia="ZUMBI"), CORRE("ZUMBI", (3.2, 3.4), 2, alto=1.2, libre=True), SFX("whoosh", 2), CARA("ZUMBI", "risa", 2),
         A("TOTO", "saltar_alto", 3), CARA("TOTO", "miedo", 3), SFX("crash", 3, at="fin"), A("ZUMBI", "girar", 4), SFX("boing", 4), CARA("LULA", "risa", 5), A("LULA", "girar", 5)],
-    7: [*_P, *AB("general", 0, 1, 5, 6), *CER("general", RR, 2, 3, 4, z=1.5), G("bush28", BUS, 0.95, 0, solido=False, mostrar=True), HEL(3), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
+    7: [*_P, *AB("general", 0, 1, 5, 6), *CER("general", RR, 2, 3, z=1.5), *CER("general", "ZUMBI", 4, z=1.35), G("bush28", BUS, 0.95, 0, solido=False, mostrar=True), HEL(3), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
         *_cast((RR, BUSR), ("PIPO", (-2.6, 0.4)), ("TOTO", (-0.9, 0.2)), ("ZUMBI", (3.4, 0.8))),
         A("PIPO", "girar", 0), A("TOTO", "senalar", 1, hacia="bush28"), A("PIPO", "mirar_camara", 2), A("PIPO", "senalar", 2, hacia="bush28"), A(RR, "balancearse", 3), SFX("hojas", 3), A("ZUMBI", "girar", 4),
         *TODOS("saltar_alto", 5, "PIPO", "TOTO", "ZUMBI"), SFX("tada", 5), A(RR, "saltar_alto", 5), CARA(RR, "sorpresa", 5), CORRE(RR, (5.4, 1.6), 6), SFX("whoosh", 6)],
@@ -316,7 +316,7 @@ STAGE32 = {
         *_cast(("TOTO", (-2.0, -0.2)), (RR, (1.6, -0.2)), ("PIPO", (-5.4, 0.4)), ("LULA", (4.0, 1.0))),
         WALK("TOTO", (-1.1, -0.3), 0), A(RR, "balancearse", 1), A("TOTO", "saltitos", 2), A(RR, "senalar", 3, hacia="TOTO"), CARA("PIPO", "risa", 3), CARA("TOTO", "verguenza", 4, 6), A("TOTO", "temblar", 4),
         SFX("plop", 5), A("TOTO", "saltar_alto", 6), CARA(RR, "risa", 7), CORRE(RR, (3.4, -0.4), 7)],
-    9: [*_P, *AB("subibaja", 0, 1, 2, 3, 4), *AB("general", 5, 6), *AB("subibaja", 7, 8), HEL(3, 0, 0), _vuela("helado36_3", 1, [dict(obj=(4.6, 1.9, 1.05)), dict(obj=(4.6, 1.9, 1.05))], 3, 0.24, gira=0), GORRO("TOTO", "rosa"),
+    9: [*_P, *AB("subibaja", 0, 2, 3, 4), *CER("subibaja", RR, 1, 8, z=1.35), *AB("general", 5, 6), *AB("subibaja", 7), HEL(3, 0, 0), _vuela("helado36_3", 1, [dict(obj=(4.6, 1.9, 1.05)), dict(obj=(4.6, 1.9, 1.05))], 3, 0.24, gira=0), GORRO("TOTO", "rosa"),
         *_cast((RR, (4.6, 0.9)), ("TOTO", (9.6, 1.0)), ("LULA", (6.2, 3.8)), ("PIPO", (2.4, 0.9))), JUEGO("subibaja_der", "TOTO", 4, hasta=9),
         A(RR, "saltitos", 0), WALK(RR, (3.5, 1.1), 1), A("LULA", "senalar", 2, hacia="derecha"), *CARAS("miedo", 4, 6, RR), *TODOS("saltar_alto", 4, RR, "PIPO"), SFX("boing", 4), SFX("whoosh", 4, at="mitad"),
         _vuela("helado36_3", 4, [dict(obj=(4.6, 1.9, 0.6)), dict(obj=(5.0, 1.9, 3.2)), dict(obj=(5.4, 2.1, 6.0))], 1, 0.17, gira=90, demora=0.7),
@@ -330,11 +330,11 @@ STAGE32 = {
          *_cast((RR, (4.4, 0.6)), ("TOTO", (-0.6, -0.2)), ("ZUMBI", (2.6, 0.2)), ("PIPO", (-3.5, 0.2))),
          WALK(RR, (3.4, 0.2), 0), A("TOTO", "saltitos", 1), WALK(RR, (4.2, 0.4), 2), VUELA("ZUMBI", (1.7, -0.1), 3, 0.3), A("TOTO", "saltitos", 4), CHUP(4), CARA("TOTO", "risa", 4), A("PIPO", "aplaudir", 5), CARA("ZUMBI", "risa", 5), CHUP(5),
          CARA(RR, "triste", 5), CORRE(RR, (6.4, 1.4), 6), SFX("whoosh", 6)],
-    14: [*_V, *AB("general", 0, 1, 3, 5), *CER("general", RR, 2, 4, z=1.7), HEL(2, 0, 5), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"), dict(sp="drop", em="•", mode="drip", who=RR, frm=2),
+    14: [*_V, *AB("general", 0, 1, 5), *CER("general", "LULA", 3, z=1.35), *CER("general", RR, 2, 4, z=1.7), HEL(2, 0, 5), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"), dict(sp="drop", em="•", mode="drip", who=RR, frm=2),
          *_cast(("TOTO", (-2.6, -0.2)), ("PIPO", (-1.0, 0.2)), ("ZUMBI", (3.0, 0.4)), ("LULA", (4.4, 1.4)), (RR, (1.2, -0.4))),
          A("TOTO", "agacharse", 0), A("PIPO", "senalar", 1, hacia="cielo"), SFX("trueno", 1), A("ZUMBI", "senalar", 2, hacia=RR), SFX("plop", 2), SFX("plop", 2, at="mitad"), A("LULA", "senalar", 3, hacia=RR), CARA(RR, "miedo", 4), A(RR, "temblar", 4), SFX("plop", 4),
          A("PIPO", "brazos_arriba", 5), CORRE("PIPO", (-0.2, -0.2), 5)],
-    15: [*_V, *AB("general", 0, 1, 2, 4), *CER("general", RR, 3, 5, z=1.6), HEL(2, 0, 4), HEL(2, 5, 5, tambalea=11.0), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
+    15: [*_V, *AB("general", 0, 2, 4), *CER("general", "ZUMBI", 1, z=1.35), *CER("general", RR, 3, 5, z=1.6), HEL(2, 0, 4), HEL(2, 5, 5, tambalea=11.0), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
          *_cast((RR, (0.6, -0.4)), ("LULA", (2.4, 1.0)), ("ZUMBI", (2.6, -0.2)), ("TOTO", (-3.4, 0.0)), ("PIPO", (-1.4, 0.0))), VUELA("LULA", (0.8, 0.8), 0, 1.9), VUELA("ZUMBI", (2.1, -0.4), 1, 0.7), A("ZUMBI", "saltitos", 1), SFX("whoosh", 1),
          A("PIPO", "mirar_camara", 2), A("PIPO", "estirarse", 2), dict(mode="rafaga", who="PIPO", frm=2, lado=1, chico=True), CARA(RR, "sorpresa", 3), WALK("TOTO", (-2.4, -0.4), 3), A("TOTO", "estirarse", 4), dict(mode="rafaga", who="TOTO", frm=4, lado=1, chico=False), SFX("whoosh", 4),
          CARA(RR, "miedo", 5), CORRE(RR, (1.4, -0.6), 5), A(RR, "caer", 5, delay=1.4), SFX("suspenso", 5)],
@@ -348,7 +348,7 @@ STAGE32 = {
          A("ZUMBI", "senalar", 5, hacia=RR), SFX("tada", 6), *TODOS("saltar_alto", 6, "PIPO", "TOTO", "ZUMBI")],
     19: [*_V, *AB("general", 0, 2), *CER("general", RR, 1, 3, z=1.6), *AB("general", 4), HEL(1), GORRO("TOTO", "rosa"), *_cast((RR, (0.6, -0.2)), ("PIPO", (-1.8, 0.0)), ("TOTO", (-3.8, 0.4)), ("LULA", (3.0, 1.0))),
          WALK("PIPO", (-1.0, -0.2), 0), A("PIPO", "alcanzar", 0), WALK(RR, (1.6, -0.3), 1), CARA(RR, "miedo", 1), A("PIPO", "saltar_alto", 2), CARA("PIPO", "sorpresa", 2), CARA(RR, "triste", 3), A(RR, "agacharse", 3), A(RR, "saltar_alto", 4), CORRE(RR, (4.0, 0.0), 4)],
-    20: [*_V, *AB("general", 0, 2, 4), *CER("general", RR, 1, 3, 5, z=1.7), HEL(1, 0, 0), ON("helado36_1", RR, 1, 5, at=(0.62, 0.80), w=0.5, anchor="bottom", mano=False, cola=True, fijo=True, tambalea=5.0), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"),
+    20: [*_V, *AB("general", 0, 2, 4), *CER("general", RR, 1, 3, 5, z=1.7), HEL(1, 0, 0), ON("helado36_1", RR, 1, 5, at=(0.62, 0.80), w=0.5, anchor="bottom", magia=True, mano=False, cola=True, fijo=True, tambalea=5.0), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"),
          *_cast((RR, (0.6, -0.4)), ("TOTO", (-1.9, -0.1)), ("ZUMBI", (3.0, 0.2)), ("PIPO", (-4.0, 0.3))), GIRO(RR, 0, 5, hacia="TOTO"), A(RR, "girar", 1, delay=1.2), SFX("whoosh", 1), A(RR, "girar", 2), A("ZUMBI", "girar", 2), A(RR, "girar", 3), A(RR, "girar", 3, delay=1.1), SFX("whoosh", 3), SFX("whoosh", 3, at="mitad"), CARA(RR, "risa", 3),
          A("TOTO", "balancearse", 4), CARA("TOTO", "miedo", 4), A(RR, "girar", 4), A(RR, "balancearse", 5), CARA(RR, "sorpresa", 5), SFX("boing", 5)],
     21: [*_V, *AB("general", 0, 1, 2, 5, 6), *CER("general", RR, 3, 4, z=1.5), HEL(1, 0, 1), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"), *_cast((RR, (0.4, -0.4)), ("PIPO", (-1.8, 0.0)), ("TOTO", (2.4, 0.2)), ("ZUMBI", (4.0, 0.4))),
@@ -369,7 +369,7 @@ STAGE32 = {
     27: [*_T, *AB("general", 0, 2, 4, 6), *CER("general", RR, 1, 3, 5, z=1.6), HEL(1, 0, 6, who=RR), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"), *_cast((RR, (0.8, -0.4)), ("TOTO", (-1.2, -0.3)), ("PIPO", (2.6, 0.0)), ("ZUMBI", (4.2, 0.4))),
          A("TOTO", "saltar_alto", 0), GIRO(RR, 1, 1, hacia="TOTO"), CARA("TOTO", "verguenza", 2), A("TOTO", "agacharse", 2), CARA(RR, "verguenza", 3), A(RR, "balancearse", 3), CARA("PIPO", "sorpresa", 4), A("PIPO", "saltar_alto", 4), GIRO(RR, 5, 6, hacia="TOTO"), CARA(RR, "risa", 5, 6), WALK(RR, (0.2, -0.4), 5),
          dict(mode="heart", who=RR, frm=5), CHUP(6), CARA("TOTO", "risa", 6), A("TOTO", "saltar_alto", 6, delay=0.8)],
-    29: [*_T, *AB("general", 0, 1, 3, 4), *CER("general", RR, 2, z=1.5), *CER("general", "TOTO", 5, z=1.3), HEL(0, 0, 2), GORRO("TOTO", "rosa", 0, 4), GORRO("ZUMBI", "verde", 0, 3), *_cast((RR, (0.8, -0.3)), ("ZUMBI", (2.8, 0.2)), ("LULA", (-4.2, 1.0)), ("TOTO", (-1.0, -0.2)), ("PIPO", (-2.8, 0.0))),
+    29: [*_T, *AB("general", 0, 3, 4), *CER("general", "LULA", 1, z=1.3), *CER("general", RR, 2, z=1.5), *CER("general", "TOTO", 5, z=1.3), HEL(0, 0, 2), GORRO("TOTO", "rosa", 0, 4), GORRO("ZUMBI", "verde", 0, 3), *_cast((RR, (0.8, -0.3)), ("ZUMBI", (2.8, 0.2)), ("LULA", (-4.2, 1.0)), ("TOTO", (-1.0, -0.2)), ("PIPO", (-2.8, 0.0))),
          A("ZUMBI", "senalar", 0, hacia=RR), CARA("LULA", "triste", 1), A(RR, "saltar_alto", 2), CARA(RR, "risa", 2), A("TOTO", "mirar_camara", 3), A("TOTO", "saltitos", 3), WALK("PIPO", (-2.0, -0.4), 4), WALK(RR, (0.1, -0.5), 4), CHUP(4), CHUP(4, at="mitad"), *TODOS("morder", 4, "PIPO", RR), *CARAS("risa", 4, 5, "PIPO", RR, "TOTO"),
          A("TOTO", "carcajada", 5), A("TOTO", "balancearse", 5)],
     30: [*_T, *AB("general", *range(7)), G("helado36_5", (-0.6, 0.6), 3.0, 0, 6, mostrar=True, solido=False, magia=True), *_cast(("ABU", (-2.8, 0.0)), ("PIPO", (-4.2, 0.6)), (RR, (1.2, -0.2)), (RS, (3.8, 2.6))),
@@ -414,7 +414,7 @@ _inserta(19, ("meadow", ["🪨"], f"{RR} ZUMBI TOTO PIPO", [
     L(RR, "¡Otra vez! ¡Con más ganas!"),
     L("TOTO", "¡Uy! ¡Cayó sentado!"),
     L(RR, "¡Auch! ¡Mi pompis!")]),
-    [*_V, *AB("general", *range(6)), HEL(1, 0, 0), G("rock36", (0.4, 0.2), 0.75, 0, 5), OBJ("h1", "helado36_1", en=(0.4, 0.15, 0.5), alto=0.75, frm=1, mostrar=False), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"),
+    [*_V, *AB("general", 0, 2, 3, 4), *CER("general", RR, 1, 5, z=1.4), HEL(1, 0, 0), G("rock36", (0.4, 0.2), 0.75, 0), OBJ("h1", "helado36_1", en=(0.4, 0.15, 0.5), alto=0.75, frm=1, mostrar=False), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"),
      *_cast((RR, (-1.2, 0.0)), ("TOTO", (-5.0, 0.3)), ("ZUMBI", (4.4, 0.8)), ("PIPO", (-3.4, 0.2))), A(RR, "agacharse", 0), WALK(RR, (-1.7, -0.8), 1), A(RR, "saltar_alto", 1, delay=1.2), VUELA(RR, (2.6, -0.8), 2, 2.2), SFX("whoosh", 2), CARA("ZUMBI", "sorpresa", 2), A("PIPO", "saltar_alto", 2),
      WALK(RR, (2.6, -0.8), 3, alto=0), A(RR, "saltitos", 3), CORRE(RR, (2.1, -0.9), 4), A(RR, "caer", 4, delay=0.7), SFX("plop", 4, at="fin"), CARA("TOTO", "miedo", 4), CARA(RR, "triste", 5), A(RR, "balancearse", 5)])
 # después de 19 (queda antes de la roca) · el helado duerme en el nido
@@ -426,7 +426,7 @@ _inserta(19, ("meadow", ["😴"], f"{RR} TOTO PIPO LULA:happy", [
     L("ALL", "¡Ja, ja, ja!"),
     L("PIPO", "¡No es pipí! ¡Se está derritiendo!"),
     L(RR, "¡Ay, no! ¡Arriba, heladito! ¡Arriba!")]),
-    [*_V, *AB("nido", *range(7)), HEL(1, 0, 0), OBJ("hn", "helado36_1", en=(9.5, 2.7, 0.45), alto=0.8, frm=1, mostrar=False), G("charco36_choco", (9.0, 1.3), 0.3, 3, 6, magia=True, solido=False), GORRO("TOTO", "rosa"),
+    [*_V, *AB("nido", 0, 2, 3, 4, 5, 6), *CER("nido", RR, 1, z=1.3), HEL(1, 0, 0), OBJ("hn", "helado36_1", en=(9.5, 2.7, 0.45), alto=0.8, frm=1, mostrar=False), G("charco36_choco", (9.0, 1.3), 0.3, 3, 6, magia=True, solido=False), GORRO("TOTO", "rosa"),
      *_cast((RR, (7.9, 1.6)), ("TOTO", (5.0, 2.0)), ("PIPO", (6.8, 4.4)), ("LULA", (11.6, 3.4))), A(RR, "mirar_camara", 0), WALK("TOTO", (5.4, 1.9), 1), A(RR, "balancearse", 2), CARA(RR, "risa", 2), A("LULA", "senalar", 3, hacia="izquierda"), SFX("plop", 3), SFX("plop", 3, at="mitad"),
      *CARAS("risa", 4, 4, "TOTO", "PIPO"), A("TOTO", "carcajada", 4), A("PIPO", "saltitos", 4), A("PIPO", "senalar", 5, hacia=RR), CARA(RR, "miedo", 6), A(RR, "saltitos", 6)])
 # después de 8 · te cambio mi pelota
