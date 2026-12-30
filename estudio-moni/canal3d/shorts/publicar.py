@@ -1,9 +1,9 @@
 """python3 shorts/publicar.py ids…  → copia los mp4 a youopen/publicar/shorts/ y escribe metricool.json con título, descripción, fecha y video relacionado."""
 import json, os, shutil, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = '../youopen/publicar/shorts'; os.makedirs(D, exist_ok=True)
-LARGO = {'ep01': 'POV: You Open an Ice Cream Shop With $60,000', 'ep02': 'POV: You Open a Food Truck With $75,000', 'ep03': 'POV: You Buy a $440,000 Laundromat. Then the Machines Start Dying', 'ep04': 'POV: You Open a Gym With $100,000. Pray Nobody Shows Up'}
-TXT = {'ep01': 'One year of an ice cream shop, every real dollar.', 'ep02': 'One year of a food truck in Austin, Texas, every real dollar.', 'ep03': 'One year of a laundromat in Columbus, Ohio, every real dollar.', 'ep04': 'One year of a neighborhood gym in Milwaukee, Wisconsin, every dollar.'}
-TAG = {'ep01': ['ice cream shop', 'ice cream business'], 'ep02': ['food truck', 'food truck business'], 'ep03': ['laundromat', 'laundromat business'], 'ep04': ['gym', 'gym business']}
+LARGO = {'ep01': 'POV: You Open an Ice Cream Shop With $60,000', 'ep02': 'POV: You Open a Food Truck With $75,000', 'ep03': 'POV: You Buy a $440,000 Laundromat. Then the Machines Start Dying', 'ep04': 'POV: You Open a Gym With $100,000. Pray Nobody Shows Up', 'ep05': 'POV: Your Boss Gave Your Job to His Son. So You Opened a Coffee Shop Across the Street'}
+TXT = {'ep01': 'One year of an ice cream shop, every real dollar.', 'ep02': 'One year of a food truck in Austin, Texas, every real dollar.', 'ep03': 'One year of a laundromat in Columbus, Ohio, every real dollar.', 'ep04': 'One year of a neighborhood gym in Milwaukee, Wisconsin, every dollar.', 'ep05': 'One year of a coffee shop in Pittsburgh, Pennsylvania, every dollar.'}
+TAG = {'ep01': ['ice cream shop', 'ice cream business'], 'ep02': ['food truck', 'food truck business'], 'ep03': ['laundromat', 'laundromat business'], 'ep04': ['gym', 'gym business'], 'ep05': ['coffee shop', 'coffee shop business']}
 M = {  # id: (fecha, título, frase)
  'ep01_s1': ('2026-12-22T20:00:00', 'You Saved $4,000 on a Used Freezer. Then August Came.', 'The used dipping cabinet was a bargain. Until the hottest Saturday of the year.'),
  'ep01_s5': ('2026-12-23T13:00:00', 'The $150 Mistake in the Hand Sink', 'The health inspector never calls first.'),

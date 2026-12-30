@@ -5,8 +5,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.
 from datos import SHORTS
 from pocketsphinx import Decoder
 FPS, SR, COLA = 24, 48000, 1.5
-SECO = {'ep04'}   # terminan en el remate: sin cola de música ni placa final
-FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav', 'ep03': 'out/ep03/mezcla_en.wav', 'ep04': 'out/ep04/mezcla_en.wav'}   # la mezcla ya trae voz_gan y fondo_gan
+SECO = {'ep04', 'ep05'}   # terminan en el remate: sin cola de música ni placa final
+FUENTE = {'ep01': '../youopen/publicar/ep01/ep01_en.mp4', 'ep02': 'out/ep02/mezcla_en.wav', 'ep03': 'out/ep03/mezcla_en.wav', 'ep04': 'out/ep04/mezcla_en.wav', 'ep05': 'out/ep05/mezcla_en.wav'}   # la mezcla ya trae voz_gan y fondo_gan
 AJ = json.load(open('shorts/encuadres.json')) if os.path.exists('shorts/encuadres.json') else {}
 def leer(f, sr, ch):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ar', str(sr), '-ac', str(ch), '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -31,7 +31,7 @@ def cola_limpia(A, corte, ep):
     B[corte:] = m[idx(h, h + n)] * gan; B[corte - f:corte] = A[corte - f:corte] * (1 - r) + m[idx(h - f, h)] * gan * r
     print(f'   cola: {t}, correlación {q:.2f}, ganancia {gan:.2f}, corte {corte / SR:.2f} s de {len(A) / SR:.2f}'); return B
 DEC = {None: Decoder(samprate=16000, lm=None, loglevel='FATAL'), 1e-120: Decoder(samprate=16000, lm=None, loglevel='FATAL', beam=1e-120, wbeam=1e-100, pbeam=1e-120)}
-EXTRA = {"rent's": 'R EH N T S', 'brandt': 'B R AE N T', 'soundproof': 'S AW N D P R UW F', 'politest': 'P AH L AY T AH S T', 'pm': 'P IY EH M', 'unjam': 'AH N JH AE M'}
+EXTRA = {"russ's": 'R AH S AH Z', "rent's": 'R EH N T S', 'brandt': 'B R AE N T', 'soundproof': 'S AW N D P R UW F', 'politest': 'P AH L AY T AH S T', 'pm': 'P IY EH M', 'unjam': 'AH N JH AE M'}
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower().replace('’', "'"))
 def palabras(s): return [w for w in (norm(x) for x in re.split(r'[\s\-]+', s)) if w]
 def casar(seg, ws):
@@ -68,6 +68,11 @@ def alinear(ep, l):
                 if m and (mejor is None or len(seg) > mejor[1]): mejor = (m, len(seg))
                 err = f'{len(seg)}/{len(ws)} ' + ' '.join(x[0] for x in seg)
             except Exception as e: err = str(e)
+    v = f"voz/{ep}/{l.get('wav', '')}"   # si la mezcla no alcanza (música o efectos encima), se alinea contra la voz sola, que arranca en t0
+    if l.get('wav') and os.path.exists(v):
+        D = DEC[1e-120]; D.set_align_text(' '.join(ws)); D.start_utt(); D.process_raw(leer(v, 16000, 1)[:, 0].tobytes(), full_utt=True); D.end_utt()
+        seg = [(re.sub(r'\(\d+\)', '', s.word), t0 + s.start_frame / 100, t0 + (s.end_frame + 1) / 100) for s in (D.seg() or []) if s.word[0] not in '<[(']
+        if [s[0] for s in seg] == ws: return seg, True
     if mejor and mejor[1] >= len(ws) * .6: return mejor[0], True
     print('  proporcional', l['clave'], err); c = np.cumsum([0] + [len(w) + 1.5 for w in ws]); c = c / c[-1] * (t1 - t0) + t0
     return [(w, c[i], c[i + 1]) for i, w in enumerate(ws)], False
