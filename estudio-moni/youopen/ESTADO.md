@@ -31,3 +31,9 @@
 - Shorts del EP04: 7 programados del jue 31/12 20:00 al dom 3/1 20:00 (Metricool 488777524, 488777784, 488777890, 488777981, 488778079, 488778147, 488778227). Encuadres corregidos tras el control.
 - Antes del 3/1: volver a verificar que siga sin haber regla federal de "click to cancel" (lo afirma ep04_s6).
 - Miniaturas, fórmula nueva: TÚ + antagonista + papel + número grande (`escenas/mini_gimnasio.js`).
+
+## EP05 (cafetería, Pittsburgh)
+- Largo programado vie 1/1/2027 18:00 ART, Metricool id 494234499 (uuid 8453817377864764597). Miniatura A; B y título 2 en `canal3d/guiones/ep05_meta.md`. QA: aprobado con observaciones menores.
+- Hay una copia en borrador (id 494235313, "DUPLICATE - DO NOT PUBLISH") que Maxi puede borrar.
+- Falta: Shorts después de publicado; abrir enlaces de fuentes (bloqueados desde el entorno); confirmar plazo "6–8 semanas" de Sanidad.
+- Cuota: el 29/12 20:00 un Short falló por "Video Uploads per day" de YouTube vía Metricool; salió el 30/12 08:16.
