@@ -1,0 +1,26 @@
+// Muestras del EP06 (no son tomas): plano.html?esc=ep06_hoja&hoja=agencia|cajon|lois|manchas|vereda|noche|autos|sofa|dormida|priya|mapa|elenco|piezas|insertos  (&cam=set.nombre &dur=4)
+import * as C from './ep06_comun.js';
+const Q = new URLSearchParams(location.search), p = {dur: +(Q.get('dur') || 4)}, cam = (M, d, o) => C.toma(M, p, Q.get('cam') || d, o);
+const HOJAS = {
+  async agencia(M) { const s = await C.setAgencia(M); await C.GAIL(M, {...s.marcas.gail, tramos: [[0, 'sit']]}); await C.TU(M, {...s.marcas.tu, look: 'oficina'}); return cam(M, 'agencia.general') },
+  async cajon(M) { const s = await C.setAgencia(M, {cajon: 1, credencial: true}); const g = await C.GAIL(M, {...s.marcas.gail, tramos: [[0, 'sit']]}); g.userData.anteojos.bajar(1); return cam(M, 'agencia.cajon') },
+  async lois(M) { const s = await C.setLois(M); await C.TU(M, s.marcas.tu); await C.LOIS(M, s.marcas.lois); C.senator(C.kit(M), s.marcas.senator); C.rociador(C.kit(M), {x: .35, y: s.piezas.tapa, z: .15}); return cam(M, 'lois.general') },
+  async manchas(M) { const s = await C.setLois(M, {manchas: 1}); await C.TU(M, {...s.marcas.tu, expr: 'shock'}); await C.PIEDRA(M, s.marcas.piedra); await C.LOIS(M, {...s.marcas.loisSilla, tramos: [[0, 'sit']]}); C.rociador(C.kit(M), {x: .8, y: s.piezas.tapa, z: -.1, etiqueta: 'NO STONE'}); return cam(M, 'lois.isla') },
+  async vereda(M) { const s = await C.setVereda(M, {limonada: true, auto: 'tu', iman: 'tu', carga: true}); s.piezas.casas[1].abrir(.8); await C.LOIS(M, s.marcas.porcheLois); await C.TU(M, s.marcas.porcheTu); C.senator(C.kit(M), {x: s.marcas.ventana[0], y: s.marcas.ventana[1], z: -1.36, s: .9}); return cam(M, 'vereda.general') },
+  async noche(M) { const s = await C.setVereda(M, {hora: 'noche', auto: 'tu', iman: 'gail'}); await C.GAIL(M, s.marcas.imanIzq); await C.TU(M, {...s.marcas.imanDer, munequera: true}); return cam(M, 'vereda.iman') },
+  async autos(M) { const s = await C.setVereda(M, {auto: 'tu', capo: 1, autoX: 2.9}); const K = C.kit(M), a = C.autito(K, {x: -.6, y: -.01, z: 2.6}); const t = await C.TASHA(M, {tramos: [[0, 'sit']]}); a.add(t); t.position.set(0, .42, .18); t.rotation.y = Math.PI / 2 - .9; await C.MECANICO(M, {x: 4.9, z: 2.6, ry: -1.0}); return C.va(M, p, [3.4, 2.4, 9.6], [2.8, 2.2, 9.0], [1.6, .9, 2.0], [1.6, .9, 2.0], {fov: 34}) },
+  async sofa(M) { const s = await C.setSofa(M, {manta: false}); await C.TU(M, {...s.marcas.sentadaTu, look: 'casa', tramos: [[0, 'sit']], expr: 'cansada'}); await C.TASHA(M, {...s.marcas.sentadaTasha, tramos: [[0, 'sit']]}); return cam(M, 'sofa.general') },
+  async dormida(M) { const s = await C.setSofa(M, {hora: 'interiorNoche'}); C.acostar(await C.TU(M, {look: 'casa', expr: 'dormida'}), s.marcas.dormida); await C.TASHA(M, s.marcas.tasha); return cam(M, 'sofa.general') },
+  async priya(M) { const s = await C.setPriya(M); await C.PRIYA(M, {...s.marcas.priya, tramos: [[0, 'sit']]}); await C.TU(M, {...s.marcas.tu, expr: 'preocupada'}); return cam(M, 'priya.general') },
+  async mapa(M) { const s = await C.setMapa(M, {pines: 14}); s.piezas.casas.slice(14, 20).forEach(c => c.apagar(true)); return cam(M, 'mapa.general') },
+  async elenco(M) { const K = C.estudio(M, {fondo: '#9bd6c8'}); C.luz(M, 'interior', {radio: 8}); K.bx(16, .05, 6, '#e6ded2', 0, .73, 0);
+    const L = [[C.TU, {}], [C.GAIL, {}], [C.LOIS, {}], [C.TASHA, {}], [C.PRIYA, {}], [C.PIEDRA, {}], [C.MECANICO, {}]]; let i = 0; for (const [f, o] of L) await f(M, {...o, x: (i++ - 3) * 1.05, y: .76, z: 0});
+    C.senator(K, {x: 3.95, y: .76, z: .2, ry: -.35}); return C.va(M, p, [.3, 2.0, 9.6], [0, 1.9, 9.2], [.3, 1.45, 0], [.3, 1.45, 0], {fov: 30}) },
+  async piezas(M) { const K = C.estudio(M, {fondo: '#f5a596'});
+    C.rociador(K, {x: -1.55, y: .75, z: .2}); C.rociador(K, {x: -1.3, y: .75, z: .35, etiqueta: 'NO STONE'}); C.caddy(K, {x: -.9, y: .75, z: -.1}); C.guantes(K, {x: -.95, y: .75, z: .5}); C.billete100(K, {x: -.4, y: .752, z: .45}); C.volante(K, {x: -.05, y: .752, z: .3}); C.credencial(K, {x: .3, y: .752, z: .45}); C.frascoAlmendras(K, {x: .35, y: .75, z: 0}); C.bolPretzels(K, {x: .75, y: .75, z: .2}); C.cajaZapatos(K, {x: 1.35, y: .75, z: 0}); C.cajaJuguete(K, {x: -.35, y: .75, z: -.3}); C.aspiradora(K, {x: -1.8, y: .75, z: -.4});
+    C.iman(K, {x: -1.0, y: 1.8, z: -.5, quien: 'gail'}); C.iman(K, {x: -.2, y: 1.8, z: -.5, quien: 'tu'}); C.alternador(K, {x: 1.4, y: .9, z: .5}); C.tablero(K, {x: 1.2, y: 1.8, z: -.6, s: .55}).luces(true);
+    return C.va(M, p, [0, 2.5, 3.9], [0, 2.4, 3.6], [0, 1.1, 0], [0, 1.1, 0], {fov: 36}) },
+  async insertos(M) { const K = C.estudio(M, {fondo: '#bfd9f0'});
+    C.celular(K, {x: -1.45, y: 1.6}).chat({borrador: 'GAIL: $4,800. NOT BACK.'}); C.factura(K, {x: -.45, y: 1.4}).impuesto(1); C.cuadernoGail(K, {x: .65, y: .75, z: .45, rx: .35}); C.hojaGanancia(K, {x: 1.45, y: .76, z: .25, ry: -.15}); C.libretaMillas(K, {x: .15, y: .75, z: 1.0, millas: 6744}); C.calendarioPretzel(K, {x: .9, y: 1.55, z: -.35, rx: 1.1, mes: 5}); C.sobre(K, {x: -.9, y: .75, z: .8, texto: 'CAR'});
+    return C.va(M, p, [0, 3.0, 4.2], [0, 2.9, 4.0], [0, 1.05, 0], [0, 1.05, 0], {fov: 36}) }};
+export default async function (M) { const h = HOJAS[Q.get('hoja') || 'elenco']; if (!h) throw new Error('hoja? ' + Object.keys(HOJAS)); return h(M) }

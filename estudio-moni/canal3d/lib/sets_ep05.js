@@ -255,6 +255,6 @@ export async function setCocinaEP05(M, o = {}) {
   PR.lampColgante(K, {x: 0, y: 3, z: .1, cable: .75, luz: 3.4, alcance: 4});
   const sv = o.servilleta === false ? null : servilleta(K, {x: .05, y: .752, z: .1, ry: o.ryServilleta ?? 0, n: o.renglones});
   const lata = o.lata === false ? null : lataBilletes(K, {x: -.46, y: .752, z: .02, s: .85, tapa: false});
-  PR.boligrafo(K, {x: .34, y: .757, z: .2}); PR.calculadora(K, {x: .43, y: .752, z: -.14, ry: -.3, cifra: '80,000'});
+  PR.boligrafo(K, {x: .34, y: .757, z: .2}); PR.calculadora(K, {x: .43, y: .752, z: -.14, ry: -.3, cifra: o.cifra ?? '80,000'});
   luz(M, o.hora ?? 'interiorNoche', {radio: 6, brillo: .9});
   return {marcas: {tu: {x: 0, y: ySentado(.48), z: -.72, ry: 0}, canilla: {x: -1.5, y: 1.15, z: -2.12}}, piezas: {servilleta: sv, lata, canilla: cn}} }

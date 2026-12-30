@@ -25,6 +25,8 @@ export const LOOKS = {
   foodtruck: {delantal: P.verde, gorro: 'gorra', gorroColor: P.manteca},
   kiosco: {delantal: P.lila, gorro: 'visera', gorroColor: P.lila},
   oficina: {saco: '#3b4a6b'},
+  // EP06: limpieza de casas. Guantes de goma amarillos y mochila con rociadores (asoman sobre los hombros)
+  limpieza: {guantes: '#ffd23f', mochila: '#2f6b62'},
   // EP03: dueña de laundromat. Buzo con capucha abierto (deja ver la remera amarilla), llavero del local en la cadera
   laundromat: {buzo: '#2f6fd0', llavero: true},
 };
@@ -46,6 +48,13 @@ export function vestir(M, o, look = {}) {
     K.rb(.13, .045, .014, bo, 0, -.005, .119, {...t, rad: .006}) }                                                                            // bolsillo canguro
   if (look.llavero) { const k = K.grupo(.142, -.02, .05, t); K.to(.022, .004, P.acero, 0, 0, 0, {parent: k, m: .8, r: .25});
     for (let i = 0; i < 4; i++) K.rb(.008, .04, .003, [P.dorado, P.acero, P.rosaFuerte, P.cielo][i], -.015 + i * .01, -.035, 0, {parent: k, rz: (i - 1.5) * .25, rad: .0015}) }
+  if (look.guantes) for (const s of [-1, 1]) { const a = o.getObjectByName(s < 0 ? 'arm-right' : 'arm-left'); if (!a) continue; const q = {parent: a};
+    K.rb(.095, .098, .104, look.guantes, s * .272, .004, .012, {...q, rad: .034, r: .35}); K.rb(.036, .108, .114, '#e8b21e', s * .218, .004, .012, {...q, rad: .012, r: .4}) }
+  if (look.mochila) { const m = look.mochila; K.rb(.24, .2, .11, m, 0, .09, -.155, {...t, rad: .035});
+    for (const s of [-1, 1]) { K.rb(.028, .17, .014, m, s * .092, .09, .117, {...t, rad: .006}); K.rb(.028, .03, .24, m, s * .092, .18, .0, {...t, rad: .008});
+      const x = s * .15; K.cy(.032, .1, s < 0 ? '#e4efb8' : '#9fd8ff', x, .17, -.14, t); K.cy(.014, .03, '#ffffff', x, .235, -.14, t); K.rb(.06, .032, .032, s < 0 ? '#ff6b5e' : '#ffffff', x + s * .012, .26, -.14, {...t, rad: .008}) } }
+  // muñequera (EP06, diciembre)
+  if (look.munequera) { const a = o.getObjectByName('arm-right'); if (a) { K.rb(.07, .108, .114, '#3d4254', -.215, .004, .012, {parent: a, rad: .016}); K.rb(.02, .114, .12, '#8b93ab', -.215, .004, .012, {parent: a, rad: .004}) } }
   const g = look.gorro, gc = look.gorroColor ?? P.rojo;
   if (g === 'gorra') { K.sp(.2, gc, 0, .31, -.01, {...c, s: [1.06, .42, 1.03], seg: 20}); K.rb(.3, .025, .2, gc, 0, .3, .24, {...c, rad: .012}); K.rb(.36, .05, .2, '#ffffff', 0, .31, -.12, {...c, rad: .02}); K.sp(.022, P.blanco, 0, .395, -.01, c) }
   if (g === 'visera') { K.rb(.42, .06, .4, gc, 0, .25, 0, {...c, rad: .02}); K.rb(.3, .02, .16, gc, 0, .24, .26, {...c, rad: .008}) }
