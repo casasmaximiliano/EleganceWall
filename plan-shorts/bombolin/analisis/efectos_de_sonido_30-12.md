@@ -18,7 +18,7 @@ Fuentes: 27 videos estudiados el 28/12 (los sonidos los anotó Gemini, es aproxi
 - Canciones: 113 a 143 s por capítulo con solo 5 a 8 efectos.
 - No hay sonido de ambiente (mar, pájaros, grillos, viento).
 - El Tobogán no tenía sonido de deslizarse.
-- 36 efectos en la biblioteca, una sola versión de cada uno.
+- 34 efectos en la biblioteca, una sola versión de cada uno.
 
 ## Qué hacer, por orden
 1. **Variantes** de los repetidos (boing, fiu, plop, ñam, pasos): 3 o 4 de cada uno, alternadas y con el tono según el tamaño del personaje.
