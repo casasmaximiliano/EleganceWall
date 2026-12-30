@@ -12,8 +12,8 @@ Rutas relativas a `plan-shorts/bombolin/`. Primero: `. ./env_motor.sh`. Si el co
 2. `python3 episodios/taller.py tiempos DIA VOCES CACHE` (genera voces que falten: gasta ElevenLabs).
 3. Con voces ya hechas: `HTTPS_PROXY=http://127.0.0.1:9 https_proxy=http://127.0.0.1:9 BOMBOLIN_SOLO_CACHE=1`.
 4. `taller.py hoja DIA VOCES CACHE hoja.jpg` y mirarla una vez. Para un arreglo, `cuadros` con esos segundos (BOMBOLIN_FRASES para solo unas frases).
-
-5. **Personaje, objeto o movimiento nuevo:** antes de usarlo en el capítulo, pedacito de 5 a 8 s, mirarlo cuadro por cuadro y `herramientas/ojo.py CLIP.mp4 --tipo movimiento --debe "…"`. Recién entonces mostrarlo. Lo que marque el usuario se suma a la lista de `ojo.py`.
+5. **Sonido:** `python3 herramientas/revisar_sonidos.py DIA VOCES CACHE` (medio minuto, gratis): sin efectos que falten, huecos de más de 20 s ni repetidos más de 12 veces.
+6. **Personaje, objeto o movimiento nuevo:** antes de usarlo en el capítulo, pedacito de 5 a 8 s, mirarlo cuadro por cuadro y `herramientas/ojo.py CLIP.mp4 --tipo movimiento --debe "…"`. Recién entonces mostrarlo. Lo que marque el usuario se suma a la lista de `ojo.py`.
 
 ## Render
 - `BOMBOLIN_RES=1440 BOMBOLIN_RIG_MB=350 python3 herramientas/render_tramos.py DIA VOCES CACHE SALIDA_DIR 24 4 --unir` con `run_in_background` (tope 2 h: se retoma con el mismo comando y saltea lo hecho; reintenta solo). Si cambió el guion, carpeta nueva. No usar `taller.py partes`: con tramos largos se queda sin memoria.
