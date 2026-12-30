@@ -37,3 +37,4 @@
 - Hay una copia en borrador (id 494235313, "DUPLICATE - DO NOT PUBLISH") que Maxi puede borrar.
 - Falta: Shorts después de publicado; abrir enlaces de fuentes (bloqueados desde el entorno); confirmar plazo "6–8 semanas" de Sanidad.
 - Cuota: el 29/12 20:00 un Short falló por "Video Uploads per day" de YouTube vía Metricool; salió el 30/12 08:16.
+- Shorts EP05 (7) programados del 4/1 13:00 al 7/1 13:00 (13 y 20 h), ids Metricool 494622304, 494622632, 494622827, 494622995, 494623117, 494623248, 494623392. Falta que Maxi ponga el largo como video relacionado en cada uno.
