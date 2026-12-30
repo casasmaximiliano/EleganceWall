@@ -2586,7 +2586,10 @@ ESCENAS_TICTAC = {
 }
 
 
+from cancion_miohelado import ESCENAS_MIOHELADO, ESCENAS_MIOHELADO_FIN, ESCENAS_MIOHELADO_VALLE  # noqa: E402,F401  (día 32)
+
 SONGS = {
+    "miohelado": dict(escenas=ESCENAS_MIOHELADO, bpm=132, titulo="¡MÍO, MÍO, ES MI HELADO!", nombre="¡Mío, mío, es mi helado!", rotar=False),
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
     "correr": dict(escenas=ESCENAS_CORRER, bpm=124, titulo="¡A CORRER!", nombre="¡A correr!", rotar=False,
@@ -2770,7 +2773,7 @@ def _escena(th, cast, stage, bpm):
     if any(it["mode"] == "quietos" for it in stage):  # congelados: nadie baila en esta escena
         sg["dance"] = 0
         stage = [it for it in stage if it["mode"] != "quietos"]
-    luz = [it for it in stage if it["mode"] == "luz" and it.get("at") == "escena"]  # luz de la tarde en toda la escena cantada
+    luz = [it for it in stage if it["mode"] == "sfx" or it["mode"] == "luz" and it.get("at") == "escena"]  # luz de la tarde y efectos de sonido en la escena cantada
     if luz:
         sg["ret"] = luz
         stage = [it for it in stage if it not in luz]

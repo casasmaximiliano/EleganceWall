@@ -471,3 +471,9 @@ from eps_31_nuevo import STAGE31 as _S31  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 31]:
     del STAGE[_k]
 STAGE.update({(31, i): v for i, v in _S31.items()})
+
+# Día 32 (viernes 1/1): «El bebé T-REX no comparte su HELADO» (eps_32_nuevo.py)
+from eps_32_nuevo import STAGE32 as _S32  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 32]:
+    del STAGE[_k]
+STAGE.update({(32, i): v for i, v in _S32.items()})

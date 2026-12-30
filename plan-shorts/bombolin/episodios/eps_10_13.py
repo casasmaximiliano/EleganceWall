@@ -437,3 +437,20 @@ EPS_C.append(dict(
     sum_en="Baby New Year ran away!",
     thumb=dict(em="🎆", t1_es="¡SE ESCAPÓ!", t1_en="IT RAN AWAY!", t2_es="¡ATRÁPALO!", t2_en="CATCH IT!", chars=["TOTO", "PIPO"]),
     shorts=[], s=S31))
+
+from eps_32_nuevo import S32  # noqa: E402
+
+EPS_C.append(dict(
+    n=32, slug="el-bebe-t-rex-y-su-helado", tes="¡Es MI helado!",
+    ten="It's MY Ice Cream!",
+    sticker="🍦", ces="¿Lo comparte?", cen="Will he share?",
+    les="cuando pido ayuda y comparto, todo sabe más rico",
+    manana="¡Mañana, una canción nueva!",
+    len="when I ask for help and share, everything tastes better",
+    dato_es="El T-Rex tenía bracitos cortos, pero muy fuertes.",
+    dato_en="T-Rex had short but very strong arms.",
+    fuente="",
+    sum_es="Rorro, el bebé T-Rex, tiene el último helado de la playa… ¡y es SUYO! Pero sus bracitos son tan cortitos que no le llegan a la boca. ¿Dejará que sus amigos lo ayuden antes de que se derrita?",
+    sum_en="Baby T-Rex has the last ice cream on the beach!",
+    thumb=dict(em="🍦", t1_es="¡ES MÍO!", t1_en="MINE!", t2_es="¿COMPARTE?", t2_en="SHARE?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S32))

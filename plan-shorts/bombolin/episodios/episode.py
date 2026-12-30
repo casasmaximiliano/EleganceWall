@@ -3247,6 +3247,9 @@ class Painter:
                     if e.width > 0.5 * ww:
                         e = e.resize((int(0.5 * ww), max(1, int(e.height * 0.5 * ww / e.width))), Image.LANCZOS)
                 rot = it.get("rot", 0)
+                if it.get("adelante"):  # siempre del lado hacia el que mira (el helado de Rorro, día 32); de fábrica, la izquierda
+                    ya_ = self._yaw_obj.get(who, 0)
+                    dx = abs(dx) * (1 if ya_ > 5 else -1)
                 if FACING.get(who) and who == "ABU" and not it.get("fijo"):
                     # lo que lleva Abu va ADELANTE, del lado de la cabeza (antes quedaba en la cola): de fábrica
                     # mira a la izquierda; espejada (_flip), a la derecha
@@ -3259,7 +3262,7 @@ class Painter:
                 # pasa a la otra mano (espejado)
                 ew0 = e.width
                 for o, ob in getattr(self, "_cajas", {}).items():
-                    if o == who or abs(dx) < 0.15:
+                    if o == who or abs(dx) < 0.15 or it.get("adelante"):
                         continue
                     ox_ = px + dx * ww
                     if ob[0] < ox_ + ew0 / 2 and ox_ - ew0 / 2 < ob[2] and ob[1] < top + dy * hh < ob[3]:
@@ -3271,6 +3274,12 @@ class Painter:
                 if rot:
                     e = e.rotate(rot + 3 * math.sin(tt * 3), resample=Image.BICUBIC, expand=True)
                 y = top + dy * hh - (e.height if it.get("anchor") == "bottom" else e.height / 2)
+                if it.get("tambalea"):  # torre que se bambolea alrededor de su base (sin rebote mecánico: dos ritmos que no coinciden)
+                    an = it["tambalea"] * (0.65 * math.sin(tt * 3.7) + 0.35 * math.sin(tt * 6.1 + 1.0)) + it.get("inclina", 0) * (1 if dx < 0 else -1)
+                    h0, ar = e.height, math.radians(an)
+                    e = e.rotate(an, resample=Image.BICUBIC, expand=True)
+                    y = top + dy * hh - (e.height / 2 + h0 / 2 * math.cos(ar))
+                    dx -= h0 / 2 * math.sin(ar) / max(1, ww)
                 mano = self.manos.get(who, {}).get("der" if dx > 0 else "izq")
                 if mano is not None and it.get("mano", abs(dx) >= 0.3 and 0.2 <= dy <= 0.8):
                     # lo sostiene con la mano (cepillo, botella): centrado en la mano, no flotando al costado
