@@ -27,3 +27,6 @@ Título nuevo y etiquetas en el 30 y el 31/12; regla de títulos cambiada; `prep
 
 ## Cómo sabremos si funciona
 Del 30/12 al 8/1: de los videos largos nuevos, **como mucho 1 de cada 6** debería quedar por debajo de 200 vistas a las 48 h. Si siguen siendo 4 de 10, la causa es otra y se prueba lo siguiente: subir uno a mano desde YouTube Studio y pedir permiso para probar el horario de la mañana.
+
+## Corrección (30/12)
+El Tobogán, con la forma vieja de título, pasó de 2 a 2 033 vistas entre las 20:45 y las 23:59 del estreno. **El título no explica por sí solo que un video no se muestre.** Se mantiene la prueba del 30/12 al 8/1, se anota la hora en que arranca cada estreno y no se cambia nada en los videos que ya arrancaron.
