@@ -34,3 +34,9 @@ Fuentes: 27 videos estudiados el 28/12 (los sonidos los anotó Gemini, es aproxi
 - Efectos propios generados con ElevenLabs; nada copiado de otros canales.
 - Medir: ningún tramo de más de 20 s sin efecto en capítulo hablado y ningún archivo usado más de 12 veces. Son metas nuestras, no datos.
 - Primero en Reyes; comparar la retención a 0:30 y 1:00. Como cambian más cosas a la vez, no va a probar que fue el sonido.
+
+## Hecho (30/12)
+- Efectos, reacciones con voz y ambientes nuevos generados (varias tomas; se eligió la que mejor reconoció un modelo local, `sfx/reconocer.py`).
+- `episodios/sonidos.py`: suena solo lo que se ve. Prueba en capítulos viejos (sin volver a publicarlos), sin contar pasos ni cambios de escena: Tobogán de 1,9 a 8,6 por minuto; helado de 7,5 a 12.
+- Gemini con varios audios juntos confunde uno con otro: no sirve para controlar efectos sueltos.
+- El especial de Año Nuevo tiene 75 sonidos de fuegos (silbido, «pum» y chispas) que se oyen claros; no se tocó.

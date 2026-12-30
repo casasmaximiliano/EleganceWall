@@ -52,6 +52,71 @@ EFECTOS = {
     "pedito": ("Funny cartoon fart, long bouncy silly toot of a giant sleepy animal, kids comedy, clean, no music", 1.5),
     "rugido": ("Big cartoon T-Rex dinosaur roar, powerful but friendly and joyful, kids animation, no music", 2.2),
     "tambor": ("Toy drum, three cheerful hits pom pom pom, kids toy, clean, no melody", 1.2),
+    # biblioteca del 30/12 (analisis/efectos_de_sonido_30-12.md): variantes, movimientos, firmas, objetos y Reyes
+    "boing2": ("Cartoon spring boing, short and low, clean, no music", 0.8),
+    "boing3": ("Cartoon spring boing, short and high, clean, no music", 0.6),
+    "boing4": ("Cartoon spring boing, wobbly, medium, clean, no music", 0.9),
+    "whoosh2": ("Very soft airy swish passing by, light paper swoosh, kids cartoon, clean, no music, no voice", 0.7),
+    "whoosh3": ("Short soft swish whoosh, clean, no music", 0.6),
+    "plop2": ("Soft round pillow thud, cute small character sits down heavily, kids cartoon, clean, no music, no voice", 0.7),
+    "plop3": ("Soft pillow falling on the floor, cartoon thud, clean, no music", 0.6),
+    "nam2": ("Cute quick munching of something soft, nom nom nom, kids cartoon, clean, no music, no voice", 1.0),
+    "nam3": ("Single crunchy cookie bite with crumbs, crisp and close, kids cartoon, clean, no music, no voice", 0.8),
+    "paso_suave": ("Soft light footsteps on grass, slow, clean, no music", 1.0),
+    "paso_gordito": ("Soft padded slippers footsteps, slow, clean, no music", 1.0),
+    "paso_madera": ("Light footsteps on a wooden floor, slow, clean, no music", 1.0),
+    "paso_nieve": ("Footsteps crunching in fresh snow, slow, clean, no music", 1.0),
+    "paso_arena": ("Footsteps on dry sand, slow, soft, clean, no music", 1.0),
+    "paso_gigante": ("Single big soft heavy footstep of a friendly giant dinosaur, deep round thump, not scary, kids cartoon, clean, no music, no voice", 0.9),
+    "saltito": ("Tiny cartoon spring hop, short boing, clean, no music", 0.5),
+    "saltito2": ("Tiny cartoon spring hop, short boing, clean, no music", 0.5),
+    "saltito3": ("Tiny cartoon spring hop, short boing, clean, no music", 0.5),
+    "aplauso": ("Small group clapping hands, light applause, clean, no music, no voice", 1.6),
+    "abrazo": ("Rustling of soft fleece fabric, cozy blanket cuddle, clean, no music, no voice", 0.9),
+    "temblor": ("Small wooden toy rattling and shaking quickly, light, clean, no music, no voice", 1.2),
+    "rodar": ("Wooden ball rolling across the floor, light, clean, no music", 1.5),
+    "deslizar": ("Cartoon slide whistle going down smoothly, long playful swoosh, clean, no music", 1.6),
+    "deslizar2": ("Cartoon slide whistle going down smoothly, long playful swoosh, clean, no music", 1.6),
+    "deslizar3": ("Cartoon slide whistle going down smoothly, long playful swoosh, clean, no music", 1.6),
+    "frenar": ("Short rubber sneaker squeak stop on a gym floor, clean, no music, no voice", 0.8),
+    "choque": ("Soft pillow bump, gentle thud, clean, no music", 0.6),
+    "trepar": ("Footsteps climbing a small wooden ladder, light quick steps, clean, no music", 1.3),
+    "trepar2": ("Footsteps climbing a small wooden ladder, light quick steps, clean, no music", 1.3),
+    "agacharse": ("Short soft cartoon squash down sound, small descending rubber squeak, kids cartoon, clean, no music, no voice", 0.5),
+    "campanita": ("Small glockenspiel bell, two bright notes, clean, no music after", 0.9),
+    "resorte": ("Loose toy spring wobble, short silly boyoyoing, kids cartoon, clean, no music, no voice", 0.9),
+    "soplido": ("Short soft puff of air, gentle blow, clean, no music, no voice", 0.8),
+    "zumbido": ("Cute small bee buzzing by quickly, friendly soft bzzz, kids cartoon, clean, no music, no voice", 1.0),
+    "baston": ("Single wooden walking cane tap on the ground, warm and light, kids cartoon, clean, no music, no voice", 0.5),
+    "servir_helado": ("Squishy cream squirting out of a nozzle, funny wet splurt, clean, no music, no voice", 1.3),
+    "sorbo": ("Funny drinking through a straw, last drops slurp, kids cartoon, clean, no music, no voice", 1.1),
+    "mordisco": ("Single big crisp juicy apple bite, kids cartoon, clean, no music, no voice", 0.7),
+    "pop": ("Single clean cork pop, mouth pop, kids cartoon, clean, no music, no voice", 0.5),
+    "globo": ("Balloon deflating and flying around, silly pfffrrr, kids cartoon, clean, no music, no voice", 1.5),
+    "columpio": ("Playground swing chain creaking slowly back and forth, soft, clean, no music", 1.8),
+    "puerta": ("Wooden toy house door opening with a cute short creak, kids cartoon, clean, no music, no voice", 1.0),
+    "toctoc": ("Three friendly knocks on a wooden door, kids cartoon, clean, no music, no voice", 0.9),
+    "agua": ("Gentle water pouring from a small jug into a cup, kids cartoon, clean, no music, no voice", 1.5),
+    "cascara": ("Egg shell cracking open, crisp cracks, close, clean, no music", 1.0),
+    "papel": ("Gift wrapping paper being torn open happily, kids cartoon, clean, no music, no voice", 1.0),
+    "pelota": ("Basketball bouncing on a gym floor, three bounces, clean, no music", 1.4),
+    "burbuja": ("Single soap bubble popping, tiny soft wet pop, kids cartoon, clean, no music, no voice", 0.5),
+    "idea": ("Bright single bell ding with sparkle, clean, no music", 1.0),
+    "magia": ("Magical harp glissando rising with sparkles, soft, no melody after, clean, kids cartoon", 1.4),
+    "error": ("Sad trombone wah wah, short and funny, clean, no background", 1.2),
+    "latido": ("Soft cartoon heartbeat, two gentle beats, kids cartoon, clean, no music, no voice", 1.0),
+    "viento_golpe": ("Playful gust of wind blowing past, soft whoosh with leaves, kids cartoon, clean, no music, no voice", 1.5),
+    "cascabeles": ("Small sleigh and harness bells jingling with a slow trot, kids cartoon, clean, no music, no voice", 1.6),
+    "camello": ("Funny friendly camel grunt, soft comic animal sound, clean, no music, not scary", 1.2),
+    "cofre": ("Old wooden chest creaking open, clean, no music", 1.4),
+    # ambientes: se repiten sin corte, muy bajitos, según el escenario (retencion.py AMBIENTE)
+    "amb_playa": ("Calm gentle sea waves on a sunny beach, distant soft seagulls, peaceful, seamless loop, no music, no voices, no sudden sounds", 14.0),
+    "amb_plaza": ("Sunny park background, a few small birds chirping, light breeze in leaves, no people, seamless loop, no music, no voices, no sudden sounds", 14.0),
+    "amb_valle": ("Prehistoric green valley, soft exotic birds far away, light warm breeze, peaceful, seamless loop, no music, no voices, no sudden sounds", 14.0),
+    "amb_noche": ("Crickets chirping at night, calm, soft, continuous, no music, no voices", 14.0),
+    "amb_nieve": ("Gentle winter wind blowing softly outdoors, calm, no music, no voices", 14.0),
+    "amb_lluvia": ("Gentle rain falling on leaves, soft drops, no thunder, no music, no voices", 14.0),
+    "amb_agua": ("Small calm stream of water flowing in a forest, seamless loop, no music, no voices, no sudden sounds", 14.0),
     "trompeta": ("Toy trumpet, short silly happy toot tururu, kids toy instrument, clean", 1.3),
 }
 
@@ -62,26 +127,36 @@ def leer(path):
     return np.frombuffer(raw, np.float32).copy()
 
 
-def pedir(nom):
+def pedir(nom, dir_=HERE, toma=""):
+    """dir_ y toma: para grabar varias tomas en otra carpeta (reconocer.py --tomas)."""
     txt, dur = EFECTOS[nom]
-    mp3 = os.path.join(HERE, nom + ".mp3")
+    mp3 = os.path.join(dir_, nom + toma + ".mp3")
     if not os.path.exists(mp3):
         r = requests.post("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128",
                           headers={"xi-api-key": "x", "Content-Type": "application/json"},
-                          json=dict(text=txt, duration_seconds=max(0.5, dur), prompt_influence=0.6), timeout=300)
+                          json=dict(text=txt, duration_seconds=max(0.5, dur), prompt_influence=0.6, **(dict(loop=True, model_id="eleven_text_to_sound_v2") if nom.startswith("amb_") else {})), timeout=300)
         if r.status_code != 200:
             raise SystemExit(f"{nom}: error {r.status_code} {r.text[:300]}")
         open(mp3, "wb").write(r.content)
     x = leer(mp3)
     e = np.abs(x)
     on = np.where(e > 0.03 * e.max())[0]
+    if nom.startswith("amb_"):  # sin recortar: se repite
+        on = np.array([0, len(x) - 1])
     a, b = max(0, on[0] - int(0.005 * SR)), min(len(x), on[-1] + int(0.05 * SR))
     x = x[a:b]
+    if nom.startswith("paso_"):  # una sola pisada, aunque el efecto traiga varias
+        h = int(0.01 * SR)
+        r = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1))
+        i = int(np.argmax(r > 0.4 * r.max()))
+        seg = r[i:i + (45 if nom == "paso_gigante" else 16)]
+        x = x[max(0, i - 1) * h:(i + len(seg)) * h]
     k = min(len(x) // 4, int(0.03 * SR))
-    x[-k:] *= np.linspace(1, 0, k)
+    if not nom.startswith("amb_"):
+        x[-k:] *= np.linspace(1, 0, k)
     x /= max(1e-6, np.abs(x).max()) / 0.9
     import wave
-    with wave.open(os.path.join(HERE, nom + ".wav"), "wb") as f:
+    with wave.open(os.path.join(dir_, nom + toma + ".wav"), "wb") as f:
         f.setnchannels(1)
         f.setsampwidth(2)
         f.setframerate(SR)
@@ -90,5 +165,6 @@ def pedir(nom):
 
 
 if __name__ == "__main__":
-    for nom in sys.argv[1:] or list(EFECTOS):
-        pedir(nom)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(pedir, sys.argv[1:] or [n for n in EFECTOS if not os.path.exists(os.path.join(HERE, n + ".wav"))]))

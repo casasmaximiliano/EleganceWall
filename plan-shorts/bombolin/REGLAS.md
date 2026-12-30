@@ -160,7 +160,7 @@ Las reglas 2 a 6 salen del análisis del 23/12 (351 canales infantiles en españ
 5. **4 lugares o más.**
 6. **Hasta 45 palabras habladas por minuto.**
 7. **Vueltas de 20 a 30 s:** problema a la vista, intento con un objeto, accidente gracioso, y otra vuelta con otro personaje o lugar.
-8. Cada acción grande lleva su efecto de sonido.
+8. Cada acción grande lleva su efecto de sonido. Pasos, tobogán, aplausos, zumbido y ambiente suenan solos (30/12, desde el capítulo del 4/1); en el guion se ponen los de la historia (comida, puerta, globo…). Solo lo que se ve, sin asustar ni tapar la voz.
 9. **Una escena no está hecha hasta verla en la hoja de control.** Que el revisor dé 0 no alcanza: si se dice que el puente baila, el puente se tiene que mover (28/12).
 
 ## 9. Recopilación semanal entrelazada

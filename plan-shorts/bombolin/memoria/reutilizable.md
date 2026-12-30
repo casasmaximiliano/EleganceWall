@@ -126,6 +126,9 @@ Aparte: **Rosaura** (mamá T-Rex) y **Rorro** (bebé) en `3d/rosaura.py`.
 
 - Música de fondo (`musica/<id>/loop.wav`; `musica/generar.py`): cuna, cuna_accion, juego, juego_accion, navidad, navidad_accion.
 - Efectos (`sfx/<nombre>.wav`; `sfx/generar.py`; `mode="sfx"`): barriga, barro, boing, brillito, caja, clic, crac, crash, ding, grunido, hojas, nam, pasos, pedito, pegote, plop, ronquido, rugido, suspenso, tada, tambor, tijera, trompeta, trueno, whoosh.
+- **Biblioteca nueva (30/12), `mode="sfx"`:** movimientos `aplauso abrazo temblor rodar deslizar frenar choque trepar agacharse saltito`; pisadas `paso_suave paso_gordito paso_madera paso_nieve paso_arena paso_gigante`; de los personajes `campanita` (Bombolín), `resorte` (Toto), `soplido` (Lula), `zumbido` (Zumbi), `baston` (Abu); comida y objetos `mordisco sorbo servir_helado pop globo columpio puerta toctoc agua cascara papel pelota burbuja cofre`; momentos `idea magia error latido viento_golpe`; Reyes `camello cascabeles cofre`; ambientes `amb_playa amb_plaza amb_valle amb_noche amb_nieve amb_lluvia amb_agua`.
+- **Reacciones con la voz de cada uno:** `voz_risa_`, `voz_asombro_`, `voz_susto_`, `voz_suspiro_` + `pipo|toto|lula|zumbi|abu`. No mueven la boca: con boca ya abierta (carcajada) o fuera de cuadro.
+- **Suenan solos** (`episodios/sonidos.py`, desde el día 33 del motor): pasos, juegos, acciones, ambiente y variantes. En shorts y canciones sueltas: `BOMBOLIN_SONIDOS=1`. Revisar con `herramientas/revisar_sonidos.py`. Elegir la mejor de varias tomas: `sfx/reconocer.py --tomas 3 NOMBRE`.
 
 ## 8. Material para redes y miniaturas
 

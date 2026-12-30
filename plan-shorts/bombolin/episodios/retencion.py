@@ -28,6 +28,8 @@ import wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import sonidos
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MUS_DIR = os.path.join(ROOT, "musica")
@@ -50,8 +52,10 @@ MUSICA = {11: dict(base="cuna", accion="cuna_accion"), 12: dict(base="juego", ac
           28: dict(base="juego", accion="juego_accion"),
           29: dict(base="juego", accion="juego_accion"), 30: dict(base="juego", accion="juego_accion"),
           31: dict(base="juego", accion="juego_accion"),
-         32: dict(base="juego", accion="juego_accion")}
-MODOS = ("sfx", "mision", "musica", "luz", "fuegos")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
+          32: dict(base="juego", accion="juego_accion")}
+for _d in range(33, 200):  # de aquí en adelante, la de siempre si el capítulo no trae otra
+    MUSICA.setdefault(_d, dict(base="juego", accion="juego_accion"))
+MODOS = ("sonido", "sfx", "mision", "musica", "luz", "fuegos")  # se sacan de seg["stage"] (no son para el dibujo de la escena)
 
 DB_LIBRE = -16.0   # música sin voz encima, respecto del nivel de la voz
 DB_DUCK = -24.0    # música mientras alguien habla
@@ -127,8 +131,8 @@ def items(sg):
     return sg.get("ret") or []
 
 
-def plan_sfx(segs, events):
-    """Lista de (t, nombre, volumen) de todos los efectos del programa."""
+def plan_sfx(segs, events, n=None):
+    """Lista de (t, nombre, volumen) de todos los efectos del programa. n (día): desde el 33 suma los de sonidos.py."""
     fr = frases(segs, events)
     out = []
     prev_kind = None
@@ -170,6 +174,8 @@ def plan_sfx(segs, events):
     if any(it.get("mode") == "fuegos" for sg in segs for it in list(items(sg)) + list(sg.get("stage") or [])):
         import pirotecnia
         res = sorted(res + pirotecnia.sonidos(segs, events))
+    if sonidos.activo(n):
+        res = sonidos.plan(segs, events, res)
     return res
 
 
@@ -264,14 +270,16 @@ def mezclar(n, segs, events, total, short=False):
     mix = voice + mus * gain
     efx = np.zeros(nsamp, np.float32)
     g_sfx = ref * 10 ** (DB_SFX / 20)
-    for t, nom, vol in plan_sfx(segs, events):
+    for i, (t, nom, vol) in enumerate(plan_sfx(segs, events, n)):
         try:
-            s = sfx(nom) * g_sfx * vol * VOL_SFX.get(nom, 1.0)
+            s = (sonidos.tono(sfx(nom), i, nom) if sonidos.activo(n) else sfx(nom)) * g_sfx * vol * VOL_SFX.get(nom, 1.0)
         except FileNotFoundError:
             continue
         a = int(t * SR)
         efx[a:a + len(s)] += s[: max(0, nsamp - a)]
     mix += efx
+    if sonidos.activo(n):
+        mix += sonidos.colchon(segs, nsamp, duck, ref, sfx, _suave)
     return (np.tanh(mix * 1.1) * 0.95).astype(np.float32)
 
 
