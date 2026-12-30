@@ -293,7 +293,8 @@ def pose(estados, ctx):
                 m["ojos"] = m["ojos"] or k > 0.5
                 m["dx"] += 0.008 * hh * math.sin(2 * math.pi * 15 * t) * k
         elif q == "temblar":
-            vdx, vrot = 0.016 * hh * math.sin(2 * math.pi * 17 * t) * k, 1.8 * math.sin(2 * math.pi * 11 * t) * k
+            hz, am = it.get("hz", 17), it.get("amp", 1.0)  # en primer plano: hz=9, amp=0.6 (a 17 parece un parpadeo del video)
+            vdx, vrot = 0.016 * hh * am * math.sin(2 * math.pi * hz * t) * k, 1.8 * am * math.sin(2 * math.pi * hz * 0.65 * t) * k
             m["dx"] += vdx
             m["rot"] += vrot
             m["vib"] = (m.get("vib", (0.0, 0.0))[0] + vdx, m.get("vib", (0.0, 0.0))[1] + vrot)  # la cámara no lo sigue

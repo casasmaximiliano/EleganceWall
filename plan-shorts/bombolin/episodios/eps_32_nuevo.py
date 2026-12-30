@@ -151,7 +151,7 @@ S32 = [
         L(RR, "¿Me… me están ayudando?"),
         L("TOTO", "¡Y yo soplo más fuerte! ¡FUUUUU!"),
         L(RR, "¡Se cae! ¡Se cae! ¡Se caeee!")]),
-    ("SONGCLIP", C, 66.8, 77.1, "ESCENAS_MIOHELADO"),
+    ("SONGCLIP", C, 66.8, 77.1, "ESCENAS_MIOHELADO_CALOR"),
     # 17 · techo de mango
     ("meadow", ["🥭"], f"ABU TOTO {RR} PIPO", [
         L("ABU", "¡Uf! ¡Por fin los alcancé!"),
@@ -286,7 +286,7 @@ PUE = (-7.5, 3.9)                               # delante del puesto de helados
 STAGE32 = {
     1: [*_Y, *AB("castillo", 0, 3), *CER("castillo", "TOTO", 1, 2, z=1.5), *CER("general", RR, 4, z=1.5), GORRO("TOTO", "rosa"), HEL(4),
         *_cast(("TOTO", (4.4, 0.9)), ("ZUMBI", (6.0, 1.3)), ("PIPO", (3.0, 1.4)), (RR, (1.6, -0.6))),
-        A("TOTO", "temblar", 0), CARA("TOTO", "sorpresa", 0), A("ZUMBI", "girar", 1), A("TOTO", "saltar_alto", 2), SFX("boing", 2), CARA("PIPO", "risa", 3), A("PIPO", "saltitos", 3),
+        A("TOTO", "temblar", 0, hz=9, amp=0.6), CARA("TOTO", "sorpresa", 0), A("ZUMBI", "girar", 1), A("TOTO", "saltar_alto", 2), SFX("boing", 2), CARA("PIPO", "risa", 3), A("PIPO", "saltitos", 3),
         A(RR, "saltar_alto", 4), CARA(RR, "sorpresa", 4), CORRE(RR, (-3.0, -0.6), 4, delay=0.8)],
     2: [*_Y, *AB("helados", 0, 1, 2, 3, 4), *CER("general", RR, 5, z=1.9), GORRO("TOTO", "rosa"), HEL(4),
         *_cast(("ABU", (-8.0, 4.6)), ("PIPO", (-7.2, 3.0)), ("TOTO", (-6.2, 3.4)), ("LULA", (-5.6, 5.2)), (RR, (-2.0, 1.2))),

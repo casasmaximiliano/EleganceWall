@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 E = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "episodios")
 
@@ -67,10 +68,18 @@ def main():
         mal.append(f"pantalla negra en {[round(x, 1) for x in negro[:8]]} s")
         marcas += negro
     if not a.sin_movimiento:
-        r = run([sys.executable, os.path.join(E, "detectar_saltos.py"), chico])
-        g = [seg(m) for m in re.findall(r"^(\d+):([\d.]+).*GRANDE$", r.stdout, re.M)]
-        tot = re.search(r"TOTAL (\d+) saltos \((\d+) grandes", r.stdout)
-        print("parpadeos:", f"{tot[1]} ({tot[2]} grandes)" if tot else "NO SE PUDO MEDIR " + r.stderr[-200:])
+        # en cuatro partes a la vez, con 0,1 s de más para no perder el cuadro de la unión
+        q = d / 4
+        with ThreadPoolExecutor(4) as ex:
+            rs = list(ex.map(lambda k: run([sys.executable, os.path.join(E, "detectar_saltos.py"), chico, "--desde", f"{k * q:.3f}",
+                                            "--hasta", f"{min(d, (k + 1) * q + 0.1):.3f}"]), range(4)))
+        lineas = {}
+        for r in rs:
+            for m, sg, tipo in re.findall(r"^(\d+):([\d.]+).*(GRANDE|chico)$", r.stdout, re.M):
+                lineas[round(seg((m, sg)), 1)] = tipo
+        tot = all("TOTAL" in r.stdout for r in rs)
+        g = [t for t, tipo in sorted(lineas.items()) if tipo == "GRANDE"]
+        print("parpadeos:", f"{len(lineas)} ({len(g)} grandes)" if tot else "NO SE PUDO MEDIR " + " ".join(r.stderr[-200:] for r in rs))
         if g or not tot:
             mal.append(f"saltos grandes en {[round(x, 1) for x in g[:10]]} s")
             marcas += g

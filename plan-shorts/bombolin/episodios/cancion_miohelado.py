@@ -81,7 +81,7 @@ ESCENAS_MIOHELADO = {
         P(Y, "general", {RR: (0.0, -0.2), "TOTO": (2.0, -0.2), "PIPO": (-2.2, 0.2)}, H(4), caras("miedo", RR), caras("sorpresa", "TOTO", "PIPO"), A("PIPO", "saltar_alto", 0),
           _vuela("bola36_rosa", 0, [dict(who=RR, dx=-0.05, dy=-0.10), dict(who=RR, dx=0.06, dy=-0.30), dict(who="TOTO", dy=-0.22), dict(who="TOTO", dy=-0.04)], 1, 0.085, gira=200), SFX("pegote", 0, at="fin")),
         # «Un sombrero de color» Toto con el gorro
-        P(Y, "castillo", {"TOTO": (4.6, 0.7)}, GO("TOTO", "rosa"), A("TOTO", "mirar_camara", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 0), SFX("plop", 0), sigue="TOTO", zoom=1.15),
+        P(Y, "castillo", {"TOTO": (4.6, 0.7)}, GO("TOTO", "rosa"), A("TOTO", "mirar_camara", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 0, hz=9, amp=0.6), SFX("plop", 0), sigue="TOTO", zoom=1.15),
         # «tiene Toto, ¡huele a flor!»
         P(Y, "castillo", {"TOTO": (4.6, 0.9), "PIPO": (3.2, 1.3), "ZUMBI": (6.2, 1.2)}, GO("TOTO", "rosa"), A("TOTO", "girar", 0), caras("risa", "PIPO", "TOTO"), A("PIPO", "saltitos", 0), A("ZUMBI", "saltitos", 0)),
     ],
@@ -178,3 +178,7 @@ ESCENAS_MIOHELADO_FIN = dict(ESCENAS_MIOHELADO, **{"Final Chorus": [
     P(VT, "general", {RR: (0.0, -0.6)}, GO(RR, "choco"), A(RR, "mirar_camara", 0), A(RR, "saltitos", 0), CARA(RR, "risa", 0), sigue=RR, zoom=1.9),
     P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (0.9, 2.1), "ABU": (-4.0, 0.2), "G:Rosaura": (4.8, 3.2)}, *_hats, *saltan(RR, "TOTO", "PIPO", "ZUMBI"), POSE("G:Rosaura", "Rosaura mimo", 0), *caras("risa", RR, "TOTO", "PIPO"), dict(sp="confetti", em="•", mode="rain", confeti=True, n=50, frm=0), SFX("tada", 0)),
 ]})
+
+# «¡Dos sabores!»: el segundo de música de antes de cantar también se ve en el valle (antes aparecía la plaza de la estrofa 3)
+ESCENAS_MIOHELADO_CALOR = dict(ESCENAS_MIOHELADO, **{"Verse 3": ESCENAS_MIOHELADO["Verse 3"][:3] + [
+    P(VA, "general", {RR: (-1.4, -0.4), "TOTO": (-3.6, 0.0), "PIPO": (3.0, 0.2)}, H(2, tambalea=12.0), GO("TOTO", "rosa"), A(RR, "mirar_camara", 0), CARA(RR, "miedo", 0))]})

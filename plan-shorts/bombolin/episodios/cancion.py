@@ -2586,7 +2586,7 @@ ESCENAS_TICTAC = {
 }
 
 
-from cancion_miohelado import ESCENAS_MIOHELADO, ESCENAS_MIOHELADO_FIN, ESCENAS_MIOHELADO_VALLE  # noqa: E402,F401  (día 32)
+from cancion_miohelado import ESCENAS_MIOHELADO, ESCENAS_MIOHELADO_CALOR, ESCENAS_MIOHELADO_FIN, ESCENAS_MIOHELADO_VALLE  # noqa: E402,F401  (día 32)
 
 SONGS = {
     "miohelado": dict(escenas=ESCENAS_MIOHELADO, bpm=132, titulo="¡MÍO, MÍO, ES MI HELADO!", nombre="¡Mío, mío, es mi helado!", rotar=False),
