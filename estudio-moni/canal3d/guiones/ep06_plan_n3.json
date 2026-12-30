@@ -1,0 +1,2073 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "caja_fuera_al_final": true
+ },
+ "secciones": {
+  "7": {
+   "musica": "tema_invierno",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e6c_agencia",
+    "p": {
+     "v": "cajon",
+     "ev": 0.4
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 6,
+      "icon": "key",
+      "sub": {
+       "en": "ONE YEAR LATER",
+       "es": "UN AÑO DESPUÉS"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "8": {
+   "musica": "tema_apertura",
+   "musica_gan": -7
+  },
+  "9": {
+   "musica": "tema_cierre",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e6c_tasha",
+    "p": {
+     "v": "entra"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 7,
+      "icon": "supplies",
+      "sub": {
+       "en": "YEAR TWO",
+       "es": "AÑO DOS"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s07_l00": {
+   "toma": [
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "nov",
+      "ev": 1.0
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "dic",
+      "ev": 0.2
+     },
+     "en": 0.4335
+    },
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "agenda",
+      "ev": 0.7
+     },
+     "en": 0.5411
+    },
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "muneca",
+      "ev": 0.52
+     },
+     "en": 0.6725
+    }
+   ],
+   "sub": [
+    {
+     "en": "November: 34 houses",
+     "es": "Noviembre: 34 casas",
+     "desde": 0
+    },
+    {
+     "en": "December: 36",
+     "es": "Diciembre: 36",
+     "desde": 0.4528
+    },
+    {
+     "en": "…and a brace on your wrist",
+     "es": "…y una muñequera",
+     "desde": 0.6917
+    }
+   ],
+   "caja": [
+    {
+     "v": 27565,
+     "en": 0
+    },
+    {
+     "v": 32070,
+     "en": 0.1604
+    },
+    {
+     "v": 36677,
+     "en": 0.5603
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.1604
+    },
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.5603
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7634
+    }
+   ]
+  },
+  "s07_l01": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "reloj",
+      "ev": 0.42
+     },
+     "en": 0.2397
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "camina"
+     },
+     "en": 0.4198
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "golpe",
+      "ev": 0.37
+     },
+     "en": 0.6783
+    }
+   ],
+   "sub": [
+    {
+     "en": "First Friday of January",
+     "es": "Primer viernes de enero",
+     "desde": 0
+    },
+    {
+     "en": "4:55 p.m.",
+     "es": "4:55 p. m.",
+     "desde": 0.2531
+    },
+    {
+     "en": "Exactly one year.",
+     "es": "Exactamente un año.",
+     "desde": 0.4331
+    },
+    {
+     "en": "One sheet of paper on Gail's desk",
+     "es": "Una hoja en el escritorio de Gail",
+     "desde": 0.6916
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "gan": -10,
+     "en": 0
+    },
+    {
+     "s": "tic_tac",
+     "gan": -14,
+     "en": 0.2531,
+     "hasta": 1.6
+    },
+    {
+     "s": "sello",
+     "gan": -6,
+     "en": 0.7211
+    }
+   ]
+  },
+  "s07_l02": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "hoja"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "orgullo"
+     },
+     "en": 0.3465
+    },
+    {
+     "k": "e6c_ducha",
+     "p": {
+      "v": "propia"
+     },
+     "en": 0.6797
+    },
+    {
+     "k": "e6c_ducha",
+     "p": {
+      "v": "ajena"
+     },
+     "en": 0.8672
+    }
+   ],
+   "sub": [
+    {
+     "en": "$36,177",
+     "es": "$36,177",
+     "desde": 0
+    },
+    {
+     "en": "Your year, before your income taxes",
+     "es": "Tu año, antes de Ganancias",
+     "desde": 0.3567
+    },
+    {
+     "en": "You've rehearsed this in the shower.",
+     "es": "Lo ensayaste en la ducha.",
+     "desde": 0.6899
+    },
+    {
+     "en": "Other people's showers.",
+     "es": "Duchas ajenas.",
+     "desde": 0.8774
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -11,
+     "en": 0.8774
+    }
+   ]
+  },
+  "s07_l03": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "lee"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "seria"
+     },
+     "en": 0.1598
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "cajon",
+      "ev": 1.03
+     },
+     "en": 0.3308
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "saca",
+      "ev": 2.28
+     },
+     "en": 0.4702
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "imancu"
+     },
+     "en": 0.8637
+    }
+   ],
+   "sub": [
+    {
+     "en": "She reads it twice.",
+     "es": "La lee dos veces.",
+     "desde": 0
+    },
+    {
+     "en": "She doesn't laugh.",
+     "es": "No se ríe.",
+     "desde": 0.1704
+    },
+    {
+     "en": "She opens the drawer…",
+     "es": "Abre el cajón…",
+     "desde": 0.3414
+    },
+    {
+     "en": "an old ledger and a car magnet",
+     "es": "un cuaderno viejo y un imán",
+     "desde": 0.4808
+    },
+    {
+     "en": "“Gail's Shine”",
+     "es": "«Gail’s Shine»",
+     "desde": 0.8743
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "gan": -7,
+     "en": 0.4343
+    },
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0.7063
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -12,
+     "en": 0.8743
+    }
+   ]
+  },
+  "s07_l04": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_recuerdo",
+     "p": {
+      "v": "dolares",
+      "ev": 0.49
+     },
+     "en": 0.5003
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "libreta"
+     },
+     "en": 1.04
+    }
+   ],
+   "sub": [
+    {
+     "en": "Twenty years ago.",
+     "es": "Hace veinte años.",
+     "desde": 0
+    },
+    {
+     "en": "I had $400.",
+     "es": "Tenía $400.",
+     "desde": 0.5313
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GAIL",
+      "es": "GAIL"
+     },
+     "icon": "staff",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "pausa": 1.9,
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.6359
+    },
+    {
+     "s": "ding",
+     "en": 1.0,
+     "mas": 0.3,
+     "gan": -10
+    }
+   ]
+  },
+  "s07_l05": {
+   "toma": [
+    {
+     "k": "e6c_recuerdo",
+     "p": {
+      "v": "espejo",
+      "ev": 1.11
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_recuerdo",
+     "p": {
+      "v": "impuesto",
+      "ev": 0.73
+     },
+     "en": 0.3786
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "hombro"
+     },
+     "en": 0.7905
+    }
+   ],
+   "sub": [
+    {
+     "en": "A broken mirror, no insurance",
+     "es": "Un espejo roto, sin seguro",
+     "desde": 0
+    },
+    {
+     "en": "A tax bill I didn't know existed",
+     "es": "Un impuesto que no sabía que existía",
+     "desde": 0.3951
+    },
+    {
+     "en": "and then my shoulder went",
+     "es": "y después se me fue el hombro",
+     "desde": 0.807
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -8,
+     "en": 0.155
+    },
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0.4911
+    },
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.8957
+    }
+   ]
+  },
+  "s07_l06": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "invierno",
+      "ev": 0.97
+     },
+     "en": 0.6755
+    }
+   ],
+   "sub": [
+    {
+     "en": "I took this desk to pay it off.",
+     "es": "Agarré este escritorio para pagarlo.",
+     "desde": 0
+    },
+    {
+     "en": "Just for one winter.",
+     "es": "Solo por un invierno.",
+     "desde": 0.6994
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "gan": -15,
+     "en": 0.8969,
+     "hasta": 1.8
+    }
+   ]
+  },
+  "s07_l07": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "igual"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "rio"
+     },
+     "en": 0.4793
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "llorar"
+     },
+     "en": 0.8428
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "frasco"
+     },
+     "en": 1.02
+    }
+   ],
+   "sub": [
+    {
+     "en": "You said it exactly how I said it.",
+     "es": "Lo dijiste igual que yo.",
+     "desde": 0
+    },
+    {
+     "en": "I laughed, because the other choice…",
+     "es": "Me reí, porque la otra opción…",
+     "desde": 0.4972
+    },
+    {
+     "en": "was crying at work.",
+     "es": "era llorar en el trabajo.",
+     "desde": 0.8606
+    }
+   ],
+   "pausa": 1.5,
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 1.0,
+     "mas": 0.45,
+     "gan": -14
+    }
+   ]
+  },
+  "s07_l08": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "sienta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "mostly",
+      "ev": 0.95
+     },
+     "en": 0.5921
+    }
+   ],
+   "sub": [
+    {
+     "en": "It was never about you.",
+     "es": "Nunca fue por vos.",
+     "desde": 0
+    },
+    {
+     "en": "Well. Mostly.",
+     "es": "Bueno. Casi.",
+     "desde": 0.622
+    }
+   ]
+  },
+  "s07_l09": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "pregunta"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "What was Monday?",
+    "es": "¿Qué era lo del lunes?"
+   }
+  },
+  "s07_l10": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "carta",
+      "ev": 1.9
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "nueva"
+     },
+     "en": 0.7434
+    }
+   ],
+   "sub": [
+    {
+     "en": "Office manager.",
+     "es": "Encargada de oficina.",
+     "desde": 0
+    },
+    {
+     "en": "$19 an hour.",
+     "es": "$19 la hora.",
+     "desde": 0.3679
+    },
+    {
+     "en": "I gave it to the new girl.",
+     "es": "Se lo di a la chica nueva.",
+     "desde": 0.7647
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GAIL",
+      "es": "GAIL"
+     },
+     "icon": "staff",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -12,
+     "en": 0.3679
+    }
+   ]
+  },
+  "s07_l11": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "si"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Is she good?",
+    "es": "¿Es buena?"
+   }
+  },
+  "s07_l12": {
+   "toma": [
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "henderson"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "She found the Henderson file.",
+    "es": "Encontró el legajo Henderson."
+   },
+   "sfx": [
+    {
+     "s": "ding",
+     "gan": -9,
+     "en": 0.4706
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s08_l00": {
+   "toma": [
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "mapa",
+      "ev": 0.15
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "ventas",
+      "ev": 0.15
+     },
+     "en": 0.3443
+    }
+   ],
+   "sub": [
+    {
+     "en": "308 houses",
+     "es": "308 casas",
+     "desde": 0
+    },
+    {
+     "en": "Sales: $45,240",
+     "es": "Ventas: $45,240",
+     "desde": 0.3682
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6c_pl",
+     "en": 0.3682,
+     "mas": -0.3,
+     "hasta": "linea:s08_l04",
+     "icon": "receipt",
+     "no": "0601",
+     "max": 4,
+     "width": 640,
+     "title": {
+      "en": "YEAR ONE",
+      "es": "AÑO UNO"
+     },
+     "totalLabel": {
+      "en": "YOU",
+      "es": "VOS"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_pl",
+     "icon": "income",
+     "label": {
+      "en": "Sales",
+      "es": "Ventas"
+     },
+     "amount": 45240,
+     "en": 0.3682
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.3682
+    }
+   ]
+  },
+  "s08_l01": {
+   "toma": [
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "insumos",
+      "ev": 0.15,
+      "ev2": 0.61
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "tarjeta",
+      "ev": 0.15,
+      "ev2": 0.97,
+      "ev3": 1.72
+     },
+     "en": 0.0921
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "auto",
+      "ev": 0.15
+     },
+     "en": 0.3912
+    }
+   ],
+   "sub": [
+    {
+     "en": "Supplies, gas…",
+     "es": "Insumos, nafta…",
+     "desde": 0
+    },
+    {
+     "en": "card fees, phone, ads…",
+     "es": "comisiones, teléfono, avisos…",
+     "desde": 0.1085
+    },
+    {
+     "en": "Running costs: −$5,295",
+     "es": "Gastos corrientes: −$5,295",
+     "desde": 0.5373
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e6c_pl",
+     "icon": "car",
+     "label": {
+      "en": "Running costs",
+      "es": "Gastos corrientes"
+     },
+     "amount": -5295,
+     "en": 0.5914
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.0
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1085
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -13,
+     "en": 0.5914
+    }
+   ]
+  },
+  "s08_l02": {
+   "toma": [
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "kit"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "seguro"
+     },
+     "en": 0.1223
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "kentucky",
+      "ev": 0.86
+     },
+     "en": 0.1943
+    }
+   ],
+   "sub": [
+    {
+     "en": "Startup kit, insurance…",
+     "es": "Equipo inicial, seguro…",
+     "desde": 0
+    },
+    {
+     "en": "Kentucky's $175 minimum tax",
+     "es": "El impuesto mínimo de $175",
+     "desde": 0.3092
+    },
+    {
+     "en": "Start, insurance, fees: −$1,107",
+     "es": "Arranque, seguro y tasas: −$1,107",
+     "desde": 0.741
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e6c_pl",
+     "icon": "staff",
+     "label": {
+      "en": "Start, insurance, fees",
+      "es": "Arranque y seguro"
+     },
+     "amount": -1107,
+     "en": 0.777
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1365
+    },
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0.3092
+    }
+   ]
+  },
+  "s08_l03": {
+   "toma": [
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "marmol"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "alternador"
+     },
+     "en": 0.1258
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "seis",
+      "ev": 0.5
+     },
+     "en": 0.2752
+    }
+   ],
+   "sub": [
+    {
+     "en": "The marble…",
+     "es": "El mármol…",
+     "desde": 0
+    },
+    {
+     "en": "the alternator…",
+     "es": "el alternador…",
+     "desde": 0.1483
+    },
+    {
+     "en": "and the 6%",
+     "es": "y el 6%",
+     "desde": 0.2977
+    },
+    {
+     "en": "Hidden costs: −$2,661",
+     "es": "Costos ocultos: −$2,661",
+     "desde": 0.6244
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e6c_pl",
+     "icon": "alert",
+     "label": {
+      "en": "Hidden costs",
+      "es": "Costos ocultos"
+     },
+     "amount": -2661,
+     "en": 0.6244
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -10,
+     "en": 0.6244
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s08_l04": {
+   "toma": [
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "impuestos",
+      "ev": 0.43
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "calcu"
+     },
+     "en": 0.1635
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "ky",
+      "ev": 0.96
+     },
+     "en": 0.5018
+    },
+    {
+     "k": "e6c_pyl",
+     "p": {
+      "v": "lou",
+      "ev": 1.18
+     },
+     "en": 0.75
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then your own taxes.",
+     "es": "Y tus propios impuestos.",
+     "desde": 0
+    },
+    {
+     "en": "Self-employment: −$4,725",
+     "es": "Autónomos: −$4,725",
+     "desde": 0.2669
+    },
+    {
+     "en": "Kentucky: −$1,170",
+     "es": "Kentucky: −$1,170",
+     "desde": 0.5119
+    },
+    {
+     "en": "Louisville: −$736",
+     "es": "Louisville: −$736",
+     "desde": 0.7601
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6c_tax",
+     "en": 0.2669,
+     "mas": -0.3,
+     "hasta": "linea:s08_l05",
+     "icon": "tax",
+     "no": "0601",
+     "max": 3,
+     "width": 640,
+     "title": {
+      "en": "YOUR TAXES",
+      "es": "TUS IMPUESTOS"
+     },
+     "totalLabel": {
+      "en": "TOTAL",
+      "es": "TOTAL"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_tax",
+     "icon": "percent",
+     "label": {
+      "en": "Self-employment",
+      "es": "Autónomos"
+     },
+     "amount": -4725,
+     "en": 0.2669
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_tax",
+     "icon": "house",
+     "label": {
+      "en": "Kentucky",
+      "es": "Kentucky"
+     },
+     "amount": -1170,
+     "en": 0.5937
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_tax",
+     "icon": "store",
+     "label": {
+      "en": "Louisville",
+      "es": "Louisville"
+     },
+     "amount": -736,
+     "en": 0.8642
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "gan": -14,
+     "en": 0.2669
+    },
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.5937
+    },
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.8642
+    }
+   ],
+   "pausa": 1.8
+  },
+  "s08_l05": {
+   "toma": [
+    {
+     "k": "e6c_contra",
+     "p": {
+      "v": "pilas",
+      "ev": 0.55,
+      "ev2": 6.1
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_agencia",
+     "p": {
+      "v": "orgullo"
+     },
+     "en": 0.346
+    },
+    {
+     "k": "e6c_contra",
+     "p": {
+      "v": "pilas",
+      "ev": 0.15,
+      "ev2": 1.2
+     },
+     "en": 0.6048
+    }
+   ],
+   "sub": [
+    {
+     "en": "You keep…",
+     "es": "Te quedan…",
+     "desde": 0
+    },
+    {
+     "en": "You keep $29,546",
+     "es": "Te quedan $29,546",
+     "desde": 0.0474
+    },
+    {
+     "en": "The desk would’ve left you…",
+     "es": "El escritorio te dejaba…",
+     "desde": 0.6174
+    },
+    {
+     "en": "The desk: $28,837",
+     "es": "El escritorio: $28,837",
+     "desde": 0.7496
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.0474
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7496
+    }
+   ]
+  },
+  "s08_l06": {
+   "toma": [
+    {
+     "k": "e6c_contra",
+     "p": {
+      "v": "diferencia",
+      "ev": 1.31
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_contra",
+     "p": {
+      "v": "salud",
+      "ev": 0.77
+     },
+     "en": 0.4542
+    },
+    {
+     "k": "e6c_contra",
+     "p": {
+      "v": "vacaciones",
+      "ev": 0.56
+     },
+     "en": 0.6488
+    },
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "muneca",
+      "ev": 0.76
+     },
+     "en": 0.8331
+    }
+   ],
+   "sub": [
+    {
+     "en": "You beat Gail's desk…",
+     "es": "Le ganaste al escritorio…",
+     "desde": 0
+    },
+    {
+     "en": "by $709",
+     "es": "por $709",
+     "desde": 0.1715
+    },
+    {
+     "en": "No health plan.",
+     "es": "Sin obra social.",
+     "desde": 0.4693
+    },
+    {
+     "en": "No paid week off.",
+     "es": "Sin vacaciones pagas.",
+     "desde": 0.6639
+    },
+    {
+     "en": "And that wrist.",
+     "es": "Y esa muñeca.",
+     "desde": 0.8482
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -8,
+     "en": 0.1715
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.5625
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.7252
+    }
+   ]
+  },
+  "s08_l07": {
+   "toma": [
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "reloj",
+      "ev": 1.0
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "completo",
+      "ev": 0.33
+     },
+     "en": 0.1527
+    },
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "tuya",
+      "ev": 1.94
+     },
+     "en": 0.2826
+    },
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "suya",
+      "ev": 0.87
+     },
+     "en": 0.5923
+    },
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "puertas",
+      "ev": 0.86
+     },
+     "en": 0.7584
+    },
+    {
+     "k": "e6c_horas",
+     "p": {
+      "v": "volantes",
+      "ev": 0.15
+     },
+     "en": 0.9068
+    }
+   ],
+   "sub": [
+    {
+     "en": "About 1,800 hours",
+     "es": "Unas 1,800 horas",
+     "desde": 0
+    },
+    {
+     "en": "not 2,080",
+     "es": "no 2,080",
+     "desde": 0.1609
+    },
+    {
+     "en": "Before income taxes…",
+     "es": "Antes de Ganancias…",
+     "desde": 0.2908
+    },
+    {
+     "en": "your hour: $20.08",
+     "es": "tu hora: $20.08",
+     "desde": 0.4374
+    },
+    {
+     "en": "Hers paid $16.",
+     "es": "La de ella pagaba $16.",
+     "desde": 0.6005
+    },
+    {
+     "en": "The catch: you find every one.",
+     "es": "La trampa: las buscás todas vos.",
+     "desde": 0.7666
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "gan": -14,
+     "en": 0,
+     "hasta": 2.4
+    },
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.4374
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.6599
+    },
+    {
+     "s": "puerta_campanita",
+     "gan": -10,
+     "en": 0.7666
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s09_l00": {
+   "toma": [
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "unas",
+      "ev": 1.04
+     },
+     "en": 0.6006
+    }
+   ],
+   "sub": [
+    {
+     "en": "Tasha has cut her nails.",
+     "es": "Tasha se cortó las uñas.",
+     "desde": 0
+    },
+    {
+     "en": "That's how you know it's serious.",
+     "es": "Así sabés que va en serio.",
+     "desde": 0.6309
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0.4322
+    }
+   ]
+  },
+  "s09_l01": {
+   "toma": [
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "horas",
+      "ev": 0.15,
+      "ev2": 1.56
+     },
+     "en": 0.1879
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "ruego"
+     },
+     "en": 0.7487
+    }
+   ],
+   "sub": [
+    {
+     "en": "Hire me.",
+     "es": "Contratame.",
+     "desde": 0
+    },
+    {
+     "en": "30 hours a week, $15 an hour",
+     "es": "30 horas por semana, $15 la hora",
+     "desde": 0.2057
+    },
+    {
+     "en": "I need it to be thirty.",
+     "es": "Necesito que sean treinta.",
+     "desde": 0.7664
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "TASHA",
+      "es": "TASHA"
+     },
+     "icon": "you",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": 1.6,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2057
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.4572
+    }
+   ]
+  },
+  "s09_l02": {
+   "toma": [
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "ley",
+      "ev": 2.38
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "casco"
+     },
+     "en": 0.4361
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "cuenta"
+     },
+     "en": 0.6435
+    }
+   ],
+   "sub": [
+    {
+     "en": "In Kentucky, one employee means…",
+     "es": "En Kentucky, un empleado obliga…",
+     "desde": 0
+    },
+    {
+     "en": "workers' compensation",
+     "es": "a tener seguro de accidentes",
+     "desde": 0.2472
+    },
+    {
+     "en": "With that and payroll taxes…",
+     "es": "Con eso y las cargas…",
+     "desde": 0.4472
+    },
+    {
+     "en": "Tasha: about $27,108 a year",
+     "es": "Tasha: unos $27,108 por año",
+     "desde": 0.7113
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6c_ta",
+     "en": 0.2472,
+     "mas": -0.3,
+     "hasta": "linea:s09_l03",
+     "icon": "staff",
+     "no": "0601",
+     "max": 3,
+     "width": 640,
+     "title": {
+      "en": "HIRE TASHA",
+      "es": "CONTRATAR A TASHA"
+     },
+     "totalLabel": {
+      "en": "TOTAL",
+      "es": "TOTAL"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_ta",
+     "icon": "alert",
+     "label": {
+      "en": "Workers' comp",
+      "es": "Seguro de accidentes"
+     },
+     "amount": -1368,
+     "en": 0.2472
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_ta",
+     "icon": "percent",
+     "label": {
+      "en": "Payroll taxes",
+      "es": "Cargas"
+     },
+     "amount": -2340,
+     "en": 0.5298
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6c_ta",
+     "icon": "wallet",
+     "label": {
+      "en": "Wages",
+      "es": "Sueldo"
+     },
+     "amount": -23400,
+     "en": 0.7396
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2472
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.5298
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -10,
+     "en": 0.7396
+    }
+   ],
+   "pausa": 1.8
+  },
+  "s09_l03": {
+   "toma": [
+    {
+     "k": "e6c_cuentas",
+     "p": {
+      "v": "pines",
+      "ev": 0.96
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "piensa"
+     },
+     "en": 0.6662
+    }
+   ],
+   "sub": [
+    {
+     "en": "18 extra houses every month…",
+     "es": "18 casas más cada mes…",
+     "desde": 0
+    },
+    {
+     "en": "before you see a cent.",
+     "es": "antes de ver un centavo.",
+     "desde": 0.6943
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2221
+    }
+   ]
+  },
+  "s09_l04": {
+   "toma": [
+    {
+     "k": "e6c_cuentas",
+     "p": {
+      "v": "barras",
+      "ev": 2.24,
+      "ev2": 6.08
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_tasha",
+     "p": {
+      "v": "renta",
+      "ev": 0.75
+     },
+     "en": 0.8944
+    }
+   ],
+   "sub": [
+    {
+     "en": "24 houses a month…",
+     "es": "24 casas por mes…",
+     "desde": 0
+    },
+    {
+     "en": "you make $9,410 more",
+     "es": "ganás $9,410 más",
+     "desde": 0.2315
+    },
+    {
+     "en": "Find 12…",
+     "es": "Conseguís 12…",
+     "desde": 0.5021
+    },
+    {
+     "en": "and you lose $8,849",
+     "es": "y perdés $8,849",
+     "desde": 0.661
+    },
+    {
+     "en": "And it's her rent.",
+     "es": "Y es su alquiler.",
+     "desde": 0.9055
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.2315
+    },
+    {
+     "s": "drain",
+     "gan": -12,
+     "en": 0.661
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -10,
+     "en": 0.9722
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s09_l05": {
+   "toma": [
+    {
+     "k": "e6c_solo",
+     "p": {
+      "v": "carga",
+      "ev": 1.35
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_solo",
+     "p": {
+      "v": "semana",
+      "ev": 0.42
+     },
+     "en": 0.4015
+    },
+    {
+     "k": "e6c_diciembre",
+     "p": {
+      "v": "muneca",
+      "ev": 1.69
+     },
+     "en": 0.6862
+    }
+   ],
+   "sub": [
+    {
+     "en": "Solo: 36 houses in December",
+     "es": "Sola: 36 casas en diciembre",
+     "desde": 0
+    },
+    {
+     "en": "About 45 hours a week",
+     "es": "Unas 45 horas por semana",
+     "desde": 0.4182
+    },
+    {
+     "en": "No more room in your arms.",
+     "es": "Los brazos no dan más.",
+     "desde": 0.7029
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.7912
+    }
+   ]
+  },
+  "s09_l06": {
+   "toma": [
+    {
+     "k": "e6c_eleccion",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_eleccion",
+     "p": {
+      "v": "uno"
+     },
+     "en": 0.1519
+    },
+    {
+     "k": "e6c_eleccion",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0.5329
+    },
+    {
+     "k": "e6c_eleccion",
+     "p": {
+      "v": "numero"
+     },
+     "en": 0.8607
+    }
+   ],
+   "sub": [
+    {
+     "en": "So what do you do?",
+     "es": "¿Y vos qué hacés?",
+     "desde": 0
+    },
+    {
+     "en": "1: stay solo",
+     "es": "1: seguís sola",
+     "desde": 0.163
+    },
+    {
+     "en": "2: hire Tasha",
+     "es": "2: contratás a Tasha",
+     "desde": 0.544
+    },
+    {
+     "en": "Comment 1 or 2",
+     "es": "Comentá 1 o 2",
+     "desde": 0.8718
+    }
+   ],
+   "hud": [
+    {
+     "c": "pregunta",
+     "en": 0.8718,
+     "mas": -0.1,
+     "hasta": "fin",
+     "y": 370,
+     "icon": "question",
+     "q": {
+      "en": "Year two?",
+      "es": "¿Año dos?"
+     },
+     "disclaimer": false,
+     "options": [
+      {
+       "icon": "you",
+       "color": "#2FAE74"
+      },
+      {
+       "icon": "staff",
+       "color": "#5AA9E6"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.163
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.544
+    },
+    {
+     "s": "ding",
+     "gan": -10,
+     "en": 0.8718
+    }
+   ],
+   "pausa": 2.2
+  },
+  "s09_l07": {
+   "toma": [
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "sale"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "pega",
+      "ev": 0.84
+     },
+     "en": 0.3573
+    }
+   ],
+   "sub": {
+    "en": "Gail slaps her old magnet on your car.",
+    "es": "Gail te pega su viejo imán en el auto."
+   },
+   "hud": [
+    {
+     "c": "fuentes",
+     "en": 0.05,
+     "hasta": "fin",
+     "bottom": 170,
+     "text": {
+      "en": "Illustrative story · Not financial advice",
+      "es": "Historia ilustrativa · No es asesoramiento financiero"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -8,
+     "en": 0.6146
+    }
+   ]
+  },
+  "s09_l08": {
+   "toma": [
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "familia"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "iman"
+     },
+     "en": 0.3964
+    },
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "resbala",
+      "ev": 1.7
+     },
+     "en": 1.052
+    }
+   ],
+   "sub": [
+    {
+     "en": "There.",
+     "es": "Listo.",
+     "desde": 0
+    },
+    {
+     "en": "Now it's a family business.",
+     "es": "Ahora es un negocio familiar.",
+     "desde": 0.4312
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "GAIL",
+      "es": "GAIL"
+     },
+     "icon": "staff",
+     "color": "#5AA9E6",
+     "en": 0.02,
+     "hasta": "fin",
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "pausa": 2.5,
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 1.0,
+     "mas": 0.35,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1.0,
+     "mas": 2.15,
+     "gan": -7
+    }
+   ]
+  },
+  "s09_l09": {
+   "toma": [
+    {
+     "k": "e6c_final",
+     "p": {
+      "v": "miran"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "It was never very sticky.",
+    "es": "Nunca pegó muy bien."
+   },
+   "pausa": -1.25
+  }
+ }
+}

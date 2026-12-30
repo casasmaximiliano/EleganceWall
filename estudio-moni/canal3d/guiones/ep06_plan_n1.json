@@ -1,0 +1,2980 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "0": {
+   "musica": "tema_apertura",
+   "musica_gan": -3
+  },
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -5
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e6a_mesa",
+    "p": {
+     "v": "fila"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "supplies",
+      "sub": {
+       "en": "THE FIVE HUNDRED · JANUARY",
+       "es": "LOS QUINIENTOS · ENERO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e6a_isla",
+    "p": {
+     "v": "brillo"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "supplies",
+      "sub": {
+       "en": "HIDDEN COST #1 · THE SPRAY BOTTLE",
+       "es": "COSTO OCULTO #1 · EL ROCIADOR"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s00_l00": {
+   "toma": [
+    {
+     "k": "e6a_reloj",
+     "en": 0
+    },
+    {
+     "k": "e6a_credencial",
+     "en": 0.1857
+    },
+    {
+     "k": "e6a_gail",
+     "p": {
+      "v": "anteojos"
+     },
+     "en": 0.6532
+    },
+    {
+     "k": "e6a_gail",
+     "p": {
+      "v": "rie"
+     },
+     "en": 0.8948
+    }
+   ],
+   "sub": [
+    {
+     "en": "Friday, 4:55 p.m. You quit.",
+     "es": "Viernes, 4:55. Renunciás.",
+     "desde": 0
+    },
+    {
+     "en": "Your boss laughs.",
+     "es": "Tu jefa se ríe.",
+     "desde": 0.7703
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "FRIDAY",
+     "sub": {
+      "en": "4:55 PM",
+      "es": "16:55"
+     },
+     "icon": "clock",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -8,
+     "hasta": 1.0
+    },
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.4,
+     "gan": -7
+    },
+    {
+     "s": "sello",
+     "en": 0.5238,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.9183,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s00_l01": {
+   "toma": [
+    {
+     "k": "e6a_gail",
+     "p": {
+      "v": "almendra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_gail",
+     "p": {
+      "v": "burla"
+     },
+     "en": 0.6548
+    }
+   ],
+   "sub": {
+    "en": "“Cleaning houses? With what?”",
+    "es": "“¿Limpiando casas? ¿Con qué?”"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "GAIL",
+     "sub": {
+      "en": "YOUR BOSS",
+      "es": "TU JEFA"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ],
+   "caja": [
+    {
+     "v": 500,
+     "en": 0,
+     "reset": true
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.6987,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s00_l02": {
+   "toma": [
+    {
+     "k": "e6a_billetes",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Five hundred dollars, you say.",
+    "es": "Quinientos dólares, decís."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1240,
+      "y": 770
+     },
+     "dx": 230,
+     "dy": -330,
+     "icon": "cash",
+     "text": "$500",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.1699,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s00_l03": {
+   "toma": [
+    {
+     "k": "e6a_gail",
+     "p": {
+      "v": "seria"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_cajon",
+     "p": {
+      "v": "cierra"
+     },
+     "en": 0.338
+    },
+    {
+     "k": "e6a_cajon",
+     "p": {
+      "v": "cerrado"
+     },
+     "en": 0.7569
+    }
+   ],
+   "sub": [
+    {
+     "en": "She stops laughing.",
+     "es": "Deja de reírse.",
+     "desde": 0
+    },
+    {
+     "en": "She shuts her drawer.",
+     "es": "Cierra su cajón.",
+     "desde": 0.3506
+    },
+    {
+     "en": "Hold on to that drawer.",
+     "es": "Acordate de ese cajón.",
+     "desde": 0.7695
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.4099,
+     "mas": 0.45,
+     "gan": -7
+    },
+    {
+     "s": "ding",
+     "en": 0.782,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s00_l04": {
+   "toma": [
+    {
+     "k": "e6a_destello",
+     "p": {
+      "v": "rociador"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_destello",
+     "p": {
+      "v": "capo"
+     },
+     "en": 0.1329
+    },
+    {
+     "k": "e6a_destello",
+     "p": {
+      "v": "calendario"
+     },
+     "en": 0.2988
+    },
+    {
+     "k": "e6a_destello",
+     "p": {
+      "v": "spray"
+     },
+     "en": 0.6157
+    },
+    {
+     "k": "e6a_sale",
+     "en": 0.9475
+    }
+   ],
+   "sub": [
+    {
+     "en": "3 hidden costs are coming.",
+     "es": "Vienen 3 costos ocultos.",
+     "desde": 0
+    },
+    {
+     "en": "The first one is a spray bottle.",
+     "es": "El primero es un rociador.",
+     "desde": 0.6262
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.088,
+     "mas": 0.0,
+     "hasta": 4.47,
+     "ts": [],
+     "y": 8
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.088,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.1539,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.2309,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 3.0
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8594,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 2.0
+  },
+  "s01_l00": {
+   "toma": [
+    {
+     "k": "e6a_recepcion",
+     "en": 0
+    },
+    {
+     "k": "e6a_recepcion",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0.5334
+    },
+    {
+     "k": "e6a_mapa",
+     "en": 0.7666
+    }
+   ],
+   "sub": [
+    {
+     "en": "5 years at the front desk (in this story)",
+     "es": "5 años en la recepción (en esta historia)",
+     "desde": 0
+    },
+    {
+     "en": "Gail’s insurance agency",
+     "es": "La agencia de seguros de Gail",
+     "desde": 0.5604
+    },
+    {
+     "en": "Louisville, Kentucky",
+     "es": "Louisville, Kentucky",
+     "desde": 0.7937
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "5 YEARS",
+     "sub": {
+      "en": "AT THE FRONT DESK",
+      "es": "EN LA RECEPCIÓN"
+     },
+     "icon": "calendar",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.03,
+     "hasta": 2.96
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8027,
+     "mas": -0.2,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l01": {
+   "toma": [
+    {
+     "k": "e6a_sueldo",
+     "p": {
+      "v": "hora"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_sueldo",
+     "p": {
+      "v": "anio"
+     },
+     "en": 0.1575
+    },
+    {
+     "k": "e6a_sueldo",
+     "p": {
+      "v": "salud"
+     },
+     "en": 0.4213
+    },
+    {
+     "k": "e6a_sueldo",
+     "p": {
+      "v": "silla"
+     },
+     "en": 0.6148
+    },
+    {
+     "k": "e6a_sueldo",
+     "p": {
+      "v": "muerde"
+     },
+     "en": 0.7788
+    }
+   ],
+   "sub": [
+    {
+     "en": "$16 an hour",
+     "es": "$16 la hora",
+     "desde": 0
+    },
+    {
+     "en": "$33,280 a year",
+     "es": "$33,280 al año",
+     "desde": 0.1635
+    },
+    {
+     "en": "With a health plan.",
+     "es": "Con obra social.",
+     "desde": 0.4273
+    },
+    {
+     "en": "A chair that leans left…",
+     "es": "Una silla que se vence…",
+     "desde": 0.6208
+    },
+    {
+     "en": "…and a phone that rings while you chew.",
+     "es": "…y un teléfono que suena mientras masticás.",
+     "desde": 0.7848
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.1695,
+     "mas": 0.05,
+     "hasta": 3.61,
+     "at": {
+      "x": 1180,
+      "y": 360
+     },
+     "dx": 200,
+     "dy": -130,
+     "icon": "cash",
+     "text": "$33,280 / year",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.1695,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.4718,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.7286,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.8247,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "e6a_bano",
+     "p": {
+      "v": "sucio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_bano",
+     "p": {
+      "v": "billete"
+     },
+     "en": 0.21
+    },
+    {
+     "k": "e6a_recepcion",
+     "p": {
+      "v": "pila"
+     },
+     "en": 0.4729
+    },
+    {
+     "k": "e6a_bano",
+     "p": {
+      "v": "brilla"
+     },
+     "en": 0.7496
+    },
+    {
+     "k": "e6a_bano",
+     "p": {
+      "v": "sonrie"
+     },
+     "en": 0.9251
+    }
+   ],
+   "sub": [
+    {
+     "en": "Last summer: a friend’s apartment…",
+     "es": "El verano pasado: el depto de una amiga…",
+     "desde": 0
+    },
+    {
+     "en": "…for cash.",
+     "es": "…por plata.",
+     "desde": 0.2291
+    },
+    {
+     "en": "At your desk, nothing is finished.",
+     "es": "En el escritorio nada se termina.",
+     "desde": 0.4792
+    },
+    {
+     "en": "A bathroom gets finished.",
+     "es": "Un baño se termina.",
+     "desde": 0.8198
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.2355,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "en": 0.4856,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8262,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.9058,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l03": {
+   "toma": [
+    {
+     "k": "e6a_gailp",
+     "p": {
+      "v": "oficina"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_gailp",
+     "p": {
+      "v": "ensena"
+     },
+     "en": 0.2587
+    },
+    {
+     "k": "e6a_gailp",
+     "p": {
+      "v": "sopa"
+     },
+     "en": 0.3909
+    },
+    {
+     "k": "e6a_gailp",
+     "p": {
+      "v": "frasco"
+     },
+     "en": 0.6575
+    },
+    {
+     "k": "e6a_gailp",
+     "p": {
+      "v": "cajon"
+     },
+     "en": 0.8064
+    }
+   ],
+   "sub": [
+    {
+     "en": "Gail, 58. She isn’t cruel.",
+     "es": "Gail, 58. No es cruel.",
+     "desde": 0
+    },
+    {
+     "en": "She taught you the whole office.",
+     "es": "Te enseñó toda la oficina.",
+     "desde": 0.2646
+    },
+    {
+     "en": "She brought you soup.",
+     "es": "Te llevó sopa.",
+     "desde": 0.3967
+    },
+    {
+     "en": "Almonds in a jar…",
+     "es": "Almendras en un frasco…",
+     "desde": 0.6633
+    },
+    {
+     "en": "…everything else in one drawer.",
+     "es": "…y todo lo demás en un cajón.",
+     "desde": 0.8122
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "GAIL",
+     "sub": {
+      "en": "58",
+      "es": "58"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.2704,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.4851,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "monedas",
+     "en": 0.7243,
+     "mas": 0.0,
+     "gan": -16
+    },
+    {
+     "s": "click_luz",
+     "en": 0.9669,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": [
+    {
+     "k": "e6a_duda",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_duda",
+     "p": {
+      "v": "cajon"
+     },
+     "en": 0.6085
+    }
+   ],
+   "sub": {
+    "en": "“I was going to give you something Monday.”",
+    "es": "“El lunes te iba a dar una cosa.”"
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": [
+    {
+     "k": "e6a_puerta",
+     "p": {
+      "v": "frente"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Give it to someone who likes chairs.”",
+    "es": "“Dásela a alguien a quien le gusten las sillas.”"
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l06": {
+   "toma": [
+    {
+     "k": "e6a_sola",
+     "p": {
+      "v": "credencial"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "That was mean. You’ll think about it for a year.",
+    "es": "Fue feo. Lo vas a pensar un año."
+   },
+   "pausa": 0.8,
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 1.0,
+     "gan": -14,
+     "rampa": 0.2
+    }
+   ]
+  },
+  "s01_l07": {
+   "toma": [
+    {
+     "k": "e6a_sola",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“You’ll be back by spring. Keep your receipts.”",
+    "es": "“Volvés en primavera. Guardá los recibos.”"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6381,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l08": {
+   "toma": [
+    {
+     "k": "e6a_zapatos",
+     "p": {
+      "v": "caen"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_zapatos",
+     "p": {
+      "v": "llena"
+     },
+     "en": 0.339
+    },
+    {
+     "k": "e6a_zapatos",
+     "p": {
+      "v": "tres"
+     },
+     "en": 0.6814
+    }
+   ],
+   "sub": [
+    {
+     "en": "You keep them.",
+     "es": "Los guardás.",
+     "desde": 0
+    },
+    {
+     "en": "Every single one, in a shoebox.",
+     "es": "Todos, en una caja de zapatos.",
+     "desde": 0.4282
+    },
+    {
+     "en": "I’ll number the hidden costs.",
+     "es": "Voy a numerar los costos ocultos.",
+     "desde": 0.6913
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.7012,
+     "mas": 0.0,
+     "hasta": "fin",
+     "ts": [],
+     "y": 8
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.7012,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.7319,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.8162,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": [
+    {
+     "k": "e6a_mesa",
+     "p": {
+      "v": "fila"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_mesa",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.7191
+    }
+   ],
+   "sub": [
+    {
+     "en": "5 bills on a kitchen table.",
+     "es": "5 billetes en una mesa.",
+     "desde": 0
+    },
+    {
+     "en": "That’s the whole company.",
+     "es": "Esa es toda la empresa.",
+     "desde": 0.7363
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.3,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.9,
+     "gan": -11
+    },
+    {
+     "s": "ding",
+     "en": 0.7536,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l01": {
+   "toma": [
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "papeles"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "aspiradora"
+     },
+     "en": 0.3523
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "balde"
+     },
+     "en": 0.561
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "panos"
+     },
+     "en": 0.8067
+    }
+   ],
+   "sub": [
+    {
+     "en": "Kentucky LLC: $40",
+     "es": "Sociedad en Kentucky: $40",
+     "desde": 0
+    },
+    {
+     "en": "Vacuum: $150",
+     "es": "Aspiradora: $150",
+     "desde": 0.3583
+    },
+    {
+     "en": "Mop + bucket: $35",
+     "es": "Trapeador y balde: $35",
+     "desde": 0.567
+    },
+    {
+     "en": "Cloths: $20",
+     "es": "Paños: $20",
+     "desde": 0.8127
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6a_k1",
+     "en": 0,
+     "hasta": 9.23,
+     "icon": "receipt",
+     "no": "0601",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "The kit",
+      "es": "El equipo"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 120,
+       "s": 0.62
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k1",
+     "icon": "check",
+     "label": {
+      "en": "LLC",
+      "es": "Sociedad"
+     },
+     "amount": -40,
+     "en": 0.2213,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k1",
+     "icon": "supplies",
+     "label": {
+      "en": "Vacuum",
+      "es": "Aspiradora"
+     },
+     "amount": -150,
+     "en": 0.4208,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k1",
+     "icon": "supplies",
+     "label": {
+      "en": "Mop + bucket",
+      "es": "Trapeador"
+     },
+     "amount": -35,
+     "en": 0.6929,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k1",
+     "icon": "supplies",
+     "label": {
+      "en": "Cloths",
+      "es": "Paños"
+     },
+     "amount": -20,
+     "en": 0.9547,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 460,
+     "en": 0.2213,
+     "mas": 0.1
+    },
+    {
+     "v": 310,
+     "en": 0.4208,
+     "mas": 0.1
+    },
+    {
+     "v": 275,
+     "en": 0.6929,
+     "mas": 0.1
+    },
+    {
+     "v": 255,
+     "en": 0.9547,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.2213,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.4208,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.6929,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.9547,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 1.5
+  },
+  "s02_l02": {
+   "toma": [
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "limpiadores"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_vinagre",
+     "en": 0.1944
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "guantes"
+     },
+     "en": 0.3778
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "caddy"
+     },
+     "en": 0.6077
+    },
+    {
+     "k": "e6a_compra",
+     "p": {
+      "v": "volantes"
+     },
+     "en": 0.773
+    }
+   ],
+   "sub": [
+    {
+     "en": "Cleaners: $45",
+     "es": "Productos: $45",
+     "desde": 0
+    },
+    {
+     "en": "One is vinegar. Remember it.",
+     "es": "Uno es vinagre. Acordate.",
+     "desde": 0.1993
+    },
+    {
+     "en": "Gloves + brushes: $25",
+     "es": "Guantes y cepillos: $25",
+     "desde": 0.3828
+    },
+    {
+     "en": "Caddy: $12",
+     "es": "Canasta: $12",
+     "desde": 0.6126
+    },
+    {
+     "en": "Flyers + magnet: $95",
+     "es": "Volantes e imán: $95",
+     "desde": 0.778
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6a_k2",
+     "en": 0,
+     "hasta": 11.05,
+     "icon": "receipt",
+     "no": "0601",
+     "max": 5,
+     "width": 520,
+     "title": {
+      "en": "The kit",
+      "es": "El equipo"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 120,
+       "s": 0.62
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k2",
+     "icon": "receipt",
+     "label": {
+      "en": "First 4 items",
+      "es": "Primeras 4"
+     },
+     "amount": -245,
+     "en": 0,
+     "mas": 0,
+     "ya": true
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k2",
+     "icon": "supplies",
+     "label": {
+      "en": "Cleaners",
+      "es": "Productos"
+     },
+     "amount": -45,
+     "en": 0.0486,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k2",
+     "icon": "supplies",
+     "label": {
+      "en": "Gloves",
+      "es": "Guantes"
+     },
+     "amount": -25,
+     "en": 0.5014,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k2",
+     "icon": "supplies",
+     "label": {
+      "en": "Caddy",
+      "es": "Canasta"
+     },
+     "amount": -12,
+     "en": 0.6726,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_k2",
+     "icon": "ads",
+     "label": {
+      "en": "Flyers, magnet",
+      "es": "Volantes, imán"
+     },
+     "amount": -95,
+     "en": 0.9457,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 210,
+     "en": 0.0486,
+     "mas": 0.1
+    },
+    {
+     "v": 185,
+     "en": 0.5014,
+     "mas": 0.1
+    },
+    {
+     "v": 173,
+     "en": 0.6726,
+     "mas": 0.1
+    },
+    {
+     "v": 78,
+     "en": 0.9457,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0486,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.2511,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5014,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.6726,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.9457,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s02_l03": {
+   "toma": [
+    {
+     "k": "e6a_montones",
+     "p": {
+      "v": "montones"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_montones",
+     "p": {
+      "v": "seguro"
+     },
+     "en": 0.2338
+    },
+    {
+     "k": "e6a_montones",
+     "p": {
+      "v": "nafta"
+     },
+     "en": 0.7793
+    }
+   ],
+   "sub": [
+    {
+     "en": "You have $78 left.",
+     "es": "Te quedan $78.",
+     "desde": 0
+    },
+    {
+     "en": "Liability insurance…",
+     "es": "El seguro de responsabilidad…",
+     "desde": 0.2403
+    },
+    {
+     "en": "…averages about $51 a month.",
+     "es": "…cuesta unos $51 por mes.",
+     "desde": 0.594
+    },
+    {
+     "en": "That leaves $27 for gas.",
+     "es": "Quedan $27 para nafta.",
+     "desde": 0.7858
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.047,
+     "mas": 0.05,
+     "hasta": 1.33,
+     "at": {
+      "x": 960,
+      "y": 640
+     },
+     "dx": 330,
+     "dy": -330,
+     "icon": "piggy",
+     "text": "LEFT $78",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.6005,
+     "mas": 0.05,
+     "hasta": 1.27,
+     "at": {
+      "x": 1130,
+      "y": 700
+     },
+     "dx": 300,
+     "dy": -360,
+     "icon": "loan",
+     "text": "$51 / month",
+     "color": "#E4513F"
+    },
+    {
+     "c": "callout",
+     "en": 0.8878,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 820,
+      "y": 720
+     },
+     "dx": -250,
+     "dy": -380,
+     "icon": "cash",
+     "text": "$27",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.6005,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.8878,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l04": {
+   "toma": [
+    {
+     "k": "e6a_montones",
+     "p": {
+      "v": "llave"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "You pick gas.",
+    "es": "Elegís la nafta."
+   },
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 1,
+     "mas": -0.1,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.8
+  },
+  "s02_l05": {
+   "toma": [
+    {
+     "k": "e6a_volantes",
+     "p": {
+      "v": "puerta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_volantes",
+     "p": {
+      "v": "perro"
+     },
+     "en": 0.452
+    },
+    {
+     "k": "e6a_volantes",
+     "p": {
+      "v": "llama"
+     },
+     "en": 0.7304
+    }
+   ],
+   "sub": [
+    {
+     "en": "Flyers under 90 doors.",
+     "es": "Volantes bajo 90 puertas.",
+     "desde": 0
+    },
+    {
+     "en": "One dog takes one.",
+     "es": "Un perro se lleva uno.",
+     "desde": 0.4619
+    },
+    {
+     "en": "One woman calls.",
+     "es": "Una mujer llama.",
+     "desde": 0.7404
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5079,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.544,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "puerta_campanita",
+     "en": 0.8169,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "ding",
+     "en": 0.9168,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": [
+    {
+     "k": "e6a_lois",
+     "p": {
+      "v": "linterna"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_lois",
+     "p": {
+      "v": "cheque"
+     },
+     "en": 0.4668
+    },
+    {
+     "k": "e6a_lois",
+     "p": {
+      "v": "gato"
+     },
+     "en": 0.7
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your first client: Lois, 79.",
+     "es": "Tu primera clienta: Lois, 79.",
+     "desde": 0
+    },
+    {
+     "en": "She pays by check.",
+     "es": "Paga con cheque.",
+     "desde": 0.5009
+    },
+    {
+     "en": "Her cat: Senator.",
+     "es": "Su gato: Senator.",
+     "desde": 0.7342
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "LOIS",
+     "sub": {
+      "en": "FIRST CLIENT · 79",
+      "es": "PRIMERA CLIENTA · 79"
+     },
+     "icon": "star",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.6395,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.9258,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l07": {
+   "toma": [
+    {
+     "k": "e6a_lois",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_lois",
+     "p": {
+      "v": "gato"
+     },
+     "en": 0.5076
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I’ve fired five cleaners.”",
+     "es": "“Eché a cinco limpiadoras.”",
+     "desde": 0
+    },
+    {
+     "en": "“Senator voted for all five.”",
+     "es": "“Senator votó por las cinco.”",
+     "desde": 0.5209
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1971,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l08": {
+   "toma": [
+    {
+     "k": "e6a_zocalo",
+     "p": {
+      "v": "zocalo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_zocalo",
+     "p": {
+      "v": "asiente"
+     },
+     "en": 0.434
+    },
+    {
+     "k": "e6a_zocalo",
+     "p": {
+      "v": "feliz"
+     },
+     "en": 0.7363
+    }
+   ],
+   "sub": [
+    {
+     "en": "Baseboards. With a flashlight.",
+     "es": "Los zócalos. Con linterna.",
+     "desde": 0
+    },
+    {
+     "en": "One nod.",
+     "es": "Un gesto de aprobación.",
+     "desde": 0.4431
+    },
+    {
+     "en": "You’ll live on it for a week.",
+     "es": "Vivís de eso una semana.",
+     "desde": 0.7455
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 0.5864,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s02_l09": {
+   "toma": [
+    {
+     "k": "e6a_precio",
+     "p": {
+      "v": "ciento"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_precio",
+     "p": {
+      "v": "sitio"
+     },
+     "en": 0.2827
+    },
+    {
+     "k": "e6a_mapa",
+     "p": {
+      "v": "ciudad"
+     },
+     "en": 0.4923
+    },
+    {
+     "k": "e6a_precio",
+     "p": {
+      "v": "sitio"
+     },
+     "en": 0.6168
+    },
+    {
+     "k": "e6a_precio",
+     "p": {
+      "v": "miedo"
+     },
+     "en": 0.8524
+    }
+   ],
+   "sub": [
+    {
+     "en": "You charge $120 a house.",
+     "es": "Cobrás $120 por casa.",
+     "desde": 0
+    },
+    {
+     "en": "A national site’s Louisville average…",
+     "es": "El promedio en Louisville según un sitio…",
+     "desde": 0.2886
+    },
+    {
+     "en": "…around $168.",
+     "es": "…ronda los $168.",
+     "desde": 0.6704
+    },
+    {
+     "en": "You’re too scared to ask that.",
+     "es": "Te da miedo pedir eso.",
+     "desde": 0.8582
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.0654,
+     "mas": 0.05,
+     "hasta": 1.76,
+     "at": {
+      "x": 1020,
+      "y": 420
+     },
+     "dx": 260,
+     "dy": -180,
+     "icon": "cash",
+     "text": "$120 / house",
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.6866,
+     "mas": 0.05,
+     "hasta": 1.32,
+     "at": {
+      "x": 1140,
+      "y": 600
+     },
+     "dx": 280,
+     "dy": -250,
+     "icon": "house",
+     "text": "avg. $168",
+     "color": "#5AA9E6"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.0654,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.7278,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.9066,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l10": {
+   "toma": [
+    {
+     "k": "e6a_puertas",
+     "p": {
+      "v": "seis"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_puertas",
+     "p": {
+      "v": "sobre"
+     },
+     "en": 0.2475
+    },
+    {
+     "k": "e6a_puertas",
+     "p": {
+      "v": "gastos"
+     },
+     "en": 0.5065
+    },
+    {
+     "k": "e6a_puertas",
+     "p": {
+      "v": "neto"
+     },
+     "en": 0.8399
+    }
+   ],
+   "sub": [
+    {
+     "en": "January: 6 houses…",
+     "es": "Enero: 6 casas…",
+     "desde": 0
+    },
+    {
+     "en": "…$720.",
+     "es": "…$720.",
+     "desde": 0.2646
+    },
+    {
+     "en": "After supplies, gas, phone…",
+     "es": "Menos productos, nafta, celular…",
+     "desde": 0.5122
+    },
+    {
+     "en": "…$549 is yours.",
+     "es": "…te quedan $549.",
+     "desde": 0.8685
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2703,
+     "mas": 0.05,
+     "hasta": 1.97,
+     "at": {
+      "x": 960,
+      "y": 600
+     },
+     "dx": 360,
+     "dy": -300,
+     "icon": "cash",
+     "text": "$720",
+     "color": "#F5B83D"
+    },
+    {
+     "c": "callout",
+     "en": 0.8742,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 650
+     },
+     "dx": 360,
+     "dy": -330,
+     "icon": "piggy",
+     "text": "$549",
+     "color": "#2FAE74"
+    }
+   ],
+   "caja": [
+    {
+     "v": 627,
+     "en": 0.8742,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.2703,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.5179,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.8742,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s02_l11": {
+   "toma": [
+    {
+     "k": "e6a_sofa",
+     "p": {
+      "v": "pies"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_sofa",
+     "p": {
+      "v": "dormida"
+     },
+     "en": 0.5051
+    }
+   ],
+   "sub": [
+    {
+     "en": "That isn’t rent.",
+     "es": "Eso no es un alquiler.",
+     "desde": 0
+    },
+    {
+     "en": "So you’re on Tasha’s couch.",
+     "es": "Así que estás en el sofá de Tasha.",
+     "desde": 0.5652
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "TASHA",
+     "sub": {
+      "en": "YOUR COUCH LANDLORD",
+      "es": "LA DUEÑA DE TU SOFÁ"
+     },
+     "icon": "house",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.5852,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "pop",
+     "en": 0.7926,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l12": {
+   "toma": [
+    {
+     "k": "e6a_sofa",
+     "p": {
+      "v": "tasha"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_sofa",
+     "p": {
+      "v": "ducha"
+     },
+     "en": 0.6099
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Stay as long as you want.”",
+     "es": "“Quedate lo que quieras.”",
+     "desde": 0
+    },
+    {
+     "en": "“You clean the shower.”",
+     "es": "“Vos limpiás la ducha.”",
+     "desde": 0.6553
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.6704,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": [
+    {
+     "k": "e6a_isla",
+     "p": {
+      "v": "amplia"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_isla",
+     "p": {
+      "v": "brillo"
+     },
+     "en": 0.2688
+    },
+    {
+     "k": "e6a_isla",
+     "p": {
+      "v": "harold"
+     },
+     "en": 0.4322
+    },
+    {
+     "k": "e6a_isla",
+     "p": {
+      "v": "amigos"
+     },
+     "en": 0.6718
+    }
+   ],
+   "sub": [
+    {
+     "en": "February.",
+     "es": "Febrero.",
+     "desde": 0
+    },
+    {
+     "en": "Lois has a white marble island…",
+     "es": "Lois tiene una isla de mármol blanco…",
+     "desde": 0.207
+    },
+    {
+     "en": "…that her late husband installed…",
+     "es": "…que instaló su difunto marido…",
+     "desde": 0.4391
+    },
+    {
+     "en": "…with his own hands (and friends).",
+     "es": "…con sus manos (y varios amigos).",
+     "desde": 0.6787
+    }
+   ],
+   "caja": [
+    {
+     "v": 1570,
+     "en": 0.0,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "ding",
+     "en": 0.2962,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5508,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 1.0,
+     "gan": -18,
+     "rampa": 0.2
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "e6a_spray",
+     "p": {
+      "v": "rocia"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_spray",
+     "p": {
+      "v": "canta"
+     },
+     "en": 0.3052
+    },
+    {
+     "k": "e6a_spray",
+     "p": {
+      "v": "pileta"
+     },
+     "en": 0.8313
+    }
+   ],
+   "sub": [
+    {
+     "en": "You spray your vinegar mix.",
+     "es": "Rociás tu mezcla de vinagre.",
+     "desde": 0
+    },
+    {
+     "en": "You leave it a minute…",
+     "es": "La dejás un minuto…",
+     "desde": 0.725
+    },
+    {
+     "en": "…while you do the sink.",
+     "es": "…mientras hacés la pileta.",
+     "desde": 0.8607
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.15,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.7,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 1.25,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": [
+    {
+     "k": "e6a_manchas",
+     "p": {
+      "v": "limpia"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_manchas",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.5185
+    }
+   ],
+   "sub": {
+    "en": "When you wipe it off, the shine comes off with it.",
+    "es": "Al secarlo, el brillo se va con el trapo."
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.5728,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": [
+    {
+     "k": "e6a_quimica",
+     "p": {
+      "v": "acido"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_quimica",
+     "p": {
+      "v": "burbujas"
+     },
+     "en": 0.1694
+    },
+    {
+     "k": "e6a_quimica",
+     "p": {
+      "v": "cenital"
+     },
+     "en": 0.2752
+    },
+    {
+     "k": "e6a_quimica",
+     "p": {
+      "v": "trapo"
+     },
+     "en": 0.4209
+    },
+    {
+     "k": "e6a_quimica",
+     "p": {
+      "v": "pulidora"
+     },
+     "en": 0.8224
+    }
+   ],
+   "sub": [
+    {
+     "en": "Vinegar is an acid.",
+     "es": "El vinagre es un ácido.",
+     "desde": 0
+    },
+    {
+     "en": "Marble reacts to acid.",
+     "es": "El mármol reacciona al ácido.",
+     "desde": 0.1749
+    },
+    {
+     "en": "The marks: etching.",
+     "es": "Las marcas: corrosión.",
+     "desde": 0.2476
+    },
+    {
+     "en": "A rag won’t bring the shine back.",
+     "es": "Un trapo no devuelve el brillo.",
+     "desde": 0.4264
+    },
+    {
+     "en": "It takes polishing tools.",
+     "es": "Hace falta pulirlo.",
+     "desde": 0.8279
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.3226,
+     "mas": 0.05,
+     "hasta": 2.3,
+     "at": {
+      "x": 1150,
+      "y": 600
+     },
+     "dx": -330,
+     "dy": -300,
+     "icon": "alert",
+     "text": "acid + marble = etching",
+     "color": "#E4513F"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.2036,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.3226,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "whoosh",
+     "en": 0.9324,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l04": {
+   "toma": [
+    {
+     "k": "e6a_frota",
+     "p": {
+      "v": "rapido"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_frota",
+     "p": {
+      "v": "senator"
+     },
+     "en": 0.409
+    }
+   ],
+   "sub": [
+    {
+     "en": "You rub anyway.",
+     "es": "Frotás igual.",
+     "desde": 0
+    },
+    {
+     "en": "Senator watches you make it worse.",
+     "es": "Senator te mira empeorarlo.",
+     "desde": 0.4647
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12,
+     "hasta": 1.0
+    },
+    {
+     "s": "pop",
+     "en": 0.4832,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": [
+    {
+     "k": "e6a_harold",
+     "p": {
+      "v": "linterna"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_harold",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0.3555
+    },
+    {
+     "k": "e6a_harold",
+     "p": {
+      "v": "cerca"
+     },
+     "en": 0.8651
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Harold put that in.”",
+     "es": "“Eso lo puso Harold.”",
+     "desde": 0
+    },
+    {
+     "en": "“He’s passed, so he can’t be upset.”",
+     "es": "“Falleció, así que él no se puede enojar.”",
+     "desde": 0.3645
+    },
+    {
+     "en": "“I can.”",
+     "es": "“Yo sí.”",
+     "desde": 0.8921
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9011,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": [
+    {
+     "k": "e6a_piedra",
+     "p": {
+      "v": "llega"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_piedra",
+     "p": {
+      "v": "anota"
+     },
+     "en": 0.1536
+    },
+    {
+     "k": "e6a_piedra",
+     "p": {
+      "v": "papel"
+     },
+     "en": 0.632
+    }
+   ],
+   "sub": [
+    {
+     "en": "A stone man comes to polish it.",
+     "es": "Viene un marmolero a pulirlo.",
+     "desde": 0
+    },
+    {
+     "en": "In this story…",
+     "es": "En esta historia…",
+     "desde": 0.5094
+    },
+    {
+     "en": "…$650.",
+     "es": "…$650.",
+     "desde": 0.7146
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6a_marmol",
+     "en": 0.725,
+     "hasta": 2.3,
+     "icon": "supplies",
+     "no": "0601",
+     "max": 1,
+     "width": 520,
+     "title": {
+      "en": "Hidden cost #1",
+      "es": "Costo oculto #1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 150,
+       "s": 0.62
+      }
+     ],
+     "mas": -0.35
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_marmol",
+     "icon": "repair",
+     "label": {
+      "en": "Marble repolish",
+      "es": "Pulido"
+     },
+     "amount": -650,
+     "en": 0.725,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 920,
+     "en": 0.725,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0194,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.725,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "drain",
+     "en": 0.857,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 1.3
+  },
+  "s03_l07": {
+   "toma": [
+    {
+     "k": "e6a_piedra",
+     "p": {
+      "v": "compara"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "More than all January left you.",
+    "es": "Más que todo lo que te dejó enero."
+   },
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0,
+     "mas": 0.0,
+     "hasta": 2.71,
+     "x": 1330,
+     "y": 450,
+     "w": 640,
+     "h": 600,
+     "items": [
+      {
+       "v": 650,
+       "icon": "repair",
+       "color": "#E4513F",
+       "label": {
+        "en": "MARBLE",
+        "es": "MÁRMOL"
+       }
+      },
+      {
+       "v": 549,
+       "icon": "calendar",
+       "color": "#F5B83D",
+       "label": {
+        "en": "JANUARY",
+        "es": "ENERO"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.7,
+     "gan": -8
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s03_l08": {
+   "toma": [
+    {
+     "k": "e6a_cheque",
+     "p": {
+      "v": "cheque"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_cheque",
+     "p": {
+      "v": "nadie"
+     },
+     "en": 0.5935
+    }
+   ],
+   "sub": [
+    {
+     "en": "And there’s nobody to call.",
+     "es": "Y no hay a quién llamar.",
+     "desde": 0
+    },
+    {
+     "en": "You chose gas.",
+     "es": "Elegiste la nafta.",
+     "desde": 0.6565
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0,
+     "mas": 0.3,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": [
+    {
+     "k": "e6a_seguro",
+     "p": {
+      "v": "auto"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_seguro",
+     "p": {
+      "v": "celu"
+     },
+     "en": 0.2251
+    },
+    {
+     "k": "e6a_seguro",
+     "p": {
+      "v": "mancha"
+     },
+     "en": 0.4314
+    },
+    {
+     "k": "e6a_seguro",
+     "p": {
+      "v": "poliza"
+     },
+     "en": 0.5848
+    }
+   ],
+   "sub": [
+    {
+     "en": "March: you buy the insurance.",
+     "es": "Marzo: sacás el seguro.",
+     "desde": 0
+    },
+    {
+     "en": "$51 a month",
+     "es": "$51 por mes",
+     "desde": 0.2438
+    },
+    {
+     "en": "It won’t pay for this one.",
+     "es": "Este no te lo paga.",
+     "desde": 0.4376
+    },
+    {
+     "en": "Read what yours covers: fine print.",
+     "es": "Leé qué cubre el tuyo: la letra chica.",
+     "desde": 0.591
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e6a_seg",
+     "en": 0.25,
+     "hasta": 2.59,
+     "icon": "loan",
+     "no": "0601",
+     "max": 1,
+     "width": 520,
+     "title": {
+      "en": "Insurance",
+      "es": "Seguro"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 150,
+       "s": 0.62
+      }
+     ],
+     "mas": -0.1
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e6a_seg",
+     "icon": "loan",
+     "label": {
+      "en": "Liability / month",
+      "es": "Por mes"
+     },
+     "amount": -51,
+     "en": 0.25,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 869,
+     "en": 0.25,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.25,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.4438,
+     "mas": 0.4,
+     "gan": -9
+    },
+    {
+     "s": "pop",
+     "en": 0.6247,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l10": {
+   "toma": [
+    {
+     "k": "e6a_trapo",
+     "p": {
+      "v": "entrega"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Lois doesn’t fire you.",
+    "es": "Lois no te echa."
+   },
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l11": {
+   "toma": [
+    {
+     "k": "e6a_trapo",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_trapo",
+     "p": {
+      "v": "medalla"
+     },
+     "en": 0.3924
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Water and a soft cloth.”",
+     "es": "“Agua y un paño suave.”",
+     "desde": 0
+    },
+    {
+     "en": "“Next time, ask what a thing is first.”",
+     "es": "“La próxima, preguntá qué es antes de mojarlo.”",
+     "desde": 0.4026
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.4128,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l12": {
+   "toma": [
+    {
+     "k": "e6a_etiqueta",
+     "p": {
+      "v": "pega"
+     },
+     "en": 0
+    },
+    {
+     "k": "e6a_etiqueta",
+     "p": {
+      "v": "queda"
+     },
+     "en": 0.6683
+    }
+   ],
+   "sub": [
+    {
+     "en": "A red label: NO STONE.",
+     "es": "Etiqueta roja: NADA DE PIEDRA.",
+     "desde": 0
+    },
+    {
+     "en": "It’s still there.",
+     "es": "Todavía está.",
+     "desde": 0.7471
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.169,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 1,
+     "mas": 0.05,
+     "gan": -12
+    }
+   ]
+  }
+ }
+}
