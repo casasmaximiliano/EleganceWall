@@ -2822,6 +2822,9 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None,
             rows.append(dict(sec=si_, text=x, st=st, en=en, words=ws))
             li += 1
         t += dur
+    for r in rows:  # la primera palabra de un verso a veces viene alineada con la música de antes: se pinta cuando se canta
+        if r.get("words") and r["words"][0][1] - r["words"][0][0] > 1.2:
+            r["words"] = [(r["words"][0][1] - 0.6, r["words"][0][1]), *r["words"][1:]]
     segs, events, seen = [], [], {}
     sec_start = 0.0
     for si_, sec in enumerate(secs):

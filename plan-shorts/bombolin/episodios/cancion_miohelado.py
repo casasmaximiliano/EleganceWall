@@ -28,7 +28,23 @@ def P(tema, vista, pos, *mas, sigue=None, zoom=None):
     st = [dict(mode="quietos"), dict(mode="mundo", tema=tema), c, *luz, *[dict(mode="pos", who=w, at=a) for w, a in pos.items()]]
     for x in mas:
         st += x if isinstance(x, list) else [x]
-    return (tema, cast, st)
+    return (tema, cast, cerca(st) if vista == "general" and not sigue else st)
+
+
+def cerca(st, dy=-1.25, kx=0.88):
+    """Los personajes más cerca de la cámara (se ven más grandes): baja y, junta un poco las x. Rosaura no se mueve."""
+    def q(v):
+        return (round(v[0] * kx, 2), round(v[1] + dy, 2), *v[2:]) if isinstance(v, tuple) and not isinstance(v[0], str) and v[1] < 2.3 else v
+    out = []
+    for it in st:
+        it = dict(it)
+        for k in ("at", "to", "en"):
+            if k in it and it.get("mode") in ("pos", "ground", "walk", "vivo") and not str(it.get("who")).startswith("G:Rosaura"):
+                it[k] = q(it[k])
+        if it.get("mode") == "vuela":
+            it["pts"] = [dict(z, obj=q(z["obj"])) if isinstance(z, dict) and "obj" in z else z for z in it["pts"]]
+        out.append(it)
+    return out
 
 
 def corre(w, a, **k):
@@ -54,7 +70,7 @@ ESCENAS_MIOHELADO = {
         # «¡No te doy ningún bocado!» Toto se acerca con la boca abierta y Rorro lo esquiva
         P(Y, "general", {RR: (0.8, -0.4), "TOTO": (-1.4, -0.2), "PIPO": (-3.2, 0.4)}, H(5), corre("TOTO", (0.4, -0.2)), corre(RR, (2.6, -0.5)), CARA("TOTO", "sorpresa", 0), SFX("boing", 0, at="mitad")),
         # «¡Mis bracitos son cortitos!» se estira y no llega
-        P(Y, "general", {RR: (0.2, -0.4)}, H(5), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.35),
+        P(Y, "general", {RR: (0.2, -0.4)}, H(5), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
         # «¡No me llegan ni un poquito!» saltitos, y los amigos miran
         P(Y, "general", {RR: (0.6, -0.4), "TOTO": (-1.8, 0.0), "PIPO": (2.8, 0.2), "ZUMBI": (-3.6, 0.6)}, H(5), A(RR, "saltitos", 0), caras("sorpresa", "TOTO", "PIPO"), SFX("boing", 0), SFX("boing", 0, at="mitad")),
     ],
@@ -65,15 +81,15 @@ ESCENAS_MIOHELADO = {
         P(Y, "general", {RR: (0.0, -0.2), "TOTO": (2.0, -0.2), "PIPO": (-2.2, 0.2)}, H(4), caras("miedo", RR), caras("sorpresa", "TOTO", "PIPO"), A("PIPO", "saltar_alto", 0),
           _vuela("bola36_rosa", 0, [dict(who=RR, dx=-0.05, dy=-0.10), dict(who=RR, dx=0.06, dy=-0.30), dict(who="TOTO", dy=-0.22), dict(who="TOTO", dy=-0.04)], 1, 0.085, gira=200), SFX("pegote", 0, at="fin")),
         # «Un sombrero de color» Toto con el gorro
-        P(Y, "castillo", {"TOTO": (2.8, 0.4)}, GO("TOTO", "rosa"), A("TOTO", "mirar_camara", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 0), SFX("plop", 0), sigue="TOTO", zoom=1.5),
+        P(Y, "castillo", {"TOTO": (4.6, 0.7)}, GO("TOTO", "rosa"), A("TOTO", "mirar_camara", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "temblar", 0), SFX("plop", 0), sigue="TOTO", zoom=1.15),
         # «tiene Toto, ¡huele a flor!»
-        P(Y, "castillo", {"TOTO": (2.8, 0.4), "PIPO": (1.0, 0.8), "ZUMBI": (4.4, 0.8)}, GO("TOTO", "rosa"), A("TOTO", "girar", 0), caras("risa", "PIPO", "TOTO"), A("PIPO", "saltitos", 0), A("ZUMBI", "saltitos", 0)),
+        P(Y, "castillo", {"TOTO": (4.6, 0.9), "PIPO": (3.2, 1.3), "ZUMBI": (6.2, 1.2)}, GO("TOTO", "rosa"), A("TOTO", "girar", 0), caras("risa", "PIPO", "TOTO"), A("PIPO", "saltitos", 0), A("ZUMBI", "saltitos", 0)),
     ],
     "Chorus 2": [
         P(Y, "general", {RR: (3.2, 0.2), "TOTO": (5.0, 0.4), "ZUMBI": (6.4, 1.0)}, H(4), GO("TOTO", "rosa"), corre(RR, (-1.6, 0.0)), corre("TOTO", (0.8, 0.2)), corre("ZUMBI", (2.4, 0.8), alto=0.8, libre=True), CARA(RR, "risa", 0), SFX("whoosh", 0)),
         P(Y, "helados", {RR: (-5.4, 2.4), "ABU": (-7.8, 4.4)}, H(4), corre(RR, (-7.4, 2.8)), A("ABU", "girar", 0), CARA("ABU", "sorpresa", 0)),
-        P(Y, "castillo", {RR: (2.6, 0.2)}, H(4), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.35),
-        P(Y, "castillo", {RR: (2.4, 0.2), "PIPO": (4.4, 0.4)}, H(4), A(RR, "saltitos", 0), A("PIPO", "alcanzar", 0), SFX("boing", 0), SFX("boing", 0, at="mitad")),
+        P(Y, "castillo", {RR: (4.6, 0.6)}, H(4), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
+        P(Y, "castillo", {RR: (4.0, 0.6), "PIPO": (5.8, 0.9)}, H(4), A(RR, "saltitos", 0), A("PIPO", "alcanzar", 0), SFX("boing", 0), SFX("boing", 0, at="mitad")),
     ],
     "Verse 2": [
         # «¡Cuatro sabores! Corro ya…» llegan corriendo a la plaza
@@ -89,7 +105,7 @@ ESCENAS_MIOHELADO = {
     "Chorus 3": [
         P(PL, "columpio", {RR: (-1.4, 2.6), "TOTO": (-2.8, 2.4)}, H(3), GO("TOTO", "rosa"), corre(RR, (3.0, 2.2)), corre("TOTO", (1.0, 2.0)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
         P(PL, "general", {RR: (2.4, 0.0), "PIPO": (-0.2, 0.0)}, H(3), corre("PIPO", (1.0, -0.1)), corre(RR, (-1.6, -0.6)), CARA("PIPO", "sorpresa", 0), SFX("boing", 0, at="mitad")),
-        P(PL, "tobogan", {RR: (-1.4, 1.6)}, H(3), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.35),
+        P(PL, "tobogan", {RR: (-1.4, 1.6)}, H(3), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
         P(PL, "tobogan", {RR: (-1.8, 1.8), "TOTO": (-0.2, 1.2)}, H(3), GO("TOTO", "rosa"), A(RR, "saltitos", 0), A(RR, "senalar", 0, hacia="cielo"), CARA("TOTO", "sorpresa", 0), SFX("boing", 0)),
     ],
     "Verse 3": [
@@ -129,7 +145,7 @@ ESCENAS_MIOHELADO = {
         # «¿Quién lo agarra? ¡Lo agarro yo!» Bombolín sostiene
         P(VT, "general", {"PIPO": (-0.8, -0.5), RR: (0.9, -0.4), "TOTO": (-3.0, 0.0)}, H(1, who="PIPO", at=(0.62, 0.72), w=0.42, adelante=False, tambalea=1.5), GO("TOTO", "rosa"), dict(mode="giro", who="PIPO", hacia=RR, frm=0, hasta=0), A(RR, "saltitos", 0), CARA("PIPO", "risa", 0)),
         # «¿Quién lo prueba? ¡Lo pruebo yo!» Rorro lame
-        P(VT, "general", {"PIPO": (-0.8, -0.5), RR: (0.7, -0.4)}, H(1, who="PIPO", at=(0.62, 0.72), w=0.42, adelante=False, tambalea=1.5), dict(mode="giro", who="PIPO", hacia=RR, frm=0, hasta=0), dict(mode="giro", who=RR, hacia="PIPO", frm=0, hasta=0), CARA(RR, "risa", 0), A(RR, "saltitos", 0), SFX("nam", 0), SFX("nam", 0, at="fin"), sigue=RR, zoom=1.35),
+        P(VT, "general", {"PIPO": (-0.8, -0.5), RR: (0.7, -0.4)}, H(1, who="PIPO", at=(0.62, 0.72), w=0.42, adelante=False, tambalea=1.5), dict(mode="giro", who="PIPO", hacia=RR, frm=0, hasta=0), dict(mode="giro", who=RR, hacia="PIPO", frm=0, hasta=0), CARA(RR, "risa", 0), A(RR, "saltitos", 0), SFX("nam", 0), SFX("nam", 0, at="fin"), sigue=RR, zoom=1.9),
         # «¿Uno tú y uno yo? ¡Que sí!» le toca a Toto
         P(VT, "general", {RR: (0.8, -0.4), "TOTO": (-1.0, -0.4), "ZUMBI": (2.8, 0.2)}, H(1), *_h, dict(mode="giro", who=RR, hacia="TOTO", frm=0, hasta=0), CARA("TOTO", "risa", 0), A("TOTO", "saltitos", 0), SFX("nam", 0)),
         # «¿Los dos juntos? ¡Juntos, así!»
@@ -151,7 +167,7 @@ ESCENAS_MIOHELADO = {
 ESCENAS_MIOHELADO_VALLE = dict(ESCENAS_MIOHELADO, Chorus=[
     P(PL, "general", {RR: (-1.0, -0.2), "TOTO": (-3.0, 0.0), "PIPO": (-4.6, 0.4)}, H(2), GO("TOTO", "rosa"), corre(RR, (4.6, 0.0)), corre("TOTO", (2.2, 0.2)), corre("PIPO", (0.4, 0.4)), CARA(RR, "risa", 0), SFX("whoosh", 0)),
     P(VA, "izq", {RR: (-4.6, 1.0), "TOTO": (-6.4, 1.4), "ZUMBI": (-7.2, 2.4)}, H(2), *_h, corre(RR, (-0.6, -0.6)), corre("TOTO", (-2.8, 0.0)), corre("ZUMBI", (-4.0, 1.2), alto=0.8, libre=True), SFX("whoosh", 0)),
-    P(VA, "general", {RR: (0.0, -0.4)}, H(2), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.35),
+    P(VA, "general", {RR: (0.0, -0.4)}, H(2), A(RR, "mirar_camara", 0), A(RR, "estirarse", 0), CARA(RR, "sorpresa", 0), sigue=RR, zoom=1.9),
     P(VA, "general", {RR: (0.6, -0.4), "TOTO": (-1.6, 0.0), "PIPO": (2.8, 0.2), "ABU": (-6.0, 1.0)}, H(2), GO("TOTO", "rosa"), A(RR, "saltitos", 0), WALK("ABU", (-4.4, 0.6), 0), caras("sorpresa", "TOTO", "PIPO"), SFX("boing", 0), SFX("boing", 0, at="mitad")),
 ])
 
@@ -159,6 +175,6 @@ ESCENAS_MIOHELADO_VALLE = dict(ESCENAS_MIOHELADO, Chorus=[
 ESCENAS_MIOHELADO_FIN = dict(ESCENAS_MIOHELADO, **{"Final Chorus": [
     P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (3.6, 0.3), "ABU": (-4.0, 0.2)}, *_hats, *[A(w, "paso", 0, bpm=132) for w in ("TOTO", "PIPO")], A(RR, "saltitos", 0), A("ABU", "meneo", 0, bpm=132), *caras("risa", RR, "TOTO", "PIPO")),
     P(VT, "der", {RR: (2.4, 1.0), "TOTO": (0.8, 1.2), "PIPO": (4.0, 1.2)}, *_hats, A(RR, "girar", 0), A("TOTO", "girar", 0), A("PIPO", "girar", 0), *caras("risa", RR, "TOTO", "PIPO"), SFX("nam", 0)),
-    P(VT, "general", {RR: (0.0, -0.6)}, GO(RR, "choco"), A(RR, "mirar_camara", 0), A(RR, "saltitos", 0), CARA(RR, "risa", 0), sigue=RR, zoom=1.35),
+    P(VT, "general", {RR: (0.0, -0.6)}, GO(RR, "choco"), A(RR, "mirar_camara", 0), A(RR, "saltitos", 0), CARA(RR, "risa", 0), sigue=RR, zoom=1.9),
     P(VT, "general", {RR: (0.0, -0.5), "TOTO": (-1.8, -0.3), "PIPO": (1.8, -0.3), "ZUMBI": (3.6, 0.3), "ABU": (-4.0, 0.2), "G:Rosaura": (4.8, 3.2)}, *_hats, *saltan(RR, "TOTO", "PIPO", "ZUMBI"), POSE("G:Rosaura", "Rosaura mimo", 0), *caras("risa", RR, "TOTO", "PIPO"), dict(sp="confetti", em="•", mode="rain", confeti=True, n=50, frm=0), SFX("tada", 0)),
 ]})

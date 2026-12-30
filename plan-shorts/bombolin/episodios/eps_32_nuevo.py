@@ -11,6 +11,7 @@ Canción: canciones/miohelado (twist infantil, 132 bpm); escenas cantadas en can
 """
 from eps_26_nuevo import A, CAM, CARA, G, GIRO, L, MU, ON, POSE, SFX, WALK, _cast, _vuela  # noqa: F401
 from juegos import JUEGO, tob_pt  # noqa: F401
+from vivos import OBJ
 
 RR, RS = "G:Rorro", "G:Rosaura"
 C = "miohelado"
@@ -133,7 +134,7 @@ S32 = [
         L("TOTO", "¡Slurp! ¡Menta! ¡Ahora prueba mi gorro!"),
         L("PIPO", "¡Uno tú, uno yo! ¡Qué divertido!"),
         L(RR, "¡Bah! ¡Me voy con mi mamá!")]),
-    ("SONGCLIP", C, 3.35, 11.5, "ESCENAS_MIOHELADO_VALLE"),
+    ("SONGCLIP", C, 3.35, 11.1, "ESCENAS_MIOHELADO_VALLE"),
     # 14 · qué calor
     ("meadow", ["🌋"], f"TOTO PIPO ZUMBI LULA:happy {RR}", [
         L("TOTO", "¡Uf! ¡Qué calor hace aquí!"),
@@ -284,9 +285,9 @@ PUE = (-7.5, 3.9)                               # delante del puesto de helados
 
 STAGE32 = {
     1: [*_Y, *AB("castillo", 0, 3), *CER("castillo", "TOTO", 1, 2, z=1.5), *AB("general", 4), GORRO("TOTO", "rosa"), HEL(4),
-        *_cast(("TOTO", (2.6, 0.6)), ("ZUMBI", (4.4, 0.9)), ("PIPO", (1.0, 1.1)), (RR, (-1.6, 0.4))),
+        *_cast(("TOTO", (4.4, 0.9)), ("ZUMBI", (6.0, 1.3)), ("PIPO", (3.0, 1.4)), (RR, (1.6, -0.6))),
         A("TOTO", "temblar", 0), CARA("TOTO", "sorpresa", 0), A("ZUMBI", "girar", 1), A("TOTO", "saltar_alto", 2), SFX("boing", 2), CARA("PIPO", "risa", 3), A("PIPO", "saltitos", 3),
-        A(RR, "saltar_alto", 4), CARA(RR, "sorpresa", 4), CORRE(RR, (-3.6, 0.6), 4, delay=0.8)],
+        A(RR, "saltar_alto", 4), CARA(RR, "sorpresa", 4), CORRE(RR, (-3.0, -0.6), 4, delay=0.8)],
     2: [*_Y, *AB("helados", 0, 1, 2, 3, 4, 5), GORRO("TOTO", "rosa"), HEL(4),
         *_cast(("ABU", (-8.0, 4.6)), ("PIPO", (-7.2, 3.0)), ("TOTO", (-6.2, 3.4)), ("LULA", (-5.6, 5.2)), (RR, (-5.0, 2.8))),
         A("PIPO", "brazos_arriba", 0), A("ABU", "brazos_arriba", 1), CARA("TOTO", "miedo", 2), A("TOTO", "saltar_alto", 2), A("ABU", "senalar", 3, hacia=RR),
@@ -381,3 +382,69 @@ STAGE32 = {
          *_cast((RR, (0.8, -0.4)), ("TOTO", (-0.9, -0.3)), ("PIPO", (-2.7, -0.2)), ("ABU", (2.9, 0.0)), ("LULA", (-4.6, 1.0)), ("ZUMBI", (4.6, 0.6))), A("LULA", "senalar", 0, hacia="cielo"), CARA(RR, "risa", 1), A(RR, "saltar_alto", 1), A("PIPO", "mirar_camara", 2), *TODOS("saltar_alto", 3, "PIPO", "TOTO", "ZUMBI", RR),
          *CHARCOS(0), A("ABU", "girar", 4), CARA("TOTO", "risa", 5), A("TOTO", "agacharse", 5), CHUP(5), CHUP(5, at="fin"), A("PIPO", "mirar_camara", 6), A("PIPO", "brazos_arriba", 6), CARA("PIPO", "risa", 6)],
 }
+
+
+def _inserta(despues, escena, st):
+    """Agrega una escena después de la número «despues» (numeración original) y corre las demás."""
+    k = despues + 1
+    S32.insert(k, escena)
+    for i in sorted([j for j in STAGE32 if j >= k], reverse=True):
+        STAGE32[i + 1] = STAGE32.pop(i)
+    STAGE32[k] = st
+
+
+# De la última a la primera, así los números de arriba siguen valiendo.
+# después de 23 · a mamá le pica la nariz (los amigos la ayudan: Rorro lo ve con sus propios ojos)
+_inserta(23, ("meadow", ["👃"], f"{RS} ZUMBI TOTO PIPO {RR}", [
+    L(RS, "¡Ay! ¡Me pica la nariz!"),
+    L(RS, "¡Y no llego a rascarme!"),
+    L("ZUMBI", "¡Yo te rasco! ¡Zzzí! ¡Rasca, rasca!"),
+    L(RS, "¡Ahí! ¡Ahí! ¡Ji, ji, ji!"),
+    L(RS, "A… a… ¡ACHÍÍÍS!"),
+    L("TOTO", "¡Uy, uy, uy! ¡Volamos!"),
+    L(RS, "¿Ves, Rorro? ¡Así ayudan los amigos!")]),
+    [*_V, *AB("general", *range(7)), HEL(1), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"), *_cast((RS, (3.6, 2.4)), (RR, (0.8, -0.6)), ("TOTO", (-2.4, 0.2)), ("PIPO", (-0.9, -0.2)), ("ZUMBI", (-3.8, 0.8))),
+     A(RS, "saltitos", 0), A(RS, "estirarse", 1), CARA("PIPO", "sorpresa", 1), VUELA("ZUMBI", (1.5, 2.2), 2, 2.0), A("ZUMBI", "saltitos", 3), POSE(RS, "Rosaura mimo", 3), POSE(RS, "Rosaura rugido", 4), SFX("trueno", 4, at="mitad"), dict(mode="rafaga", who=RS, frm=4, lado=-1),
+     VUELA("ZUMBI", (-2.6, 1.2), 4, 1.4), CORRE("TOTO", (-4.2, 0.6), 5), A("TOTO", "caer", 5, delay=0.8), CORRE("PIPO", (-2.6, 0.2), 5), CARA("TOTO", "sorpresa", 5), CARA("PIPO", "risa", 5, 6), GIRO(RR, 6, 6, hacia=RS), CARA(RR, "sorpresa", 6)])
+# después de 19 · la roca
+_inserta(19, ("meadow", ["🪨"], f"{RR} ZUMBI TOTO PIPO", [
+    L(RR, "¡Lo apoyo en esta roca!"),
+    L(RR, "¡Y ahora, un súper salto!"),
+    L("ZUMBI", "¡Zzzuy! ¡Pasó de largo!"),
+    L(RR, "¡Otra vez! ¡Con más ganas!"),
+    L("TOTO", "¡Uy! ¡Cayó sentado!"),
+    L(RR, "¡Auch! ¡Mi pompis!")]),
+    [*_V, *AB("general", *range(6)), HEL(1, 0, 0), G("rock36", (0.4, 0.2), 0.75, 0, 5, mostrar=True), OBJ("h1", "helado36_1", en=(0.4, 0.15, 0.5), alto=0.75, frm=1), GORRO("TOTO", "rosa"), GORRO("ZUMBI", "verde"),
+     *_cast((RR, (-1.2, 0.0)), ("TOTO", (-4.0, 0.4)), ("ZUMBI", (4.2, 0.8)), ("PIPO", (-2.9, -0.4))), A(RR, "agacharse", 0), WALK(RR, (-2.0, -0.8), 1), A(RR, "saltar_alto", 1, delay=1.2), VUELA(RR, (2.6, -0.8), 2, 1.3), SFX("whoosh", 2), CARA("ZUMBI", "sorpresa", 2), A("PIPO", "saltar_alto", 2),
+     WALK(RR, (2.6, -0.8), 3, alto=0), A(RR, "saltitos", 3), CORRE(RR, (1.4, -0.9), 4), A(RR, "caer", 4, delay=0.7), SFX("plop", 4, at="fin"), CARA("TOTO", "miedo", 4), CARA(RR, "triste", 5), A(RR, "balancearse", 5)])
+# después de 19 (queda antes de la roca) · el helado duerme en el nido
+_inserta(19, ("meadow", ["😴"], f"{RR} TOTO PIPO LULA:happy", [
+    L(RR, "¡Shhh! Mi heladito tiene sueño."),
+    L("TOTO", "¿Tu helado duerme en un nido?"),
+    L(RR, "Duérmete, heladito, duérmete ya…"),
+    L("LULA", "¡Miren! ¡Se hizo pipí!"),
+    L("ALL", "¡Ja, ja, ja!"),
+    L("PIPO", "¡No es pipí! ¡Se está derritiendo!"),
+    L(RR, "¡Ay, no! ¡Arriba, heladito! ¡Arriba!")]),
+    [*_V, *AB("nido", *range(7)), HEL(1, 0, 0), ON("helado36_1", RR, 1, 6, at=(0.52, 0.72), w=0.52, anchor="bottom", mano=False, detras=False, fijo=True, adelante=True, tambalea=9.0), GORRO("TOTO", "rosa"),
+     *_cast((RR, (6.6, 1.0)), ("TOTO", (4.8, 1.4)), ("PIPO", (6.0, 3.2)), ("LULA", (8.2, 0.4))), A(RR, "mirar_camara", 0), WALK("TOTO", (5.2, 1.2), 1), A(RR, "balancearse", 2), CARA(RR, "risa", 2), A("LULA", "senalar", 3, hacia=RR), dict(sp="drop", em="•", mode="drip", who=RR, frm=3), SFX("plop", 3), SFX("plop", 3, at="mitad"),
+     *CARAS("risa", 4, 4, "TOTO", "PIPO"), A("TOTO", "carcajada", 4), A("PIPO", "saltitos", 4), A("PIPO", "senalar", 5, hacia=RR), CARA(RR, "miedo", 6), A(RR, "saltitos", 6)])
+# después de 8 · te cambio mi pelota
+_inserta(8, ("meadow", ["⚽"], f"TOTO {RR} PIPO ZUMBI", [
+    L("TOTO", "¡Te cambio mi pelota por un poquito!"),
+    L(RR, "¡Sí! ¡Dame la pelota!"),
+    L("PIPO", "¡Tiene helado y pelota!"),
+    L(RR, "¡La pelota es mía! ¡El helado también!"),
+    L("ZUMBI", "¡Zzzuy! ¡No le alcanzan los bracitos!"),
+    L(RR, "¡Se me cae! ¡Uy! ¡Se me cae!"),
+    L("TOTO", "¡Ja, ja! ¡La pelota volvió conmigo!")]),
+    [*_P, *AB("general", 0, 2, 4, 5, 6), *CER("general", RR, 1, 3, z=1.5), HEL(3, 0, 2), HEL(3, 3, 6, tambalea=9.0), GORRO("ZUMBI", "verde"), GORRO("TOTO", "rosa"),
+     G("ball", (-0.5, -0.9), 0.55, 0, 0, magia=True, mostrar=True, solido=False), _vuela("ball", 1, [dict(obj=(-0.5, -0.9, 0.3)), dict(obj=(0.4, -0.7, 1.6)), dict(who=RR, dy=-0.05)], 1, 0.09, gira=300), ON("ball", RR, 2, 4, at=(0.0, 0.0), w=0.6, mano=False, detras=False, fijo=True, magia=True, tambalea=5.0, anchor="bottom"),
+     _vuela("ball", 5, [dict(who=RR, dy=-0.05), dict(obj=(0.2, -0.8, 1.4)), dict(obj=(-0.7, -1.0, 0.25))], 1, 0.09, gira=-400), G("ball", (-0.7, -1.0), 0.55, 6, 6, magia=True, solido=False),
+     *_cast(("TOTO", (-1.4, -0.2)), (RR, (1.2, -0.2)), ("PIPO", (-3.6, 0.4)), ("ZUMBI", (3.4, 0.4))), A("TOTO", "patear", 1), A(RR, "saltitos", 1), CARA("PIPO", "sorpresa", 2), CARA(RR, "risa", 3), A(RR, "balancearse", 3), A("ZUMBI", "girar", 4), CARA(RR, "miedo", 5), A(RR, "temblar", 5), SFX("boing", 5),
+     CARA("TOTO", "risa", 6), A("TOTO", "saltitos", 6)])
+
+from cancion_miohelado import cerca  # noqa: E402
+for _k, _st in STAGE32.items():
+    if {x["vista"] for x in _st if x.get("mode") == "cam"} == {"general"}:
+        STAGE32[_k] = cerca(_st)

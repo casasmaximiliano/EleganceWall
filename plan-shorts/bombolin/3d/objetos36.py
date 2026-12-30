@@ -195,6 +195,30 @@ def alreves():
 
 
 OBJS = {f"helado36_{n}": (lambda n=n: helado(n)) for n in range(6)}
+def roca():
+    """Roca redondeada con la parte de arriba plana, para apoyar el helado."""
+    sc = setup()
+    m = mat("roca36", (150, 140, 165), 0.85)
+    vs, fs, nu, nv = [], [], 90, 50
+    for i in range(nv + 1):
+        fi = math.pi * i / nv
+        for j in range(nu):
+            a = 2 * math.pi * j / nu
+            d = Vector((math.sin(fi) * math.cos(a), math.sin(fi) * math.sin(a), math.cos(fi)))
+            g = 1 + 0.16 * noise.noise(d * 1.5 + Vector((3, 1, 2))) + 0.04 * noise.noise(d * 5)
+            vs.append((0.8 * g * d.x, 0.62 * g * d.y, min(0.62, 0.35 + 0.5 * g * d.z)))
+    for i in range(nv):
+        for j in range(nu):
+            p, q = i * nu + j, i * nu + (j + 1) % nu
+            fs.append((p, p + nu, q + nu, q))
+    _malla(vs, fs, m, "roca", 1)
+    for x, y, r in ((-0.62, -0.42, 0.13), (0.7, -0.36, 0.1), (0.5, -0.5, 0.07)):
+        sphere((x, y, r * 0.5), (r * 1.2, r, r * 0.8), m, seg=24)
+    cam(sc, (0, 0, 0.3), 1.9, height=1.2)
+    return sc
+
+
+OBJS["rock36"] = roca
 OBJS["helado36_1i"] = alreves
 OBJS["derretido36_1"] = lambda: helado(1, True)
 for _c in ORDEN:
