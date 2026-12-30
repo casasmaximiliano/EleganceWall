@@ -182,3 +182,10 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 
 ## Render con poca memoria (28/12)
 - `herramientas/render_tramos.py`: 24 tramos cortos, un proceso nuevo por tramo, reintentos y control de la memoria real (tope de la sesión: 14 GB). `BOMBOLIN_VISTAS_MB` (700) limita las vistas guardadas sin cambiar la imagen.
+
+## Día 32: el bebé T-Rex y el helado (30/12)
+- **`3d/objetos36.py`:** `helado36_0`…`helado36_5` (cono con 0 a 5 sabores; `helado36_1i` dado vuelta), `derretido36_1`, bolas sueltas `bola36_*`, gorros de helado `gorro36_*` (rosa, verde, azul, amarilla, choco), charcos `charco36_*`, `rock36` (roca para apoyar cosas).
+- **Canción `miohelado`** («¡Mío, mío, es mi helado!», twist, 132): cuenta la historia por tramos entre las escenas. Escenas en `cancion_miohelado.py`.
+- **Objetos en la mano:** `adelante=True` (delante de la cara de quien lo lleva), `tambalea=GRADOS`, `cola=True` (agarrado con la cola: al girar pasa por detrás). Lluvia de sabores: `mode="rain", sabores=True`.
+- **Rorro** ya tiene cinco caras de frente y de costado: `bash 3d/caras_rorro.sh risa miedo sorpresa triste verguenza`.
+- **Rosaura:** la pose «Rosaura lengua» es la de acostada: no usarla si está de pie (se ve gigante). Para lamer: que se acerque y `POSE(RS, "Rosaura rugido")`.

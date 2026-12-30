@@ -146,3 +146,8 @@
   - Para comprimir un especial de 20 min: `episodios/comprimir_partes.py` (por partes, retoma si se corta). `comprimir.py` hace dos pasadas y no entra en las 2 h de una tarea.
 
 - **Gasto de Claude medido (25 al 29/12):** 1 704 pasos de la conversación principal, todos con Opus; cada paso relee unos 246 000 tokens de conversación. Los agentes son cerca del 5 % de lo leído. Conclusión: lo que más ahorra es empezar conversaciones nuevas y mandar a los agentes las lecturas largas y las hojas de imágenes (Bash y Read son lo que más llena la conversación). Falta para poder cambiar de conversación sin perder tiempo: que `reconstruir.sh` recupere todo lo del scratchpad.
+
+## Aprendido en el día 32 (30/12)
+- **`SONGCLIP`: mirar el instante de antes del primer verso.** Si el tramo empieza antes de que canten, se ve la escena del verso anterior (salió 1 s de plaza en medio del valle). La hoja de control no lo muestra porque saca una imagen por verso: revisar también el comienzo de cada tramo cantado con `taller.py cuadros`.
+- **«temblar» en primer plano:** usar `hz=9, amp=0.6`; a 17 Hz parece un parpadeo del video.
+- `verificar_video.py` busca los parpadeos en cuatro partes a la vez: 4 min para un capítulo de 12.
