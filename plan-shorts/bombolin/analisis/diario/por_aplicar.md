@@ -7,3 +7,4 @@ Las escribe la revisión diaria. Quien arma el próximo capítulo las aplica **s
 - (30/12) **Para la revisión diaria:** desde el 31/12, leer la curva de retención del Tobogán (29/12) y compararla con la del farol y la del T-Rex a los 0:30, 1:00 y 3:00. Anotar de cada estreno a qué hora empezó a recibir impresiones. No proponer cambios en el Tobogán.
 - (30/12) **Segundos 0:20 a 0:45: la misión no se explica, se ve.** Como mucho 2 frases, con los objetos a la vista. Dato: el farol pasó de 103 % a 57 % entre 0:23 y 0:46 (causa supuesta según el guion).
 - (30/12) **Entre 0:20 y 0:45, broma muda en tres tiempos** (dos intentos iguales y el tercero sale al revés). Dato: consejo de animación, sin prueba propia; se mide con más del 50 % a 1:00 (farol ≈47 %).
+- (30/12) **Efectos de sonido:** aplicar el orden de `../efectos_de_sonido_30-12.md` desde los capítulos de Reyes.

@@ -20,3 +20,4 @@
 | `plan-de-mejoras.md` | Qué falta mejorar en movimientos, caras, escenarios, objetos y cámara (26/12). |
 | `archivo-completo-25-12.md` | Copia exacta de la memoria vieja (125 000 caracteres). Solo si falta un dato en las demás. |
 - `analisis/primeros_3_minutos_28-12.md`: qué hacen por dentro los videos que funcionan. `analisis/diario/`: búsqueda de cada día y aprendizajes confirmados. Herramienta: `analisis/mirar_videos.py`.
+- `analisis/efectos_de_sonido_30-12.md`: efectos que tenemos, los que faltan y reglas. `analisis/por_que_crecen_30-12.md`: las dos etapas de un video.

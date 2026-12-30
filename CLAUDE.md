@@ -54,7 +54,7 @@ Bombolín (dino bebé verde menta, gorrito de cascarón con lunares azules), Tot
 ## Datos fijos
 - **Metricool** (plan pago): `blogId` 8387546, zona America/Argentina/Cordoba, `madeForKids` true, categoría FILM_ANIMATION. Los posts quedan programados (`draft: false`). Máximo ~450 MB por archivo.
 - **Videos:** rama huérfana `videos-bombolin` (autorizada). URL normal: `https://raw.githubusercontent.com/casasmaximiliano/EleganceWall/videos-bombolin/ARCHIVO`; con Git LFS (> 100 MB): `https://media.githubusercontent.com/media/casasmaximiliano/EleganceWall/videos-bombolin/ARCHIVO`.
-- **Listas** (las agrega el usuario en YouTube Studio): Todos los episodios, Rutinas, Emociones y miedos, Compartir y amigos, Nieve y Navidad, Canciones de Bombolín, Recopilaciones largas.
+- **Listas** (las agrega el usuario en YouTube Studio; nombres reales, 30/12): Capítulos completos, Recopilaciones largas, Emociones: miedo, enojo y paciencia, Aventuras en la nieve y Navidad, Canciones infantiles, Rutinas: baño, dientes, dormir y ordenar.
 - **ElevenLabs:** la clave es un secreto del entorno que inyecta el proxy (api.elevenlabs.io, `xi-api-key`). Voces generadas una sola vez y guardadas. YouTube Data API (solo lectura): igual, secreto del proxy.
 - El scratchpad se pierde al reiniciar el contenedor: `plan-shorts/bombolin/reconstruir.sh`.
 
