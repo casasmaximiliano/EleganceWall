@@ -1,0 +1,111 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "GAIL",
+  "PRIYA"
+ ],
+ "lineas": [
+  {
+   "sec": 0,
+   "n": 1,
+   "quien": "GAIL",
+   "texto": "Cleaning houses? With what?"
+  },
+  {
+   "sec": 1,
+   "n": 4,
+   "quien": "GAIL",
+   "texto": "I was going to give you something Monday."
+  },
+  {
+   "sec": 1,
+   "n": 7,
+   "quien": "GAIL",
+   "texto": "You'll be back by spring. Keep your receipts."
+  },
+  {
+   "sec": 4,
+   "n": 11,
+   "quien": "GAIL",
+   "texto": "The new girl can't find the Henderson file."
+  },
+  {
+   "sec": 4,
+   "n": 13,
+   "quien": "GAIL",
+   "texto": "Not that drawer."
+  },
+  {
+   "sec": 4,
+   "n": 14,
+   "quien": "GAIL",
+   "texto": "Are you eating?"
+  },
+  {
+   "sec": 6,
+   "n": 1,
+   "quien": "PRIYA",
+   "texto": "These are your invoices. Where's the sales tax?"
+  },
+  {
+   "sec": 6,
+   "n": 3,
+   "quien": "PRIYA",
+   "texto": "On cleaning."
+  },
+  {
+   "sec": 6,
+   "n": 9,
+   "quien": "PRIYA",
+   "texto": "The good news is you made enough to have the bad news."
+  },
+  {
+   "sec": 7,
+   "n": 4,
+   "quien": "GAIL",
+   "texto": "Twenty years ago. I had four hundred dollars."
+  },
+  {
+   "sec": 7,
+   "n": 5,
+   "quien": "GAIL",
+   "texto": "I broke a woman's mirror with no insurance, got a tax bill I didn't know existed, and then my shoulder went."
+  },
+  {
+   "sec": 7,
+   "n": 6,
+   "quien": "GAIL",
+   "texto": "I took this desk to pay it all off. Just for one winter."
+  },
+  {
+   "sec": 7,
+   "n": 7,
+   "quien": "GAIL",
+   "texto": "You said it exactly the way I said it. I laughed because the other choice was crying at work."
+  },
+  {
+   "sec": 7,
+   "n": 10,
+   "quien": "GAIL",
+   "texto": "Office manager. Nineteen an hour. I gave it to the new girl."
+  },
+  {
+   "sec": 7,
+   "n": 12,
+   "quien": "GAIL",
+   "texto": "She found the Henderson file."
+  },
+  {
+   "sec": 9,
+   "n": 8,
+   "quien": "GAIL",
+   "texto": "There. Now it's a family business."
+  },
+  {
+   "sec": 9,
+   "n": 9,
+   "quien": "GAIL",
+   "texto": "It was never very sticky."
+  }
+ ]
+}

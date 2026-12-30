@@ -1,0 +1,57 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "LOIS",
+  "TASHA"
+ ],
+ "lineas": [
+  {
+   "sec": 2,
+   "n": 7,
+   "quien": "LOIS",
+   "texto": "I've fired five cleaners. Senator voted for all five."
+  },
+  {
+   "sec": 2,
+   "n": 12,
+   "quien": "TASHA",
+   "texto": "Stay as long as you want. You clean the shower."
+  },
+  {
+   "sec": 3,
+   "n": 5,
+   "quien": "LOIS",
+   "texto": "Harold put that in. He's passed, so he can't be upset with you. I can."
+  },
+  {
+   "sec": 3,
+   "n": 11,
+   "quien": "LOIS",
+   "texto": "Water and a soft cloth. And next time, you ask what a thing is before you wet it."
+  },
+  {
+   "sec": 4,
+   "n": 1,
+   "quien": "LOIS",
+   "texto": "You're too cheap. My neighbors think something's wrong with you."
+  },
+  {
+   "sec": 4,
+   "n": 6,
+   "quien": "TASHA",
+   "texto": "You smell like lemon and regret."
+  },
+  {
+   "sec": 5,
+   "n": 5,
+   "quien": "TASHA",
+   "texto": "I'm not touching a mop. I just have a sunroof."
+  },
+  {
+   "sec": 9,
+   "n": 1,
+   "quien": "TASHA",
+   "texto": "Hire me. Thirty hours a week, fifteen an hour. I need it to be thirty."
+  }
+ ]
+}
