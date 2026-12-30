@@ -179,3 +179,8 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 - **Lo que enseña:** salió con el título viejo («Toto…» primero y «Capítulo completo») y funcionó igual. El de Zumbi, con la misma forma, no. O sea que **el título viejo no es la causa** de que un video no se muestre; la forma nueva queda como prueba, no como arreglo comprobado.
 - **Observación del usuario:** si YouTube no lo muestra esa primera noche, no lo muestra más. Se comprueba anotando la hora en que arranca cada video. **No juzgar un estreno antes de la medianoche.**
 - **Decisión: no tocar título, miniatura ni descripción del Tobogán** (reemplaza la propuesta de cambiarle el título).
+
+## 30/12, 12:45 (YouTube público y vidIQ)
+- Canal: 49 615 vistas, **73 suscriptores** (68 el 29/12). Tobogán 2 009 vistas públicas, Zumbi 84, farol 1 168, T-Rex 1 650. Curva del Tobogán: todavía sin datos.
+- Estudio de 32 videos día por día: `analisis/por_que_crecen_30-12.md` (dos etapas; el goteo se cortó entre el 18 y el 21/12).
+- vidIQ: se gastaron unos 50 créditos.
