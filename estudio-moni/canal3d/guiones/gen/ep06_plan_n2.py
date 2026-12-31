@@ -53,7 +53,7 @@ def linea(k, *tomas, sub=None, hud=(), sfx=(), caja=(), **a):
 # ---------------- SECCIÓN 4 · LEVEL 3 · muy barata
 k = 's04_l00'; linea(k, P_('porche', 'sienta', ev=W('sits', mas=0)), sub=('April. Lois sits you down.', 'Abril. Lois te sienta en el porche.'), caja=[CJ(k, CAJ['Mar'], 'April', .4)], sfx=[FX(k, 'ding', 'sits', -16)])
 k = 's04_l01'; linea(k, P_('porche', 'lois'), ('My neighbors', P_('porche', 'senala')), hud=[LAB('LOIS', S('your best client', 'tu mejor clienta'), 'house', h=2.2)],
-  sub=SUBS(k, (None, '“You’re too cheap.”', '“Sos demasiado barata.”'), ('My neighbors', '“My neighbors think something’s wrong with you.”', '“Mis vecinos creen que algo te pasa.”')), sfx=[FX(k, 'pop', 'too cheap', -13)])
+  sub=SUBS(k, (None, '“You’re too cheap.”', '“Sos demasiado barata.”'), ('My neighbors', '“My neighbors think something’s wrong with you.”', '“Mis vecinos creen que algo te pasa.”')), sfx=[FX(k, 'pop', 'too cheap', -17)])
 k = 's04_l02'; linea(k, P_('precio', ev=W('a hundred fifty', mas=.05)), ('Your voice', P_('porche', 'quiebra', ev=W('word fifty', mas=0))), ('In this story', P_('porche', 'nadie')),
   sub=SUBS(k, (None, 'You go up…', 'Subís…'), ('a hundred fifty', '$120 → $150', '$120 → $150'), ('Your voice', 'Your voice cracks', 'Se te quiebra la voz'), ('In this story', 'Nobody leaves (in this story)', 'Nadie se va (en esta historia)')),
   sfx=[FX(k, 'ka_ching', 'a hundred fifty', -12), FX(k, 'pop', 'word fifty', -13)])
@@ -113,7 +113,7 @@ k = 's05_l09'; linea(k, P_('millas', 'auto'), ('and you rebuild', P_('millas', '
   sfx=[FX(k, 'impresora', None, -19, hasta=.8), FX(k, 'pop', 'rebuild', -13), FX(k, 'ka_ching', 'six thousand', -13)])
 k = 's05_l10'; linea(k, P_('millas', 'total', ev=W(.02)), ("That's time", P_('lista', ev=W("That's time", 'and gas', mas=.1))),
   sub=SUBS(k, (None, 'Nobody pays you for a single one', 'Nadie te paga ni una'), ("That's time", 'Time and gas…', 'Tiempo y nafta…'), ('that never', '…never on a price list', '…que no están en ninguna lista de precios')),
-  hud=[CO(k, .15, (760, 600), -260, -250, 'map', S('6,744 miles · unpaid', '6,744 millas · sin pagar'), h=2.0)], sfx=[FX(k, 'sello', 'single', -12)], pausa=.7)
+  hud=[CO(k, .15, (760, 600), -40, -250, 'map', S('6,744 miles · unpaid', '6,744 millas · sin pagar'), h=2.0)], sfx=[FX(k, 'sello', 'single', -12)], pausa=.7)
 k = 's05_l11'; linea(k, P_('agosto', 'beso'), ('thirty-two', P_('pines', 'prenden', ev=W('thirty-two', mas=0))), ("You've", P_('agosto', 'arranca')),
   sub=SUBS(k, (None, 'August…', 'Agosto…'), ('thirty-two', '32 houses again', '32 casas otra vez'), ("You've", 'Never loved a car part so much', 'Nunca quisiste tanto un repuesto')),
   caja=[CJ(k, CAJ['Aug'], 'thirty-two')], sfx=[FX(k, 'ding', None, -14), FX(k, 'ka_ching', 'thirty-two', -12)])
