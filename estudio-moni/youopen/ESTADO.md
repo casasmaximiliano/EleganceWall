@@ -38,3 +38,8 @@
 - Falta: Shorts después de publicado; abrir enlaces de fuentes (bloqueados desde el entorno); confirmar plazo "6–8 semanas" de Sanidad.
 - Cuota: el 29/12 20:00 un Short falló por "Video Uploads per day" de YouTube vía Metricool; salió el 30/12 08:16.
 - Shorts EP05 (7) programados del 4/1 13:00 al 7/1 13:00 (13 y 20 h), ids Metricool 494622304, 494622632, 494622827, 494622995, 494623117, 494623248, 494623392. Falta que Maxi ponga el largo como video relacionado en cada uno.
+
+## EP06 (limpieza, Louisville)
+- Largo programado lun 4/1/2027 18:00 ART. Metricool id 495862501, uuid -6443622456936217597. QA: aprobado con observaciones (retoques aplicados después).
+- Fuentes sin abrir (salen de extractos del buscador): Maxi debe revisarlas antes del 4/1, sobre todo la regla de los $12,000.
+- Pendiente: Shorts (desde el 7/1 20:00, después de los de EP05) y "Probar y comparar" (mini B + título 2).
