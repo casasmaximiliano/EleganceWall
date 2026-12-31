@@ -57,8 +57,8 @@ k = 's04_l01'; linea(k, P_('porche', 'lois'), ('My neighbors', P_('porche', 'sen
 k = 's04_l02'; linea(k, P_('precio', ev=W('a hundred fifty', mas=.05)), ('Your voice', P_('porche', 'quiebra', ev=W('word fifty', mas=0))), ('In this story', P_('porche', 'nadie')),
   sub=SUBS(k, (None, 'You go up…', 'Subís…'), ('a hundred fifty', '$120 → $150', '$120 → $150'), ('Your voice', 'Your voice cracks', 'Se te quiebra la voz'), ('In this story', 'Nobody leaves (in this story)', 'Nadie se va (en esta historia)')),
   sfx=[FX(k, 'ka_ching', 'a hundred fifty', -12), FX(k, 'pop', 'word fifty', -13)])
-k = 's04_l03'; linea(k, P_('pines', 'lois', ev=W(.3)), ('The pins', P_('pines', 'calle')), sub=SUBS(k, (None, 'A church, a book club, no filter', 'Iglesia, club de lectura, cero filtro'), ('The pins', 'Her whole street', 'Toda su cuadra')),
-  sfx=[FX(k, 'pop', 'church', -12), FX(k, 'pop', 'book', -12), FX(k, 'pop', 'filter', -12), FX(k, 'pop', 'The pins', -10), FX(k, 'pop', 'street', -12)])
+k = 's04_l03'; linea(k, P_('pines', 'lois', ev=W(.3)), ('The map', P_('pines', 'calle')), sub=SUBS(k, (None, 'A church, a book club, no filter', 'Iglesia, club de lectura, cero filtro'), ('The map', 'Her whole street', 'Toda su cuadra')),
+  sfx=[FX(k, 'pop', 'church', -12), FX(k, 'pop', 'book', -12), FX(k, 'pop', 'filter', -12), FX(k, 'pop', 'The map', -10), FX(k, 'pop', 'street', -12)])
 k = 's04_l04'; linea(k, P_('casa', 'reloj', ev=W('three and a half', mas=-.2)), ('Oven', P_('casa', 'horno')), ('beds', P_('casa', 'cama')), ('Then you', P_('carga', 'carga')), ('drive', P_('carga', 'maneja')), ('bag of', P_('trapos')),
   sub=SUBS(k, (None, 'One house: about 3½ hours', 'Una casa: unas 3 horas y media'), ('Oven', 'Oven, shower, beds, floors', 'Horno, ducha, camas, pisos'), ('Then you', 'Load the car, drive…', 'Cargás el auto, manejás…'), ('and wash', '…and wash rags at midnight', '…y lavás trapos a medianoche')),
   sfx=[FX(k, 'tic_tac', None, -13, hasta=1.8), FX(k, 'whoosh', 'Oven', -15), FX(k, 'whoosh', 'beds', -15), FX(k, 'pop', 'load', -13), FX(k, 'whoosh', 'drive', -13), FX(k, 'tic_tac', 'midnight', -13, hasta=.9)])
@@ -155,6 +155,8 @@ assert set(L) == set(LIN), set(LIN) ^ set(L)
 js = open(f'{AQ}/escenas/ep06_n2.js').read()
 for t in [x for v in L.values() for x in v['toma']] + [{'k': s['antes']['toma'], 'p': s['antes']['p']} for s in sec.values()]:
     assert f"async {t['k']}(" in js, t; v = t.get('p', {}).get('v'); assert v is None or f"'{v}'" in js, t
+# QA: la voz quedaba a menos de 6 dB sobre el fondo en estas frases
+for _k, _g in {'s04_l01': -10, 's04_l06': -5, 's04_l13': -5, 's05_l05': -4}.items(): L[_k]['fondo_gan'] = [{'en': 0, 'dur': 'fin', 'gan': _g, 'rampa': .25}]
 json.dump({'opciones': {'cerrar_en_corte': True, 'maestro': {'lufs': -14, 'tp': -2}}, 'secciones': sec, 'lineas': L}, open(f'{AQ}/guiones/ep06_plan_n2.json', 'w'), ensure_ascii=False, indent=1)
 n = sum(len(v['toma']) for v in L.values()) + len(sec); total = sum(v['dur'] + L[k].get('pausa', .42) for k, v in LIN.items()) + 2.4 * len(sec)
 print(len(L), 'líneas ·', n, f'tomas (con tarjetas) · {total:.0f} s · {total / n:.2f} s por toma')

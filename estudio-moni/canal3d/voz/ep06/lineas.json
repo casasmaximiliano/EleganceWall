@@ -433,11 +433,11 @@
   "sec": 4,
   "n": 3,
   "quien": "NARRADOR",
-  "texto": "Lois has a church, a book club and no filter. The pins spread down her street.",
+  "texto": "Lois has a church, a book club and no filter. The map pins spread down her street.",
   "wav": "lineas/s04_l03.wav",
-  "dur": 4.318,
-  "oido": "Lois has a church, a book club, and No Filter. The piano spread down our street.",
-  "sim": 0.95
+  "dur": 5.787,
+  "oido": "Lois has a church, a book club and no filter. The map pins spread down her street.",
+  "sim": 1.0
  },
  {
   "sec": 4,
@@ -1033,11 +1033,11 @@
   "sec": 9,
   "n": 0,
   "quien": "NARRADOR",
-  "texto": "That night, Tasha has cut her nails. That's how you know it's serious.",
+  "texto": "That night, Tasha cut her nails. That's how you know it's serious.",
   "wav": "lineas/s09_l00.wav",
-  "dur": 3.296,
-  "oido": "Good night. tosser has coated nails That's how you know it's serious.",
-  "sim": 0.83
+  "dur": 3.466,
+  "oido": "That night, Tasha cut her nails. That's how you know it's serious.",
+  "sim": 1.0
  },
  {
   "sec": 9,

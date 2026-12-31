@@ -170,6 +170,8 @@ for i, q in enumerate(ks):
     for a, b, x in zip(e, e[1:], l[q]['toma']):
         durs.append((q, x['k'], x.get('p', {}).get('v', ''), round(b - a, 2)))
         if not .8 <= b - a <= 4.3: print(f"  duración {b - a:.2f} s: {q} {x['k']} {x.get('p', '')}")
+# QA: la voz quedaba a menos de 6 dB sobre el fondo en estas frases
+for _k, _g in {'s00_l00': -4, 's00_l03': -4, 's00_l04': -4, 's01_l05': -3, 's02_l04': -6, 's02_l07': -6, 's02_l12': -4, 's03_l05': -6, 's03_l11': -6}.items(): l[_k]['fondo_gan'] = [{'en': 0, 'dur': 'fin', 'gan': _g, 'rampa': .25}]
 json.dump({'opciones': {'cerrar_en_corte': True, 'maestro': {'lufs': -14, 'tp': -2}}, 'secciones': secciones, 'lineas': l}, open(f'{AQ}/guiones/ep06_plan_n1.json', 'w'), ensure_ascii=False, indent=1)
 if '--durs' in sys.argv: json.dump(durs, open(sys.argv[sys.argv.index('--durs') + 1], 'w'))
 print(f'{len(l)} líneas, {len(usadas)} tomas ({len({json.dumps(u) for u in usadas})} distintas)')

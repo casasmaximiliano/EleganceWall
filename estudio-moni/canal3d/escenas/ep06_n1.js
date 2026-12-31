@@ -241,9 +241,13 @@ const T2 = {
   async e6a_sofa(M, p) { const v = p.v ?? 'dormida', d = D(p), h = await setSofa(M, {hora: v === 'tasha' || v === 'ducha' ? 'interior' : 'interiorNoche', manta: v !== 'tasha' && v !== 'ducha'}), K = kit(M);
     if (v === 'ducha') { const y = await TU(M, {...h.marcas.sentadaTu, look: 'casa', expr: 'cansada', tramos: [[0, 'sit']]}); cambia(M, y, 'cansada', 'shock', d * .35); return va(M, p, [.1, 1.45, 1.9], [-.15, 1.35, 1.35], [-.35, 1.05, -.8], [-.35, 1.07, -.8], {fov: 30}) }
     if (v === 'tasha') { const t = await TASHA(M, {...h.marcas.tasha, ry: .35, expr: 'canchera', tramos: [[0, 'interact-right']]}); habla(M, t, 'canchera'); await TU(M, {...h.marcas.sentadaTu, look: 'casa', expr: 'cansada', tramos: [[0, 'sit']]}); return toma(M, p, 'sofa.tasha', {k: .95}) }
-    acostar(await TU(M, {look: 'casa', expr: 'dormida'}), h.marcas.dormida);
-    if (v === 'pies') { h.piezas.manta.tapar(.55); return va(M, p, [1.9, 1.5, 1.6], [1.5, 1.35, 1.1], [.9, .75, -.8], [.8, .75, -.8], {fov: 34}) }
-    await TASHA(M, {...h.marcas.tasha, x: -1.25, z: -.05, ry: 1.15, expr: 'feliz', tramos: [[0, 'interact-left']]}); K.tick(t => h.piezas.manta.tapar(lerp(.25, 1, ease(u01(t, .2, d * .75))))); return va(M, p, [.9, 2.1, 3.1], [.3, 1.85, 2.5], [0, .8, -.6], [.05, .8, -.7], {fov: 36}) },
+    // dormida sentada contra el respaldo, con la cabeza caída y una manta sobre las piernas
+    const yo = await TU(M, {...h.marcas.sentadaTu, look: 'casa', expr: 'dormida', tramos: [[0, 'sit']]});
+    const cab = yo.getObjectByName('head'), ent = yo.userData.ent, upd = ent.upd; ent.upd = (t, q) => { upd?.(t, q); cab.rotation.set(.2, 0, .2 + .025 * Math.sin(t * 2)) };
+    h.piezas.manta.tapar(0); const m = K.grupo(-.35, 0, -.62), tela = '#7fc4e8';
+    K.rb(.74, .13, .5, tela, 0, .53, .02, {parent: m, rad: .06}); K.rb(.72, .26, .09, tela, 0, .38, .29, {parent: m, rad: .04}); for (const x of [-.22, 0, .22]) { K.rb(.08, .136, .506, '#ffffff', x, .53, .02, {parent: m, rad: .02}); K.rb(.08, .266, .096, '#ffffff', x, .38, .29, {parent: m, rad: .02}) }
+    if (v === 'pies') return va(M, p, [1.7, 1.75, 2.6], [1.35, 1.6, 2.15], [-.3, .85, -.6], [-.33, .87, -.65], {fov: 32});
+    await TASHA(M, {...h.marcas.tasha, x: -1.45, z: -.05, ry: 1.15, expr: 'feliz', tramos: [[0, 'interact-left']]}); K.tick(t => { const u = ease(u01(t, .1, d * .7)); m.position.z = lerp(-.25, -.62, u); m.position.y = lerp(-.3, 0, u) }); return va(M, p, [.7, 2.0, 3.6], [.3, 1.85, 3.1], [-.6, .92, -.6], [-.55, .92, -.65], {fov: 34}) },
 };
 
 // ---------------------------------------------------------------- LEVEL 2 · THE SPRAY BOTTLE

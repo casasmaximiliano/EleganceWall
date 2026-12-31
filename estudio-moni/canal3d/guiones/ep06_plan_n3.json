@@ -266,11 +266,6 @@
    ],
    "sub": [
     {
-     "en": "$36,177",
-     "es": "$36,177",
-     "desde": 0
-    },
-    {
      "en": "Your year, before your income taxes",
      "es": "Tu año, antes de Ganancias",
      "desde": 0.3567
@@ -1459,28 +1454,28 @@
      "k": "e6c_tasha",
      "p": {
       "v": "unas",
-      "ev": 1.04
+      "ev": 0.92
      },
-     "en": 0.6006
+     "en": 0.6666
     }
    ],
    "sub": [
     {
-     "en": "Tasha has cut her nails.",
+     "en": "Tasha cut her nails.",
      "es": "Tasha se cortó las uñas.",
      "desde": 0
     },
     {
      "en": "That's how you know it's serious.",
      "es": "Así sabés que va en serio.",
-     "desde": 0.6309
+     "desde": 0.6954
     }
    ],
    "sfx": [
     {
      "s": "pop",
      "gan": -10,
-     "en": 0.4322
+     "en": 0.4552
     }
    ]
   },
@@ -1555,6 +1550,14 @@
      "s": "pop",
      "gan": -12,
      "en": 0.4572
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": "fin",
+     "gan": -4,
+     "rampa": 0.25
     }
    ]
   },
@@ -2067,7 +2070,15 @@
     "en": "It was never very sticky.",
     "es": "Nunca pegó muy bien."
    },
-   "pausa": -1.25
+   "pausa": -1.25,
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": "fin",
+     "gan": -6,
+     "rampa": 0.25
+    }
+   ]
   }
  }
 }

@@ -52,7 +52,7 @@ linea(k, cortes(k, (None, 'agencia', 'puerta'), ('Four', 'agencia', 'reloj', 'fi
     sfx=[sfx("puerta_campanita", k, None, -10), sfx("tic_tac", k, 'Four', -14, hasta=1.6), sfx("sello", k, 'slap', -6)])
 k = 's07_l02'
 linea(k, cortes(k, (None, 'agencia', 'hoja'), ('Your year', 'agencia', 'orgullo'), ("You've", 'ducha', 'propia'), ('Other', 'ducha', 'ajena')),
-    SUBS(k, (None, '$36,177', '$36,177'), ('Your year', 'Your year, before your income taxes', 'Tu año, antes de Ganancias'), ("You've", "You've rehearsed this in the shower.", 'Lo ensayaste en la ducha.'), ('Other', "Other people's showers.", 'Duchas ajenas.')),
+    SUBS(k, ('Your year', 'Your year, before your income taxes', 'Tu año, antes de Ganancias'), ("You've", "You've rehearsed this in the shower.", 'Lo ensayaste en la ducha.'), ('Other', "Other people's showers.", 'Duchas ajenas.')),
     sfx=[sfx("ka_ching", k, None, -10), sfx("pop", k, 'Other', -11)])
 k = 's07_l03'
 linea(k, cortes(k, (None, 'agencia', 'lee'), ('She doesn', 'agencia', 'seria'), ('She opens', 'agencia', 'cajon', 'drawer'), ('and takes', 'agencia', 'saca', 'yellow'), ('It says', 'agencia', 'imancu')),
@@ -132,7 +132,7 @@ linea(k, cortes(k, (None, 'horas', 'reloj', 'eighteen'), ('not two', 'horas', 'c
 # ===================== 9 · LEVEL 7: THE DECISION
 k = 's09_l00'
 linea(k, cortes(k, (None, 'tasha', 'entra'), ('That\'s how', 'tasha', 'unas', 'serious')),
-    SUBS(k, (None, 'Tasha has cut her nails.', 'Tasha se cortó las uñas.'), ('That\'s how', "That's how you know it's serious.", 'Así sabés que va en serio.')), sfx=[sfx("pop", k, 'nails', -10)])
+    SUBS(k, (None, 'Tasha cut her nails.', 'Tasha se cortó las uñas.'), ('That\'s how', "That's how you know it's serious.", 'Así sabés que va en serio.')), sfx=[sfx("pop", k, 'nails', -10)])
 k = 's09_l01'
 linea(k, cortes(k, (None, 'tasha', 'habla'), ('Thirty', 'tasha', 'horas', 'Thirty', 'fifteen'), ('I need', 'tasha', 'ruego')),
     SUBS(k, (None, 'Hire me.', 'Contratame.'), ('Thirty', '30 hours a week, $15 an hour', '30 horas por semana, $15 la hora'), ('I need', 'I need it to be thirty.', 'Necesito que sean treinta.')), hud=[{**quien('TASHA', 'you'), "hasta": 1.6}],
@@ -180,6 +180,8 @@ assert set(L) == set(LIN), set(LIN) ^ set(L)
 for k, v in L.items():
     e = [t['en'] for t in v['toma']]
     assert e == sorted(e), (k, e)
+# QA: la voz quedaba a menos de 6 dB sobre el fondo en estas frases
+for _k, _g in {'s09_l01': -4, 's09_l09': -6}.items(): L[_k]['fondo_gan'] = [{'en': 0, 'dur': 'fin', 'gan': _g, 'rampa': .25}]
 json.dump({"opciones": {"cerrar_en_corte": True, "caja_fuera_al_final": True}, "secciones": S, "lineas": L}, open(f'{AQ}/guiones/ep06_plan_n3.json', 'w'), ensure_ascii=False, indent=1)
 n = sum(len(v['toma']) for v in L.values()); d = sum(r['dur'] for r in LIN.values())
 print(f'{len(L)} líneas · {n} tomas + 2 de nivel · voz {d:.0f} s · {d / n:.2f} s por toma')

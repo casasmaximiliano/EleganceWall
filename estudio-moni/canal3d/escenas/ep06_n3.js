@@ -19,7 +19,7 @@ const mesaCam = (M, p, {a = [.5, 2.2, 3.9], b = [-.2, 2.05, 3.5], m = [0, 1.15, 
 const cae_ = (o, y, t, t0, alto = 1.2) => { const u = u01(t, t0, t0 + .35); o.visible = t >= t0; o.position.y = y + (1 - u * u) * alto };
 // la chica nueva de la recepción
 const NUEVA = (M, o) => persona04(M, 'mini_female_e', {expr: 'feliz', estilo: {ceja: '#5a2a18', pestanas: true}, h: 1.5, ...o, tinte: {c: {'1,3': '#b8452a', '15,3': '#f0c3a0'}, b: {'9,3': '#3f78c9', '7,3': '#3f78c9', '11,3': '#3f78c9', '1,3': '#2f3550', '15,3': '#f0c3a0'}}});
-function carpetaGorda(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {parent: o.parent, ry: o.ry, s: o.s}); K.rb(.5, .34, .14, '#d6a463', 0, 0, 0, {parent: g, rad: .02}); K.rb(.46, .3, .15, '#fbfaf2', .012, .025, -.004, {parent: g, rad: .006}); K.rb(.5, .32, .02, '#c9944f', 0, -.012, .078, {parent: g, rad: .008}); cartel(K, 'HENDERSON', {w: .44, h: .13, z: .092, parent: g}); return g }
+function carpetaGorda(K, o = {}) { const g = K.grupo(o.x ?? 0, o.y ?? 0, o.z ?? 0, {parent: o.parent, ry: o.ry, s: o.s}); K.rb(.5, .34, .14, '#d6a463', 0, 0, 0, {parent: g, rad: .02}); K.rb(.46, .3, .15, '#fbfaf2', .012, .025, -.004, {parent: g, rad: .006}); K.rb(.5, .32, .02, '#c9944f', 0, -.012, .078, {parent: g, rad: .008}); K.panel(.42, .11, texCartel(K, [{t: 'HENDERSON', col: TINTA, px: 66}], {w: 420, h: 110, fondo: '#fffdf4', borde: [TINTA, 5], radio: 20, margen: .84}), 0, 0, .092, {parent: g, alpha: true, ei: .32}); return g }
 // guirnaldas de luces frente a un porche (vereda: casa en x, frente en z=-.38)
 function guirnaldas(K, t0 = 0) { const col = ['#ff5f5f', '#ffd23f', '#5fd07a', '#5fb4ff'], L = [];
   for (const x0 of [-5, 0, 5]) for (let i = 0; i < 19; i++) { const u = i / 18, x = x0 - 2 + u * 4; L.push([K.sp(.06, K.mat(col[i % 4], {e: col[i % 4], ei: 1.1}), x, 2.36 - Math.sin(u * PI * 3) ** 2 * .16, -.3, {cast: false, seg: 10}), i]) }
@@ -72,7 +72,7 @@ async function agencia(M, p) { const v = p.v, ev = p.ev ?? .5;
   if (carta) { await G(); const g = K.grupo(.05, 1.22, .35, {rx: -.08}); K.rb(.72, .86, .015, '#fffdf6', 0, 0, 0, {parent: g, rad: .004}); cartel(K, ['OFFER LETTER', {t: 'OFFICE MANAGER', col: AZUL}], {w: .66, h: .38, y: .2, z: .012, parent: g}); const sue = cartel(K, {t: '$19 / HOUR', col: VERDE}, {w: .62, h: .24, y: -.16, z: .013, parent: g}); aparece(K, sue, ev); K.tick(t => { g.position.y = 1.22 - .4 * (1 - ease(u01(t, 0, .45))) }); return va(M, p, [.25, 1.55, 2.0], [.1, 1.45, 1.7], [.05, 1.2, .3], [.05, 1.2, .3], {fov: 32}) }
   if (v === 'nueva' || v === 'henderson') { await G(); const n = await NUEVA(M, {...s.marcas.recepcion, tramos: [[0, v === 'nueva' ? 'sit' : 'holding-both']], ...(v === 'henderson' ? {x: -2.5, y: 0, z: .55, ry: .25} : {})});
     if (v === 'nueva') { brazo(n, 'right', t => [0, .7 + .3 * Math.sin(t * 8), -.3]); return toma(M, p, 'agencia.recepcion') }
-    const c = carpetaGorda(K, {x: -2.5, y: .7, z: 1.12, s: .95, ry: .1}); K.tick(t => { c.position.y = .7 + (1 - ease(u01(t, 0, .5))) * -.3 + .015 * Math.sin(t * 4) }); return va(M, p, [-1.8, 1.7, 3.6], [-2.15, 1.55, 3.0], [-2.5, 1.05, .5], [-2.5, 1.05, .5], {fov: 32}) }
+    const c = carpetaGorda(K, {x: -2.5, y: .74, z: 1.12, s: .95, ry: .1}); K.tick(t => { c.position.y = .74 + (1 - ease(u01(t, 0, .5))) * -.3 + .015 * Math.sin(t * 4) }); return va(M, p, [-1.8, 1.6, 3.6], [-2.15, 1.45, 3.0], [-2.5, .9, .5], [-2.5, .9, .5], {fov: 32}) }
   throw new Error('vista? ' + v) }
 // el almanaque de Gail: "ONE WINTER" que se vuelve veinte
 function agendaNada(K) { const g = K.grupo(1.15, 1.75, -.55, {ry: -.12}); const L = []; for (let i = 0; i < 20; i++) { const c = cartel(K, [i ? 'WINTER ' + (i + 1) : 'JUST ONE', {t: i ? '...' : 'WINTER', col: ROJO}], {w: .8, h: .56, z: i * .004, parent: g}); L.push(c) } K.tick(t => L.forEach((c, i) => { c.visible = i === 0 || t > .9 + i * .11 })); return g }
@@ -80,9 +80,10 @@ function agendaNada(K) { const g = K.grupo(1.15, 1.75, -.55, {ry: -.12}); const 
 export const TOMAS = {
   // noviembre y diciembre: vereda en invierno, guirnaldas, agenda llena y la muñequera. p.v: 'nov' | 'dic' | 'agenda' | 'muneca'
   async e6c_diciembre(M, p) { const v = p.v || 'nov', ev = p.ev ?? .4; await cargarFuentes();
-    if (v === 'agenda') { const K = estudio(M, {fondo: '#2f4a5f', mesa: '#8a5a3c'}); const a = agendaMes(K, 'DECEMBER', 20, {y: 1.5}); K.tick(t => a.pintar(Math.round(lerp(20, 36, u01(t, 0, Math.max(.4, ev)))))); caddy(K, {x: -1.25, y: .75, z: .3}); guantes(K, {x: 1.2, y: .75, z: .4}); return mesaCam(M, p, {a: [.5, 1.9, 4.0], b: [-.2, 1.75, 3.6], m: [0, 1.32, 0]}) }
-    if (v === 'muneca') { const s = await setSofa(M, {hora: 'interiorNoche', manta: false}), K = kit(M); const yo = await TU(M, {x: 0, y: 0, z: .5, ry: .25, look: 'casa', munequera: true, expr: 'cansada'}); brazo(yo, 'right', t => [0, .6 + .12 * Math.sin(t * 3), -.35]); brazo(yo, 'left', [0, -1.2, .1]); relleno(M, .3, 1.6, 2.0, 4);
-      const c = cartel(K, 'WRIST BRACE', {w: .68, h: .18, x: .55, y: 1.55, z: .5, col: ROJO}); aparece(K, c, ev); return va(M, p, [-.6, 1.6, 3.6], [-.55, 1.45, 3.0], [-.2, 1.1, .5], [-.25, 1.08, .5], {fov: 32}) }
+    if (v === 'agenda') { const K = estudio(M, {fondo: '#2f4a5f', mesa: '#8a5a3c'}); const a = agendaMes(K, 'DECEMBER', 20, {y: 1.5}); K.tick(t => a.pintar(Math.round(lerp(28, 36, u01(t, 0, .32))))); caddy(K, {x: -1.25, y: .75, z: .3}); guantes(K, {x: 1.2, y: .75, z: .4}); return mesaCam(M, p, {a: [.5, 1.9, 4.0], b: [-.2, 1.75, 3.6], m: [0, 1.32, 0]}) }
+    if (v === 'muneca') { const s = await setSofa(M, {hora: 'interiorNoche', manta: false}), K = kit(M); const yo = await TU(M, {x: 0, y: 0, z: .5, ry: .25, look: 'casa', munequera: true, expr: 'cansada'}); brazo(yo, 'right', t => [0, .6 + .12 * Math.sin(t * 3), -.35]); brazo(yo, 'left', [0, -1.2, .1]);
+      { const a = yo.getObjectByName('arm-right'); K.rb(.11, .135, .14, '#2f6fe0', -.213, .004, .012, {parent: a, rad: .02}); for (const dx of [-.028, .028]) K.rb(.018, .142, .147, '#ffffff', -.213 + dx, .004, .012, {parent: a, rad: .004}) } relleno(M, .3, 1.6, 2.0, 4);
+      const c = cartel(K, 'WRIST BRACE', {w: .64, h: .17, x: -.92, y: 1.3, z: .6, col: ROJO}); aparece(K, c, ev); return va(M, p, [-.6, 1.6, 3.6], [-.55, 1.45, 3.0], [-.2, 1.1, .5], [-.25, 1.08, .5], {fov: 32}) }
     const s = await setVereda(M, {hora: 'invierno', auto: 'tu', iman: 'tu', autoX: 3.4, carga: true}), K = kit(M);
     if (v === 'dic') guirnaldas(K, .1);
     const yo = await TU(M, {x: -1.6, y: .03, z: .9, ry: 1.55, munequera: v === 'dic', expr: v === 'dic' ? 'cansada' : 'canchera', tramos: [[0, 'walk']]}); const cd = caddy(K, {s: .85});
@@ -187,8 +188,8 @@ export const TOMAS = {
   // solo en diciembre: los brazos no dan más. p.v: 'carga' (baldes encima) | 'semana' (45 h)
   async e6c_solo(M, p) { const v = p.v || 'carga', ev = p.ev ?? .5, s = await setVereda(M, {hora: 'invierno', auto: 'tu', iman: 'tu', autoX: 2.9, carga: true}), K = kit(M); await cargarFuentes(); guirnaldas(K, 0);
     const yo = await TU(M, {x: .2, y: .03, z: 1.0, ry: .15, munequera: true, expr: 'cansada'}); brazo(yo, 'right', t => [0, 1.1, .1 + .06 * Math.sin(t * 11)]); brazo(yo, 'left', t => [0, -1.1, -.1 - .06 * Math.sin(t * 11)]);
-    const g = K.grupo(.2, .72, 1.55); balde(K, {parent: g, x: -.24, y: 0, z: 0, s: 1.1, color: '#2fc0b0'}); balde(K, {parent: g, x: .24, y: 0, z: 0, s: 1.1, color: P.rojo}); caddy(K, {parent: g, x: 0, y: .34, z: 0, s: .9});
-    K.tick(t => { g.position.y = .66 - .08 * ease(u01(t, .2, D(p))) + .008 * Math.sin(t * 23) });
+    const g = K.grupo(.2, .3, 1.55); balde(K, {parent: g, x: -.24, y: 0, z: 0, s: 1.1, color: '#2fc0b0'}); balde(K, {parent: g, x: .24, y: 0, z: 0, s: 1.1, color: P.rojo}); caddy(K, {parent: g, x: 0, y: .34, z: 0, s: .9});
+    K.tick(t => { g.position.y = .34 - .08 * ease(u01(t, .2, D(p))) + .008 * Math.sin(t * 23) });
     const c = v === 'semana' ? cartel(K, ['ABOUT', {t: '45 H A WEEK', col: ROJO}], {w: 1.0, h: .6, x: 1.25, y: 1.7, z: .9}) : cartel(K, ['DECEMBER', {t: '36 HOUSES', col: ROJO}], {w: 1.1, h: .62, x: .85, y: 1.75, z: .9}); aparece(K, c, ev);
     return v === 'semana' ? va(M, p, [-.4, 1.8, 5.0], [.0, 1.65, 4.3], [.45, 1.15, 1.0], [.45, 1.15, 1.0], {fov: 32}) : va(M, p, [.9, 1.85, 5.0], [.3, 1.7, 4.4], [-.2, 1.15, 1.0], [-.2, 1.15, 1.0], {fov: 32}) },
 

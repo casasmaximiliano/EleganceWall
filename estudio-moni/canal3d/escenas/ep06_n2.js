@@ -218,7 +218,7 @@ export const TOMAS = {
     if (v === 'auto') { const s = await setVereda(M, {auto: 'tu', autoX: .4, iman: 'tu', carga: true}), K = kit(M), t = await TU(M, {expr: 'canchera', tramos: [[0, 'sit'], [.2, 'interact-right']]}); subir(s.piezas.auto, t);
       return va(M, p, [1.6, 1.75, 5.6], [1.1, 1.65, 4.9], [.3, 1.1, 2.35], [.3, 1.1, 2.35], {fov: 29}) }
     const K = await mesa(M, {fondo: v === 'total' ? '#ffd27a' : '#9bd6c8'}), lb = libretaMillas(K, {x: v === 'calendario' ? -.65 : 0, y: .75, z: .25, s: 2.0});
-    const [a, b] = v === 'escribe' ? [18, 118] : v === 'calendario' ? [118, 3900] : [3900, 6744]; K.tick(t => lb.millas(lerp(a, b, ease(u01(t, v === 'total' ? ev(p, 0, .3) - .6 : .2, v === 'total' ? ev(p, 0, .3) + .3 : d - .3)))));
+    const [a, b] = v === 'escribe' ? [18, 118] : v === 'calendario' ? [118, 3900] : [ev(p, 0, .3) < .3 ? 6744 : 3900, 6744]; K.tick(t => lb.millas(lerp(a, b, ease(u01(t, v === 'total' ? ev(p, 0, .3) - .6 : .2, v === 'total' ? ev(p, 0, .3) + .3 : d - .3)))));
     if (v === 'calendario') { for (let i = 0; i < 6; i++) { const g = placa(K, [{t: ['JUL', 'JUN', 'MAY', 'APR', 'MAR', 'FEB'][i], col: '#2d4f8a'}, {t: '✔', col: '#16756c'}], {w: .34, h: .42, x: .35 + (i % 3) * .42, y: .775, z: -.05 + (i / 3 | 0) * .5, rx: -PI / 2}); pop(K, g, .2 + i * (d - .6) / 6) } return va(M, p, [.3, 3.4, 2.7], [0, 3.1, 2.3], [0, .78, .2], [0, .78, .2], {fov: 34}) }
     PR.boligrafo(K, {x: .75, y: .757, z: .5, s: 2, ry: .6}); return va(M, p, [.35, 3.0, 2.3], [.05, 2.45, 1.7], [0, .76, .25], [0, .76, .28], {fov: 34}) },
   // la lista de precios: casa $150, millas sin precio
@@ -229,7 +229,7 @@ export const TOMAS = {
   // agosto: el auto arreglado. p.v: 'beso' (TÚ besa el volante) | 'arranca' (el auto sale andando)
   async e6b_agosto(M, p) { const v = p.v ?? 'beso', s = await setVereda(M, {auto: 'tu', autoX: .4, iman: 'tu', carga: true}), K = kit(M), auto = s.piezas.auto, d = D(p);
     const t = await TU(M, {expr: v === 'beso' ? 'ojosCerrados' : 'feliz', tramos: [[0, 'sit']]}); subir(auto, t);
-    if (v === 'beso') { suma(t, tt => { const u = ease(u01(tt, .2, .9)); t.rotation.x = 0; t.position.x = auto.asiento.x + u * .14; t.rotation.z = -u * .12 }); const c = K.grupo(1.05, 1.75, 2.9); K.sp(.07, '#e8505f', -.045, .03, 0, {parent: c}); K.sp(.07, '#e8505f', .045, .03, 0, {parent: c}); K.co(.095, .13, '#e8505f', 0, -.05, 0, {parent: c, rx: PI}); pop(K, c, .9); K.tick(tt => { c.position.y = 1.75 + Math.max(0, tt - .9) * .12 });
+    if (v === 'beso') { suma(t, tt => { const u = ease(u01(tt, .2, .9)); t.rotation.x = 0; t.position.x = auto.asiento.x + u * .14; t.rotation.z = -u * .12 }); const c = K.grupo(.95, 1.45, 3.2); K.sp(.07, '#e8505f', -.045, .03, 0, {parent: c}); K.sp(.07, '#e8505f', .045, .03, 0, {parent: c}); K.co(.095, .13, '#e8505f', 0, -.05, 0, {parent: c, rx: PI}); pop(K, c, .9); K.tick(tt => { c.position.y = 1.45 + Math.max(0, tt - .9) * .12 });
       return va(M, p, [2.0, 1.75, 5.4], [1.5, 1.62, 4.7], [.45, 1.15, 2.35], [.5, 1.18, 2.35], {fov: 29}) }
     K.tick(tt => { const x = .4 + 3.4 * ease(u01(tt, .2, d)); auto.position.x = x; auto.ruedas(x / .29) }); return va(M, p, [-1.2, 2.2, 9.6], [.2, 2.0, 9.0], [.6, 1.0, 2.3], [2.4, 1.0, 2.3], {fov: 32}) },
   // el sobre CAR. p.v: 'guarda' (billetes que entran) | 'marca' (primer plano del rótulo)
@@ -243,7 +243,7 @@ export const TOMAS = {
   async e6b_priya(M, p) { const v = p.v ?? 'habla', s = await setPriya(M), K = kit(M), d = D(p);
     if (v === 'tarjeta') return toma(M, p, 'priya.general');
     if (v === 'facturas') { const f = factura(K, {x: 0, y: 1.3, z: .5, s: .75, rx: -.15}); return va(M, p, [.3, 1.75, 2.9], [.1, 1.65, 2.5], [0, 1.28, .5], [0, 1.3, .5], {fov: 30}) }
-    if (v === 'registradora') { const t = await TU(M, {look: 'casa', x: .9, y: 0, z: -1.3, ry: 1.95, expr: 'triste'}); return va(M, p, [.0, 2.4, 2.3], [.4, 2.25, 1.6], [1.55, .85, -2.2], [1.65, .88, -2.35], {fov: 32}) }
+    if (v === 'registradora') { const t = await TU(M, {look: 'casa', x: .9, y: 0, z: -1.3, ry: 1.95, expr: 'triste'}); return va(M, p, [3.7, 2.2, .9], [3.3, 2.05, .35], [1.3, .95, -1.75], [1.35, .95, -1.8], {fov: 32}) }
     const habl = ['habla', 'cara', 'buena'].includes(v), pr = await PRIYA(M, {...s.marcas.priya, expr: 'neutra', tramos: [[0, 'sit'], [v === 'pretzel' ? .1 : 99, 'interact-right']]});
     if (habl) habla(M, pr, 'hablando', v === 'buena' ? 'canchera' : 'neutra');
     const conTu = v === 'entra' || v === 'tu', t = await TU(M, {look: 'casa', ...(v === 'entra' ? s.marcas.tu : s.marcas.tuSilla), expr: v === 'tu' ? 'preocupada' : 'feliz', tramos: [[0, v === 'entra' ? 'idle' : 'sit']]}); if (v === 'tu') habla(M, t, 'hablando', 'preocupada');
