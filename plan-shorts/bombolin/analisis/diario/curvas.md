@@ -11,6 +11,20 @@
 | 50 min de Navidad (20/12) | 820 | (un punto cada 30 s) | 40 % | 17 % | 0:30–1:01 (−62) | Comienzo de la recopilación |
 | 24 Estrella chueca (21/12) | 13 | – | – | – | muestra chica | No se pidió la curva |
 | 23 Ramito vuela (19/12) | 34 | – | – | – | muestra chica | No se pidió la curva |
+| 29 Zumbi y el ruido (28/12, 13:18) | 73 (Windsor, 28/12) | – | – | – | muestra chica | No se pidió la curva |
 
 Notas: cada curva tiene un punto por cada 1 % del video, así que la caída se ubica en un tramo, no en un segundo exacto. Datos de Windsor pedidos el 29/12.
 30/12: Tobogán pedido a Windsor, todavía sin datos.
+31/12: la curva del Tobogán sigue vacía en Windsor (sus datos llegan hasta el 28/12).
+
+## Goteo: vistas por día (Windsor, pedido el 31/12; datos hasta el 28/12)
+| Video | Estreno | 25/12 | 26/12 | 27/12 | 28/12 |
+|---|---|---|---|---|---|
+| 25 Lula y Papá Noel | 22/12 | 26 | 99 | 33 | – |
+| 26 Papá Noel enfermo | 23/12 | – | 5 | 1 | 2 |
+| Canciones de Navidad | 24/12 | 16 | 19 | 20 | 9 |
+| 27 Monstruo | 25/12 | 51 | 9 | 18 | 4 |
+| 28 T-Rex | 26/12 | | 1619 | 27 | 11 |
+| Farol | 27/12 | | | 1147 | 17 |
+| Galleta | antes del 22/12 | 2 | – | 3 | 3 |
+(– = sin fila en Windsor.) Referencia del 5 al 19/12: 600 a 1 600 por día. Sigue cortado.
