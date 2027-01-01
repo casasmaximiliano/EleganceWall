@@ -1069,7 +1069,7 @@ class Painter:
 
     LUZ = {"tarde": ((255, 190, 110), 0.55), "noche": ((150, 190, 255), 0.45), "": ((255, 246, 205), 0.34)}
 
-    def _luz(self, im, theme):
+    def _luz(self, im, theme, quien=None):
         """La luz del escenario sobre el personaje u objeto (25/12): el borde del lado del sol (derecha) brilla, el otro
         lado queda apenas más oscuro y por abajo sube el color del piso. No cambia sus colores ni sus rasgos."""
         if not (MEJORAS and self.mcur is not None) or im.width < 24 or im.height < 24:
@@ -1097,8 +1097,18 @@ class Painter:
         opu = np.clip(a - cv2.warpAffine(bl, np.float32([[1, 0, 2 * d], [0, 1, -1.2 * d]]), (ww_, hh_)), 0, 1)
         abajo = np.clip(np.linspace(-0.9, 1, hh_, dtype=np.float32), 0, 1)[:, None] ** 1.5 * 0.14
         sombra = cv2.GaussianBlur(opu, (0, 0), 0.7 * d) * 0.16
+        # camuflaje (1/1/2027): si las patas son del mismo color que el piso (Abu en el pasto) no reciben su reflejo y van más oscuras
+        cam = 0.0
+        if quien:
+            kc = ("camu", th, self.mcur["vn"], quien)
+            if kc not in self._mbg:
+                zo = arr[int(0.72 * h):][arr[int(0.72 * h):, :, 3] > 200][:, :3]
+                self._mbg[kc] = float(np.clip(1.5 - np.abs(zo.mean(0) - piso).mean() / 40, 0, 1)) if len(zo) > 50 else 0.0
+            cam = self._mbg[kc]
         rgb = np.empty((hh_, ww_, 3), np.float32)  # suma de luz
-        gan = 1 - sombra - borde * f * 0.55 - abajo
+        pata = np.clip((np.linspace(0, 1, hh_, dtype=np.float32) - 0.55) / 0.3, 0, 1)[:, None] * 0.34 * cam
+        gan = (1 - sombra - borde * f * 0.55 - abajo) * (1 - pata)
+        abajo = abajo * (1 - cam)
         # volumen (1/1/2027): todo el lado contrario a la luz y la panza quedan en sombra ancha y suave, teñida del ambiente; de noche
         # además baja la luz general. Antes estaban iluminados parejo, como de día en un estudio, y parecían pegados sobre el fondo
         noche = "noche" in th or th in ("night", "xmas")
@@ -2242,7 +2252,7 @@ class Painter:
                 else:
                     frame.alpha_composite(im_v, (max(0, xy[0] + dx_v), max(0, xy[1] + dy_v)))
             if mc:
-                s2 = self._luz(s2, sg.get("theme"))
+                s2 = self._luz(s2, sg.get("theme"), c)
                 if self._todo_stage:
                     import cuerpos
                     self._huevo_corre = pl[c]["walk"] > 0.05
