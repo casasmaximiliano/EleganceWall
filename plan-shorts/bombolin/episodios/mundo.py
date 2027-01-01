@@ -57,6 +57,8 @@ OBJ_MIN = 0.08  # un objeto que hay que mostrar tiene que medir al menos esto (f
 VIS_MIN = 0.60     # parte de la cara del que habla que tiene que verse (si no, se reencuadra o se cambia de vista)
 MARGEN = 0.08      # margen de seguridad en los bordes del cuadro
 Z_MAX = 1.55       # zoom máximo planeado (con el vaivén queda < 1,6; hasta 1,33 el render de 2560 se ve nítido)
+RITMO = os.environ.get("BOMBOLIN_RITMO", "1") != "0"  # cortes automáticos (1/1/2027); los videos ya publicados no los tienen
+RITMO_INI, RITMO_MAX, RITMO_Z = 3.2, 5.0, 2.3  # segundos por plano en los primeros 3 min y después; zoom máximo
 RADIO = 0.40       # radio de cada personaje en el piso = RADIO × ancho/alto × alto (separación mínima entre ellos)
 EPS_OCL = 0.30   # lo que está apenas delante de los pies (alfombra, zócalo) no tapa: margen en unidades del mundo
 SUAVE_OCL = 0.12  # borde suave de la oclusión (unidades del mundo)
@@ -898,6 +900,7 @@ class Escena:
             self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
         self._evt = [(e["t"], e["t"] + max(0.3, e.get("dur", 1.0))) for e in evs]
         self._plan(evs, t0)
+        self._ritmo(evs)
 
     def _objetos_solidos(self, stage):
         """Los objetos de la historia apoyados en el piso (G, CAJA, trineo...) también son sólidos: nadie los pisa."""
@@ -1863,7 +1866,10 @@ class Escena:
         cara de Bombolín, 0,72); punto=(x, y, alto) en vez de sigue: para mostrar un objeto."""
         p = self.plan_at(tt)
         its = [c for c in self.cam_items if c.get("sigue") or c.get("punto")]
-        if not p or not its or not hasattr(self, "_evt"):
+        if not p or not hasattr(self, "_evt"):
+            return None
+        au = next((c for c in getattr(self, "auto", []) if c["ta"] <= tt < c["tb"]), None)
+        if not its and not au:
             return None
         mejor = None
         for c in its:
@@ -1882,6 +1888,8 @@ class Escena:
             if ta <= tt <= tb:
                 k = min(1.0, (tt - ta) / 0.8) if a > 0 else 1.0
                 mejor = (c, k * k * (3 - 2 * k))
+        if au:  # corte automático (ritmo, 1/1)
+            mejor = (au, 1.0 + 0.06 * min(1.0, (tt - au["ta"]) / 2.5))
         if mejor is None:
             return None
         c, k = mejor
@@ -1902,8 +1910,103 @@ class Escena:
         k = min(1.0, k)
         cx = W / 2 + (sum(q[0] * q[2] for q in pts) / w - W / 2) * k
         cy = H / 2 + (sum(q[1] * q[2] for q in pts) / w - H / 2) * k
+        cx += c.get("dx", 0.0) * W / z
         mx, my = W / 2 / z, H / 2 / z
         return float(min(W - mx, max(mx, cx))), float(min(H - my, max(my, cy))), float(z)
+
+    def _ritmo(self, evs):
+        """Ritmo automático (1/1/2027): ningún plano queda más de RITMO_MAX s (RITMO_INI en los primeros 3 minutos). Parte
+        los planos largos con acercamientos al que habla y a la reacción del que escucha, y vuelve al plano de antes.
+        Por qué: en el Tobogán un plano fijo de 19 s coincidió con la mayor caída (101 % a 44 % entre 0:07 y 0:44).
+        Solo usa encuadres sin caras cortadas ni tapadas; si no hay ninguno, deja el plano como estaba."""
+        self.auto = []
+        W, H = self.W, self.H
+        if not RITMO or W < H or not self.tracks or self.carrera is not None or not self._evt:
+            return
+        clave = self.clave_plano
+        t, fin, tramos = self._evt[0][0], self._evt[-1][1] + 0.3, []
+        while t < fin:
+            k = clave(t)
+            if tramos and tramos[-1][0] == k:
+                tramos[-1][2] = t + 0.1
+            else:
+                tramos.append([k, t, t + 0.1])
+            t += 0.1
+        turno = 0
+        for k, a, b in tramos:
+            lim = RITMO_INI if a < 180 else RITMO_MAX
+            if b - a <= lim + 0.4 or k is None:
+                continue
+            n = math.ceil((b - a) / lim)
+            n += 1 - n % 2 if n < 3 else 0  # 2 tramos quedarían abierto-cerca: mejor abierto-cerca-abierto
+            cortes = [a + (b - a) * i / n for i in range(n + 1)]
+            for i in range(1, n):  # el corte cae en el comienzo de una frase cercana
+                q = min((e[0] - 0.05 for e in self._evt), key=lambda x: abs(x - cortes[i]))
+                if abs(q - cortes[i]) < 0.35 * (b - a) / n:
+                    cortes[i] = q
+            for i in range(1, n, 2):
+                ta, tb = cortes[i], cortes[i + 1]
+                e = next((e for e in reversed(evs) if e["t"] - 0.05 <= ta + 0.1), None)
+                sp = e["sp"] if e and e["sp"] in self.tracks else None
+                otros = [w for w in self.tracks if w != sp]
+                if otros:
+                    otros = otros[turno % len(otros):] + otros[:turno % len(otros)]
+                turno += 1
+                orden = ([sp] if sp else []) + otros if turno % 3 else otros[:1] + ([sp] if sp else []) + otros[1:]
+                s0 = self.seguimiento(ta + 0.1, W, H)
+                z0 = s0[2] if s0 else (self.plan_at(ta + 0.1) or {}).get("z", 1.0)
+                for w in orden:
+                    it = self._acerca(w, ta, tb, z0)
+                    if it:
+                        self.auto.append(it)
+                        break
+
+    def clave_plano(self, t):
+        """Lo que de verdad se ve en t: dos frases seguidas en la misma ventana son el mismo plano, aunque hable otro."""
+        p = self.plan_at(t)
+        if not p:
+            return None
+        for c in self.cam_items:
+            if (c.get("sigue") or c.get("punto")) and c.get("vista") == p["vista"] and c.get("frm", 0) < len(self._evt) and self._seg_id(c, t):
+                return (p["vista"], c.get("sigue") or c["punto"], c.get("zoom", 1.6))
+        if p["kind"]:
+            return (p["vista"], p["kind"], p["sp"], p["lis"])
+        return (p["vista"], round(p["z"], 1), round(p["cx"] / self.W, 1))
+
+    def _seg_id(self, c, t):
+        a, b = c.get("frm", 0), min(c.get("hasta", c.get("frm", 0)), len(self._evt) - 1)
+        ta, tb = self._evt[a][0] - 0.05, self._evt[b][1] + 0.4
+        if c.get("corte"):
+            sg = self._evt[b + 1][0] - 0.05 if b + 1 < len(self._evt) else tb + 0.6
+            ta, tb = ta + (sg - ta) * c.get("desde", 0.0), ta + (sg - ta) * c.get("fin", 1.0)
+        return ta <= t <= tb
+
+    def _acerca(self, w, ta, tb, z0):
+        """Acercamiento a w entre ta y tb con la cara entera, sin cortar otras caras; None si no se puede."""
+        W, H, ts = self.W, self.H, (ta + 0.05, (ta + tb) / 2, tb - 0.05)
+        p = self.plan_at(ts[1])
+        if any(self._escondido(w, t) or self.track(w, t)[2] > 0.3 for t in ts) or any(self.plan_at(t) is not p and
+                                                                            self.plan_at(t)["vista"] != p["vista"] for t in ts):
+            return None
+        alto = self._alto_px(w, p["vista"], ts[1])
+        for meta, cara, dx in [(m, c, 0.0) for m, c in ((0.66, 0.55), (0.55, 0.55), (0.66, 0.66), (0.80, 0.62), (0.45, 0.5), (0.95, 0.68))] + \
+                [(m, c, d) for d in (0.14, -0.14, 0.24, -0.24) for m, c in ((0.66, 0.55), (0.66, 0.66), (0.85, 0.64), (0.5, 0.5))]:
+            z = min(RITMO_Z, meta * H / max(1.0, alto))
+            if z < 1.28 * z0:
+                continue
+            it = dict(sigue=w, zoom=z, cara=cara, dx=dx, ta=ta, tb=tb, vista=p["vista"], auto=True)
+            viejo, self.auto = self.auto, [it]
+            ok = True
+            for t in ts:
+                s = self.seguimiento(t, W, H)
+                win = self.ventana(s[2], s[0], s[1]) if s else None
+                if not win or not self.bordes_ok(p["vista"], t, win) or self.face_vis(w, p["vista"], t, win, boca=True) < 0.8:
+                    ok = False
+                    break
+            self.auto = viejo
+            if ok:
+                return it
+        return None
 
     def vista_at(self, tt):
         """(nombre de la vista, segundos desde el cambio, transición), según el plan por frase."""

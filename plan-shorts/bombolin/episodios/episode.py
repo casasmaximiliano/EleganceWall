@@ -154,7 +154,9 @@ EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "�
 # caras nuevas (26/12, 3d/caras.py): se piden con CARA(quién, "risa" | "miedo" | "enojo" | "verguenza") y salen solas
 # con estas palabras
 EMO_NUEVAS = ("risa", "miedo", "enojo", "verguenza")
-EMO_MIEDO = ("¡qué miedo", "tengo miedo", "me da miedo", "me asust")
+EMO_MIEDO = ("¡qué miedo", "tengo miedo", "me da miedo", "me asust", "me tiembl", "no me animo", "¡no puedo", "¡socorro", "¡auxilio")
+EMO_DURA = os.environ.get("BOMBOLIN_EMO_DURA", "1") != "0"  # 1/1/2027: la emoción dura y los que escuchan se preocupan (nadie sonríe si otro sufre)
+EMO_ALIVIO = ("¡bravo", "¡lo log", "¡sí", "¡viva", "gracias", "ja, ja", "ji, ji", "je, je", "¡qué rico", "¡hurra", "ya pasó", "¡qué bien", "¡genial", "¡bien")
 EMO_ENOJO = ("estoy enojad", "me enojé", "¡es mío", "¡es mía", "¡no es justo", "¡basta")
 EMO_VERGUENZA = ("fue sin querer", "fui yo", "me da vergüenza", "perdón, ", "¡ups")
 EMO_SUENO = ("sueño", "bostez", "aaauh", "me duermo", "a dormir", "cansad", "zzz…")
@@ -2252,6 +2254,27 @@ class Painter:
                 r0 = t0 + 0.45 + 0.13 * (sum(map(ord, c)) % 4)
                 if e_ and r0 <= tt <= r0 + (1.3 if e_ == "sorpresa" else 2.2):
                     return e_
+            if EMO_DURA:
+                return self._emo_dura(c, cur, tt)
+        return None
+
+    def _emo_dura(self, c, cur, tt):
+        """La cara entre frases: quien tuvo miedo, tristeza o enojo la conserva hasta 5 s (o hasta que algo lo alivia)
+        y los demás quedan preocupados («triste») mientras tanto, en vez de volver enseguida a la sonrisa de siempre."""
+        for t0, dur, sp, txt in reversed(cur):
+            if tt - t0 - dur > 5.0:
+                return None
+            if any(k in (txt or "").lower() for k in EMO_ALIVIO):
+                return None
+            e = "miedo" if "¡aaa" in (txt or "").lower() else emo_texto(txt)
+            if sp == "ALL" or e not in ("miedo", "triste", "enojo"):
+                if sp == c and tt > t0 + dur + 0.25:
+                    return None  # ya dijo otra cosa: la de siempre
+                continue
+            if sp == c:
+                return e
+            if tt > t0 + 0.45 + 0.13 * (sum(map(ord, c)) % 4):
+                return "miedo" if c == "LULA" else "triste"  # (Lula triste llueve: demasiado para estar preocupada)
         return None
 
     def gesto_ojos(self, c, bl, fi):
@@ -3840,7 +3863,7 @@ class Painter:
         """Qué plano es este cuadro: si cambia, es un corte (la cámara salta adrede); si no, se mueve suave."""
         if self.mcur is not None:
             p = self.mcur["esc"].plan_at(tt)
-            return (si, self.mcur["vn"]) + ((p.get("kind"), p.get("sp")) if p else (None, None))
+            return (si, self.mcur["vn"]) + ((p.get("kind"), p.get("sp")) if p else (None, None)) + (getattr(self, "_cam_auto", None),)
         idx = sum(1 for e in self.events if e["seg"] == si and e["t"] - 0.05 <= tt)
         return (si, idx, speaking)
 
@@ -3851,7 +3874,7 @@ class Painter:
         Ahora, dentro de un plano, se mantiene la corrección anterior mientras siga sirviendo, y cuando hace falta otra
         la cámara va hacia ella en ~0,12 s. Al cambiar de plano se usa la corrección nueva directo (es un corte)."""
         base = np.array(cam, dtype=np.float64)
-        if self.mcur is not None and (self.mcur["esc"].plan_at(tt) or {}).get("abierto"):
+        if self.mcur is not None and ((self.mcur["esc"].plan_at(tt) or {}).get("abierto") or getattr(self, "_cam_auto", None)):
             self._cam_st = None  # plano abierto pedido: entra todo el escenario, sin buscar recortes
             return float(cam[0]), float(cam[1]), float(max(1.0, cam[2]))
         raw = np.array(self.sin_cortes(*cam, speaking), dtype=np.float64)
@@ -3889,7 +3912,9 @@ class Painter:
         p = esc.plan_at(tt)
         seg_ = esc.seguimiento(tt, W, H, self.mcur["ox"]) if not self.mcur["ox"] or (W < H and esc.carrera is None) else None  # la cámara acompaña a alguien (mundo.seguimiento)
         if seg_:
+            self._cam_auto = next((c["ta"] for c in esc.auto if c["ta"] <= tt < c["tb"]), None) if getattr(esc, "auto", None) else None
             return seg_
+        self._cam_auto = None
         sp = p["sp"] if p else None
         if p:  # el acercamiento lento cuenta desde que empezó el plano (no desde la frase: si el plano sigue, no salta)
             j = esc.plan.index(p)

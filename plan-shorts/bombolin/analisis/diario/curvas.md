@@ -28,3 +28,14 @@ Notas: cada curva tiene un punto por cada 1 % del video, así que la caída se u
 | Farol | 27/12 | | | 1147 | 17 |
 | Galleta | antes del 22/12 | 2 | – | 3 | 3 |
 (– = sin fila en Windsor.) Referencia del 5 al 19/12: 600 a 1 600 por día. Sigue cortado.
+
+## 1/1: comparados con YouTube (rendimiento relativo: 0,50 = la mitad de los videos de igual duración retiene menos)
+| Video | 0:15 | 0:30 | 1:00 | 3:00 |
+|---|---|---|---|---|
+| Jarrón (3 088 vistas, el mejor) | 78 % (0,43) | 53 % (0,27) | 38 % (0,24) | 22 % (0,27) |
+| Tobogán | 80 % (0,23) | 54 % (0,18) | 34 % (0,19) | 18 % (0,23) |
+| T-Rex | 75 % (0,24) | 51 % (0,19) | 34 % (0,22) | 17 % (0,26) |
+| Farol (38 min) | – | – (0,40 en el primer punto) | 41 % (0,25) | 23 % (0,29) |
+| Canciones de Navidad | 76 % (0,23) | 48 % (0,20) | 34 % (0,22) | 18 % (0,23) |
+| Galleta | 81 % (0,23) | 39 % (0,15) | 23 % (0,18) | 10 % (0,20) |
+**Lectura:** en los primeros 3 minutos perdemos contra 7 u 8 de cada 10 videos de igual duración. Meta nueva: 0,35 a los 0:30. El Tobogán tuvo más vistas que el T-Rex con la misma curva: la retención no explica sola las vistas.

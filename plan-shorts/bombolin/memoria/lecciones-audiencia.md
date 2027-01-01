@@ -34,3 +34,8 @@
 - Se aplica ya: comienzo con una sola situación física que se entienda en mudo, como mucho 3 frases antes de 0:20; recopilación con el mejor arranque primero; capítulos cerca de 12–14 min hasta que mejore el arranque (los especiales, más).
 - **Decidido por el usuario (28/12):** al final de los capítulos, después de resolver el problema: «¡Suscríbanse para otra aventura!» (sin «mamá, papá»).
 - **Reels (28/12):** en Facebook, Instagram y TikTok quedan 2 por día, sin cambios. En YouTube hay que analizar si conviene 1 ó 2 por día: comparar la semana del 28/12 al 3/1 (2 por día, ya programados) con la del 4 al 10/1 (1 por día) en vistas, suscriptores y horas de los videos largos.
+
+## 1/1/2027 — por qué se van en el primer minuto
+- Tobogán: un plano fijo de 19,4 s (0:05 a 0:25), con Lula y Zumbi sonriendo mientras Toto tenía miedo, coincide con la mayor caída (0:07 a 0:44). Coincidencia medida, causa supuesta.
+- El especial tuvo un plano cada 5,8 s en las escenas habladas; los exitosos, uno cada 1,6 a 3,1 s. Arreglado en el motor: cortes automáticos y emociones que duran.
+- Más clics no alcanzan: el especial tuvo 5,7 % de clics y solo 14 700 impresiones; el Tobogán, 3,9 % y 40 800.

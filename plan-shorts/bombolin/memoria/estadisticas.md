@@ -7,6 +7,9 @@
 
 | Video | Fecha de la toma | Vistas | Clics | Promedio |
 |---|---|---|---|---|
+| **Día 31 especial «Se ESCAPÓ el Año Nuevo» (31/12)** | 1/1 12:34 (19 h 30) | **980** | 5,7 % | 1:38 de 20:01 |
+| **Canciones del T-REX (30/12)** | 1/1 12:34 (43 h) | **1 647** | 3,2 % | 2:08 de 13:29 |
+| **Día 30 «Toto no se anima al TOBOGÁN» (29/12)** | 1/1 (pública) | **2 028** | 3,9 % | 1:45 de 12:19 |
 | **Recopilación «¡Se apagó el FAROL!» 38 min (27/12)** | 29/12 08:56 (39 h) | **1 164** | 3,2 % | 3:12 de 38:21 |
 | **Día 29 «Zumbi oyó un RUIDO en la oscuridad» (28/12)** | 29/12 08:55 (15 h) | **73** | 5,0 % | 1:37 |
 | **Día 28 «¡SHHH! No despiertes al T-REX» (26/12)** | 28/12 12:25 (43 h) | **1 650** | 3,7 % | 2:01 de 13:42 |
@@ -184,3 +187,9 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 - Canal: 49 615 vistas, **73 suscriptores** (68 el 29/12). Tobogán 2 009 vistas públicas, Zumbi 84, farol 1 168, T-Rex 1 650. Curva del Tobogán: todavía sin datos.
 - Estudio de 32 videos día por día: `analisis/por_que_crecen_30-12.md` (dos etapas; el goteo se cortó entre el 18 y el 21/12).
 - vidIQ: se gastaron unos 50 créditos.
+
+## 1/1/2027, 12:34 — capturas y grabación del usuario, más vidIQ y Windsor
+- **Especial de Año Nuevo (19 h 30):** 980 vistas (6.º de 10), clics 5,7 % (sobre lo habitual), promedio 1:38 (0:12 menos), 29,6 h, +2 suscriptores, 14 700 impresiones: empezaron a las 2 h, llegaron casi todas antes de las 5 h y se cortaron. Sugeridos 96,2 %. Curva todavía sin datos.
+- **Canciones del T-REX (43 h):** 1 647 vistas (2.º de 10), 38 000 impresiones, 3,2 %, 2:08 (0:10 más), 63,5 h (33,5 más), +4 suscriptores, 46 % a los 0:30 (lo habitual); sigue por debajo de lo habitual desde el minuto 1. Sugeridos 92,6 %. Viene de «Abejita Chiquitita» 1,1 %, «La Vaca Lola» 0,6 %, «Los Pollitos» 0,5 %. TV 68,5 %, celular 26,8 %. México 22,7 %, Argentina 12,2 %, Perú 9,7 %. 96,1 % público nuevo. Me gusta 60 %.
+- **Tobogán, curva (vidIQ):** 0:30 54 % · 1:00 34 % · 3:00 18 %. Mayor caída: 0:07 a 0:44, de 101 % a 44 %. 2 005 vistas, 1:45, +6 suscriptores.
+- **Canal:** 52 949 vistas, 81 suscriptores, 69 videos. Shorts nuevos: «10, 9, 8… Feliz AÑO NUEVO» 97 en un día; los demás, 0 a 41.

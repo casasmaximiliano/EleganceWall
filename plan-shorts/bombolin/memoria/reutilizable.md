@@ -192,3 +192,8 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Objetos en la mano:** `adelante=True` (delante de la cara de quien lo lleva), `tambalea=GRADOS`, `cola=True` (agarrado con la cola: al girar pasa por detrás). Lluvia de sabores: `mode="rain", sabores=True`.
 - **Rorro** ya tiene cinco caras de frente y de costado: `bash 3d/caras_rorro.sh risa miedo sorpresa triste verguenza`.
 - **Rosaura:** la pose «Rosaura lengua» es la de acostada: no usarla si está de pie (se ve gigante). Para lamer: que se acerque y `POSE(RS, "Rosaura rugido")`.
+
+## Ritmo y emociones automáticos (1/1/2027)
+- `mundo.Escena._ritmo`: ningún plano de más de ~3,5 s en los primeros 3 min (5 s después): acerca al que habla o al que escucha y vuelve. Apagar: `BOMBOLIN_RITMO=0`. No actúa en vertical, carreras ni canciones.
+- `episode._emo_dura`: miedo, tristeza y enojo duran hasta 5 s o hasta un alivio («¡Bravo!», risa), y los demás se preocupan. Apagar: `BOMBOLIN_EMO_DURA=0`.
+- `herramientas/revisar_ritmo.py`: lista los planos largos y los personajes chiquitos. Lo que no pudo cortar se arregla con CAM a mano.
