@@ -2455,11 +2455,11 @@ def _coro_31(n=0, final=False):
     lleno = [_fu("sauce", -7, 13.5, 6.5, 0.3, sube=0.8), _fu("sauce", 7, 13.5, 6.5, 0.6, sube=0.8)] if final else [_fu(("crisantemo", "palmera", "anillo", "sauce")[n], -7.5, 11.5, 4.6, 0.4, col=("dorado", "verde", "violeta", "dorado")[n]), _fu(("cruz", "corazon", "estrella", "sauce")[n], 7.5, 11.5, 4.6, 1.0, col=("celeste", "rosa", "dorado", "dorado")[n])]
     return [
         # «¡Diez, nueve, ocho, siete, seis!»
-        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), *[_num(q, t, vida=0.62) for q, t in (("10", 0.05), ("9", 0.38), ("8", 0.70), ("7", 1.20), ("6", 1.70))], *[_ac(w, "palmas", bpm=120) for w in ("PIPO", "TOTO", _YO)], _ac("ABU", "meneo", bpm=120)]),
+        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), *[_ac(w, "palmas", bpm=120) for w in ("PIPO", "TOTO", _YO)], _ac("ABU", "meneo", bpm=120)]),
         # «¡Cinco, cuatro, todos lo ven!»
-        ("beach", f"{a} {b} {c}".replace("LULA", "LULA:happy"), [*_va31(), *_pos(**{a: (-2.2, -0.4), b: (0.3, -0.6), c: (2.7, -0.2)}), _num("5", 0.05), _num("4", 0.62), _ac(a, "senalar", hacia="cielo"), _ac(b, "mirar_camara"), _ac(c, "saltitos"), *_emo29("sorpresa", c)]),
+        ("beach", f"{a} {b} {c}".replace("LULA", "LULA:happy"), [*_va31(), *_pos(**{a: (-2.2, -0.4), b: (0.3, -0.6), c: (2.7, -0.2)}), _ac(a, "senalar", hacia="cielo"), _ac(b, "mirar_camara"), _ac(c, "saltitos"), *_emo29("sorpresa", c)]),
         # «¡Tres, dos, uno! ¡Pum, pum, pum!»
-        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), _num("3", 0.05, vida=0.42), _num("2", 0.40, vida=0.42), _num("1", 0.72, vida=0.42), *todo, *[_ac(w, "saltar_alto") for w in sal]]),
+        ("beach", _TODOS31, [*_va31(), *_pos(**_T31), *todo, *[_ac(w, "saltar_alto") for w in sal]]),
         # «¡Año Nuevo, ya llegaste tú!»
         ("beach", _TODOS31, [*_va31(), *_pos(**_T31), _fu("letras", 0, 11.6, 6.2, 0.35, texto="2027", vida=3.4, sube=0.5, vol=0.0), *lleno, *[_ac(w, "brazos_arriba") for w in ("PIPO", "TOTO", "LULA", "ABU")], _ac(_YO, "girar"), *_emo29("risa", "PIPO", "TOTO", _YO), dict(mode="sparkle", who=_YO)]),
     ]

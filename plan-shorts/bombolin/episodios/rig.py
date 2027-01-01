@@ -14,6 +14,7 @@ from collections import OrderedDict
 from PIL import Image, ImageChops
 
 import codos
+import labios as LB
 
 # resolución de trabajo: con las capas en alta (<rig>/hd, 1440 px) se arma a 900 px o más; sin ellas, 630 px
 _HD = os.path.isdir(os.path.join(os.environ.get("BOMBOLIN_RIG") or ".", "PIPO", "hd"))
@@ -88,6 +89,9 @@ def _correr(cfg, i, d):
         per[i]["x"], per[i]["-x"] = max(4, per[i]["x"] - d), max(4, per[i]["-x"] + d)
 
 
+PARCHES = {}  # bocas fabricadas (labios.py): solo la zona de la boca, livianas
+
+
 class Rig:
     enojo = False  # con la cara de enojo, las pupilas se recortan con el párpado bajo (3d/caras.py)
 
@@ -113,7 +117,32 @@ class Rig:
     def img(self, fname):
         return MEM.get((self.dir, fname), lambda: self._leer(fname))
 
+    def _hay(self, fname):
+        """¿Existe el dibujo? (las bocas fabricadas de labios.py existen si existe la boca abierta)."""
+        return os.path.exists(os.path.join(self.dir, LB.real(fname)))
+
+    def _cara(self, f, gx, gy, pup, hd=0, hp=(0, 0)):
+        """Cara o cuerpo con su boca. Boca fabricada («…_m1A3_c0.png»): la cara cerrada con sus pupilas + el parche de la boca."""
+        k = LB.VIRT.search(f)
+        f0, f1 = (LB.VIRT.sub("_m0", f), LB.real(f)) if k else (f, None)
+        if k and not self._hay(f0):
+            f0, f1, k = f1, None, None
+        mk = lambda: self._with_pupils(self.img(f0), gx, gy)  # noqa: E731
+        if not k:
+            def todo():
+                b = mk() if pup else self.img(f0)
+                return b.rotate(hd, resample=Image.BICUBIC, center=(hp[0] * WS, hp[1] * WS)) if hd else b
+            return self._memo(("head" if hd else "bodyp", f0, gx, gy, hd, pup), todo) if (pup or hd) else self.img(f0)
+        base = self._memo(("bodyp", f0, gx, gy, 0, True), mk) if pup else self.img(f0)
+        kk = (self.dir, f, self.N)
+        if kk not in PARCHES:
+            PARCHES[kk] = LB.parche(self.img(f0), self.img(f1), k.group(1) + k.group(2))
+        if PARCHES[kk] is None:
+            return self._cara(f1 if int(k.group(2)) >= 3 else f0, gx, gy, pup, hd, hp)
+        return LB.girar(LB.pegar(base, PARCHES[kk]), hd, (hp[0] * WS, hp[1] * WS))
+
     def _leer(self, fname):
+        fname = LB.real(fname)
         p = os.path.join(self.dir, fname)
         if not os.path.exists(p):
             return None
@@ -421,14 +450,14 @@ class Rig:
         gx, gy = q(gx), q(gy)
         has_head = "head" in cfg.get("order", [])
         body_f = "body.png" if has_head else (f"body_{mood}_m{m}_c{c}.png" if mood and
-                                              os.path.exists(os.path.join(self.dir, f"body_{mood}_m{m}_c{c}.png"))
+                                              self._hay(f"body_{mood}_m{m}_c{c}.png")
                                               else f"body_m{m}_c{c}.png")
         pie_lay, baja = None, 0
         ks = min(4, int(round(sentado * 4)))
         if pie and not ks and pie[1] > 0.02 and cfg.get("pies"):  # patada (3d/pies.py): el cuerpo sin ese pie y el pie movido
             s_ = "R" if pie[0] > 0 else "L"
-            sin = f"body_sinpie_{s_}.png" if has_head else f"body_sinpie_{s_}_m{min(m, 1)}_c0.png"
-            if os.path.exists(os.path.join(self.dir, sin)) and s_ in cfg["pies"]:
+            sin = f"body_sinpie_{s_}.png" if has_head else f"body_sinpie_{s_}_m{m}_c0.png"
+            if self._hay(sin) and s_ in cfg["pies"]:
                 body_f = sin
                 u = round(pie[1] * 8) / 8
                 pv = cfg["pies"][s_]["pivot"]
@@ -452,26 +481,21 @@ class Rig:
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
         for name in cfg.get("order", ["body"]):
             if name == "body":
+                body_f = body_f if self._hay(body_f) else LB.real(body_f)
                 # (con un pie en el aire no hay capa de ojos cerrados: se ven abiertos, con sus pupilas, no en blanco)
                 self._cerrada = body_f.replace("_c0.png", "_c1.png")
-                if not has_head and (c == 0 or body_f.endswith("_c0.png")):
-                    lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
-                else:
-                    lay = self.img(body_f)
+                lay = self._cara(body_f, gx, gy, not has_head and (c == 0 or body_f.endswith("_c0.png")))
                 if ks:
                     lay, pie_lay, baja = self._cuerpo_sentado(body_f + f"{gx}{gy}", lay, ks)
             elif name == "head":
                 hf = f"head_m{m}_c{c}.png"
-                if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
+                if mood and self._hay(f"head_{mood}_m{m}_c{c}.png"):
                     hf = f"head_{mood}_m{m}_c{c}.png"  # cara con emoción (sorpresa, triste)
                 self._cerrada = hf.replace("_c0.png", "_c1.png")
                 hp = cfg["head_pivot"]
                 hd = round(head)
 
-                def mk():
-                    base = self._with_pupils(self.img(hf), gx, gy) if c == 0 else self.img(hf)
-                    return base.rotate(hd, resample=Image.BICUBIC, center=(hp[0] * WS, hp[1] * WS)) if hd else base
-                lay = self._memo(("head", hf, gx, gy, hd), mk)
+                lay = self._cara(hf, gx, gy, c == 0, hd, hp)
             elif name.startswith("arm_"):
                 side = name.split("_")[1]
                 lay = self._rot(name + ".png", arm_l if side == "L" else arm_r, cfg["arms"][side]["pivot"])
@@ -602,10 +626,10 @@ class Orient(Rig):
         q = lambda v: round(v * 4) / 4  # noqa: E731
         gx, gy = q(gx), q(gy)
         order = list(cfg.get("order", ["body", "legs", "head"]))
-        has_head = "head" in order and os.path.exists(os.path.join(self.dir, f"head_m{m}_c{c}.png"))
+        has_head = "head" in order and self._hay(f"head_m{m}_c{c}.png")
         cands = ([f"body_{mood}_m{m}_c{c}.png", f"body_{mood}_m{m}.png"] if mood else []) + [f"body_m{m}_c{c}.png", f"body_m{m}.png",
                                                                      "body_m0.png", "body.png"]
-        body_f = next((f for f in cands if os.path.exists(os.path.join(self.dir, f))), "body.png")
+        body_f = next((f for f in cands if self._hay(f)), "body.png")
         ojos = bool(cfg.get("eyes")) and self.img("eyes_mask.png") is not None and self.img("pupil.png") is not None
         tinte = LULA_COLOR.get(mood) if body_f == "body.png" and os.path.basename(os.path.dirname(self.dir.rstrip("/"))) == "LULA" else None
         out = Image.new("RGBA", (self.N, self.N), (0, 0, 0, 0))
@@ -618,22 +642,19 @@ class Orient(Rig):
                     lay = self.img("legs_parado_entera.png")
             elif name == "body":
                 if not has_head and c == 0 and ojos:
-                    lay = self._memo(("bodyp", body_f, gx, gy), lambda: self._with_pupils(self.img(body_f), gx, gy))
+                    lay = self._cara(body_f, gx, gy, True)
                 else:
-                    lay = self.img(body_f) if tinte is None else self._memo(("tinte", mood), lambda: tenir_nube(self.img(body_f), tinte))
+                    lay = self._cara(body_f, gx, gy, False) if tinte is None else self._memo(("tinte", mood), lambda: tenir_nube(self.img(body_f), tinte))
             elif name == "head":
                 if not has_head:
                     continue
                 hf = f"head_m{m}_c{c}.png"
-                if mood and os.path.exists(os.path.join(self.dir, f"head_{mood}_m{m}_c{c}.png")):
+                if mood and self._hay(f"head_{mood}_m{m}_c{c}.png"):
                     hf = f"head_{mood}_m{m}_c{c}.png"  # cara con emoción (sorpresa, triste)
                 hp = cfg.get("head_pivot", [450, 450])
                 hd = round(head)
 
-                def mk():
-                    base = self._with_pupils(self.img(hf), gx, gy) if (c == 0 and ojos) else self.img(hf)
-                    return base.rotate(hd, resample=Image.BICUBIC, center=(hp[0] * WS, hp[1] * WS)) if hd else base
-                lay = self._memo(("head", hf, gx, gy, hd), mk)
+                lay = self._cara(hf, gx, gy, c == 0 and ojos, hd, hp)
             elif name.startswith(("arm_", "wing_")):
                 grupo = "arms" if name.startswith("arm_") else "wings"
                 side = name.split("_", 1)[1].replace("_front", "")

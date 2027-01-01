@@ -9,6 +9,7 @@ Uso: python3 programa.py --voices DIR --out DIR --dias 1,2,3 [--what prog,short]
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import subprocess
 import sys
@@ -143,6 +144,69 @@ def lib_pick(kind, n, used):
     return lst[i]
 
 
+def _tramos_voz(a, piso=0.02, hueco=0.0):
+    """[(inicio, fin)] en muestras de los pedazos con voz (ventanas de 10 ms)."""
+    n = SR // 100
+    e = np.sqrt((a[:len(a) // n * n].reshape(-1, n).astype(np.float64) ** 2).mean(1)) if len(a) >= n else np.zeros(0)
+    on = e > piso * (np.percentile(e, 97) if len(e) else 1)
+    out = []
+    for i in np.nonzero(on)[0]:
+        if out and i * n - out[-1][1] <= hueco:
+            out[-1][1] = (i + 1) * n
+        else:
+            out.append([i * n, (i + 1) * n])
+    return out
+
+
+def _unir(peds, silencios):
+    """Une pedazos con un silencio (segundos) entre cada uno, sin chasquidos."""
+    k = SR // 200
+    r = np.linspace(0, 1, k, dtype=np.float32)
+    out = []
+    for i, p in enumerate(peds):
+        p = p.astype(np.float32).copy()
+        if len(p) > 2 * k:
+            p[:k] *= r
+            p[-k:] *= r[::-1]
+        out += [p] + ([np.zeros(int(silencios[i] * SR), np.float32)] if i < len(silencios) else [])
+    return np.concatenate(out)
+
+
+def pulir_voz(a, text):
+    """(1/1/2027) La voz sin silencios de sobra: 0,04 s al principio, 0,08 s al final y ninguna pausa interna de más de 0,45 s (0,65 con «…»).
+    Una cuenta («¡DIEZ! ¡NUEVE!…») va a un número por segundo, para que se oiga, se vea y los chicos cuenten."""
+    import labios
+    import numeros
+    a = np.asarray(a, np.float32)
+    if len(a) < 0.2 * SR or not np.abs(a).max() > 0.01:
+        return a
+    v = _tramos_voz(a, hueco=int(0.3 * SR))
+    if not v:
+        return a
+    a = a[max(0, v[0][0] - int(0.04 * SR)):v[-1][1] + int(0.08 * SR)]
+    ns = numeros.cuenta(text)
+    if len(ns) >= 3 and len(ns) == len(re.findall(r"\w+", text)):
+        ev = dict(t=0.0, a=a, text=text, sp="ALL")
+        labios.poner([ev], SR)
+        ps = ev.get("pals")
+        if ps and len(ps) == len(ns):
+            peds = [a[max(0, int((x - 0.07) * SR)):int((y + 0.10) * SR)] for x, y in ps]
+            return _unir(peds, [max(0.0, numeros.PASO - len(p) / SR) for p in peds[:-1]])
+        return a
+    v = _tramos_voz(a, hueco=int(0.3 * SR))
+    mx = 0.65 if "…" in text else 0.45
+    if any((q[0] - p[1]) / SR > mx + 0.1 for p, q in zip(v, v[1:])):
+        b = [0] + [x for p, q in zip(v, v[1:]) for x in ((p[1] + int(0.06 * SR), q[0] - int(0.04 * SR)) if (q[0] - p[1]) / SR > mx + 0.1 else ())] + [len(a)]
+        peds = [a[x:y] for x, y in zip(b[::2], b[1::2])]
+        a = _unir(peds, [mx - 0.10] * (len(peds) - 1))
+    return a
+
+
+def mudas(events):
+    """Frases que quedaron sin voz. Con una sola, no se renderiza (el especial salió con 13 coros mudos)."""
+    return [(round(e["t"], 1), e["sp"], e["text"]) for e in events if not e.get("words") and not e.get("mute") and not (len(e["a"]) and np.abs(e["a"]).max() > 0.01)]
+
+
 def timeline(segs, vdir, cache):
     events, tt = [], 0.05
     base = 0.0
@@ -174,6 +238,7 @@ def timeline(segs, vdir, cache):
                 a = R.tts(R.GUESTS.get(g, (None, "GM"))[1], text, vdir, cache, echo=(g == "Eco"))
             else:
                 a = R.tts(sp, text, vdir, cache)
+            a = pulir_voz(a, text)
             events.append(dict(t=tt, a=a, sp=sp, text=text, seg=si))
             tt += len(a) / SR + (0.45 if E.STYLE2 else 0.8)
         if sg["kind"] == "end":

@@ -45,15 +45,33 @@ def main():
         r = T._parte_job((dia, voces, cache, round(nf * uno / K), round(nf * (uno + 1) / K), nom(uno), W, H))
         return r[1] or 0
     os.makedirs(out, exist_ok=True)
-    if not glob.glob(os.path.join(out, "*.wav")):  # el sonido entero, una sola vez, en un proceso aparte (después libera la memoria)
-        subprocess.run([sys.executable, "-c", f"""
-import sys, wave; sys.path.insert(0, {os.path.join(B, 'episodios')!r})
+    # el sonido entero en un proceso aparte (después libera la memoria). 1/1/2027: se rehace solo si cambió algún tiempo; no arranca con
+    # una voz muda (el especial salió con 13 coros mudos) ni mezcla tramos de otra versión del guion
+    r = subprocess.run([sys.executable, "-c", f"""
+import sys, wave, hashlib, os; sys.path.insert(0, {os.path.join(B, 'episodios')!r})
 import numpy as np, taller as T
 segs, ev, tot = T._armar({dia}, {voces!r}, {cache!r})
-mix = T.RT.mezclar({dia}, segs, ev, tot, False)
-mix = T.E.mix_audio(segs, ev, tot, False) if mix is None else mix
-w = wave.open({os.path.join(out, f'Bombolin_Dia{dia}.wav')!r}, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(T.PG.SR)
-w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()"""], check=True, stdout=subprocess.DEVNULL)
+mudas = T.PG.mudas(ev)
+if mudas:
+    print('VOCES MUDAS, no se renderiza:', mudas, file=sys.stderr); sys.exit(7)
+import labios
+labios.poner(ev, T.PG.SR, pedir=False)
+sin = [(round(e['t'], 1), e['text']) for e in ev if not e.get('words') and not e.get('letras')]
+if sin:
+    print('AVISO, voces sin tiempos de letras (boca vieja):', sin, file=sys.stderr)
+fir = hashlib.md5(repr([(round(e['t'], 3), len(e['a']), e['text']) for e in ev]).encode()).hexdigest()
+wav, ft = {os.path.join(out, f'Bombolin_Dia{dia}.wav')!r}, {os.path.join(out, 'tiempos.txt')!r}
+vieja = open(ft).read() if os.path.exists(ft) else ''
+if vieja and vieja != fir and [f for f in os.listdir({out!r}) if f.startswith('t') and f.endswith('.mp4')]:
+    print('Los tramos de la carpeta son de otra versión del guion: usa una carpeta nueva', file=sys.stderr); sys.exit(8)
+if vieja != fir or not os.path.exists(wav):
+    mix = T.RT.mezclar({dia}, segs, ev, tot, False)
+    mix = T.E.mix_audio(segs, ev, tot, False) if mix is None else mix
+    w = wave.open(wav, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(T.PG.SR)
+    w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+    open(ft, 'w').write(fir)"""], stdout=subprocess.DEVNULL)
+    if r.returncode:
+        return r.returncode
     quiero = [i for p in (solo or f"0-{K - 1}").split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
     cola, corre, fallos = [i for i in quiero if not os.path.exists(nom(i)) and not largo(i)], {}, {}
     ult = 0

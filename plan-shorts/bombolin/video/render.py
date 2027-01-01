@@ -354,6 +354,8 @@ def chorus(text, vdir, cache):
         base = out + ".base.wav"
         if use_eleven():  # una sola locución (voz de Bombolín) y copias con otro tono: el coro va sincronizado
             b = tts_eleven("PIPO", text, cache)
+            if not np.abs(b).max() > 0.01:  # silencio provisorio (prueba sin voces): NUNCA se guarda como voz del coro
+                return b                    # (1/1/2027: así salió muda la cuenta regresiva del especial)
             with wave.open(base, "wb") as w:
                 w.setnchannels(1)
                 w.setsampwidth(2)

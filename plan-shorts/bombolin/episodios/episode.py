@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import rapido  # noqa: E402  (giros, ampliaciones, viñeta y mezcla con OpenCV)
+import labios as LB  # noqa: E402  (bocas y palabras a tiempo con la voz)
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
 import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
 import unicodedata  # noqa: E402
@@ -385,7 +386,12 @@ def guest_img(name, mouth, h):
     base, k = GUEST_ALIAS.get(name, (name, 1.0))
     key = (base, mouth)
     if key not in _GST:
-        p = os.path.join(GUEST3D_DIR, f"{base}_{mouth}.png")
+        fab = re.search(r"1([AEO]\d)$", str(mouth))  # boca fabricada según la voz (labios.py)
+        raiz = str(mouth)[:fab.start()] if fab else ""
+        p = os.path.join(GUEST3D_DIR, f"{base}_{raiz + '1' if fab else mouth}.png")
+        p0 = os.path.join(GUEST3D_DIR, f"{base}_{raiz}0.png")
+        if fab and not (os.path.exists(p) and os.path.exists(p0)):
+            fab, p = None, p0
         if not os.path.exists(p):
             p = os.path.join(GUEST3D_DIR, f"{base}_0.png")
         if not os.path.exists(p):
@@ -393,6 +399,11 @@ def guest_img(name, mouth, h):
         else:
             from PIL import ImageEnhance
             im = Image.open(p).convert("RGBA")
+            if fab:
+                im = LB.sintetizar(Image.open(p0).convert("RGBA"), im, fab.group(1))
+                viejas = [k_ for k_ in _GST if re.search(r"1[AEO]\d$", str(k_[1]))]
+                for k_ in viejas[:max(0, len(viejas) - 40)]:  # memoria: solo las últimas
+                    del _GST[k_]
             a = im.getchannel("A").point(lambda v: 0 if v < 60 else v)  # sin la sombra tenue (caja gris)
             im = ImageEnhance.Contrast(ImageEnhance.Color(im.convert("RGB")).enhance(1.15)).enhance(1.08).convert("RGBA")
             im.putalpha(a)
@@ -911,6 +922,7 @@ FACING = {"PIPO": -1, "ABU": -1}
 class Painter:
     def __init__(self, W, H, ep, lang, segs, events, nf, short):
         self.W, self.H, self.ep, self.lang, self.segs, self.events, self.short = W, H, ep, lang, segs, events, short
+        LB.poner(events, SR)  # el tiempo de cada letra de cada voz: bocas, números, acciones en una palabra
         self.sp = load_3d_sprites(SPRITE_DIR) if SPRITE_DIR else build_sprites()
         from rig import load_rigs, load_guest_rigs
         self.rigs = load_rigs(os.environ.get("BOMBOLIN_RIG"), self.sp) if STYLE2 else {}
@@ -983,10 +995,27 @@ class Painter:
                     self.vivos[si] = VV.Vivos(st_, evs, esc, OBJ3D_DIR, outline=lambda im: outline(im, px=5),
                                               realzar=_realzar)
 
+    def _labios(self, c, fi):
+        """Boca según las letras de la voz (labios.py, 1/1/2027): 0, «1A3»… o None si ninguna voz suya con tiempos suena ahora.
+        En los coros («ALL») cantan y cuentan todos los que están, también Abu y los invitados."""
+        if not hasattr(self, "_voces"):
+            self._voces = sorted((e["t"] - 0.1, e["t"] + len(e["a"]) / SR + 0.3, k, e) for k, e in enumerate(self.events) if e.get("text"))
+        t, v = fi / FPS, None
+        for a, b, _, e in self._voces:
+            if a > t:
+                break
+            if b > t and (e["sp"] == c or e["sp"] == "ALL" and "dormid" not in c):
+                m = LB.boca(e, t, SR)
+                v = m if v is None or (m and not v) else v
+        return v
+
     def boca(self, c, fi, is_sp):
         """Boca abierta o cerrada: se abre en tramos de 1/8 s (uno sí, uno no) mientras suena su voz. Se decide
         por tramo entero con el volumen promedio del tramo (antes, cuadro por cuadro: al final de una frase el
         volumen cruzaba el umbral un solo cuadro y la boca se abría 1/60 s sin sonido)."""
+        v = self._labios(c, fi)
+        if v is not None:
+            return v
         arr = self.talk.get(c)
         if not is_sp or arr is None:
             return 0
@@ -1433,6 +1462,7 @@ class Painter:
         return self.bgs[si]
 
     def char_sprite(self, c, mouth, blink, fi, mood):
+        mouth = 1 if mouth else 0
         v = self.variant.get(c)
         if v and (v, mouth, blink) in self.sp:  # personaje modelado en 3D junto con su objeto (p. ej. TOTO-banera)
             return self.sp[(v, mouth, blink)]
@@ -1647,13 +1677,15 @@ class Painter:
                         w_t *= 1 - acc["quieto"]
                         if acc["camara"]:
                             self._acc_cam = it
-                    gm = 1 if (talking and int(tt * 8) % 2 == 0) else 0
-                    if acc and acc["boca"] is not None:
+                    gm = lab_ = self._labios(it, fi)
+                    if gm is None:
+                        gm = 1 if (talking and int(tt * 8) % 2 == 0) else 0
+                    if acc and acc["boca"] is not None and not isinstance(gm, str):
                         gm = acc["boca"]
                     if acc and acc["ojos"] and gm == 0:
                         gm = "c1"  # ojos cerrados si el modelo los tiene (Koala_c1.png); si no, el de siempre
                     em_ = self.emo(it) if STYLE2 and gm != "c1" else None  # cara con emoción, si está dibujada (3d/caras_invitados.py)
-                    if em_ and GUEST3D_DIR and os.path.exists(os.path.join(GUEST3D_DIR, f"{GUEST_ALIAS.get(g, (g, 1.0))[0]}_{em_}_{gm}.png")):
+                    if em_ and GUEST3D_DIR and os.path.exists(os.path.join(GUEST3D_DIR, f"{GUEST_ALIAS.get(g, (g, 1.0))[0]}_{em_}_{1 if gm else 0}.png")):
                         gm = f"{em_}_{gm}"
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
                     ps = self._pose_de(it)
@@ -1664,7 +1696,7 @@ class Painter:
                         resp = 1 + ((0.014 + 0.022 * w_r) * math.sin(2 * math.pi * tt / 3.4) if "dormida" in g else
                                     0.006 * math.sin(tt * 2.2) + 0.012 * abs(math.sin(tt * 6)) * w_t)
                         quien = ps or g
-                        g3 = guest_img(quien, gm if not ps else (1 if talking and int(tt * 8) % 2 == 0 else 0),
+                        g3 = guest_img(quien, gm if not ps else lab_ if lab_ is not None else (1 if talking and int(tt * 8) % 2 == 0 else 0),
                                        int(gh * POSE_ALTO.get(quien, 1.0)))
                         g3 = g3.resize((g3.width, max(1, round(g3.height * resp))), Image.BILINEAR)
                         if mc and g == "Rosaura" and not ps and pl[it]["walk"] > 0.01:  # camina de verdad: patas, cola y brazos
@@ -1687,7 +1719,7 @@ class Painter:
                         ori, der, quieto_g = yw
                     O = self._capa_orient(gr.orients, ori)
                     if O is not None:
-                        talking_m = 1 if (talking and int(tt * 8) % 2 == 0) else 0
+                        talking_m = lab_ if lab_ is not None else 1 if (talking and int(tt * 8) % 2 == 0) else 0
                         alto_g = pl[it]["alto"] if mc else e.height
                         s2, anc, osh, kk, sube, gw = self._dibujo_orient(O, talking_m, 0, self.emo(it) if STYLE2 else None, ciclo, dist, alto_g,
                                                                          e.height, der, tt, i, contorno=True,
@@ -1817,14 +1849,14 @@ class Painter:
             if acc:
                 if acc["ojos"]:
                     bl = 1
-                if acc["boca"] is not None:
+                if acc["boca"] is not None and not isinstance(mouth, str):  # si habla, manda la voz
                     mouth = acc["boca"]
                 if acc["camara"]:
                     self._acc_cam = c
             ojo_ = 0.0
             emo_ = self.emo(c) if STYLE2 and rg_ is not None else None
             if emo_ == "risa":  # se ríe: ojitos cerrados, la boca va y viene y el cuerpo rebota
-                bl, mouth = 1, 1 if math.sin(tt * 2 * math.pi * 3.4 + i) > -0.2 else 0
+                bl, mouth = 1, mouth if isinstance(mouth, str) else 1 if math.sin(tt * 2 * math.pi * 3.4 + i) > -0.2 else 0
             if MEJORAS and mc and rg_ is not None and fi >= FPS:
                 bl, ojo_ = self.gesto_ojos(c, bl, fi)
                 if c == "ABU":  # detrás de los lentes no se deforma nada
@@ -2204,7 +2236,7 @@ class Painter:
         if not hasattr(self, "_evs_cache"):
             self._evs_cache = {}
         if si not in self._evs_cache:
-            self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR, words=e.get("words")) for e in self.events
+            self._evs_cache[si] = [dict(t=e["t"], dur=len(e["a"]) / SR, words=e.get("words") or e.get("pals")) for e in self.events
                                    if e["seg"] == si]
         return self._evs_cache[si]
 
@@ -3040,7 +3072,7 @@ class Painter:
         def t_pal(k, w):
             if k >= len(evs):
                 return float("inf")
-            ws = evs[k].get("words")
+            ws = evs[k].get("words") or evs[k].get("pals")
             return ws[min(w, len(ws) - 1)][0] if ws else evs[k]["t"]
         if "desde_palabra" in it and tt < t_pal(it.get("frm", 0), it["desde_palabra"]):
             return False
@@ -3454,7 +3486,7 @@ class Painter:
                 hd = self.heads.get(who)
                 if fase == "antes" or k0 < 0 or not hd:
                     continue
-                ws = evs[k0].get("words") if it.get("palabra") is not None else None  # en canciones: con esa palabra
+                ws = (evs[k0].get("words") or evs[k0].get("pals")) if it.get("palabra") is not None else None  # en canciones: con esa palabra
                 s = tt - (ws[min(it["palabra"], len(ws) - 1)][0] if ws else evs[k0]["t"] + 0.25)
                 dur = (0.55 if ws else 0.7) if it.get("chico") else 1.1
                 if s < 0 or s > dur:
@@ -4169,14 +4201,14 @@ class Painter:
             else:
                 fr.alpha_composite(cam_crop(layer, cx, cy, z, W, H, Image.BICUBIC))  # más nítido en los acercamientos
                 fr = fr.convert("RGB")
-        if ev and sg["kind"] == "scene" and not sg.get("clip"):  # cuenta regresiva: el número gigante en el cielo
+        if ev and sg["kind"] == "scene":  # una cuenta, hablada o cantada: el número gigante justo en su palabra
             import numeros
             fr = numeros.pintar(W, H, fr, ev, tt, SR, F700)
         d = ImageDraw.Draw(fr, "RGBA")
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
             import cancion
             cancion.karaoke(self, d, ev, tt)
-        if ev and sg["kind"] == "scene" and not sg.get("clip") and not sg.get("dance") and not getattr(self, "corte_seco", False) and R.is_countdown(ev["text"]):
+        if ev and sg["kind"] == "scene" and not sg.get("clip") and not sg.get("dance") and not getattr(self, "corte_seco", False) and R.is_countdown(ev["text"]) and not ev.get("pals"):
             dur = len(ev["a"]) / SR
             k = int(min(2, (tt - ev["t"]) / (dur / 3)))
             ph = ((tt - ev["t"]) % (dur / 3)) / (dur / 3)
