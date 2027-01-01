@@ -43,3 +43,4 @@
 - Largo programado lun 4/1/2027 18:00 ART. Metricool id 495862501, uuid -6443622456936217597. QA: aprobado con observaciones (retoques aplicados después).
 - Fuentes sin abrir (salen de extractos del buscador): Maxi debe revisarlas antes del 4/1, sobre todo la regla de los $12,000.
 - Pendiente: Shorts (desde el 7/1 20:00, después de los de EP05) y "Probar y comparar" (mini B + título 2).
+- EP06 Shorts programados 7/1 20:00 a 11/1 13:00 ART: s1 498582834, s5 498583017, s3 498583129, s2 498583247, s4 498583418, s6 498583573, s8 498583701, s7 498583843. Pendiente: video relacionado en Studio tras el 4/1.
