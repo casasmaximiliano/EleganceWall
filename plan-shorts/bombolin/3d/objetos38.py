@@ -66,8 +66,12 @@ def _candado(x, z, y, icono, abierto):
         sphere((x, Y - 0.02, zz + 0.155), (0.03, 0.03, 0.03), mat("cer38", (235, 50, 60), 0.3), seg=20)
     else:
         am = mat("tob38", (255, 205, 50), 0.35)
-        _tubo([(x - 0.10 + 0.21 * t, Y, zz + 0.11 - 0.21 * (3 * t * t - 2 * t ** 3)) for t in [k / 40 for k in range(41)]], 0.035, am)
-        _tubo([(x - 0.10, Y, zz + 0.10 - 0.008 * k) for k in range(28)], 0.022, bl)
+        _tubo([(x - 0.05 + 0.20 * t, Y - 0.01, zz + 0.12 - 0.23 * (3 * t * t - 2 * t ** 3)) for t in [k / 40 for k in range(41)]], 0.046, am)
+        _tubo([(x + 0.14 + 0.002 * k, Y - 0.01, zz - 0.11) for k in range(20)], 0.046, am)
+        for xe in (-0.16, -0.06):                            # escalerita
+            _tubo([(x + xe, Y, zz + 0.16 - 0.008 * k) for k in range(40)], 0.018, bl)
+        for ze in (0.10, 0.03, -0.04, -0.11):
+            _tubo([(x - 0.16 + 0.01 * k, Y, zz + ze) for k in range(11)], 0.015, bl)
 
 
 def _corona(z=0.0, k=1.0, y=0.0):
@@ -117,7 +121,7 @@ def cofre(n):
     g = 62 if abierto else 0
     _tapa(ma, 1.08, 0.64, 0.0, 1.12, g)
     for x in (-0.98, 0.98):
-        o = _tapa(oro, 0.085, 0.64, 0.0, 1.12, g, 0.045, "flejetapa")
+        o = _tapa(oro, 0.085, 0.64, 0.0, 1.085 if abierto else 1.12, g, 0.045, "flejetapa")
         o.location.x += x
     if abierto:
         luz = mat("luz38", (255, 236, 150), 0.6)
