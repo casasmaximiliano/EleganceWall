@@ -52,7 +52,24 @@ def _cartel(n, alto, fuente):
     return im
 
 
-def pintar(W, H, fr, ev, tt, sr, fuente):
+def _lugar(W, H, w, h, cajas):
+    """(x, y, escala) donde el número no tapa a nadie: arriba al centro si se puede; si no, a un costado o más chico."""
+    mejor = None
+    for esc in (1.0, 0.8, 0.62):
+        for fx in (0.5, 0.35, 0.65, 0.2, 0.8, 0.12, 0.88):
+            x, y = fx * W, max(0.22 * H, 0.03 * H + h * esc / 2)
+            a = (x - w * esc / 2, y - h * esc / 2, x + w * esc / 2, y + h * esc / 2)
+            if a[0] < 0 or a[2] > W:
+                continue
+            t = sum(max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1])) for b in cajas) / (w * h * esc * esc)
+            if t < 0.02:
+                return x, y, esc
+            if mejor is None or t < mejor[0] - 0.05:
+                mejor = (t, x, y, esc)
+    return mejor[1:] if mejor else (W / 2, 0.22 * H, 1.0)
+
+
+def pintar(W, H, fr, ev, tt, sr, fuente, cajas=(), P=None):
     """El número salta en el instante exacto de su palabra (labios.py) y se queda hasta el siguiente."""
     c = cuenta(ev["text"])
     ps = (ev.get("words") or ev.get("pals")) if c else None
@@ -69,9 +86,16 @@ def pintar(W, H, fr, ev, tt, sr, fuente):
     esc = 0.6 + 0.4 * min(1, ph / 0.07) + 0.16 * max(0, 1 - abs(ph - 0.10) / 0.07)
     sale = min(1.0, max(0.0, (b - tt) / 0.08)) if k + 1 == len(c) else 1.0
     im = _cartel(c[k][1], int((0.34 if W > H else 0.2) * H), fuente)
+    clave = (id(ev), k, tuple(round(x / W * 4) for b in cajas for x in b[:1]) if P is None else 0)
+    if P is not None:  # el lugar se decide una vez por número (no anda saltando)
+        if getattr(P, "_num_lugar", (None,))[0] != clave:
+            P._num_lugar = (clave, _lugar(W, H, im.width, im.height, cajas))
+        cx, cy, e2 = P._num_lugar[1]
+    else:
+        cx, cy, e2 = _lugar(W, H, im.width, im.height, cajas)
+    esc *= e2
     im = im.resize((max(1, int(im.width * esc * sale)), max(1, int(im.height * esc * sale))), Image.BICUBIC)
     base = fr.convert("RGBA")
-    cx, cy = W / 2, 0.22 * H
     d = ImageDraw.Draw(base, "RGBA")
     import math
     for j in range(14):  # chispas que salen del número al saltar

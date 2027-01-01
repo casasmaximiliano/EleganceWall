@@ -1637,6 +1637,8 @@ class Painter:
                     order.remove(a_)
                     order.insert(order.index(b_), a_)
         self._cajas = self._cajas_aprox(items, pl) if mc else dict(getattr(self, "_box_prev", {}))
+        if mc and STYLE2 and not self.race_cur:
+            self._pisadas(frame, sg, tt, items)
         grounds = list(self._grounds) if mc else []  # objetos del piso: intercalados por profundidad
         for i in order:
             it = items[i]
@@ -2146,7 +2148,7 @@ class Painter:
                 elif mc:
                     if lift > 0:  # vuela: la sombra se achica y aclara con la altura
                         hk = lift / max(1.0, hh)
-                        shd = soft_shadow(int(sw_ / (1 + 0.6 * hk)), 0.55 * (1 - 0.6 * air) / (1 + 0.9 * hk))
+                        shd = soft_shadow(int(sw_ * 1.25 / (1 + 0.35 * hk)), 0.50 / (1 + 0.55 * hk))  # (1/1: más visible, las que vuelan se apoyan en el lugar)
                     self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=0.08)
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
@@ -2196,6 +2198,20 @@ class Painter:
                 self.box[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
                 b_ = self.cbox[c]
                 self.cbox[c] = (int(b_[0] - acc["vib"][0]),) + tuple(b_[1:])
+            if c == "LULA" and STYLE2:
+                import nube
+                th_ = sg.get("theme") or ""
+                no_ = "noche" in th_ or th_ in ("night", "xmas", "pueblo_navidad")
+                x_ant, t_ant = getattr(self, "_lula_x", (px, tt))
+                v_ = (px - x_ant) / max(1, ww) / (tt - t_ant) if 0 < tt - t_ant < 0.1 else 0.0
+                self._lula_x = (px, tt)
+                v_ = self._suave(("vaho",), max(-2.0, min(2.0, v_)), 0.25, sg.get("t0"))
+                s2 = nube.vestir(s2, no_)
+                im_v, dx_v, dy_v = nube.vaho(s2, tt, v_, no_)
+                if mc:
+                    self._put(frame, im_v, (xy[0] + dx_v, xy[1] + dy_v), zc + 0.02)
+                else:
+                    frame.alpha_composite(im_v, (max(0, xy[0] + dx_v), max(0, xy[1] + dy_v)))
             if mc:
                 s2 = self._luz(s2, sg.get("theme"))
                 if self._todo_stage:
@@ -2977,6 +2993,81 @@ class Painter:
             y = base_y - 0.012 * H - age * 0.03 * H
             r = (0.012 + 0.03 * age) * H * run
             d.ellipse([x - r, y - r, x + r, y + r], fill=(245, 230, 205, int(150 * (1 - age))))
+
+    def _pasos(self, who):
+        """[(t, x, y, lado, rumbo x, rumbo y)] de cada pisada de la escena (se calcula una vez)."""
+        esc = self.mcur["esc"]
+        k = (id(esc), who)
+        if not hasattr(self, "_pis"):
+            self._pis = {}
+        if k not in self._pis:
+            sg = self.segs[self._si]
+            V, out, n, ant = self.mcur["V"], [], None, None
+            alto = V.alto.get(who[2:] if who.startswith("G:") else who, 1.2)
+            paso = 0.30 * max(0.5, alto)
+            t = sg["t0"]
+            while t < sg["t1"]:
+                x, y, spd, (dx, dy), wa = esc.track(who, t)
+                if ant is not None and spd > 0.02 and int(wa / paso) != n and abs(esc.elev(who, t) - esc.terreno(x, y)) < 0.05 and not esc.juega(who, t):
+                    q = math.hypot(dx, dy) or 1.0
+                    l_ = 1 if int(wa / paso) % 2 else -1
+                    out.append((t, x - l_ * dy / q * 0.13 * alto, y + l_ * dx / q * 0.13 * alto, l_, dx / q, dy / q))
+                n, ant = int(wa / paso), t
+                t += 0.05
+            self._pis[k] = (out, alto)
+        return self._pis[k]
+
+    def _pisadas(self, frame, sg, tt, items):
+        """Lo que deja cada paso (1/1/2027): huellas que se borran de a poco en la arena y la nieve, y una nubecita de polvo al pisar.
+        Va en el piso, debajo de todos."""
+        mc, W, H = self.mcur, self.W, self.H
+        V, ox, th = mc["V"], mc["ox"], (mc["esc"].theme or "") + " " + (sg.get("theme") or "")
+        if V.cfg.get("interior") or any(x in th for x in ("room", "cocina", "cuarto", "casaabu", "bath", "cave", "show")):
+            return
+        nieve = any(x in th for x in ("snow", "nieve", "xmas", "pueblo"))
+        arena = any(x in th for x in ("beach", "playa", "desierto"))
+        noche = any(x in th for x in ("noche", "night", "xmas", "pueblo"))
+        polvo = (238, 244, 255) if nieve else (246, 226, 184) if arena else (226, 222, 190)
+        if noche:
+            polvo = tuple(int(v * 0.72) for v in polvo)
+        huella = (120, 150, 205) if nieve else (150, 108, 62)
+        for who in items:
+            if who in ("LULA", "ZUMBI") or (who[2:] if who.startswith("G:") else who) in V.vuelo:
+                continue
+            ps, alto = self._pasos(who)
+            for (t, x, y, l_, dx, dy) in ps:
+                ed = tt - t
+                if ed < 0 or ed > 7.0 or (ed > 0.6 and not (nieve or arena)):
+                    continue
+                z0 = V.piso + mc["esc"].terreno(x, y)
+                u, v, z = (float(q) for q in V.project((x, y, z0), W, H, ox))
+                if z < 0.8 or not (-50 < u < W + 50 and 0 < v < H + 50):
+                    continue
+                k = V.ppu(z, W, H) * alto
+                if nieve or arena:
+                    f = min(1.0, ed / 0.08) * min(1.0, (7.0 - ed) / 2.5)
+                    ua, va, _ = V.project((x + dx * 0.1, y + dy * 0.1, z0), W, H, ox)
+                    ub, vb, _ = V.project((x - dy * 0.1, y + dx * 0.1, z0), W, H, ox)
+                    e1, e2 = ((float(ua) - u) * 1.1 * alto, (float(va) - v) * 1.1 * alto), ((float(ub) - u) * 0.72 * alto, (float(vb) - v) * 0.72 * alto)
+                    R_ = int(abs(e1[0]) + abs(e2[0]) + abs(e1[1]) + abs(e2[1]) + 4)
+                    im = Image.new("RGBA", (2 * R_, 2 * R_), huella + (0,))
+                    d = ImageDraw.Draw(im)
+                    cs = [(math.cos(a * math.pi / 10), math.sin(a * math.pi / 10)) for a in range(20)]
+                    for oy, col, al in ((0.022 * k, (255, 250, 235) if arena else (255, 255, 255), 70 if not noche else 25), (0.0, huella, 105)):
+                        d.polygon([(R_ + c * e1[0] + s_ * e2[0], R_ + oy + c * e1[1] + s_ * e2[1]) for c, s_ in cs], fill=col + (int(al * f),))
+                    self._put(frame, im, (int(u) - R_, int(v) - R_), z, eps=0.08)
+                if ed < 0.55:  # nubecita
+                    q = ed / 0.55
+                    R_ = int(0.13 * k) + 4
+                    im = Image.new("RGBA", (2 * R_, 2 * R_), polvo + (0,))
+                    d = ImageDraw.Draw(im)
+                    for j in range(4):
+                        a = j * 2.4 + t * 7
+                        r = k * (0.018 + 0.030 * q) * (1 + 0.3 * math.sin(j * 5 + t))
+                        cx, cy = R_ + math.cos(a) * k * 0.065 * (0.4 + q), R_ - k * 0.03 * q + math.sin(a) * k * 0.018
+                        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=polvo + (int((150 if nieve or arena else 90) * (1 - q)),))
+                    im = im.filter(ImageFilter.GaussianBlur(max(0.6, 0.008 * k)))
+                    self._put(frame, im, (int(u) - R_, int(v - 0.02 * k) - R_), z - 0.05, eps=0.1)
 
     def ambient(self, bg, theme, tt):
         """Vida en el fondo: mariposas en la pradera, luciérnagas de noche, copos de nieve, brillitos en el cuarto."""
@@ -4203,7 +4294,10 @@ class Painter:
                 fr = fr.convert("RGB")
         if ev and sg["kind"] == "scene":  # una cuenta, hablada o cantada: el número gigante justo en su palabra
             import numeros
-            fr = numeros.pintar(W, H, fr, ev, tt, SR, F700)
+            cxn, cyn, zn = self._cam_now if getattr(self, "_cam_now", None) else (W / 2, H / 2, 1.0)
+            cajas = [((b[0] - b[2] / 2 - cxn) * zn + W / 2, (b[1] - cyn) * zn + H / 2, (b[0] + b[2] / 2 - cxn) * zn + W / 2, (b[1] + 0.7 * b[3] - cyn) * zn + H / 2)
+                     for k_, b in self.box.items() if k_ in sg["chars"] or k_[2:] in sg["guests"]]
+            fr = numeros.pintar(W, H, fr, ev, tt, SR, F700, cajas, self)
         d = ImageDraw.Draw(fr, "RGBA")
         if ev and sg["kind"] == "scene" and sg.get("clip") and ev.get("words") and ev["text"] != "♪":
             import cancion

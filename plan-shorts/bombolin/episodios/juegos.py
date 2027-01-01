@@ -109,6 +109,12 @@ def ang_subibaja(t, izq, der):
     return SUB_A * ((1 - dos) * (a - b + (0.0 if a + b > 0.02 else 1.0) * 0.0 + (1 - a) * (1 - b)) + dos * math.cos(2 * math.pi * (t - t0) / SUB_T))
 
 
+def _trepa_d(q):
+    """Cuánto avanza al trepar el tobogán: pegado por fuera a la escalera y recién arriba pasa a la plataforma (1/1/2027: antes avanzaba
+    parejo y a mitad de camino la tabla le cruzaba la cara)."""
+    return -TOB_PLAT - 1.15 + 0.38 * q + 1.12 * _s((q - 0.84) / 0.16)
+
+
 class Plaza:
     """Los juegos de una escena: quién está en cada uno y en qué momento (lo arma mundo.py con las caminatas)."""
 
@@ -150,7 +156,7 @@ class Plaza:
                 k = u / sub
                 n_ = 6
                 q = (math.floor(k * n_) + _s((k * n_ % 1.0) * 1.35)) / n_ if k < 1 else 1.0
-                d = -TOB_PLAT - 1.15 + 1.5 * _s(q)
+                d = _trepa_d(q)
                 return (*tob_pt(d), TOB_Z * q, 3.5 * math.sin(math.pi * k * n_), 0.0, "trepa")
             u -= sub
             tira = s["tira"] - s["t0"] - sub
@@ -164,7 +170,7 @@ class Plaza:
                     return (*tob_pt(-0.8 + 0.72 * k), TOB_Z, 0.0, k, "arriba")
                 k = max(0.0, 1 - (u - ASOMA) / SUBE)
                 q = (math.floor(k * 6) + _s((k * 6 % 1.0) * 1.35)) / 6 if k < 1 else 1.0
-                return (*tob_pt(-TOB_PLAT - 1.15 + 1.5 * _s(q)), TOB_Z * q, 3.5 * math.sin(math.pi * k * 6), 0.0, "trepa")
+                return (*tob_pt(_trepa_d(q)), TOB_Z * q, 3.5 * math.sin(math.pi * k * 6), 0.0, "trepa")
             if u < BAJA:
                 k = u / BAJA
                 q = k * k * (1.9 - 0.9 * k)  # acelera y llega frenando
