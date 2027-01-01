@@ -4257,7 +4257,7 @@ class Painter:
             self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
             self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))  # cielo de la tarde
-            self._todo_stage = [it for it in stage if it.get("mode") in ("puente", "cuerpo", "chapuzon", "remolino")]  # puente.py y cuerpos.py
+            self._todo_stage = [it for it in stage if it.get("mode") in ("puente", "cuerpo", "chapuzon", "remolino", "tormenta")]  # puente.py y cuerpos.py
             stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose", "puente", "cuerpo", "chapuzon")]
             if self.mcur is not None and self._todo_stage:
                 import puente
@@ -4301,6 +4301,9 @@ class Painter:
             if items:
                 self.stage_back(layer, items, tt)
             pos = self.draw_cast(layer, sg, fi, tt, speaking)
+            if self.mcur is not None and any(i["mode"] == "tormenta" for i in self._todo_stage):
+                import remolino
+                remolino.tormenta(self, layer, tt)
             if items:
                 self.stage_front(layer, [it for it in items if id(it) not in self._hechos], tt)
             if STYLE2 and ev is not None and ev["text"].strip().endswith("!") and speaking in self.heads:

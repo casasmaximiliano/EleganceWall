@@ -117,3 +117,34 @@ def activos(P, tt):
         z = float(V.project((x, y, V.piso), P.W, P.H, P.mcur["ox"])[2])
         out.append((z, lambda fr, *a_, it=it, k=k, alfa=alfa: dibujar(P, fr, it, k, tt, alfa)))
     return out
+
+
+def tormenta(P, layer, tt):
+    """dict(mode="tormenta", frm, hasta, fuerza=1.0): viento con arena que cruza la pantalla de derecha a izquierda (entra y se va de a poco)."""
+    evs = P._evs_de(P._si)
+    for it in P._todo_stage:
+        if it.get("mode") != "tormenta" or not evs:
+            continue
+        a, b = (evs[min(it.get(c, 0), len(evs) - 1)] for c in ("frm", "hasta"))
+        ta, tb = a["t"], b["t"] + b["dur"]
+        q = min(1.0, (tt - ta + 0.2) / 0.8, (tb + 0.5 - tt) / 1.0)
+        if q <= 0:
+            continue
+        q *= it.get("fuerza", 1.0)
+        W, H = layer.size
+        w, h = W // 3, H // 3
+        rng = np.random.default_rng(7)
+        o = np.zeros((h, w, 4), np.float32)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        nube = 0.5 + 0.25 * np.sin(xx / w * 9 + tt * 6 + np.sin(yy / h * 5) * 1.5) + 0.25 * np.sin(xx / w * 17 + tt * 11 - yy / h * 7)
+        o[..., :3] = (236, 196, 128)
+        o[..., 3] = (0.20 + 0.26 * nube * (0.55 + 0.45 * yy / h)) * q
+        for _ in range(170):
+            v, y0, x0, L = rng.uniform(0.9, 1.9), rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.03, 0.11)
+            x = ((x0 - tt * v) % 1.25) * w
+            y = (y0 + 0.025 * math.sin(tt * 3 + x0 * 20)) * h
+            c = (255, 232, 180, 0.75 * q) if rng.uniform() < 0.6 else (206, 152, 84, 0.65 * q)
+            cv2.line(o, (int(x), int(y)), (int(x + L * w), int(y - L * h * 0.25)), c, 1, cv2.LINE_AA)
+        o[..., 3] *= 255
+        im = Image.fromarray(o.clip(0, 255).astype(np.uint8), "RGBA").resize((W, H), Image.BILINEAR)
+        layer.alpha_composite(im) if layer.mode == "RGBA" else layer.paste(im, (0, 0), im)
