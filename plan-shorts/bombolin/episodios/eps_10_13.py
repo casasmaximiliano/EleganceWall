@@ -454,3 +454,19 @@ EPS_C.append(dict(
     sum_en="Baby T-Rex has the last ice cream on the beach!",
     thumb=dict(em="🍦", t1_es="¡ES MÍO!", t1_en="MINE!", t2_es="¿COMPARTE?", t2_en="SHARE?", chars=["PIPO", "TOTO"]),
     shorts=[], s=S32))
+
+from eps_33_nuevo import S33  # noqa: E402
+
+EPS_C.append(dict(
+    n=33, sin_album=True, slug="cancion-de-la-curita", tes="¡Ay, me lastimé!",
+    ten="Boo Boo Song",
+    sticker="🩹", ces="¿Duele mucho?", cen="Does it hurt?",
+    les="si me lastimo, pido ayuda, y un abrazo también cura",
+    len="if I get hurt I ask for help, and a hug heals too",
+    dato_es="La piel se arregla sola, de a poquito.",
+    dato_en="Skin repairs itself.",
+    fuente="",
+    sum_es="Canción de la curita.",
+    sum_en="Boo boo song.",
+    thumb=dict(em="🩹", t1_es="¡AY!", t1_en="OUCH!", t2_es="¡CURITA!", t2_en="BAND-AID!", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S33))

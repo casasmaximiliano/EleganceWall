@@ -3288,6 +3288,15 @@ class Painter:
                     gi_ = self._girando(who, tt)
                     an_ = math.radians(360 * AC.suave(gi_) if gi_ is not None else self._yaw_obj.get(who, 0) or it.get("lado", 60))
                     dx, atras_ = -abs(dx) * math.sin(an_), math.cos(an_) > 0
+                if it.get("lomo"):  # sobre el caparazón de Abu: siempre del lado contrario a la cabeza
+                    dx = abs(dx) * (-1 if self._flip.get(who) else 1)
+                if it.get("piel"):  # pegado a la piel (las curitas, 2/1): acompaña el giro del cuerpo, se angosta de costado y se tapa atrás
+                    gi_ = self._girando(who, tt)
+                    an_ = math.radians((360 * AC.suave(gi_) if gi_ is not None else self._yaw_obj.get(who, 0)) + it.get("lado", 0))
+                    if math.cos(an_) < -0.30:
+                        continue
+                    dx = dx * math.cos(an_) + it.get("radio", 0.34) * math.sin(an_)
+                    e = e.resize((max(6, int(e.width * max(0.42, math.cos(an_)))), e.height), Image.LANCZOS)
                 if FACING.get(who) and who == "ABU" and not it.get("fijo"):
                     # lo que lleva Abu va ADELANTE, del lado de la cabeza (antes quedaba en la cola): de fábrica
                     # mira a la izquierda; espejada (_flip), a la derecha
@@ -3300,7 +3309,7 @@ class Painter:
                 # pasa a la otra mano (espejado)
                 ew0 = e.width
                 for o, ob in getattr(self, "_cajas", {}).items():
-                    if o == who or abs(dx) < 0.15 or it.get("adelante"):
+                    if o == who or abs(dx) < 0.15 or it.get("adelante") or it.get("piel") or it.get("lomo"):
                         continue
                     ox_ = px + dx * ww
                     if ob[0] < ox_ + ew0 / 2 and ox_ - ew0 / 2 < ob[2] and ob[1] < top + dy * hh < ob[3]:

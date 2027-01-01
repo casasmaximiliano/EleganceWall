@@ -2587,8 +2587,10 @@ ESCENAS_TICTAC = {
 
 
 from cancion_miohelado import ESCENAS_MIOHELADO, ESCENAS_MIOHELADO_CALOR, ESCENAS_MIOHELADO_FIN, ESCENAS_MIOHELADO_VALLE  # noqa: E402,F401  (día 32)
+from cancion_curita import ESCENAS_CURITA  # noqa: E402  (canción del sábado 2/1)
 
 SONGS = {
+    "curita": dict(escenas=ESCENAS_CURITA, bpm=120, titulo="¡AY, ME LASTIMÉ!", nombre="¡Ay, me lastimé!", rotar=False),
     "miohelado": dict(escenas=ESCENAS_MIOHELADO, bpm=132, titulo="¡MÍO, MÍO, ES MI HELADO!", nombre="¡Mío, mío, es mi helado!", rotar=False),
     "plic": dict(escenas=ESCENAS, bpm=112, titulo="¡PLIC, PLIC, PLOC!", nombre="Plic, plic, ploc"),
     # apertura: el video arranca con el primer estribillo y después va la canción entera; el short, solo estribillos
@@ -2847,7 +2849,7 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None,
             sg = _escena(th, cast, stage, bpm)
             if gestos and g:
                 gestos_auto(sg, g, bpm, primero=not segs)
-            if not segs:
+            if not segs or any(c.get("punto") or c.get("sigue") for c in (sg.get("mundo") or {}).get("cam", [])):  # encuadrado desde el primer cuadro (2/1)
                 sg["plano_desde_inicio"] = True
             sg.update(lines=[("ALL", r["text"]) for r in g] or [("ALL", "♪")], t0=t0, t1=t1, sec=si_)
             segs.append(sg)

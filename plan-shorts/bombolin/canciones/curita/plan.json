@@ -1,0 +1,238 @@
+{
+ "mecanica": "cada estrofa es una parte del cuerpo que se golpea y se cura; en «fu, fu, fu» todos soplan y en «pega, pega» se dan palmaditas",
+ "genero": "folk pop infantil con ukelele y palmas, 120 bpm",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "sunny ukulele folk pop for kids",
+   "hand claps and foot stomps",
+   "glockenspiel",
+   "kazoo",
+   "light drums",
+   "acoustic bass",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "major key",
+   "funny and caring"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "slow ballad",
+   "instrumental intro",
+   "rock and roll",
+   "saxophone",
+   "mambo",
+   "electronic",
+   "long instrumental breaks"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "starts immediately with vocals",
+     "no instrumental intro",
+     "catchy sing-along hook",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, me lastimé!",
+     "¡Mi curita me pondré!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "bouncy",
+     "slide whistle going down on the first line",
+     "comic drum hit after the word pum"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Fiu, fiu, fiu!, ¡qué tobogán!",
+     "¡Pum!, la panza fue a parar.",
+     "La curita es amarilla:",
+     "¡pega, pega!, ¡cómo brilla!"
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "catchy sing-along hook",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, me lastimé!",
+     "¡Mi curita me pondré!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "buzzing playful kazoo",
+     "fast feel"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Zum, zum, zum!, voy a volar…",
+     "¡poc!, un árbol fui a chocar.",
+     "Curita roja, chiquitita:",
+     "¡pega, pega!, ¡qué bonita!"
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "catchy sing-along hook",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, me lastimé!",
+     "¡Mi curita me pondré!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "jumping staccato rhythm"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Hop, hop, hop!, voy a saltar…",
+     "¡plaf!, la cola fui a aplastar.",
+     "Curita azul y suavecita:",
+     "¡pega, pega en la colita!"
+    ]
+   },
+   {
+    "section_name": "Chorus 4",
+    "positive_local_styles": [
+     "catchy sing-along hook",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, me lastimé!",
+     "¡Mi curita me pondré!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 4",
+    "positive_local_styles": [
+     "funny low tuba",
+     "cute growl feeling"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Grrr, grrr, grrr!, me tropecé,",
+     "¡poc!, me duele todo el pie.",
+     "¡Mis bracitos no me llegan!",
+     "¡Mis amigos me la pegan!"
+    ]
+   },
+   {
+    "section_name": "Chorus 5",
+    "positive_local_styles": [
+     "catchy sing-along hook",
+     "hand claps"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, me lastimé!",
+     "¡Mi curita me pondré!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Sopla tú!"
+    ]
+   },
+   {
+    "section_name": "Verse 5",
+    "positive_local_styles": [
+     "slower, comic tuba and woodblock",
+     "building up to the last line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Toc, toc, toc!, mi caparazón",
+     "¡pum!, se dio un gran coscorrón.",
+     "Curita gigante y fuerte:",
+     "¡uno, dos y tres, qué suerte!"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "question and answer",
+     "claps",
+     "playful"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¿Duele mucho? ¡Un poquitín!",
+     "¿Duele ahora? ¡Chiquitín!",
+     "¿Duele ahora? ¡No, no, no!",
+     "¡La curita lo curó!"
+    ]
+   },
+   {
+    "section_name": "Verse 6",
+    "positive_local_styles": [
+     "soft and tender",
+     "only ukulele and voice",
+     "warm and hopeful on the last line"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "Lula llora: plic, plic, ploc,",
+     "le duele el corazón.",
+     "No hace falta una curita:",
+     "¡con abrazos se le quita!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "biggest happiest chorus",
+     "all voices together",
+     "clear ending on the last word"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Ay, ay, ay, qué bien estoy!",
+     "¡Mi curita muestro hoy!",
+     "¡Sopla, sopla: fu, fu, fu!",
+     "¡Ya no duele! ¡Baila tú!"
+    ]
+   }
+  ]
+ }
+}

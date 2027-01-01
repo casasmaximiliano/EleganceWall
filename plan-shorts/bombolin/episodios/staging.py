@@ -477,3 +477,9 @@ from eps_32_nuevo import STAGE32 as _S32  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 32]:
     del STAGE[_k]
 STAGE.update({(32, i): v for i, v in _S32.items()})
+
+# Día 33 (sábado 2/1): canción nueva «¡Ay, me lastimé!» (eps_33_nuevo.py)
+from eps_33_nuevo import STAGE33 as _S33  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 33]:
+    del STAGE[_k]
+STAGE.update({(33, i): v for i, v in _S33.items()})

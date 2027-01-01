@@ -134,6 +134,10 @@ def items(sg):
 def plan_sfx(segs, events, n=None):
     """Lista de (t, nombre, volumen) de todos los efectos del programa. n (día): desde el 33 suma los de sonidos.py."""
     fr = frases(segs, events)
+    if sonidos.activo(n):  # en las canciones las frases son mudas (ya suenan en la pista): igual marcan cuándo va cada efecto (2/1)
+        for ev in events:
+            if ev.get("mute") and segs[ev["seg"]].get("clip"):
+                fr.setdefault(ev["seg"], []).append(ev)
     out = []
     prev_kind = None
     for si, sg in enumerate(segs):
@@ -145,7 +149,7 @@ def plan_sfx(segs, events, n=None):
             if it["mode"] == "sfx":
                 t = t_de(it, evs)
                 if t is not None:
-                    out.append((t, it["name"], it.get("vol", 1.0)))
+                    out.append((t, it["name"], it.get("vol", 1.0) * (0.7 if sg.get("clip") and sonidos.activo(n) else 1.0)))
             elif it["mode"] == "accion" and it.get("que") in ACCION_SFX:
                 nom, at = ACCION_SFX[it["que"]]
                 t = t_de(dict(it, at=it.get("at_sfx", at)), evs)

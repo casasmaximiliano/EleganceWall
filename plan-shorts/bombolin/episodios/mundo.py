@@ -1871,7 +1871,10 @@ class Escena:
         au = next((c for c in getattr(self, "auto", []) if c["ta"] <= tt < c["tb"]), None)
         if not its and not au:
             return None
-        mejor = None
+        mejor, cubre, antes = None, {}, None
+        for c in its:  # qué plano cercano tiene cada frase: entre dos seguidos no se vuelve al plano lejano (2/1)
+            for q in range(c.get("frm", 0), min(c.get("hasta", c.get("frm", 0)), len(self._evt) - 1) + 1):
+                cubre.setdefault(q, c)
         for c in its:
             a, b = c.get("frm", 0), c.get("hasta", c.get("frm", 0))
             if a >= len(self._evt) or not c.get("punto") and c["sigue"] not in self.tracks or c.get("vista") != p["vista"]:
@@ -1885,14 +1888,28 @@ class Escena:
                 if ta <= tt < tb:  # acercamiento lento mientras dura (que el plano nunca quede clavado)
                     mejor = (c, 1.0 + 0.10 * min(1.0, (tt - ta) / 2.5))
                 continue
+            # desde el primer cuadro de la escena y hasta el último: si no, se veía un instante el plano lejano en cada corte (1/1)
+            ta, tb = -1e9 if a == 0 else ta, 1e9 if b >= len(self._evt) - 1 else tb
+            if b + 1 in cubre:
+                tb = max(tb, self._evt[b + 1][0] - 0.05)
+            pv = cubre.get(a - 1)
+            if pv is not None and pv.get("vista") != c.get("vista") and tt > self._evt[a - 1][0]:
+                ta = min(ta, tt)  # cambió el escenario o el ángulo: entra ya encuadrado
             if ta <= tt <= tb:
-                k = min(1.0, (tt - ta) / 0.8) if a > 0 else 1.0
+                k = min(1.0, (tt - ta) / 0.8) if a > 0 and (pv is None or pv.get("vista") == c.get("vista")) else 1.0
                 mejor = (c, k * k * (3 - 2 * k))
+                antes = pv if k < 1.0 and pv is not None else None
         if au:  # corte automático (ritmo, 1/1)
-            mejor = (au, 1.0 + 0.06 * min(1.0, (tt - au["ta"]) / 2.5))
+            mejor, antes = (au, 1.0 + 0.06 * min(1.0, (tt - au["ta"]) / 2.5)), None
         if mejor is None:
             return None
         c, k = mejor
+        if antes is not None:  # de un plano cercano al otro, directo
+            (x0, y0, z0), (x1, y1, z1) = self._encuadre(antes, 1.0, p, tt, W, H, ox), self._encuadre(c, 1.0, p, tt, W, H, ox)
+            return x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, z0 + (z1 - z0) * k
+        return self._encuadre(c, k, p, tt, W, H, ox)
+
+    def _encuadre(self, c, k, p, tt, W, H, ox):
         V, pts = self.vistas[p["vista"]], []
         for i in range(-6, 9):
             if c.get("punto"):
@@ -1919,6 +1936,8 @@ class Escena:
         los planos largos con acercamientos al que habla y a la reacción del que escucha, y vuelve al plano de antes.
         Por qué: en el Tobogán un plano fijo de 19 s coincidió con la mayor caída (101 % a 44 % entre 0:07 y 0:44).
         Solo usa encuadres sin caras cortadas ni tapadas; si no hay ninguno, deja el plano como estaba."""
+        if any(c.get("punto") for c in self.cam_items):  # escenas cantadas con la cámara ya armada plano por plano (2/1)
+            return
         self.auto = []
         W, H = self.W, self.H
         if not RITMO or W < H or not self.tracks or self.carrera is not None or not self._evt:
@@ -1979,6 +1998,8 @@ class Escena:
         if c.get("corte"):
             sg = self._evt[b + 1][0] - 0.05 if b + 1 < len(self._evt) else tb + 0.6
             ta, tb = ta + (sg - ta) * c.get("desde", 0.0), ta + (sg - ta) * c.get("fin", 1.0)
+        else:
+            ta, tb = -1e9 if a == 0 else ta, 1e9 if b >= len(self._evt) - 1 else tb
         return ta <= t <= tb
 
     def _acerca(self, w, ta, tb, z0):
