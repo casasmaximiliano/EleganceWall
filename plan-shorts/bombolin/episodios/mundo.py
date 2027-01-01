@@ -39,6 +39,7 @@ FACE_G = ((0.0, 0.5), 0.30, 0.0, (0.1, 0.3))
 MOUTH = {"PIPO": (0.33, 0.46), "TOTO": (0.52, 0.68), "LULA": (0.58, 0.76), "ZUMBI": (0.50, 0.64), "ABU": (0.24, 0.36)}
 MOUTH_G = (0.30, 0.50)
 MOUTH.update({"Rosaura dormida": (0.6, 0.86), "Rosaura": (0.24, 0.42), "Rorro": (0.4, 0.6), "Nino": (0.38, 0.56), "Lolo": (0.38, 0.6), "Añito": (0.52, 0.68), "Añito orejeras": (0.52, 0.68)})
+MOUTH.update({"Melchor": (0.48, 0.60), "Gaspar": (0.48, 0.60), "Baltasar": (0.45, 0.56), "Camilo": (0.31, 0.42), "Camilo corona": (0.36, 0.48), "Camilo echado": (0.37, 0.49)})
 CORTE_SECO = False  # shorts (redes/corto.py): sin transiciones; el plano vale desde el primer cuadro de la escena
 MARGEN_BORDE = 0.05  # cada cara queda adentro con este margen o completamente afuera
 META = {1: 0.30, 2: 0.45, 3: 0.25}  # alto del que habla (fracción de H) que busca cada plano: medio, primer plano, seguimiento
@@ -47,8 +48,10 @@ CHICO = 0.20         # el que habla por debajo de este alto (fracción de H) en 
 # invitados gigantes (Rosaura, día 28): nadie los empuja, y tienen su propia cara y su propio ancho
 FIJOS = {"Rosaura", "Rosaura dormida"}
 FACE.update({"Rosaura dormida": ((0.22, 0.86), 0.42, -0.72, (0.25, 0.5)), "Rosaura": ((0.0, 0.44), 0.26, -0.34, (0.02, 0.18)),
+             "Melchor": ((0.20, 0.60), 0.22, -0.03, (0.31, 0.44)), "Gaspar": ((0.20, 0.60), 0.22, -0.03, (0.31, 0.44)), "Baltasar": ((0.20, 0.60), 0.22, -0.03, (0.31, 0.44)), "Camilo": ((0.02, 0.43), 0.22, -0.27, (0.07, 0.24)),
+             "Camilo corona": ((0.12, 0.49), 0.21, -0.22, (0.15, 0.30)), "Camilo echado": ((0.0, 0.50), 0.26, -0.39, (0.08, 0.24)),
              "Rorro": ((0.12, 0.62), 0.34, 0.0, (0.2, 0.4)), "Nino": ((0.05, 0.56), 0.36, -0.1, (0.24, 0.42)), "Lolo": ((0.0, 0.6), 0.34, 0.0, (0.02, 0.24)), "Añito": ((0.22, 0.78), 0.4, 0.0, (0.38, 0.52)), "Añito orejeras": ((0.22, 0.78), 0.4, 0.0, (0.38, 0.52))})
-ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44, "Rosaura dormida": 2.14, "Rosaura": 1.09, "Rorro": 0.6, "Nino": 0.9, "Nino dormido": 0.9, "Añito": 0.8, "Añito dormido": 0.8, "Añito orejeras": 0.86, "Lolo": 0.72, "Lolo dormido": 0.72, "Lolo escondido": 0.85}  # ancho / alto del cuerpo entero
+ASPECT = {"PIPO": 0.8, "TOTO": 1.0, "LULA": 1.9, "ZUMBI": 1.0, "ABU": 1.44, "Rosaura dormida": 2.14, "Rosaura": 1.09, "Rorro": 0.6, "Melchor": 0.63, "Gaspar": 0.69, "Baltasar": 0.65, "Camilo": 0.91, "Camilo corona": 0.83, "Camilo echado": 1.24, "Nino": 0.9, "Nino dormido": 0.9, "Añito": 0.8, "Añito dormido": 0.8, "Añito orejeras": 0.86, "Lolo": 0.72, "Lolo dormido": 0.72, "Lolo escondido": 0.85}  # ancho / alto del cuerpo entero
 NOMBRES = {"bombolín": "PIPO", "bombolin": "PIPO", "toto": "TOTO", "lula": "LULA", "zumbi": "ZUMBI",
            "abu": "ABU", "tortu": "ABU"}
 ALTO_INVITADO = lambda key: 1.0  # noqa: E731  (episode.py lo reemplaza por el tamaño de cada invitado)
@@ -1965,13 +1968,22 @@ class Escena:
                     cortes[i] = q
             for i in range(1, n, 2):
                 ta, tb = cortes[i], cortes[i + 1]
-                e = next((e for e in reversed(evs) if e["t"] - 0.05 <= ta + 0.1), None)
-                sp = e["sp"] if e and e["sp"] in self.tracks else None
-                otros = [w for w in self.tracks if w != sp]
-                if otros:
-                    otros = otros[turno % len(otros):] + otros[:turno % len(otros)]
+                # quién habla mientras dura el acercamiento (1/1, noche): antes uno de cada tres iba al que escucha y se oía
+                # una voz sin ver la boca. Ahora, al que habla; al que escucha, solo si casi no se habla o hablan todos.
+                habla = {}
+                for e, (e0, e1) in zip(evs, self._evt):
+                    c_ = min(tb, e1) - max(ta, e0)
+                    if c_ > 0:
+                        habla[e["sp"]] = habla.get(e["sp"], 0.0) + c_
+                solos = [w for w in sorted(habla, key=habla.get, reverse=True) if w in self.tracks]
+                if solos:
+                    orden = solos[:1] if habla[solos[0]] > 0.25 * (tb - ta) else []
+                    if len(solos) > 1 and habla[solos[1]] > 0.3 * (tb - ta):
+                        orden = []  # hablan dos en este rato: se queda el plano donde están los dos
+                else:
+                    orden = list(self.tracks)
+                    orden = orden[turno % len(orden):] + orden[:turno % len(orden)]
                 turno += 1
-                orden = ([sp] if sp else []) + otros if turno % 3 else otros[:1] + ([sp] if sp else []) + otros[1:]
                 s0 = self.seguimiento(ta + 0.1, W, H)
                 z0 = s0[2] if s0 else (self.plan_at(ta + 0.1) or {}).get("z", 1.0)
                 for w in orden:

@@ -651,11 +651,14 @@ class Orient(Rig):
         """Cuadro del personaje: piernas del ciclo (cuadro k; kind="parado" = quieto), cuerpo, cabeza, brazos que
         se balancean (brazos = ángulo del de adelante; el de atrás va al revés), alas y cola. Solo el ojo de
         adelante lleva pupila móvil. Devuelve el recorte (los pies en self.ancla)."""
+        self.enojo = mood == "enojo"
         cfg = self.cfg
         q = lambda v: round(v * 4) / 4  # noqa: E731
         gx, gy = q(gx), q(gy)
         order = list(cfg.get("order", ["body", "legs", "head"]))
         has_head = "head" in order and self._hay(f"head_m{m}_c{c}.png")
+        if mood in ("grito", "iih") and not (self._hay(f"head_{mood}_m0_c0.png") or self._hay(f"body_{mood}_m0_c0.png")):
+            mood = "miedo"  # de costado no hay cara de grito: la de susto
         cands = ([f"body_{mood}_m{m}_c{c}.png", f"body_{mood}_m{m}.png"] if mood else []) + [f"body_m{m}_c{c}.png", f"body_m{m}.png",
                                                                      "body_m0.png", "body.png"]
         body_f = next((f for f in cands if self._hay(f)), "body.png")

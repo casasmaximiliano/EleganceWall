@@ -345,9 +345,9 @@ STAGE31 = {
         TOB(Y, 0, ya=True, para=4), *RISA(0, Y), A("ZUMBI", "senalar", 1, hacia="cielo"), A("TOTO", "saltar_alto", 2), A("PIPO", "brazos_arriba", 3), SFX("whoosh", 4), TOB("TOTO", 5, ya=True, para=6), WALK("PIPO", tob_pt(5.4, 2.2), 5, delay=1.9), CORRE(Y, (-1.8, -2.4), 5), *SORP(5, "PIPO"), SFX("boing", 5), SFX("whoosh", 6)],
     10: [*PLA, *AB("general", 0, 5), *CO_("general", 1, 2, 3, 4), *_cast((O, (0.4, -1.9)), ("PIPO", (-1.6, -0.6)), ("TOTO", (-3.8, -0.1)), ("LULA", (2.8, 0.4))),
          WALK(O, (0.75, -1.95), 0), A("PIPO", "agacharse", 1), A(O, "saltitos", 2), A("LULA", "balancearse", 3), WALK(O, (1.1, -2.0), 4), SFX("whoosh", 4), *RISA(5, "TOTO", "PIPO"), A("TOTO", "saltitos", 5)],
-    11: [*PLA, *AB("columpio", 0, 1, 2, 3, 4, 5, 6, 7), *_cast((Y, (-0.9, 2.4)), ("PIPO", (1.9, 2.4)), ("TOTO", (5.4, 3.8)), ("ZUMBI", (-2.2, 4.4)), ("LULA", (5.4, 4.4))),
+    11: [*PLA, *AB("columpio", 0, 1, 2, 3, 4, 5, 6, 7), *_cast((Y, (-0.9, 2.4)), ("PIPO", (1.9, 2.4)), ("TOTO", (4.1, 2.6)), ("ZUMBI", (-2.2, 4.4)), ("LULA", (5.4, 4.4))),
          JUEGO("columpio_izq", Y, 0, ya=True, hasta=5), A("PIPO", "brazos_arriba", 0), A("PIPO", "mirar_camara", 0), SFX("tictac", 1), A("ZUMBI", "senalar", 2, hacia=Y), WALK("PIPO", (1.4, 2.5), 3), *RISA(4, Y),
-         A("TOTO", "saltar_alto", 5), SFX("pum", 5, at="mitad"), CARA(Y, "miedo", 5, 6), *TEMB(5, Y), CORRE(Y, (-6.0, -2.6), 6), *SORP(7, "LULA"), A("LULA", "mirar_camara", 7)],
+         A("TOTO", "saltar_alto", 5), SFX("pum", 5, at="mitad"), CARA(Y, "miedo", 5, 6), *TEMB(5, Y), CORRE(Y, (-6.0, -2.6), 6, delay=1.6), *SORP(7, "LULA"), A("LULA", "mirar_camara", 7)],
     12: [*VAL, *AB("general", 0, 1, 2, 3, 4), *AB("nido", 5), *_cast((RS, ROS), (RR, (-0.4, 0.2)), (Y, (-2.6, 0.2))),
          *SORP(0, RR), A(RR, "saltar_alto", 0), A(Y, "saltitos", 2), WALK(RR, (-1.3, 0.1), 3), A(RR, "saltitos", 3), *RISA(4, Y), A(Y, "saltar_alto", 4), CORRE(Y, "en_nido", 4), CORRE(RR, (6.4, -0.3), 4), A(RR, "agacharse", 5)],
     13: [*VAL, *AB("izq", 0, 1, 2, 3), *CO_("izq", 4), *AB("nido", 5, 6, 7), *_cast(("PIPO", (-1.4, 0.2)), (RR, (0.4, 0.6)), ("TOTO", (-5.6, 4.7)), ("LULA", (-3.6, 1.0)), ("ZUMBI", (-2.6, 3.4)), (Y, "en_nido")),
@@ -369,7 +369,7 @@ STAGE31 = {
     19: [*NIE, *CO_("general", 0, 1, 2, 3, 4, 5, 6), *AB("general", 7), *_cast((Y, (0.4, -0.2)), ("PIPO", (-1.5, -0.4)), ("TOTO", (2.0, -0.1)), ("LULA", (-3.9, 0.5)), ("ZUMBI", (4.2, 0.5))),
          A("PIPO", "agacharse", 0), CARA(Y, "miedo", 1), *TEMB(1, Y), *SORP(2, "LULA"), CARA(Y, "miedo", 3), *TEMB(3, Y), CARA("TOTO", "miedo", 4), A("TOTO", "agacharse", 4), *SORP(5, Y), A("TOTO", "mirar_camara", 6), A("PIPO", "abrazar", 7, hacia=Y), WALK("PIPO", (-0.7, -0.4), 7), *RISA(7, Y)],
     20: [*NIE, *AB("general", 0, 1, 2, 5), *CO_("general", 3, 4), *_cast((RA, (3.4, 1.6)), ("ZUMBI", (-3.6, 0.5)), ("PIPO", (-1.8, -0.2)), (Y, (0.0, -0.3)), ("TOTO", (1.6, -0.2))),
-         *SORP(0, "ZUMBI"), A("ZUMBI", "girar", 0), SFX("campanada", 0), A("PIPO", "saltitos", 1), A(RA, "saltitos", 2), *RISA(3, "TOTO"), WALK(Y, (0.6, -0.3), 4), A("TOTO", "agacharse", 5), CORRE(Y, (4.6, -0.6), 5), CORRE("TOTO", (6.0, -0.5), 5), CORRE("PIPO", (3.0, -0.7), 5)],
+         *SORP(0, "ZUMBI"), A("ZUMBI", "girar", 0), SFX("campanada", 0), A("PIPO", "saltitos", 1), A(RA, "saltitos", 2), *RISA(3, "TOTO"), WALK(Y, (0.2, -0.5), 4), A("TOTO", "saltitos", 5), CORRE(Y, (4.6, -0.6), 5, delay=1.3), CORRE("TOTO", (6.0, -0.5), 5, delay=1.3), CORRE("PIPO", (3.0, -0.7), 5, delay=1.3)],
     21: [*MAR, *AB("general", 0, 3, 7), *CO_("general", 1, 2, 4, 5, 6), *_cast(("ABU", (0.6, -0.2)), ("PIPO", (-1.6, -0.3)), (Y, (2.5, -0.4)), ("TOTO", (4.4, 0.0)), ("LULA", (-4.0, 0.6))),
          A("ABU", "brazos_arriba", 0), CARA(Y, "verguenza", 1), A("ABU", "mirar_camara", 2), A("PIPO", "taparse", 3), A("PIPO", "mirar_camara", 4), A("PIPO", "taparse", 4), A("TOTO", "girar", 5), *SORP(5, "TOTO"), A(Y, "saltitos", 6), *RISA(6, Y), WALK("LULA", (0.9, 1.3), 7), A("LULA", "saltitos", 7)],
     22: [*MAR, *CO_("general", 0, 1, 2, 7), *AB("fiesta", 3, 4, 5, 6), *_cast((Y, (0.5, -0.4)), ("LULA", (-0.6, 1.4)), ("PIPO", (-1.7, -0.4)), ("ABU", (2.8, 0.0)), ("TOTO", (4.9, 0.2))),
@@ -431,9 +431,9 @@ NUEVAS = [
         L("LULA", "¡Yo lo mojo! ¡Lluvia, lluvia!"),
         L("TOTO", "¡Lula! ¡Ese soy yo! ¡Brrr!"),
         L("PIPO", "¡Se fue al bosque! ¡Corran!")]),
-     [*JAR, *AB("huerta", 0, 1, 2, 3, 4, 5, 6, 7), *_cast(("ZUMBI", (10.9, 2.3)), ("TOTO", (8.7, 2.2)), ("PIPO", (6.0, 2.2)), ("LULA", (7.8, 6.8)), (Y, (10.6, 6.4))),
+     [*JAR, *AB("huerta", 0, 1, 2, 3, 4, 5, 6, 7), *_cast(("ZUMBI", (10.9, 2.3)), ("TOTO", (8.7, 2.2)), ("PIPO", (5.6, 2.2)), ("LULA", (7.8, 6.8)), (Y, (10.6, 6.4))),
       A("ZUMBI", "senalar", 0, hacia="derecha"), OBJ("zana", "carrot", en=(9.5, 2.5), alto=0.85, pasa=[("agarra", "TOTO", 1), ("tira", (9.9, 1.5), 2)]), A("TOTO", "caer", 2), SFX("plop", 1, at="fin"), SFX("crash", 2),
-      A("PIPO", "senalar", 3, hacia=Y), *TEMB(3, Y), *RISA(3, Y), A(Y, "saltar_alto", 4), SFX("riing", 4), CORRE(Y, (13.2, 6.8), 5), dict(mode="rain", who="TOTO", frm=5, hasta=6), A("LULA", "saltitos", 5), *TEMB(6, "TOTO"), CARA("TOTO", "enojo", 6),
+      A("PIPO", "senalar", 3, hacia=Y), *TEMB(3, Y), *RISA(3, Y), A(Y, "saltar_alto", 4), SFX("riing", 4), CORRE(Y, (13.2, 6.8), 5), WALK("TOTO", (8.0, 2.2), 3), VUELA("LULA", (7.4, 4.6), 3, 0.01), VUELA("LULA", (8.2, 4.0), 5, 0.25), dict(mode="rain", who="TOTO", frm=5, hasta=6), A("LULA", "saltitos", 5), *TEMB(6, "TOTO"), CARA("TOTO", "enojo", 6),
       *RISA(6, "PIPO"), dict(CORRE("PIPO", (4.4, 1.6), 7), delay=1.7), dict(CORRE("TOTO", (6.2, 1.4), 7), delay=1.9)]),
     # sube uno, baja el otro: la casa del árbol
     (5, ("night", ["🌳"], f"{Y} TOTO PIPO ZUMBI", [
@@ -594,7 +594,7 @@ NUEVAS = [
         L(YO, "¡Ja, ja, ja! ¡Pero está rica!"),
         L("PIPO", "¡Tengo una idea! ¡NOSOTROS somos el reloj!")]),
      [*MAR, *AB("general", 0, 1, 2, 3, 7), *CO_("general", 4, 5, 6), *_cast(("TOTO", (1.6, -0.3)), ("ZUMBI", (-3.8, 0.6)), ("PIPO", (-1.8, -0.4)), ("ABU", (3.8, 0.0)), (YO, (0.0, -0.6))),
-      CORRE("TOTO", (9.4, -0.4), 0), SFX("whoosh", 0), A("ZUMBI", "saltitos", 1), A("PIPO", "senalar", 2, hacia="derecha"), CORRE("TOTO", (1.8, -0.5), 2), ON("sandia33", "TOTO", 2, 7, at=(0.0, -0.40), w=0.95, magia=True), *SORP(4, "ABU"), CARA("TOTO", "verguenza", 5),
+      CORRE("TOTO", (9.4, -0.4), 0, delay=1.4), SFX("whoosh", 0), A("ZUMBI", "saltitos", 1), A("PIPO", "senalar", 2, hacia="derecha"), CORRE("TOTO", (1.8, -0.5), 2), ON("sandia33", "TOTO", 2, 7, at=(0.0, -0.40), w=0.95, magia=True), *SORP(4, "ABU"), CARA("TOTO", "verguenza", 5),
       *RISA(6, YO, "PIPO"), A("PIPO", "saltar_alto", 7), SFX("tada", 7), *TODOS("saltitos", 7, "ZUMBI", YO)]),
     # doce saltos, uno por mes
     (26, ("beach", ["🗓"], f"ZUMBI PIPO TOTO LULA:happy ABU {YO}", [
