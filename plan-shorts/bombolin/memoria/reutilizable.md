@@ -197,3 +197,11 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - `mundo.Escena._ritmo`: ningún plano de más de ~3,5 s en los primeros 3 min (5 s después): acerca al que habla o al que escucha y vuelve. Apagar: `BOMBOLIN_RITMO=0`. No actúa en vertical, carreras ni canciones.
 - `episode._emo_dura`: miedo, tristeza y enojo duran hasta 5 s o hasta un alivio («¡Bravo!», risa), y los demás se preocupan. Apagar: `BOMBOLIN_EMO_DURA=0`.
 - `herramientas/revisar_ritmo.py`: lista los planos largos y los personajes chiquitos. Lo que no pudo cortar se arregla con CAM a mano.
+
+## Nuevo del 1/1 y 2/1 (canción de la curita)
+- **Canción `curita`** (`canciones/curita`, 149,7 s, 120 bpm, folk pop con ukelele): estribillo 1–11, 23,5–34, 47–58, 69–80,5, 91–103,5 y final 138–147. Escenas en `episodios/cancion_curita.py`; capítulo `eps_33_nuevo.py` (canción entera + despedida; `sin_album=True` en `EPS` quita el álbum del final).
+- **Objetos `objetos37.py`:** `curita37_amarilla|roja|azul|rosa|gigante`, `botiquin37`. **`objetos38.py`:** `cofre38_0…3` (tres candados: helado, tobogán, estrella) y `corona38`.
+- **Pegado al cuerpo:** `ON(..., piel=True)` gira con el personaje y se esconde de espaldas; `lomo=True` va sobre el caparazón de Abu.
+- **Soplar:** `A(w, "soplar", 0, palabra=n)` + `dict(mode="rafaga", who=w, frm=0, lado=1, chico=True, palabra=n)` + `CARA(w, "sorpresa", 0)`: una bocanada de aire que sale de la boca en esa palabra.
+- **Cámara en canciones:** `CAM(..., punto=(x, y, alto), zoom=z)` queda encuadrada desde el primer cuadro (antes parpadeaba el plano lejano en cada corte); dos planos cercanos seguidos se unen sin volver al lejano.
+- **Efectos dentro de las canciones:** `SFX(...)` ya suena en las escenas cantadas desde el día 33 (antes se perdían). Bocas quietas hasta que empieza la voz.

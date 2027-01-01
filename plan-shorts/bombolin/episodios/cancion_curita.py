@@ -36,7 +36,7 @@ GIGA = CUR("gigante", "ABU", (0.14, 0.36), 0.50, 0, piel=False, lomo=True)
 PI = [ROSA, AZUL]
 TODAS = [*PI, AMA, ROJA, PIE, GIGA]
 BOT = lambda x, y: G("botiquin37", (x, y), 0.8, 0, solido=False)  # noqa: E731
-FU = lambda w, lado=1: [A(w, "estirarse", 0), dict(mode="rafaga", who=w, frm=0, lado=lado, chico=True)]  # noqa: E731
+FU = lambda w, lado=1: [CARA(w, "sorpresa", 0), *[x for n in (2, 3, 4) for x in (A(w, "soplar", 0, palabra=n), dict(mode="rafaga", who=w, frm=0, lado=lado, chico=True, palabra=n))]]  # noqa: E731
 
 
 def vcur(col, who, de, size=0.12, dy=0.10, **k):

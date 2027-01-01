@@ -68,6 +68,7 @@ TIPOS = {
     "estirarse": (None, 0.9, 0.5),
     "taparse": (None, 0.3, 0.35),  # las manos a los costados de la cabeza: se tapa las orejas (31/12)
     "bostezar": (1.7, 0.0, 0.0),
+    "soplar": (0.55, 0.0, 0.0),  # un «fu»: se infla, redondea la boca y se estira hacia adelante (con CARA «sorpresa»; palabra=n en canciones)
     "dormir": (None, 0.6, 0.5),
     "abrazar": (None, 0.45, 0.4),
     "agacharse": (None, 0.3, 0.3),
@@ -210,6 +211,13 @@ def pose(estados, ctx):
             m["sy"] *= 1 - 0.05 * k
             m["head"] += 3.0 * math.sin(tt * 5.0) * k
             m["ojos"] = m["ojos"] or (0.4 < k and (t % 1.6) > 1.0)
+        elif q == "soplar":
+            T = p * TIPOS["soplar"][0]
+            inf = math.sin(math.pi * min(1.0, T / 0.24)) if T < 0.24 else 0.0
+            e_ = suave((T - 0.12) / 0.10) * (1 - suave((T - 0.42) / 0.12))
+            m["sx"] *= 1 + 0.07 * inf - 0.04 * e_
+            m["sy"] *= 1 + 0.03 * inf - 0.02 * e_
+            m["boca"] = 1 if 0.10 < T < 0.50 else 0
         elif q == "estirarse":
             brazos(ARRIBA * k, ARRIBA * k, k)
             m["sy"] *= 1 + 0.11 * k

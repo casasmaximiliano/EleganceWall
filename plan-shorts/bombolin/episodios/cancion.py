@@ -2855,6 +2855,10 @@ def build(plan, song, align=None, escenas=None, bpm=BPM, rotar=True, letra=None,
             segs.append(sg)
             for r in g:
                 a = song[int(r["st"] * SR):int(r["en"] * SR)]
+                mudo = (r["words"][0][1][0] if isinstance(r["words"][0][1], (tuple, list)) else r["words"][0][0]) - r["st"] if r["words"] else 0
+                if mudo > 0.3:  # la frase entra antes que la voz: bocas quietas hasta la primera palabra (2/1)
+                    a = a.copy()
+                    a[:int((mudo - 0.08) * SR)] = 0
                 events.append(dict(t=r["st"], a=a, sp="ALL", text=r["text"], seg=len(segs) - 1, words=r["words"]))
         sec_start = sec_end
     segs[-1]["t1"] = max(segs[-1]["t1"], total)

@@ -3454,20 +3454,25 @@ class Painter:
                 hd = self.heads.get(who)
                 if fase == "antes" or k0 < 0 or not hd:
                     continue
-                s = tt - evs[k0]["t"] - 0.25
-                dur = 0.7 if it.get("chico") else 1.1
+                ws = evs[k0].get("words") if it.get("palabra") is not None else None  # en canciones: con esa palabra
+                s = tt - (ws[min(it["palabra"], len(ws) - 1)][0] if ws else evs[k0]["t"] + 0.25)
+                dur = (0.55 if ws else 0.7) if it.get("chico") else 1.1
                 if s < 0 or s > dur:
                     continue
                 k_, lado = s / dur, it.get("lado", 1)
                 R0 = self.box[who][3] * (0.7 if it.get("chico") else 2.0)
+                if ws:  # un soplido: sale de la boca (de costado) y llega hasta el amigo
+                    fx_, fy_ = {"TOTO": (0.50, 0.20), "PIPO": (0.17, 0.09)}.get(who, (0.25, 0.10))
+                    hd = (hd[0] + lado * fx_ * self.box[who][3], hd[1] + fy_ * self.box[who][3])
+                    R0 *= 0.8
                 lay = Image.new("RGBA", (W // 2, H // 2), (0, 0, 0, 0))
                 d = ImageDraw.Draw(lay)
                 rnd = np.random.RandomState(5)
                 al = int(235 * math.sin(math.pi * min(1.0, k_ * 1.15 + 0.12)))
                 for j in range(5 if it.get("chico") else 11):
-                    a0 = rnd.uniform(-0.55, 0.55)
+                    a0 = rnd.uniform(-0.55, 0.55) * (0.6 if ws else 1.0)
                     r1 = R0 * (0.25 + 1.0 * (1 - (1 - k_) ** 2) * rnd.uniform(0.75, 1.1))
-                    r0 = max(0.18 * self.box[who][3], r1 - R0 * 0.38)
+                    r0 = max((0.03 if ws else 0.18) * self.box[who][3], r1 - R0 * 0.38)
                     pts = []
                     for q in range(28):
                         r_ = r0 + (r1 - r0) * q / 27
