@@ -27,6 +27,7 @@ import render as R  # noqa: E402  (voces, música, efectos, emojis)
 from characters import build_sprites  # noqa: E402
 import rapido  # noqa: E402  (giros, ampliaciones, viñeta y mezcla con OpenCV)
 import labios as LB  # noqa: E402  (bocas y palabras a tiempo con la voz)
+import gestos as GE  # noqa: E402  (el cuerpo sigue cada palabra)
 import mundo as MW  # noqa: E402  (mundo 3D: vistas con profundidad, caminatas y cámaras por frase)
 import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, guardar)
 import unicodedata  # noqa: E402
@@ -1875,6 +1876,9 @@ class Painter:
             if STYLE2:
                 bounce = 0.0
                 sq = 1 + 0.045 * abs(math.sin(tt * 7)) * w_sp  # habla «con el cuerpo» sin despegarse del suelo
+                ge_ = self._gesto(c, tt, i, is_sp)  # los golpes del cuerpo van con cada palabra (gestos.py)
+                if ge_:
+                    sq = 1 + ge_["sq"]
                 if sg.get("dance") and run <= 0.02:  # video musical: saltitos y balanceo al ritmo de la canción
                     beat = tt * sg["dance"] / 60 + (0.5 if i % 2 else 0.0)
                     bounce = abs(math.sin(math.pi * beat)) * 0.035 * H
@@ -1903,7 +1907,9 @@ class Painter:
                     others = [p for o, p in self.last_pos.items() if o != c]
                     if others:
                         tgt = sum(others) / len(others)
-                        tilt = 4.0 * (1 if tgt < px else -1) * (0.6 + 0.4 * math.sin(tt * 3))
+                        tilt = 4.0 * (1 if tgt < px else -1) * (0.6 + 0.4 * math.sin(tt * 3) if not ge_ else 0.75)
+                    if ge_:
+                        bounce += ge_["dy"] * uH
                 elif speaking and speaking in self.last_pos and speaking != c:
                     # los que escuchan miran (se corren un poco) hacia el que habla y asienten
                     dx = self.last_pos[speaking] - px
@@ -1916,6 +1922,8 @@ class Painter:
                 tilt = self._suave(("tilt", c), tilt, 0.10, sg.get("t0"))
                 # respiración
                 sq *= 1 + 0.012 * math.sin(tt * 2.4 + i * 1.7)
+                if ge_:  # (después de suavizar: el golpe cae justo en la palabra)
+                    tilt += ge_["tilt"]
                 if sg.get("dance") and run <= 0.02:
                     tilt = 6.0 * math.sin(math.pi * (tt * sg["dance"] / 60) / 2 + i)
                     if bl_:
@@ -1985,7 +1993,15 @@ class Painter:
                 else:
                     head = 2 * math.sin(tt * 1.2 + i)
                     ra = rb = 3 * math.sin(tt * 1.5 + i)
+                gt_ = ge_ if STYLE2 and not self.race_cur else None
+                if gt_ and is_sp:
+                    head, ra, rb = 1.5 * math.sin(tt * 1.3 + i), 4.0, 4.0
                 head, ra, rb = self._suave(("rig", c), (head, ra, rb), 0.10, sg.get("t0"))
+                if gt_:
+                    head, ra, rb = head + gt_["head"], ra + gt_["ra"], rb + gt_["rb"]
+                    if gt_["saluda"] > 0.02:  # «¡Hola!», «¡Chau!»: saluda con la mano
+                        rb = rb * (1 - gt_["saluda"]) + (112 + 16 * math.sin(tt * 2 * math.pi * 2.4)) * gt_["saluda"]
+                    gx, gy = gx * (1 - gt_["wg"]) + gt_["gx"], gy * (1 - gt_["wg"]) + gt_["gy"]
                 if excl:
                     k_ = math.sin(min(1.0, since / 0.7) * math.pi)
                     ra, rb = ra + 45 * k_, rb + 45 * k_
@@ -2993,6 +3009,20 @@ class Painter:
             y = base_y - 0.012 * H - age * 0.03 * H
             r = (0.012 + 0.03 * age) * H * run
             d.ellipse([x - r, y - r, x + r, y + r], fill=(245, 230, 205, int(150 * (1 - age))))
+
+    def _gesto(self, c, tt, i, is_sp):
+        """El gesto de la palabra que dice c ahora (o que acaba de decir). En los bailes y las carreras, no."""
+        ev = self.cur_ev
+        if ev is None or self.race_cur or self.segs[self._si].get("dance"):
+            return None
+        if is_sp and ev.get("sp") == c:
+            self._gev = getattr(self, "_gev", {})
+            self._gev[c] = ev
+        else:  # termina el gesto de su última palabra mientras empieza a hablar otro
+            ev = getattr(self, "_gev", {}).get(c)
+            if ev is None or not (ev["t"] <= tt < ev["t"] + ev.get("dur", 0) + 0.5):
+                return None
+        return GE.gesto(ev, tt, i)
 
     def _pasos(self, who):
         """[(t, x, y, lado, rumbo x, rumbo y)] de cada pisada de la escena (se calcula una vez)."""
