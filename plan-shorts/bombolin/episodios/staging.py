@@ -483,3 +483,9 @@ from eps_33_nuevo import STAGE33 as _S33  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 33]:
     del STAGE[_k]
 STAGE.update({(33, i): v for i, v in _S33.items()})
+
+# Día 34 (lunes 4/1): «Los Reyes Magos perdieron un REGALO» (eps_34_nuevo.py)
+from eps_34_nuevo import STAGE34 as _S34  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 34]:
+    del STAGE[_k]
+STAGE.update({(34, i): v for i, v in _S34.items()})

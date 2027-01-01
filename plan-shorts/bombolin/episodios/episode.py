@@ -4257,7 +4257,7 @@ class Painter:
             self._giros = [it for it in stage if it.get("mode") == "giro"]
             self._si, self._acc_cam = si, None
             self._seg_luz = any(it.get("mode") == "luz" and it.get("nivel") == "atardecer" for it in list(sg.get("ret") or []) + list(sg.get("stage") or []))  # cielo de la tarde
-            self._todo_stage = [it for it in stage if it.get("mode") in ("puente", "cuerpo", "chapuzon")]  # puente.py y cuerpos.py
+            self._todo_stage = [it for it in stage if it.get("mode") in ("puente", "cuerpo", "chapuzon", "remolino")]  # puente.py y cuerpos.py
             stage = [it for it in stage if it.get("mode") not in ("accion", "cara", "giro", "pose", "puente", "cuerpo", "chapuzon")]
             if self.mcur is not None and self._todo_stage:
                 import puente
@@ -4293,6 +4293,10 @@ class Painter:
             if self.mcur is not None and any(i["mode"] == "chapuzon" for i in self._todo_stage):
                 import cuerpos
                 self._grounds += [(z_, dict(mode="_vivo", fn=fn)) for z_, fn in cuerpos.salpicaduras(self, tt)]
+                self._grounds.sort(key=lambda g: -g[0])
+            if self.mcur is not None and any(i["mode"] == "remolino" for i in self._todo_stage):
+                import remolino
+                self._grounds += [(z_, dict(mode="_vivo", fn=fn)) for z_, fn in remolino.activos(self, tt)]
                 self._grounds.sort(key=lambda g: -g[0])
             if items:
                 self.stage_back(layer, items, tt)

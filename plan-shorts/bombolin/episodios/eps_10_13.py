@@ -470,3 +470,20 @@ EPS_C.append(dict(
     sum_en="Boo boo song.",
     thumb=dict(em="🩹", t1_es="¡AY!", t1_en="OUCH!", t2_es="¡CURITA!", t2_en="BAND-AID!", chars=["PIPO", "TOTO"]),
     shorts=[], s=S33))
+
+from eps_34_nuevo import S34  # noqa: E402
+
+EPS_C.append(dict(
+    n=34, slug="los-reyes-magos-perdieron-un-regalo", tes="¡Falta un REGALO!",
+    ten="A Gift Is Missing!",
+    sticker="🎁", ces="¿De quién es?", cen="Whose is it?",
+    les="el que siempre ayuda también merece un regalo",
+    manana="¡Mañana, el camello no quiere caminar!",
+    len="those who always help deserve a gift too",
+    dato_es="Los camellos tienen pestañas largas que tapan la arena.",
+    dato_en="Camels have long eyelashes that keep sand out.",
+    fuente="",
+    sum_es="¡Un remolino abrió la bolsa de los Reyes Magos y falta un regalo! La etiqueta se rompió en tres pedacitos. ¿Nos ayudas a descubrir de quién es?",
+    sum_en="The Three Kings lost a gift!",
+    thumb=dict(em="🎁", t1_es="¡FALTA UNO!", t1_en="ONE IS MISSING!", t2_es="¿DE QUIÉN?", t2_en="WHOSE?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S34))
