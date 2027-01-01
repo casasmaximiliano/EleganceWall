@@ -148,79 +148,217 @@ def roca(x, y, r, seed=0, z=0.0, col=(178, 168, 190)):
     return o
 
 
+def _lava():
+    """Lava (1/1): costra oscura partida en placas sobre fuego que va del amarillo al rojo. Usa el atributo «rio»: (a lo ancho, a lo largo, calor)."""
+    m = bpy.data.materials.new("lavaq")
+    m.use_nodes = True
+    nt = m.node_tree
+    L, N = nt.links.new, lambda t: nt.nodes.new("ShaderNode" + t)
+    b = nt.nodes["Principled BSDF"]
+
+    def cuenta(op, p, q, r=None):
+        n = N("Math")
+        n.operation = op
+        for k, v in enumerate((p, q, r)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                L(v, n.inputs[k])
+        return n.outputs[0]
+    at, sp = N("Attribute"), N("SeparateXYZ")
+    at.attribute_name = "rio"
+    L(at.outputs["Vector"], sp.inputs[0])
+    no = N("TexNoise")
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 1.1, 3
+    L(at.outputs["Vector"], no.inputs["Vector"])
+    mz, mp = N("VectorMath"), N("Mapping")
+    mz.operation = "MULTIPLY_ADD"
+    mz.inputs[1].default_value = (0.5, 0.5, 0)
+    L(no.outputs["Color"], mz.inputs[0]), L(at.outputs["Vector"], mz.inputs[2])
+    mp.inputs["Scale"].default_value = (1.0, 0.72, 0.0)
+    L(mz.outputs[0], mp.inputs[0])
+    vo = N("TexVoronoi")
+    vo.feature = "DISTANCE_TO_EDGE"
+    vo.inputs["Scale"].default_value = 1.15
+    L(mp.outputs[0], vo.inputs["Vector"])
+    placa = N("MapRange")                                  # 1 en el medio de cada placa, 0 en la grieta
+    placa.interpolation_type = "SMOOTHSTEP"
+    placa.inputs[1].default_value, placa.inputs[2].default_value = 0.06, 0.17
+    L(vo.outputs["Distance"], placa.inputs[0])
+    frio = N("MapRange")                                   # dónde hay costra: hacia los bordes y abajo
+    frio.interpolation_type = "SMOOTHSTEP"
+    frio.inputs[1].default_value, frio.inputs[2].default_value = 0.66, 0.40
+    cal = cuenta("ADD", sp.outputs[2], cuenta("MULTIPLY", cuenta("SUBTRACT", no.outputs["Fac"], 0.5), 0.55))
+    L(cal, frio.inputs[0])
+    costra = cuenta("MULTIPLY", placa.outputs[0], frio.outputs[0])
+    fac = cuenta("SUBTRACT", cuenta("MULTIPLY_ADD", cal, 0.62, 0.36), cuenta("MULTIPLY", costra, 0.66))
+    ra = N("ValToRGB")
+    C = [(0.0, (70, 26, 34)), (0.16, (112, 34, 32)), (0.34, (226, 52, 24)), (0.56, (255, 120, 20)), (0.78, (255, 196, 48)), (1.0, (255, 242, 150))]
+    for _ in range(4):
+        ra.color_ramp.elements.new(0.5)
+    for e, (p, c) in zip(ra.color_ramp.elements, C):
+        e.position, e.color = p, (*[S.srgb2lin(v) for v in c], 1)
+    L(fac, ra.inputs["Fac"])
+    L(ra.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 0.80
+    b.inputs["Base Color"].default_value = (0.10, 0.02, 0.01, 1)
+    b.inputs["Roughness"].default_value = 0.5
+    bp = N("Bump")
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.8, 0.25
+    L(costra, bp.inputs["Height"]), L(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def volcan(x, y, R, H):
-    """Volcán con cráter, vetas de lava que brillan y humito redondo."""
-    n, k = 360, 90
-    vs, fs = [], []
+    """Volcán (1/1): roca tallada en facetas con costillas, ríos de lava gordos con costra, charco que rebalsa y humo."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
     rnd = random.Random(5)
-    ond = [rnd.uniform(0, 6.28) for _ in range(4)]
+    n, k = 108, 30
+    f1, f2, f3 = (rnd.uniform(0, 6.28) for _ in range(3))
+
+    def radio(a, t):
+        rr = R * (0.17 + 0.83 * (1 - t) ** 1.7)
+        cos = abs(math.sin(4.5 * a + f1 + 0.9 * t)) * 0.13 + abs(math.sin(8 * a + f2 - 1.3 * t)) * 0.07 + 0.035 * math.sin(3 * a + f3)
+        return rr * (1 + (cos - 0.11) * (0.45 + 1.1 * (1 - t)) * (1 if t < 0.93 else 0.5))
+
+    def alto(a, t):
+        boca = 0.30 * math.sin(3 * a + f2) + 0.22 * math.sin(5 * a + f1) + 0.16 * math.sin(9 * a)
+        return -1 + (H + 1) * t + boca * max(0.0, (t - 0.8) / 0.2) ** 2
+    vs, fs = [], []
     for j in range(k + 1):
         t = j / k
-        rr = R * (0.17 + 0.83 * (1 - t) ** 1.7)
         for i in range(n):
-            a = 2 * math.pi * i / n
-            w = 1 + (0.05 * math.sin(7 * a + ond[0]) + 0.035 * math.sin(13 * a + ond[1])) * (1 - 0.5 * t)
-            vs.append((x + rr * w * math.cos(a), y + rr * w * math.sin(a), -1 + (H + 1) * t))
-    c0 = len(vs)
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        vs.append((x + R * 0.11 * math.cos(a), y + R * 0.11 * math.sin(a), H - 0.09 * H))
+            a = 2 * math.pi * (i + 0.5 * (j % 2)) / n + rnd.uniform(-0.30, 0.30) * 2 * math.pi / n
+            q = radio(a, t) * (1 + rnd.uniform(-0.020, 0.020))
+            vs.append((x + q * math.cos(a), y + q * math.sin(a), alto(a, t) + (rnd.uniform(-0.14, 0.14) if 0 < j < k else 0)))
     for j in range(k):
         for i in range(n):
             q = (i + 1) % n
-            fs.append((j * n + i, j * n + q, (j + 1) * n + q, (j + 1) * n + i))
+            a, b, c, d = j * n + i, j * n + q, (j + 1) * n + q, (j + 1) * n + i
+            fs += [(a, b, d), (b, c, d)] if j % 2 == 0 else [(a, b, c), (a, c, d)]
+    c0 = len(vs)
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        vs.append((x + R * 0.12 * math.cos(a), y + R * 0.12 * math.sin(a), H - 0.7))
     fs += [(k * n + i, k * n + (i + 1) % n, c0 + (i + 1) % n, c0 + i) for i in range(n)]
-    fs.append(tuple(range(c0, c0 + n)))
     me = bpy.data.meshes.new("volcan")
     me.from_pydata(vs, [], fs)
     me.update()
     o = bpy.data.objects.new("volcan", me)
     bpy.context.scene.collection.objects.link(o)
-    ma = [mat("vol1", (150, 108, 138), 0.95), mat("vol2", (182, 134, 150), 0.95), mat("lava", (255, 120, 30), 0.5, emis=1.6),
-          mat("lava2", (255, 196, 60), 0.5, emis=1.8)]
-    for m in ma:
+    TONOS = [(98, 68, 108), (116, 80, 118), (136, 94, 126), (156, 108, 134), (176, 122, 142), (112, 62, 84), (86, 46, 70)]
+    ROCA = [mat(f"volr{i}", c, 0.95) for i, c in enumerate(TONOS)]
+    for m in ROCA:
         me.materials.append(m)
-    for f_i, f in enumerate(me.polygons):
-        f.use_smooth = True
-        j, i = f_i // n, f_i % n
-        if f_i >= (k + 1) * n:
-            f.material_index = 3
-        elif j >= k:
-            f.material_index = 2
-        else:
-            t = j / k
-            f.material_index = 1 if t > 0.55 else 0
-    # la lava: ríos con relieve, borde curvo y punta redonda, apoyados sobre la ladera (28/12: antes eran caras pintadas y se veían escalones)
-    def ladera(a, t, alza):
-        rr = R * (0.17 + 0.83 * (1 - t) ** 1.7)
-        w = 1 + (0.05 * math.sin(7 * a + ond[0]) + 0.035 * math.sin(13 * a + ond[1])) * (1 - 0.5 * t)
-        q = rr * w + alza
-        return (x + q * math.cos(a), y + q * math.sin(a), -1 + (H + 1) * t + 0.4 * alza)
-    for g, la, an in ((-34, 0.42, 9), (4, 0.62, 10), (40, 0.34, 8)):
-        for kk, (an_, alto_, m_) in enumerate(((1.0, 0.035, ma[2]), (0.52, 0.06, ma[3]))):
-            nt, na, V_, F_ = 90, 14, [], []
-            for j in range(nt + 1):
-                u = j / nt
-                t = 1 - la * (0.94 if kk else 1.0) + la * (0.94 if kk else 1.0) * u
-                an2 = math.radians(an * an_ * (0.45 + 0.55 * t)) * min(1.0, math.sqrt(max(0.0, 1 - (1 - min(1, u / 0.10)) ** 2)) + 0.02) * (1 + 0.16 * math.sin(17 * t + g))
-                c_ = math.radians(270 + g + 7 * math.sin(t * 14 + g))
-                for i in range(na + 1):
-                    v_ = 2 * i / na - 1
-                    V_.append(ladera(c_ + v_ * an2, t, R * (alto_ * math.sqrt(max(0.0, 1 - v_ * v_)) + (0.012 if kk else -0.004))))
-            for j in range(nt):
-                for i in range(na):
-                    q = j * (na + 1) + i
-                    F_.append((q, q + 1, q + na + 2, q + na + 1))
-            ml = bpy.data.meshes.new("rio")
-            ml.from_pydata(V_, [], F_)
-            ml.update()
-            for f in ml.polygons:
-                f.use_smooth = True
-            ml.materials.append(m_)
-            bpy.context.scene.collection.objects.link(bpy.data.objects.new("rio", ml))
+    for f in me.polygons:      # las facetas de las canaletas, más oscuras; cerca de la boca, roca quemada
+        px, py, pz = f.center
+        t = (pz + 1) / (H + 1)
+        a = math.atan2(py - y, px - x)
+        sal = (math.hypot(px - x, py - y) / (R * (0.17 + 0.83 * (1 - min(t, 1)) ** 1.7)) - 1) / (0.16 * (0.45 + 1.1 * (1 - min(t, 1))))
+        v = 2.0 + 1.7 * sal + 1.0 * t + rnd.uniform(-0.55, 0.55) + 0.5 * math.sin(t * 22 + 1.5 * math.sin(3 * a))
+        f.material_index = (5 if rnd.random() < 0.55 else 6) if t > 0.94 + 0.03 * math.sin(7 * a) else max(0, min(4, int(round(v))))
+        f.use_smooth = False
+    bv = BVHTree.FromPolygons([Vector(v) for v in vs], fs)
+
+    def piel(a, t):            # radio real de la ladera (con sus facetas), suavizado
+        z, tot, q = alto(a, t), 0.0, 0
+        for da, dt in ((0, 0), (0.05, 0), (-0.05, 0), (0, 0.03), (0, -0.03), (0.025, 0.015), (-0.025, -0.015)):
+            zz = z + dt * (H + 1)
+            h = bv.ray_cast(Vector((x, y, min(zz, H - 0.05))) + Vector((math.cos(a + da), math.sin(a + da), 0)) * 60, Vector((-math.cos(a + da), -math.sin(a + da), 0)))
+            if h[0] is not None:
+                r = math.hypot(h[0].x - x, h[0].y - y)
+                tot, q = max(tot, r) if not q else max(tot, r * 0.985), q + 1
+        return tot or radio(a, t)
+    LAVA = _lava()
+    luces = []
+
+    def rio(g, largo, ancho, sd, t0=1.0, desvio=0.10, na=22):
+        """Río que baja por la ladera: g = ángulo de salida (grados; 270 mira a la cámara), ancho en unidades."""
+        nt = int(150 * largo) + 24
+        V_, F_, A_, run = [], [], [], 0.0
+        prev = None
+        for j in range(nt + 1):
+            u = j / nt
+            t = t0 - largo * u
+            c = math.radians(g) + desvio * math.sin(5.2 * u + sd) * (0.3 + u) + 0.04 * math.sin(13 * u + 2 * sd)
+            punta = math.sqrt(max(0.0, 1 - max(0.0, (u - 0.90) / 0.10) ** 2))
+            w = ancho * (0.80 + 0.30 * u + 0.16 * math.sin(9 * u + sd) + 0.10 * math.sin(21 * u + 3 * sd) + 0.30 * math.exp(-((u - 0.93) / 0.07) ** 2)) * max(0.03, punta)
+            r0 = piel(c, t)
+            p = (r0 * math.cos(c), r0 * math.sin(c), alto(c, t))
+            run += math.dist(p, prev) if prev else 0.0
+            prev = p
+            gordo = (0.30 + 0.16 * math.sin(7 * u + sd) ** 2 + 0.38 * math.exp(-((u - 0.94) / 0.06) ** 2)) * ancho * 0.85 * max(0.15, punta)
+            for i in range(na + 1):
+                v = 2 * i / na - 1
+                av = c + v * w / max(r0, 1)
+                q = r0 + (piel(c + math.copysign(w / max(r0, 1), v or 1), t) - r0) * abs(v) ** 1.5
+                e = gordo * (1 - abs(v) ** 2.6) ** 0.5 - 0.10 * abs(v) ** 6 if abs(v) < 1 else -0.25
+                V_.append((x + (q + e) * math.cos(av), y + (q + e) * math.sin(av), alto(c, t) + 0.45 * e))
+                A_.append((v * w, run, (1 - abs(v) ** 2.2) * 0.60 + 0.34 * (1 - u) ** 1.2 - 0.04))
+            if j % 12 == 6:
+                luces.append((x + (r0 + 1.5) * math.cos(c), y + (r0 + 1.5) * math.sin(c), alto(c, t) + 0.3, ancho * (1.15 - 0.5 * u)))
+        for j in range(nt):
+            for i in range(na):
+                q = j * (na + 1) + i
+                F_.append((q, q + na + 1, q + na + 2, q + 1))
+        _malla_lava(V_, F_, A_)
+
+    def _malla_lava(V_, F_, A_):
+        ml = bpy.data.meshes.new("rio")
+        ml.from_pydata(V_, [], F_)
+        ml.update()
+        at = ml.attributes.new("rio", "FLOAT_VECTOR", "POINT")
+        at.data.foreach_set("vector", [c for a in A_ for c in a])
+        for f in ml.polygons:
+            f.use_smooth = True
+        ml.materials.append(LAVA)
+        ob = bpy.data.objects.new("rio", ml)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.visible_shadow = False
+    rio(272, 0.68, 0.78, 1.0), rio(232, 0.42, 0.50, 2.6), rio(311, 0.50, 0.56, 4.1), rio(196, 0.34, 0.5, 0.4), rio(345, 0.30, 0.5, 5.2)
+    rio(261, 0.24, 0.34, 3.3, t0=0.64, desvio=0.34)
+    # el charco: un borde gordo de lava que asoma por la boca y burbujas
+    na, nb, V_, F_, A_ = 120, 14, [], [], []
+    for i in range(na):
+        a = 2 * math.pi * i / na
+        rb, zb = radio(a, 1.0) * 0.90, alto(a, 1.0) + 0.02
+        g = 0.34 + 0.08 * math.sin(5 * a + 1) + 0.05 * math.sin(11 * a)
+        for j in range(nb):
+            b = 2 * math.pi * j / nb
+            V_.append((x + (rb + g * 1.15 * math.cos(b)) * math.cos(a), y + (rb + g * 1.15 * math.cos(b)) * math.sin(a), zb + g * math.sin(b)))
+            A_.append((b * 0.6, a * 5, 0.80 + 0.18 * math.sin(b)))
+    for i in range(na):
+        for j in range(nb):
+            F_.append((i * nb + j, ((i + 1) % na) * nb + j, ((i + 1) % na) * nb + (j + 1) % nb, i * nb + (j + 1) % nb))
+    _malla_lava(V_, F_, A_)
+    for (a, d, r) in [(4.3, 0.55, 0.55), (4.9, 0.5, 0.42), (5.4, 0.62, 0.34), (3.9, 0.66, 0.3)]:
+        V_, F_, A_, q = [], [], [], 20
+        for j in range(q + 1):
+            for i in range(q):
+                b, e = 2 * math.pi * i / q, math.pi * j / q
+                V_.append((x + d * 2.2 * math.cos(a) + r * math.sin(e) * math.cos(b), y + d * 2.2 * math.sin(a) + r * math.sin(e) * math.sin(b), H + 0.15 + r * math.cos(e)))
+                A_.append((b, e, 0.86))
+        F_ = [(j * q + i, j * q + (i + 1) % q, (j + 1) * q + (i + 1) % q, (j + 1) * q + i) for j in range(q) for i in range(q)]
+        _malla_lava(V_, F_, A_)
+    for (a, b, c, e) in luces:   # resplandor de la lava sobre la ladera
+        L = bpy.data.lights.new("lava", "POINT")
+        L.energy, L.color, L.shadow_soft_size, L.use_shadow = 75 * e, (1.0, 0.36, 0.10), 0.6, False
+        L.use_custom_distance, L.cutoff_distance = True, 7.0
+        ob = bpy.data.objects.new("lava", L)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = (a, b, c)
+    for _ in range(20):          # piedras sueltas al pie
+        a, t = rnd.uniform(math.pi * 1.02, math.pi * 1.98), rnd.uniform(0.05, 0.25)
+        q = piel(a, t)
+        r = rnd.uniform(0.18, 0.5)
+        ob = sph((x + q * math.cos(a), y + q * math.sin(a), alto(a, t)), (r, r * 0.9, r * 0.8), ROCA[rnd.randint(0, 3)], seg=7)
+        ob.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), 0)
     H2 = mat("humo", (255, 250, 252), 0.95, emis=0.35)
     for (dx, dz, r) in [(0.0, 0.3, 0.9), (0.5, 1.2, 1.2), (1.4, 2.2, 1.6), (0.3, 2.3, 1.1), (2.9, 3.2, 1.9), (1.7, 3.6, 1.4), (4.6, 3.9, 1.6)]:
-        q = sph((x + dx * R * 0.12, y, H + dz * H * 0.09), (r * H * 0.075,) * 3, H2, seg=32)
+        q = sph((x + dx * R * 0.12, y + 0.8, H + 0.5 + dz * H * 0.09), (r * H * 0.075,) * 3, H2, seg=32)
         q.visible_shadow = False
 
 
@@ -369,6 +507,18 @@ TEMA = dict(
 )
 
 
+S.SUN["tarde"] = (3.1, (1.0, 0.74, 0.50))
+
+
+def valle_tarde():
+    """El valle al atardecer (1/1): sol bajo y dorado, sombras largas y cálidas."""
+    valle_build()
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.rotation_euler = (1.12, 0.1, 0.95)
+
+
+TEMA_TARDE = dict(TEMA, build=valle_tarde, sun="tarde")
 HONGOS_LUZ = [(-3.5, 3.4, 0.62), (-3.1, 3.8, 0.4), (2.2, 9.6, 0.6), (2.6, 9.9, 0.4), (-7.0, 5.4, 0.7), (-3.6, 9.6, 0.6), (11.0, 1.1, 0.6)]
 
 

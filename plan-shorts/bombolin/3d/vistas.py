@@ -41,9 +41,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import escenarios as S  # noqa: E402
+import calidad as Q  # noqa: E402  (1/1: césped, hojas, corteza, nubes…)
 from escenarios import mat, sph, cyl, cone, cube, rod, torus, disc, flat, star, slab, tiles, tree  # noqa: E402
 
-W, H = (640, 360) if PREVIEW else (2560, 1440)
+W = 640 if PREVIEW else int(os.environ.get("BOMBOLIN_ANCHO", 2560))  # BOMBOLIN_ANCHO=960: pruebas rápidas
+H = W * 9 // 16
 LENS, SENSOR = 32.0, 36.0
 GENERAL = dict(loc=(0, -10, 2.2), target=(0, 6, 1.3), lens=32)
 PROP = {"PIPO": 1.0, "TOTO": 0.9, "LULA": 0.62, "ZUMBI": 0.5, "ABU": 0.75}
@@ -1107,6 +1109,7 @@ TEMAS["cocina"] = _cocina.TEMA_DIA  # 26/12: la misma cocina sin Navidad, con ja
 import valle as _valle  # noqa: E402
 TEMAS["valle_dinos"] = _valle.TEMA  # día 28: el valle de los dinosaurios
 import plaza as _plaza  # noqa: E402
+TEMAS["valle_tarde"] = _valle.TEMA_TARDE  # 1/1: antes era una copia teñida del día
 TEMAS["valle_noche"] = _valle.TEMA_NOCHE  # 28/12: antes era una copia teñida del día
 TEMAS["plaza"] = _plaza.TEMA  # 26/12: la plaza de juegos (episodios/juegos.py)
 import banio as _banio, bosque as _bosque, casa_abu as _casa_abu, jardin as _jardin, playa as _playa  # noqa: E401,E402
@@ -1242,6 +1245,21 @@ def write_depth(exr, path, near, far):
     return float(sky.mean())
 
 
+def medir(sc, fo, tmp, base, cfg):
+    """Segunda pasada rápida, solo para la profundidad: sin el pasto fino ni los halos (así el pasto no tapa los pies)."""
+    for f in glob.glob(tmp + "/*.exr"):
+        os.remove(f)
+    for o in Q.SIN_PROFUNDIDAD:
+        o.hide_render = True
+    n, sc.eevee.taa_render_samples = sc.eevee.taa_render_samples, 1
+    ruta, sc.render.filepath = sc.render.filepath, tmp + "/nada.png"
+    bpy.ops.render.render(write_still=True)
+    write_depth(glob.glob(tmp + "/*.exr")[0], base + "_z.png", cfg["near"], cfg["far"])
+    sc.eevee.taa_render_samples, sc.render.filepath = n, ruta
+    for o in Q.SIN_PROFUNDIDAD:
+        o.hide_render = False
+
+
 def render_view(tema, vista, cfg, vc, base):
     rw, rh = vc.get("res", (2560, 1440))
     sc = S.reset(rw * W // 2560, rh * H // 1440)
@@ -1257,6 +1275,7 @@ def render_view(tema, vista, cfg, vc, base):
     e, c = S.SUN[cfg["sun"]]
     S.sun(sc, e, c)
     cfg["build"]()
+    Q.rematar(tema, cfg)
     tmp = base + "_tmpz"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
@@ -1265,8 +1284,7 @@ def render_view(tema, vista, cfg, vc, base):
     sc.render.filepath = base + ".png"
     bpy.ops.render.render(write_still=True)
     if not PREVIEW:
-        exr = glob.glob(tmp + "/*.exr")[0]
-        write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
+        medir(sc, None, tmp, base, cfg)
     shutil.rmtree(tmp, ignore_errors=True)
     print("OK", tema, vista, flush=True)
 
@@ -1281,6 +1299,7 @@ def render_views_once(tema, cfg, nombres, carpeta):
     e, c = S.SUN[cfg["sun"]]
     S.sun(sc, e, c)
     cfg["build"]()
+    Q.rematar(tema, cfg)
     fo = None
     if not PREVIEW:
         depth_compositor(sc, carpeta)
@@ -1309,8 +1328,7 @@ def render_views_once(tema, cfg, nombres, carpeta):
         sc.render.filepath = base + ".png"
         bpy.ops.render.render(write_still=True)
         if not PREVIEW:
-            exr = glob.glob(tmp + "/*.exr")[0]
-            write_depth(exr, base + "_z.png", cfg["near"], cfg["far"])
+            medir(sc, fo, tmp, base, cfg)
         shutil.rmtree(tmp, ignore_errors=True)
         if rel is not None:
             bpy.data.objects.remove(rel, do_unlink=True)

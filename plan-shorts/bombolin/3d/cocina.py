@@ -39,19 +39,8 @@ NAVIDAD = [True]  # TEMA_DIA (tema «cocina», 26/12) la arma sin adornos de Nav
 
 def _floor():
     """Piso de madera igual al del cuarto y una alfombra redonda grande (menta con borde blanco) bajo la mesa."""
-    wood = bpy.data.materials.new("wood")
-    wood.use_nodes = True
-    nt = wood.node_tree
-    b = nt.nodes["Principled BSDF"]
-    wv = nt.nodes.new("ShaderNodeTexWave")
-    wv.inputs["Scale"].default_value = 8.0
-    rp = nt.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = (0.66, 0.43, 0.25, 1)
-    rp.color_ramp.elements[1].color = (0.85, 0.62, 0.40, 1)
-    nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
-    nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
-    bpy.ops.mesh.primitive_plane_add(size=40)
-    bpy.context.object.data.materials.append(wood)
+    import piezas as Z                     # 1/1: tablas de verdad (antes, rayas borrosas)
+    Z.piso_madera((0.80, 0.56, 0.34), (0.66, 0.43, 0.25))
     cyl((0, 1.9, 0.02), 4.6, 0.04, mat("krug", (140, 215, 185), 0.95), v=64)
     torus((0, 1.9, 0.05), 4.35, 0.12, mat("krugrim", WHITE, 0.95), sc=(1, 1, 0.4))
     torus((0, 1.9, 0.05), 3.5, 0.05, mat("krugrim2", (200, 240, 220), 0.95), sc=(1, 1, 0.4))

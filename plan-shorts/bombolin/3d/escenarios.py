@@ -347,12 +347,21 @@ def strip_on(ground_obj, pts, width, m, n=90, lift=0.04):
                               + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
     cen.append(P[-2])
     verts, faces, across = [], [], 6
+    tierra = m.name.startswith(("path", "camino", "snowpath"))  # 1/1: orilla irregular y suave (el agua no)
+    if tierra:
+        cen = [a.lerp(b, q / 3) for a, b in zip(cen, cen[1:]) for q in range(3)] + [cen[-1]]
+    def orilla(s, k):
+        q = k * 0.11 * (n / 90)
+        return 1 + 0.075 * math.sin(1.9 * q + 2.1 * s) + 0.055 * math.sin(4.7 * q + s) + 0.03 * math.sin(11.3 * q + 3 * s)
     for i, c in enumerate(cen):
         d = (cen[min(i + 1, len(cen) - 1)] - cen[max(i - 1, 0)]).normalized()
         nrm = Vector((-d.y, d.x, 0))
         w = width(i / (len(cen) - 1)) if callable(width) else width
         for j in range(across + 1):
-            verts.append(c + nrm * w * (j / across - 0.5) + Vector((0, 0, 0.3)))
+            u = j / across - 0.5
+            if tierra:
+                u *= orilla(1 if u > 0 else -1, i / 3)
+            verts.append(c + nrm * w * u + Vector((0, 0, 0.3)))
     for i in range(len(cen) - 1):
         for j in range(across):
             a = i * (across + 1) + j
@@ -471,19 +480,8 @@ def big_flower(x, y, h, col, C, rr):
 
 
 def room(portrait):
-    wood = bpy.data.materials.new("wood")
-    wood.use_nodes = True
-    nt = wood.node_tree
-    b = nt.nodes["Principled BSDF"]
-    wv = nt.nodes.new("ShaderNodeTexWave")
-    wv.inputs["Scale"].default_value = 8.0
-    rp = nt.nodes.new("ShaderNodeValToRGB")
-    rp.color_ramp.elements[0].color = (0.66, 0.43, 0.25, 1)
-    rp.color_ramp.elements[1].color = (0.85, 0.62, 0.40, 1)
-    nt.links.new(wv.outputs["Fac"], rp.inputs["Fac"])
-    nt.links.new(rp.outputs["Color"], b.inputs["Base Color"])
-    bpy.ops.mesh.primitive_plane_add(size=40)
-    bpy.context.object.data.materials.append(wood)
+    import piezas as Z                     # 1/1: tablas de verdad (antes, rayas borrosas)
+    Z.piso_madera((0.80, 0.56, 0.34), (0.66, 0.43, 0.25))
     WALL, WALL2 = (255, 236, 150), (255, 214, 120)
     cube((0, 9, 8), (20, 0.2, 9), mat("wall", WALL, 0.9), 0.01)
     cube((-11, 0, 8), (0.2, 20, 9), mat("wall2", WALL2, 0.9), 0.01)

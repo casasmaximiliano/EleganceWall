@@ -46,6 +46,7 @@ S.camera(sc, False)
 cam = sc.camera
 S.sun(sc, *S.SUN[cfg["sun"]])
 cfg["build"]()
+VI.Q.rematar("noche_bosque", cfg)   # 1/1: césped, hojas, corteza… igual que en las vistas
 print("piezas del puente:", len(PZ), flush=True)
 OTROS = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and o not in PZ]
 VI.depth_compositor(sc, OUT)
@@ -69,7 +70,7 @@ for v in NOM:
         sc.render.filepath = f"{base}_{modo}puente.png"
         bpy.ops.render.render(write_still=True)
         if modo == "sin":
-            VI.write_depth(glob.glob(tmp + "/*.exr")[0], f"{base}_sinpuente_z.png", cfg["near"], cfg["far"])
+            VI.medir(sc, fo, tmp, f"{base}_sinpuente", cfg)
         shutil.rmtree(tmp, ignore_errors=True)
         print("OK", v, modo, flush=True)
     unir(base)
