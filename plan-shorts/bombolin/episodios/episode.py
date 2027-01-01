@@ -1099,11 +1099,21 @@ class Painter:
         sombra = cv2.GaussianBlur(opu, (0, 0), 0.7 * d) * 0.16
         rgb = np.empty((hh_, ww_, 3), np.float32)  # suma de luz
         gan = 1 - sombra - borde * f * 0.55 - abajo
+        # volumen (1/1/2027): todo el lado contrario a la luz y la panza quedan en sombra ancha y suave, teñida del ambiente; de noche
+        # además baja la luz general. Antes estaban iluminados parejo, como de día en un estudio, y parecían pegados sobre el fondo
+        noche = "noche" in th or th in ("night", "xmas")
+        g2 = 0.17 * max(ww_, hh_)
+        ancho = np.clip(a - cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), g2), np.float32([[1, 0, 0.75 * g2], [0, 1, -0.8 * g2]]), (ww_, hh_)), 0, 1)
+        vol = cv2.GaussianBlur(ancho, (0, 0), 0.35 * g2) * (0.44 if noche else 0.40)
+        tin = np.float32((0.62, 0.72, 1.0) if noche else (0.86, 0.80, 0.88) if "tarde" in th else (0.80, 0.88, 1.0))
+        gen = np.float32((0.87, 0.90, 1.0) if noche else (1.0, 1.0, 1.0))
+        g3 = np.empty((hh_, ww_, 3), np.float32)
         for j in range(3):
             rgb[..., j] = borde * f * 0.55 * min(255.0, col[j] * 1.08) + abajo * min(255.0, piso[j] * 1.1)
-        gan = cv2.resize(gan, (w, h), interpolation=cv2.INTER_LINEAR)
+            g3[..., j] = gan * gen[j] * (1 - vol * (1.45 - 0.9 * tin[j]))
+        g3 = cv2.resize(g3, (w, h), interpolation=cv2.INTER_LINEAR)
         rgb = cv2.resize(rgb, (w, h), interpolation=cv2.INTER_LINEAR)
-        arr[..., :3] = cv2.add(cv2.multiply(arr[..., :3].astype(np.float32), cv2.merge([gan] * 3)), rgb).clip(0, 255).astype(np.uint8)
+        arr[..., :3] = cv2.add(cv2.multiply(arr[..., :3].astype(np.float32), g3), rgb).clip(0, 255).astype(np.uint8)
         return Image.fromarray(arr, "RGBA")
 
     def _reluz(self, layer, theme, vn, big, cx, cy, z):
