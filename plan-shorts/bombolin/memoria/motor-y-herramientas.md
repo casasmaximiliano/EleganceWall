@@ -162,3 +162,10 @@
 - **Efectos de escena:** `remolino.py`: `dict(mode="remolino", pts=[(x, y), …], frm, hasta, apaga=)` y `dict(mode="tormenta", frm, hasta, fuerza=)`.
 - **Variantes de un invitado** (Rosaura rugido, Camilo corona): en la lista de la escena va el nombre simple y la variante con `POSE(quién, "nombre variante", desde, hasta)`. Un nombre con espacio en la lista no se dibuja.
 - **STAGE cuenta las escenas desde 0** (las SONGCLIP también cuentan).
+
+### Noche del 1/1: voz sin boca y caras que volvían a la sonrisa
+- **Los cortes automáticos** (`mundo.py`, `_ritmo`) iban una de cada tres veces al que escucha: se oía una voz sin ver quién hablaba. Ahora el acercamiento va al que habla; si hablan dos, queda el plano con los dos.
+- **`herramientas/revisar_encuadre.py DIA VOCES CACHE`**: lista las frases en las que el que habla no se ve más del 30 % del tiempo. Obligatorio antes de renderizar.
+- **Al salir corriendo**, el que habla espera: `CORRE(quien, adonde, f, delay=1.3)`.
+- **`3d/caras_lado.py`**: emociones de los cinco cuando giran (24°, 45° y 90°). Antes solo existían de frente: girados, sonreían aunque la escena pidiera tristeza. Dibuja solo el recuadro de la cara y lo pega (30 s por cara); el parpadeo sale combinando piezas.
+- Lula tarda en llegar volando lejos: mandarla dos frases antes.
