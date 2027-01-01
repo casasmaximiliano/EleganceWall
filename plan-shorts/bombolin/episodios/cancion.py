@@ -2589,8 +2589,10 @@ ESCENAS_TICTAC = {
 from cancion_miohelado import ESCENAS_MIOHELADO, ESCENAS_MIOHELADO_CALOR, ESCENAS_MIOHELADO_FIN, ESCENAS_MIOHELADO_VALLE  # noqa: E402,F401  (día 32)
 from cancion_curita import ESCENAS_CURITA  # noqa: E402  (canción del sábado 2/1)
 from cancion_dequienes import ESCENAS_DEQUIENES, ESCENAS_DEQUIENES_FIN  # noqa: E402,F401  (día 34)
+from cancion_camilo import ESCENAS_CAMILO, ESCENAS_CAMILO_FIN  # noqa: E402,F401  (día 35)
 
 SONGS = {
+    "camilo": dict(escenas=ESCENAS_CAMILO, bpm=120, titulo="¡UN, DOS, CAMILO!", nombre="¡Un, dos, Camilo!", rotar=False),
     "dequienes": dict(escenas=ESCENAS_DEQUIENES, bpm=116, titulo="¿DE QUIÉN ES?", nombre="¿De quién es?", rotar=False),
     "curita": dict(escenas=ESCENAS_CURITA, bpm=120, titulo="¡AY, ME LASTIMÉ!", nombre="¡Ay, me lastimé!", rotar=False),
     "miohelado": dict(escenas=ESCENAS_MIOHELADO, bpm=132, titulo="¡MÍO, MÍO, ES MI HELADO!", nombre="¡Mío, mío, es mi helado!", rotar=False),
