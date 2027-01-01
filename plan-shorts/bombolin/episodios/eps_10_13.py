@@ -487,3 +487,20 @@ EPS_C.append(dict(
     sum_en="The Three Kings lost a gift!",
     thumb=dict(em="🎁", t1_es="¡FALTA UNO!", t1_en="ONE IS MISSING!", t2_es="¿DE QUIÉN?", t2_en="WHOSE?", chars=["PIPO", "TOTO"]),
     shorts=[], s=S34))
+
+from eps_35_nuevo import S35  # noqa: E402
+
+EPS_C.append(dict(
+    n=35, slug="el-camello-no-quiere-caminar", tes="¡El camello NO camina!",
+    ten="The Camel Won't Walk!",
+    sticker="🐫", ces="¿Qué le pasa?", cen="What's wrong?",
+    les="antes de enojarme, pregunto: ¿qué te pasa?",
+    manana="¡Mañana, muchas canciones!",
+    len="before getting angry, I ask: what's wrong?",
+    dato_es="Las patas de los camellos son anchas para no hundirse en la arena.",
+    dato_en="Camels have wide feet so they don't sink in sand.",
+    fuente="",
+    sum_es="¡Esta noche hay que repartir los regalos y Camilo, el camello de los Reyes Magos, se sentó y no quiere caminar! Lo empujan, lo jalan, lo suben a un carrito… ¿Alguien le preguntará qué le pasa?",
+    sum_en="The Kings' camel won't walk!",
+    thumb=dict(em="🐫", t1_es="¡NO CAMINA!", t1_en="WON'T WALK!", t2_es="¿POR QUÉ?", t2_en="WHY?", chars=["PIPO", "TOTO"]),
+    shorts=[], s=S35))

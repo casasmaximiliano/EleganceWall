@@ -489,3 +489,9 @@ from eps_34_nuevo import STAGE34 as _S34  # noqa: E402
 for _k in [k for k in STAGE if k[0] == 34]:
     del STAGE[_k]
 STAGE.update({(34, i): v for i, v in _S34.items()})
+
+# Día 35 (martes 5/1): «El camello de los Reyes NO quiere caminar» (eps_35_nuevo.py)
+from eps_35_nuevo import STAGE35 as _S35  # noqa: E402
+for _k in [k for k in STAGE if k[0] == 35]:
+    del STAGE[_k]
+STAGE.update({(35, i): v for i, v in _S35.items()})
