@@ -151,3 +151,14 @@
 - **`SONGCLIP`: mirar el instante de antes del primer verso.** Si el tramo empieza antes de que canten, se ve la escena del verso anterior (salió 1 s de plaza en medio del valle). La hoja de control no lo muestra porque saca una imagen por verso: revisar también el comienzo de cada tramo cantado con `taller.py cuadros`.
 - **«temblar» en primer plano:** usar `hz=9, amp=0.6`; a 17 Hz parece un parpadeo del video.
 - `verificar_video.py` busca los parpadeos en cuatro partes a la vez: 4 min para un capítulo de 12.
+
+## Mejoras del 1/1/2027 (pedido del usuario tras el especial)
+- **Causa del desfase del especial:** 13 voces del coro («Todos»), incluida la cuenta regresiva, salieron MUDAS: una prueba sin ElevenLabs guardó silencio como si fuera la voz. Ahora `chorus()` nunca guarda un silencio, `programa.mudas()` las detecta y `render_tramos.py` no arranca si hay alguna.
+- **Bocas:** `labios.py` abre la boca según la letra que suena (alineación de ElevenLabs guardada junto a la voz); antes era un ritmo fijo. Medir con el alineador: «0 sin alinear».
+- **Números:** `numeros.py` pone cada número en el momento exacto en que se dice y al costado de las caras.
+- **Cuerpo:** `gestos.py` hace gestos con cada palabra (no, sí, hola, grande, arriba…); `acciones.py` tiene 13 nuevas: llorar, puchero, pensar, decir_no, decir_si, saludar, cansado, mirar_arriba, mirar_abajo, beso, escuchar, oler, jalar. `lagrimas.py` dibuja lágrimas.
+- **Lula:** `nube.py` le da copos de algodón y vaho para separarla del cielo.
+- **Piso:** huellas en arena y nieve, polvo al pisar; luz con volumen y luz general de noche.
+- **Efectos de escena:** `remolino.py`: `dict(mode="remolino", pts=[(x, y), …], frm, hasta, apaga=)` y `dict(mode="tormenta", frm, hasta, fuerza=)`.
+- **Variantes de un invitado** (Rosaura rugido, Camilo corona): en la lista de la escena va el nombre simple y la variante con `POSE(quién, "nombre variante", desde, hasta)`. Un nombre con espacio en la lista no se dibuja.
+- **STAGE cuenta las escenas desde 0** (las SONGCLIP también cuentan).
