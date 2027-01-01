@@ -52,6 +52,18 @@ Pasos de baile (27/12), al compás (bpm= de la canción; desfase=pulsos para que
 - "bajito":       baila agachado, sin poner cara triste («agacharse» pone cara triste).
 - "carcajada":    se ríe con todo el cuerpo: se echa para atrás y rebota.
 
+Gestos del 1/1/2027:
+- "llorar":       llanto con lágrimas que saltan (lagrimas.py), cara triste y los hombros que se sacuden.
+- "puchero":      una sola lágrima que resbala, cabeza gacha.
+- "pensar":       cabeza ladeada, mira arriba a un costado y se lleva la mano a la cara («mmm…»).
+- "decir_no" / "decir_si": niega o asiente todo lo que dura la frase (las palabras «no» y «sí» ya lo hacen solas: gestos.py).
+- "saludar":      mueve la mano en alto; sin brazos, se hamaca contento.
+- "cansado":      jadea encorvado, con los brazos colgando.
+- "mirar_arriba" / "mirar_abajo": cabeza y ojos para allá (con hacia= mira justo ese punto).
+- "beso":         se inclina hacia «hacia», da un beso y salen corazones.
+- "escuchar":     se inclina hacia «hacia» con la mano en la oreja, quieto. "oler": se acerca y olfatea en tres tiempos.
+- "jalar":        tira de algo que está en «hacia»: se echa para atrás a tirones, con los brazos adelante.
+
 palabra=n (opcional): la acción empieza en la palabra n de la frase frm (0 = la primera), con los tiempos de cada
 palabra (las canciones los tienen por la alineación); sin tiempos, empieza con la frase.
 
@@ -94,6 +106,11 @@ TIPOS = {
     "balancearse": (None, 0.3, 0.4),
     "paso": (None, 0.12, 0.2), "meneo": (None, 0.12, 0.2), "palmas": (None, 0.12, 0.2), "ola": (None, 0.12, 0.2),
     "bajito": (None, 0.25, 0.25),
+    # gestos del 1/1/2027 (auditoría de guiones)
+    "llorar": (None, 0.25, 0.5), "puchero": (None, 0.35, 0.5), "pensar": (None, 0.3, 0.3), "decir_no": (None, 0.12, 0.25),
+    "decir_si": (None, 0.12, 0.25), "saludar": (None, 0.25, 0.3), "cansado": (None, 0.5, 0.5), "mirar_arriba": (None, 0.25, 0.3),
+    "mirar_abajo": (None, 0.25, 0.3), "beso": (1.1, 0.0, 0.0), "escuchar": (None, 0.3, 0.3), "oler": (None, 0.3, 0.3),
+    "jalar": (None, 0.25, 0.3),
 }
 BAILE = ("paso", "meneo", "palmas", "ola", "bajito")
 # trabajos con las manos (20/12, trabajos.py): se sostienen mientras dura la ventana, al ritmo de su golpe
@@ -163,7 +180,7 @@ def pose(estados, ctx):
     hh = ctx["hh"]
     m = dict(dx=0.0, dy=0.0, sx=1.0, sy=1.0, rot=0.0, flip=False, ojos=False, boca=None, mirada=None, w_mirada=0.0,
              head=0.0, brazos=None, w_brazos=0.0, quieto=0.0, zzz=0.0, estrellas=0.0, camara=False, detras=None,
-             invertido=False, colgado=0.0, apunta=None, sentado=0.0, toma=None, lado3d=None, alto=0.0)
+             invertido=False, colgado=0.0, apunta=None, sentado=0.0, toma=None, lado3d=None, alto=0.0, llora=0.0, besos=0.0)
     tt = ctx["tt"]
 
     def brazos(ra, rb, w):
@@ -245,6 +262,90 @@ def pose(estados, ctx):
             m["quieto"] = max(m["quieto"], k)
             m["zzz"] = max(m["zzz"], k if it.get("zetas", True) else 0.0)   # zetas=False: solo cierra los ojos
             brazos(0.0, 0.0, 0.6 * k)
+        elif q in ("llorar", "puchero"):
+            f = 1.0 if q == "llorar" else 0.35
+            m["llora"] = max(m["llora"], k * f)
+            if q == "llorar":  # sollozos: tres sacudidas y un suspiro
+                u = (t * 0.62) % 1.0
+                sol = abs(math.sin(math.pi * u * 4.0)) if u < 0.75 else 0.0
+                m["sy"] *= 1 + (0.030 * sol - 0.03) * k
+                m["rot"] += 2.2 * math.sin(tt * 6.0) * k
+                m["head"] += 4.0 * math.sin(tt * 3.0) * k
+                brazos(22.0 + 16 * sol, 22.0 + 16 * sol, 0.8 * k)
+            else:
+                m["sy"] *= 1 - 0.035 * k
+                m["head"] += -7.0 * k
+                mirar(0.0, 0.8, 0.9 * k)
+        elif q == "pensar":
+            l_ = it.get("lado", 1)
+            m["head"] += -9.0 * l_ * k + 2.0 * math.sin(tt * 1.6) * k
+            m["rot"] += 2.5 * l_ * math.sin(tt * 1.3) * k
+            mirar(0.75 * l_, -0.85 + 0.15 * math.sin(tt * 1.1), k)
+            brazos(*((8.0, 104.0 + 5 * math.sin(tt * 7.0)) if l_ > 0 else (104.0 + 5 * math.sin(tt * 7.0), 8.0)), k)
+            m["quieto"] = max(m["quieto"], 0.7 * k)
+        elif q in ("decir_no", "decir_si"):
+            if q == "decir_no":
+                x = math.sin(2 * math.pi * 2.1 * t)
+                m["head"] += 9.0 * x * k
+                m["rot"] += 4.0 * x * k
+                mirar(0.8 * x, 0.0, k)
+            else:
+                x = 0.5 - 0.5 * math.cos(2 * math.pi * 2.3 * t)
+                m["sy"] *= 1 - 0.055 * x * k
+                mirar(0.0, -0.2 + 0.8 * x, k)
+        elif q == "saludar":
+            x = math.sin(2 * math.pi * 2.3 * t)
+            l_ = it.get("lado", 1)
+            brazos(*((8.0, 118.0 + 18.0 * x) if l_ > 0 else (118.0 + 18.0 * x, 8.0)), k)
+            m["rot"] += (2.0 if ctx.get("con_brazos") else 8.0) * x * k
+            m["head"] += 4.0 * math.sin(2 * math.pi * 1.1 * t) * k
+            m["dy"] += 0.02 * hh * abs(x) * k
+        elif q == "cansado":
+            x = math.sin(2 * math.pi * 1.5 * t)
+            m["sy"] *= 1 + (-0.075 + 0.030 * x) * k
+            m["sx"] *= 1 + (0.030 + 0.012 * x) * k
+            m["head"] += -8.0 * k
+            m["boca"] = (1 if x > 0 else 0) if k > 0.5 and m["boca"] is None else m["boca"]
+            brazos(4.0, 4.0, k)
+            m["quieto"] = max(m["quieto"], 0.8 * k)
+        elif q in ("mirar_arriba", "mirar_abajo"):
+            g = ctx.get("mira", {}).get(key)
+            a_ = -1.0 if q == "mirar_arriba" else 1.0
+            mirar(g[0] if g else 0.0, a_ if not g else max(-1.0, min(1.0, g[1] + 0.4 * a_)), k)
+            m["sy"] *= 1 + (0.035 if a_ < 0 else -0.05) * k
+            m["head"] += -5.0 * (g[0] if g else 0.4) * k
+            m["quieto"] = max(m["quieto"], 0.6 * k)
+        elif q == "beso":
+            T = p * TIPOS["beso"][0]
+            e_ = suave(T / 0.35) * (1 - suave((T - 0.65) / 0.4))
+            m["rot"] += -11.0 * side * e_
+            m["dx"] += 0.09 * hh * side * e_
+            m["ojos"] = m["ojos"] or e_ > 0.5
+            m["boca"] = 1 if 0.30 < T < 0.62 else 0
+            m["sx"] *= 1 - 0.03 * e_
+            m["besos"] = max(m["besos"], max(0.0, T - 0.5))
+        elif q == "escuchar":
+            m["rot"] += -9.0 * side * k
+            m["head"] += -8.0 * side * k
+            mirar(0.9 * side, -0.5 + 0.1 * math.sin(tt * 2.0), k)
+            brazos(*((6.0, 112.0) if side > 0 else (112.0, 6.0)), k)
+            m["quieto"] = max(m["quieto"], k)
+        elif q == "oler":
+            x = max(0.0, math.sin(2 * math.pi * 2.6 * t)) * (1 if (t % 1.5) < 1.15 else 0)
+            m["rot"] += -8.0 * side * k
+            m["dx"] += 0.05 * hh * side * k
+            m["sy"] *= 1 + 0.030 * x * k
+            m["ojos"] = m["ojos"] or (k > 0.6 and (t % 1.5) < 1.15)
+            m["quieto"] = max(m["quieto"], k)
+        elif q == "jalar":
+            u = (t % 0.9) / 0.9
+            x = suave(u / 0.35) * (1 - suave((u - 0.6) / 0.4))
+            m["rot"] += (6.0 + 11.0 * x) * side * k
+            m["dx"] += -0.05 * hh * x * side * k
+            m["sy"] *= 1 - 0.04 * x * k
+            brazos(*((20.0, 88.0) if side > 0 else (88.0, 20.0)), k)
+            mirar(0.9 * side, 0.1, k)
+            m["quieto"] = max(m["quieto"], k)
         elif q == "abrazar":
             m["dx"] += ctx.get("tdx", {}).get(key, 0.0) * k
             m["rot"] += -5.0 * side * k if ctx.get("tdx", {}).get(key) else 0.0

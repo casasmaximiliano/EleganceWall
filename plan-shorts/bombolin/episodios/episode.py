@@ -1832,6 +1832,7 @@ class Painter:
                     if acc:
                         self.acc_fx(frame, "zzz", acc["zzz"], px, top + 0.2 * e.height, e.height, zc, tt)
                         self.acc_fx(frame, "estrellas", acc["estrellas"], px, self.heads[it][1], e.height, zc, tt)
+                        self.acc_fx(frame, "besos", acc["besos"], px, top + 0.3 * e.height, e.height, zc, tt)
                     continue
                 bob = int(8 * math.sin(tt * 3 + i))
                 sh = ImageDraw.Draw(frame, "RGBA")
@@ -2073,6 +2074,7 @@ class Painter:
                     ra, rb = max(ra, 24), max(rb, 24)
                 if O is not None:
                     O.ojo = ojo_
+                    O.llora = (tt, acc["llora"]) if acc and acc["llora"] > 0.02 else None
                     # de costado (perfil o tres cuartos) o de espalda: piernas del ciclo sincronizadas con lo que
                     # avanza (sin patinar), rebote y sombra de cada cuadro, brazos y cola que se balancean y mirada
                     # hacia adelante; a la izquierda se espeja
@@ -2119,6 +2121,7 @@ class Painter:
                             else:
                                 ra = max(ra, self._alza + 4 * math.sin(tt * 2.2))
                     rg.ojo = ojo_
+                    rg.llora = (tt, acc["llora"]) if acc and acc["llora"] > 0.02 else None
                     comp = self._toma(rg, c, acc, pl, m_, bl) if acc and acc["toma"] else None
                     if comp is None:
                         comp = rg.compose(m_, bl, mood_, head=head, arm_l=-ra, arm_r=rb,
@@ -2259,6 +2262,7 @@ class Painter:
             if acc:
                 self.acc_fx(frame, "zzz", acc["zzz"], px, top + 0.25 * self.box[c][3], self.box[c][3], zc, tt)
                 self.acc_fx(frame, "estrellas", acc["estrellas"], px, hy_, self.box[c][3], zc, tt)
+                self.acc_fx(frame, "besos", acc["besos"], px, hy_, self.box[c][3], zc, tt)
             pos[c] = px
             self._pegados(frame, c, tt, "despues")  # lo que lleva encima o en la mano (queda tapado por los de adelante)
             if garras and mc and c not in self._inv and not (acc and (abs(acc["rot"]) > 0.5 or acc["sx"] != 1.0)):
@@ -2307,7 +2311,7 @@ class Painter:
                     return it.get("emo")
         for e in self.acc_estados(c, tt):
             if e["k"] > 0.35:
-                if e["que"] == "agacharse":
+                if e["que"] in ("agacharse", "llorar", "puchero"):
                     return "triste"
                 if e["que"] in ("temblar", "caer"):
                     return "sorpresa"
@@ -2715,6 +2719,23 @@ class Painter:
                 x = hx + hh * (0.22 + 0.30 * ph) + 0.05 * hh * math.sin(ph * 6 + j)
                 y = hy - hh * (0.15 + 0.55 * ph)
                 self._put(frame, im, (int(x - sz), int(y - sz)), z)
+        elif kind == "besos":  # k = segundos desde el beso: tres corazones que suben y se abren
+            for j in range(3):
+                u = (k - 0.09 * j) / 0.6
+                if not 0 < u < 1:
+                    continue
+                r = hh * (0.055 + 0.02 * (j == 1)) * min(1.0, u * 5)
+                n = max(6, int(r * 2.6))
+                im = Image.new("RGBA", (n * 2, n * 2), (255, 70, 120, 0))
+                d = ImageDraw.Draw(im)
+                pts = [(n + n * 0.052 * 16 * math.sin(a_) ** 3, n - n * 0.052 * (13 * math.cos(a_) - 5 * math.cos(2 * a_) - 2 * math.cos(3 * a_) - math.cos(4 * a_)))
+                       for a_ in (q * math.pi / 20 for q in range(40))]
+                al = int(255 * min(1.0, (1 - u) * 3))
+                d.polygon(pts, fill=(255, 70, 120, al))
+                d.ellipse([n * 0.42, n * 0.45, n * 0.78, n * 0.75], fill=(255, 190, 210, int(al * 0.9)))
+                im = im.resize((n, n), Image.LANCZOS)
+                x = hx + hh * (0.10 * (j - 1) * (1 + u)) + 0.02 * hh * math.sin(u * 7 + j)
+                self._put(frame, im, (int(x - n / 2), int(hy - hh * (0.20 + 0.42 * u) - n / 2)), z)
         elif kind == "estrellas":
             r = max(6, int(hh * 0.07))
             for j in range(4):

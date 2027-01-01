@@ -20,7 +20,8 @@ VARIANTES = {"boing": ("boing", "boing2", "boing3", "boing4"), "whoosh": ("whoos
              "deslizar": ("deslizar", "deslizar2", "deslizar3"), "trepar": ("trepar", "trepar2"), "saltito": ("saltito", "saltito2", "saltito3")}
 ACCION = {"aplaudir": ("aplauso", 0.8), "palmas": ("aplauso", 0.6), "abrazar": ("abrazo", 0.7), "temblar": ("temblor", 0.6),
           "rodar": ("rodar", 0.7), "saltitos": ("saltito", 0.6), "agacharse": ("agacharse", 0.4), "trepar": ("trepar", 0.7),
-          "morder": ("nam", 0.8), "patear": ("choque", 0.8)}
+          "morder": ("nam", 0.8), "patear": ("choque", 0.8), "llorar": ("llanto", 0.6), "puchero": ("snif", 0.6), "beso": ("beso", 0.9),
+          "pensar": ("duda", 0.5), "cansado": ("jadeo", 0.5), "oler": ("olfateo", 0.7), "jalar": ("soga", 0.7)}
 VOL = {"zumbido": 0.4, "soplido": 0.4, "columpio": 0.45, "deslizar": 0.8, "trepar": 0.6, "baston": 0.3, "paso_gigante": 0.6}
 VOCES = ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")  # voz_risa_, voz_asombro_, voz_susto_ y voz_suspiro_ de cada uno
 GIGANTES = ("Rosaura", "Rugi")
@@ -44,7 +45,7 @@ def piso(theme):
     t = theme or ""
     if "nieve" in t or "snow" in t or "pueblo" in t:
         return "paso_nieve"
-    if "playa" in t or "beach" in t:
+    if "playa" in t or "beach" in t or "desierto" in t:
         return "paso_arena"
     if any(k in t for k in ("room", "cuarto", "cocina", "casa", "bath")):
         return "paso_madera"
@@ -55,6 +56,8 @@ def ambiente(theme):
     t = theme or ""
     if any(k in t for k in ("room", "cuarto", "cocina", "casaabu", "bath")):
         return None  # adentro no hace falta: la música alcanza
+    if "desierto" in t:
+        return "amb_noche" if "noche" in t else "amb_desierto"
     if "playa" in t or "beach" in t:
         return "amb_playa"
     if "nieve" in t or "snow" in t or "pueblo" in t:

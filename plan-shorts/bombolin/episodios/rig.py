@@ -14,6 +14,7 @@ from collections import OrderedDict
 from PIL import Image, ImageChops
 
 import codos
+import lagrimas as LG
 import labios as LB
 
 # resolución de trabajo: con las capas en alta (<rig>/hd, 1440 px) se arma a 900 px o más; sin ellas, 630 px
@@ -121,7 +122,35 @@ class Rig:
         """¿Existe el dibujo? (las bocas fabricadas de labios.py existen si existe la boca abierta)."""
         return os.path.exists(os.path.join(self.dir, LB.real(fname)))
 
+    llora = None  # (t, k): llorando (lagrimas.py)
+
+    def _borde_ojos(self):
+        """[(x, y del borde de abajo, lado)] de cada ojo, para que nazcan ahí las lágrimas."""
+        if not hasattr(self, "_bo"):
+            import cv2
+            import numpy as np
+            self._bo = []
+            m = self.img("eyes_mask.png")
+            if m is not None:
+                n, _, st, _c = cv2.connectedComponentsWithStats((np.asarray(m.getchannel("A")) > 60).astype(np.uint8))
+                cs = sorted((st[j] for j in range(1, n) if st[j][4] >= 200 * WS), key=lambda v: v[0])
+                for i, v in enumerate(cs):
+                    lado = (-1 if i == 0 else 1) if len(cs) > 1 else 0.25
+                    self._bo.append((v[0] + v[2] * (0.5 + 0.22 * lado), v[1] + v[3] * 0.97, lado))
+        return self._bo
+
     def _cara(self, f, gx, gy, pup, hd=0, hp=(0, 0)):
+        im = self._cara0(f, gx, gy, pup, hd, hp)
+        if self.llora is None or not (f.startswith("head") or "head" not in self.cfg.get("order", [])):
+            return im
+        import math
+        a = math.radians(-hd)
+        c, s_ = math.cos(a), math.sin(a)
+        X, Y = hp[0] * WS, hp[1] * WS
+        pts = [(X + (x - X) * c - (y - Y) * s_, Y + (x - X) * s_ + (y - Y) * c, l_) for x, y, l_ in self._borde_ojos()]
+        return LG.pintar(im, pts, self.llora[0], self.llora[1], WS)
+
+    def _cara0(self, f, gx, gy, pup, hd=0, hp=(0, 0)):
         """Cara o cuerpo con su boca. Boca fabricada («…_m1A3_c0.png»): la cara cerrada con sus pupilas + el parche de la boca."""
         k = LB.VIRT.search(f)
         f0, f1 = (LB.VIRT.sub("_m0", f), LB.real(f)) if k else (f, None)
@@ -138,7 +167,7 @@ class Rig:
         if kk not in PARCHES:
             PARCHES[kk] = LB.parche(self.img(f0), self.img(f1), k.group(1) + k.group(2))
         if PARCHES[kk] is None:
-            return self._cara(f1 if int(k.group(2)) >= 3 else f0, gx, gy, pup, hd, hp)
+            return self._cara0(f1 if int(k.group(2)) >= 3 else f0, gx, gy, pup, hd, hp)
         return LB.girar(LB.pegar(base, PARCHES[kk]), hd, (hp[0] * WS, hp[1] * WS))
 
     def _leer(self, fname):
