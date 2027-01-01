@@ -1,0 +1,1920 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "[música alegre] Un, dos, Camilo a caminar, tucutún, la bolsa va. Un, dos, Camilo, ¿qué pasó? Que Camilo se sentó. Empujamos por detrás, uf, uf, uf, no puedo más. Empujamos otra vez, ¡zas!, caemos los tres. Un, dos, Camilo a caminar, tucutún, la bolsa va. Un, dos, Camilo, ¿qué pasó? Que Camilo se sentó. Tira, tira del cordel, mi-mi-miramos de él. La cuerdita se soltó, Boiny y Toto se voló. Un, dos, Camilo a caminar, tucutún, la bolsa va. Un, dos, Camilo, ¿qué pasó? Que Camilo se sentó. Cuatro ruedas a rodar, brum, brum, brum, qué bien que va. Ay, ay, ay, ¿quién va a frenar? ¿Tienes hambre? No, no, no. ¿Tienes frío? No, no, no. ¿Qué te pasa? Dímelo. Un, dos, Camilo a galopar, tucutú, qué rápido va. Si un amigo no anda bien, pregúntale tú también.",
+ "words": [
+  {
+   "text": "[música alegre]",
+   "start": 1.02,
+   "end": 2.44,
+   "type": "audio_event",
+   "logprob": -0.26
+  },
+  {
+   "text": " ",
+   "start": 2.44,
+   "end": 2.56,
+   "type": "spacing",
+   "logprob": -0.1
+  },
+  {
+   "text": "Un,",
+   "start": 2.6,
+   "end": 2.9,
+   "type": "word",
+   "logprob": -0.07
+  },
+  {
+   "text": " ",
+   "start": 2.9,
+   "end": 3.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 3.0,
+   "end": 3.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.18,
+   "end": 3.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 3.26,
+   "end": 3.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.78,
+   "end": 3.82,
+   "type": "spacing",
+   "logprob": -0.11
+  },
+  {
+   "text": "a",
+   "start": 3.84,
+   "end": 3.9,
+   "type": "word",
+   "logprob": -0.11
+  },
+  {
+   "text": " ",
+   "start": 3.9,
+   "end": 4.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "caminar,",
+   "start": 4.0,
+   "end": 4.7,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 4.7,
+   "end": 4.78,
+   "type": "spacing",
+   "logprob": -1.09
+  },
+  {
+   "text": "tucutún,",
+   "start": 4.78,
+   "end": 5.2,
+   "type": "word",
+   "logprob": -0.29
+  },
+  {
+   "text": " ",
+   "start": 5.2,
+   "end": 5.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 5.26,
+   "end": 5.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.4,
+   "end": 5.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bolsa",
+   "start": 5.5,
+   "end": 5.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.94,
+   "end": 6.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va.",
+   "start": 6.0,
+   "end": 6.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.22,
+   "end": 6.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 6.58,
+   "end": 6.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.86,
+   "end": 6.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 6.98,
+   "end": 7.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.2,
+   "end": 7.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo,",
+   "start": 7.28,
+   "end": 7.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.86,
+   "end": 8.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿qué",
+   "start": 8.0,
+   "end": 8.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.14,
+   "end": 8.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pasó?",
+   "start": 8.26,
+   "end": 8.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.68,
+   "end": 8.76,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Que",
+   "start": 8.76,
+   "end": 8.86,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 8.86,
+   "end": 8.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 8.92,
+   "end": 9.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.4,
+   "end": 9.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 9.5,
+   "end": 9.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.64,
+   "end": 9.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sentó.",
+   "start": 9.72,
+   "end": 10.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.36,
+   "end": 10.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Empujamos",
+   "start": 12.58,
+   "end": 13.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.44,
+   "end": 13.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "por",
+   "start": 13.52,
+   "end": 13.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 13.72,
+   "end": 13.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "detrás,",
+   "start": 13.76,
+   "end": 14.38,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 14.38,
+   "end": 14.5,
+   "type": "spacing",
+   "logprob": -0.27
+  },
+  {
+   "text": "uf,",
+   "start": 14.52,
+   "end": 14.74,
+   "type": "word",
+   "logprob": -0.18
+  },
+  {
+   "text": " ",
+   "start": 14.74,
+   "end": 14.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uf,",
+   "start": 14.78,
+   "end": 14.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 14.98,
+   "end": 15.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "uf,",
+   "start": 15.02,
+   "end": 15.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.18,
+   "end": 15.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no",
+   "start": 15.24,
+   "end": 15.36,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.36,
+   "end": 15.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "puedo",
+   "start": 15.48,
+   "end": 15.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 15.92,
+   "end": 16.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "más.",
+   "start": 16.0,
+   "end": 16.239,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 16.239,
+   "end": 16.58,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Empujamos",
+   "start": 16.58,
+   "end": 17.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.48,
+   "end": 17.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "otra",
+   "start": 17.56,
+   "end": 17.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 17.94,
+   "end": 18.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "vez,",
+   "start": 18.0,
+   "end": 18.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 18.24,
+   "end": 18.5,
+   "type": "spacing",
+   "logprob": -0.13
+  },
+  {
+   "text": "¡zas!,",
+   "start": 18.5,
+   "end": 18.76,
+   "type": "word",
+   "logprob": -0.44
+  },
+  {
+   "text": " ",
+   "start": 18.76,
+   "end": 19.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "caemos",
+   "start": 19.0,
+   "end": 19.72,
+   "type": "word",
+   "logprob": -0.35
+  },
+  {
+   "text": " ",
+   "start": 19.72,
+   "end": 19.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "los",
+   "start": 19.76,
+   "end": 19.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 19.96,
+   "end": 20.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tres.",
+   "start": 20.02,
+   "end": 20.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 20.44,
+   "end": 20.44,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 22.6,
+   "end": 22.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 22.9,
+   "end": 23.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 23.0,
+   "end": 23.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 23.18,
+   "end": 23.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 23.26,
+   "end": 23.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 23.8,
+   "end": 23.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 23.84,
+   "end": 23.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 23.9,
+   "end": 24.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "caminar,",
+   "start": 24.0,
+   "end": 24.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 24.7,
+   "end": 24.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tucutún,",
+   "start": 24.78,
+   "end": 25.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.2,
+   "end": 25.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 25.26,
+   "end": 25.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.42,
+   "end": 25.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bolsa",
+   "start": 25.5,
+   "end": 25.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 25.94,
+   "end": 26.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va.",
+   "start": 26.0,
+   "end": 26.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 26.22,
+   "end": 26.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 26.6,
+   "end": 26.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 26.88,
+   "end": 26.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 26.98,
+   "end": 27.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 27.2,
+   "end": 27.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo,",
+   "start": 27.28,
+   "end": 27.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 27.88,
+   "end": 28.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿qué",
+   "start": 28.0,
+   "end": 28.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.16,
+   "end": 28.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pasó?",
+   "start": 28.26,
+   "end": 28.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.7,
+   "end": 28.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Que",
+   "start": 28.78,
+   "end": 28.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 28.86,
+   "end": 28.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 28.92,
+   "end": 29.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.4,
+   "end": 29.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 29.5,
+   "end": 29.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 29.64,
+   "end": 29.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sentó.",
+   "start": 29.74,
+   "end": 30.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 30.24,
+   "end": 30.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Tira,",
+   "start": 34.56,
+   "end": 34.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 34.96,
+   "end": 35.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tira",
+   "start": 35.06,
+   "end": 35.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.42,
+   "end": 35.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "del",
+   "start": 35.5,
+   "end": 35.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 35.66,
+   "end": 35.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "cordel,",
+   "start": 35.74,
+   "end": 36.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 36.24,
+   "end": 36.54,
+   "type": "spacing",
+   "logprob": -0.44
+  },
+  {
+   "text": "mi-mi-miramos",
+   "start": 36.54,
+   "end": 37.74,
+   "type": "word",
+   "logprob": -0.07
+  },
+  {
+   "text": " ",
+   "start": 37.74,
+   "end": 37.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "de",
+   "start": 37.78,
+   "end": 37.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 37.94,
+   "end": 38.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "él.",
+   "start": 38.0,
+   "end": 38.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.22,
+   "end": 38.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "La",
+   "start": 38.5,
+   "end": 38.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 38.64,
+   "end": 38.86,
+   "type": "spacing",
+   "logprob": -0.08
+  },
+  {
+   "text": "cuerdita",
+   "start": 38.86,
+   "end": 39.38,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 39.38,
+   "end": 39.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 39.48,
+   "end": 39.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 39.64,
+   "end": 39.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "soltó,",
+   "start": 39.74,
+   "end": 40.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 40.18,
+   "end": 40.5,
+   "type": "spacing",
+   "logprob": -0.85
+  },
+  {
+   "text": "Boiny",
+   "start": 40.5,
+   "end": 40.8,
+   "type": "word",
+   "logprob": -0.18
+  },
+  {
+   "text": " ",
+   "start": 40.8,
+   "end": 40.84,
+   "type": "spacing",
+   "logprob": -0.36
+  },
+  {
+   "text": "y",
+   "start": 40.84,
+   "end": 40.92,
+   "type": "word",
+   "logprob": -0.36
+  },
+  {
+   "text": " ",
+   "start": 40.92,
+   "end": 41.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Toto",
+   "start": 41.02,
+   "end": 41.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 41.4,
+   "end": 41.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 41.5,
+   "end": 41.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 41.68,
+   "end": 41.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "voló.",
+   "start": 41.76,
+   "end": 42.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 42.24,
+   "end": 42.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 46.7,
+   "end": 46.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 46.92,
+   "end": 47.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 47.0,
+   "end": 47.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.2,
+   "end": 47.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 47.28,
+   "end": 47.8,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.8,
+   "end": 47.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 47.84,
+   "end": 47.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 47.9,
+   "end": 48.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "caminar,",
+   "start": 48.02,
+   "end": 48.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 48.7,
+   "end": 48.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tucutún,",
+   "start": 48.78,
+   "end": 49.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.2,
+   "end": 49.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "la",
+   "start": 49.28,
+   "end": 49.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.42,
+   "end": 49.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bolsa",
+   "start": 49.5,
+   "end": 49.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 49.94,
+   "end": 50.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va.",
+   "start": 50.02,
+   "end": 50.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.22,
+   "end": 50.22,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 50.56,
+   "end": 50.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 50.88,
+   "end": 51.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 51.0,
+   "end": 51.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.2,
+   "end": 51.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo,",
+   "start": 51.28,
+   "end": 51.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 51.88,
+   "end": 51.98,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿qué",
+   "start": 51.98,
+   "end": 52.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.14,
+   "end": 52.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pasó?",
+   "start": 52.28,
+   "end": 52.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.7,
+   "end": 52.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Que",
+   "start": 52.78,
+   "end": 52.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 52.86,
+   "end": 52.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 52.9,
+   "end": 53.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.4,
+   "end": 53.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "se",
+   "start": 53.5,
+   "end": 53.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 53.66,
+   "end": 53.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "sentó.",
+   "start": 53.74,
+   "end": 54.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 54.24,
+   "end": 54.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Cuatro",
+   "start": 58.5,
+   "end": 59.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.0,
+   "end": 59.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ruedas",
+   "start": 59.06,
+   "end": 59.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.5,
+   "end": 59.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 59.56,
+   "end": 59.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 59.72,
+   "end": 59.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rodar,",
+   "start": 59.8,
+   "end": 60.3,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 60.3,
+   "end": 60.52,
+   "type": "spacing",
+   "logprob": -0.09
+  },
+  {
+   "text": "brum,",
+   "start": 60.52,
+   "end": 60.78,
+   "type": "word",
+   "logprob": -0.04
+  },
+  {
+   "text": " ",
+   "start": 60.78,
+   "end": 61.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brum,",
+   "start": 61.0,
+   "end": 61.0,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.0,
+   "end": 61.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "brum,",
+   "start": 61.0,
+   "end": 61.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.18,
+   "end": 61.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "qué",
+   "start": 61.26,
+   "end": 61.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.44,
+   "end": 61.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bien",
+   "start": 61.48,
+   "end": 61.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.68,
+   "end": 61.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "que",
+   "start": 61.76,
+   "end": 61.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 61.94,
+   "end": 62.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va.",
+   "start": 62.0,
+   "end": 62.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.2,
+   "end": 62.2,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Ay,",
+   "start": 62.6,
+   "end": 62.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 62.78,
+   "end": 62.86,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ay,",
+   "start": 62.86,
+   "end": 63.02,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.02,
+   "end": 63.08,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "ay,",
+   "start": 63.08,
+   "end": 63.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.18,
+   "end": 63.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿quién",
+   "start": 63.24,
+   "end": 63.46,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.46,
+   "end": 63.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va",
+   "start": 63.52,
+   "end": 63.56,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.56,
+   "end": 63.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 63.62,
+   "end": 63.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 63.66,
+   "end": 63.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "frenar?",
+   "start": 63.76,
+   "end": 64.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 64.26,
+   "end": 64.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Tienes",
+   "start": 64.26,
+   "end": 71.04,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.04,
+   "end": 71.06,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "hambre?",
+   "start": 71.06,
+   "end": 71.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.42,
+   "end": 71.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "No,",
+   "start": 71.54,
+   "end": 71.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.7,
+   "end": 71.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no,",
+   "start": 71.8,
+   "end": 71.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 71.92,
+   "end": 72.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no.",
+   "start": 72.04,
+   "end": 72.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.2,
+   "end": 72.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Tienes",
+   "start": 72.48,
+   "end": 72.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 72.96,
+   "end": 73.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "frío?",
+   "start": 73.04,
+   "end": 73.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.42,
+   "end": 73.54,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "No,",
+   "start": 73.54,
+   "end": 73.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.7,
+   "end": 73.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no,",
+   "start": 73.8,
+   "end": 73.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 73.92,
+   "end": 74.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no.",
+   "start": 74.02,
+   "end": 74.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.18,
+   "end": 74.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "¿Qué",
+   "start": 74.48,
+   "end": 74.64,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.64,
+   "end": 74.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "te",
+   "start": 74.76,
+   "end": 74.88,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 74.88,
+   "end": 75.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pasa?",
+   "start": 75.0,
+   "end": 75.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 75.4,
+   "end": 75.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Dímelo.",
+   "start": 75.5,
+   "end": 76.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 76.18,
+   "end": 76.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Un,",
+   "start": 78.56,
+   "end": 78.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.68,
+   "end": 78.72,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "dos,",
+   "start": 78.72,
+   "end": 78.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 78.84,
+   "end": 78.9,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Camilo",
+   "start": 78.9,
+   "end": 79.4,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 79.4,
+   "end": 79.52,
+   "type": "spacing",
+   "logprob": -0.06
+  },
+  {
+   "text": "a",
+   "start": 79.52,
+   "end": 79.68,
+   "type": "word",
+   "logprob": -0.06
+  },
+  {
+   "text": " ",
+   "start": 79.68,
+   "end": 79.74,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "galopar,",
+   "start": 79.74,
+   "end": 80.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 80.26,
+   "end": 80.5,
+   "type": "spacing",
+   "logprob": -0.03
+  },
+  {
+   "text": "tucutú,",
+   "start": 80.5,
+   "end": 81.12,
+   "type": "word",
+   "logprob": -0.13
+  },
+  {
+   "text": " ",
+   "start": 81.12,
+   "end": 81.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "qué",
+   "start": 81.24,
+   "end": 81.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 81.44,
+   "end": 81.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "rápido",
+   "start": 81.5,
+   "end": 81.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 81.96,
+   "end": 82.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "va.",
+   "start": 82.0,
+   "end": 82.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 82.22,
+   "end": 82.5,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Si",
+   "start": 82.5,
+   "end": 82.7,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 82.7,
+   "end": 82.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "un",
+   "start": 82.8,
+   "end": 82.9,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 82.9,
+   "end": 82.94,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "amigo",
+   "start": 82.94,
+   "end": 83.34,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.34,
+   "end": 83.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "no",
+   "start": 83.48,
+   "end": 83.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.52,
+   "end": 83.7,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "anda",
+   "start": 83.7,
+   "end": 83.96,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 83.96,
+   "end": 84.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "bien,",
+   "start": 84.0,
+   "end": 84.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.26,
+   "end": 84.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "pregúntale",
+   "start": 84.36,
+   "end": 84.94,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 84.94,
+   "end": 85.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tú",
+   "start": 85.0,
+   "end": 85.16,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 85.16,
+   "end": 85.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "también.",
+   "start": 85.24,
+   "end": 85.76,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "mFT3tft2F52ed43a3BdG",
+ "audio_duration_secs": 88.0326875
+}

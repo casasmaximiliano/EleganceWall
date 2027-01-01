@@ -1,0 +1,160 @@
+{
+ "mecanica": "marcha: el estribillo se marcha con los pies y se corta de golpe en «se sentó»; cada estrofa es un intento que termina en caída; el puente pregunta qué le pasa",
+ "genero": "marcha infantil de circo con tuba y palmas, 120 bpm",
+ "composition_plan": {
+  "positive_global_styles": [
+   "children's song",
+   "funny circus marching band for kids",
+   "tuba oom-pah",
+   "snare march",
+   "clarinet",
+   "hand claps",
+   "glockenspiel",
+   "warm cheerful female lead vocal",
+   "kids-style backing vocals",
+   "clear diction",
+   "Latin American Spanish lyrics",
+   "120 bpm",
+   "comic",
+   "bouncy"
+  ],
+  "negative_global_styles": [
+   "dark",
+   "scary",
+   "aggressive",
+   "rap",
+   "explicit",
+   "lullaby",
+   "slow ballad",
+   "instrumental intro",
+   "twist",
+   "rock",
+   "reggae",
+   "disco",
+   "electronic dance",
+   "long instrumental breaks"
+  ],
+  "sections": [
+   {
+    "section_name": "Chorus",
+    "positive_local_styles": [
+     "catchy marching hook",
+     "stomps on the beat",
+     "comic stop at the last word"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10500,
+    "lines": [
+     "¡Un, dos, Camilo, a caminar!",
+     "¡Tu-cu-tún, la bolsa va!",
+     "¡Un, dos, Camilo!, ¿qué pasó?",
+     "¡Que Camilo se sentó!"
+    ]
+   },
+   {
+    "section_name": "Verse 1",
+    "positive_local_styles": [
+     "bouncy",
+     "comic huffing and a drum crash at the end"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "Empujamos por detrás,",
+     "¡uf, uf, uf!, no puedo más.",
+     "Empujamos otra vez,",
+     "¡paf!, caímos los tres."
+    ]
+   },
+   {
+    "section_name": "Chorus 2",
+    "positive_local_styles": [
+     "same melody as first chorus"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10500,
+    "lines": [
+     "¡Un, dos, Camilo, a caminar!",
+     "¡Tu-cu-tún, la bolsa va!",
+     "¡Un, dos, Camilo!, ¿qué pasó?",
+     "¡Que Camilo se sentó!"
+    ]
+   },
+   {
+    "section_name": "Verse 2",
+    "positive_local_styles": [
+     "slide whistle going up",
+     "comic boing at the end"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "Tira, tira del cordel,",
+     "¡ñiii, ñiii, ñiii!, tiramos de él.",
+     "La cuerdita se soltó,",
+     "¡boing!, y Toto se voló."
+    ]
+   },
+   {
+    "section_name": "Chorus 3",
+    "positive_local_styles": [
+     "same melody as first chorus"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10500,
+    "lines": [
+     "¡Un, dos, Camilo, a caminar!",
+     "¡Tu-cu-tún, la bolsa va!",
+     "¡Un, dos, Camilo!, ¿qué pasó?",
+     "¡Que Camilo se sentó!"
+    ]
+   },
+   {
+    "section_name": "Verse 3",
+    "positive_local_styles": [
+     "gets faster and faster feeling",
+     "descending scale"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11000,
+    "lines": [
+     "Cuatro ruedas a rodar,",
+     "¡rum, rum, rum!, qué bien que va.",
+     "¡ay, ay, ay!, ¿quién va a frenar?"
+    ]
+   },
+   {
+    "section_name": "Bridge",
+    "positive_local_styles": [
+     "soft and tender",
+     "question by lead singer, answer sung by kids",
+     "only ukulele and glockenspiel"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 12000,
+    "lines": [
+     "¿Tienes hambre? ¡No, no, no!",
+     "¿Tienes frío? ¡No, no, no!",
+     "¿Qué te pasa? ¡Dímelo!"
+    ]
+   },
+   {
+    "section_name": "Final Chorus",
+    "positive_local_styles": [
+     "triumphant",
+     "fastest and happiest",
+     "full band",
+     "clean ending"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 11500,
+    "lines": [
+     "¡Un, dos, Camilo, a galopar!",
+     "¡Tu-cu-tún, qué rápido va!",
+     "Si un amigo no anda bien,",
+     "¡pregúntale tú también!"
+    ]
+   }
+  ]
+ }
+}
