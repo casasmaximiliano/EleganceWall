@@ -2,6 +2,8 @@
 
 | Video | Vistas | 0:30 | 1:00 | 3:00 | Caída más grande | Qué pasaba ahí |
 |---|---|---|---|---|---|---|
+| Tobogán (29/12, 12:19) | 2036 (públicas 2/1) | 54 % | 35 % | 18 % | 0:07–0:15 (−21; sigue −15 hasta 0:22) | Según el guion (tiempos aproximados): Toto grita arriba de la torre y siguen frases habladas, casi sin acción, antes de la canción |
+| Canciones del T-REX (30/12, 13:29) | 1683 (públicas 2/1) | ≈54 % | 36 % | 18 % | 0:08–0:16 (−24) | Comienzo de la primera canción (no revisé cuadro por cuadro) |
 | Farol, 38 min (27/12, 38:20) | 1147 | 66 % (Studio) | ≈47 % | ≈23 % | 0:23–0:46 (−47) | Según el guion: tras el ¡PUUUM! se explica el farol y los «recuerdos valientes» (tiempos aproximados). En este video cada punto son 23 s |
 | 28 T-Rex (26/12, 13:42) | 1619 | 54 % | 34 % | 17 % | 0:08–0:16 (−28 puntos) | Según el guion: gancho hablado («¡Quietos! ¡Como piedras!», «Soy una piedra») justo antes del estribillo |
 | 27 Monstruo (25/12, 13:13) | 60 | 46 % | 36 % | 20 % | muestra chica | Sin conclusiones |
@@ -39,3 +41,13 @@ Notas: cada curva tiene un punto por cada 1 % del video, así que la caída se u
 | Canciones de Navidad | 76 % (0,23) | 48 % (0,20) | 34 % (0,22) | 18 % (0,23) |
 | Galleta | 81 % (0,23) | 39 % (0,15) | 23 % (0,18) | 10 % (0,20) |
 **Lectura:** en los primeros 3 minutos perdemos contra 7 u 8 de cada 10 videos de igual duración. Meta nueva: 0,35 a los 0:30. El Tobogán tuvo más vistas que el T-Rex con la misma curva: la retención no explica sola las vistas.
+
+## Goteo: 29 y 30/12 (Windsor, pedido el 2/1; datos hasta el 30/12)
+| Video | 29/12 | 30/12 |
+|---|---|---|
+| Tobogán (estreno 29/12) | 2005 | 33 |
+| Canciones del T-REX (estreno 30/12) | – | 1599 |
+| T-Rex (26/12) | 2 | 6 |
+| Farol | 8 | 4 |
+| Canciones de Navidad | 9 | 12 |
+Sigue cortado: cada estreno recibe el empujón del primer día y casi nada después.
