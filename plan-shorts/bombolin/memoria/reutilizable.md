@@ -233,3 +233,8 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - Invitado grande en vertical: Toto y Bombolín un paso atrás y más juntos (`_JUNTOS` en `eps_cortos4.py`), y el invitado más al fondo (y = 3).
 - Antes de escribir que un invitado camina: mirar que exista `rig_hd/<Nombre>/<orientación>/rig.json`. Sin eso, se desliza.
 - En las canciones no actúa la cámara estable: con «saltitos» en un plano cercano, la cámara rebota y corta la boca. Usar plano abierto (`_va30("general")`).
+
+## Cámaras de costado, sombras y mariposas (2/1/2027)
+- **Primeros planos desde el costado, solos:** `Mundo._angulos` cambia cada `CER(...)` de frente a la cámara de la derecha o de la izquierda si la cara se ve entera, nadie queda cortado (ni por los pies) y el tamaño es el mismo. Vuelve a la de frente en la frase siguiente, con corte. En los días 34 y 35 pasaron 106 de 246. Para dejar uno de frente: `angulo=False` en ese plano; para apagarlo todo: `BOMBOLIN_ANGULOS=0`. Antes, el 80 % de los planos era la misma vista de frente.
+- **Sombras de los pies:** `Painter._put_piso` las apoya por franjas con la profundidad real del piso (antes se cortaban en línea recta).
+- **Mariposas:** `vida.mariposa` (tres colores, tamaños y ritmos; a veces planean).

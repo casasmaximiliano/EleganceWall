@@ -22,6 +22,7 @@ from PIL import Image
 import solidos as SO
 
 # carpeta de vistas: BOMBOLIN_VISTAS o $SCRATCH/vistas
+ANGULOS = os.environ.get("BOMBOLIN_ANGULOS", "1") != "0"   # primeros planos desde el costado (2/1/2027)
 A_PEDIDO = {"arriba", "cima", "escalera"}   # tomas especiales de la plaza: la cámara automática nunca las elige sola
 VISTAS_DIR = os.environ.get("BOMBOLIN_VISTAS") or (os.path.join(os.environ["SCRATCH"], "vistas")
                                                     if os.environ.get("SCRATCH") else None)
@@ -921,8 +922,70 @@ class Escena:
                 finales[who] = cur
             self.tracks[who] = dict(p0=pos[who], segs=segs, e0=elev0.get(who, 0.0))
         self._evt = [(e["t"], e["t"] + max(0.3, e.get("dur", 1.0))) for e in evs]
+        self._angulos()
         self._plan(evs, t0)
         self._ritmo(evs)
+
+    def _angulo_ok(self, w, vn, n, t):
+        """El primer plano n de w desde la vista vn sirve en t: cara entera y a la vista, nadie cortado por el borde ni por los pies."""
+        W, H = self.W, self.H
+        x0, y0, z0 = self._encuadre(n, 1.0, dict(vista=vn), t, W, H, None)
+        win = self.ventana(z0, x0, y0)
+        u, _, zz = self.vistas[vn].project((*self.track(w, t)[:2], self.vistas[vn].piso), W, H)
+        if zz < 0.6 or abs(u - (win[0] + win[2]) / 2) > 0.32 * W / z0 or not self.bordes_ok(vn, t, win) or \
+                self.face_vis(w, vn, t, win, boca=True) < 0.9:
+            return False
+        for o in self.tracks:
+            ou, ov, oz, op, oa, _ = self._place(o, self.vistas[vn], t)
+            if oz > 0.6 and win[0] < ou < win[2] and win[3] - 0.01 * H < ov < win[3] + 0.3 * oa * op and not self._vuela(o):
+                return False
+        return True
+
+    def _angulos(self):
+        """Primeros planos desde el costado (2/1/2027): si el plano cercano pedía la vista de frente y desde la cámara de la
+        derecha o de la izquierda la cara se ve igual de bien, se filma desde ahí. Así cambia el fondo en cada corte, como en una
+        conversación de cine (al que está a la izquierda, desde la derecha). Medido: el 80 % de los planos era de frente."""
+        W, H = self.W, self.H
+        self.angulos = []
+        if not ANGULOS or W < H or self.carrera is not None or "general" not in self.vistas:
+            return
+        cer = [c for c in self.cam_items if c.get("sigue")]
+        nuevos = []
+        for c in cer:
+            a = c.get("frm", 0)
+            b = min(c.get("hasta", a), len(self._evt) - 1)
+            w = c["sigue"]
+            if a == 0 or a >= len(self._evt) or c["vista"] != "general" or c.get("corte") or c.get("angulo") is False or w not in self.tracks:
+                continue
+            if any(q is not c and (q.get("sigue") or q.get("punto")) and q.get("frm", 0) <= b and q.get("hasta", q.get("frm", 0)) >= a for q in self.cam_items):
+                continue  # dos planos cercanos en la misma frase: se deja como estaba
+            ta, tb = self._evt[a][0], self._evt[b][1]
+            ts = [ta + 0.05, (2 * ta + tb) / 3, (ta + 2 * tb) / 3, tb]
+            if any(self._escondido(w, t) for t in ts) or any(self.track(w, t)[2] > 0.4 or self.elev(w, t) > 0.5 for t in ts):
+                continue
+            otros = [self.track(o, ts[1])[0] for o in self.tracks if o != w]
+            x = self.track(w, ts[1])[0]
+            lado = "izq" if x < (sum(otros) / len(otros) if otros else 0.0) else "der"
+            orden = [lado, "der" if lado == "izq" else "izq"] + sorted(v for v in self.vistas if v not in A_PEDIDO | {"general", "der", "izq"})
+            for vn in [v for v in orden if v in self.vistas]:
+                zb = c.get("zoom", 1.6) * self._alto_px(w, "general", ts[1]) / max(1.0, self._alto_px(w, vn, ts[1]))
+                n, ok = None, False
+                for fz, dx in ((1, 0), (0.88, 0), (1.14, 0), (1, 0.13), (1, -0.13), (0.88, 0.13), (0.88, -0.13), (1.14, 0.15), (1.14, -0.15)):
+                    if 1.12 <= zb * fz <= 2.3:
+                        n = dict(c, vista=vn, zoom=zb * fz, dx=dx, trans="corte")
+                        ok = all(self._angulo_ok(w, vn, n, t) for t in ts)
+                        if ok:
+                            break
+                if ok:
+                    c.update(n)
+                    self.angulos.append((a, w, vn))
+                    sig = [q for q in self.cam_items + nuevos if q.get("frm", 0) == b + 1]
+                    for q in sig:
+                        q.setdefault("trans", "corte")
+                    if not sig and b + 1 < len(self._evt):
+                        nuevos.append(dict(mode="cam", vista="general", frm=b + 1, fija=True, abierto=True, trans="corte"))
+                    break
+        self.cam_items = sorted(self.cam_items + nuevos, key=lambda q: q.get("frm", 0))
 
     def _objetos_solidos(self, stage):
         """Los objetos de la historia apoyados en el piso (G, CAJA, trineo...) también son sólidos: nadie los pisa."""
