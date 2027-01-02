@@ -193,3 +193,23 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 - **Canciones del T-REX (43 h):** 1 647 vistas (2.º de 10), 38 000 impresiones, 3,2 %, 2:08 (0:10 más), 63,5 h (33,5 más), +4 suscriptores, 46 % a los 0:30 (lo habitual); sigue por debajo de lo habitual desde el minuto 1. Sugeridos 92,6 %. Viene de «Abejita Chiquitita» 1,1 %, «La Vaca Lola» 0,6 %, «Los Pollitos» 0,5 %. TV 68,5 %, celular 26,8 %. México 22,7 %, Argentina 12,2 %, Perú 9,7 %. 96,1 % público nuevo. Me gusta 60 %.
 - **Tobogán, curva (vidIQ):** 0:30 54 % · 1:00 34 % · 3:00 18 %. Mayor caída: 0:07 a 0:44, de 101 % a 44 %. 2 005 vistas, 1:45, +6 suscriptores.
 - **Canal:** 52 949 vistas, 81 suscriptores, 69 videos. Shorts nuevos: «10, 9, 8… Feliz AÑO NUEVO» 97 en un día; los demás, 0 a 41.
+
+## 2/1/2027, 07:16 (capturas del usuario) y Metricool/YouTube a la misma hora
+**Reel «¿Qué forma tiene el fuego artificial?» (31/12, 12:31; adivinanza, 20 s), puesto 1 de 10 en Facebook:** 54 969 visualizaciones, 20 666 de 3 s (38 %), 26 mil espectadores, 470 interacciones (303 reacciones, 166 clics, 1 comentario, 0 compartidos), +23 seguidores, 99,5 % desde Reels, 100 % no seguidores. Retención: ≈88 % a 0:05, 78 % a 0:10, 69 % al final. 25–34 años 41,9 %. México 44,7 %, Perú 16,1 %, Colombia 12,2 %. Subió fuerte entre las 20 y las 30 h (1/1). Lo típico de la página: menos de 1 500. Facebook avisa «hay problemas que limitan el rendimiento» (sin detalle).
+
+| Reel | Facebook | Instagram (s mirados / se van antes de 3 s) | TikTok | YouTube |
+|---|---|---|---|---|
+| ¿Qué forma tiene? (31/12) | 26 539* | 5 374 (25,5 / 23 %) | 2 740 | 14 |
+| Lavarse los dientes (1/1) | 294 | 2 230 (15,0 / 26 %) | 1 154 | 1 |
+| ¡Toto no se quiere bañar! (1/1) | 274 | 1 309 (22,6 / 20 %) | 794 | 4 |
+| ¡Se perdió el 7! (28/12) | 1 028 | 1 040 (25,5 / 29 %) | 287 | 43 |
+| ¿Quién ronca? (30/12) | 969 | 964 (20,8 / 30 %) | 343 | 3 |
+| ¡10, 9, 8! (31/12) | 1 035 | 221 (6,1 / 47 %) | 225 | 156 |
+| Baila y ¡quieto! (30/12) | 216 | 213 (9,4 / 36 %) | 184 | 22 |
+| Truco fuegos (29/12) | 200 | 234 (13,2 / 28 %) | 169 | 30 |
+| Helado se derrite (29/12) | 949 | 6 | 334 | 20 |
+| Paraguas (28/12) | 945 | 199 (20,2 / 36 %) | 175 | 15 |
+
+*Metricool cuenta reproducciones, no visualizaciones, y va atrasado: no comparar con las 54 969 de la captura.
+**Lectura:** ganó en Facebook, Instagram y TikTok, pero no en YouTube. Junta adivinanza, respuesta visible y tema del día; es un solo caso. Después van las rutinas (dientes, baño) en Instagram y TikTok. Lo que menos retiene: canción y baile.
+YouTube (público): canal 53 103 vistas, 83 suscriptores. Helado 1 383 (14 h); especial 1 054; canciones T-REX 1 683; Tobogán 2 036.
