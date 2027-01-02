@@ -2921,6 +2921,7 @@ class Painter:
                 x = hx + hh * (0.10 * (j - 1) * (1 + u)) + 0.02 * hh * math.sin(u * 7 + j)
                 self._put(frame, im, (int(x - n / 2), int(hy - hh * (0.20 + 0.42 * u) - n / 2)), z)
         elif kind == "estrellas":
+            hy -= 0.52 * hh  # por encima del cuerpo acostado: antes le cruzaban la cara (2/1/2027)
             r = max(6, int(hh * 0.07))
             for j in range(4):
                 a = tt * 5 + j * math.pi / 2

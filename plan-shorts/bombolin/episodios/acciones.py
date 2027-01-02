@@ -458,16 +458,19 @@ def pose(estados, ctx):
                 m["dx"] -= 0.05 * hh * sd * suave(u)
             elif T < 0.42:  # se cae de costado
                 u = (T - 0.12) / 0.30
-                m["rot"] += 12.0 * sd + (-95.0 * sd - 12.0 * sd) * (u * u)
+                # 2/1/2027: más de dibujo animado: sale despedido, queda un instante arriba estirado y recién ahí cae
+                m["rot"] += 12.0 * sd + (-95.0 * sd - 12.0 * sd) * u ** 2.7
                 m["dx"] += (-0.05 + 0.25 * u) * hh * sd
-                m["dy"] += math.sin(math.pi * u) * 0.10 * hh
+                m["dy"] += (1 - abs(2 * u - 1) ** 3.2) * 0.24 * hh
+                m["sy"] *= 1 + 0.11 * math.sin(math.pi * u)
+                m["sx"] *= 1 - 0.06 * math.sin(math.pi * u)
             elif T < 1.05:  # en el piso: se aplasta, rebota, estrellitas
                 u = (T - 0.42) / 0.63
                 m["rot"] += -95.0 * sd
                 m["dx"] += 0.20 * hh * sd
                 sq = math.exp(-u * 5) * math.cos(u * 14)
-                m["sy"] *= 1 - 0.28 * sq
-                m["sx"] *= 1 + 0.25 * sq
+                m["sy"] *= 1 - 0.32 * sq
+                m["sx"] *= 1 + 0.27 * sq
                 m["dy"] += max(0.0, math.sin(math.pi * (u - 0.2) / 0.35)) * 0.10 * hh if 0.2 < u < 0.55 else 0.0
                 m["ojos"] = m["ojos"] or u < 0.6
                 m["boca"] = 1 if u < 0.35 else m["boca"]
