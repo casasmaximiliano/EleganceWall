@@ -214,3 +214,8 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Llevar a alguien en brazos o ir montado:** los dos con `junto="nombre"`, `libre=True` y el MISMO `dur=`; el de arriba con `VUELA(..., alto)`. Ejemplos en `eps_35_nuevo.py` (carro, alza, globo).
 - **Rastro de huellas:** modo `rastro`. **Tarjeta con pista:** modo `ficha`. **Tormenta de arena**, **laguna** y `cielo_tarde` también son modos.
 - **Canciones** `eps_34`/`eps_35`: «¿De quién es?» y «Camilo se sentó» (`episodios/cancion_camilo.py`).
+
+## Nuevo del 2/1 a la noche (adivinanzas, sombras y sonidos)
+- **Sombras de invitados:** `herramientas/siluetas.py GUESTS3D OBJ3D "Nombre"…` crea `sil_Nombre` (silueta violeta con borde claro). Hechas: Rorro, Tricerátops, Braquiosaurio, Camilo, Rugi, Caracol, Pingüino, Jirafa, Elefante, Gallina, Rosaura.
+- **Shorts 121 a 126** (`episodios/eps_cortos4.py`): adivinanzas. La sombra y su dueño van en escenas separadas (si no, el dueño se ve desde el principio). `_planos` encuadra solo: todos enteros y después la cara del que habla.
+- **Sonidos nuevos:** `estornudo`, `gallina`, y tres variantes de `duda` y `tada`. El Libro de Descubrimientos del final ya suena (hoja, figurita, brillo).

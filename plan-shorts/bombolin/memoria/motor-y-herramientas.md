@@ -180,3 +180,9 @@
 - **Plaza:** tobogán y arenero son sólidos: no poner a nadie en x < −2,5 (lo empujan). En el desierto, lo mismo con las palmeras.
 - **`objetos39.py` e `invitados39.py` no rehacen lo que ya existe:** para volver a generar, mover antes el PNG viejo.
 - **Hojas:** con Blender funcionando, `BOMBOLIN_JOBS=1`.
+
+### 2/1, noche: fondos nuevos
+- **Fondos mejorados** en `motor/vistas_n`; `motor/vistas_mix` tiene enlaces a los viejos y a los nuevos. Cada vez que termina uno nuevo hay que volver a enlazarlo antes de renderizar.
+- **`3d/cielo_z.py VISTAS TRABAJO VISTAS_N`**: pone al día la profundidad del cielo. Sin eso, las nubes viejas dejan manchas oscuras junto a los fuegos.
+- **Una variante de un lugar** (`casaabu_luna`) necesita estar en `hogar.CASAS`; si no, pierde las agujas, el péndulo y el fuego vivo. Antes, además, `programa.py` la cambiaba sin avisar por el cuarto.
+- **Render largo:** copiar la carpeta del motor (`congelado/`) y renderizar desde la copia; así se puede seguir trabajando.
