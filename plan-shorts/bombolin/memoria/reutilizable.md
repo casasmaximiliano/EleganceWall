@@ -218,4 +218,5 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 ## Nuevo del 2/1 a la noche (adivinanzas, sombras y sonidos)
 - **Sombras de invitados:** `herramientas/siluetas.py GUESTS3D OBJ3D "Nombre"…` crea `sil_Nombre` (silueta violeta con borde claro). Hechas: Rorro, Tricerátops, Braquiosaurio, Camilo, Rugi, Caracol, Pingüino, Jirafa, Elefante, Gallina, Rosaura.
 - **Shorts 121 a 126** (`episodios/eps_cortos4.py`): adivinanzas. La sombra y su dueño van en escenas separadas (si no, el dueño se ve desde el principio). `_planos` encuadra solo: todos enteros y después la cara del que habla.
+- **Shorts 127 a 134** (mismo archivo, 2/1): animales por su sombra, regalo que salta, colores de Lula (emociones), quién se comió la pizza, contar dinosaurios, sonidos de animales, canción de la curita (33 s) y corona de los Reyes. Voces generadas; falta la hoja de control y el render.
 - **Sonidos nuevos:** `estornudo`, `gallina`, y tres variantes de `duda` y `tada`. El Libro de Descubrimientos del final ya suena (hoja, figurita, brillo).
