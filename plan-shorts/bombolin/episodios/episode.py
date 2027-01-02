@@ -3538,9 +3538,9 @@ class Painter:
             if rot_:
                 e = e.rotate(rot_, resample=Image.BICUBIC, expand=True)
             eps = MW.EPS_OCL + 0.6 * e.width / max(1e-6, V.ppu(z, W, H))
-            shd = soft_shadow(int(e.width * 0.50), 0.6)
+            shd = soft_shadow(int(e.width * 0.57), 0.6)  # (2/1) asoma a los costados: un cofre ancho la tapaba entera y parecía flotar
             if it.get("sp") != "footprints":  # las huellas están pintadas en el piso: sin sombra
-                self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+                self._put_piso(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), float(v), eps=eps)
             self._put(layer, e, (int(u - e.width / 2), int(v - e.height * 0.92)), float(z), eps=eps)
             if pop_ > 0:  # nubecita del cambio de etapa (tapa el cambio: nunca de golpe)
                 pf = Image.new("RGBA", (int(e.width * 1.8) + 4, int(e.height * 1.4) + 4), (0, 0, 0, 0))
@@ -3577,9 +3577,9 @@ class Painter:
         if it.get("plano"):  # dibujado sobre el piso (caminito de brillitos): sin sombra y centrado en su lugar
             self._put(layer, e, (int(u - e.width / 2), int(v - e.height / 2)), float(z), eps=eps)
             return
-        shd = soft_shadow(max(8, int(e.width * (0.50 - 0.14 * min(1.0, salto)))), 0.6)
+        shd = soft_shadow(max(8, int(e.width * (0.57 - 0.19 * min(1.0, salto)))), 0.6)
         if it.get("sp") != "footprints":  # pintadas en el piso: sin sombra
-            self._put(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), eps=eps)
+            self._put_piso(layer, shd, (int(u - shd.width / 2), int(v - shd.height / 2)), float(z), float(v), eps=eps)
         base = e.height * 0.92
         if abs(apl) > 0.002:
             e = e.resize((max(1, round(e.width * (1 + 0.7 * apl))), max(1, round(e.height * (1 - apl)))), Image.LANCZOS)
