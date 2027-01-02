@@ -90,6 +90,12 @@ const EP = {
     {out: 'ep06_mini_B.png', escena: 'mini_limpieza?toma=B', t: .5, numero: '$500', color: 'oro', lado: 'izq', vineta: .3, titulo: 'Your Life as a House Cleaner (Your Old Boss Is Still Laughing)',
       etiquetas: [{texto: 'YOU', x: 40, y: 300, rot: -6}, {texto: 'She laughed', x: 690, y: 70, rot: 4}]},
   ]},
+  ep07: {titulo: 'POV: Your Brother-in-Law Sold You His "Passive Income" Vending Machines for $8,000', variantes: [
+    {out: 'ep07_mini_A.png', escena: 'mini_vending?toma=A', t: .5, numero: '$8,000', color: 'oro', palabras: 'PASSIVE INCOME?', palabrasChip: true, lado: 'izq', numMaxW: 560, vineta: .3,
+      etiquetas: [{texto: 'YOU', x: 1030, y: 195, rot: 6}]},
+    {out: 'ep07_mini_B.png', escena: 'mini_vending?toma=B', t: .5, numero: '$8,000', color: 'oro', lado: 'izq', numMaxW: 560, vineta: .3,
+      etiquetas: [{texto: 'You’re broke.', x: 40, y: 300, rot: -4, tipo: 'globo'}, {texto: 'YOU', x: 1030, y: 160, rot: 6}]},
+  ]},
 };
 
 async function episodio(id) { const ep = EP[id], outs = [];
@@ -118,5 +124,5 @@ if (require.main === module) (async () => {
     else if (cmd === 'todo') { await avatar(); await banner(); for (const id of Object.keys(EP)) await episodio(id) }
     else if (EP[cmd]) await episodio(cmd);
     else if (cmd === 'componer' && EP[r[0]]) { const ep = EP[r[0]]; const outs = []; for (const {titulo, ...v} of ep.variantes) outs.push(await miniatura({...v, render: false, out: path.join(MARCA, v.out)})); await comparacion(outs, {titulos: ep.variantes.map(v => v.titulo || ep.titulo)}) }
-    else console.log('uso: node marca/miniatura.js ep01|ep02|ep03|ep04|ep05|ep06|avatar|banner|todo|3d ...');
+    else console.log('uso: node marca/miniatura.js ep01|ep02|ep03|ep04|ep05|ep06|ep07|avatar|banner|todo|3d ...');
   } finally { await cerrar() } })();
