@@ -4662,7 +4662,8 @@ class Painter:
             if STYLE2 and ev is not None and not getattr(self, "corte_seco", False):  # (en los shorts daba un cuadro suelto)
                 since = tt - (ev["t"] - 0.05)
                 if 0 <= since < 0.35:
-                    z *= 1 + 0.03 * (1 - since / 0.35)
+                    # (en canciones no hay cámara estable: el golpe seco del 3 % se veía como un segundo corte; ahora late suave)
+                    z *= 1 + (0.014 * math.sin(math.pi * since / 0.35) ** 2 if sg.get("clip") else 0.03 * (1 - since / 0.35))
             if STYLE2 and not sg.get("clip"):  # ninguna cara cortada por el borde (también en el mundo 3D)
                 cx, cy, z = self.camara_estable(si, tt, (cx, cy, z), speaking if speaking in self.box else None)
             self._cam_now = (cx, cy, z)

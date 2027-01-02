@@ -1,8 +1,8 @@
-# Por escena: qué hace cada uno en cada frase («.» = quieto, «*» = reacción sola). Uso: quieto.py DIA (desde plan-shorts/bombolin, con env_motor)
+# Por escena: qué hace cada uno en cada frase («.» = quieto, «*» = reacción sola). Uso: quieto.py DIA VOCES CACHE (desde plan-shorts/bombolin, con env_motor)
 import sys; sys.path.insert(0,"episodios")
 import taller as T, acciones as AC
-import os; S=os.environ["BOMBOLIN_BASE"].rstrip("/")+"/" if os.environ.get("BOMBOLIN_BASE") else "/tmp/claude-0/s/127443299000/scratchpad/"
-d=int(sys.argv[1]); segs,ev,tot=T._armar(d,S+"voces",S+f"cache{d}")
+
+d=int(sys.argv[1]); segs,ev,tot=T._armar(d,sys.argv[2],sys.argv[3])
 import programa as PG
 for si,sg in enumerate(segs):
     mu=sg.get("mundo")
