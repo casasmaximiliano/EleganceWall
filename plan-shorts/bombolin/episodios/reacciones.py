@@ -6,6 +6,8 @@ Nunca al que habla, camina, duerme, está sentado, lleva a alguien o ya tiene un
 Lo puesto a mano manda. En una escena: dict(mode="sonido", reacciones=False). Apagar todo: BOMBOLIN_REACCIONES=0."""
 import os
 
+import uso_lugar as UL
+
 DESDE = 33
 FUERTE = {"pum", "crash", "rugido", "trueno", "crac", "choque", "estornudo", "splash", "paso_gigante", "riing", "trompeta", "grunido"}
 MAGIA = {"magia", "brillito", "tada", "cofre", "idea", "estrella"}
@@ -33,6 +35,8 @@ def _ocupado(stage, w, f):
 
 
 def sumar(stage, seg, clave):
+    """La escena con lo puesto a mano en uso_lugar.py y las reacciones solas."""
+    stage = list(stage) + [dict(x) for x in UL.USO.get(clave, [])]
     if not activo(clave) or any(it.get("mode") == "sonido" and it.get("reacciones") is False for it in stage):
         return stage
     lin = seg["lines"]
@@ -47,6 +51,8 @@ def sumar(stage, seg, clave):
         if it.get("mode") == "sfx" and it.get("at") in (None, "inicio") or it.get("mode") == "sfx" and isinstance(it.get("at"), (int, float)):
             d = float(it["at"]) if isinstance(it.get("at"), (int, float)) else 0.0
             tipo = "respingo" if it["name"] in FUERTE else "asombro" if it["name"] in MAGIA else "asco" if it["name"] in FEO else None
+            if tipo == "asombro" and not ("¡" in lin[min(f, len(lin) - 1)][1]):  # un brillo tierno o triste no es una sorpresa
+                continue
             if tipo:
                 ev.setdefault(f, []).append(({"respingo": 0, "asco": 1, "asombro": 3}[tipo], tipo, None, d))
         elif it.get("mode") == "accion" and it.get("que") == "caer":

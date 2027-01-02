@@ -1331,7 +1331,7 @@ class Painter:
         V = self.mcur["V"]
         if V.tira:
             return fr
-        key = ("viento", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)))
+        key = ("viento", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)), self._seg_luz)  # (de tarde el cielo es otro)
         if key not in self._mbg:
             vs = [k_ for k_ in self._mbg if k_[0] == "viento"]
             if len(vs) > 2:  # cada vista ocupa unos 40 MB: se guardan las tres últimas
@@ -1927,7 +1927,7 @@ class Painter:
                         continue
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
-                    self._put_piso(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, by_)
+                    self._put_piso(frame, shd, (int(px + (acc["dx"] if acc else 0) - shd.width / 2), int(by_ - shd.height / 2)), zc, by_)
                     if paso_g is not None:
                         pass  # el paso ya trae su propio balanceo
                     elif mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
@@ -2684,6 +2684,11 @@ class Painter:
             d = x - px
             dirx[id(it)] = max(-1.0, min(1.0, d / (0.15 * W))) if abs(d) > 2 else (1.0 if tipo != "cielo" else 0.0)
             mira[id(it)] = (max(-1.0, min(1.0, d / (0.2 * W))), max(-1.0, min(1.0, (y - hy) / (0.2 * H))))
+            if it["que"] == "apoyarse" and tipo == "personaje":  # lo que falta para tocarlo (poquito: antes camina hasta ahí)
+                bp = getattr(self, "_box_prev", {})
+                wo, wt = [(bp.get(q_) or (0, 0, 0.5 * hh))[2] for q_ in (who, it["hacia"])]
+                gap = abs(d) - 0.5 * (wo + wt) * 0.80
+                tdx[id(it)] = math.copysign(min(0.22 * hh, max(0.0, gap)), d)
             if tipo == "personaje" and it["que"] in ("abrazar", "esconderse"):
                 bp = getattr(self, "_box_prev", {})
                 tgt = it.get("hacia")

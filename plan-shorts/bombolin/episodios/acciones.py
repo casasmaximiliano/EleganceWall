@@ -383,7 +383,7 @@ def pose(estados, ctx):
         elif q == "apoyarse":
             l_ = it["lado"] if it.get("lado") else side
             m["rot"] += -(10.5 + 0.7 * math.sin(tt * 1.5)) * l_ * k
-            m["dx"] += 0.05 * hh * l_ * k
+            m["dx"] += ctx["tdx"].get(key, 0.05 * hh * l_) * k if ctx.get("tdx") is not None else 0.05 * hh * l_ * k
             m["head"] += 6.0 * l_ * k
             brazos(*((16.0, 92.0) if l_ > 0 else (92.0, 16.0)), k)
             m["quieto"] = max(m["quieto"], 0.75 * k)
