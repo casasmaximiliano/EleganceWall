@@ -3,7 +3,7 @@ que laten y brillos en el mar. Todo en su lugar del mundo 3D: lo que está adela
 import math
 
 VIDA = {
-    "meadow": dict(humo=(3.17, 26.2, 9.0)),
+    "meadow": dict(humo=(3.17, 26.2, 9.0), mariposas=[(-5.8, 5.0), (4.4, 7.5), (8.5, 4.6)]),
     "night": dict(luciernagas=(-9, 9, 2.5, 12), humo=(3.17, 26.2, 9.0), luces=[(-2.0, 22.8, 2.65, 1.5), (3.25, 22.8, 2.65, 1.5)]),
     "plaza": dict(mariposas=[(-8.4, 9.6), (0.4, 9.8), (8.2, 8.8)]),
     "bosque": dict(mariposas=[(-7.0, 3.6), (6.6, 0.4)], hojas=(-9, 9, 1.0, 11), luces=[(3.32, 4.4, 1.6, 0.8), (5.02, 8.6, 1.6, 0.8), (9.82, 8.9, 1.6, 0.8), (-2.28, 5.82, 3.75, 0.7), (-7.0, 7.1, 3.6, 0.7)]),
@@ -20,6 +20,38 @@ VIDA = {
 
 def _r(n, k):
     return (math.sin(n * 127.1 + k * 311.7) * 43758.5453) % 1.0
+
+
+def mariposa(P, fr, px, py, alto, k, tt, emoji):
+    """Cada una de otro color, tamaño y ritmo; aletean las alas, no el cuerpo (2/1/2027: eran tres copias iguales que se aplastaban)."""
+    from PIL import Image
+    import numpy as np
+    alto = max(8, int(alto * (1.0, 0.8, 0.9)[k % 3]) // 4 * 4)
+    key = ("mariposa", alto, k % 3)
+    if key not in P._mbg:
+        e = emoji("🦋", alto).convert("RGBA")
+        giro = (0, 150, 90)[k % 3]  # corrimiento de color (de 256)
+        if giro:
+            h, s, v = e.convert("RGB").convert("HSV").split()
+            h = Image.fromarray(((np.asarray(h).astype(int) + giro) % 256).astype(np.uint8))
+            c = Image.merge("HSV", (h, s, v)).convert("RGB")
+            c.putalpha(e.getchannel("A"))
+            m = int(e.width * 0.13)  # la cara y el cuerpo quedan con su color
+            c.paste(e.crop((e.width // 2 - m, 0, e.width // 2 + m, e.height)), (e.width // 2 - m, 0))
+            e = c
+        P._mbg[key] = e
+    e = P._mbg[key]
+    ab = 0.30 + 0.70 * abs(math.sin(tt * (8.0, 9.4, 7.1)[k % 3] + k * 1.7))
+    if math.sin(tt * 0.9 + k * 2.4) > 0.55:  # de a ratos planea con las alas abiertas
+        ab = 0.92
+    m = max(1, int(e.width * 0.13))
+    c, la = e.width // 2, max(1, int((e.width // 2 - m) * ab))
+    o = Image.new("RGBA", (2 * (la + m), e.height), (0, 0, 0, 0))
+    o.paste(e.crop((0, 0, c - m, e.height)).resize((la, e.height), Image.BILINEAR), (0, 0))
+    o.paste(e.crop((c - m, 0, c + m, e.height)), (la, 0))
+    o.paste(e.crop((c + m, 0, e.width, e.height)).resize((la, e.height), Image.BILINEAR), (la + 2 * m, 0))
+    o = o.rotate(14 * math.sin(tt * 0.42 + k * 2.1 + 1.2) + (-8, 6, 0)[k % 3], expand=True, resample=Image.BICUBIC)
+    fr.paste(o, (int(px - o.width / 2), int(py - o.height / 2)), o)
 
 
 def vida(P, fr, theme, win, tt, emoji):
@@ -119,9 +151,4 @@ def vida(P, fr, theme, win, tt, emoji):
         alto = int(0.40 * u)
         if not ve or alto < 6 or alto > 0.09 * H:  # muy cerca de la cámara no se dibuja (quedaba gigante)
             continue
-        key = ("mariposa", alto // 4)
-        if key not in P._mbg:
-            P._mbg[key] = emoji("🦋", max(8, alto // 4 * 4))
-        e = P._mbg[key]
-        e = e.resize((max(4, int(e.width * (0.35 + 0.65 * abs(math.sin(tt * 8 + k))))), e.height), Image.BILINEAR)
-        fr.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
+        mariposa(P, fr, px, py, alto, k, tt, emoji)

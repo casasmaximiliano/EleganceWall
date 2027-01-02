@@ -1325,18 +1325,14 @@ class Painter:
                     bola(px, py, 0.16 * u, (255, 236, 120), 120 * a)
                     bola(px, py, 0.05 * u, (255, 252, 210), 255 * a)
             return
+        import vida
         for k, (mx, my) in enumerate([(-6.6, 5.2), (1.2, 7.2), (6.4, 6.4)]):  # mariposas 3D aleteando
             f = tt * 0.42 + k * 2.1
             px, py, u, ve = punto(mx + 1.5 * math.sin(f), my, 1.75 + 0.3 * k * 0.5 + 0.35 * math.sin(2 * f + k) + 0.05 * math.sin(tt * 9))
             alto = int(0.42 * u)
             if not ve or alto < 6:
                 continue
-            key = ("mariposa", alto // 4)
-            if key not in self._mbg:
-                self._mbg[key] = emoji("🦋", max(8, alto // 4 * 4))
-            e = self._mbg[key]
-            e = e.resize((max(4, int(e.width * (0.35 + 0.65 * abs(math.sin(tt * 8 + k))))), e.height))
-            fr.paste(e, (int(px - e.width / 2), int(py - e.height / 2)), e)
+            vida.mariposa(self, fr, px, py, alto, k, tt, emoji)
 
     def _apagon_item(self, sg, si, tt):
         """El apagón activo en este cuadro (o None): dict(mode="apagon", frm, hasta, luces=[...], alpha)."""
@@ -1538,6 +1534,27 @@ class Painter:
             im = im.crop((x0, y0, im.width, im.height))
         if x + x0 < frame.width and y + y0 < frame.height:
             frame.alpha_composite(im, (x + x0, y + y0))
+
+    def _put_piso(self, frame, im, xy, z, pie, eps=0.08):
+        """Sombra apoyada en el piso (2/1/2027): la mitad de adelante está más cerca de la cámara que los pies, y con una sola
+        profundidad el propio piso la cortaba en línea recta. De los pies para adelante se pega por franjas, cada una con la
+        profundidad del piso en ese renglón (perspectiva: 1/z crece parejo desde el horizonte hacia abajo)."""
+        x, y = int(xy[0]), int(xy[1])
+        corte = int(min(max(pie - y, 0), im.height))
+        if self.mcur is None or z is None or corte >= im.height:
+            return self._put(frame, im, (x, y), z, eps=eps)
+        V = self.mcur["V"]
+        f = V.fwd
+        lejos = V.loc + np.array([f[0], f[1], 0.0]) * 1e5 + np.array([0, 0, V.piso - V.loc[2]])
+        hor = float(V.project(lejos, self.W, self.H, self.mcur["ox"])[1])
+        if corte:
+            self._put(frame, im.crop((0, 0, im.width, corte)), (x, y), z, eps=eps + 0.02 * z)
+        n = im.height - corte
+        paso = max(2, n // 8 + 1)
+        for a in range(corte, im.height, paso):
+            b = min(im.height, a + paso)
+            zf = z * (pie - hor) / max(1.0, y + b - hor) if pie > hor + 2 else z
+            self._put(frame, im.crop((0, a, im.width, b)), (x, y + a), min(z, zf), eps=eps + 0.02 * z)
 
     def mundo_bg(self, theme, vn, V, ox):
         """Color de la vista escalado a la salida, con el cielo de siempre, colores vivos, desenfoque suave y viñeta
@@ -2213,7 +2230,7 @@ class Painter:
                     im_s, (sax, say) = o_sombra
                     xy_s = (int(px - sax), int(by_ - say))
                     if mc:
-                        self._put(frame, im_s, xy_s, zc, eps=0.08)
+                        self._put_piso(frame, im_s, xy_s, zc, by_)
                     else:
                         frame.alpha_composite(im_s, (max(0, xy_s[0]), max(0, xy_s[1])))
                 elif mc and self.mcur["esc"].juega(c, tt):  # jugando en la plaza: la sombra cae al piso, no queda en el aire
@@ -2221,12 +2238,12 @@ class Painter:
                     us, vs_, zs = self.mcur["V"].project((jx, jy, self.mcur["V"].piso), W, H, self.mcur["ox"])
                     if zs > 0.6:
                         shd = soft_shadow(max(4, int(sw_ / (1 + 0.35 * jz))), 0.5 / (1 + 0.5 * jz))
-                        self._put(frame, shd, (int(us - shd.width / 2), int(vs_ - shd.height / 2)), float(zs), eps=0.08)
+                        self._put_piso(frame, shd, (int(us - shd.width / 2), int(vs_ - shd.height / 2)), float(zs), float(vs_))
                 elif mc:
                     if lift > 0:  # vuela: la sombra se achica y aclara con la altura
                         hk = lift / max(1.0, hh)
                         shd = soft_shadow(int(sw_ * 1.25 / (1 + 0.35 * hk)), 0.50 / (1 + 0.55 * hk))  # (1/1: más visible, las que vuelan se apoyan en el lugar)
-                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=0.08)
+                    self._put_piso(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, by_)
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
                 sink = int(0.012 * hh)  # los pies «pisan» un poco la sombra
@@ -3256,7 +3273,7 @@ class Painter:
         """Vida en el fondo: mariposas en la pradera, luciérnagas de noche, copos de nieve, brillitos en el cuarto."""
         W, H = self.W, self.H
         d = ImageDraw.Draw(bg, "RGBA")
-        if theme in ("meadow", "board", "track"):
+        if theme in ("meadow", "board", "track") and self.mcur is None:  # (en el mundo 3D, a su tamaño y en su lugar: vida.py)
             for k in range(3):
                 x = (0.15 + 0.35 * k) * W + 0.12 * W * math.sin(tt * 0.45 + k * 2.1)
                 # arriba, en la franja del cielo y los árboles: a la altura de las cabezas parecían paradas encima
