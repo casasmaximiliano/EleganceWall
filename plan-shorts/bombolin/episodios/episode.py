@@ -3339,6 +3339,60 @@ class Painter:
             return None
         return float(z)
 
+    def _aparicion(self, it, tt):
+        """Nada aparece ni se borra de golpe (2/1/2027, desde el día 30): un objeto que entra en mitad de la escena crece con un
+        rebote y chispitas, y el que se va se achica. Si el mismo objeto ya estaba (volando, en otras manos) no hace nada.
+        Devuelve (tamaño 0..1,2, avance de las chispas 0..1 o None)."""
+        if self.ep["n"] < 30 or it.get("_trab") or it.get("mode") not in ("ground", "on"):
+            return 1.0, None
+        cache = self.__dict__.setdefault("_ap_cache", {})
+        clave = (self._si, id(it))
+        if clave not in cache:
+            evs = self._evs_de(self._si)
+            f0, f1 = it.get("frm", 0) or 0, it.get("hasta")
+            otros = [o for o in (self.segs[self._si].get("stage") or []) if o is not it and o.get("mode") in ("ground", "on", "vuela") and o.get("sp")]
+            cubre = lambda o, k: (o.get("frm", 0) or 0) <= k <= (99 if o.get("hasta") is None else o["hasta"])  # noqa: E731
+            lugar = lambda o: o.get("mode") == it["mode"] and o.get("at") == it.get("at") and o.get("who") == it.get("who")  # noqa: E731
+            t0 = t1 = None
+            desde, hasta_ = 0.0, True
+            if 0 < f0 < len(evs) and not any(o["sp"] == it.get("sp") and (cubre(o, f0 - 1) or cubre(o, f0)) for o in otros):
+                t0 = evs[f0]["t"]
+                desde = 0.78 if any(lugar(o) and cubre(o, f0 - 1) for o in otros) else 0.0  # cambia en el mismo lugar (la caja que se abre)
+            if f1 is not None and f1 + 1 < len(evs) and not any((o["sp"] == it.get("sp") or lugar(o)) and (cubre(o, f1 + 1) or (o["mode"] == "vuela" and cubre(o, f1))) for o in otros):
+                t1 = evs[f1 + 1]["t"]
+            cache[clave] = (t0, t1, desde)
+        t0, t1, desde = cache[clave]
+        k, ch = 1.0, None
+        if t0 is not None and -0.05 <= tt - t0 < 0.75:
+            q = max(0.0, tt - t0)
+            if q < 0.36:
+                z = q / 0.36 - 1
+                k = desde + (1 - desde) * max(0.04, 1 + 2.7 * z ** 3 + 1.7 * z ** 2)
+            ch = q / 0.75
+        if t1 is not None and 0 <= t1 - tt < 0.20:
+            k = min(k, max(0.04, (t1 - tt) / 0.20))
+        return k, ch
+
+    def _chispitas(self, layer, x, y, r, q, z=None):
+        """Chispitas de colores que se abren alrededor de lo que acaba de aparecer (q = avance 0..1)."""
+        R_ = int(1.5 * r) + 6
+        im = Image.new("RGBA", (4 * R_, 4 * R_), (255, 255, 255, 0))
+        d = ImageDraw.Draw(im)
+        for j in range(9):
+            a = j * math.tau / 9 + 0.4
+            di = r * (0.55 + 0.75 * (1 - (1 - q) ** 2)) * (1.0 if j % 2 else 0.82)
+            cx, cy = 2 * (R_ + math.cos(a) * di), 2 * (R_ + math.sin(a) * di)
+            e = 2 * r * (0.17 if j % 2 else 0.12) * math.sin(math.pi * min(1.0, 0.25 + 0.75 * q))
+            col = ((255, 236, 120), (255, 255, 255), (255, 170, 200))[j % 3]
+            d.polygon([p for k in range(4) for p in ((cx + e * math.cos(k * math.pi / 2), cy + e * math.sin(k * math.pi / 2)),
+                                                     (cx + 0.3 * e * math.cos((k + 0.5) * math.pi / 2), cy + 0.3 * e * math.sin((k + 0.5) * math.pi / 2)))],
+                      fill=col + (int(235 * min(1.0, 2.2 * (1 - q))),))
+        im = im.resize((2 * R_, 2 * R_), Image.BOX)
+        if z is not None:
+            self._put(layer, im, (int(x - R_), int(y - R_)), z, eps=99)
+        else:
+            layer.alpha_composite(im, (max(0, int(x - R_)), max(0, int(y - R_))))
+
     def _ground_mundo(self, layer, it, tt):
         """Objeto apoyado en su punto del piso del mundo 3D, con sombra y tapado por lo que tenga delante."""
         if it.get("mode") == "_vivo":
@@ -3352,6 +3406,10 @@ class Painter:
         u, v, z = V.project((fx, fy, V.piso + zb), W, H, ox)
         if z < 0.6 or hw * V.ppu(z, W, H) > 2 * H:
             return  # detrás de la cámara en esta vista
+        ap_k, ap_ch = self._aparicion(it, tt)
+        if ap_ch is not None:
+            alto_ = hw * V.ppu(z, W, H)
+            self._chispitas(layer, float(u), float(v - 0.45 * alto_), 0.55 * alto_, ap_ch, float(z) + 0.05)
         if it.get("brillo"):  # luz propia (farol, vela): brillo=(r, g, b, fuerza 0..255), late despacito
             *col_, fz = it["brillo"]
             alto_ = hw * V.ppu(z, W, H)
@@ -3387,13 +3445,13 @@ class Painter:
                 self._put(layer, pf, (int(u - pf.width / 2), int(v - e.height * 0.5 - pf.height / 2)), float(z) - 0.05,
                           eps=eps)
             return
-        if has_prop(it) and not it.get("plano") and not (it.get("brinca") or it.get("desliza") or it.get("con")):  # render dentro del escenario (escena3d.py), si ya está hecho
+        if has_prop(it) and not it.get("plano") and ap_k == 1.0 and not (it.get("brinca") or it.get("desliza") or it.get("con")):  # render dentro del escenario (escena3d.py), si ya está hecho
             dd = E3.dibujables(self, V, ox, it["sp"], fx, fy, zb, hw, it.get("giro", 0.0))
             if dd:
                 for _, fn in dd:
                     fn(layer)
                 return
-        sz = max(8, int(hw * V.ppu(z, W, H)))
+        sz = max(8, int(hw * V.ppu(z, W, H) * ap_k))
         sp_ = it["sp"]
         if it.get("con") and os.path.exists(os.path.join(OBJ3D_DIR, sp_ + "_r9.png")):  # ruedas de 6 rayos en 10 cuadros: giran lo que avanza
             sp_ = f"{sp_}_r{int(it.get('_rueda', 0.0) / (hw * it.get('radio_rueda', 0.255)) * 57.2958 / 6.0) % 10}"
@@ -3544,6 +3602,9 @@ class Painter:
                     e = prop_img(prop_lado(it["sp"], self._yaw_obj.get(who, 0)), w=max(16, int(it.get("w", 0.4) * ww)))
                 else:  # sin modelo 3D todavía: el emoji de respaldo, del ancho pedido
                     e = emoji(it["em"], max(24, int(it["size"] * hh) if it.get("size") else int(it.get("w", 0.4) * ww)))
+                ap_k, ap_ch = self._aparicion(it, tt) if self.mcur is not None else (1.0, None)
+                if ap_k != 1.0:
+                    e = e.resize((max(3, int(e.width * ap_k)), max(3, int(e.height * ap_k))), Image.LANCZOS)
                 dx, dy = it["at"]
                 if who in SIN_MANOS and tuple(it["at"]) == (0.45, 0.55) and it.get("mano") is None:
                     # Toto, Lula y Zumbi no tienen manos: lo que «tienen» va pegado a su costado, más abajo y POR
@@ -3623,6 +3684,9 @@ class Painter:
                     self._put(layer, e, (int(px + dx * ww - e.width / 2), max(0, int(y))), zw)
                 else:
                     layer.alpha_composite(e, (int(px + dx * ww - e.width / 2), max(0, int(y))))
+                if ap_ch is not None:
+                    r_ = 0.55 * max(e.width, e.height) / max(0.3, ap_k)
+                    self._chispitas(layer, px + dx * ww, max(0, y) + e.height / 2, r_, ap_ch, zw if zw is None else zw - 0.05)
             elif m in ("herramienta", "particulas"):  # trabajos con las manos (trabajos.py)
                 if fase == "antes":
                     continue

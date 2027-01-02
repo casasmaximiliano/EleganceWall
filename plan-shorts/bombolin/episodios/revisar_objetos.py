@@ -55,6 +55,8 @@ def revisar(segs, dia):
         key = sg.get("key", "?")
         st = sg.get("stage") or []
         for it in st:
+            if dia >= 30:  # desde el 2/1/2027 el motor anima solo toda aparición y salida (episode._aparicion)
+                break
             if it.get("mode") not in ("ground", "on") or it.get("magia") or it.get("_trab") or it.get("sp") in EFECTOS:
                 continue
             nombre = it.get("sp") or it.get("em", "?")
