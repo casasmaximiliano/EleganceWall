@@ -33,6 +33,7 @@ import vivos as VV  # noqa: E402  (objetos con vida propia: agarrar, llevar, gua
 import unicodedata  # noqa: E402
 import escena3d as E3  # noqa: E402  (objetos renderizados dentro del escenario, con su luz y su sombra)
 import acciones as AC  # noqa: E402  (acciones de la puesta en escena: dormir, señalar, caer, girar...)
+import lluvia as LLUVIA  # noqa: E402  (gotas con forma de gota)
 import bailes as BL  # noqa: E402
 import trabajos as TJ  # noqa: E402  (trabajos con las manos: amasar, recortar, pintar... y el objeto que cambia)
 from eps_1_5 import EPS_A  # noqa: E402
@@ -3821,15 +3822,13 @@ class Painter:
                         v_ = 1.5 + 0.3 * (k % 3)
                         u_ = (((k * 0.377) % 1.0) + tt * v_) % 1.0
                         x = px + it.get("ancho", 1.1) * ww * (((k * 0.618) % 1.0) - 0.5)
-                        y, l_ = y0 + u_ * alto_, 0.05 * hh
-                        a_ = int(235 * min(1.0, (1 - u_) / 0.15))
-                        d.line([x, y, x, y + l_], fill=(*it.get("col", (120, 195, 255)), a_), width=max(3, int(0.016 * hh)))
-                        d.ellipse([x - 0.014 * hh, y + l_ - 0.012 * hh, x + 0.014 * hh, y + l_ + 0.018 * hh], fill=(*it.get("col", (150, 215, 255)), a_))
+                        y = y0 + u_ * alto_
+                        LLUVIA.poner(layer, x, y, 0.085 * hh * (0.85 + 0.15 * (k % 3)), it.get("col", (120, 195, 255)), min(1.0, u_ / 0.08, (1 - u_) / 0.15))
                     continue
                 for k in range(n):
                     x = (W * ((k * 0.618) % 1.0) + tt * 0.05 * W) % (W + 40) - 20
                     y = (H * ((k * 0.377) % 1.0) + tt * 0.9 * H * (1 + (k % 3) * 0.2)) % H
-                    d.line([x, y, x - 0.006 * W, y + 0.035 * H], fill=(170, 210, 255, 200), width=max(2, int(0.003 * H)))
+                    LLUVIA.poner(layer, x, y, (0.030 + 0.006 * (k % 3)) * H, (140, 200, 255), 0.9)
             elif m == "sparkle":
                 hd = self.heads.get(who)
                 if hd:

@@ -2505,7 +2505,7 @@ def _pedacito31(tema, vista, lineas):
 
 
 # antes de medianoche no hay fuegos ni playa: cada pedacito pasa donde está la historia
-ESCENAS_ANONUEVO_CASA = dict(ESCENAS_ANONUEVO, Chorus=_pedacito31("casaabu", "general", [
+ESCENAS_ANONUEVO_CASA = dict(ESCENAS_ANONUEVO, Chorus=_pedacito31("casaabu_luna", "general", [
     ("PIPO TOTO ZUMBI", dict(PIPO=(-1.6, 0.0), TOTO=(1.0, 0.0), ZUMBI=(3.4, 0.6)), [_ac("PIPO", "palmas", bpm=120), _ac("TOTO", "paso", bpm=120), _ac("ZUMBI", "saltitos")]),
     ("PIPO ABU LULA:happy", dict(PIPO=(-2.6, 0.0), ABU=(0.6, 0.0), LULA=(3.6, 0.8)), [_ac("PIPO", "mirar_camara"), _ac("ABU", "meneo", bpm=120), _ac("LULA", "balancearse")]),
     ("PIPO TOTO LULA:happy ZUMBI ABU", dict(PIPO=(-0.8, -0.2), TOTO=(1.6, 0.0), LULA=(-3.4, 0.8), ZUMBI=(-5.2, 0.8), ABU=(4.6, 0.4)), [_ac(w, "saltar_alto") for w in ("PIPO", "TOTO", "LULA", "ZUMBI")]),
@@ -2513,7 +2513,7 @@ ESCENAS_ANONUEVO_CASA = dict(ESCENAS_ANONUEVO, Chorus=_pedacito31("casaabu", "ge
 ]))
 ESCENAS_ANONUEVO_BOSQUE = dict(ESCENAS_ANONUEVO, **{"Verse 3": _pedacito31("noche_bosque", "general", [
     ("PIPO TOTO", dict(PIPO=(-1.2, -0.3), TOTO=(1.2, -0.2)), [_ac("PIPO", "saltitos"), _ac("TOTO", "saltitos")]),
-    ("ZUMBI LULA:happy", dict(ZUMBI=(-1.2, 0.2), LULA=(1.8, 0.5)), [dict(mode="walk", who="ZUMBI", to=(-0.6, 0.2), frm=0, alto=2.0, libre=True), _ac("LULA", "balancearse"), dict(mode="sparkle", who="ZUMBI")]),
+    ("PIPO TOTO ZUMBI LULA:happy", dict(PIPO=(-1.2, -0.3), TOTO=(1.2, -0.2), ZUMBI=(-3.4, 0.3), LULA=(3.8, 0.6)), [_ac("PIPO", "saltar_alto"), _ac("TOTO", "saltar_alto"), dict(mode="walk", who="ZUMBI", to=(-3.0, 0.3), frm=0, alto=2.0, libre=True), _ac("LULA", "balancearse"), dict(mode="sparkle", who="ZUMBI")]),
     ("TOTO PIPO LULA:happy", dict(TOTO=(1.8, -0.2), PIPO=(-0.4, -0.3), LULA=(-3.0, 0.5)), [_ac(w, "saltar_alto") for w in ("TOTO", "PIPO", "LULA")]),
     ("PIPO TOTO ZUMBI LULA:happy", dict(PIPO=(-1.4, -0.3), TOTO=(1.0, -0.2), ZUMBI=(3.0, 0.4), LULA=(-3.6, 0.6)), [_ac("TOTO", "girar"), _ac("PIPO", "mirar_camara"), dict(mode="sparkle", who="TOTO")]),
 ])})
