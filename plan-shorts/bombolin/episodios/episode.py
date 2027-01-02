@@ -1601,7 +1601,7 @@ class Painter:
             out[it] = dict(px=float(u), by=float(v), z=float(z), ppu=float(ppu), u=float(ppu * ref), vis=vis,
                            alto=alto, vuelo=V.vuelo.get(key, 0.0), walk=spd, dirx=dirx if spd > 0.02 else 0.0,
                            face=face, phase=walked / (0.32 * max(0.4, alto)), gaze=gaze if spd > 0.02 else None,
-                           walked=walked, junto=esc.junto(it, tt),
+                           walked=walked, junto=esc.junto(it, tt), anda=float(spd), px0=float(u),
                            fijo=key in MW.FIJOS or abs(esc._elev_base(it, tt)) > 0.05 or esc.empujando(it, tt))
         px0 = {k: o["px"] for k, o in out.items()}
         self._separar(out)
@@ -1617,8 +1617,8 @@ class Painter:
         return out
 
     def _separar(self, out):
-        MW.separar(out, self.W)
         MW.postes(out, self.mcur["D"], self.W)  # ningún poste «saliendo» de una cabeza
+        MW.separar(out, self.W)
 
     def _ground_world(self, it):
         """Objeto «ground» en el mundo 3D: su punto del piso y su alto en unidades del mundo (se calcula una vez con

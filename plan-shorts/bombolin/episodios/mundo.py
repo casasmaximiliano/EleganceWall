@@ -189,12 +189,14 @@ def separar_cuerpos(out, W):
             x = max(x, p[j] + d)
         p[k] = x
     corr = sum(p[k] - p0[k] for k in ks) / len(ks)
-    lo = min(p[k] - info[k][0] for k in ks) - corr
-    hi = max(p[k] + info[k][0] for k in ks) - corr
-    if lo < 0.04 * W:  # sin salirse del cuadro
-        corr -= 0.04 * W - lo
-    elif hi > 0.96 * W:
-        corr += hi - 0.96 * W
+    # sin salirse del cuadro; quien está entrando o saliendo no arrastra a los que están quietos (2/1)
+    q = {k: 1.0 - min(1.0, out[k].get("anda", 0.0)) for k in ks}
+    lo = max(q[k] * (0.04 * W - (p[k] - info[k][0] - corr)) for k in ks)
+    hi = max(q[k] * (p[k] + info[k][0] - corr - 0.96 * W) for k in ks)
+    if lo > 0:
+        corr -= lo
+    elif hi > 0:
+        corr += hi
     for k in ks:
         out[k]["px"] = p[k] - corr
 
@@ -205,11 +207,13 @@ def postes(out, D, W):
     out como en separar (se modifica px). D = profundidad de la vista en la salida."""
     H_, W_ = D.shape
     for k, o in out.items():
-        if not o["vis"] or o["z"] < 0.6 or o.get("fijo"):  # en un juego (o acostado) no se corre
+        if not o["vis"] or o["z"] < 0.6 or o.get("fijo") or o.get("junto"):  # en un juego, acostado o encima de otro no se corre
             continue
         hh = o["alto"] * o["ppu"]
         top = o["by"] - (o["vuelo"] + o["alto"]) * o["ppu"]
-        fb = face_box(k, o["px"], o["by"], o["ppu"], o["alto"], o["vuelo"])
+        # se mide desde donde está parado en el mundo, no desde los empujones del momento (2/1): si no, cuando alguien
+        # entraba corriendo, el que estaba quieto saltaba de un lado del poste al otro
+        fb = face_box(k, o.get("px0", o["px"]), o["by"], o["ppu"], o["alto"], o["vuelo"])
         fw = fb[2] - fb[0]
         if fw < 6:
             continue
@@ -238,10 +242,14 @@ def postes(out, D, W):
                 xp = (xs[j0] + xs[min(j, len(xs) - 1)]) / 2
                 dx = cx_h - xp
                 if abs(dx) < fw:
-                    # el lado sale de dónde está parado en el mundo, no de los empujones del momento (2/1): si no, cuando
-                    # alguien entraba corriendo, el que estaba quieto saltaba de un lado del poste al otro
-                    sg_ = 1 if dx + o.get("px0", o["px"]) - o["px"] >= 0 else -1
-                    shift = sg_ * fw - dx
+                    sg = 1 if dx >= 0 else -1
+                    if abs(dx) < 0.5 * fw:  # casi en el medio del poste: al lado donde tiene más lugar
+                        x0 = o.get("px0", o["px"])
+                        otros = [q.get("px0", q["px"]) - x0 for c, q in out.items() if c != k and q["vis"] and not q.get("anda")
+                                 and q["vuelo"] <= 0]
+                        der = min([v for v in otros if v >= 0] or [W]); izq = min([-v for v in otros if v < 0] or [W])
+                        sg = 1 if der >= izq else -1
+                    shift = sg * fw - dx
         if shift:
             o["px"] += max(-1.2 * fw, min(1.2 * fw, shift))
 
@@ -1193,7 +1201,7 @@ class Escena:
             W, H = self.W, self.H
             out = {}
             for who in self.tracks:
-                x, y = self.track(who, t)[:2]
+                x, y, anda = self.track(who, t)[:3]
                 u, v, z = V.project((x, y, V.piso + self.elev(who, t)), W, H)
                 key = who[2:] if who.startswith("G:") else who
                 alto = self.alto.get(key, self.alto.get("TOTO", 1.3) * ALTO_INVITADO(key))
@@ -1201,13 +1209,13 @@ class Escena:
                 ppu = float(V.ppu(z, W, H))
                 hpx = 1.3 * (alto + vu) * ppu
                 vis = bool(z > 0.6 and hpx < 2.5 * H and -0.6 * W < u < 1.6 * W and v - hpx < H)
-                out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis,
+                out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis, anda=float(anda),
                                 junto=self.junto(who, t), fijo=who[2:] in FIJOS or self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
             px0 = {w: o["px"] for w, o in out.items()}
             for w, o in out.items():
                 o["px0"] = o["px"]
-            separar(out, W)
-            postes(out, V.depth(W, H), W)
+            postes(out, V.depth(W, H), W)  # primero los postes y después las separaciones (2/1): al revés, el corrido
+            separar(out, W)                # por un poste tapaba entero al de al lado
             self.limitar(out, px0, V, t)
             if len(self._pc) > 4000:
                 self._pc.clear()
