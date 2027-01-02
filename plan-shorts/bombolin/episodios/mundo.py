@@ -2185,6 +2185,8 @@ class Escena:
             o = "perfil"
         else:
             o = "espalda"  # se aleja de la cámara (la vista largada de la pista); sin esas capas, de perfil
+        if who == "LULA" and o == "espalda":
+            o = "perfil"  # de espaldas es una nube sin cara: se aleja de costado, mirando a cámara (1/1)
         if spd < 0.35 and o == "perfil":
             o = "tres4"  # arranca o frena: gira pasando por tres cuartos
         return o, der

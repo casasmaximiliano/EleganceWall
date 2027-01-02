@@ -295,7 +295,7 @@ S31 = [
 
 # ================================================================ puesta en escena
 _T = lambda n: [MU, dict(mode="theme", name=n)]  # noqa: E731
-CASA = [*_T("casaabu"), dict(mode="luz", nivel="atardecer", frm=0, at="inicio")]
+CASA = [*_T("casaabu_luna"), dict(mode="luz", nivel="atardecer", frm=0, at="inicio")]
 JAR, BOS, PLA, VAL, NIE, MAR = _T("night"), _T("noche_bosque"), _T("noche_plaza"), _T("valle_noche"), _T("noche_nieve"), _T("noche_playa")
 AB = lambda v, *f, **k: [CAM(v, i, fija=True, abierto=True, **k) for i in f]  # noqa: E731
 CO_ = lambda v, *f: [CAM(v, i) for i in f]  # noqa: E731

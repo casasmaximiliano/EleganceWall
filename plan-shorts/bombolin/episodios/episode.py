@@ -2839,6 +2839,8 @@ class Painter:
             gp = dict(self.LADOS)[prev[1]]
             if prev[1] in dict(lados) and abs(gp - a) < abs(g - a) + 5:  # sin titubear entre dos lados
                 n = prev[1]
+        if c == "LULA" and girar is None and n in ("atras4", "espalda"):
+            n = "perfil"  # de espaldas es una nube sin cara (1/1)
         if n == "perfil" and girar is None and c in self.SIN_PERFIL:
             n = "tres4"
         self._lado_prev[c] = (self._fi, n, tag)
