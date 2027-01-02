@@ -80,7 +80,7 @@ def _manta(cuerpo, zc, baja, panza=False):
     cordon([(0.235 * math.cos(w), 0.17 + 0.115 * math.sin(w), zc + 0.385) for w in [2 * math.pi * i / 60 for i in range(60)]], 0.017, G, "manta", True)
 
 
-def camello_geo(o, pose="pie", ojos="abiertos", giro=True, llora=False, corona=False, panza=False):
+def camello_geo(o, pose="pie", ojos="abiertos", giro=True, llora=False, corona=False, panza=False, patita=False):
     _UNI.clear()
     G = oro()
     P_ = piel("camilo", 0.62, 0.02, 26)
@@ -126,6 +126,12 @@ def camello_geo(o, pose="pie", ojos="abiertos", giro=True, llora=False, corona=F
         for a, y in ((1, -0.24), (-1, 0.52)):
             for s in (-1, 1):
                 x = s * (0.215 if not panza else 0.32)
+                if patita and a == 1 and s == PATITA:   # la pata que duele, levantada y doblada
+                    cordon(curva([(x * 0.9, y, 0.60), (x * 1.25, y - 0.24, 0.58), (x * 1.45, y - 0.44, 0.53), (x * 1.5, y - 0.50, 0.40)], 30), lambda t: 0.13 - 0.045 * t, Ar, "leg", seg=24)["pata"] = (a, s)
+                    for d in (-1, 1):
+                        esf((x * 1.5 + d * 0.052, y - 0.55, 0.352), (0.075, 0.125, 0.073), Pz, "foot", 32)["pata"] = (a, s)
+                    esf((x * 1.5, y - 0.50, 0.415), (0.098, 0.098, 0.045), Mr, "foot", 32)["pata"] = (a, s)
+                    continue
                 cordon(curva([(x * 0.9, y, 0.60), (x, y - 0.015, 0.36), (x, y, 0.13)], 30), lambda t: 0.135 - 0.045 * t + 0.018 * math.exp(-((t - 0.5) / 0.10) ** 2), Ar, "leg", seg=24)["pata"] = (a, s)
                 for d in (-1, 1):
                     esf((x + d * 0.052, y - 0.045, 0.072), (0.075, 0.125, 0.073), Pz, "foot", 32)["pata"] = (a, s)
@@ -244,7 +250,10 @@ def camello(o, **kw):
     return sc
 
 
+PATITA = 1   # la que se ve entera desde la cámara
+
 INVITADOS = {
+    "Camilo corona patita": lambda o, **k: camello(o, corona=True, patita=True, **k),
     "Camilo corona": lambda o, **k: camello(o, corona=True, **k), "Camilo corona echado": lambda o, **k: camello(o, pose="echado", corona=True, **k),
     "Camilo panza": lambda o, **k: camello(o, panza=True, **k),
     "Camilo": lambda o, **k: camello(o, **k), "Camilo llora": lambda o, **k: camello(o, llora=True, **k),

@@ -345,7 +345,7 @@ RASTRO = lambda pts, a=0, b=99, alto=1.0: dict(mode="rastro", pts=pts, frm=a, ha
 def LLEVA(who, a, b=None, sp="regalo39", **k):
     """Alguien tiene el regalo: en los brazos o arriba de la cabeza."""
     at, w = dict(PIPO=((0.0, 0.66), 0.46), TOTO=((0.0, 0.05), 0.40), ZUMBI=((0.0, 1.02), 0.5), ABU=((0.0, 0.05), 0.3), LULA=((0.0, 0.08), 0.3)).get(who, ((0.0, 0.66), 0.34))
-    return ON(sp, who, a, a if b is None else b, at=at, w=w, **{"mano": False, "detras": False, "fijo": True, "adelante": who not in ("TOTO", "ZUMBI", "ABU", "LULA"), **k})
+    return ON(sp, who, a, a if b is None else b, **{"at": at, "w": w, "mano": False, "detras": False, "fijo": True, "adelante": who not in ("TOTO", "ZUMBI", "ABU", "LULA"), **k})
 
 
 def AIRE(sp, a, pts, n=1, size=0.10, **k):

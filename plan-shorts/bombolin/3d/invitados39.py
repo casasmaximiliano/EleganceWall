@@ -15,7 +15,7 @@ def registrar(F):
                          cara={"perfil": 66.0, "tres4": 36.0}, hombro=(0.35, -0.10, 0.83), brazo_aparte=True, incl={"correr": 6.0},
                          amp={"caminar": (0.13, 0.11, 20), "correr": (0.2, 0.19, 30)})
     for n in camello.INVITADOS:
-        pie = n in ("Camilo", "Camilo llora", "Camilo corona", "Camilo panza")
+        pie = n in ("Camilo", "Camilo llora", "Camilo corona", "Camilo panza", "Camilo corona patita")
         F.CHAR[n] = dict(pivot=camello.PIV, front=-90, face=None, face_c=(0, -0.66 if n != "Camilo dormido" else -0.90), face_extra=camello.CABEZA | camello.CARA,
                          feet={"leg", "foot"} if pie else set(), hip=0.56 if pie else None, mov={}, guest=True, kw=dict(giro=False),
                          cara={"leve": 14.0, "tres4": 30.0, "perfil": 62.0}, incl={"correr": 3.0, "caminar": 1.5},

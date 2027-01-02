@@ -238,7 +238,10 @@ def postes(out, D, W):
                 xp = (xs[j0] + xs[min(j, len(xs) - 1)]) / 2
                 dx = cx_h - xp
                 if abs(dx) < fw:
-                    shift = (1 if dx >= 0 else -1) * (fw - abs(dx))
+                    # el lado sale de dónde está parado en el mundo, no de los empujones del momento (2/1): si no, cuando
+                    # alguien entraba corriendo, el que estaba quieto saltaba de un lado del poste al otro
+                    sg_ = 1 if dx + o.get("px0", o["px"]) - o["px"] >= 0 else -1
+                    shift = sg_ * fw - dx
         if shift:
             o["px"] += max(-1.2 * fw, min(1.2 * fw, shift))
 
@@ -1201,6 +1204,8 @@ class Escena:
                 out[who] = dict(px=float(u), by=float(v), z=float(z), ppu=ppu, alto=alto, vuelo=vu, vis=vis,
                                 junto=self.junto(who, t), fijo=who[2:] in FIJOS or self._elev_base(who, t) > 0.05)  # acostado en la cama: no se corre
             px0 = {w: o["px"] for w, o in out.items()}
+            for w, o in out.items():
+                o["px0"] = o["px"]
             separar(out, W)
             postes(out, V.depth(W, H), W)
             self.limitar(out, px0, V, t)

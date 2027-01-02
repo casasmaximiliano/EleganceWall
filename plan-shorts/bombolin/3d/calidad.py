@@ -968,6 +968,7 @@ def nieve_fina(tema, cfg, rng, noche):
     ad = dentro(cfg["caminable"], x, y)
     r = np.where(ad, rng.uniform(0.03, 0.07, len(x)), rng.uniform(0.15, 0.55, len(x)))
     base = [m for m in bpy.data.materials if m.name.startswith("snowg")][0]
+    cn = np.array(lin((232, 238, 255)), np.float32)  # de noche el material es liso, sin degradé
     for n in base.node_tree.nodes:
         if n.type == "VALTORGB":
             cn = np.array(n.color_ramp.elements[1].color[:3], np.float32)

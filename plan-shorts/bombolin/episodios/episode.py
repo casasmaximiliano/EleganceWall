@@ -359,7 +359,7 @@ GUEST_SIZE = {"Hormiga": 0.38, "Mariquita": 0.42, "Caracol": 0.45, "Colibrí": 0
               "Tortuga": 0.6, "Pato": 0.65, "Búho": 0.7, "Conejo": 0.7, "Gallina": 0.75, "Gato": 0.75, "Cerdito": 0.75,
               "Castor": 0.75, "Perrito": 0.8, "Koala": 0.8, "Pulpo": 0.8, "Pingüino": 0.85, "Oveja": 0.9, "Mono": 0.9,
               "Cocodrilo": 0.9, "Perezoso": 0.9, "León": 0.95, "Guepardo": 1.0, "Canguro": 1.1, "Vaca": 1.15,
-              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.82, "Melchor": 1.25, "Gaspar": 1.25, "Baltasar": 1.25, "Camilo": 1.30, "Camilo corona": 1.43, "Camilo echado": 1.07, "Nino": 0.78, "Nino llora": 0.78, "Nino dormido": 0.78, "Añito": 0.72, "Añito dormido": 0.72, "Añito orejeras": 0.72, "Lolo": 0.62, "Lolo dormido": 0.62, "Lolo escondido": 0.5, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
+              "Ballena": 1.15, "Copito": 1.41, "Jengibrito": 0.44, "Rugi": 1.0, "Rosaura": 2.6, "Rosaura dormida": 1.5, "Rorro": 0.82, "Melchor": 1.25, "Gaspar": 1.25, "Baltasar": 1.25, "Camilo": 1.30, "Camilo corona": 1.43, "Camilo echado": 1.07, "Camilo corona echado": 1.17, "Camilo corona patita": 1.43, "Camilo panza": 1.30, "Melchor sin corona": 1.14, "Camilo dormido": 0.72, "Nino": 0.78, "Nino llora": 0.78, "Nino dormido": 0.78, "Añito": 0.72, "Añito dormido": 0.72, "Añito orejeras": 0.72, "Lolo": 0.62, "Lolo dormido": 0.62, "Lolo escondido": 0.5, "Papá Noel": 1.55, "Papá Noel resfriado": 1.55, "Papá Noel codo": 1.55, "Papá Noel dormido": 1.55, "Papá Noel achis": 1.55, "Tricerátops": 1.2, "Flamenco": 1.2, "Elefante": 1.3, "Avestruz": 1.4, "Jirafa": 1.6,
               "Braquiosaurio": 1.7}
 
 
@@ -1066,6 +1066,8 @@ class Painter:
         cerca = np.asarray(sm.filter(ImageFilter.GaussianBlur(max(0.8, w * 0.012))), dtype=np.float32)
         lejos = np.asarray(sm.filter(ImageFilter.GaussianBlur(max(1.5, w * 0.06))), dtype=np.float32)
         t = np.clip((np.arange(sm.height, dtype=np.float32) - mg) / max(1, h - 1), 0, 1)[:, None]  # 1 = los pies
+        if air >= 1:
+            return  # en el aire (los globos, el camello en brazos): sin sombra dibujada en el cielo
         fuerza = 0.38 * (1 - air) * (0.55 if noche else 1.0)
         al = (cerca * t + lejos * (1 - t)) * (0.55 + 0.45 * t) * fuerza
         img = Image.new("RGBA", sm.size, (14, 20, 60, 0) if noche else (52, 26, 48, 0) if tarde else (25, 25, 55, 0))
@@ -1701,9 +1703,11 @@ class Painter:
             pos[it] = px
             if it.startswith("G:"):
                 g = it[2:]
+                viva = self._pose_viva(it)  # pose que habla y pone caras (Camilo con corona, echado…): vale como un invitado entero
                 em = R.GUESTS.get(g, ("✨",))[0] or "✨"
                 talking = speaking == it
                 amp = 1.12 + 0.05 * math.sin(tt * 18) if talking else 1.0
+                g = viva or g
                 g3 = None
                 acc = None
                 if STYLE2:
@@ -1730,7 +1734,13 @@ class Painter:
                     if em_ and GUEST3D_DIR and os.path.exists(os.path.join(GUEST3D_DIR, f"{GUEST_ALIAS.get(g, (g, 1.0))[0]}_{em_}_{1 if gm else 0}.png")):
                         gm = f"{em_}_{gm}"
                     g3 = guest_img(g, gm, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t)))
-                    ps = self._pose_de(it)
+                    ps = None if viva else self._pose_de(it)
+                    if viva and g3 is not None:  # al cambiar de pose (se echa, levanta la pata) se aplasta un instante: no salta de golpe
+                        self._pose_de(it)
+                        k_ = (self.now - (self._pose_t0 or 0)) / 0.32
+                        if 0 <= k_ < 1 and tt > 0.45:
+                            q_ = math.sin(math.pi * k_)
+                            g3 = g3.resize((max(4, int(g3.width * (1 + 0.07 * q_))), max(4, int(g3.height * (1 - 0.15 * q_)))), Image.BILINEAR)
                     giga = g in MW.FIJOS
                     paso_g = None
                     if giga:  # Rosaura: enorme y tranquila; dormida respira hondo (más hondo cuando ronca)
@@ -1749,7 +1759,7 @@ class Painter:
                         g3 = guest_img(ps, 0, int(gh * (1 + 0.04 * abs(math.sin(tt * 7)) * w_t))) or g3
                 e = g3 if g3 is not None else emoji(em, int(0.36 * H * sc * amp) if land else int(300 * sc * amp))
                 gr = self.grigs.get(unicodedata.normalize("NFC", GUEST_ALIAS.get(g, (g, 1.0))[0]))
-                if self._pose_de(it) or acc and self._girando(it, tt) is None and not self._giro_de(it, tt):
+                if self._pose_de(it) and not viva or acc and self._girando(it, tt) is None and not self._giro_de(it, tt):
                     gr = None  # con una acción va de frente (el sprite quieto, que se puede girar y escalar)
                 if g3 is not None and gr is not None:
                     # invitado con capas de costado (pingüino, guepardo, canguro): al caminar o correr va de perfil
@@ -1790,7 +1800,7 @@ class Painter:
                         xy = (int(px - anc[0]), int(by_ - anc[1] - up))
                         if mc:
                             if MEJORAS and up < 0.05 * e.height:
-                                self._sombra_sol(frame, s2, px, by_, zc, 0.0, sg.get("theme"))
+                                self._sombra_sol(frame, s2, px, by_, zc, min(1.0, 2.5 * pl[it].get("vuelo", 0.0)), sg.get("theme"))
                             s2 = self._luz(s2, sg.get("theme"))
                             if self._todo_stage:
                                 import cuerpos
@@ -1840,7 +1850,7 @@ class Painter:
                         e = e.rotate(-6 * run, resample=Image.BICUBIC, expand=True)
                     if mc:
                         if MEJORAS and by_ - top - e.height < 0.05 * e.height:
-                            self._sombra_sol(frame, e, px, by_, zc, 0.0, sg.get("theme"))
+                            self._sombra_sol(frame, e, px, by_, zc, min(1.0, 2.5 * pl[it].get("vuelo", 0.0)), sg.get("theme"))
                         e_, xy_ = self._luz(e, sg.get("theme")), (px - e.width // 2, top)
                         if self._todo_stage:
                             import cuerpos
@@ -2435,13 +2445,26 @@ class Painter:
         return (r_ or 0) + it.get("gira", 200 if r_ is None else 0) * tt
 
     def _pose_de(self, who):
-        """Nombre del modelo de la pose pedida con dict(mode="pose", who, name, frm, hasta) en este cuadro, o None."""
+        """Nombre del modelo de la pose pedida con dict(mode="pose", who, name, frm, hasta) en este cuadro, o None.
+        Si hay dos a la vez («con corona» toda la escena y «echado» unas frases), manda la más corta."""
+        mejor = None
         for it in getattr(self, "_poses", []):
             if it.get("who") == who:
                 w = AC.ventana(it, self._evs_de(self._si))
                 if w and w[0] <= self.now <= w[1] + 0.25:
-                    return it["name"]
-        return None
+                    largo = it.get("hasta", it["frm"]) - it["frm"]
+                    if mejor is None or largo <= mejor[0]:
+                        mejor = (largo, it["name"], w[0])
+        self._pose_t0 = mejor[2] if mejor else None
+        return mejor[1] if mejor else None
+
+    def _pose_viva(self, who):
+        """El nombre de la pose si tiene boca abierta dibujada y tamaño propio (habla, cambia de cara y camina con su rig);
+        None si es una pose quieta de una sola imagen (Papá Noel tapándose con el codo)."""
+        ps = self._pose_de(who) if STYLE2 and GUEST3D_DIR else None
+        if not ps or ps not in GUEST_SIZE or ps.startswith(("Rosaura", "Papá")):
+            return None
+        return ps if os.path.exists(os.path.join(GUEST3D_DIR, f"{ps}_1.png")) else None
 
     def _girando(self, who, tt):
         """Avance (0..1) de la acción «girar» de who, o None."""
@@ -3565,6 +3588,49 @@ class Painter:
                 return (u / W + p.get("dx", 0.0), (v - alto * V.ppu(z, W, H) * 0.92) / H + p.get("dy", -0.03))
         return p.get("si_no", (0.5, 0.4))
 
+    def _soga_entre(self, layer, it, tt, by):
+        """Soga de verdad entre dos personajes (2/1/2027): ON("soga39_larga", A, …, at=(mano de A), une=(B, (x, y))). Sigue a los dos
+        cuadro a cuadro, cuelga un poco floja y se tensa a tirones si A está jalando."""
+        a, (b, atb) = it["who"], it["une"]
+        if a not in self.box or b not in self.box:
+            return
+        pa, pb = [(q[0] + d[0] * q[2], q[1] + d[1] * q[3]) for q, d in ((self.box[a], it["at"]), (self.box[b], atb))]
+        if pa[0] > pb[0]:
+            pa, pb = pb, pa
+        L = int(pb[0] - pa[0])
+        if L < 12:
+            return
+        g = max(5, int(it.get("grueso", 0.055) * self.box[a][3]))
+        tira = self._acc_activa(a, "jalar", tt)
+        floja = (0.030 if tira else 0.13) * L * (1 + 0.5 * math.sin(tt * 2.1)) + (0.012 * L * math.sin(tt * 38) if tira else 0)
+        k = ("soga", g)
+        tx = _GST.get(k)
+        if tx is None:  # la trenza del modelo 3D, sin los nudos de las puntas
+            im = Image.open(os.path.join(OBJ3D_DIR, "soga39_larga.png")).convert("RGBA")
+            im = im.crop(im.getbbox())
+            im = im.crop((int(im.width * 0.06), 0, int(im.width * 0.94), im.height))
+            A_ = np.asarray(im, np.float32)
+            alto = int(np.median((A_[..., 3] > 90).sum(0)))  # enderezada: cada columna desde su borde de arriba
+            col = np.stack([A_[int(np.argmax(A_[:, c, 3] > 90)):, c][:alto] if (A_[:, c, 3] > 90).any() else np.zeros((alto, 4), np.float32) for c in range(A_.shape[1])
+                            if A_.shape[0] - int(np.argmax(A_[:, c, 3] > 90)) >= alto], 1)
+            tx = _GST[k] = np.asarray(Image.fromarray(col.clip(0, 255).astype(np.uint8), "RGBA").resize((max(8, int(col.shape[1] * g / alto)), g), Image.LANCZOS), np.float32)
+        xs = np.arange(L + 1) / L
+        yc = pa[1] + (pb[1] - pa[1]) * xs + floja * 4 * xs * (1 - xs)
+        esp = np.sqrt(1 + (np.gradient(yc)) ** 2)  # más inclinada, más alta la columna
+        u = (np.cumsum(esp)).astype(int) % tx.shape[1]
+        y0, y1 = int(yc.min() - g * 2), int(yc.max() + g * 2)
+        v = ((np.arange(y0, y1)[:, None] - yc[None]) / (esp[None] * g) + 0.5) * g  # fila de la textura
+        al = np.clip(np.minimum(v, g - v) * 1.0, 0, 1)
+        fila = np.clip(v, 0, g - 1).astype(int)
+        out = tx[fila, u[None].repeat(len(fila), 0)].copy()
+        out[..., 3] = 255 * al
+        im = self._luz(Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA"), (self.segs[self._si] or {}).get("theme"))
+        zw = self.zd.get(a) if self.mcur is not None else None
+        self._put(layer, im, (int(pa[0]), y0), zw, eps=0.6)
+
+    def _acc_activa(self, who, que, tt):
+        return any(e["que"] == que for e in self.acc_estados(who, tt))
+
     def stage_front(self, layer, items, tt, fase=None):
         """Lo que va delante o encima de los personajes: cama, bañera, cosas pegadas, moscas, burbujas.
         fase: None = todo; «antes» = solo los objetos «on» que van detrás del cuerpo; «despues» = los demás."""
@@ -3596,6 +3662,8 @@ class Painter:
                         self._put(layer, e, (int(px - e.width / 2), int(byw - e.height * 0.86)), zw)
                     else:
                         layer.alpha_composite(e, (int(px - e.width / 2), int(by - e.height * 0.86)))
+            elif m == "on" and it.get("une"):
+                self._soga_entre(layer, it, tt, by)
             elif m == "on":
                 px, top, ww, hh = self.box[who]
                 if has_prop(it):

@@ -546,10 +546,24 @@ def melena39():
             q = c0 * r.uniform(0.98, 1.02)
             esf((q * math.cos(a), y + 0.02 * (i % 2), 1.0 + q * math.sin(a)), (g, 0.085, L * r.uniform(0.94, 1.06)), T[k], "melena", 40, (0, 90 - math.degrees(a) + 9, 0))
     for s_ in (-1, 1):       # orejitas
-        c = Vector((s_ * 0.70, -0.24, 1.76))
-        esf(c, (0.235, 0.11, 0.235), T[0], "oreja", 36)
-        esf(c + Vector((0, -0.07, -0.015)), (0.145, 0.06, 0.145), mat("oreja39l", (255, 214, 176), 0.8), "oreja", 32)
+        c = Vector((s_ * 0.66, 0.10, 1.95))   # asoman por detrás de la melena, con el centro rosado (2/1: adelante y claras parecían ojos)
+        esf(c, (0.215, 0.10, 0.255), T[0], "oreja", 36, (0, s_ * 24, 0))
+        esf(c + Vector((s_ * 0.02, -0.075, 0.03)), (0.130, 0.05, 0.170), mat("oreja39r", (236, 128, 128), 0.8), "oreja", 32, (0, s_ * 24, 0))
     cam(sc, (0, 0, 1.0), 2.6, height=1.2)
+    return sc
+
+
+def rueda39():
+    """La ruedita del carrito, suelta (azul con centro amarillo, como carrito31)."""
+    sc = setup()
+    A_, V, C = mat("rueda", (52, 116, 214), 0.4), mat("borde", (255, 206, 72), 0.35), mat("goma", (38, 74, 150), 0.6)
+    cordon([(0.80 * math.cos(w), 0, 1.0 + 0.80 * math.sin(w)) for w in [2 * math.pi * i / 96 for i in range(96)]], 0.20, C, "goma", True, 24)
+    esf((0, 0, 1.0), (0.72, 0.13, 0.72), A_, "rueda", 48)
+    esf((0, -0.12, 1.0), (0.24, 0.12, 0.24), V, "centro", 32)
+    for i in range(6):
+        a = math.pi * i / 3
+        esf((0.46 * math.sin(a), -0.11, 1.0 + 0.46 * math.cos(a)), (0.055, 0.05, 0.20), V, "rayo", 24, (0, math.degrees(a), 0))
+    cam(sc, (0, 0, 1.0), 2.3, height=0.7)
     return sc
 
 
@@ -641,7 +655,7 @@ OBJS = {"regalo39": regalo39, "etiqueta39_pies": lambda: etiqueta("pies"), "etiq
         "corona39": corona39, "monton39": monton39, "bolsa39_vacia": bolsa_vacia,
         "bolsa39": bolsa, "bolsa39_rota": lambda: bolsa(True), "regalo39_chico": regalo39_chico, "regalo39_abierto": regalo39_abierto,
         "zapatos39": zapatos39, "zapatito39": zapatito39, "balde39": balde, "balde39_vacio": lambda: balde(False), "pasto39": pasto, "pasto39_poco": lambda: pasto(True),
-        "soga39": soga39, "coco39": coco39, "zapato39": zapato39, "pizza39": pizza39, "soga39_larga": soga39_larga, "estrella39": estrella39, "melena39": melena39, "espina39": espina39, "cactus39": cactus39}
+        "soga39": soga39, "coco39": coco39, "zapato39": zapato39, "pizza39": pizza39, "soga39_larga": soga39_larga, "estrella39": estrella39, "melena39": melena39, "espina39": espina39, "rueda39": rueda39, "cactus39": cactus39}
 
 if __name__ == "__main__":
     for name, fn in OBJS.items():
