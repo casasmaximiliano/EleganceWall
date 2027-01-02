@@ -935,6 +935,14 @@ LIFT = {"LULA": 0.33, "ZUMBI": 0.30}
 FACING = {"PIPO": -1, "ABU": -1}
 
 
+def gira_en_el_piso(e, ang):
+    """Inclina un dibujo sin despegarlo del piso (2/1): rotate(expand) agrega aire abajo y el invitado quedaba flotando,
+    tanto más cuanto más ancho (el camello, 5 % de su alto)."""
+    e = e.rotate(ang, resample=Image.BICUBIC, expand=True)
+    b = e.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()
+    return e.crop((0, 0, e.width, b[3])) if b else e
+
+
 class Painter:
     def __init__(self, W, H, ep, lang, segs, events, nf, short):
         self.W, self.H, self.ep, self.lang, self.segs, self.events, self.short = W, H, ep, lang, segs, events, short
@@ -1824,10 +1832,10 @@ class Painter:
                         pass  # el paso ya trae su propio balanceo
                     elif mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
                         wk, ph_w = pl[it]["walk"], pl[it]["phase"]
-                        e = e.rotate(-4 * pl[it]["dirx"] * wk + 3 * math.sin(math.pi * ph_w) * wk,
-                                     resample=Image.BICUBIC, expand=True)
+                        e = gira_en_el_piso(e, (-4 * pl[it]["dirx"] + 3 * math.sin(math.pi * ph_w)) * wk * (0.5 if e.width > 0.8 * e.height else 1))
                     elif (talking or (speaking and speaking != it)) and not giga and not (acc and acc["quieto"] > 0.5):
-                        e = e.rotate(3 * math.sin(tt * 3 + i), resample=Image.BICUBIC, expand=True)
+                        # los anchos (el camello) se hamacan menos: en cuatro patas, 3 grados parecen un bote
+                        e = gira_en_el_piso(e, (1.0 if e.width > 0.8 * e.height else 3) * math.sin(tt * 3 + i))
                     if acc and acc["sy"] != 1.0:
                         e = e.resize((e.width, max(1, int(e.height * acc["sy"]))), Image.BILINEAR)
                     if acc:
