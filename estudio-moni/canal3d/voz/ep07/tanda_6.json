@@ -1,0 +1,33 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "PRUITT",
+  "DALE"
+ ],
+ "lineas": [
+  {
+   "sec": 3,
+   "n": 1,
+   "quien": "PRUITT",
+   "texto": "This decal expired in June. Are you the owner?"
+  },
+  {
+   "sec": 3,
+   "n": 6,
+   "quien": "PRUITT",
+   "texto": "Let's see your list. I've got all afternoon, and a full roll of tape."
+  },
+  {
+   "sec": 3,
+   "n": 9,
+   "quien": "PRUITT",
+   "texto": "Nobody reads the sticker. That's why they hired me."
+  },
+  {
+   "sec": 4,
+   "n": 1,
+   "quien": "DALE",
+   "texto": "You're late. The other one never ran out of orange. The other one brought Lugnut a cracker."
+  }
+ ]
+}

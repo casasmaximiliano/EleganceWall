@@ -27,6 +27,8 @@ export const LOOKS = {
   oficina: {saco: '#3b4a6b'},
   // EP06: limpieza de casas. Guantes de goma amarillos y mochila con rociadores (asoman sobre los hombros)
   limpieza: {guantes: '#ffd23f', mochila: '#2f6b62'},
+  // EP07: expendedoras. Riñonera llena de monedas y llavero de cinco llaves (colores)
+  vending: {rinonera: '#5b3f8f', llavero5: true},
   // EP03: dueña de laundromat. Buzo con capucha abierto (deja ver la remera amarilla), llavero del local en la cadera
   laundromat: {buzo: '#2f6fd0', llavero: true},
 };
@@ -48,6 +50,10 @@ export function vestir(M, o, look = {}) {
     K.rb(.13, .045, .014, bo, 0, -.005, .119, {...t, rad: .006}) }                                                                            // bolsillo canguro
   if (look.llavero) { const k = K.grupo(.142, -.02, .05, t); K.to(.022, .004, P.acero, 0, 0, 0, {parent: k, m: .8, r: .25});
     for (let i = 0; i < 4; i++) K.rb(.008, .04, .003, [P.dorado, P.acero, P.rosaFuerte, P.cielo][i], -.015 + i * .01, -.035, 0, {parent: k, rz: (i - 1.5) * .25, rad: .0015}) }
+  if (look.rinonera) { const r = look.rinonera; K.rb(.275, .032, .232, '#3a2f55', 0, -.002, .004, {...t, rad: .01}); K.rb(.15, .085, .055, r, -.035, -.012, .135, {...t, rad: .024}); K.rb(.12, .008, .008, '#dfe3ea', -.035, .014, .165, {...t, rad: .002}); K.rb(.016, .024, .008, '#dfe3ea', .012, .002, .167, {...t, rad: .002});
+    for (const [x, y, z] of [[-.08, .036, .135], [-.045, .043, .145], [-.01, .037, .133], [-.062, .05, .125]]) K.cy(.019, .007, '#f2c23a', x, y, z, {...t, rx: Math.PI / 2 - .25, m: .6, r: .3, seg: 14}) }
+  if (look.llavero5) { const k = K.grupo(.125, -.012, .128, t); K.to(.026, .006, P.acero, 0, 0, 0, {parent: k, m: .8, r: .25});
+    ['#d8343f', '#f5b83d', '#2fc0b0', '#6b2fbf', '#2f6fd0'].forEach((c, i) => { const a = (i - 2) * .36, g2 = K.grupo(Math.sin(a) * .025, -Math.cos(a) * .025, (i - 2) * .003, {parent: k, rz: a}); K.cy(.014, .008, c, 0, -.012, 0, {parent: g2, rx: Math.PI / 2, seg: 12}); K.rb(.008, .052, .004, '#d7dbe3', 0, -.048, 0, {parent: g2, rad: .0015, m: .8, r: .25}) }) }
   if (look.guantes) for (const s of [-1, 1]) { const a = o.getObjectByName(s < 0 ? 'arm-right' : 'arm-left'); if (!a) continue; const q = {parent: a};
     K.rb(.095, .098, .104, look.guantes, s * .272, .004, .012, {...q, rad: .034, r: .35}); K.rb(.036, .108, .114, '#e8b21e', s * .218, .004, .012, {...q, rad: .012, r: .4}) }
   if (look.mochila) { const m = look.mochila; K.rb(.24, .2, .11, m, 0, .09, -.155, {...t, rad: .035});

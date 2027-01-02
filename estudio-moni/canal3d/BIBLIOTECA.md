@@ -146,6 +146,51 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `kiosco` · lib/sets_comida.js:277 · KIOSCO ESCOLAR · opciones: color, toldo, w
 - `setKiosco` · lib/sets_comida.js:294
 
+## Sets y equipos: expendedoras (EP07)
+
+- `VEND` · lib/sets_ep07.js:12 · opciones: rx, rz
+- `placa` · lib/sets_ep07.js:19 · placa con texto (mira a +z, centro en x,y,z) · opciones: col, ei, fondo
+- `expendedora` · lib/sets_ep07.js:26 · LA EXPENDEDORA 1.0 ancho × 1.9 alto × .7 fondo, mira a +z, origen en el piso. tipo: 'bebidas' (roja) | 'snacks' (azul). o: {tipo, color, calco:'vencid · opciones: color, naranja, tipo
+- `calcomania` · lib/sets_ep07.js:63 · calcomanía del decal estatal (mira a +z, centro). estado: 'vencida' (gastada, EXP. JUNE) | 'nueva'. g.estado(e) · g.despegar(f) · opciones: estado, w
+- `precinto` · lib/sets_ep07.js:68 · cinta de precinto roja, horizontal, centrada (mira a +z). g.estirar(f) la despliega desde la izquierda · opciones: h, w
+- `rolloPrecinto` · lib/sets_ep07.js:70
+- `lata` · lib/sets_ep07.js:73 · PIEZAS DE LA HISTORIA · opciones: color, rz
+- `cajaLatas` · lib/sets_ep07.js:75 · pack de latas (bandeja de cartón con latas). o: {nx, nz, color} · opciones: color, nx, nz
+- `llaves5` · lib/sets_ep07.js:77 · TUS llaves: argolla y cinco llaves de colores (origen = argolla, cuelgan hacia -y; s=1 → ~.25). g.tendido: usar rx:-PI/2 para dejarlas planas
+- `libreta` · lib/sets_ep07.js:79 · LA LIBRETA (tinta violeta), apoyada (y = superficie), .84 × .54 abierta. pagina: '2000' | 'dale' | 'coils' | 'notas' | 'cuenta' | 'blanco'. g.pagina(n · opciones: f, izq, pagina
+- `listaCompras` · lib/sets_ep07.js:94 · la lista de compras de JEN: misma letra, misma tinta (apoyada)
+- `lapicera` · lib/sets_ep07.js:97 · lapicera violeta acostada (a lo largo de x, ~.34). g.clic(t0)
+- `folletoLancha` · lib/sets_ep07.js:100 · folleto de lancha (parado, mira a +z, centro). plano: apoyar con rx:-PI/2 · opciones: w
+- `ponton` · lib/sets_ep07.js:103 · la lancha pontón (mira a +x; origen = casco apoyado)
+- `cheque` · lib/sets_ep07.js:105 · cheque (apoyado). monto. g.monto(s) · opciones: monto, w
+- `servilletaNota` · lib/sets_ep07.js:108 · servilleta escrita a mano (apoyada). texto grande (def '50 / 50'). g.escribir(f) · opciones: col, f, texto, w
+- `candado` · lib/sets_ep07.js:111 · opciones: abierto
+- `cadena` · lib/sets_ep07.js:113 · cadena horizontal centrada, con panza (w = ancho) · opciones: panza, w
+- `carretilla` · lib/sets_ep07.js:114 · opciones: color
+- `termometro` · lib/sets_ep07.js:115 · opciones: temp
+- `compresor` · lib/sets_ep07.js:117
+- `pelusa` · lib/sets_ep07.js:119 · bola de pelusa del tamaño de un gato
+- `notaPegada` · lib/sets_ep07.js:121 · hoja pegada con cinta (mira a +z, centro). tipo: 'why' | 'dibujo' (un monigote de TÚ) | texto · opciones: tipo, w
+- `moneda` · lib/sets_ep07.js:124 · opciones: color
+- `lataMonedas` · lib/sets_ep07.js:126 · lata de café con monedas (abierta). g.nivel(f) · opciones: nivel
+- `neumaticos` · lib/sets_ep07.js:128 · opciones: n
+- `portapapeles` · lib/sets_ep07.js:129
+- `destornillador` · lib/sets_ep07.js:131 · sobre con billetes (apoyado)
+- `lectorRoto` · lib/sets_ep07.js:132
+- `lugnut` · lib/sets_ep07.js:136 · PERRO LUGNUT: el perro de DALE (sentado, mira a +z; ~.72 de alto). Origen = piso. g.orejas(f) 0 caídas → 1 paradas · g.mirar(yaw,pitch) · g.boca(obj)  · opciones: color, orejas
+- `camioneta` · lib/sets_ep07.js:148 · TU camioneta vieja (pickup verde agua desteñida, mira a +x, ~3.5 × 1.5). o: {carga: 'carretilla'|'maquina'|'latas'|null, faros} g.ruedas(ang) · g.hund · opciones: color, faros
+- `setComedor` · lib/sets_ep07.js:172 · comedor de Jen ---------- o: {velas: true, torta: true, navidad, maquina (en el pasillo, a la derecha), hora} mesa 2.4×1.1 con mantel (tapa .77). marc · opciones: hora, torta, velas
+- `setGaraje` · lib/sets_ep07.js:193 · el garaje de Brock (entrada, mañana fría) ---------- marcas: brock (en el portón), reposera, tu; piezas: camioneta · opciones: carga, hora
+- `setDeposito` · lib/sets_ep07.js:206 · depósito mayorista ---------- piezas: carro (grupo, mover con .position), torres · opciones: hora, pines
+- `setMapaTulsa` · lib/sets_ep07.js:217 · mapa de Tulsa con la Ruta 66 (tablero, piso y=.1) ---------- piezas.pines[0..4] = call center A, call center B, gomería, lavandería, motel (ocultos sa · opciones: hora
+- `setDescanso` · lib/sets_ep07.js:241 · sala de descanso del call center ---------- o: {calor 0..1 (termómetro), puertas (frente de vidrio, para verla desde afuera), candado, apagada (luces  · opciones: apagada, calco, calor, hora, lector, puertas
+- `setGomeria` · lib/sets_ep07.js:259 · gomería de Dale ---------- marcas: dale, tu, lugnut, maquinaF; piezas: maquina · opciones: calco, hora, lector
+- `setLavanderia` · lib/sets_ep07.js:270 · la lavandería (chica) ---------- marcas: tu, pruitt, maquinaF, rodilla; piezas: maquina, tambores (giran solos) · opciones: calco, hora, precinto, tipo
+- `setMotel` · lib/sets_ep07.js:281 · motel de la Ruta 66 ---------- o: {hora: 'noche'(def)|'atardecer'|'manana'}. marcas: tu, maquinaF; piezas: maquina, cartel · opciones: calco, color, hora
+- `setTaller` · lib/sets_ep07.js:295 · taller de chapa (fondo chico) · opciones: hora
+- `setDanza` · lib/sets_ep07.js:304 · estudio de danza (fondo chico): espejo, barra y tutús alrededor de la máquina · opciones: hora
+- `setRuta` · lib/sets_ep07.js:314 · la Ruta 66 de noche (cierre) ---------- La camioneta (con la máquina atada) queda quieta en x=0 mirando a +x; el mundo pasa hacia -x. piezas: camionet · opciones: vel
+
 ## Sets y equipos: lavandería
 
 - `LAV` · lib/sets_lavanderia.js:63 · colores del local (marca "WASH & GO": azul + amarillo)
@@ -197,10 +242,10 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `PANUELO` · lib/tu.js:8
 - `ELENCO` · lib/tu.js:10 · Elenco secundario fijo (para continuidad entre episodios)
 - `LOOKS` · lib/tu.js:17 · Looks por negocio. Unidades nativas del modelo Kenney (alto total ≈ .62). Colores en paleta.
-- `vestir` · lib/tu.js:33 · pega accesorios a un personaje mini_* ya cargado (sirve también para el elenco) · opciones: getObjectByName
-- `ySentado` · lib/tu.js:59 · alto del asiento → y para la animación 'sit' (calibrado con silla de .48)
-- `tu` · lib/tu.js:62 · TÚ con el look de un negocio. look: nombre de LOOKS o un objeto propio. Devuelve el Object3D (con .userData.ent)
-- `extra` · lib/tu.js:67 · cualquier otro personaje del elenco con accesorios opcionales
+- `vestir` · lib/tu.js:37 · pega accesorios a un personaje mini_* ya cargado (sirve también para el elenco) · opciones: getObjectByName
+- `ySentado` · lib/tu.js:74 · alto del asiento → y para la animación 'sit' (calibrado con silla de .48)
+- `tu` · lib/tu.js:77 · TÚ con el look de un negocio. look: nombre de LOOKS o un objeto propio. Devuelve el Object3D (con .userData.ent)
+- `extra` · lib/tu.js:82 · cualquier otro personaje del elenco con accesorios opcionales
 - `Q` · escenas/mini_comun.js:7 · Base común de las escenas de marca y miniaturas (escenas/marca_*.js, escenas/mini_*.js). - Tamaño del lienzo por URL: plano.html?esc=mini_heladeria&W=
 - `opciones` · escenas/mini_comun.js:8
 - `qn` · escenas/mini_comun.js:9
@@ -366,6 +411,43 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `oficina` · escenas/ep04_n3.js:49
 - `tablero60` · escenas/ep04_n3.js:51 · tablero de las 60 llamadas: 10 × 6 tarjetas con teléfono; estado(i) → 0 esperando · 1 no atiende (gris) · 2 baja (roja) · 3 vuelve (verde)
 - `mesada` · escenas/ep04_n3.js:56 · mesa de madera para primeros planos de objetos (tapa en y = 0)
+- `habla` · escenas/ep05_n1.js:15 · boca que habla
+- `cambia` · escenas/ep05_n1.js:17 · cambia de expresión en t0
+- `mano` · escenas/ep05_n1.js:19 · mano de inserto (manga + mano cúbica); apunta hacia -x local
+- `rotulo` · escenas/ep05_n1.js:26 · cartel plano con texto (mira a +z)
+- `trio` · escenas/ep05_n1.js:28 · elenco del trío en el café de Russ, delante del mostrador
+- `lapiz` · escenas/ep05_n1.js:31 · servilleta en primer plano con un lápiz que escribe del renglón n0 al n1
+- `cocina` · escenas/ep05_n1.js:234 · LEVEL 1 · THE NAPKIN
+- `placa` · escenas/ep05_n2.js:18 · cartel plano sobre tablero
+- `marcador` · escenas/ep05_n2.js:21 · número que cambia cuadro a cuadro
+- `mesa` · escenas/ep05_n2.js:27 · fondo de estudio con fuentes cargadas
+- `fila` · escenas/ep05_n2.js:31
+- `torre` · escenas/ep05_n3.js:19 · torre de fajos que puede crecer: ver(f)
+- `sello` · escenas/ep05_n3.js:25 · sello de goma (origen = base de la goma)
+- `tira` · escenas/ep05_n3.js:31 · trozo del billete: porción [u0,u1] de la textura
+- `habla` · escenas/ep06_n1.js:9 · utilidades
+- `cambia` · escenas/ep06_n1.js:10
+- `rot` · escenas/ep06_n1.js:12 · cartel plano con texto (mira a +z)
+- `mano` · escenas/ep06_n1.js:14 · mano de inserto (manga + mano); apunta hacia -x local
+- `bill` · escenas/ep06_n1.js:17 · billete chico con el monto escrito (acostado)
+- `bidon` · escenas/ep06_n1.js:19 · bidón de nafta chico
+- `folleto` · escenas/ep06_n1.js:21 · folleto de seguro (tríptico parado)
+- `llave` · escenas/ep06_n1.js:22
+- `perro` · escenas/ep06_n1.js:24 · perro de cajas (mira a +x); g.cola se mueve sola
+- `puerta` · escenas/ep06_n1.js:29 · puerta de inserto con número (seis casas de enero)
+- `cocina` · escenas/ep06_n1.js:31 · sentado en la mesa de la cocina de noche (la de Tasha)
+- `isla` · escenas/ep06_n1.js:33 · la cocina de Lois con TÚ detrás de la isla
+- `placa` · escenas/ep06_n2.js:17 · cartel plano con texto
+- `mesa` · escenas/ep06_n2.js:23
+- `colectivo` · escenas/ep06_n2.js:25 · colectivo de Louisville (mira a +x)
+- `grua` · escenas/ep06_n2.js:28 · grúa de auxilio (mira a +x): plataforma baja + cabina
+- `agenda` · escenas/ep06_n2.js:31 · agenda de pared: n casilleros que se llenan de colores; p cruces = casas perdidas
+- `setCasa` · escenas/ep06_n2.js:37 · la casa que se limpia: horno, ducha, cama y piso en fila
+- `carpetaGorda` · escenas/ep06_n3.js:22
+- `guirnaldas` · escenas/ep06_n3.js:24 · guirnaldas de luces frente a un porche (vereda: casa en x, frente en z=-.38)
+- `agendaMes` · escenas/ep06_n3.js:28 · la libreta de turnos del mes: n casas marcadas
+- `agencia` · escenas/ep06_n3.js:36 · la agencia de Gail
+- `agendaNada` · escenas/ep06_n3.js:78 · el almanaque de Gail: "ONE WINTER" que se vuelve veinte
 
 ## Tomas ep01
 
@@ -746,6 +828,114 @@ Para encontrar algo NO leas este archivo: `python3 herramientas/biblioteca.py pa
 - `e4c_opcion` · escenas/ep04_n3.js:342 · las dos opciones. p.v: 'uno' (los dormidos siguen en su estante, el contrato firmado abajo) | 'dos' (las 10 a.m., los que volvieron saludan, TÚ al tel · p: v · usada en ep04
 - `e4c_mama` · escenas/ep04_n3.js:346 · la mamá se da de baja con el formulario. p.v: 'chau' (saluda en el mostrador) | 'form' (el formulario firmado: CANCELED) | 'caramelo' (se lleva un car · p: ev, v · usada en ep04
 - `e4c_cafe` · escenas/ep04_n3.js:351 · el café de la esquina. p.v: 'grua' (la cámara sube desde el gimnasio y descubre la esquina, todavía apagada) | 'mesas' (todas ocupadas con laptop) | ' · p: ev, v · usada en ep04
+
+## Tomas ep05
+
+- `e5b_mayo` · escenas/ep05_n2.js:43 · SECCIÓN 4 · LEVEL 3 · el día de la apertura ======================= 6:02 del 1 de mayo, la calle con los dos locales y DOT en el medio. p.v: 'tarjeta' · p: v · usada en ep05
+- `e5b_dot` · escenas/ep05_n2.js:51 · DOT habla. p.v: 'habla' (plano medio, RUSS atrás) | 'su' (señala el local de enfrente, seis años) | 'dos' (un vaso en cada mano) | 'cara' | 'nieve' (e · p: ev, v · usada en ep05
+- `e5b_june` · escenas/ep05_n2.js:60 · JUNE, la barista. p.v: 'calculadora' (detrás del mostrador) | 'equipo' (con el part-timer) | 'horas' (cartel $14/h · 60 h por semana: aparecen en p.ev · p: ev, v · usada en ep05
+- `e5b_latte` · escenas/ep05_n2.js:69 · inserto del latte. p.v: 'precio' (etiqueta $5.25 en p.ev[0]) | 'costo' (café, leche y vaso caen en p.ev; total $1.05) | 'taza' (primer plano de la esp · p: ev, v · usada en ep05
+- `e5b_ticket` · escenas/ep05_n2.js:81 · el ticket gigante de $7.00 que se parte en tres. p.v: 'entero' | 'insumos' (−$2.10 se separa en p.ev[0]) | 'tarjeta' (−$0.33) | 'queda' ($4.62 salta)  · p: ev, v · usada en ep05
+- `e5b_mes` · escenas/ep05_n2.js:100 · llega el mes: las cuentas caen sobre la mesa. p.v: 'caen' (un sobre por palabra, p.ev) | 'pila' (todas juntas y la calculadora con 8,706) | 'tu' (TÚ a · p: ev, v · usada en ep05
+- `e5b_pizarra` · escenas/ep05_n2.js:108 · JUNE y la pizarra: el 63. p.v: 'june' (JUNE al pie, escribe 63 en p.ev[0]) | 'rodea' (el círculo) | 'cerca' (la pizarra sola) | 'semana' (siete días i · p: a, de, mes, n, v · usada en ep05
+- `e5b_dia` · escenas/ep05_n2.js:119 · un día en el mostrador con el marcador de pedidos. p.de, p.a: pedidos por día; p.n: personas en la fila; p.mes: rótulo; p.v: 'ancho' | 'fila' (desde l · p: a, de, ev, mes, n, v · usada en ep05
+- `e5b_frasco` · escenas/ep05_n2.js:129 · el frasco de la plata del banco (p.de → p.a en p.ev[0]); rojo si baja. p.v: 'ancho' | 'cerca' (caen fajos o salen volando) | 'tu' (TÚ al lado) · p: a, de, ev, frio, v · usada en ep05
+- `e5b_espia` · escenas/ep05_n2.js:138 · JUNE espía la vereda de enfrente. p.v: 'june' (con los binoculares en tu vereda) | 'lente' (lo que ve: la cola de RUSS, contador en p.ev[0] hasta 110) · p: ev, v · usada en ep05
+- `e5b_antes` · escenas/ep05_n2.js:149 · antes, adentro de lo de RUSS, cuando TÚ estaba en la caja: la fila y el contador de pedidos (p.ev[0] = llega a 190). p.v: 'adentro' · p: v · usada en ep05
+- `e5b_sabado` · escenas/ep05_n2.js:156 · SECCIÓN 5 · COSTO OCULTO #2 · la máquina ======================= sábado de agosto, 8:40. p.v: 'reloj' (el reloj a las 8:40) | 'fila' (doce en fila has · p: ev, v · usada en ep05
+- `e5b_averia` · escenas/ep05_n2.js:163 · la máquina muere (p.ev[0]). p.v: 'tarjeta' (quieta, luz roja que late) | 'tose' | 'manometro' (la aguja cae a cero) | 'caras' (TÚ y JUNE) | 'fila' (la · p: ev, v · usada en ep05
+- `e5b_tecnico` · escenas/ep05_n2.js:171 · el técnico acostado bajo la barra. p.v: 'piso' (piernas afuera y la linterna) | 'pieza' (saca la pieza blanca de sarro en p.ev[0]) | 'muestra' (insert · p: v · usada en ep05
+- `e5b_caldera` · escenas/ep05_n2.js:184 · corte de la caldera: el sarro va tapando el caño con cada mañana. p.v: 'agua' (entran las gotas) | 'anios' (contador de mañanas) · p: v · usada en ep05
+- `e5b_factura` · escenas/ep05_n2.js:193 · la cuenta del técnico. p.v: 'horas' (reloj que avanza 6 h, 6 × $135) | 'partes' (caja de repuestos $840) | 'total' (sello $1,650) | 'semana' (los repu · p: v · usada en ep05
+- `e5b_tu_cara` · escenas/ep05_n2.js:206 · TÚ con las manos en la cara frente a la máquina muerta. p.v: 'ancho' | 'cara' · p: v · usada en ep05
+- `e5b_russ` · escenas/ep05_n2.js:212 · RUSS entra abrazando una máquina de un grupo. p.v: 'campana' | 'entra' | 'jadea' (plano medio agitado) | 'habla' | 'habla2' | 'mira' (RUSS y TÚ, él la · p: v · usada en ep05
+- `e5b_etiqueta` · escenas/ep05_n2.js:226 · la etiqueta con TU letra. p.v: 'etiqueta' (inserto de la máquina) | 'tu' (TÚ la mira, emocionada) · p: ev, v · usada en ep05
+- `e5b_chica` · escenas/ep05_n2.js:232 · una sola boca de café: JUNE a toda velocidad y media fila que se va. p.v: 'june' | 'mitad' (la mitad de la fila se va en p.ev[0]) | 'agosto' (marcador · p: ev, v · usada en ep05
+- `e5b_rojos` · escenas/ep05_n2.js:242 · los meses en rojo en la pared: cada mes una hoja. p.v: 'dos' (MAY y AUGUST se tiñen de rojo en p.ev) · p: v · usada en ep05
+- `e5b_otono` · escenas/ep05_n2.js:249 · SECCIÓN 6 · LEVEL 5 · la guerra de los dos dólares ======================= otoño, la fila da la vuelta a la esquina. p.v: 'tarjeta' | 'calle' (llegan  · p: v · usada en ep05
+- `e5b_jarros` · escenas/ep05_n2.js:258 · la pared de jarros con nombre. p.v: 'pared' (se van colgando) | 'feo' (el de DOT) | 'dot' (DOT lo mira) | 'nuevos' (se cuelgan nombres nuevos) · p: v · usada en ep05
+- `e5b_ganancia` · escenas/ep05_n2.js:265 · los meses buenos: pilas de billetes que crecen sobre la barra. p.v: 'oct' ($4,875) | 'dic' ($4,875 y $5,430, con nieve afuera) · p: ev, v · usada en ep05
+- `e5b_poster` · escenas/ep05_n2.js:273 · contador de pedidos gigante de otoño (84 → 98). p.v vacío: usa e5b_dia enero en la calle: COREY pega el cartel de $2 enfrente. p.v: 'nieve' (la calle) · p: v · usada en ep05
+- `e5b_cruzan` · escenas/ep05_n2.js:284 · tu fila cruza la calle de a uno. p.v: 'salen' (desde tu vereda) | 'arriba' (cenital) | 'dot' (DOT cruza sin mirar) | 'sola' (TÚ sola en la puerta) · p: v · usada en ep05
+- `e5b_match` · escenas/ep05_n2.js:294 · JUNE con el borrador en la mano: ¿lo igualamos? p.v: 'june' · p: ev, v · usada en ep05
+- `e5b_cuenta` · escenas/ep05_n2.js:299 · la cuenta de los dos dólares en la pizarra. p.v: 'precio' (el latte a $2) | 'resta' (renglones en p.ev) | 'queda' ($0.78 rodeado) | 'tacha' (el 63 tac · p: v · usada en ep05
+- `e5b_373` · escenas/ep05_n2.js:309 · harían falta 373 clientes por día. p.v: 'mar' (la calle se llena hasta 373) | 'russ' (lo de RUSS, adentro, nunca vio eso) | 'calle' (la calle vacía) · p: v · usada en ep05
+- `e5b_borra` · escenas/ep05_n2.js:316 · no lo igualás. p.v: 'borra' (TÚ borra el $2 que había empezado) | 'precios' (la pizarra queda como estaba) | 'saluda' (TÚ saluda por el nombre) · p: v · usada en ep05
+- `e5b_corey` · escenas/ep05_n2.js:324 · nueve de la noche: COREY golpea tu vidrio. p.v: 'reloj' | 'toca' (desde adentro, a través del vidrio) | 'cara' (nieve en el pelo y la carpeta) | 'habl · p: v · usada en ep05
+- `e5b_puerta` · escenas/ep05_n2.js:340 · TÚ decide. p.v: 'cerradura' (inserto de la llave y la mano) | 'meses' (tres hojas de calendario que se apagan) | 'duda' (TÚ del lado de adentro) | 'ab · p: v · usada en ep05
+- `e5b_napkin` · escenas/ep05_n2.js:352 · la servilleta de los dos dólares en una mesa del café, de noche. p.v: 'mesa' (los dos con dos tazas) | 'dibuja' (se escribe la servilleta) | 'corey' ( · p: ev, v · usada en ep05
+- `e5b_arranca` · escenas/ep05_n2.js:367 · a la mañana siguiente COREY arranca el cartel. p.v: 'arranca' (se despega en p.ev[0]) | 'vidriera' (el vidrio limpio) · usada en ep05
+- `e5c_buzon` · escenas/ep05_n3.js:43 · 7 · HIDDEN COST #3: THE TAX ===== tarjeta de nivel: un sobre gigante TAXES cae sobre el mostrador y levanta las tazas · p: v · usada en ep05
+- `e5c_primavera` · escenas/ep05_n3.js:47 · primavera: la vereda con mesas. p.v: 'calle' (general, toldo nuevo) | 'mesas' (clientes sentados) | 'fila' (la fila en tu puerta) | 'mejor' (TÚ festej · p: v · usada en ep05
+- `e5c_cierre` · escenas/ep05_n3.js:57 · el cierre del año, de noche. p.v: 'ancho' (TÚ y JUNE cuentan) | 'cuenta' (la pantalla del banco $43,929) | 'june' (JUNE habla) | 'deuda' (la pila del  · p: ev, v · usada en ep05
+- `e5c_sobre` · escenas/ep05_n3.js:71 · el sobre y lo que 'sobra'. p.v: 'desliza' (JUNE empuja el sobre TAXES por el mostrador) | 'recibo' (tu recibo de sueldo en blanco: NOBODY) | 'sobra' ( · p: ev, v · usada en ep05
+- `e5c_contador` · escenas/ep05_n3.js:78 · el contador invisible. p.v: 'sello' (baja un sello sobre el sobre) | 'maquina' (el equipo se descuenta despacito) | 'suma' (ganancia + préstamo − dedu · p: ev, v · usada en ep05
+- `e5c_dolar` · escenas/ep05_n3.js:85 · Social Security y Medicare sobre un dólar gigante. p.v: 'dolar' (el billete) | 'noventa' (queda un poco más de 92 ¢) | 'quince' (se corta la tajada de · p: ev, v · usada en ep05
+- `e5c_estado` · escenas/ep05_n3.js:96 · Pennsylvania y Pittsburgh se llevan lo suyo. p.v: 'pa' (el mapa del estado, 3.07 %) | 'pafajo' (un fajo entra al estado: −$766) | 'pgh' (la ciudad y e · p: ev, v · usada en ep05
+- `e5c_total` · escenas/ep05_n3.js:106 · el total de impuestos. p.v: 'cae' (las tres tajadas se apilan: −$5,039) | 'tu' (TÚ frente a la pila, falta todavía el federal) · p: ev, v · usada en ep05
+- `e5c_retrato` · escenas/ep05_n3.js:113 · el insulto: pagás impuesto sobre la plata que ya es del banco. p.v: 'mira' (TÚ mira la deuda, que se achica poquito) | 'manda' (fajos que viajan de TÚ · p: ev, v · usada en ep05
+- `e5c_anio` · escenas/ep05_n3.js:123 · 8 · YEAR ONE ===== un año. p.v: 'tazas' (una montaña de vasos: 29,430) | 'barra' (TÚ y JUNE no paran de servir) | 'ventas' (la torre de ventas: $206,0 · p: ev, v · usada en ep05
+- `e5c_gasto` · escenas/ep05_n3.js:131 · en qué se va. p.v: 'granos' (bolsas de café y leche: −$61,803) | 'tarjeta' (el lector se come billetes: −$8,256) | 'equipo' (JUNE y ayudante: −$48,048 · p: ev, v · usada en ep05
+- `e5c_horas` · escenas/ep05_n3.js:144 · las horas. p.v: 'reloj' (68 h por semana: el reloj gira y TÚ se duerme) | 'tu' ($8.44 en el podio más bajo) | 'june' ($14) | 'russ' ($17) | 'podio' (l · p: ev, v · usada en ep05
+- `e5c_recibo_june` · escenas/ep05_n3.js:153 · JUNE levanta la ceja y muestra su recibo de sueldo. p.v: 'muestra' | 'tu' (TÚ lo lee con cara de nada) · p: v · usada en ep05
+- `e5c_comparar` · escenas/ep05_n3.js:160 · lo que te queda después de impuestos. p.v: 'viejo' (TÚ atrás del mostrador de Russ) | 'pilavieja' ($34,322) | 'nuevo' (TÚ en tu local) | 'pilas' (las  · p: ev, v · usada en ep05
+- `e5c_puerta` · escenas/ep05_n3.js:169 · 6:00, y todavía te gusta abrir. p.v: 'puerta' (amanecer: TÚ llega a la puerta y la persiana sube) | 'maquina' (enciende la máquina y sonríe) · p: v · usada en ep05
+- `e5c_lunes` · escenas/ep05_n3.js:175 · 9 · LEVEL 7 · THE OFFER ===== lunes de mayo. p.v: 'calle' (RUSS cruza hacia tu puerta) | 'reloj' (las 6:02 y la campanita) | 'entra' (RUSS, más flaco, · p: ev, v · usada en ep05
+- `e5c_russ` · escenas/ep05_n3.js:185 · RUSS habla. p.v: 'habla' (primer plano) | 'corey' (COREY, desbordado en el mostrador de enfrente, se le caen los vasos) | 'medico' (RUSS se toca el pe · p: ev, v · usada en ep05
+- `e5c_uno` · escenas/ep05_n3.js:198 · opción uno: tomás las llaves. p.v: 'llaves' (TÚ agarra el llavero) | 'cobra' (RUSS te paga $36,000) | 'cubre' (un refuerzo en tu local: −$28,028) | 'r · p: ev, v · usada en ep05
+- `e5c_dos` · escenas/ep05_n3.js:209 · opción dos: decís que no. p.v: 'no' (TÚ niega con la cabeza) | 'cierra' (baja la persiana de RUSS) | 'cruzan' (30 clientes de él cruzan la calle) | 'a · p: ev, v · usada en ep05
+- `e5c_dif` · escenas/ep05_n3.js:219 · la diferencia. p.v: 'mira' (RUSS mira la vereda de enfrente) | 'vidrio' (COREY con el bebé, detrás del vidrio de enfrente) | 'numero' ($21,899 entre l · p: ev, v · usada en ep05
+- `e5c_eleccion` · escenas/ep05_n3.js:226 · la pregunta. p.v: 'llaves' (las llaves entre tu mano y la de él) | 'uno' (TÚ toma las llaves) | 'dos' (la puerta de enfrente se cierra) · p: v · usada en ep05
+- `e5c_corey` · escenas/ep05_n3.js:236 · COREY asoma la cabeza. p.v: 'asoma' (se abre paso por la puerta, campanita) | 'habla' (primer plano) | 'bebe' (con el bebé a cuestas, esperanzado) · p: v · usada en ep05
+- `e5c_final` · escenas/ep05_n3.js:243 · el final. p.v: 'larga' (TÚ lo mira largo) | 'june' (JUNE cruza los brazos) | 'descuelga' (TÚ agarra el delantal del gancho) | 'vuela' (el delantal le  · p: ev, v · usada en ep05
+
+## Tomas ep06
+
+- `e6b_porche` · escenas/ep06_n2.js:51 · SECCIÓN 4 · LEVEL 3 · muy barata ======================= abril en el porche de LOIS, con la limonada. p.v: 'tarjeta' | 'sienta' (TÚ se sienta) | 'lois · p: ev, v · usada en ep06
+- `e6b_precio` · escenas/ep06_n2.js:65 · el precio en una tarjeta de porche: $120 tachado y $150 que salta en p.ev[0] · p: v · usada en ep06
+- `e6b_pines` · escenas/ep06_n2.js:71 · el mapa de Louisville: pines que brotan alrededor de LOIS. p.v: 'lois' (primeros cuatro) | 'calle' (brotan por la cuadra) | 'apagan' (julio: seis casa · p: v · usada en ep06
+- `e6b_casa` · escenas/ep06_n2.js:78 · una casa en cámara rápida. p.v: 'reloj' (3 h 30 giran) | 'horno' (del horno a la ducha) | 'cama' (tiende y pasa al piso) · p: v · usada en ep06
+- `e6b_carga` · escenas/ep06_n2.js:88 · carga y manejo. p.v: 'carga' (TÚ carga el auto) | 'maneja' (el auto anda por la cuadra al atardecer) · p: v · usada en ep06
+- `e6b_trapos` · escenas/ep06_n2.js:94 · medianoche: TÚ lava una bolsa de trapos sucios · p: v · usada en ep06
+- `e6b_entrena` · escenas/ep06_n2.js:101 · LOIS entrena desde una silla de cocina con la linterna de batuta. p.v: 'silla' (plano de las dos) | 'arriba' (TÚ limpia arriba) | 'polvo' (TÚ con el t · p: v · usada en ep06
+- `e6b_huele` · escenas/ep06_n2.js:109 · el sofá: TASHA huele a TÚ y corre un almohadón. p.v: 'huele' | 'corre' · p: cruz, mes, n, v · usada en ep06
+- `e6b_agenda` · escenas/ep06_n2.js:117 · la agenda que se llena de colores. p.mes, p.n: casas del mes; p.cruz: cuántas se tachan (julio 32 → 26) · p: cruz, mes, n, titulo, v · usada en ep06
+- `e6b_plata` · escenas/ep06_n2.js:122 · junio: la plata sobre la mesa. p.v: 'junio' (fajos y billetes que caen) | 'escritorio' (los fajos al lado de la hoja y media del calendario del viejo  · p: v · usada en ep06
+- `e6b_noche` · escenas/ep06_n2.js:128 · noche: TÚ en el sofá con el teléfono. p.v: 'sofa' | 'atiende' (hablando) | 'mira' (llamada cortada, mira el teléfono) · p: v · usada en ep06
+- `e6b_cel` · escenas/ep06_n2.js:135 · el teléfono en primer plano. p.v: 'escribe' (GAIL: $4,800. NOT BACK.) | 'borra' | 'vibra' (llama GAIL) | 'fin' (llamada terminada) | 'principio' (mens · p: v · usada en ep06
+- `e6b_gail` · escenas/ep06_n2.js:144 · GAIL en su agencia, al teléfono. p.v: 'habla' | 'cajon' (se inclina sobre EL cajón) | 'cara' · p: v · usada en ep06
+- `e6b_guantera` · escenas/ep06_n2.js:149 · la cena: galletitas en la guantera abierta · p: v · usada en ep06
+- `e6b_julio` · escenas/ep06_n2.js:157 · SECCIÓN 5 · COSTO OCULTO #2 · el baúl ======================= julio con calor. p.v: 'tarjeta' | 'lleno' (el auto lleno hasta el techo) | 'almuerzo' (T · p: ev, v · usada en ep06
+- `e6b_tablero` · escenas/ep06_n2.js:166 · el tablero: todas las luces juntas en p.ev[0] y la aguja cae · p: v · usada en ep06
+- `e6b_averia` · escenas/ep06_n2.js:171 · el motor muere: capó abierto y humo. p.v: 'muere' | 'mecanico' (saca la pieza) | 'pieza' (primer plano del alternador, CHARGES THE BATTERY) | 'cuenta' · p: v · usada en ep06
+- `e6b_grua` · escenas/ep06_n2.js:184 · la grúa se lleva el auto · usada en ep06
+- `e6b_febrero` · escenas/ep06_n2.js:188 · flashback de febrero: un frasco con menos plata que la cuenta del alternador · p: v · usada en ep06
+- `e6b_tasha` · escenas/ep06_n2.js:193 · TASHA llega en su auto diminuto. p.v: 'llega' (bocinazo) | 'habla' (desde la ventanilla) | 'techo' (la aspiradora sale por el techo corredizo) | 'palm · p: v · usada en ep06
+- `e6b_banquina` · escenas/ep06_n2.js:205 · TÚ en la banquina llamando clientas. p.v: 'llama' | 'tacha' (la agenda de nombres, se tachan con marcador) | 'otra' (una puerta que se cierra: consigu · p: v · usada en ep06
+- `e6b_millas` · escenas/ep06_n2.js:217 · la libretita grasosa de millas. p.v: 'escribe' (total chico, arranca) | 'auto' (TÚ anota en el auto) | 'calendario' (reconstruye las viejas desde el c · p: v · usada en ep06
+- `e6b_lista` · escenas/ep06_n2.js:225 · la lista de precios: casa $150, millas sin precio · p: v · usada en ep06
+- `e6b_agosto` · escenas/ep06_n2.js:230 · agosto: el auto arreglado. p.v: 'beso' (TÚ besa el volante) | 'arranca' (el auto sale andando) · p: v · usada en ep06
+- `e6b_sobre` · escenas/ep06_n2.js:236 · el sobre CAR. p.v: 'guarda' (billetes que entran) | 'marca' (primer plano del rótulo) · p: v · usada en ep06
+- `e6b_priya` · escenas/ep06_n2.js:243 · SECCIÓN 6 · COSTO OCULTO #3 · el seis por ciento ======================= la oficinita de PRIYA. p.v: 'tarjeta' | 'entra' (TÚ con la caja de zapatos) | · p: ev, v · usada en ep06
+- `e6b_ley` · escenas/ep06_n2.js:259 · Kentucky: el sello del 6% sobre el servicio. p.v: 'sello' (cae en p.ev[0]) | 'casas' (también las casas) · p: a, campana, de, v · usada en ep06
+- `e6b_calendario` · escenas/ep06_n2.js:266 · el pretzel avanza por el calendario hasta la línea de $12,000. p.de, p.a: meses (0 = enero) | p.campana: aparece la campana callada · p: a, campana, de · usada en ep06
+- `e6b_resumen` · escenas/ep06_n2.js:271 · fondo tranquilo para las barras: la caja de zapatos y las pilas de recibos a la izquierda, el resto libre · p: cifra, v · usada en ep06
+- `e6b_vendedor` · escenas/ep06_n2.js:274 · el impuesto es del vendedor. p.v: 'seis' (la factura sin impuesto y la pila que sale) | 'nunca' (TÚ) | 'vendedor' (cartel THE SELLER PAYS) · p: ev, v · usada en ep06
+- `e6b_factura` · escenas/ep06_n2.js:282 · la factura nueva: el renglón de impuesto se escribe en p.ev[0] · p: v · usada en ep06
+- `e6b_puertas` · escenas/ep06_n2.js:285 · dos puertas que no se abren. p.v: 'una' | 'otra' · p: v · usada en ep06
+- `e6b_dolaruno` · escenas/ep06_n2.js:290 · el año que viene: cada billete paga desde el primero. p.v: 'exento' (NEXT YEAR, se tacha FREE $12,000) | 'uno' (JAN 1, DOLLAR #1) · p: v · usada en ep06
+- `e6c_diciembre` · escenas/ep06_n3.js:82 · noviembre y diciembre: vereda en invierno, guirnaldas, agenda llena y la muñequera. p.v: 'nov' | 'dic' | 'agenda' | 'muneca' · p: ev, v · usada en ep06
+- `e6c_agencia` · escenas/ep06_n3.js:95 · la agencia de Gail, viernes 4:55. p.v: puerta|reloj|camina|golpe|hoja|orgullo|lee|dosveces|seria|cajon|saca|imancu|habla|libreta|hombro|invierno|igual · p: v · usada en ep06
+- `e6c_ducha` · escenas/ep06_n3.js:98 · ensayando en la ducha. p.v: 'propia' (TÚ con el cepillo de micrófono) | 'ajena' (la ducha de otra persona: SENATOR mirando) · p: v · usada en ep06
+- `e6c_recuerdo` · escenas/ep06_n3.js:110 · los recuerdos de Gail. p.v: 'dolares' ($400 en la mesa) | 'espejo' (el espejo roto) | 'impuesto' (el sobre que no sabía) · p: ev, v · usada en ep06
+- `e6c_pyl` · escenas/ep06_n3.js:117 · el P&L del año (sujeto a la izquierda: el recibo va arriba a la derecha). p.v: mapa|ventas|insumos|tarjeta|auto|kit|seguro|kentucky|marmol|alternador| · p: ev, ev2, ev3, v · usada en ep06
+- `e6c_contra` · escenas/ep06_n3.js:142 · tu año contra el escritorio. p.v: 'pilas' (dos pilas y sus cifras) | 'diferencia' (+$709) | 'salud' | 'vacaciones' · p: ev, ev2, v · usada en ep06
+- `e6c_horas` · escenas/ep06_n3.js:152 · las horas. p.v: 'reloj' (~1,800 h contra una pila de trapos) | 'completo' (2,080 tachado) | 'tuya' ($20.08/h) | 'suya' ($16/h) | 'puertas' (tocar timb · p: ev, v · usada en ep06
+- `e6c_tasha` · escenas/ep06_n3.js:164 · LEVEL 7: el sofá de Tasha. p.v: 'entra' (trapeador de micrófono) | 'unas' | 'habla' | 'horas' | 'ruego' | 'ley' | 'casco' | 'cuenta' (los dos) | 'pien · p: ev, ev2, v · usada en ep06
+- `e6c_cuentas` · escenas/ep06_n3.js:182 · las 18 casas extra en el mapa (p.v: 'pines') y las dos barras de Tasha: +$9,410 con 24 casas, −$8,849 con 12 (p.v: 'barras') · p: ev, ev2, v · usada en ep06
+- `e6c_solo` · escenas/ep06_n3.js:189 · solo en diciembre: los brazos no dan más. p.v: 'carga' (baldes encima) | 'semana' (45 h) · p: ev, v · usada en ep06
+- `e6c_eleccion` · escenas/ep06_n3.js:197 · la elección: TÚ entre el imán de Gail (1) y el trapeador de Tasha (2). p.v: 'ancho' | 'uno' | 'dos' | 'numero' · p: v · usada en ep06
+- `e6c_final` · escenas/ep06_n3.js:207 · el final, de noche junto al auto. p.v: 'sale' | 'pega' | 'familia' | 'iman' | 'resbala' (cae el imán) | 'miran' · p: ev, v · usada en ep06
 
 ## Sonido
 

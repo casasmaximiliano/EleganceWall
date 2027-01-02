@@ -1,0 +1,993 @@
+[
+ {
+  "sec": 0,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "At eight fifteen, over your sister's birthday cake, her husband calls you broke.",
+  "wav": "lineas/s00_l00.wav",
+  "dur": 4.022,
+  "oido": "At eight fifteen over your sister's birthday cake. her husband calls you broke",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Then he asks for eight thousand dollars.",
+  "wav": "lineas/s00_l01.wav",
+  "dur": 1.933,
+  "oido": "Then he asks for eight thousand dollars.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 2,
+  "quien": "BROCK",
+  "texto": "Ten grand asleep in a savings account? That's not careful. That's broke with manners.",
+  "wav": "lineas/s00_l02.wav",
+  "dur": 5.263,
+  "oido": "ten grand asleep in a savings account? That's not careful. That's broke with manners.",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "He says his five vending machines make two thousand a month while he naps.",
+  "wav": "lineas/s00_l03.wav",
+  "dur": 3.343,
+  "oido": "he says his five vending machines make two thousand a month while he naps",
+  "sim": 1.0
+ },
+ {
+  "sec": 0,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Three hidden costs are inside them: a sticker, a thermometer and a padlock.",
+  "wav": "lineas/s00_l04.wav",
+  "dur": 4.219,
+  "oido": "three hidden costs are inside them. A sticker barometer and a padlocked",
+  "sim": 0.94
+ },
+ {
+  "sec": 0,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "And the strange part? The two thousand is real.",
+  "wav": "lineas/s00_l05.wav",
+  "dur": 2.627,
+  "oido": "And the strange part The two thousand is real.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "You live in Tulsa. You work days at a furniture store. Your savings took you six years and a lot of sandwiches from home.",
+  "wav": "lineas/s01_l00.wav",
+  "dur": 6.035,
+  "oido": "You live in Tulsa. you worked days at a furniture store Your savings took you six years and a lot of sandwiches from home.",
+  "sim": 0.99
+ },
+ {
+  "sec": 1,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Brock is your sister's husband. He owns a vest with eleven pockets, and he has said the word passive four times since the candles.",
+  "wav": "lineas/s01_l01.wav",
+  "dur": 7.173,
+  "oido": "Brock is your sister's husband. He owns a vest with eleven pockets. and he has said the word passive four times since the candles.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 2,
+  "quien": "BROCK",
+  "texto": "Passive income. You don't go to the money. The money waits for you in a box.",
+  "wav": "lineas/s01_l02.wav",
+  "dur": 5.185,
+  "oido": "passive income. You don't go to the money. The money waits for you in a box.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Five used machines. Two in a call center break room, one at a tire shop, one in a laundromat and one at a motel on Route Sixty-Six.",
+  "wav": "lineas/s01_l03.wav",
+  "dur": 7.463,
+  "oido": "five used machines to a call center break room one at a tire shop one in a laundromat and one at a motel on Route sixty six",
+  "sim": 0.98
+ },
+ {
+  "sec": 1,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "That's sixteen hundred a machine. Used ones are listed for about that, so the price isn't crazy.",
+  "wav": "lineas/s01_l04.wav",
+  "dur": 4.604,
+  "oido": "That's sixteen hundred a machine. Used ones are listed for about that, so the price isn't crazy.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "The notebook is the crazy part. Two thousand a month is four hundred a machine.",
+  "wav": "lineas/s01_l05.wav",
+  "dur": 3.89,
+  "oido": "The notebook is the crazy part. two thousand a month is four hundred a machine",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "And it sounds possible. The industry's own census puts the average machine around five hundred twenty-four a month.",
+  "wav": "lineas/s01_l06.wav",
+  "dur": 6.104,
+  "oido": "And it sounds possible. the industry's own census puts the average machine around five hundred twenty four dollars a month",
+  "sim": 0.97
+ },
+ {
+  "sec": 1,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "You look at Jen. Is it good, you ask.",
+  "wav": "lineas/s01_l07.wav",
+  "dur": 2.271,
+  "oido": "You look a gentleman. Is it good? You ask",
+  "sim": 0.88
+ },
+ {
+  "sec": 1,
+  "n": 8,
+  "quien": "JEN",
+  "texto": "The machines are fine.",
+  "wav": "lineas/s01_l08.wav",
+  "dur": 1.634,
+  "oido": "The machines are fine.",
+  "sim": 1.0
+ },
+ {
+  "sec": 1,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "She said machines. You heard business. You say yes, mostly so he'll stop smiling.",
+  "wav": "lineas/s01_l09.wav",
+  "dur": 5.214,
+  "oido": "She said machines. you heard business. You say yes. mostly so he'll stop smiling.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 0,
+  "quien": "BROCK",
+  "texto": "Stickers are good, coins are in there, everybody loves me. Welcome to our route.",
+  "wav": "lineas/s02_l00.wav",
+  "dur": 5.701,
+  "oido": "stickers are good coins are in there everybody loves me welcome to our route",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Our, you say.",
+  "wav": "lineas/s02_l01.wav",
+  "dur": 0.974,
+  "oido": "hour, you say.",
+  "sim": 0.96
+ },
+ {
+  "sec": 2,
+  "n": 2,
+  "quien": "BROCK",
+  "texto": "I'm here for moral support. From the chair.",
+  "wav": "lineas/s02_l02.wav",
+  "dur": 2.696,
+  "oido": "I'm here for moral support. From the chair.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "Eight thousand leaves your account. Two thousand stays.",
+  "wav": "lineas/s02_l03.wav",
+  "dur": 2.505,
+  "oido": "eight thousand leaves your account two thousand stays",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 4,
+  "quien": "BROCK",
+  "texto": "Rule one. Never touch the machine more than you have to. Rule two. Bring me a Snickers.",
+  "wav": "lineas/s02_l04.wav",
+  "dur": 6.527,
+  "oido": "Rule one. Never touch the machine more than you have to. Rule two. Bring me a Snickers.",
+  "sim": 1.0
+ },
+ {
+  "sec": 2,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "An Oklahoma company costs a hundred dollars. The sales tax permit, twenty. Your first load of stock, six hundred twenty. A dolly and new locks, ninety. You have eleven hundred seventy left.",
+  "wav": "lineas/s02_l05.wav",
+  "dur": 10.568,
+  "oido": "an Oklahoma company costs one hundred dollars the sales tax per twenty your first load of stock six hundred twenty adolly and newlox ninety You have one thousand one hundred seventy left.",
+  "sim": 0.91
+ },
+ {
+  "sec": 2,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "At the warehouse club, a can of Coke costs you about fifty-three cents. In your machine it sells for a dollar fifty. You do that math twice in the parking lot and feel like a genius.",
+  "wav": "lineas/s02_l06.wav",
+  "dur": 9.691,
+  "oido": "at the warehouse club a can of coke costs you about fifty three cents in your machine, it sells for one dollar fifty. You do that math twice in the parking lot and feel like a genius.",
+  "sim": 0.99
+ },
+ {
+  "sec": 2,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Every Saturday you drive the route. Open, count, fill, wipe, lock. Then the next one.",
+  "wav": "lineas/s02_l07.wav",
+  "dur": 5.729,
+  "oido": "every Saturday you drive the route open one Phil white clock Then the next one.",
+  "sim": 0.92
+ },
+ {
+  "sec": 2,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "January: twelve hundred fifty dollars. That's two hundred fifty a machine.",
+  "wav": "lineas/s02_l08.wav",
+  "dur": 4.166,
+  "oido": "January twelve hundred fifty dollars That's two hundred fifty machines.",
+  "sim": 0.98
+ },
+ {
+  "sec": 2,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "You call Brock about the other seven hundred fifty. He doesn't answer on Saturdays. He naps on Saturdays.",
+  "wav": "lineas/s02_l09.wav",
+  "dur": 5.209,
+  "oido": "You called Brock about the other seven hundred fifty. He doesn't answer on Saturday. In absentia Saturday.",
+  "sim": 0.91
+ },
+ {
+  "sec": 3,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "February. At the laundromat, a man with a clipboard is on one knee in front of your machine.",
+  "wav": "lineas/s03_l00.wav",
+  "dur": 4.836,
+  "oido": "February zero zero at the laundromat A man with a clipboard is on one knee in front of your machine.",
+  "sim": 0.95
+ },
+ {
+  "sec": 3,
+  "n": 1,
+  "quien": "PRUITT",
+  "texto": "This decal expired in June. Are you the owner?",
+  "wav": "lineas/s03_l01.wav",
+  "dur": 3.36,
+  "oido": "This decal expired in June. Are you the owner?",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "You would love not to be.",
+  "wav": "lineas/s03_l02.wav",
+  "dur": 1.467,
+  "oido": "You would love not to be",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "He stretches a red seal across the coin slot.",
+  "wav": "lineas/s03_l03.wav",
+  "dur": 2.301,
+  "oido": "He stretches a red seal across the coin slot.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "In Oklahoma, a coin vending machine needs a state decal. Seventy-five dollars a year, July to June. You pay it instead of sales tax on what the machine sells.",
+  "wav": "lineas/s03_l04.wav",
+  "dur": 9.56,
+  "oido": "in Oklahoma, a coin vending machine needs a state decal, seventy-five dollars a year, July to June. You pay it instead of sales tax on what the machine sells.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "So one sticker is the state's whole cut. And if you're caught without it, you owe the fee plus a hundred dollar penalty. Per machine.",
+  "wav": "lineas/s03_l05.wav",
+  "dur": 7.67,
+  "oido": "So one sticker is the state's whole cut. And if you're caught without it, you owe the fee plus one hundred dollar penalty per machine.",
+  "sim": 0.98
+ },
+ {
+  "sec": 3,
+  "n": 6,
+  "quien": "PRUITT",
+  "texto": "Let's see your list. I've got all afternoon, and a full roll of tape.",
+  "wav": "lineas/s03_l06.wav",
+  "dur": 4.565,
+  "oido": "Let's see your list. I've got all afternoon and a full roll of tape.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "He checks your list. All five. Eight hundred seventy-five dollars.",
+  "wav": "lineas/s03_l07.wav",
+  "dur": 4.221,
+  "oido": "He checks your list. All five. eight hundred seventy-five dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 8,
+  "quien": "BROCK",
+  "texto": "I said the stickers were good. They're good stickers. They never fell off.",
+  "wav": "lineas/s03_l08.wav",
+  "dur": 4.14,
+  "oido": "I said the stickers were good. They're good stickers. They never fell off.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 9,
+  "quien": "PRUITT",
+  "texto": "Nobody reads the sticker. That's why they hired me.",
+  "wav": "lineas/s03_l09.wav",
+  "dur": 2.652,
+  "oido": "Nobody reads the sticker. That's why they hired me.",
+  "sim": 1.0
+ },
+ {
+  "sec": 3,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "You pay it that week. The laundromat machine sits sealed until you do. That night you read every sticker you own, including the one on your toaster.",
+  "wav": "lineas/s03_l10.wav",
+  "dur": 7.953,
+  "oido": "You pay it that week. the laundromat machine sits sealed until you do. nine You read every sticker you own. including the one on your toaster.",
+  "sim": 0.96
+ },
+ {
+  "sec": 4,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Dale runs the tire shop. He takes no commission. He has a dog named Lugnut who can hear quarters through a wall.",
+  "wav": "lineas/s04_l00.wav",
+  "dur": 5.978,
+  "oido": "Dale runs the tire shop. He takes no commission. He has a dog named Lugnut who can hear quarters through a wall.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 1,
+  "quien": "DALE",
+  "texto": "You're late. The other one never ran out of orange. The other one brought Lugnut a cracker.",
+  "wav": "lineas/s04_l01.wav",
+  "dur": 5.866,
+  "oido": "You're late. The other one never ran out of orange. The other one brought lug nut a cracker.",
+  "sim": 0.99
+ },
+ {
+  "sec": 4,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "What other one, you'd ask, but Lugnut is eating your receipt.",
+  "wav": "lineas/s04_l02.wav",
+  "dur": 3.826,
+  "oido": "What other one? you'd ask What Lignite is eating your receipt?",
+  "sim": 0.91
+ },
+ {
+  "sec": 4,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The notebook is full of purple notes. Dale likes orange. Motel wants water. If it eats a dollar, kick low left. You had no idea Brock could be this thoughtful.",
+  "wav": "lineas/s04_l03.wav",
+  "dur": 9.415,
+  "oido": "the notebook is full of purple notes Bill likes orange Motel wants water. If it is a dollar kick low left. you had no idea Brock could be this thoughtful",
+  "sim": 0.97
+ },
+ {
+  "sec": 4,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "It works.",
+  "wav": "lineas/s04_l04.wav",
+  "dur": 0.595,
+  "oido": "It works.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "At the call center, people walk up, pat their pockets and walk away. Nobody carries coins.",
+  "wav": "lineas/s04_l05.wav",
+  "dur": 5.607,
+  "oido": "At the call center, people walk up, pat their pockets, and walk away. Nobody carries coins.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "So in April you put card readers on three machines. Nine hundred eighty-seven dollars. Each one also takes nine ninety-five a month and almost six cents of every card dollar.",
+  "wav": "lineas/s04_l06.wav",
+  "dur": 10.077,
+  "oido": "So in April, you put card readers on three machines. nine hundred eighty-seven dollars Each one also takes nine ninety five a month and almost six cents of every card dollar.",
+  "sim": 1.0
+ },
+ {
+  "sec": 4,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Beep. Clunk. Sales go from thirteen hundred fifty in March to seventeen hundred in April. In June you reach nineteen hundred seventy, and you can almost taste Brock's number.",
+  "wav": "lineas/s04_l07.wav",
+  "dur": 10.857,
+  "oido": "zero zero 00:00 sales go from thirteen hundred fifty in March to seventeen hundred in April In June you reached 1970. and you can almost taste Brox's number.",
+  "sim": 0.85
+ },
+ {
+  "sec": 4,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "Back in May, the bill reader at the motel died eating a five. A used one cost a hundred forty-nine dollars. The five was never recovered.",
+  "wav": "lineas/s04_l08.wav",
+  "dur": 7.63,
+  "oido": "Back in May, the bill reader at the motel died. eating a five I used one cost $149. The five was never recovered.",
+  "sim": 0.86
+ },
+ {
+  "sec": 4,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "The call center takes fifteen cents of every dollar. The motel and the laundromat, ten.",
+  "wav": "lineas/s04_l09.wav",
+  "dur": 4.246,
+  "oido": "The call center takes fifteen cents of every dollar. the motel and the laundromat zero zero ten",
+  "sim": 0.94
+ },
+ {
+  "sec": 4,
+  "n": 10,
+  "quien": "BROCK",
+  "texto": "How's my passive income? Asking as family.",
+  "wav": "lineas/s04_l10.wav",
+  "dur": 2.75,
+  "oido": "How's my passive income? Asking his family.",
+  "sim": 0.96
+ },
+ {
+  "sec": 4,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "It's fine, you type, with a quarter stuck to your elbow. Between driving, shopping and counting, it's eight hours a week.",
+  "wav": "lineas/s04_l11.wav",
+  "dur": 6.781,
+  "oido": "It's fine. you type with a quarter stuck to your album Between driving, shopping and counting, it's eight hours a week.",
+  "sim": 0.97
+ },
+ {
+  "sec": 5,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "July in Tulsa. The normal high is about ninety-four, and your best machine picks a hot one.",
+  "wav": "lineas/s05_l00.wav",
+  "dur": 5.717,
+  "oido": "July in Tulsa The normal high is about ninety-four. and your best machine picks a hot one",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "You open the door and the sodas are warm enough to shave with.",
+  "wav": "lineas/s05_l01.wav",
+  "dur": 2.679,
+  "oido": "You open the door and the soda's are warm enough to shave with.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "It's the compressor, the thing that makes cold. In this story, seven hundred eighty dollars, and twelve days before he can fit you in.",
+  "wav": "lineas/s05_l02.wav",
+  "dur": 7.545,
+  "oido": "It's the compressor. the thing that makes cold and this story seven hundred eighty dollars and twelve days before he can fit you in.",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The same month, your new stickers expire, because July. Three hundred seventy-five more. This time you're early.",
+  "wav": "lineas/s05_l03.wav",
+  "dur": 7.086,
+  "oido": "the same month Your new stickers expire because July three hundred seventy-five more This time you're early.",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "That machine drops from five hundred eighty dollars to three hundred eighty. Office workers do not forgive a warm soda.",
+  "wav": "lineas/s05_l04.wav",
+  "dur": 6.009,
+  "oido": "the machine drops from five hundred eighty dollars to three hundred eighty office workers do not forgive a warm soda",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Someone tapes a note to the front. It just says why. By Friday there are four notes, and one is a drawing of you.",
+  "wav": "lineas/s05_l05.wav",
+  "dur": 5.77,
+  "oido": "Someone takes a note to the front. It just says why. by Friday there are four notes and one is a drawing of you",
+  "sim": 0.99
+ },
+ {
+  "sec": 5,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "The technician asks when you last cleaned the coils. You say what coils.",
+  "wav": "lineas/s05_l06.wav",
+  "dur": 3.639,
+  "oido": "The technician asks when you last cleaned the coils. You say, what coils?",
+  "sim": 1.0
+ },
+ {
+  "sec": 5,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "It's in the notebook, page nine, in purple. You skipped it.",
+  "wav": "lineas/s05_l07.wav",
+  "dur": 2.89,
+  "oido": "It's in the notebook, page nine, in purple. You skipped it.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "September. You pull up with forty cans and find a chain on the door.",
+  "wav": "lineas/s06_l00.wav",
+  "dur": 3.854,
+  "oido": "September you pull up with forty cans and find a chain on the door",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "The call center sent everybody home to work. Your two best machines are inside, glowing at nobody.",
+  "wav": "lineas/s06_l01.wav",
+  "dur": 5.381,
+  "oido": "The call center sent everybody home to work. Your two best machines are inside. glowing at nobody",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 2,
+  "quien": "BROCK",
+  "texto": "I heard they might do that. Somebody said. In December. Maybe.",
+  "wav": "lineas/s06_l02.wav",
+  "dur": 5.47,
+  "oido": "I heard they might do that. Somebody said, in December, maybe.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "December. He sold you the route in January.",
+  "wav": "lineas/s06_l03.wav",
+  "dur": 3.043,
+  "oido": "December He sold you the route in January.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "A machine can weigh over five hundred pounds, and yours has never once helped. Movers, six hundred. A month of storage, ninety. Six hundred ninety dollars to move two boxes that used to pay you.",
+  "wav": "lineas/s06_l04.wav",
+  "dur": 10.733,
+  "oido": "machine can weigh over five hundred pounds And yours has never once helped. Mover six hundred a month of storage ninety six hundred ninety dollars to move two boxes that used to pay you",
+  "sim": 0.99
+ },
+ {
+  "sec": 6,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Then you go find them a home. You offer to pay ten percent. You bring free samples. You say foot traffic like you've always said it.",
+  "wav": "lineas/s06_l05.wav",
+  "dur": 6.234,
+  "oido": "Then you go find them at home. You offer to pay ten percent. You bring free samples. You say foot traffic, like you've always said it.",
+  "sim": 1.0
+ },
+ {
+  "sec": 6,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "A body shop takes one. A dance studio takes the other, as long as there's nothing orange near the tutus.",
+  "wav": "lineas/s06_l06.wav",
+  "dur": 5.095,
+  "oido": "Body Shop takes one. A dance studio takes the other. As long as there is nothing orange near the toos.",
+  "sim": 0.95
+ },
+ {
+  "sec": 6,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "Your Saturday route now crosses town twice. Nobody mentions that part on the videos with the money fan.",
+  "wav": "lineas/s06_l07.wav",
+  "dur": 5.593,
+  "oido": "Your Saturday route now crosses town twice. one of his mentions that part on the videos with the money fan.",
+  "sim": 0.94
+ },
+ {
+  "sec": 6,
+  "n": 8,
+  "quien": "NARRADOR",
+  "texto": "The motel keeps paying. Whatever else happens, people want water at one in the morning.",
+  "wav": "lineas/s06_l08.wav",
+  "dur": 3.997,
+  "oido": "The Moto keeps paying. whatever else happens, people want water at one in the morning",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "December: two thousand and forty dollars. You hit his number. Once.",
+  "wav": "lineas/s07_l00.wav",
+  "dur": 6.038,
+  "oido": "December two thousand and forty dollars You hit his number. once",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "At Christmas, Brock stands up. That's how you know he wants something.",
+  "wav": "lineas/s07_l01.wav",
+  "dur": 3.626,
+  "oido": "at Christmas Rock stanza. That's how you know he wants something.",
+  "sim": 0.94
+ },
+ {
+  "sec": 7,
+  "n": 2,
+  "quien": "BROCK",
+  "texto": "I've been thinking. You look tired. I'll take it off your hands. Six thousand. Family price.",
+  "wav": "lineas/s07_l02.wav",
+  "dur": 7.07,
+  "oido": "I've been thinking. You look tired. Why don't you take it off your hands? Six thousand family price.",
+  "sim": 0.92
+ },
+ {
+  "sec": 7,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "You paid eight. Now that it works, he'd like it back for six.",
+  "wav": "lineas/s07_l03.wav",
+  "dur": 4.073,
+  "oido": "you paid zero Now that he works He'd like a back for six.",
+  "sim": 0.88
+ },
+ {
+  "sec": 7,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "Your sister puts her pen on the check.",
+  "wav": "lineas/s07_l04.wav",
+  "dur": 1.369,
+  "oido": "Just assist her to put her pin on the check.",
+  "sim": 0.8
+ },
+ {
+  "sec": 7,
+  "n": 5,
+  "quien": "JEN",
+  "texto": "Tell them whose handwriting that is, Brock.",
+  "wav": "lineas/s07_l05.wav",
+  "dur": 2.272,
+  "oido": "Tell him whose handwriting that is, Brock.",
+  "sim": 0.96
+ },
+ {
+  "sec": 7,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You open the notebook next to her grocery list. Same loops. Same purple.",
+  "wav": "lineas/s07_l06.wav",
+  "dur": 4.078,
+  "oido": "You open a notebook next to her grocery list. sine loops Same purple.",
+  "sim": 0.94
+ },
+ {
+  "sec": 7,
+  "n": 7,
+  "quien": "JEN",
+  "texto": "I ran that route for three years. Saturdays, and two nights. He counted the money.",
+  "wav": "lineas/s07_l07.wav",
+  "dur": 6.084,
+  "oido": "I ran that route for three years, Saturdays and two nights. He counted the money.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 8,
+  "quien": "JEN",
+  "texto": "Two thousand a month was true. The call center had three shifts, and I had a back.",
+  "wav": "lineas/s07_l08.wav",
+  "dur": 5.357,
+  "oido": "two thousand a month was true. The call center had three shifts and I had a back",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 9,
+  "quien": "NARRADOR",
+  "texto": "Then her back went. He'd have had to lift something himself. So he put the route up for sale, to the closest person with savings.",
+  "wav": "lineas/s07_l09.wav",
+  "dur": 7.77,
+  "oido": "then her back went He would have had to lift something himself. So, he put the router up for sale. to the closest person with savings.",
+  "sim": 0.98
+ },
+ {
+  "sec": 7,
+  "n": 10,
+  "quien": "NARRADOR",
+  "texto": "And bought a boat.",
+  "wav": "lineas/s07_l10.wav",
+  "dur": 0.581,
+  "oido": "and bought a boat.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 11,
+  "quien": "NARRADOR",
+  "texto": "Why didn't you say anything, you ask.",
+  "wav": "lineas/s07_l11.wav",
+  "dur": 2.063,
+  "oido": "Why didn't you say anything? US",
+  "sim": 0.92
+ },
+ {
+  "sec": 7,
+  "n": 12,
+  "quien": "JEN",
+  "texto": "At my own birthday? I said the machines are fine.",
+  "wav": "lineas/s07_l12.wav",
+  "dur": 4.201,
+  "oido": "at my own birthday? I said the machines are fine.",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 13,
+  "quien": "JEN",
+  "texto": "I didn't say the word passive. Did you hear me say passive?",
+  "wav": "lineas/s07_l13.wav",
+  "dur": 3.676,
+  "oido": "I didn't say the word passive. Did you hear me say passive?",
+  "sim": 1.0
+ },
+ {
+  "sec": 7,
+  "n": 14,
+  "quien": "NARRADOR",
+  "texto": "The money was real. It was just her Saturdays.",
+  "wav": "lineas/s07_l14.wav",
+  "dur": 2.761,
+  "oido": "The money was real It was just her Saturdays.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Here's your year. Sales, twenty thousand two hundred ten dollars.",
+  "wav": "lineas/s08_l00.wav",
+  "dur": 3.456,
+  "oido": "Here's your year. sales twenty thousand two hundred ten dollars",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Product takes nine thousand seven hundred two. Commissions, card fees, gas and insurance, three thousand five hundred forty-four.",
+  "wav": "lineas/s08_l01.wav",
+  "dur": 6.306,
+  "oido": "product takes nine thousand seven hundred two commissions card fees gas and insurance three thousand five hundred forty-four",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Your setup, card readers, a bill reader and July's decals take two thousand three hundred forty-one.",
+  "wav": "lineas/s08_l02.wav",
+  "dur": 5.488,
+  "oido": "Your set up. card readers, a bill reader and July's die cast. one two thousand three hundred forty-one",
+  "sim": 0.95
+ },
+ {
+  "sec": 8,
+  "n": 3,
+  "quien": "NARRADOR",
+  "texto": "The sticker, the thermometer and the padlock: two thousand three hundred forty-five.",
+  "wav": "lineas/s08_l03.wav",
+  "dur": 4.435,
+  "oido": "the sticker thermometer and the padlock two thousand three hundred forty-five",
+  "sim": 0.97
+ },
+ {
+  "sec": 8,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "You keep two thousand two hundred seventy-eight, before income taxes. The three hidden costs got paid better than you did.",
+  "wav": "lineas/s08_l04.wav",
+  "dur": 6.663,
+  "oido": "Yuki two thousand two hundred seventy eight before income taxes The three hidden costs got paid better than you did.",
+  "sim": 0.97
+ },
+ {
+  "sec": 8,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "You started with ten thousand. You have four thousand two hundred seventy-eight in the bank. The rest is standing around Tulsa in five metal boxes.",
+  "wav": "lineas/s08_l05.wav",
+  "dur": 7.53,
+  "oido": "You started with ten thousand, You have four thousand two hundred seventy eight in the bank. The rest is standing around Tulsa in five metal boxes.",
+  "sim": 1.0
+ },
+ {
+  "sec": 8,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "You put in about four hundred thirty-six hours. That's five dollars and twenty-two cents an hour. Oklahoma's minimum wage is seven twenty-five. The average job in Tulsa pays twenty-eight forty.",
+  "wav": "lineas/s08_l06.wav",
+  "dur": 11.109,
+  "oido": "You put in about four hundred thirty-six hours. that five dollars and twenty two cents an hour Oklahoma's minimum wage is seven twenty-five. the average job in Tulsa twenty-eight forty",
+  "sim": 0.98
+ },
+ {
+  "sec": 8,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "So much for passive.",
+  "wav": "lineas/s08_l07.wav",
+  "dur": 1.105,
+  "oido": "so much for passive",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 0,
+  "quien": "NARRADOR",
+  "texto": "Now there are two things on the table.",
+  "wav": "lineas/s09_l00.wav",
+  "dur": 1.71,
+  "oido": "Now, there are two things on the table.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 1,
+  "quien": "NARRADOR",
+  "texto": "Take the check, and you walk away with ten thousand two hundred seventy-eight. That's two hundred seventy-eight dollars ahead, for a year of Saturdays. About sixty-four cents an hour. But no more warm sodas.",
+  "wav": "lineas/s09_l01.wav",
+  "dur": 12.268,
+  "oido": "Take the check And you walk away with ten thousand two hundred seventy-eight. two two hundred seventy eight dollars ahead for a year of Saturdays. about sixty-four cents an hour. two no more warm sodas",
+  "sim": 0.97
+ },
+ {
+  "sec": 9,
+  "n": 2,
+  "quien": "NARRADOR",
+  "texto": "Or keep it. Jen wants half.",
+  "wav": "lineas/s09_l02.wav",
+  "dur": 2.732,
+  "oido": "Four keep Jen wants half.",
+  "sim": 0.9
+ },
+ {
+  "sec": 9,
+  "n": 3,
+  "quien": "JEN",
+  "texto": "I can't lift. I can count, shop, and remember who likes orange. You lift.",
+  "wav": "lineas/s09_l03.wav",
+  "dur": 5.97,
+  "oido": "I can't lift. I can count, shop, and remember who likes orange. You lift.",
+  "sim": 1.0
+ },
+ {
+  "sec": 9,
+  "n": 4,
+  "quien": "NARRADOR",
+  "texto": "In this story, a normal second year sells twenty-two thousand eight hundred, and leaves six thousand six hundred ninety-three before taxes. That's three thousand three hundred forty-six each.",
+  "wav": "lineas/s09_l04.wav",
+  "dur": 10.294,
+  "oido": "In this story a normal second year sales twenty two thousand eight hundred and leaves six thousand six hundred ninety-three before taxes. three thousand three hundred forty-six each",
+  "sim": 0.97
+ },
+ {
+  "sec": 9,
+  "n": 5,
+  "quien": "NARRADOR",
+  "texto": "Split the work, and your hour goes to about sixteen dollars. If nothing else gets padlocked.",
+  "wav": "lineas/s09_l05.wav",
+  "dur": 5.207,
+  "oido": "twelve and your hour goes to about sixteen dollars four Nothing else gets fat locked.",
+  "sim": 0.86
+ },
+ {
+  "sec": 9,
+  "n": 6,
+  "quien": "NARRADOR",
+  "texto": "So what do you do? One, you take Brock's six thousand and get your savings back. Two, you keep the route and split it with your sister. Put your number in the comments.",
+  "wav": "lineas/s09_l06.wav",
+  "dur": 8.901,
+  "oido": "So what do you do? one You take Brock six thousand and get your savings back? zero zero you keep them out and split it with your sister. Put your number in the comments.",
+  "sim": 0.96
+ },
+ {
+  "sec": 9,
+  "n": 7,
+  "quien": "NARRADOR",
+  "texto": "On your way out, Brock stops in front of the machine in the hallway.",
+  "wav": "lineas/s09_l07.wav",
+  "dur": 2.378,
+  "oido": "Only way out, Brock stops in front of the machine in the hallway.",
+  "sim": 0.96
+ },
+ {
+  "sec": 9,
+  "n": 8,
+  "quien": "BROCK",
+  "texto": "Can I get a Snickers? Family price.",
+  "wav": "lineas/s09_l08.wav",
+  "dur": 2.611,
+  "oido": "Can I get a Snickers? Family size.",
+  "sim": 0.92
+ },
+ {
+  "sec": 9,
+  "n": 9,
+  "quien": "JEN",
+  "texto": "Card or coins, Brock.",
+  "wav": "lineas/s09_l09.wav",
+  "dur": 1.568,
+  "oido": "quarter coins, Brock",
+  "sim": 0.79,
+  "revisada": true
+ }
+]

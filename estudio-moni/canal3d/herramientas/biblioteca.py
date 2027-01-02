@@ -15,7 +15,7 @@ usos = {}
 for f in glob.glob('out/ep*/edl.json') + glob.glob('guiones/*_plan_*.json'):
     ep = re.search(r'ep\d\d', f)[0]
     for k in re.findall(r'"(?:k|toma)": "(\w+)"', open(f).read()): usos.setdefault(k, set()).add(ep)
-GR = {'props': 'Utilería', 'sets_comida': 'Sets y equipos: comida', 'sets_lavanderia': 'Sets y equipos: lavandería', 'sets_servicios': 'Sets y equipos: servicios', 'luces': 'Luces', 'particulas': 'Clima y partículas',
+GR = {'props': 'Utilería', 'sets_comida': 'Sets y equipos: comida', 'sets_lavanderia': 'Sets y equipos: lavandería', 'sets_servicios': 'Sets y equipos: servicios', 'sets_ep07': 'Sets y equipos: expendedoras (EP07)', 'luces': 'Luces', 'particulas': 'Clima y partículas',
       'tu': 'Personajes', 'calle': 'Calle y locales', 'locales': 'Calle y locales', 'sala': 'Calle y locales', 'kit': 'Primitivas', 'iconos': 'Primitivas', 'hud': 'HUD', 'mini_comun': 'Personajes'}
 for f in sorted(glob.glob('lib/*.js')) + ['escenas/mini_comun.js']:
     b = os.path.basename(f)[:-3]

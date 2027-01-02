@@ -1,0 +1,117 @@
+{
+ "tipo": "personajes",
+ "par": [
+  "BROCK",
+  "JEN"
+ ],
+ "lineas": [
+  {
+   "sec": 0,
+   "n": 2,
+   "quien": "BROCK",
+   "texto": "Ten grand asleep in a savings account? That's not careful. That's broke with manners."
+  },
+  {
+   "sec": 1,
+   "n": 2,
+   "quien": "BROCK",
+   "texto": "Passive income. You don't go to the money. The money waits for you in a box."
+  },
+  {
+   "sec": 1,
+   "n": 8,
+   "quien": "JEN",
+   "texto": "The machines are fine."
+  },
+  {
+   "sec": 2,
+   "n": 0,
+   "quien": "BROCK",
+   "texto": "Stickers are good, coins are in there, everybody loves me. Welcome to our route."
+  },
+  {
+   "sec": 2,
+   "n": 2,
+   "quien": "BROCK",
+   "texto": "I'm here for moral support. From the chair."
+  },
+  {
+   "sec": 2,
+   "n": 4,
+   "quien": "BROCK",
+   "texto": "Rule one. Never touch the machine more than you have to. Rule two. Bring me a Snickers."
+  },
+  {
+   "sec": 3,
+   "n": 8,
+   "quien": "BROCK",
+   "texto": "I said the stickers were good. They're good stickers. They never fell off."
+  },
+  {
+   "sec": 4,
+   "n": 10,
+   "quien": "BROCK",
+   "texto": "How's my passive income? Asking as family."
+  },
+  {
+   "sec": 6,
+   "n": 2,
+   "quien": "BROCK",
+   "texto": "I heard they might do that. Somebody said. In December. Maybe."
+  },
+  {
+   "sec": 7,
+   "n": 2,
+   "quien": "BROCK",
+   "texto": "I've been thinking. You look tired. I'll take it off your hands. Six thousand. Family price."
+  },
+  {
+   "sec": 7,
+   "n": 5,
+   "quien": "JEN",
+   "texto": "Tell them whose handwriting that is, Brock."
+  },
+  {
+   "sec": 7,
+   "n": 7,
+   "quien": "JEN",
+   "texto": "I ran that route for three years. Saturdays, and two nights. He counted the money."
+  },
+  {
+   "sec": 7,
+   "n": 8,
+   "quien": "JEN",
+   "texto": "Two thousand a month was true. The call center had three shifts, and I had a back."
+  },
+  {
+   "sec": 7,
+   "n": 12,
+   "quien": "JEN",
+   "texto": "At my own birthday? I said the machines are fine."
+  },
+  {
+   "sec": 7,
+   "n": 13,
+   "quien": "JEN",
+   "texto": "I didn't say the word passive. Did you hear me say passive?"
+  },
+  {
+   "sec": 9,
+   "n": 3,
+   "quien": "JEN",
+   "texto": "I can't lift. I can count, shop, and remember who likes orange. You lift."
+  },
+  {
+   "sec": 9,
+   "n": 8,
+   "quien": "BROCK",
+   "texto": "Can I get a Snickers? Family price."
+  },
+  {
+   "sec": 9,
+   "n": 9,
+   "quien": "JEN",
+   "texto": "Card or coins, Brock."
+  }
+ ]
+}

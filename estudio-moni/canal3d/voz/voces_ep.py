@@ -15,13 +15,15 @@ VOCES = {'RUTH': 'Gacrux', 'DANI': 'Leda', 'LA INSPECTORA': 'Kore', 'WALT': 'Alg
          'FRANK': 'Algenib', 'DENISE': 'Aoede', 'LA OFICIAL DEL BANCO': 'Kore', 'MARCUS': 'Sadaltager',
          'HAL': 'Umbriel', 'TESS': 'Zephyr', 'DR. BRANDT': 'Erinome', 'KYLE': 'Puck', 'DIANE': 'Vindemiatrix',
          'RUSS': 'Orus', 'COREY': 'Fenrir', 'DOT': 'Sulafat', 'JUNE': 'Laomedeia', 'RAY': 'Iapetus',
-         'GAIL': 'Gacrux', 'LOIS': 'Achernar', 'TASHA': 'Callirrhoe', 'PRIYA': 'Despina'}
+         'GAIL': 'Gacrux', 'LOIS': 'Achernar', 'TASHA': 'Callirrhoe', 'PRIYA': 'Despina',
+         'BROCK': 'Zubenelgenubi', 'JEN': 'Autonoe', 'PRUITT': 'Schedar', 'DALE': 'Algenib'}
 NOMBRE = {'RUTH': 'Ruth', 'DANI': 'Dani', 'LA INSPECTORA': 'Inspector', 'WALT': 'Walt', 'EL HOMBRE DE LA OFERTA': 'Buyer',
           'ROSA': 'Rosa', 'LA INSPECTORA DE BOMBEROS': 'Inspector', 'GRANT': 'Grant',
           'FRANK': 'Frank', 'DENISE': 'Denise', 'LA OFICIAL DEL BANCO': 'Officer', 'MARCUS': 'Marcus',
           'HAL': 'Hal', 'TESS': 'Tess', 'DR. BRANDT': 'Brandt', 'KYLE': 'Kyle', 'DIANE': 'Diane',
           'RUSS': 'Russ', 'COREY': 'Corey', 'DOT': 'Dot', 'JUNE': 'June', 'RAY': 'Ray',
-          'GAIL': 'Gail', 'LOIS': 'Lois', 'TASHA': 'Tasha', 'PRIYA': 'Priya'}
+          'GAIL': 'Gail', 'LOIS': 'Lois', 'TASHA': 'Tasha', 'PRIYA': 'Priya',
+          'BROCK': 'Brock', 'JEN': 'Jen', 'PRUITT': 'Inspector', 'DALE': 'Dale'}
 # tandas del narrador: índices de secciones
 TANDAS_NARR = [[0, 1, 2], [3, 4], [5, 6], [7], [8, 9, 10]]
 PARES = {'ep01': [['RUTH', 'DANI'], ['LA INSPECTORA', 'WALT'], ['EL HOMBRE DE LA OFERTA']],
@@ -29,7 +31,8 @@ PARES = {'ep01': [['RUTH', 'DANI'], ['LA INSPECTORA', 'WALT'], ['EL HOMBRE DE LA
          'ep03': [['FRANK', 'DENISE'], ['LA OFICIAL DEL BANCO', 'MARCUS']],
          'ep04': [['HAL', 'TESS'], ['DR. BRANDT', 'KYLE'], ['DIANE']],
          'ep05': [['RUSS', 'RAY'], ['DOT', 'JUNE'], ['COREY']],
-         'ep06': [['GAIL', 'PRIYA'], ['LOIS', 'TASHA']]}[EP]
+         'ep06': [['GAIL', 'PRIYA'], ['LOIS', 'TASHA']],
+         'ep07': [['BROCK', 'JEN'], ['PRUITT', 'DALE']]}[EP]
 MODELOS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts']
 
 secs = json.load(open(f'{D}/bloques.json'))
