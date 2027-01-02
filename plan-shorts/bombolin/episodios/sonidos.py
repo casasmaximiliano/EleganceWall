@@ -16,7 +16,7 @@ import numpy as np
 
 DESDE = 33
 VARIANTES = {"boing": ("boing", "boing2", "boing3", "boing4"), "whoosh": ("whoosh", "whoosh2", "whoosh3"),
-             "plop": ("plop", "plop2", "plop3"), "nam": ("nam", "nam2", "nam3"),
+             "plop": ("plop", "plop2", "plop3"), "nam": ("nam", "nam2", "nam3"), "duda": ("duda", "duda2", "duda3"), "tada": ("tada", "tada2", "tada3"),
              "deslizar": ("deslizar", "deslizar2", "deslizar3"), "trepar": ("trepar", "trepar2"), "saltito": ("saltito", "saltito2", "saltito3")}
 ACCION = {"aplaudir": ("aplauso", 0.8), "palmas": ("aplauso", 0.6), "abrazar": ("abrazo", 0.7), "temblar": ("temblor", 0.6),
           "rodar": ("rodar", 0.7), "saltitos": ("saltito", 0.6), "agacharse": ("agacharse", 0.4), "trepar": ("trepar", 0.7),
@@ -163,6 +163,11 @@ def plan(segs, events, manual):
     import acciones as AC
     out = []
     for si, sg in enumerate(segs):
+        if sg.get("kind") == "album":  # el Libro de Descubrimientos: se da vuelta la hoja, se pega la figurita y brilla (2/1: antes, 25 s sin un solo sonido)
+            ts = [e["t"] for e in events if e["seg"] == si] or [sg["t0"]]
+            out += [(sg["t0"] + 0.15, "papel", 0.8), (ts[0] + 0.9, "plop", 0.8), (ts[0] + 1.3, "ding", 0.7)]
+            out += [(t + 0.1, "brillito", 0.5) for t in ts[1:]]
+            continue
         esc = _escena(sg, si, events)
         if esc is not None and ajuste(sg, "pasos", True):
             out += _pasos(sg, esc)

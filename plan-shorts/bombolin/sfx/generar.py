@@ -14,6 +14,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SR = 44100
 
 EFECTOS = {
+    "duda2": ("Cute cartoon curious hmm sound made by a soft marimba, three quick playful notes, clean, no voice", 0.9),
+    "duda3": ("Cute cartoon puzzled sound, soft pizzicato strings two notes up, kids show, clean, no voice", 0.9),
+    "tada2": ("Cheerful short success jingle, glockenspiel and ukulele, kids show reveal, happy, no voice", 1.4),
+    "tada3": ("Happy tiny trumpet and bells flourish, kids cartoon celebration, short, no voice", 1.3),
+    # adivinanzas (tanda 4, enero)
+    "estornudo": ("Huge funny cartoon sneeze of a big friendly dinosaur, achoo with a whoosh of wind after, comic, kids cartoon, clean, no music", 1.4),
+    "gallina": ("Cute funny cartoon hen clucking, bawk bawk, short and comic, kids cartoon, clean, no music", 1.2),
     # shorts planificados (tanda 3)
     "burbujas": ("Funny cartoon gargling water bubbles, glug glug glug, cute small character rinsing mouth, clean, no music", 1.6),
     "splash": ("Cartoon splash, round character plopping into a small stream, funny big water splash with droplets falling after, clean, no music", 1.6),

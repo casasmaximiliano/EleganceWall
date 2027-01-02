@@ -107,7 +107,15 @@ def _nombre(o):
 
 
 def _color(m):
-    return np.array(m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value[:3], np.float32)
+    """Color base. Las plantas de la casa de Abu usan otro nodo (con su color en «Color») o lo tienen dibujado: ahí, el color del visor."""
+    nodos = list(m.node_tree.nodes) if m.node_tree else []
+    for clave in ("Base Color", "Color"):
+        for n in nodos:
+            if clave in n.inputs and not n.inputs[clave].is_linked:
+                c = np.array(n.inputs[clave].default_value[:3], np.float32)
+                if c.max() > 0.02:
+                    return c
+    return np.array(m.diffuse_color[:3], np.float32)
 
 
 def triangulos(o, dg):
@@ -585,7 +593,9 @@ def follaje(cfg, rng):
         dirn = N * np.array([1, 1, 0], np.float32) * 0.75 + np.array([0, 0, -0.62], np.float32) + az
         partes.append(_hojas(Q, N, L0 * rng.uniform(0.8, 1.2, n).astype(np.float32), dirn, col, rng, ancho=0.26, normal=N + np.array([0, 0, 0.35], np.float32)))
     for nm, c in usados.items():                  # lo de adentro, oscuro
-        b = bpy.data.materials[nm].node_tree.nodes["Principled BSDF"]
+        b = bpy.data.materials[nm].node_tree.nodes.get("Principled BSDF")
+        if b is None:
+            continue
         b.inputs["Base Color"].default_value = [*(c * 0.52), 1]
         b.inputs["Specular IOR Level"].default_value = 0.0
     if partes:

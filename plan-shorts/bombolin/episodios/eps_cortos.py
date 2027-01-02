@@ -280,3 +280,6 @@ CORTOS = {
             2: [PC("PIPO", 0, 0.45), PC("TOTO", 1, 0.0, 0.6), PC("PIPO", 2, 0.4), *CA, *F("general", 0, 1, 2, todo=True), *_cast(("TOTO", (-0.3, -0.7)), ("PIPO", (1.7, -0.5))), G("letter20", (0.75, -1.9), 0.55, 0, hasta=0), G("letter20_long", (0.75, 0.9), 2.6, 1), SFX("plop", 1), CARA("TOTO", "risa", 1), A("TOTO", "saltar_alto", 1), CARA("PIPO", "sorpresa", 1, 1), CARA("PIPO", "risa", 2), A("PIPO", "carcajada", 2)]},
         texto=[(0, "¡UNA PELOTA!", "oro"), (1, "¡Y OTRA Y OTRA!", "rojo"), (3, "¿Y TUS AMIGOS?", "celeste"), (4, "¡UN ABRAZO!", "rosa"), (6, "¡CORTITA!", "verde"), (7, "¡MIL PIZZAS!", "rojo")]),
 }
+
+from eps_cortos4 import CORTOS4  # noqa: E402  tanda 4 (4 al 10/1)
+CORTOS.update(CORTOS4)

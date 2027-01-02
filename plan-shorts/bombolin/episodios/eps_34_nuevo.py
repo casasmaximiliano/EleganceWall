@@ -368,7 +368,7 @@ STAGE34 = {
         *[ON(g, CA, 4, 5, at=(0.0, y), w=0.26, mano=False, detras=False, fijo=True, tambalea=3.0) for g, y in (("gift_blue", 0.08), ("gift_green", -0.10), ("gift_yellow", -0.28), ("gift", -0.46))],
         SFX("camello", 4), A(CA, "saltar_alto", 4), A(GA, "carcajada", 5), CARA(GA, "risa", 5), A(ME, "pensar", 6), CARA(ME, "miedo", 6), SFX("suspenso", 6)],
     # ¿dónde? ¿dónde?
-    2: [*_P, *GR(0, 1.25, 0), *CER("TOTO", 1, 2, 3, z=1.5), *GR(0.6, 1.4, 4), *CER("TOTO", 5, z=1.7), *_cast(("TOTO", (-0.2, -0.3)), ("PIPO", (-2.6, 0.0)), ("ZUMBI", (2.2, 0.2))),
+    2: [*_P, *GR(0, 1.25, 0), *CER("TOTO", 1, 3, z=1.5), *GR(-1.0, 1.25, 2), *GR(0.6, 1.4, 4), *CER("TOTO", 5, z=1.7), *_cast(("TOTO", (-0.2, -0.3)), ("PIPO", (-2.6, 0.0)), ("ZUMBI", (2.2, 0.2))),
         A("TOTO", "saltitos", 0), LLEVA("TOTO", 0, 5), SFX("pum", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "senalar", 1, hacia="TOTO"), CARA("PIPO", "sorpresa", 1),
         A("TOTO", "girar", 2), SFX("duda", 2), A("TOTO", "mirar_abajo", 3), A("TOTO", "girar", 3, delay=0.7), SFX("whoosh", 3), A("ZUMBI", "girar", 4), A("TOTO", "mirar_arriba", 4), VUELA("ZUMBI", (1.5, 0.0), 4, 1.2),
         A("TOTO", "saltar_alto", 5), CARA("TOTO", "risa", 5), SFX("tada", 5)],
