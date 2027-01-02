@@ -128,7 +128,8 @@ def scene_seg(sc, key=None):
                     seg["theme"] = "track"
         seg["guests"] = guests + [it["name"] for it in STAGE[key] if it["mode"] == "guest" and it["name"] not in guests]
         for it in STAGE[key]:
-            if it["mode"] == "theme" and os.path.exists(os.path.join(E.BG3D_DIR or "", it["name"] + "_h.png")):
+            if it["mode"] == "theme" and (os.path.exists(os.path.join(E.BG3D_DIR or "", it["name"] + "_h.png"))
+                                          or os.path.exists(os.path.join(os.environ.get("BOMBOLIN_VISTAS") or "", it["name"] + "_general.json"))):  # las variantes (casaabu_luna) solo tienen vistas
                 seg["theme"] = it["name"]  # escenario más adecuado (p. ej. el baño) si ya está renderizado
     return seg
 

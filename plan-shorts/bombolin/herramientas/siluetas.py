@@ -8,6 +8,14 @@ from PIL import Image, ImageFilter
 def silueta(g, o, n):
     im = Image.open(os.path.join(g, n + "_0.png")).convert("RGBA")
     a = im.getchannel("A")
+    import cv2
+    hueco = (np.asarray(a) < 128).astype("uint8")                 # agujeritos sueltos (entre la oreja y el cuello): se rellenan
+    nh, lab, st, _ = cv2.connectedComponentsWithStats(hueco, connectivity=8)
+    aa = np.array(a)
+    for i in range(1, nh):
+        if st[i, 4] < 0.004 * hueco.size and st[i, 0] > 0 and st[i, 1] > 0:
+            aa[cv2.dilate((lab == i).astype("uint8"), np.ones((5, 5))) > 0] = 255
+    a = Image.fromarray(aa)
     w, h = im.size
     alto = np.linspace(0, 1, h)[:, None]
     base = np.stack([np.repeat(c0 + (c1 - c0) * alto, w, 1) for c0, c1 in ((74, 40), (52, 28), (128, 78))], -1)

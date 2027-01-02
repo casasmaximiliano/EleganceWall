@@ -41,6 +41,7 @@ CASAS = {
     "cocina": dict(_COCINA, cielo="dia", reloj=_PARED, hora=4.1, vapor=(6.95, 7.95, 1.85)),
     "cocina_navidad": dict(_COCINA, cielo="nieve"),
 }
+CASAS["casaabu_luna"] = dict(CASAS["casaabu"], cielo="noche", hora=19.6)  # la misma casa con la ventana de noche (2/1: le faltaban las agujas, el péndulo y el fuego vivo)
 _ESTRELLAS = [(1.75, 5.35), (2.25, 5.05), (2.8, 5.45), (2.0, 4.6), (2.65, 4.75), (3.45, 5.5), (3.55, 4.55), (4.75, 4.45),
               (1.85, 3.85), (2.45, 3.4), (2.95, 3.95), (3.6, 3.75), (4.2, 3.35), (4.65, 3.9), (1.7, 3.2), (3.95, 4.05)]
 _AZAR = np.random.default_rng(12).random((40, 4)).tolist()
@@ -425,7 +426,7 @@ class Hogar:
             if zz > 0.4 and a > 2 and self._ve(px, py, zz, tol):
                 X, Y, e = k(px, py)
                 bola(X, Y, r * self.V.fv * self.s / zz * e, col, a)
-        if c["cielo"] == "noche":
+        if c["cielo"] == "noche" and c.get("luna"):
             x, y, z = c["luna"]
             for r, a in ((1.25, 70), (0.75, 95)):  # resplandor de la luna
                 en(x, y, z, r, (170, 192, 255), a * (0.92 + 0.08 * math.sin(tt * 0.7)), tol=0.3)
