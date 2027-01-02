@@ -12,8 +12,8 @@ VIDA = {
     "noche_playa": dict(brillos=(-26, 26, 12, 46), luces=[(x, y, 1.08, 1.1) for x, y in [(-6.2, 3.4), (-10.4, 0.4), (9.6, 0.6), (10.6, 5.4), (-2.2, 9.0), (3.8, 9.2)]]),
     "noche_nieve": dict(luces=[(-2.7, 4.6, 2.05, 1.3), (3.4, 6.2, 2.05, 1.3), (-1.9, 14.5, 2.05, 1.1), (2.5, 14.0, 2.05, 1.1)]),
     "noche_plaza": dict(luciernagas=(-10, 10, 3, 12), luces=[(3.6, 9.4, 2.7, 1.5), (-9.8, -2.8, 2.7, 1.5), (10.4, -1.6, 2.7, 1.5)]),
-    "desierto": dict(brillos=(7.4, 10.6, 7.0, 9.2)),
-    "noche_desierto": dict(luces=[(-3.6, 12.2, 1.08, 1.2), (1.0, 13.6, 1.08, 1.2), (5.6, 13.9, 1.08, 1.2), (6.0, 9.6, 1.08, 1.2)], brillos=(7.4, 10.6, 7.0, 9.2)),
+    "desierto": dict(laguna=(9.0, 8.0, 1.75)),
+    "noche_desierto": dict(luces=[(-3.6, 12.2, 1.08, 1.2), (1.0, 13.6, 1.08, 1.2), (5.6, 13.9, 1.08, 1.2), (6.0, 9.6, 1.08, 1.2)], laguna=(9.0, 8.0, 1.75)),
     "noche_desierto_seco": dict(luces=[(-3.6, 12.2, 1.08, 1.2), (1.0, 13.6, 1.08, 1.2), (5.6, 13.9, 1.08, 1.2), (6.0, 9.6, 1.08, 1.2)]),
 }
 
@@ -83,6 +83,36 @@ def vida(P, fr, theme, win, tt, emoji):
                 a, L = math.sin(math.pi * q) ** 2, max(3.0, 0.30 * u)
                 h = max(1.0, 0.13 * L)
                 d.polygon([(px - L, py), (px, py - h), (px + L, py), (px, py + h)], fill=(255, 255, 255, int(215 * a)))
+    if "laguna" in c:  # agua chica y redonda: pocos destellos finitos y ondas que se abren, siempre adentro del agua (2/1/2027)
+        cx, cy, R = c["laguna"]
+        cap = Image.new("RGBA", (W * 2, H * 2), (255, 255, 255, 0))
+        dc, hay = ImageDraw.Draw(cap), False
+        for k in range(3):  # ondas
+            f = tt * 0.22 + k / 3
+            n, q = int(f) * 31 + k, f % 1.0
+            ang, rr = _r(n, 2) * math.tau, R * 0.45 * _r(n, 3)
+            pts = []
+            for j in range(33):
+                t = j * math.tau / 32
+                px, py, u, ve = punto(cx + rr * math.cos(ang) + R * 0.5 * q * math.cos(t), cy + rr * math.sin(ang) + R * 0.5 * q * math.sin(t), 0.02, 1.5)
+                pts.append((px * 2, py * 2) if ve else None)
+            for p1, p2 in zip(pts, pts[1:]):
+                if p1 and p2:
+                    hay = True
+                    dc.line([p1, p2], fill=(225, 246, 255, int(120 * math.sin(math.pi * q))), width=max(2, int(0.016 * u * 2)))
+        for k in range(11):  # destellos
+            f = tt * 0.5 + _r(k, 1) * 9
+            n, q = int(f) * 71 + k, f % 1.0
+            ang, rr = _r(n, 2) * math.tau, R * 0.86 * math.sqrt(_r(n, 3))
+            px, py, u, ve = punto(cx + rr * math.cos(ang), cy + rr * math.sin(ang), 0.02, 1.5)
+            if ve:
+                hay = True
+                al, L = math.sin(math.pi * q) ** 2, (0.05 + 0.06 * _r(k, 5)) * u
+                h = max(0.8, 0.14 * L)
+                dc.ellipse([px * 2 - L * 2, py * 2 - h * 2, px * 2 + L * 2, py * 2 + h * 2], fill=(255, 255, 255, int(200 * al)))
+        if hay:
+            cap = cap.resize((W, H), Image.BOX)
+            fr.paste(cap, (0, 0), cap)
     for k, (mx, my) in enumerate(c.get("mariposas", [])):
         f = tt * 0.42 + k * 2.1
         px, py, u, ve = punto(mx + 1.4 * math.sin(f), my, 1.55 + 0.35 * math.sin(2 * f + k) + 0.05 * math.sin(tt * 9))

@@ -29,14 +29,14 @@ def toca(who):
     return [A(who, "aplaudir", 0), SFX("toctoc", 0)]
 
 
-_hue = [dict(sp="etiqueta39_pies", em="•", mode="sky", x=0.86, y=0.20, size=0.17)]
-_pes = [dict(sp="etiqueta39_pestanas", em="•", mode="sky", x=0.86, y=0.20, size=0.17)]
-_jor = [dict(sp="etiqueta39_jorobas", em="•", mode="sky", x=0.86, y=0.20, size=0.17)]
+_hue = [dict(sp="etiqueta39_pies", em="•", mode="ficha", x=0.87, y=0.20, size=0.26, frm=0, hasta=9)]
+_pes = [dict(sp="etiqueta39_pestanas", em="•", mode="ficha", x=0.87, y=0.20, size=0.26, frm=0, hasta=9)]
+_jor = [dict(sp="etiqueta39_jorobas", em="•", mode="ficha", x=0.87, y=0.20, size=0.26, frm=0, hasta=9)]
 
 ESCENAS_DEQUIENES = {
     "Chorus": [
-        P(PL, "general", {"PIPO": (-0.9, -0.4), "TOTO": (1.3, -0.3), "ZUMBI": (3.0, 0.2), CA: (-3.9, 1.0)}, REG((0.2, -1.5), 0.9), *baile("PIPO", "TOTO", "ZUMBI"), A(CA, "balancearse", 0)),
-        P(PL, "general", {"TOTO": (-0.9, -0.5), "PIPO": (1.0, -0.4), CA: (3.8, 0.9)}, REG((0.1, -1.5), 0.9), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "decir_si", 0)),
+        P(PL, "general", {"PIPO": (-1.7, -0.4), "TOTO": (1.9, -0.3), "ZUMBI": (3.7, 0.2), CA: (-4.4, 1.0)}, REG((0.2, -0.9), 0.7), *baile("PIPO", "TOTO", "ZUMBI"), A(CA, "balancearse", 0)),
+        P(PL, "general", {"TOTO": (-1.9, -0.4), "PIPO": (1.5, -0.4), CA: (4.2, 0.9)}, REG((0.1, -0.9), 0.7), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "decir_si", 0)),
         P(PL, "der", {"PIPO": (-2.0, 1.0), "TOTO": (-3.6, 1.2), "ZUMBI": (-5.0, 1.8)}, R("PIPO"), corre("PIPO", (3.0, 1.0)), corre("TOTO", (1.2, 1.2)), corre("ZUMBI", (-0.4, 1.8), alto=0.7, libre=True), SFX("whoosh", 0)),
         P(PL, "general", {"PIPO": (0.0, -0.5), "TOTO": (-2.0, -0.2), CA: (2.6, 0.9)}, R("PIPO"), A("PIPO", "pensar", 0), A("TOTO", "girar", 0), CARA("TOTO", "sorpresa", 0), A(CA, "saltitos", 0)),
     ],
@@ -49,7 +49,7 @@ ESCENAS_DEQUIENES = {
     ],
     "Chorus 2": [
         P(DE, "general", {"LULA": (-1.2, 0.6), "TOTO": (1.0, -0.4), "PIPO": (2.9, -0.2), CA: (-4.2, 1.0)}, R("TOTO"), *baile("TOTO", "PIPO"), A("LULA", "girar", 0), A(CA, "balancearse", 0)),
-        P(DE, "general", {"PIPO": (0.9, -0.5), "TOTO": (-1.0, -0.4), "ABU": (-3.0, 0.1), CA: (3.8, 0.9)}, REG((0.0, -1.5), 0.9), *toca("PIPO"), A("TOTO", "saltitos", 0), A("ABU", "balancearse", 0), A(CA, "decir_si", 0)),
+        P(DE, "general", {"PIPO": (1.4, -0.4), "TOTO": (-1.9, -0.4), "ABU": (-4.0, 0.1), CA: (4.2, 0.9)}, REG((0.0, -0.9), 0.7), *toca("PIPO"), A("TOTO", "saltitos", 0), A("ABU", "balancearse", 0), A(CA, "decir_si", 0)),
         P(DE, "general", {"TOTO": (-4.6, 0.0), "PIPO": (-3.0, -0.3), "ZUMBI": (-5.6, 0.8)}, R("PIPO"), corre("PIPO", (2.6, -0.3)), corre("TOTO", (0.8, 0.0)), corre("ZUMBI", (-0.8, 0.8), alto=0.7, libre=True), SFX("whoosh", 0)),
         P(DE, "general", {"PIPO": (-0.4, -0.5), "TOTO": (-2.2, -0.2), CA: (2.2, 0.8)}, R("PIPO"), A("PIPO", "pensar", 0), A("TOTO", "girar", 0), A(CA, "saltitos", 0)),
     ],
@@ -63,7 +63,7 @@ ESCENAS_DEQUIENES = {
     ],
     "Chorus 3": [
         P(DE, "general", {"ABU": (-1.4, 0.0), "ZUMBI": (0.4, 0.2), "TOTO": (2.0, -0.4), CA: (-4.4, 0.8)}, R("TOTO"), *baile("TOTO", "ZUMBI"), A("ABU", "balancearse", 0), A(CA, "balancearse", 0)),
-        P(DE, "general", {"PIPO": (-0.9, -0.5), "TOTO": (1.0, -0.4), CA: (3.9, 0.9)}, REG((0.0, -1.5), 0.9), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "decir_si", 0)),
+        P(DE, "general", {"PIPO": (-1.4, -0.4), "TOTO": (1.9, -0.4), CA: (4.4, 0.9)}, REG((0.0, -0.9), 0.7), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "decir_si", 0)),
         P(DE, "general", {"PIPO": (4.4, -0.3), "TOTO": (5.8, 0.0), "LULA": (6.4, 1.4)}, R("PIPO"), corre("PIPO", (-2.4, -0.3)), corre("TOTO", (-0.6, 0.0)), corre("LULA", (1.2, 1.4), alto=0.5, libre=True), SFX("whoosh", 0)),
         P(DE, "general", {"PIPO": (0.2, -0.5), "TOTO": (-1.8, -0.2), "ABU": (-3.6, 0.2), CA: (2.8, 0.8)}, R("PIPO"), A("PIPO", "pensar", 0), A("TOTO", "girar", 0), A("ABU", "mirar_camara", 0), A(CA, "saltitos", 0)),
     ],
@@ -84,8 +84,8 @@ ESCENAS_DEQUIENES = {
     ],
     "Final Chorus": [
         P(DN, "general", {CA: (0.0, 0.3), "PIPO": (-2.2, -0.4), "TOTO": (2.4, -0.4), "ZUMBI": (4.0, 0.3)}, *saltan("PIPO", "TOTO", "ZUMBI"), A(CA, "saltitos", 0), *caras("risa", "PIPO", "TOTO"), SFX("tada", 0)),
-        P(DN, "general", {"PIPO": (-1.0, -0.5), CA: (1.6, 0.3), "TOTO": (-3.0, -0.2)}, REG((0.1, -1.5), 0.9), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "balancearse", 0)),
-        P(DN, "general", {CA: (-3.4, 0.4), ME: (1.4, 0.2), GA: (3.0, 0.3)}, ON("bolsa39", CA, 0, at=(0.0, 0.25), w=0.55, mano=False, fijo=True), WALK(CA, (-0.8, 0.4), 0), A(ME, "aplaudir", 0), A(GA, "aplaudir", 0)),
+        P(DN, "general", {"PIPO": (-1.4, -0.4), CA: (1.8, 0.3), "TOTO": (-3.4, -0.2)}, REG((0.1, -0.9), 0.7), *toca("PIPO"), A("TOTO", "saltitos", 0), A(CA, "balancearse", 0)),
+        P(DN, "general", {CA: (-3.4, 0.4), ME: (1.4, 0.2), GA: (3.0, 0.3)}, ON("bolsa39", CA, 0, at=(0.17, 0.25), w=0.46, mano=False, fijo=True), WALK(CA, (-0.8, 0.4), 0), A(ME, "aplaudir", 0), A(GA, "aplaudir", 0)),
         P(DN, "general", {CA: (0.2, 0.3), "PIPO": (-1.9, -0.4), "TOTO": (2.4, -0.4), "LULA": (-3.8, 0.8), "ABU": (4.4, 0.1)}, R("PIPO"), *saltan("TOTO"), A("PIPO", "saltitos", 0), A(CA, "saltitos", 0), A("LULA", "girar", 0), dict(mode="heart", who=CA), SFX("tada", 0)),
     ],
 }

@@ -132,19 +132,25 @@ def tormenta(P, layer, tt):
             continue
         q *= it.get("fuerza", 1.0)
         W, H = layer.size
-        w, h = W // 3, H // 3
+        w, h = W // 2, H // 2
         rng = np.random.default_rng(7)
         o = np.zeros((h, w, 4), np.float32)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         nube = 0.5 + 0.25 * np.sin(xx / w * 9 + tt * 6 + np.sin(yy / h * 5) * 1.5) + 0.25 * np.sin(xx / w * 17 + tt * 11 - yy / h * 7)
         o[..., :3] = (236, 196, 128)
         o[..., 3] = (0.20 + 0.26 * nube * (0.55 + 0.45 * yy / h)) * q
+        # rayas de arena: máscaras de 8 bits con posición fina (16 avos de píxel) y bordes suaves; las cercanas, más largas y gruesas
+        capas = {(255, 236, 190): np.zeros((h, w), np.uint8), (206, 152, 84): np.zeros((h, w), np.uint8)}
         for _ in range(170):
             v, y0, x0, L = rng.uniform(0.9, 1.9), rng.uniform(0, 1), rng.uniform(0, 1), rng.uniform(0.03, 0.11)
             x = ((x0 - tt * v) % 1.25) * w
             y = (y0 + 0.025 * math.sin(tt * 3 + x0 * 20)) * h
-            c = (255, 232, 180, 0.75 * q) if rng.uniform() < 0.6 else (206, 152, 84, 0.65 * q)
-            cv2.line(o, (int(x), int(y)), (int(x + L * w), int(y - L * h * 0.25)), c, 1, cv2.LINE_AA)
+            col, al = ((255, 236, 190), 190) if rng.uniform() < 0.6 else ((206, 152, 84), 165)
+            cv2.line(capas[col], (int(x * 16), int(y * 16)), (int((x + L * w) * 16), int((y - L * h * 0.25) * 16)), int(al * min(1.0, 0.5 + 0.4 * v)), 2 if v > 1.5 else 1, cv2.LINE_AA, 4)
+        for col, m in capas.items():
+            a = (cv2.GaussianBlur(m, (0, 0), 0.8).astype(np.float32) / 255 * q)[..., None]
+            o[..., :3] = o[..., :3] * (1 - a) + np.array(col, np.float32) * a
+            o[..., 3:] = o[..., 3:] + (1 - o[..., 3:]) * a
         o[..., 3] *= 255
         im = Image.fromarray(o.clip(0, 255).astype(np.uint8), "RGBA").resize((W, H), Image.BILINEAR)
         layer.alpha_composite(im) if layer.mode == "RGBA" else layer.paste(im, (0, 0), im)

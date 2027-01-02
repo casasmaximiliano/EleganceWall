@@ -3109,6 +3109,62 @@ class Painter:
             self._pis[k] = (out, alto)
         return self._pis[k]
 
+    def _ficha(self, fr, it, si, tt):
+        """Una pista (dibujo) fija en la pantalla (2/1/2027): entra con un rebote, se balancea y no se va con la cámara.
+        dict(mode="ficha", sp=…, frm=, hasta=, x=, y=, size=)."""
+        W, H = self.W, self.H
+        ts = [e["t"] for e in self.events if e["seg"] == si]
+        f0 = it.get("frm", 0)
+        t0 = ts[f0] if 0 < f0 < len(ts) else self.segs[si]["t0"]
+        q = max(0.0, tt - t0)
+        k = 1.0 if it.get("sigue") else min(1.0, q / 0.18) * (1 + 0.22 * math.exp(-6 * q) * math.sin(14 * q))
+        im = prop_img(it["sp"], h=int(it.get("size", 0.25) * H))
+        im = im.resize((max(2, int(im.width * k)), max(2, int(im.height * k))), Image.LANCZOS).rotate(3.5 * math.sin(tt * 2.1), resample=Image.BICUBIC, expand=True)
+        x, y = int(it.get("x", 0.87) * W - im.width / 2), int(it.get("y", 0.20) * H - im.height / 2)
+        so = Image.new("RGBA", im.size, (20, 20, 60, 0))
+        so.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(5 * H / 1080)).point(lambda v: int(v * 0.32)))
+        for c, dx, dy in ((so, int(0.005 * H), int(0.010 * H)), (im, 0, 0)):
+            fr.paste(c, (x + dx, y + dy), c)
+
+    def _rastros(self, frame, sg, tt):
+        """Huellas de camello ya marcadas en la arena, a lo largo de un camino (2/1/2027):
+        dict(mode="rastro", pts=[(x, y), …], frm=, hasta=). Dos dedos, grandes y oscuras; van debajo de todos."""
+        rs = [it for it in sg.get("stage") or [] if it.get("mode") == "rastro"]
+        if not rs:
+            return
+        mc, W, H = self.mcur, self.W, self.H
+        V, ox = mc["V"], mc["ox"]
+        li = sum(1 for e in self.events if e["seg"] == self._si and e["t"] <= tt) - 1
+        noche = "noche" in (mc["esc"].theme or "")
+        osc, luz = ((66, 62, 104), (176, 172, 214)) if noche else ((150, 98, 48), (255, 242, 212))
+        for it in rs:
+            if not it.get("frm", 0) <= max(0, li) <= it.get("hasta", 99):
+                continue
+            g = it.get("alto", 1.0)
+            for (x1, y1), (x2, y2) in zip(it["pts"], it["pts"][1:]):
+                largo = math.hypot(x2 - x1, y2 - y1) or 1.0
+                dx, dy = (x2 - x1) / largo, (y2 - y1) / largo
+                for i in range(int(largo / (0.74 * g))):
+                    d_, l_ = i * 0.74 * g, 1 if i % 2 else -1
+                    x, y = x1 + dx * d_ - l_ * dy * 0.20 * g, y1 + dy * d_ + l_ * dx * 0.20 * g
+                    z0 = V.piso + mc["esc"].terreno(x, y)
+                    u, v, z = (float(n) for n in V.project((x, y, z0), W, H, ox))
+                    if z < 0.8 or not (-80 < u < W + 80 and 0 < v < H + 80):
+                        continue
+                    ua, va, _ = V.project((x + dx * 0.1, y + dy * 0.1, z0), W, H, ox)
+                    ub, vb, _ = V.project((x - dy * 0.1, y + dx * 0.1, z0), W, H, ox)
+                    ab = 1.9  # más abiertas que en la perspectiva real: de lejos se tienen que leer los dos dedos
+                    e1, e2 = ((float(ua) - u) * g, (float(va) - v) * g * ab), ((float(ub) - u) * g, (float(vb) - v) * g * ab)
+                    R_, E = int(3 * (abs(e1[0]) + abs(e2[0]) + abs(e1[1]) + abs(e2[1])) + 4), 3
+                    im = Image.new("RGBA", (2 * R_ * E, 2 * R_ * E), osc + (0,))
+                    d = ImageDraw.Draw(im)
+                    cs = [(math.cos(a * math.pi / 12), math.sin(a * math.pi / 12)) for a in range(24)]
+                    for oy, col, al in ((0.030 * V.ppu(z, W, H) * g, luz, 150), (0.0, osc, 190)):
+                        for dedo in (-1, 1):  # dos dedos en gota, apenas abiertos adelante
+                            pt = [(c * 2.0 * (1.0 if c > 0 else 0.85), s_ * 0.72 * (1.0 - 0.35 * c) + dedo * (0.82 + 0.16 * c)) for c, s_ in cs]
+                            d.polygon([((R_ + a * e1[0] + b_ * e2[0]) * E, (R_ + oy + a * e1[1] + b_ * e2[1]) * E) for a, b_ in pt], fill=col + (al,))
+                    self._put(frame, im.resize((2 * R_, 2 * R_), Image.LANCZOS), (int(u) - R_, int(v) - R_), z, eps=0.9)
+
     def _pisadas(self, frame, sg, tt, items):
         """Lo que deja cada paso (1/1/2027): huellas que se borran de a poco en la arena y la nieve, y una nubecita de polvo al pisar.
         Va en el piso, debajo de todos."""
@@ -3123,6 +3179,7 @@ class Painter:
         if noche:
             polvo = tuple(int(v * 0.72) for v in polvo)
         huella = (120, 150, 205) if nieve else (150, 108, 62)
+        self._rastros(frame, sg, tt)
         for who in items:
             if who in ("LULA", "ZUMBI") or (who[2:] if who.startswith("G:") else who) in V.vuelo:
                 continue
@@ -4415,6 +4472,8 @@ class Painter:
                 if it["mode"] == "apagon" and it is self._apagon_item(sg, si, tt):
                     fr = self._apagon(fr, it, tt)
                     d = ImageDraw.Draw(fr, "RGBA")
+                if it["mode"] == "ficha" and it.get("frm", 0) <= li <= it.get("hasta", it.get("frm", 0)):
+                    self._ficha(fr, it, si, tt)
                 if it["mode"] == "flash" and li in it.get("lines", [0]):
                     t0 = next((e["t"] for e in self.events if e["seg"] == si and
                                sum(1 for e2 in self.events if e2["seg"] == si and e2["t"] <= e["t"]) - 1 == li), None)
