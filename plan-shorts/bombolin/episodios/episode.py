@@ -424,7 +424,7 @@ def has_prop(it):
     return bool(it.get("sp") and OBJ3D_DIR and os.path.exists(os.path.join(OBJ3D_DIR, it["sp"] + ".png")))
 SKY = {"plaza_tarde": ((255, 204, 190), (255, 226, 170)), "meadow_tarde": ((255, 204, 190), (255, 226, 170)), "meadow": ((120, 195, 255), (215, 240, 255)), "night": ((25, 35, 95), (95, 80, 160)),
        "xmas": ((25, 35, 95), (95, 80, 160)), "pueblo_navidad": ((25, 35, 95), (95, 80, 160)), "pueblo_sinestrella": ((25, 35, 95), (95, 80, 160)), "snow": ((165, 205, 250), (235, 245, 255)), "valle_dinos": ((84, 178, 255), (206, 240, 255)),
-       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_nieve": ((18, 28, 88), (92, 96, 178)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
+       "plaza": ((96, 186, 255), (214, 243, 255)), "noche_bosque": ((25, 35, 95), (95, 80, 160)), "bosque": ((112, 196, 250), (226, 247, 240)), "playa": ((84, 184, 255), (222, 246, 255)), "desierto": ((70, 176, 255), (255, 236, 196)), "desierto_seco": ((70, 176, 255), (255, 236, 196)), "noche_desierto": ((16, 22, 82), (116, 84, 160)), "noche_desierto_seco": ((16, 22, 82), (116, 84, 160)), "noche_playa": ((14, 20, 72), (92, 74, 156)), "noche_nieve": ((18, 28, 88), (92, 96, 178)), "noche_plaza": ((22, 32, 92), (95, 80, 160)), "valle_tarde": ((120, 120, 215), (255, 196, 140)), "valle_noche": ((18, 28, 88), (88, 84, 170)),
        "cave": ((60, 40, 95), (30, 20, 50)), "sea": ((110, 200, 250), (25, 90, 175)),
        "show": ((110, 55, 190), (60, 20, 120)), "room": ((255, 230, 210), (255, 220, 190))}
 
@@ -1546,7 +1546,7 @@ class Painter:
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(cielo, SKY["meadow"])
             im = vgrad(W, H, c1, c2).convert("RGBA")
-            if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve"):
+            if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve", "noche_desierto", "noche_desierto_seco"):
                 im = cielo_noche(im)
             im.alpha_composite(V.color(W, H, ox))
             im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)

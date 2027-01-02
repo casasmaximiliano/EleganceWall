@@ -32,6 +32,11 @@ AGUA = {"playa": lambda x, y, z: (y > 9.4 + 0.7 * np.sin(x * 0.22 + 0.6) + 0.35 
 AGUA["night"] = AGUA["meadow"]
 AGUA["noche_playa"] = AGUA["playa"]
 PLANTAS = {"meadow": JARDIN, "night": JARDIN, "plaza": PLAZA, "bosque": BOSQUE, "noche_bosque": BOSQUE, "playa": PLAYA, "noche_playa": PLAYA, "noche_plaza": PLAZA, "valle_dinos": VALLE, "valle_tarde": VALLE, "valle_noche": VALLE}
+DESIERTO = [(x, y, 3.4 * s, 4.4 * s, 0.13 * s) for x, y, s in [(-6.5, 4.5, 1.28), (6.5, 11.7, 1.15), (9.5, 12.5, 1.45), (12.2, 11.0, 1.2), (13.5, 8.0, 0.95), (-15.5, 3.0, 1.35), (17.0, 2.0, 1.4)]]
+for _t in ("desierto", "desierto_seco", "noche_desierto", "noche_desierto_seco"):
+    PLANTAS[_t] = DESIERTO
+    if not _t.endswith("seco"):
+        AGUA[_t] = lambda x, y, z: ((x - 9.0) ** 2 + (y - 8.0) ** 2 < 2.0 ** 2) & (z < 0.15)
 NOMBRES = ("arbusto", "helecho", "planta", "flor", "palmera", "pino", "arbol", "árbol", "maceta", "junco")
 
 

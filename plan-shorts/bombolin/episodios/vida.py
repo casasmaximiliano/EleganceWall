@@ -12,6 +12,9 @@ VIDA = {
     "noche_playa": dict(brillos=(-26, 26, 12, 46), luces=[(x, y, 1.08, 1.1) for x, y in [(-6.2, 3.4), (-10.4, 0.4), (9.6, 0.6), (10.6, 5.4), (-2.2, 9.0), (3.8, 9.2)]]),
     "noche_nieve": dict(luces=[(-2.7, 4.6, 2.05, 1.3), (3.4, 6.2, 2.05, 1.3), (-1.9, 14.5, 2.05, 1.1), (2.5, 14.0, 2.05, 1.1)]),
     "noche_plaza": dict(luciernagas=(-10, 10, 3, 12), luces=[(3.6, 9.4, 2.7, 1.5), (-9.8, -2.8, 2.7, 1.5), (10.4, -1.6, 2.7, 1.5)]),
+    "desierto": dict(brillos=(7.4, 10.6, 7.0, 9.2)),
+    "noche_desierto": dict(luces=[(-3.6, 12.2, 1.08, 1.2), (1.0, 13.6, 1.08, 1.2), (5.6, 13.9, 1.08, 1.2), (6.0, 9.6, 1.08, 1.2)], brillos=(7.4, 10.6, 7.0, 9.2)),
+    "noche_desierto_seco": dict(luces=[(-3.6, 12.2, 1.08, 1.2), (1.0, 13.6, 1.08, 1.2), (5.6, 13.9, 1.08, 1.2), (6.0, 9.6, 1.08, 1.2)]),
 }
 
 
@@ -25,7 +28,7 @@ def vida(P, fr, theme, win, tt, emoji):
     W, H = P.W, P.H
     x0, y0, sx = win
     V, ox, D = P.mcur["V"], P.mcur["ox"], P.mcur["D"]
-    noche = theme in ("night", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve")
+    noche = theme in ("night", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve", "noche_desierto", "noche_desierto_seco")
 
     def punto(x, y, h, tol=0.4):
         u, v, z = V.project((x, y, h), W, H, ox)
