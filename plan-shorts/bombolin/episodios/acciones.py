@@ -62,6 +62,9 @@ Gestos del 1/1/2027:
 - "mirar_arriba" / "mirar_abajo": cabeza y ojos para allá (con hacia= mira justo ese punto).
 - "beso":         se inclina hacia «hacia», da un beso y salen corazones.
 - "escuchar":     se inclina hacia «hacia» con la mano en la oreja, quieto. "oler": se acerca y olfatea en tres tiempos.
+- "respingo":     susto cortito: se encoge, salta con los brazos abiertos y cae aplastándose (0,95 s). "asombro": se estira hacia
+                  «hacia» con las manos en la cara. "asco": se echa para atrás, aprieta los ojos y niega (un olor feo).
+- "apoyarse":     se recuesta contra «hacia» (pared, árbol, cofre, un amigo) con un brazo apoyado; lado=-1/+1 si no hay «hacia».
 - "jalar":        tira de algo que está en «hacia»: se echa para atrás a tirones, con los brazos adelante.
 
 palabra=n (opcional): la acción empieza en la palabra n de la frase frm (0 = la primera), con los tiempos de cada
@@ -111,6 +114,8 @@ TIPOS = {
     "decir_si": (None, 0.12, 0.25), "saludar": (None, 0.25, 0.3), "cansado": (None, 0.5, 0.5), "mirar_arriba": (None, 0.25, 0.3),
     "mirar_abajo": (None, 0.25, 0.3), "beso": (1.1, 0.0, 0.0), "escuchar": (None, 0.3, 0.3), "oler": (None, 0.3, 0.3),
     "jalar": (None, 0.25, 0.3),
+    # 2/1/2027: reacciones del que escucha (las pone solas reacciones.py) y uso del lugar
+    "respingo": (0.95, 0.0, 0.0), "asombro": (None, 0.3, 0.35), "asco": (None, 0.25, 0.35), "apoyarse": (None, 0.45, 0.4),
 }
 BAILE = ("paso", "meneo", "palmas", "ola", "bajito")
 # trabajos con las manos (20/12, trabajos.py): se sostienen mientras dura la ventana, al ritmo de su golpe
@@ -346,6 +351,42 @@ def pose(estados, ctx):
             brazos(*((20.0, 88.0) if side > 0 else (88.0, 20.0)), k)
             mirar(0.9 * side, 0.1, k)
             m["quieto"] = max(m["quieto"], k)
+        elif q == "respingo":
+            T = t
+            enc = suave(T / 0.09) * (1 - suave((T - 0.09) / 0.07))
+            sal = math.sin(math.pi * min(1.0, max(0.0, (T - 0.13) / 0.34)))
+            cae = math.exp(-9 * (T - 0.47)) * math.cos(20 * (T - 0.47)) if T > 0.47 else 0.0
+            m["sy"] *= 1 - 0.13 * enc + 0.10 * sal - 0.11 * cae
+            m["sx"] *= 1 + 0.07 * enc - 0.05 * sal + 0.07 * cae
+            m["dy"] += 0.17 * hh * sal * float(it.get("fuerza", 1.0))
+            at_ = suave((T - 0.10) / 0.2) * (1 - suave((T - 0.75) / 0.2))  # queda un poquito corrido hacia atrás y vuelve
+            m["dx"] += -0.07 * hh * side * at_
+            m["rot"] += 6.0 * side * at_
+            brazos(96.0, 96.0, suave((T - 0.08) / 0.1) * (1 - suave((T - 0.55) / 0.35)))
+        elif q == "asombro":
+            m["sy"] *= 1 + (0.055 + 0.008 * math.sin(tt * 4.0)) * k
+            m["sx"] *= 1 - 0.025 * k
+            m["rot"] += -5.0 * side * k * (1 if key in ctx.get("dirx", {}) else 0)
+            g = ctx.get("mira", {}).get(key)
+            if g:
+                mirar(g[0], g[1], k)
+            brazos(112.0, 112.0, k)
+            m["quieto"] = max(m["quieto"], 0.8 * k)
+        elif q == "asco":
+            x = math.sin(2 * math.pi * 1.9 * t)
+            m["rot"] += 7.0 * side * k
+            m["dx"] += -0.05 * hh * side * k
+            m["head"] += 7.0 * x * k
+            m["ojos"] = m["ojos"] or (k > 0.5 and (t % 1.7) < 1.1)
+            m["sy"] *= 1 - 0.05 * k
+            brazos(*((102.0, 30.0) if side < 0 else (30.0, 102.0)), k)
+        elif q == "apoyarse":
+            l_ = it["lado"] if it.get("lado") else side
+            m["rot"] += -(10.5 + 0.7 * math.sin(tt * 1.5)) * l_ * k
+            m["dx"] += 0.05 * hh * l_ * k
+            m["head"] += 6.0 * l_ * k
+            brazos(*((16.0, 92.0) if l_ > 0 else (92.0, 16.0)), k)
+            m["quieto"] = max(m["quieto"], 0.75 * k)
         elif q == "abrazar":
             m["dx"] += ctx.get("tdx", {}).get(key, 0.0) * k
             m["rot"] += -5.0 * side * k if ctx.get("tdx", {}).get(key) else 0.0

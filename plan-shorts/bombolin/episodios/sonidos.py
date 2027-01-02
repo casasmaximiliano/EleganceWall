@@ -14,14 +14,17 @@ import os
 
 import numpy as np
 
+import materiales as MT
+
 DESDE = 33
 VARIANTES = {"boing": ("boing", "boing2", "boing3", "boing4"), "whoosh": ("whoosh", "whoosh2", "whoosh3"),
              "plop": ("plop", "plop2", "plop3"), "nam": ("nam", "nam2", "nam3"), "duda": ("duda", "duda2", "duda3"), "tada": ("tada", "tada2", "tada3"),
              "deslizar": ("deslizar", "deslizar2", "deslizar3"), "trepar": ("trepar", "trepar2"), "saltito": ("saltito", "saltito2", "saltito3")}
 ACCION = {"aplaudir": ("aplauso", 0.8), "palmas": ("aplauso", 0.6), "abrazar": ("abrazo", 0.7), "temblar": ("temblor", 0.6),
           "rodar": ("rodar", 0.7), "saltitos": ("saltito", 0.6), "agacharse": ("agacharse", 0.4), "trepar": ("trepar", 0.7),
-          "morder": ("nam", 0.8), "patear": ("choque", 0.8), "llorar": ("llanto", 0.6), "puchero": ("snif", 0.6), "beso": ("beso", 0.9),
+          "morder": ("nam", 0.8), "llorar": ("llanto", 0.6), "puchero": ("snif", 0.6), "beso": ("beso", 0.9),
           "pensar": ("duda", 0.5), "cansado": ("jadeo", 0.5), "oler": ("olfateo", 0.7), "jalar": ("soga", 0.7)}
+GOLPE = ("golpe_", "cae_", "pique_", "patada_", "roce_", "arrastra_")
 VOL = {"zumbido": 0.4, "soplido": 0.4, "columpio": 0.45, "deslizar": 0.8, "trepar": 0.6, "baston": 0.3, "paso_gigante": 0.6}
 VOCES = ("PIPO", "TOTO", "LULA", "ZUMBI", "ABU")  # voz_risa_, voz_asombro_, voz_susto_ y voz_suspiro_ de cada uno
 GIGANTES = ("Rosaura", "Rugi")
@@ -172,6 +175,17 @@ def plan(segs, events, manual):
         if esc is not None and ajuste(sg, "pasos", True):
             out += _pasos(sg, esc)
         evs = [dict(t=e["t"], dur=len(e["a"]) / 44100) for e in events if e["seg"] == si and not e.get("mute")]
+        if ajuste(sg, "materiales", True):
+            todas = [dict(t=e["t"], dur=len(e["a"]) / 44100, text=e["text"], sp=e["sp"]) for e in events if e["seg"] == si]
+            out += MT.golpes(sg, esc, todas)
+            lg = MT.lugar(sg.get("theme"))
+            if lg and not sg.get("clip"):  # lo que hace el lugar, en los respiros
+                t = sg["t0"] + 2.0 + (si % 3)
+                while t < sg["t1"] - 1.0:
+                    if not any(e["t"] - 0.1 < t + 0.3 < e["t"] + e["dur"] for e in todas):
+                        out.append((t, lg[0], lg[2]))
+                        t += lg[1]
+                    t += 0.25
         for it in sg.get("stage") or []:
             if it.get("mode") != "accion" or not evs:
                 continue
@@ -204,8 +218,8 @@ def ralear(out):
     res, ult = [], {}
     for t, nom, vol in out:
         paso = nom.startswith("paso_")
-        k = "paso" if paso else nom
-        espera = 0.09 if paso else 10.0 if nom == "saltito" else 8.0 if nom == "temblor" else 0.3 if nom == "baston" else 2.0 if nom == "columpio" else 1.2 if nom == "aplauso" else 3.0
+        k = "paso" if paso else "roce" if nom.startswith("roce_") else nom
+        espera = 0.09 if paso else 35.0 if nom in ("goteo", "burbuja_lava", "chispas_fuego") else 5.0 if nom.startswith("roce_") else 0.16 if nom.startswith(GOLPE) else 10.0 if nom == "saltito" else 8.0 if nom == "temblor" else 0.3 if nom == "baston" else 2.0 if nom == "columpio" else 1.2 if nom == "aplauso" else 3.0
         if t - ult.get(k, -99) < espera:
             continue
         ult[k] = t
@@ -242,8 +256,9 @@ def colchon(segs, nsamp, duck, ref, leer, suave, sr=44100):
         if sg.get("clip") or sg.get("kind") != "scene":
             continue
         nom = ajuste(sg, "ambiente", ambiente(sg.get("theme")))
-        if nom:
-            sel.setdefault(nom, np.zeros(nsamp, np.float32))[int(sg["t0"] * sr):int(sg["t1"] * sr)] = 1
+        for q in (nom, MT.segundo_ambiente(sg.get("theme")) if ajuste(sg, "ambiente", "x") == "x" else None):
+            if q:
+                sel.setdefault(q, np.zeros(nsamp, np.float32))[int(sg["t0"] * sr):int(sg["t1"] * sr)] = 0.7 if q != nom else 1
     g = ref * 10 ** ((DB_AMB + (DB_AMB_VOZ - DB_AMB) * duck) / 20)
     for nom, env in sel.items():
         x = leer(nom)

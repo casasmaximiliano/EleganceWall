@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import episode as E  # noqa: E402
 import vivos as VV  # noqa: E402  (objetos con vida propia)
+import reacciones as RX
 import retencion as RT  # noqa: E402  (música de fondo, efectos, contador de la misión y luz bajita)
 from extras_s1 import EXTRA, SHORTS  # noqa: E402
 from staging import STAGE  # noqa: E402
@@ -99,7 +100,7 @@ def scene_seg(sc, key=None):
     seg = dict(kind="scene", theme=th, props=props, chars=chars, guests=guests, mood=mood,
                lines=[(x[0].replace("_", " "), x[1]) for x in lines], idx=0)
     if E.STYLE2 and key in STAGE:
-        stg = VV.expandir(STAGE[key])  # objetos vivos: suman sus caminatas y acciones (vivos.py)
+        stg = RX.sumar(VV.expandir(STAGE[key]), seg, key)  # objetos vivos: suman sus caminatas y acciones (vivos.py); y el cuerpo del que escucha (reacciones.py)
         seg["ret"] = [it for it in stg if it["mode"] in RT.MODOS]  # efectos, misión, música y luz
         seg["stage"] = [it for it in stg if it["mode"] not in ("theme", "guest", "race") + MUNDO_MODES + RT.MODOS]
         r3 = next((it for it in stg if it["mode"] == "race3d"), None)

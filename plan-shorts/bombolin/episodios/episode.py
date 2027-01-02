@@ -1333,9 +1333,12 @@ class Painter:
             return fr
         key = ("viento", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)))
         if key not in self._mbg:
+            vs = [k_ for k_ in self._mbg if k_[0] == "viento"]
+            if len(vs) > 2:  # cada vista ocupa unos 40 MB: se guardan las tres últimas
+                del self._mbg[vs[0]]
             import viento
             try:
-                self._mbg[key] = viento.campos(V, theme, self.W, self.H, self.mcur["ox"], self.mcur["D"])
+                self._mbg[key] = viento.campos(V, theme, self.W, self.H, self.mcur["ox"], self.mcur["D"], self.mundo_bg(theme, self.mcur["vn"], V, self.mcur["ox"])[0])
             except Exception as e:  # noqa: BLE001
                 print("AVISO viento:", theme, self.mcur["vn"], repr(e), flush=True)
                 self._mbg[key] = None
@@ -1344,7 +1347,30 @@ class Painter:
             return fr
         import viento
         im = np.ascontiguousarray(np.asarray(fr.convert("RGB")))
-        return Image.fromarray(viento.soplar(im, F, win, self.W, self.H, tt))
+        return Image.fromarray(viento.soplar(im, F, win, self.W, self.H, tt, self._roces(F, tt)))
+
+    def _roces(self, F, tt):
+        """[(planta, segundos desde el roce)]: las plantas que alguien rozó al pasar en el último segundo y medio (2/1/2027)."""
+        import viento
+        esc = self.mcur["esc"]
+        if not getattr(esc, "tracks", None):
+            return []
+        k0 = (self._si, id(F))
+        if getattr(self, "_rz", (None,))[0] != k0:
+            self._rz = (k0, viento.lista_roces(F["pl"], esc))
+        return [(k, tt - t) for t, k, _ in self._rz[1] if 0 <= tt - t < 1.6]
+
+    def _lava(self, fr, theme, big, win, tt):
+        """Los ríos del volcán corren (lava.py, 2/1/2027)."""
+        import lava
+        V = self.mcur["V"]
+        if not (lava.ON and theme.startswith("valle_")) or V.tira:
+            return fr
+        key = ("lava", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)))
+        if key not in self._mbg:
+            self._mbg[key] = lava.preparar(V, big, self.W, self.H, self.mcur["ox"], self.mcur["D"])
+        L = self._mbg[key]
+        return fr if L is None else lava.dibujar(self, fr.convert("RGB"), L, win, V, self.mcur["ox"], tt)
 
     def _vida_valle(self, fr, theme, win, tt):
         """Vida del valle (25/12), en su lugar del mundo 3D (los muebles y las plantas la tapan): el volcán echa humito
@@ -2438,7 +2464,7 @@ class Painter:
             if e["k"] > 0.35:
                 if e["que"] in ("agacharse", "llorar", "puchero"):
                     return "triste"
-                if e["que"] in ("temblar", "caer"):
+                if e["que"] in ("temblar", "caer") or e["que"] == "asombro" or e["que"] == "respingo" and e["t"] > 0.06:
                     return "sorpresa"
                 if e["que"] == "carcajada":
                     return "risa"
@@ -4636,6 +4662,7 @@ class Painter:
                 fr = rec.resize((W, H), Image.BILINEAR)
                 if MEJORAS:
                     fr = self._viento(fr, theme, (x0, y0, x1, y1), tt)
+                    fr = self._lava(fr, theme, big, (x0, y0, x1, y1), tt)
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
                     if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
                         fr = fr.filter(ImageFilter.GaussianBlur(float(min(3.2, (zz - 1.18) * 7) * W / 1920)))
