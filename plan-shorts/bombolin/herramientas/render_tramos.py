@@ -74,8 +74,11 @@ if vieja != fir or not os.path.exists(wav):
         return r.returncode
     quiero = [i for p in (solo or f"0-{K - 1}").split(",") for i in range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1)]
     cola, corre, fallos = [i for i in quiero if not os.path.exists(nom(i)) and not largo(i)], {}, {}
-    ult = 0
+    ult, fin, dura = 0, float(os.environ.get("BOMBOLIN_FIN", 0)), 25 * 60  # BOMBOLIN_FIN (hora en segundos): no empieza un tramo que no llegaría a terminar antes
     while cola or corre:
+        if fin and cola and time.time() + dura * 1.1 > fin:
+            print(f"PAUSA: quedan {len(cola)} tramos para la próxima tanda", flush=True)
+            cola = []
         # cada proceso crece hasta unos 2,8 GB con su ffmpeg: solo arranca otro si hay lugar, y con 90 s de diferencia para verlo crecer
         if cola and len(corre) < J and libre() > 3300 and time.time() - ult > 90:
             ult = time.time()
@@ -85,6 +88,7 @@ if vieja != fir or not os.path.exists(wav):
         for i, (p, t0) in list(corre.items()):
             if p.poll() is not None:
                 del corre[i]
+                dura = max(time.time() - t0, 300)
                 ok = p.returncode == 0 and os.path.exists(nom(i))
                 print(f"{time.strftime('%H:%M')} tramo {i} {'listo' if ok else f'FALLÓ ({p.returncode})'} en {(time.time() - t0) / 60:.0f} min; faltan {len(cola) + len(corre)}", flush=True)
                 if not ok:
