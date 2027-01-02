@@ -16,7 +16,7 @@ uno = int(sys.argv[sys.argv.index("--uno") + 1]) if "--uno" in sys.argv else Non
 if solo:
     a.remove(solo)
 if uno is not None:
-    a.remove(str(uno)) if a[-1] == str(uno) else None
+    a.pop() if a[-1] == str(uno) else None  # el último, no el primero: el tramo 31 del día 31 borraba el número del día
 dia, voces, cache, out = int(a[0]), a[1], a[2], a[3]
 K, J = int(a[4]) if len(a) > 4 else 24, int(a[5]) if len(a) > 5 else 3
 nom = lambda i: os.path.join(out, f"t{i:02d}de{K}.mp4")  # noqa: E731
