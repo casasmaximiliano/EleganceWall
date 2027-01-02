@@ -138,8 +138,12 @@ def hoja(n, vdir, cache, salida, jobs=4, tiempos_fijos=None):
             items.append((k, t, rot))
     W, H = _res()
     trozos = [items[i::jobs] for i in range(jobs)]
-    with Pool(jobs) as p:
-        res = [c for r in p.map(_hoja_job, [(n, vdir, cache, tr, W, H) for tr in trozos if tr]) for c in r]
+    trab = [(n, vdir, cache, tr, W, H) for tr in trozos if tr]
+    if jobs == 1:  # sin procesos aparte: si falta memoria se corta con un error en vez de quedar colgado
+        res = _hoja_job(trab[0]) if trab else []
+    else:
+        with Pool(jobs) as p:
+            res = [c for r in p.map(_hoja_job, trab) for c in r]
     res.sort(key=lambda c: c[0])
     for r in _paginas(res, salida):
         print("HOJA", r)
@@ -225,7 +229,7 @@ def main():
     if cmd == "tiempos":
         tiempos(n, vdir, cache)
     elif cmd == "hoja":
-        hoja(n, vdir, cache, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 4)
+        hoja(n, vdir, cache, sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else int(os.environ.get("BOMBOLIN_JOBS", 4)))
     elif cmd == "cuadros":
         hoja(n, vdir, cache, sys.argv[5], int(os.environ.get("BOMBOLIN_JOBS", 4)), [float(x) for x in sys.argv[6].split(",")])
     elif cmd == "partes":
