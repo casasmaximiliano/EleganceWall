@@ -9,6 +9,7 @@ Carpeta en BOMBOLIN_RIG (una subcarpeta por personaje con rig.json). Convencione
 import json
 import math
 import os
+import numpy as np
 from collections import OrderedDict
 
 from PIL import Image, ImageChops
@@ -644,7 +645,13 @@ class Orient(Rig):
         """Sombra de los pies en el piso para ese cuadro (recortada igual que el personaje) o None."""
         f = f"shadow_{kind}_{int(k)}.png" if kind != "parado" else "shadow_parado.png"
         im = self.img(f)
-        return im.crop(self.crop) if im is not None else None
+        if im is None:
+            return None
+        x0, y0, x1, y1 = self.crop
+        y1 = min(im.height, y1 + int(0.08 * im.height))  # (2/1) la sombra baja más que los pies: no se corta con el recorte del cuerpo
+        if np.asarray(im.getchannel("A"))[-1].max() > 12:
+            return None  # los modelos altos (reyes) la traen cortada por el borde de la hoja: el motor dibuja la suya
+        return im.crop((x0, y0, x1, y1))
 
     def compose_o(self, m, c, mood=None, kind="caminar", k=0, head=0.0, brazos=0.0, wings=0.0, gx=0.0, gy=0.0,
                   cola=0.0):

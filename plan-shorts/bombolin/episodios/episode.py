@@ -503,7 +503,7 @@ def soft_shadow(w, strength):
     k = (w, q)
     if k not in _SHD:
         h = max(8, int(w * 0.16))
-        pad = int(w * 0.12)
+        pad = max(int(w * 0.12), 12)  # (2/1) las chicas se cortaban en cuadrado
         m = Image.new("L", (w * 2 + pad * 2, h * 2 + pad * 2), 0)
         ImageDraw.Draw(m).ellipse([pad, pad, pad + w * 2, pad + h * 2], fill=int(255 * q))
         m = m.filter(ImageFilter.GaussianBlur(max(3, w * 0.07)))
@@ -1085,6 +1085,62 @@ class Painter:
         xy = (int(px - img.width + mg * k + w * k / 2), int(foot_y - img.height + mg * k + 0.02 * h * k))
         self._put(frame, img, xy, z, eps=max(0.08, 0.6 * self._eps_piso(w * k, z)))
 
+    def _caida(self, frame, c, tt, alto, lift, px, by, z, hh, ww, theme):
+        """El piso contesta (2/1/2027, estudio de videos completos): al caer de un salto sale una nubecita baja a los dos costados, y
+        vuelan granitos de arena, nieve o pastitos según el lugar. El salto se reconoce solo, por la altura que tenía."""
+        if any(x in theme for x in ("room", "cocina", "cuarto", "casaabu", "bath", "show")):
+            return
+        h = self.__dict__.setdefault("_saltos", {}).setdefault(c, dict(t=-9.0, pico=0.0, ev=[]))
+        if not 0 < tt - h["t"] < 0.12:
+            h["pico"], h["ev"] = 0.0, []
+        h["t"] = tt
+        if lift > 0.02 * hh:
+            h["pico"] = max(h["pico"], 0.16)
+        h["pico"] = max(h["pico"], alto)
+        if h["pico"] > 0.05 and alto < 0.3 * h["pico"] and lift <= 0.02 * hh:
+            h["ev"].append((tt, px, min(1.0, h["pico"] / 0.16)))
+            h["pico"] = 0.0
+        elif alto < 0.01 and lift <= 0:
+            h["pico"] = 0.0
+        h["ev"] = [e for e in h["ev"] if tt - e[0] < 0.5]
+        if not h["ev"]:
+            return
+        noche, nieve = any(x in theme for x in ("noche", "night", "xmas", "pueblo")), any(x in theme for x in ("snow", "nieve", "xmas", "pueblo"))
+        arena = "desierto" in theme or "playa" in theme
+        col = (238, 244, 255) if nieve else (250, 226, 176) if arena else (232, 226, 196)
+        gr = (255, 255, 255) if nieve else (214, 166, 96) if arena else (96, 176, 60)
+        if noche:
+            col, gr = tuple(int(q * f) for q, f in zip(col, (0.72, 0.74, 0.95))), tuple(int(q * 0.7) for q in gr)
+        b0 = 0.36 * ww  # el borde de los pies
+        R = int(b0 + 0.42 * hh)
+        im = Image.new("RGBA", (2 * R, R), col + (0,))
+        d = ImageDraw.Draw(im)
+        suelo = R * 0.72
+        for t0, x0, f in h["ev"]:
+            q = (tt - t0) / 0.5
+            s_ = 1 - (1 - q) ** 2
+            for j in range(6):
+                lado = -1 if j % 2 else 1
+                n = math.sin(j * 12.9 + t0 * 78.2) * 43758.5 % 1.0
+                x = R + (x0 - px) + lado * (b0 + hh * (0.02 + (0.10 + 0.13 * n) * s_))
+                r = hh * (0.030 + 0.055 * s_ * (0.7 + 0.5 * n)) * (0.55 + 0.45 * f)
+                y = suelo - r * 0.55 - hh * 0.03 * s_ * n
+                d.ellipse([x - r * 1.25, y - r * 0.8, x + r * 1.25, y + r * 0.8], fill=col + (int((235 if arena or nieve else 165) * (0.4 + 0.6 * f) * (1 - q)),))
+        im = im.filter(ImageFilter.GaussianBlur(max(0.8, 0.010 * hh)))
+        d = ImageDraw.Draw(im)
+        for t0, x0, f in h["ev"]:
+            e = tt - t0
+            for j in range(7):
+                n, m = math.sin(j * 7.3 + t0 * 31.7) * 9758.5 % 1.0, math.sin(j * 3.1 + t0 * 57.1) * 5758.5 % 1.0
+                lado = -1 if j % 2 else 1
+                x = R + (x0 - px) + lado * (b0 + hh * (0.35 + 0.55 * n) * e)
+                y = suelo - hh * f * ((0.55 + 0.75 * m) * e - 2.1 * e * e)
+                if y > suelo + 0.02 * hh:
+                    continue
+                r = hh * (0.008 + 0.008 * n)
+                d.ellipse([x - r, y - r, x + r, y + r], fill=gr + (int(230 * min(1.0, (0.5 - e) * 6)),))
+        self._put(frame, im, (int(px - R), int(by - suelo)), z, eps=0.3)
+
     def _eps_piso(self, ancho, z=None):
         """Margen de profundidad de una sombra en el piso: su mitad de adelante está más cerca de la cámara que los pies
         (sin este margen el propio piso la cortaba en línea recta)."""
@@ -1548,13 +1604,13 @@ class Painter:
         lejos = V.loc + np.array([f[0], f[1], 0.0]) * 1e5 + np.array([0, 0, V.piso - V.loc[2]])
         hor = float(V.project(lejos, self.W, self.H, self.mcur["ox"])[1])
         if corte:
-            self._put(frame, im.crop((0, 0, im.width, corte)), (x, y), z, eps=eps + 0.02 * z)
+            self._put(frame, im.crop((0, 0, im.width, corte)), (x, y), z, eps=eps + 0.035 * z)
         n = im.height - corte
         paso = max(2, n // 8 + 1)
         for a in range(corte, im.height, paso):
             b = min(im.height, a + paso)
             zf = z * (pie - hor) / max(1.0, y + b - hor) if pie > hor + 2 else z
-            self._put(frame, im.crop((0, a, im.width, b)), (x, y + a), min(z, zf), eps=eps + 0.02 * z)
+            self._put(frame, im.crop((0, a, im.width, b)), (x, y + a), min(z, zf), eps=eps + 0.055 * z)
 
     def mundo_bg(self, theme, vn, V, ox):
         """Color de la vista escalado a la salida, con el cielo de siempre, colores vivos, desenfoque suave y viñeta
@@ -1816,12 +1872,12 @@ class Painter:
                         if osh is not None:
                             im_s, (sax, say) = osh
                             if mc:
-                                self._put(frame, im_s, (int(px - sax), int(by_ - say)), zc)
+                                self._put_piso(frame, im_s, (int(px - sax), int(by_ - say)), zc, by_)
                             else:
                                 frame.alpha_composite(im_s, (max(0, int(px - sax)), max(0, int(by_ - say))))
                         else:
                             shd = soft_shadow(int(e.width * 0.45), 0.5)
-                            self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=self._eps_piso(shd.width))
+                            self._put_piso(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, by_)
                         up = int(sube or 0)
                         xy = (int(px - anc[0]), int(by_ - anc[1] - up))
                         if mc:
@@ -1845,7 +1901,7 @@ class Painter:
                         continue
                 if g3 is not None:  # invitado 3D: apoyado en el piso, con sombra suave y balanceo
                     shd = soft_shadow(int(e.width * 0.45), 0.5)
-                    self._put(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, eps=self._eps_piso(shd.width))
+                    self._put_piso(frame, shd, (int(px - shd.width / 2), int(by_ - shd.height / 2)), zc, by_)
                     if paso_g is not None:
                         pass  # el paso ya trae su propio balanceo
                     elif mc and pl[it]["walk"] > 0.02:  # invitado caminando: pasitos y se inclina hacia donde va
@@ -2247,6 +2303,8 @@ class Painter:
                 else:
                     frame.alpha_composite(shd, (int(px - shd.width / 2), int(base_y - shd.height / 2)))
                 sink = int(0.012 * hh)  # los pies «pisan» un poco la sombra
+                if mc and c not in ("LULA", "ZUMBI"):
+                    self._caida(frame, c, tt, bounce / max(1.0, uH), lift, px, by_, zc, hh, ww, sg.get("theme") or "")
                 if MEJORAS and mc and lift <= 0.02 * hh and not self.mcur["esc"].juega(c, tt):
                     self._sombra_sol(frame, s2, px, by_, zc, air, sg.get("theme"))
             else:
@@ -2982,7 +3040,7 @@ class Painter:
         s2 = comp.resize(size, Image.LANCZOS if contorno else Image.BILINEAR)
         anc = [O.ancla[0] * kk, O.ancla[1] * kk]
         if sh is not None:
-            sh = sh.resize(size, Image.BILINEAR)
+            sh = sh.resize((size[0], max(1, int(sh.height * kk))), Image.BILINEAR)
         if not der:
             s2 = s2.transpose(Image.FLIP_LEFT_RIGHT)
             anc[0] = s2.width - anc[0]

@@ -238,3 +238,5 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Primeros planos desde el costado, solos:** `Mundo._angulos` cambia cada `CER(...)` de frente a la cámara de la derecha o de la izquierda si la cara se ve entera, nadie queda cortado (ni por los pies) y el tamaño es el mismo. Vuelve a la de frente en la frase siguiente, con corte. En los días 34 y 35 pasaron 106 de 246. Para dejar uno de frente: `angulo=False` en ese plano; para apagarlo todo: `BOMBOLIN_ANGULOS=0`. Antes, el 80 % de los planos era la misma vista de frente.
 - **Sombras de los pies:** `Painter._put_piso` las apoya por franjas con la profundidad real del piso (antes se cortaban en línea recta).
 - **Mariposas:** `vida.mariposa` (tres colores, tamaños y ritmos; a veces planean).
+- **El piso contesta a los saltos:** `Painter._caida`, solo; reconoce el salto por la altura. En interiores no sale.
+- **Sombra de los invitados:** también con `_put_piso`.

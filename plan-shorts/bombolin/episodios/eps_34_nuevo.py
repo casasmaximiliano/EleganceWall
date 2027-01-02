@@ -497,7 +497,7 @@ STAGE34 = {
     # a contar regalos
     25: [*_N, *CER(BA, 0, z=1.4), *GR(0.2, 1.04, 1, 3), *CER("TOTO", 2, 5, z=1.5), *CER("PIPO", 4, z=1.5), *_cast((BA, (-4.2, 0.2)), ("PIPO", (-2.7, 0.0)), ("TOTO", (3.0, -0.6)), (GA, (4.8, 0.2)), ("ZUMBI", (0.4, 1.4))), A(BA, "aplaudir", 0),
          *[G(g, (-1.3 + 1.05 * i, -1.0), 0.8, 1, 5, solido=False, mostrar=True, magia=True) for i, g in enumerate(_cajas)], *[SFX("plop", 1, at=a) for a in ("inicio", "mitad", "fin")], A("ZUMBI", "girar", 1), A("TOTO", "saltitos", 2),
-         CARA("TOTO", "risa", 2), SFX("tada", 2), A(GA, "mirar_abajo", 3), A(GA, "pensar", 3, delay=1.0), A("PIPO", "decir_no", 4), CARA("PIPO", "risa", 4), CARA("TOTO", "verguenza", 5), A("TOTO", "mirar_camara", 5), *GR(0.2, 1.2, 6), A(BA, "carcajada", 6), CARA(BA, "risa", 6), A("TOTO", "saltitos", 6), CARA("TOTO", "risa", 6)],
+         CARA("TOTO", "risa", 2), SFX("tada", 2), A(GA, "mirar_abajo", 3), A(GA, "pensar", 3, delay=1.0), A("PIPO", "decir_no", 4), CARA("PIPO", "risa", 4), CARA("TOTO", "verguenza", 5), A("TOTO", "mirar_camara", 5), *GR(0.2, 1.04, 6), A(BA, "carcajada", 6), CARA(BA, "risa", 6), A("TOTO", "saltitos", 6), CARA("TOTO", "risa", 6)],
 }
 
 # escritas contando desde 1; el motor cuenta desde 0
