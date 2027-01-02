@@ -181,6 +181,11 @@ def armar(seco=False):
         piramide(x, y, l, h)
 
 
+_nubes = Q.nubes
+# calidad.py sortea las nubes con el nombre del tema: el seco tiene que usar las mismas, si no el cielo salta cuando se acaba el agua
+Q.nubes = lambda tema, *a: _nubes(tema.replace("_seco", ""), *a)
+
+
 def _vestir(noche):
     """La arena fina de calidad.py (ondas, granitos); sin conchitas, que son de playa. Va al final porque calidad solo la usa en «playa»."""
     Q.NOCHE[0] = noche

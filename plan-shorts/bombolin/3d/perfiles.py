@@ -236,6 +236,13 @@ def scene(who, orient, m=0, c=0, v=None, cycle=None, k=0):
         fobjs = [o for o in geo() if base(o) in cf["face"]]
     desliz = cf.get("desliz", {}).get(orient)  # (corrimiento a la derecha, giro de cada rasgo)
     if desliz:
+        for o in fobjs:  # los trazos (boca de miedo) nacen con el ancla en (0,0,0) y no acompañaban el giro (2/1)
+            if base(o) == "smile" and o.matrix_world.translation.length < 1e-3:
+                bpy.ops.object.select_all(action="DESELECT")
+                o.select_set(True)
+                bpy.context.view_layer.objects.active = o
+                bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+        bpy.context.view_layer.update()
         anclas = _anclas_cara(sc, cf["cara_sobre"], fobjs)
     # 1) giro de todo el cuerpo alrededor del ancla
     rot_b = 0.0 if desliz else (TO_CAM + th_b) - front_b

@@ -276,6 +276,8 @@ def parche(im0, im1, cod):
     suave = cv2.GaussianBlur(tapa.astype(np.float32), (0, 0), 1.5)[..., None]
     piel[..., :3] = piel[..., :3] * (1 - suave) + rgb * suave
     ty = np.nonzero(tapa.any(1))[0]
+    if not len(ty):  # no se encontró la línea de la boca cerrada: alternan sus dos dibujos (2/1: cortaba el render)
+        return None
     y0_, y1_ = max(0, ty[0] - 3), min(len(tapa) - 1, ty[-1] + 3)
     op = c0[..., 3] > 128
     if (tapa.astype(bool) & ~op).any() and op[y0_].any() and op[y1_].any():  # de perfil la línea asoma fuera del cuerpo: se recompone el borde

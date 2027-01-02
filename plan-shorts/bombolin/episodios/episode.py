@@ -740,6 +740,20 @@ def board_box(W, H):
 
 
 # ------------------------------------------------------------------ armado del episodio (audio + línea de tiempo)
+def cielo_tarde(im):
+    """Atardecer de la plaza y el jardín: lila arriba, rosa al medio y dorado en el horizonte, con resplandor del sol
+    que baja (2/1: antes eran dos colores casi iguales y se veía como un papel naranja)."""
+    w, h = im.size
+    f = np.linspace(0.0, 1.0, h)
+    pasos = (0.0, 0.20, 0.36, 0.48, 1.0)
+    cols = ((150, 138, 236), (226, 160, 226), (255, 178, 178), (255, 226, 158), (255, 232, 176))
+    g = np.stack([np.interp(f, pasos, [c[i] for c in cols]) for i in range(3)], -1)[:, None, :].repeat(w, 1)
+    xx, yy = np.meshgrid(np.linspace(0, 1, w), f)
+    r = np.exp(-(((xx - 0.74) / 0.30) ** 2 + ((yy - 0.42) / 0.20) ** 2))[..., None] * 0.55
+    g = g * (1 - r) + np.float32((255, 244, 196)) * r
+    return Image.fromarray(g.clip(0, 255).astype(np.uint8)).convert("RGBA")
+
+
 def cielo_noche(im):
     """Estrellas de distinto tamaño, color y brillo con halo, y una franja suave de vía láctea (28/12; antes, puntos iguales)."""
     W, H = im.size
@@ -1529,6 +1543,8 @@ class Painter:
                 full = V.color_tira(W, H)
                 c1, c2 = SKY.get(cielo, SKY["meadow"])
                 im = vgrad(full.width, H, c1, c2).convert("RGBA")
+                if cielo.endswith("_tarde") and cielo != theme:
+                    im = cielo_tarde(im)
                 im.alpha_composite(full)
                 im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
                 if STYLE2:
@@ -1549,6 +1565,8 @@ class Painter:
             im = vgrad(W, H, c1, c2).convert("RGBA")
             if theme in ("night", "xmas", "valle_noche", "noche_bosque", "noche_playa", "noche_plaza", "noche_nieve", "noche_desierto", "noche_desierto_seco"):
                 im = cielo_noche(im)
+            elif cielo.endswith("_tarde") and cielo != theme:
+                im = cielo_tarde(im)
             im.alpha_composite(V.color(W, H, ox))
             im = ImageEnhance.Color(im.convert("RGB")).enhance(1.12 if STYLE2 else 1.2)
             if STYLE2:  # desenfoque más leve que el de siempre: los bordes de los muebles tapan a los personajes
