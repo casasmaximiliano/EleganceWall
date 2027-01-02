@@ -427,6 +427,14 @@ class Vista:
         self.color(W, H, 0.0)
         return self._cache[("cf", W, H)]
 
+    def alto_real(self):
+        """Alto del dibujo del fondo: el color puede venir en alta (herramienta vistas.py --alta) aunque la cámara y la
+        profundidad se midan siempre a la resolución del json."""
+        if not hasattr(self, "_alto_real"):
+            with Image.open(self.base + ".png") as im:
+                self._alto_real = im.height
+        return self._alto_real
+
     def _color_ventana(self, W, H, ox):
         k = ("c", W, H, round(ox))
         if k not in self._cache:

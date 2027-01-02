@@ -213,3 +213,23 @@ Vistas / promedio / % visto: T-Rex 1 619 / 2:28 / 14,5 % (59 h) · Lula y Papá 
 *Metricool cuenta reproducciones, no visualizaciones, y va atrasado: no comparar con las 54 969 de la captura.
 **Lectura:** ganó en Facebook, Instagram y TikTok, pero no en YouTube. Junta adivinanza, respuesta visible y tema del día; es un solo caso. Después van las rutinas (dientes, baño) en Instagram y TikTok. Lo que menos retiene: canción y baile.
 YouTube (público): canal 53 103 vistas, 83 suscriptores. Helado 1 383 (14 h); especial 1 054; canciones T-REX 1 683; Tobogán 2 036.
+
+## 2/1/2027, 08:50: cómo se compara (pedido del usuario) y por qué gustó el reel de los 50 000
+**Regla nueva:** las vistas no se comparan solas, porque el canal crece. Cada video se mide contra la mediana de los 5 anteriores de la misma red, y por **retención, me gusta, comentarios, compartidos, guardados y seguidores cada 1 000 vistas**. Vale para todas las redes.
+
+| Reel | Dura | Instagram: s vistos (% del video) | Me gusta ‰ Instagram | Me gusta ‰ TikTok | Facebook: s vistos |
+|---|---|---|---|---|---|
+| ¿Qué forma tiene? | 20 | 25,5 (**127 %**) | 6,0 | 12,4 | 24 (**120 %**) |
+| Lavarse los dientes | 24 | 15,0 (62 %) | **10,3** | 23,4 | 10 |
+| No se quiere bañar | 24 | 22,6 (94 %) | 4,6 | 7,6 | 13 |
+| ¡Se perdió el 7! | 31 | 25,5 (82 %) | 7,7 | **41,8** | 8 |
+| ¿Quién ronca? | 23 | 20,8 (90 %) | 5,2 | 8,7 | 7 |
+| Paraguas (199 vistas) | 22 | 20,2 (92 %) | 0 | 17,1 | 6 |
+| Baila y ¡quieto! | 21 | 9,4 (45 %) | 9,4 | 16,3 | 7 |
+| ¡10, 9, 8! (canción) | 16 | 6,1 (38 %) | 9,0 | 26,7 | 5 |
+
+- **Crecimiento real:** la mediana de Instagram pasó de ≈135 vistas (15–27/12) a ≈960 (28/12–1/1); TikTok de ≈105 a ≈290; Facebook de ≈240 a ≈950. Coincide con los reels planeados desde cero; no se puede separar de que la cuenta crezca.
+- **El de 50 000 es especial aun así:** unas 28 veces la mediana de Facebook, 6 la de Instagram y 9 la de TikTok.
+- **Lo que gustó:** se mira más de una vez (127 %). Es corto, hace varias preguntas seguidas, cada respuesta llega en unos 5 s y se ve. **No** ganó por me gusta (6 ‰) ni por seguidores (23 de 54 969 = 0,4 ‰): trajo más gente porque lo vio más gente.
+- **Los que más gustan a quien los mira:** «el 7» y los dientes (me gusta). Los que más se terminan: fuego, baño, ronca y el 7: **todos hacen buscar o adivinar algo, o cuentan un problemita**.
+- **Aviso de Facebook (reel, «Calidad del contenido» en menos; aspecto y reproducciones completas en más).** Revisado: el archivo es 1080×1920 a 60 cuadros, sin franjas. El fondo sí está agrandado (se dibuja a 1 440 de alto y va a 1 920, ×1,3; en primer plano hasta ×2): personajes nítidos y fondo borroso. Es la causa más probable, no comprobada. Arreglo: fondos en alta.

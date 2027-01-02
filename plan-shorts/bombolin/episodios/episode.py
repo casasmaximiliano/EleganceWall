@@ -1549,7 +1549,7 @@ class Painter:
             kt = (cielo, vn, "tira")
             if kt not in self._mbg:
                 from PIL import ImageEnhance, ImageFilter
-                ks = max(1.0, min(1.6, V.Hv / self.H))
+                ks = max(1.0, min(1.6, V.alto_real() / self.H))  # (2/1) fondo en alta: nítido también de cerca
                 W, H = round(self.W * ks), round(self.H * ks)
                 full = V.color_tira(W, H)
                 c1, c2 = SKY.get(cielo, SKY["meadow"])
@@ -1569,7 +1569,7 @@ class Painter:
         if k not in self._mbg:
             # se arma más grande que la salida (hasta la resolución de la vista, ×1,6 como mucho): así el zoom de
             # los planos medio y primer plano recorta el render de 2560 en vez de agrandar uno chico
-            ks = max(1.0, min(1.6, V.Wv / self.W))
+            ks = max(1.0, min(1.6, V.alto_real() * V.Wv / V.Hv / self.W))
             W, H = round(self.W * ks), round(self.H * ks)
             from PIL import ImageEnhance, ImageFilter
             c1, c2 = SKY.get(cielo, SKY["meadow"])
