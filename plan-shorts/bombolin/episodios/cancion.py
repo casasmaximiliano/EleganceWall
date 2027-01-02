@@ -2278,7 +2278,7 @@ def _coro_tobogan(who="PIPO", otro="TOTO", tercero="ZUMBI", lolo=False):
         # «¡Bajo, bajo, fiu, fiu, fiu!»
         ("meadow", f"{who} {otro} {al}", [*_va30("tobogan"), *_pos(**{who: (-8.0, 8.0), otro: (-1.1, 2.5), "LULA": (-7.4, 2.8)}), _jg("tobogan", who, ya=True, para=0), *g, *_emo29("risa", who), _ac(otro, "brazos_arriba")]),
         # «¡Qué cosquillas tienes tú!»
-        ("meadow", f"{who} {otro} {tercero} {al}", [*_va30("general", False), *_pos(**{who: (-0.5, -0.5), otro: (-2.6, 0.0), tercero: (1.7, -0.1), "LULA": (3.9, 0.7)}), *g, _ac(who, "mirar_camara"), _ac(who, "saltitos"), _ac(otro, "carcajada"), *_emo29("risa", who, otro)]),
+        ("meadow", f"{who} {otro} {tercero} {al}", [*_va30("general"), *_pos(**{who: (-0.5, -0.5), otro: (-2.6, 0.0), tercero: (1.7, -0.1), "LULA": (3.9, 0.7)}), *g, _ac(who, "mirar_camara"), _ac(who, "saltitos"), _ac(otro, "carcajada"), *_emo29("risa", who, otro)]),
     ]
 
 

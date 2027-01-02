@@ -227,3 +227,9 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Lula enojada** ya no sonríe (`3d/boca_enojo_lula.py`; en `reconstruir.sh`, paso `caras`).
 - **Shorts verticales:** el objeto importante va ADELANTE, en `(0.95, -2.9)` y de 0,75 a 1,45 de alto: atrás queda tapado por Toto y Bombolín. El que vuela (`WALK` con `ya=True`) va también en `_cast`, en el mismo lugar; si no, entra de espaldas o deslizándose.
 - **Segundos 0:07 a 0:22:** mirar cuadros sueltos, no solo el guion. En los capítulos 34 y 35 el texto parecía activo y en la imagen estaban parados y sonriendo.
+
+### Aprendido con los shorts y el Tobogán (2/1/2027)
+- Invitado que ya está en escena (`WALK(..., ya=True)`): lleva también `_cast` en el mismo lugar; si no, «llega» y empuja a los demás fuera del cuadro.
+- Invitado grande en vertical: Toto y Bombolín un paso atrás y más juntos (`_JUNTOS` en `eps_cortos4.py`), y el invitado más al fondo (y = 3).
+- Antes de escribir que un invitado camina: mirar que exista `rig_hd/<Nombre>/<orientación>/rig.json`. Sin eso, se desliza.
+- En las canciones no actúa la cámara estable: con «saltitos» en un plano cercano, la cámara rebota y corta la boca. Usar plano abierto (`_va30("general")`).

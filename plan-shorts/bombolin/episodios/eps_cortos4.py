@@ -24,7 +24,7 @@ CORTOS4 = {
         ("valle_dinos", ["🦖"], "TOTO PIPO", [L("TOTO", "¡Aaay! ¡Esta es la más GRANDE!"), L("PIPO", "¿Quién será? ¡Qué miedo!")]),
         ("valle_dinos", ["🦖"], "TOTO PIPO G:Rorro", [L("G:Rorro", "¡Hola! ¡Soy yo!"), L("TOTO", "¡El más chiquito de todos!")])],
         st={0: [*VA, *Q(0, 1), *TP, SOM("Braquiosaurio", 3.3, 0), SFX("suspenso", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "sorpresa", 0, 0), A("PIPO", "estirarse", 1)],
-            1: [*VA, *Q(0), *TP, SALE("Braquiosaurio", 0), SFX("tada", 0), CARA("TOTO", "risa", 0), A("PIPO", "saltitos", 0)],
+            1: [*VA, *Q(0), *TP, SALE("Braquiosaurio", 0, y=3.4), SFX("tada", 0), CARA("TOTO", "risa", 0), A("PIPO", "saltitos", 0)],
             2: [PC("TOTO", 1, 0.3, z=1.4), *VA, *Q(0, 1), *TP, SOM("Tricerátops", 2.9, 0), SFX("whoosh", 0), SFX("barriga", 1), A("PIPO", "saltitos", 0), A("TOTO", "saltitos", 1), CARA("TOTO", "risa", 1)],
             3: [*VA, *Q(0), *TP, SALE("Tricerátops", 0), SFX("tada", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "carcajada", 0), CARA("PIPO", "risa", 0)],
             4: [*VA, *Q(0, 1), *TP, SOM("Rorro", 4.2, 0), SFX("paso_gigante", 0), SFX("suspenso", 1), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), CARA("PIPO", "miedo", 0), A("PIPO", "temblar", 1)],
@@ -72,7 +72,7 @@ CORTOS4 = {
         st={0: [PC("TOTO", 1, 0.3, z=1.5), *VA, *Q(0, 1), *TP, WALK("ZUMBI", (0.75, 0.6), 0, alto=1.2, libre=True, ya=True), SFX("estornudo", 0), SFX("whoosh", 0), A("PIPO", "girar", 0), A("TOTO", "girar", 0), A("ZUMBI", "girar", 0), CARA("PIPO", "sorpresa", 0), CARA("TOTO", "verguenza", 1)],
             1: [PC("ZUMBI", 1, 0.1), *VA, *Q(0, 1), *TP, WALK("ZUMBI", (0.75, 0.3), 0, alto=1.0, libre=True, ya=True), SFX("plop", 1, at="fin"), A("TOTO", "senalar", 0, hacia="ZUMBI"), A("ZUMBI", "saltar_alto", 1, palabra=4), CARA("PIPO", "risa", 1)],
             2: [PC("PIPO", 1, 0.4), *VA, *Q(0, 1), *TP, WALK("ZUMBI", (0.75, 0.6), 0, alto=1.2, libre=True, ya=True), SFX("temblor", 0), A("TOTO", "saltitos", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1), CARA("TOTO", "verguenza", 1)],
-            3: [PC("TOTO", 1, 0.0, 0.6, z=1.5), PP((0.8, 2.0, 2.2), 2, 0.35, 1.0, z=1.3), PC("PIPO", 3, 0.3, 1.0, z=1.4), *VA, *Q(0, 1, 2, 3), *_cast(("TOTO", (-0.2, -1.0)), ("PIPO", (1.72, -0.9)), ("G:Rosaura", (0.8, 2.4))), SFX("paso_gigante", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "saltitos", 1), CARA("PIPO", "risa", 1), CARA("TOTO", "miedo", 2), CARA("PIPO", "miedo", 2), A("TOTO", "temblar", 3), A("PIPO", "saltar_alto", 3)]},
+            3: [PC("TOTO", 1, 0.0, 0.6, z=1.5), PP((0.75, 1.2, 1.9), 2, 0.35, 1.0, z=1.0), PC("PIPO", 3, 0.3, 1.0, z=1.4), *VA, *Q(0, 1, 2, 3), *_cast(("TOTO", (-0.2, -1.0)), ("PIPO", (1.72, -0.9)), ("G:Rosaura", (0.8, 2.4))), SFX("paso_gigante", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "saltitos", 1), CARA("PIPO", "risa", 1), CARA("TOTO", "miedo", 2), CARA("PIPO", "miedo", 2), A("TOTO", "temblar", 3), A("PIPO", "saltar_alto", 3)]},
         texto=[(0, "¡ACHÍÍÍS!", "celeste"), (1, "¿QUIÉN FUE?", "oro"), (3, "¡CHIS!", "oro"), (4, "¿EL VOLCÁN?", "rojo"), (6, "¡ROSAURA!", "rosa"), (8, "¡ACHÍÍÍS!", "celeste"), (9, "¡OTRA VEZ!", "rojo")]),
 
     126: dict(id="dino_o_no", titulo="¿Dinosaurio o NO? 🦖 Adivina por la sombra", s=[
@@ -151,8 +151,8 @@ CORTOS4 = {
         ("valle_dinos", ["4"], "TOTO PIPO", [L("PIPO", "¡Yo también soy dinosaurio!"), L("TOTO", "¡CUATRO! ¡Uy, uy, uy!")])],
         st={0: [*VA, *Q(0), *TP, SFX("paso_gigante", 0), A("TOTO", "saltar_alto", 0), A("PIPO", "saltitos", 0)],
             1: [*VA, *Q(0), *TP, SALE("Rorro", 0, x=0.75, y=-3.0), SFX("plop", 0), SFX("ding", 0, at="fin"), A("TOTO", "saltitos", 0), A("G:Rorro", "saltitos", 0)],
-            2: [*VA, *Q(0), *_cast(("TOTO", (-0.2, -0.8))), SALE("Rorro", 0, x=0.75, y=-3.0), SALE("Rugi", 0, x=1.55, y=-1.2), SFX("plop2", 0), SFX("ding", 0, at="fin"), A("TOTO", "saltitos", 0), A("G:Rugi", "saltar_alto", 0)],
-            3: [*VA, *Q(0, 1), *_cast(("TOTO", (-0.2, -0.8))), SALE("Rorro", 0, x=0.75, y=-3.0), SALE("Rugi", 0, x=1.55, y=-1.2), SALE("Braquiosaurio", 0, x=0.75, y=5.0), SFX("paso_gigante", 0), SFX("tada", 1), CARA("TOTO", "sorpresa", 0, 0), A("TOTO", "saltar_alto", 1), CARA("TOTO", "risa", 1)],
+            2: [*VA, *Q(0), *_cast(("TOTO", (-0.2, -0.8))), SALE("Rorro", 0, x=0.75, y=-3.0), SALE("Rugi", 0, x=1.42, y=-1.2), SFX("plop2", 0), SFX("ding", 0, at="fin"), A("TOTO", "saltitos", 0), A("G:Rugi", "saltar_alto", 0)],
+            3: [PC("TOTO", 1, 0.0, 1.0, z=1.5), *VA, *Q(0, 1), *_cast(("TOTO", (-0.2, -0.8))), SALE("Rorro", 0, x=0.75, y=-3.0), SALE("Rugi", 0, x=1.42, y=-1.2), SALE("Braquiosaurio", 0, x=0.75, y=5.0), SFX("paso_gigante", 0), SFX("tada", 1), CARA("TOTO", "sorpresa", 0, 0), A("TOTO", "saltar_alto", 1), CARA("TOTO", "risa", 1)],
             4: [*VA, *Q(0, 1), *TP, SFX("error", 0), SFX("duda", 1), A("PIPO", "saltar_alto", 0), A("TOTO", "girar", 1), CARA("TOTO", "sorpresa", 0)],
             5: [*VA, *Q(0, 1), *TP, SFX("tada", 0), SFX("boing", 1), A("PIPO", "brazos_arriba", 0), dict(mode="sparkle", who="PIPO", frm=0), CARA("PIPO", "risa", 0), CARA("TOTO", "sorpresa", 0), A("TOTO", "saltar_alto", 1), A("PIPO", "saltitos", 1)]},
         texto=[(0, "¡CUENTA!", "oro"), (1, "1", "celeste"), (2, "2", "verde"), (3, "3", "rosa"), (4, "¿TRES?", "oro"), (5, "¡FALTA UNO!", "rojo"), (7, "¡BOMBOLÍN!", "verde"), (8, "¡4!", "oro")]),
@@ -167,9 +167,9 @@ CORTOS4 = {
         st={0: [*JA, *Q(0, 1), *TP, _ARB, SFX("gallina", 0), SFX("gallina", 1, at="fin"), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
             1: [*JA, *Q(0), *TP, SALE("Gallina", 0, y=CH), SFX("tada", 0), A("PIPO", "saltitos", 0), A("G:Gallina", "saltitos", 0), CARA("TOTO", "risa", 0)],
             2: [*JA, *Q(0, 1), *TP, _ARB, SFX("camello", 0), SFX("camello2", 1, at="fin"), A("TOTO", "saltitos", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1), CARA("TOTO", "verguenza", 1)],
-            3: [*JA, *Q(0), *TP, SALE("Camilo", 0), SFX("tada", 0), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0)],
+            3: [*JA, *Q(0), *TP, SALE("Camilo", 0, y=3.0), SFX("tada", 0), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0)],
             4: [*JA, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, 3.0))), _ARB, WALK("ZUMBI", (0.75, 3.0), 0, alto=0.1, libre=True, ya=True), SFX("ronquido", 0), SFX("ronquido", 1, at="fin"), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), A("PIPO", "estirarse", 1)],
-            5: [*JA, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, -0.2))), WALK("ZUMBI", (0.75, -0.2), 0, alto=0.9, libre=True, ya=True), A("ZUMBI", "dormir", 0, hasta=0), SFX("ronquido", 0), SFX("boing", 1), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)]},
+            5: [PP((0.6, -0.4, 0.9), 0, 0.4, 1.0, z=1.15), *JA, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, -0.2))), WALK("ZUMBI", (0.75, -0.2), 0, alto=0.9, libre=True, ya=True), A("ZUMBI", "dormir", 0, hasta=0), SFX("ronquido", 0), SFX("boing", 1), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)]},
         texto=[(0, "¿QUÉ SUENA?", "oro"), (2, "¡GALLINA!", "verde"), (3, "¿UN TRACTOR?", "rojo"), (5, "¡CAMELLO!", "verde"), (6, "¿UN OSO?", "rojo"), (8, "¡ZUMBI!", "oro")]),
 
     133: dict(id="curita", titulo="¡Ay, me LASTIMÉ! 🩹 Canción de la curita para niños", cancion=dict(id="curita", desde=0.9, corte=(23.3, 23.3), aire=0.0, fin=34.5, mapa=[
@@ -208,9 +208,12 @@ CORTOS4 = {
         st={0: [PP((0.72, -1.0, 0.8), 0, 0.5, z=1.08), *DE, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), G("corona39", (0.95, -2.9), 0.75, 0), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("brillito", 0), SFX("suspenso", 1), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
             1: [*DE, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), ON("corona39", "TOTO", 0, at=(0.0, 0.02), w=0.55, mano=False), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("tada", 0), SFX("error", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "verguenza", 1), A("ZUMBI", "girar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
             2: [PP((0.75, 0.6, 1.0), 0, 0.0, 1.0, z=1.0), PP((0.75, 0.6, 1.0), 1, 0.0, 1.0, z=1.0), *DE, *Q(0, 1), *TP, SOM("Melchor", 3.6, 0), SFX("cascabeles", 0), SFX("suspenso", 1), A("PIPO", "senalar", 0), CARA("PIPO", "sorpresa", 0), A("TOTO", "estirarse", 1), CARA("TOTO", "sorpresa", 0)],
-            3: [*DE, *Q(0, 1, 2), *TP, SALE("Melchor", 0), SFX("tada", 0), SFX("duda", 1), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 0), A("TOTO", "saltitos", 1), CARA("TOTO", "risa", 1), A("TOTO", "dormir", 2), SFX("ronquido", 2, at="fin"), CARA("PIPO", "risa", 2)]},
+            3: [PC("TOTO", 1, 0.0, 1.0, z=1.5), *DE, *Q(0, 1, 2), *TP, SALE("Melchor", 0), SFX("tada", 0), SFX("duda", 1), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 0), A("TOTO", "saltitos", 1), CARA("TOTO", "risa", 1), A("TOTO", "dormir", 2), SFX("ronquido", 2, at="fin"), CARA("PIPO", "risa", 2)]},
         texto=[(0, "¿DE QUIÉN ES?", "oro"), (2, "¡SOY EL REY!", "rojo"), (3, "¡NOOO!", "rojo"), (5, "¿QUIÉN ES?", "oro"), (6, "¡UN REY MAGO!", "verde"), (7, "¿MI REGALO?", "oro"), (8, "¡A DORMIR!", "celeste")]),
 }
+
+
+_JUNTOS = ("sombra_gigante", "dino_o_no", "sombra_animales", "sonido_animal")
 
 
 def _planos(c):
@@ -221,6 +224,8 @@ def _planos(c):
         # el que aparece (SALE o volando) ya está en su lugar en el primer cuadro: si «llega», empuja a los demás fuera del cuadro
         st += _cast(*[(x["who"], tuple(x["to"])) for x in st if x.get("mode") == "walk" and x.get("ya") and x["frm"] == 0])
         inv = "G:" in elenco   # con un invitado en el medio nadie entra entero de cerca: plano abierto
+        if inv and c["id"] in _JUNTOS:  # el invitado ocupa el medio: Toto y Bombolín, un paso atrás y más juntos, así entran los dos
+            st[:] = [x for x in st if x not in TP] + _cast(("TOTO", (-0.1, 0.2)), ("PIPO", (1.56, 0.3)))
         for i, fr in enumerate(frases):
             quien, texto = fr[0], fr[1]
             ya = sorted((x["desde"], x["fin"]) for x in st if x.get("mode") == "cam" and x.get("corte") and x["frm"] == i)
