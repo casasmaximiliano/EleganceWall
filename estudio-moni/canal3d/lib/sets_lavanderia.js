@@ -76,6 +76,7 @@ export function texCartel(K, lineas, o = {}) {
     if (o.fondo) { c.beginPath(); c.roundRect(0, 0, w, h, r); c.fillStyle = o.fondo; c.fill() }
     if (o.borde) { const b = o.borde[1]; c.beginPath(); c.roundRect(b / 2 + 4, b / 2 + 4, w - b - 8, h - b - 8, Math.max(2, r - b / 2)); c.strokeStyle = o.borde[0]; c.lineWidth = b; c.stroke() }
     if (o.espejo) { c.translate(w, 0); c.scale(-1, 1) }
+    if (o.kern === false) c.fontKerning = 'none';   // opcional: con kerning, Fredoka funde la I con la V
     if (o.rot) { c.translate(w / 2, h / 2); c.rotate(o.rot); c.translate(-w / 2, -h / 2) }
     const px0 = L.map(l => l.px ?? h * .66 / L.length), alto = px0.reduce((a, p) => a + p * 1.08, 0); let y = h / 2 - alto / 2;
     L.forEach((l, i) => { let px = px0[i]; c.font = FUENTE(px, l.peso); const mw = c.measureText(l.t).width, max = w * (o.margen ?? .88); if (mw > max) { px *= max / mw; c.font = FUENTE(px, l.peso) }

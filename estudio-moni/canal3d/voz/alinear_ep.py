@@ -120,7 +120,7 @@ def asignar(trs, textos):
 SOLO = [int(x) for x in sys.argv[sys.argv.index('--tandas') + 1].split(',')] if '--tandas' in sys.argv else None
 previo = {(r['sec'], r['n']): r for r in json.load(open(f'{D}/lineas.json'))} if os.path.exists(f'{D}/lineas.json') else {}
 res = []
-# ajustes a mano (voz/epNN/ajustes.json): {"fino": [tandas], "cortes": {"s00_l03": [t0, t1]}, "revisadas": ["s03_l09"]}
+# ajustes a mano (voz/epNN/ajustes.json): {"fino": [tandas], "cortes": {"s00_l03": [t0, t1]}, "revisadas": ["s03_l09"], "fijas": [líneas regrabadas sueltas]}
 AJ = json.load(open(f'{D}/ajustes.json')) if os.path.exists(f'{D}/ajustes.json') else {}
 FINO = '--fino' in sys.argv
 parecido = lambda a, b: round(difflib.SequenceMatcher(None, norm(a), norm(b)).ratio(), 2)
@@ -157,6 +157,8 @@ for tj in sorted(glob.glob(f'{D}/tanda_*.json'), key=lambda p: int(re.findall(r'
     for (a, b), l in zip(cortes_, t['lineas']):
         t0, t1 = max(0, segs[a][0] - .04), segs[b - 1][1] + .06
         clave_l = f"s{l['sec']:02d}_l{l['n']:02d}"
+        if clave_l in AJ.get('fijas', []):   # línea regrabada suelta: no se recorta de la tanda
+            res.append(previo[(l['sec'], l['n'])]); continue
         t0, t1 = AJ.get('cortes', {}).get(clave_l, (t0, t1))
         o = f"{D}/lineas/{clave_l}.wav"
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', wav, o], check=True)

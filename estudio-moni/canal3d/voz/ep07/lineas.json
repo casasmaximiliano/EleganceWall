@@ -985,9 +985,8 @@
   "quien": "JEN",
   "texto": "Card or coins, Brock.",
   "wav": "lineas/s09_l09.wav",
-  "dur": 1.568,
-  "oido": "quarter coins, Brock",
-  "sim": 0.79,
-  "revisada": true
+  "dur": 1.72,
+  "oido": "card or coins, Brock?",
+  "sim": 1.0
  }
 ]

@@ -82,7 +82,7 @@ export const TOMAS = {
     const t = await TU(M, {x: .12, y: 0, z: -1.55, ry: -2.35, expr: 'canchera', tramos: [[0, 'interact-right']]});
     derecho(M, t, enMano(M, t, g => destornillador(K, {parent: g, ry: PI / 2, s: .9}), {x: .26, y: .02, z: .08}));
     K.tick(tt => q.lector(tt >= t0, tt >= t0 + .5));
-    const c = cartel(K, 'CARD READER', .6, .14, -.85, .36, -1.8, {fondo: '#2d4f8a', col: '#ffffff'}); pop(K, c, t0);
+    const c = cartel(K, 'CARD READER', .6, .14, -.85, 1.42, -1.8, {fondo: '#2d4f8a', col: '#ffffff'}); pop(K, c, t0);
     return mira(M, p, [-2.3, 1.5, .15], [-1.9, 1.38, -.25], [-.15, .9, -1.75], [-.18, .9, -1.75], 36) },
   // tres máquinas y a cada una le brota su lector; cartel 3 × $329 (el recibo va a la derecha). p.ev[0] = primero
   async e7b_lectores(M, p) { const K = await mesa(M, {fondo: '#9bd6c8', mesaC: '#e6ded2'}), t0 = ev(p, 0, .4);
@@ -111,7 +111,7 @@ export const TOMAS = {
   // ventas que suben: tres pilas de latas con su mes y su monto, cada una en su palabra. p.ev = [marzo, abril, junio]
   async e7b_ventas(M, p) { const K = await mesa(M, {fondo: '#ffd27a', mesaC: '#8a5a3c'}), d = D(p);
     [['MAR', '$1,350', 3, VEND.rojo, -1.15], ['APR', '$1,700', 5, VEND.naranja, 0], ['JUN', '$1,970', 7, VEND.turquesa, 1.15]].forEach(([mes, monto, n, col, x], i) => { const t0 = ev(p, i, .3 + i * 1.2), g = K.grupo(x, .752, 0);
-      for (let k = 0; k < n; k++) cae(K, cajaLatas(K, {parent: g, y: k * .15, nx: 5, nz: 2, color: col, ry: ((k * 7) % 5 - 2) * .04}), t0 + k * .05 - .1, .6, .35);
+      for (let k = 0; k < n; k++) cae(K, cajaLatas(K, {parent: g, y: k * .15, nx: 5, nz: 2, color: col, ry: ((k * 7) % 5 - 2) * .04}), i ? t0 + k * .05 - .1 : k * .05 - .3, .6, .35);   // la primera pila ya cae en t=0
       const c = cartel(K, [mes, monto], .82, .46, x, .752 + n * .17 + .38, .05); pop(K, c, t0) });
     return mira(M, p, [.5, 2.25, 5.4], [-.15, 2.2, 4.9], [0, 1.62, 0], [.05, 1.65, 0]) },
   // junio de cerca: la pila más alta, $1,970
@@ -203,11 +203,11 @@ export const TOMAS = {
       for (let i = 0; i < 12; i++) { const x = -.75 + (i % 4) * .5, y = 1.98 - ((i / 4) | 0) * .4; const c = cartel(K, String(i + 1), .4, .32, x, y, 0); pop(K, c, .05 + i * .015); const m = cartel(K, i === 11 ? '✓' : '✕', .2, .18, x, y, .08, {fondo: i === 11 ? '#44e07a' : VEND.rojo, col: '#ffffff'}); pop(K, m, t0 + i * .13) }
       return mira(M, p, [.2, 1.9, 4.0], [.08, 1.8, 3.6], [0, 1.65, 0], [0, 1.65, 0], 32) }
     const s = await setDescanso(M, {calor: .95, apagada: false}), K = kit(M), q = s.piezas.bebidas; q.encendida(false);
-    const tec = await TECNICO(M, {expr: 'neutra', tramos: [[0, 'idle']]}); C.acostar(tec, {x: .35, y: .16, z: -1.35, rz: PI / 2, ry: .15});
+    const tec = await TECNICO(M, {expr: 'neutra', tramos: [[0, 'idle']]}); C.acostar(tec, {x: .35, y: .33, z: -1.35, rz: PI / 2, ry: .15});
     const lin = K.grupo(-1.25, .1, -1.2); K.cy(.05, .24, '#ffd23f', 0, 0, 0, {parent: lin, rz: PI / 2}); K.sp(.055, K.mat('#fff6c9', {e: '#fff1a8', ei: 2.2}), -.13, 0, 0, {parent: lin});
     const t = await TU(M, {x: 1.15, y: 0, z: -1.45, ry: -.6, expr: 'preocupada'});
-    if (v === 'saca') { const g = K.grupo(-.25, .45, -.85); compresor(K, {parent: g, s: 1.5}); K.tick(tt => { g.position.y = lerp(.25, .8, ease(u01(tt, .1, .9))); g.rotation.y = tt * .5 });
-      const c = cartel(K, 'COMPRESSOR', .68, .16, -.08, 1.4, -.85, {fondo: '#23252d', col: '#ffd23f'}); pop(K, c, ev(p, 0, .6));
+    if (v === 'saca') { const g = K.grupo(.5, 0, -.5); compresor(K, {parent: g, s: 1.5}); K.tick(tt => { g.position.y = .015 * Math.abs(Math.sin(tt * 9)) * (1 - u01(tt, .3, .8)); g.rotation.y = .5 * ease(u01(tt, .1, .9)) });   // apoyado al lado, sin atravesar al técnico
+      const c = cartel(K, 'COMPRESSOR', .68, .16, .5, .72, -.45, {fondo: '#23252d', col: '#ffd23f'}); pop(K, c, ev(p, 0, .6));
       return mira(M, p, [.55, 1.65, 2.5], [.35, 1.45, 2.05], [.35, .62, -1.1], [.3, .64, -1.1], 36) }
     return mira(M, p, [1.0, 2.0, 3.0], [.6, 1.8, 2.5], [-.1, .45, -1.5], [-.15, .45, -1.5], 36) },
   // el compresor en primer plano: la parte que hace el frío
@@ -370,7 +370,7 @@ export const TOMAS = {
   // el motel de noche, cartel de la Ruta 66. p.v: 'cartel' | 'una' (a la 1 a. m. alguien compra agua)
   async e7b_noche_motel(M, p) { const v = p.v ?? 'cartel', s = await setMotel(M, {hora: 'noche'}), K = kit(M), q = s.piezas.maquina;
     if (v === 'una') { const t0 = ev(p, 0, 1.0); const o = await OFICINISTA(M, 3, {x: -.72, y: .05, z: -.95, ry: 1.05, expr: 'cansada', tramos: [[0, 'interact-right'], [t0, 'idle']]}); cambia(M, o, 'cansada', 'feliz', t0 + .3); q.caer(t0);
-      const c = cartel(K, '1:00 AM', .55, .18, .15, 2.18, -1.25, {fondo: '#14161f', col: '#8ff0c0'}); pop(K, c, .2);
+      const c = cartel(K, '1:00 AM', .55, .18, .15, 1.84, -1.25, {fondo: '#14161f', col: '#8ff0c0'}); pop(K, c, .2);
       return mira(M, p, [1.4, 1.55, 2.3], [1.0, 1.42, 1.7], [-.2, 1.05, -1.4], [-.2, 1.05, -1.4], 34) }
     return mira(M, p, [1.1, 2.1, 7.0], [-.2, 2.05, 5.8], [-1.6, 1.85, -1.1], [-1.9, 1.9, -1.0], 38) }};
 

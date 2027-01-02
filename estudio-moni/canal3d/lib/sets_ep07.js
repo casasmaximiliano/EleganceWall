@@ -16,7 +16,9 @@ function lienzoVivo(K, w, h, dibujar, inicial) { const cv = document.createEleme
   const poner = (...a) => { const k = JSON.stringify(a); if (k === ult) return; ult = k; c.clearRect(0, 0, w, h); dibujar(c, w, h, ...a); tx.needsUpdate = true }; poner(...inicial); return {tx, poner} }
 const escribir = (c, s, x, y, px, col, al = 'center', ancho = 1e9) => { c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; let f = px; c.font = `700 ${f}px Fredoka, Arial, sans-serif`; while (c.measureText(s).width > ancho && f > 10) c.font = `700 ${f -= 2}px Fredoka, Arial, sans-serif`; c.fillText(s, x, y) };
 // placa con texto (mira a +z, centro en x,y,z)
-export function placa(K, lineas, w, h, o = {}) { const g = G(K, o); K.rb(w, h, .03, o.fondo ?? '#fff8ec', 0, 0, 0, {parent: g, rad: .012}); K.panel(w * .94, h * .86, texCartel(K, [].concat(lineas).map(t => ({t, col: o.col ?? P.tinta})), {w: 800, h: Math.max(60, Math.round(800 * h * .86 / (w * .94))), margen: .92}), 0, 0, .0365, {parent: g, alpha: true, ei: o.ei ?? .35}); return g }
+// {kern: false} solo si el texto lleva 'IV' (PASSIVE, DRIVING, FIVE), para no cambiar los demás carteles
+export const sinIV = lineas => [].concat(lineas).some(t => /IV/.test(t.t ?? t)) ? {kern: false} : {};
+export function placa(K, lineas, w, h, o = {}) { const g = G(K, o); K.rb(w, h, .03, o.fondo ?? '#fff8ec', 0, 0, 0, {parent: g, rad: .012}); K.panel(w * .94, h * .86, texCartel(K, [].concat(lineas).map(t => ({t, col: o.col ?? P.tinta})), {w: 800, h: Math.max(60, Math.round(800 * h * .86 / (w * .94))), margen: .92, ...sinIV(lineas)}), 0, 0, .0365, {parent: g, alpha: true, ei: o.ei ?? .35}); return g }
 function relleno(M, x, y, z, int = 6, color = '#ffdcae', alcance = 8) { const l = new M.THREE.PointLight(color, int, alcance, 1.3); l.position.set(x, y, z); M.S.add(l); return l }
 
 // ================================================================= LA EXPENDEDORA

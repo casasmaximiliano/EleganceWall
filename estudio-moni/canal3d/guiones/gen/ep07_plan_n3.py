@@ -42,6 +42,7 @@ def rec(id, k, w, title, icon, max, total, hasta, no):
             "states": [{"t": 0, "mode": "big", "x": 1650, "y": 36, "s": .58}]}
 def rl(id, k, w, icon, ing, esp, v): return {"c": "recibo_linea", "id": id, "icon": icon, "label": sub(ing, esp), "amount": v, "en": at(k, w)}
 
+BAJA = [{"en": 0, "dur": "fin", "gan": -4, "rampa": .3}]   # el remate: música y efectos 4 dB más abajo
 L = {}
 def linea(k, toma, subt=None, **extra): L[k] = {"toma": toma, **({"sub": subt} if subt else {}), **extra}
 
@@ -68,7 +69,7 @@ k = 's07_l04'
 linea(k, cortes(k, (None, 'comedor', 'levantaj', .1)) + [T('comedor', 'lapicera', round((LIN[k]['dur'] + .1) / LIN[k]['dur'], 3), ev=.55)],
     sub('Your sister puts her pen on the check.', 'Tu hermana deja su lapicera sobre el cheque.'), sfx=[{"s": "click_luz", "en": 1.0, "mas": .65, "gan": -6}], pausa=1.7)
 k = 's07_l05'
-linea(k, cortes(k, (None, 'comedor', 'jenhabla'), (.55, 'comedor', 'techo')), sub('“Tell them whose handwriting that is, Brock.”', '«Deciles de quién es esa letra, Brock.»'), hud=[quien('JEN', 1.8)])
+linea(k, cortes(k, (None, 'comedor', 'jenhabla'), (.55, 'comedor', 'techo')), sub('“Tell them whose handwriting that is, Brock.”', '«Deciles de quién es esa letra, Brock.»'), hud=[quien('JEN', 1.0)])
 k = 's07_l06'
 linea(k, cortes(k, (None, 'papeles', 'letra'), ('Same loops', 'papeles', 'cerca', 'purple')),
     SUBS(k, (None, 'You open the notebook next to her grocery list.', 'Abrís la libreta al lado de su lista de compras.'), ('Same loops', 'Same loops. Same purple.', 'La misma letra. El mismo violeta.')),
@@ -171,7 +172,7 @@ linea(k, cortes(k, (None, 'cuenta', 'venta2'), ('and leaves', 'cuenta', 'queda2'
 k = 's09_l05'
 linea(k, cortes(k, (None, 'equipo', 'juntos', 'work'), ('goes to', 'equipo', 'cargas'), ('If nothing', 'equipo', 'candado', 'padlocked')),
     SUBS(k, (None, 'Split the work,', 'Repartís el trabajo,'), ('your hour', 'and your hour goes to about $16.', 'y tu hora pasa a unos $16.'), ('If nothing', 'If nothing else gets padlocked.', 'Si no le ponen candado a nada más.')),
-    hud=[{"c": "callout", "at": {"x": 1000, "y": 300}, "dx": 250, "dy": -110, "icon": "clock", "text": sub('$16.09/h each', '$16.09/h cada una'), "en": at(k, 'sixteen'), "hasta": 1.9}],
+    hud=[{"c": "callout", "at": {"x": 1000, "y": 300}, "dx": 250, "dy": -110, "icon": "clock", "text": sub('$16.09/h each', '$16.09/h cada una'), "en": at(k, 'sixteen'), "hasta": 1.4}],
     sfx=[sfx("pop", k, 'sixteen'), sfx("golpe_grave", k, 'padlocked', -9)], pausa=.6)
 k = 's09_l06'
 d6 = LIN[k]['dur']
@@ -186,11 +187,11 @@ k = 's09_l07'
 linea(k, cortes(k, (None, 'comedor', 'para'), (.66, 'comedor', 'bolsillos', 0.3)), sub('On your way out, Brock stops at the machine.', 'Cuando te vas, Brock frena frente a la máquina.'))
 k = 's09_l08'
 linea(k, cortes(k, (None, 'comedor', 'pide'), ('Family', 'comedor', 'pidemaq', 'Family')),
-    SUBS(k, (None, '“Can I get a Snickers?', '«¿Me das un Snickers?'), ('Family', 'Family price.”', 'Precio de familia.»')), hud=[quien('BROCK', 2.0)])
+    SUBS(k, (None, '“Can I get a Snickers?', '«¿Me das un Snickers?'), ('Family', 'Family price.”', 'Precio de familia.»')), hud=[quien('BROCK', 2.0)], fondo_gan=BAJA)
 k = 's09_l09'
 D9 = LIN[k]['dur']; ESP = 1.25; FIN = 8.3     # ESP: la cara de Brock después del remate; FIN: el cierre sin voz
 linea(k, cortes(k, (None, 'comedor', 'senala'), (round((D9 + .1) / D9, 3), 'comedor', 'mira')) + [T('cierre', None, round((D9 + ESP) / D9, 4))],
-    sub('“Card or coins, Brock.”', '«Tarjeta o monedas, Brock.»'), hud=[quien('JEN', 1.5)],
+    sub('“Card or coins, Brock.”', '«Tarjeta o monedas, Brock.»'), hud=[quien('JEN', 1.5)], fondo_gan=BAJA,
     sfx=[sfx("ding", k, None, -16), {"s": "whoosh", "en": 1.0, "mas": ESP - .1, "gan": -14}], pausa=round(ESP + FIN - 1.5, 2))
 
 def nivel(n, icon, en, es, toma, p, mas=0): return {"dur": 2.4 + mas, "toma": toma, "p": p,

@@ -130,7 +130,7 @@ k = 's02_l08'; linea(k, P_('cocina', 'lata'), ("That's", P_('cocina', 'billetes'
 k = 's02_l09'; linea(k, P_('cocina', 'llama'), ("He doesn't", P_('sillon', 'general'), -.1), ('He naps', P_('sillon', 'antifaz'), -.1),
   sub=SUBS(k, (None, 'You call about the other $750.', 'Llamás por los otros $750.'), ("He doesn't", 'He doesn’t answer on Saturdays.', 'Los sábados no atiende.'), ('He naps', 'He naps on Saturdays.', 'Los sábados duerme la siesta.')),
   hud=[{'c': 'barras', **at(k, 'seven hundred', -.2), 'hasta': round(LIN[k]['dur'] - seg(k, 'seven hundred') + .2, 2), 'x': 1580, 'y': 470, 'w': 600, 'h': 560, 'items': [{'v': 2000, 'icon': 'receipt', 'color': ORO, 'label': S('NOTEBOOK', 'LIBRETA')}, {'v': N.ventas_mes['Jan'], 'icon': 'calendar', 'color': ROJO, 'label': S('JANUARY', 'ENERO')}]},
-       CO(k, 'seven hundred', (90, 800), 30, -220, 'alert', 'missing $750', ROJO, h=1.7)],
+       CO(k, 'seven hundred', (1292, 330), -160, -190, 'alert', 'missing $750', ROJO, h=1.2, mas=-.15)],
   caja=[CJ(k, N.res['Jan']['caja'], 'He naps')],
   sfx=[FX(k, 'tic_tac', None, -14, 0, hasta=1.2), FX(k, 'drain', 'seven hundred', -12), FX(k, 'pop', 'He naps', -12)])
 
