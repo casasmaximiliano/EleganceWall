@@ -48,6 +48,9 @@ def _lista(V, theme):
     if theme in PLANTAS:
         return PLANTAS[theme]
     out = []
+    import hogar
+    if theme in hogar.CASAS:  # adentro no hay viento (y la maceta deformaba los ladrillos de al lado)
+        return out
     for o in (getattr(V, "cfg", None) or {}).get("obstaculos", []) or []:
         if any(n in o.get("nombre", "") for n in NOMBRES) and "navidad" not in o.get("nombre", ""):
             h = o.get("alto") or 1.2
@@ -194,7 +197,7 @@ def campos(V, theme, W, H, ox, D, big=None):
 
 
 FUERZA = 1.5
-FIJOS = {"meadow": [(6.0, 7.6, 0.62)]}
+FIJOS = {"meadow": [(6.0, 7.6, 0.62), (-6.0, 16.0, 4.2)]}
 
 
 def rafaga(x, y, tt):

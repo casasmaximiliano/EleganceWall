@@ -1360,6 +1360,21 @@ class Painter:
             self._rz = (k0, viento.lista_roces(F["pl"], esc))
         return [(k, tt - t) for t, k, _ in self._rz[1] if 0 <= tt - t < 1.6]
 
+    def _fuego(self, fr, theme, big, win, tt):
+        """Las llamas de la chimenea de Abu (fuego.py, 2/1/2027)."""
+        import fuego
+        V = self.mcur["V"]
+        if not fuego.ON or theme not in fuego.HOGARES or V.tira:
+            return fr
+        key = ("fuego", theme, self.mcur["vn"], round(float(self.mcur["ox"] or 0)))
+        if key not in self._mbg:
+            try:
+                self._mbg[key] = fuego.preparar(V, big, theme, self.W, self.H, self.mcur["ox"], self.mcur["D"])
+            except Exception as e:  # noqa: BLE001
+                print("AVISO fuego:", theme, self.mcur["vn"], repr(e), flush=True)
+                self._mbg[key] = None
+        return fr if self._mbg[key] is None else fuego.aplicar(fr, self._mbg[key], big, win, tt)
+
     def _lava(self, fr, theme, big, win, tt):
         """Los ríos del volcán corren (lava.py, 2/1/2027)."""
         import lava
@@ -4668,6 +4683,7 @@ class Painter:
                 if MEJORAS:
                     fr = self._viento(fr, theme, (x0, y0, x1, y1), tt)
                     fr = self._lava(fr, theme, big, (x0, y0, x1, y1), tt)
+                    fr = self._fuego(fr, theme, big, (x0, y0, x1, y1), tt)
                     zz = W / max(1.0, x1 - x0)  # cuánto se acercó la cámara
                     if zz > 1.18:  # mejora 6: primer plano = el fondo se desenfoca (los personajes siguen nítidos)
                         fr = fr.filter(ImageFilter.GaussianBlur(float(min(3.2, (zz - 1.18) * 7) * W / 1920)))

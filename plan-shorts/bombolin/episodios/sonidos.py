@@ -262,5 +262,7 @@ def colchon(segs, nsamp, duck, ref, leer, suave, sr=44100):
     g = ref * 10 ** ((DB_AMB + (DB_AMB_VOZ - DB_AMB) * duck) / 20)
     for nom, env in sel.items():
         x = leer(nom)
+        if nom in ("amb_fuego", "amb_lava", "amb_viento"):  # grabados a otro volumen: parejos con los demás (amb_plaza = 0,033)
+            x = x * min(3.0, 0.033 * float(np.abs(x).max() or 1) / 0.9 / max(1e-4, float(np.sqrt(np.mean(x ** 2)))))
         out += np.tile(x, nsamp // len(x) + 1)[:nsamp] * suave(env, 1.0) * g
     return out
