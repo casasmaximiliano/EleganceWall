@@ -205,3 +205,12 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Soplar:** `A(w, "soplar", 0, palabra=n)` + `dict(mode="rafaga", who=w, frm=0, lado=1, chico=True, palabra=n)` + `CARA(w, "sorpresa", 0)`: una bocanada de aire que sale de la boca en esa palabra.
 - **Cámara en canciones:** `CAM(..., punto=(x, y, alto), zoom=z)` queda encuadrada desde el primer cuadro (antes parpadeaba el plano lejano en cada corte); dos planos cercanos seguidos se unen sin volver al lejano.
 - **Efectos dentro de las canciones:** `SFX(...)` ya suena en las escenas cantadas desde el día 33 (antes se perdían). Bocas quietas hasta que empieza la voz.
+
+## Reyes Magos, Camilo y el desierto (capítulos del 4 y 5/1, hecho el 1 y 2/1)
+- **Invitados** (`3d/invitados39.py`, `3d/camello.py`, costados con `3d/rig39.py`): `G:Melchor`, `G:Gaspar`, `G:Baltasar`, `G:Camilo`. Poses de Camilo con `POSE(CA, …)`: «Camilo corona», «Camilo echado», «Camilo corona echado», «Camilo corona patita» (pata delantera levantada), «Camilo panza», «Camilo dormido»; «Melchor sin corona». Las poses con boca propia hablan y cambian de cara solas.
+- **Fondos:** `desierto`, `desierto_seco`, `noche_desierto`, `noche_desierto_seco` (vistas general, oasis, duna, cielo…), `casaabu_luna` (ventana con luna).
+- **Objetos `objetos39.py`:** `regalo39` y `regalo39_abierto`, `bolsa39`, `bolsa39_vacia`, `monton39`, `corona39`, `coco39`, `zapato39` (zapatote), `zapatos39`, `pizza39`, `soga39`, `soga39_larga`, `estrella39`, `melena39`, `espina39`, `cactus39`, `pasto39`, `balde39`, `rueda39`, etiquetas `etiqueta39_pies|pestanas|jorobas`.
+- **Soga entre dos personajes:** `ON("soga39_larga", A, 0, 5, at=(mano), une=(B, (x, y)), mano=False, fijo=True)`; se afloja sola y se tensa cuando A hace «jalar».
+- **Llevar a alguien en brazos o ir montado:** los dos con `junto="nombre"`, `libre=True` y el MISMO `dur=`; el de arriba con `VUELA(..., alto)`. Ejemplos en `eps_35_nuevo.py` (carro, alza, globo).
+- **Rastro de huellas:** modo `rastro`. **Tarjeta con pista:** modo `ficha`. **Tormenta de arena**, **laguna** y `cielo_tarde` también son modos.
+- **Canciones** `eps_34`/`eps_35`: «¿De quién es?» y «Camilo se sentó» (`episodios/cancion_camilo.py`).

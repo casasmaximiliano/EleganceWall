@@ -169,3 +169,14 @@
 - **Al salir corriendo**, el que habla espera: `CORRE(quien, adonde, f, delay=1.3)`.
 - **`3d/caras_lado.py`**: emociones de los cinco cuando giran (24°, 45° y 90°). Antes solo existían de frente: girados, sonreían aunque la escena pidiera tristeza. Dibuja solo el recuadro de la cara y lo pega (30 s por cara); el parpadeo sale combinando piezas.
 - Lula tarda en llegar volando lejos: mandarla dos frases antes.
+
+## Arreglos del motor del 2/1/2027
+- **Objetos que aparecen o se van:** rebote y chispitas (`_aparicion`), ya no saltan de golpe.
+- **Poses de invitados** (`_pose_viva`): si la pose tiene su propia boca (`_1.png`) y figura en `GUEST_SIZE`, habla y cambia de cara. Si dos poses se pisan, gana la más corta.
+- **Postes:** el corrido para que un poste no «salga» de una cabeza se mide desde el lugar fijo en el mundo, va hacia donde hay más espacio y se hace **antes** de separar a los personajes. Antes, cuando alguien entraba corriendo, el que estaba quieto saltaba de lado (34, 0:37) o tapaba a otro.
+- **Quien entra o sale** no arrastra a los que están quietos (`anda` en `separar_cuerpos`).
+- **Sombra dibujada en el cielo** cuando un invitado volaba: corregido. **Invitados flotando al hamacarse:** `gira_en_el_piso`.
+- **Dos que viajan juntos:** `junto` igual en los dos y mismo `dur`. **Empezar volando:** `ya=True` en la primera caminata con `alto=`.
+- **Plaza:** tobogán y arenero son sólidos: no poner a nadie en x < −2,5 (lo empujan). En el desierto, lo mismo con las palmeras.
+- **`objetos39.py` e `invitados39.py` no rehacen lo que ya existe:** para volver a generar, mover antes el PNG viejo.
+- **Hojas:** con Blender funcionando, `BOMBOLIN_JOBS=1`.

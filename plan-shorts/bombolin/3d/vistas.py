@@ -1445,6 +1445,8 @@ def hoja(tema, cfg, nombres):
 
 
 def main():
+    import desierto as _desierto  # los cuatro desiertos (Reyes) también se piden desde aquí
+    _desierto.registrar(TEMAS)
     temas = TEMAS_PEDIDOS or ["room", "bath", "meadow", "night"]
     for tema in temas:
         cfg = TEMAS[tema]
