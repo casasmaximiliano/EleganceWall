@@ -507,7 +507,7 @@ TEMA = dict(
 )
 
 
-S.SUN["tarde"] = (3.1, (1.0, 0.74, 0.50))
+S.SUN["tarde"] = (3.1 * 1.3, (1.0, 0.74, 0.50))
 
 
 def valle_tarde():

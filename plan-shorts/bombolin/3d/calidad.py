@@ -1015,7 +1015,7 @@ def rematar(tema, cfg):
     if cfg.get("sun") == "meadow":       # de día, el cielo también alumbra: las sombras no quedan negras
         S.world((176, 208, 255), 0.16)
     elif cfg.get("sun") == "tarde":
-        S.world((196, 170, 226), 0.18)
+        S.world((206, 180, 220), 0.26)
     if noche and cfg.get("sun") == "night":
         luz_de_luna("nieve" in tema)
     reloj = [time.time()]
