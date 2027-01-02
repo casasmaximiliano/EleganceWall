@@ -357,16 +357,19 @@ _cajas = ("gift_blue", "gift_green", "gift_yellow", "gift")
 
 STAGE34 = {
     # ¡el remolino!
-    1: [*_D, *GR(0, 1.1, 0, 1), *AB("general", 2), *CER(ME, 3, z=1.5), *CER(CA, 4, z=1.5), *GR(0.5, 1.3, 5), *CER(ME, 6, z=1.9),
+    1: [*_D, *GR(0, 1.1, 0, 1), *AB("general", 2), *GR(0.2, 1.3, 3), *CER(CA, 4, z=1.5), *GR(0.5, 1.3, 5), *CER(ME, 6, z=1.9),
         *_cast((ME, (-3.6, 0.0)), (GA, (-1.6, -0.3)), (BA, (3.4, -0.2)), (CA, (1.0, 0.7))),
         G("bolsa39", (-0.2, -1.2), 1.5, 0, 1, solido=False, mostrar=True), G("bolsa39_vacia", (-0.2, -1.2), 0.7, 2, 6, solido=False, mostrar=True),
         REM([(8.5, 3.0), (3.0, 2.6)], 0, sale=0), REM([(3.0, 2.6), (-0.2, 0.9)], 1, sale=0), REM([(-0.2, 0.9), (-2.0, 3.0), (-7.0, 6.0)], 2, 3, sale=0), SFX("viento_golpe", 0), SFX("whoosh3", 1),
         *CARAS("sorpresa", 0, 2, ME, GA, BA), A(BA, "senalar", 0, hacia="derecha"), *TODOS("saltar_alto", 1, ME, GA, BA), A(CA, "temblar", 1), A(CA, "girar", 2),
         *[AIRE(g, 2, [(-0.2, -1.2, 0.8), (-2.4 + 1.9 * i, 1.0, 3.0), (-4.0 + 2.8 * i, 1.4, 3.6 + 0.5 * (i % 2))], 1, 0.075, gira=260) for i, g in enumerate(_cajas)],
         AIRE("regalo39", 2, [(-0.2, -1.2, 0.8), (1.0, 2.0, 3.6), (4.0, 6.0, 6.5)], 1, 0.085, gira=300), A(GA, "brazos_arriba", 2), A(GA, "saltitos", 2),
-        CORRE(ME, (-2.6, -0.3), 3), A(ME, "brazos_arriba", 3), A(ME, "saltar_alto", 3), SFX("plop", 3), SFX("plop2", 3, at="mitad"), SFX("plop3", 3, at="fin"),
+        CORRE(ME, (-3.4, -0.3), 3), *TODOS("brazos_arriba", 3, ME, GA, BA), *TODOS("saltar_alto", 3, ME, GA, BA), *CARAS("sorpresa", 3, 3, ME, GA, BA),
+        # uno, dos, tres: cada regalo rebota en una corona y cae sobre Camilo (nadie atrapa nada)
+        *[AIRE(g, 3, [de, (x, -0.2, 2.1), ((x + 1.0) / 2, 0.3, 3.7), (1.0, 0.7, 2.7 + 0.2 * i)], 1, 0.075, gira=260) for i, (g, de, x) in enumerate((("gift_blue", (-4.0, 1.4, 3.6), -3.4), ("gift_green", (-1.2, 1.4, 4.1), -1.6), ("gift", (4.4, 1.4, 4.1), 3.4)))],
+        AIRE("gift_yellow", 3, [(1.6, 1.4, 3.6), (1.3, 1.0, 4.2), (1.0, 0.7, 3.0)], 1, 0.075, gira=260), SFX("plop", 3), SFX("plop2", 3, at="mitad"), SFX("plop3", 3, at="fin"),
         *[ON(g, CA, 4, 5, at=(0.0, y), w=0.26, mano=False, detras=False, fijo=True, tambalea=3.0) for g, y in (("gift_blue", 0.08), ("gift_green", -0.10), ("gift_yellow", -0.28), ("gift", -0.46))],
-        SFX("camello", 4), A(CA, "saltar_alto", 4), A(GA, "carcajada", 5), CARA(GA, "risa", 5), A(ME, "pensar", 6), CARA(ME, "miedo", 6), SFX("suspenso", 6)],
+        SFX("camello", 4), A(CA, "saltar_alto", 4), A(GA, "carcajada", 5), CARA(GA, "risa", 5), A(ME, "pensar", 6), CARA(ME, "miedo", 6), *CARAS("sorpresa", 6, 6, GA, BA, CA), A(GA, "girar", 6), SFX("suspenso", 6)],
     # ¿dónde? ¿dónde?
     2: [*_P, *GR(0, 1.25, 0), *CER("TOTO", 1, 3, z=1.5), *GR(-1.0, 1.25, 2), *GR(0.6, 1.4, 4), *CER("TOTO", 5, z=1.7), *_cast(("TOTO", (-0.2, -0.3)), ("PIPO", (-2.6, 0.0)), ("ZUMBI", (2.2, 0.2))),
         A("TOTO", "saltitos", 0), LLEVA("TOTO", 0, 5), SFX("pum", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "senalar", 1, hacia="TOTO"), CARA("PIPO", "sorpresa", 1),

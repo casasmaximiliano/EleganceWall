@@ -1,11 +1,11 @@
 """Shorts del 4 al 10/1/2027 (tanda 4): adivinanzas con dinosaurios. Una sombra, un ruido o un huevo; tres pistas y la respuesta al final.
 Dato: «¿De quién es esta sombra?» se vio el 108 % (29/12). Las sombras salen de herramientas/siluetas.py."""
-from eps_26_nuevo import ON, _vuela
+from eps_26_nuevo import GIRO, ON, _vuela
 from eps_cortos import A, BL, BO, CAM, CARA, F, G, GOTAS, JA, L, PC, PP, SFX, TH, WALK, _cast
 from juegos import JUEGO
 
 VA, DE, CS, PZ = TH("valle_dinos"), TH("desierto"), TH("room"), TH("plaza")
-_LU = WALK("LULA", (0.75, 0.6), 0, alto=1.7, libre=True, ya=True)
+_LU = WALK("LULA", (0.75, 0.6), 0, alto=1.1, libre=True, ya=True)
 _ARB = G("bush28", (0.75, 1.0), 1.7, 0, brinca=[(0, 2), (1, 2)])
 _ROSA = ON("curita37_rosa", "PIPO", 0, at=(0.0, 0.70), w=0.36, rot=14, mano=False, detras=False, fijo=True, piel=True)
 _AMA = ON("curita37_amarilla", "TOTO", 0, at=(0.0, 0.78), w=0.34, rot=-14, mano=False, detras=False, fijo=True, piel=True)
@@ -110,10 +110,10 @@ CORTOS4 = {
         ("room", ["🎁"], "TOTO PIPO", [L("TOTO", "¡Una pelota!"), L("PIPO", "¡Las pelotas no hacen ruido!")]),
         ("room", ["👀"], "TOTO PIPO", [L("TOTO", "¡Aaay! ¡Tiene OJOS!"), L("PIPO", "¡Y manitos azules!")]),
         ("room", ["🦖"], "TOTO PIPO G:Rugi", [L("PIPO", "¡Es Rugi, el dinosaurio!"), L("TOTO", "¿Y mi regalo?"), L("PIPO", "¡Él es el regalo!")])],
-        st={0: [*CS, *Q(0, 1), *TP, G("gift27", (0.75, 1.0), 1.9, 0, brinca=[(0, 3), (1, 1)]), SFX("choque", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
-            1: [*CS, *Q(0, 1), *TP, G("gift27", (0.75, 1.0), 1.9, 0, brinca=[(1, 3)]), SFX("boing", 0), SFX("cascabeles", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "sorpresa", 1), A("PIPO", "mirar_camara", 1)],
-            2: [PP((0.75, 0.9, 1.0), 0, 0.0, 0.55, z=1.6), *CS, *Q(0, 1), *TP, G("gift27_ojos", (0.75, 1.0), 2.25, 0), SFX("crac", 0), SFX("suspenso", 1), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), CARA("PIPO", "sorpresa", 0), A("PIPO", "senalar", 1)],
-            3: [*CS, *Q(0, 1, 2), *TP, SALE("Rugi", 0, y=0.6), G("gift27_open", (0.75, 1.6), 1.45, 0, solido=False), SFX("tada", 0), SFX("error", 1), A("G:Rugi", "saltitos", 0), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 0), CARA("TOTO", "triste", 1, 1), A("G:Rugi", "brazos_arriba", 2), CARA("TOTO", "risa", 2), A("PIPO", "carcajada", 2), CARA("PIPO", "risa", 2)]},
+        st={0: [*CS, *Q(0, 1), *TP, G("gift27", (0.95, -2.9), 1.15, 0, brinca=[(0, 3), (1, 1)]), SFX("choque", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
+            1: [*CS, *Q(0, 1), *TP, G("gift27", (0.95, -2.9), 1.15, 0, brinca=[(1, 3)]), SFX("boing", 0), SFX("cascabeles", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "sorpresa", 1), A("PIPO", "mirar_camara", 1)],
+            2: [PP((0.75, 0.9, 1.0), 0, 0.0, 0.55, z=1.6), *CS, *Q(0, 1), *TP, G("gift27_ojos", (0.95, -2.9), 1.45, 0), SFX("crac", 0), SFX("suspenso", 1), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), CARA("PIPO", "sorpresa", 0), A("PIPO", "senalar", 1)],
+            3: [*CS, *Q(0, 1, 2), *TP, SALE("Rugi", 0, y=-2.2), G("gift27_open", (0.75, 0.9), 1.9, 0, solido=False), SFX("tada", 0), SFX("error", 1), A("G:Rugi", "saltitos", 0), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 0), CARA("TOTO", "triste", 1, 1), A("G:Rugi", "brazos_arriba", 2), CARA("TOTO", "risa", 2), A("PIPO", "carcajada", 2), CARA("PIPO", "risa", 2)]},
         texto=[(0, "¡SALTÓ!", "rojo"), (1, "¿QUÉ HAY?", "oro"), (2, "¿UNA PELOTA?", "celeste"), (4, "¡OJOS!", "rojo"), (6, "¡RUGI!", "verde"), (7, "¿Y MI REGALO?", "oro")]),
 
     129: dict(id="color_lula", titulo="¿Qué siente LULA? ☁ Adivina por el color", s=[
@@ -122,10 +122,10 @@ CORTOS4 = {
         ("meadow", ["🌧"], "TOTO LULA:sad PIPO", [L("LULA", "¡Buaaa! ¡Plic, ploc!"), L("PIPO", "¡Ahora está TRISTE!")]),
         ("meadow", ["🤗"], "TOTO LULA:sad PIPO", [L("TOTO", "¡Yo sé qué hacer!")]),
         ("meadow", ["🌈"], "TOTO LULA:happy PIPO", [L("LULA", "¡Un abrazo! ¡Qué rico!"), L("PIPO", "¡Está FELIZ!"), L("TOTO", "¡Y yo… estoy mojado!")])],
-        st={0: [*JA, *Q(0, 1), *TP, _LU, SFX("temblor", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "sorpresa", 0), A("LULA", "temblar", 1)],
-            1: [*JA, *Q(0, 1), *TP, _LU, SFX("grunido", 0), SFX("soplido", 1), A("PIPO", "senalar", 0, hacia="LULA"), A("TOTO", "soplar", 1), CARA("TOTO", "sorpresa", 1)],
-            2: [*JA, *Q(0, 1), *TP, _LU, GOTAS(0, n=40, sube=0.5), SFX("llanto", 0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "triste", 0, 0), A("PIPO", "ladear", 1)],
-            3: [*JA, *Q(0), *TP, _LU, GOTAS(0, n=40, sube=0.5), SFX("idea", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "risa", 0)],
+        st={0: [PP((0.75, 0.6, 1.0), 0, 0.0, 1.0, z=1.0), *JA, *Q(0, 1), *TP, *_cast(("LULA", (0.75, 0.6))), _LU, SFX("temblor", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0, 1), CARA("PIPO", "sorpresa", 0, 1), A("LULA", "temblar", 1), CARA("LULA", "enojo", 0, 1)],
+            1: [*JA, *Q(0, 1), *TP, *_cast(("LULA", (0.75, 0.6))), _LU, CARA("LULA", "enojo", 0, 1), CARA("TOTO", "sorpresa", 0, 0), CARA("PIPO", "triste", 1), SFX("grunido", 0), SFX("soplido", 1), A("PIPO", "senalar", 0, hacia="LULA"), A("TOTO", "soplar", 1), CARA("TOTO", "sorpresa", 1)],
+            2: [*JA, *Q(0, 1), *TP, *_cast(("LULA", (0.75, 0.6))), _LU, GOTAS(0, n=40, sube=0.5), SFX("llanto", 0), CARA("TOTO", "sorpresa", 0), CARA("PIPO", "triste", 0, 0), A("PIPO", "ladear", 1)],
+            3: [*JA, *Q(0), *TP, *_cast(("LULA", (0.75, 0.6))), _LU, GOTAS(0, n=40, sube=0.5), SFX("idea", 0), A("TOTO", "saltar_alto", 0), CARA("TOTO", "risa", 0)],
             4: [*JA, *Q(0, 1, 2), *TP, WALK("LULA", (0.55, -0.5), 0, alto=0.75, libre=True, ya=True), SFX("abrazo", 0), SFX("brillito", 1), dict(mode="sparkle", who="LULA", frm=0), A("LULA", "balancearse", 0), CARA("TOTO", "risa", 0), A("PIPO", "saltitos", 1), SFX("splash", 2), A("PIPO", "carcajada", 2), CARA("PIPO", "risa", 2)]},
         texto=[(0, "¿QUÉ SIENTE?", "oro"), (2, "¡ENOJO!", "rojo"), (4, "¿Y AHORA?", "oro"), (5, "¡TRISTEZA!", "celeste"), (7, "¡UN ABRAZO!", "rosa"), (8, "¡FELIZ!", "verde")]),
 
@@ -135,10 +135,10 @@ CORTOS4 = {
         ("plaza", ["🐝"], "TOTO PIPO ZUMBI", [L("TOTO", "¿Fuiste tú, Zumbi?"), L("ZUMBI", "¡Zzzno! ¡Yo como miel!")]),
         ("plaza", ["🌳"], "TOTO PIPO ZUMBI", [L("PIPO", "¡El arbusto hace ñam, ñam!")]),
         ("plaza", ["🦖"], "TOTO PIPO G:Rorro", [L("G:Rorro", "¡Perdón! ¡Estaba riquísima!"), L("TOTO", "¡Rorro! ¿Toda, toda?"), L("PIPO", "¡Guardó un pedacito para ti!")])],
-        st={0: [PP((0.75, 0.5, 0.9), 0, 0.5, z=1.6), *PZ, *Q(0, 1), *TP, G("pizza39", (0.75, 0.3), 1.5, 0), WALK("ZUMBI", (1.0, 0.9), 0, alto=2.2, libre=True, ya=True), SFX("tada", 0), SFX("olfateo", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0), A("PIPO", "saltitos", 1)],
-            1: [*PZ, *Q(0, 1), *TP, WALK("ZUMBI", (1.0, 0.9), 0, alto=2.2, libre=True, ya=True), SFX("plop", 0), SFX("duda", 1), A("TOTO", "saltar_alto", 0), CARA("TOTO", "grito", 0, 0), CARA("TOTO", "triste", 1), CARA("PIPO", "sorpresa", 0)],
-            2: [*PZ, *Q(0, 1), *TP, WALK("ZUMBI", (0.75, 0.5), 0, alto=1.2, libre=True, ya=True), SFX("whoosh", 0), A("TOTO", "senalar", 0, hacia="ZUMBI"), A("ZUMBI", "girar", 1)],
-            3: [*PZ, *Q(0), *TP, G("bush28", (0.75, 0.9), 1.6, 0, brinca=[(0, 3)]), WALK("ZUMBI", (1.0, 0.9), 0, alto=2.3, libre=True, ya=True), SFX("nam", 0), SFX("hojas", 0, at="fin"), A("PIPO", "senalar", 0), CARA("TOTO", "sorpresa", 0)],
+        st={0: [PP((0.72, -1.0, 0.8), 0, 0.5, z=1.08), *PZ, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), G("pizza39", (0.95, -2.9), 1.05, 0), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 1, ang=0), SFX("tada", 0), SFX("olfateo", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0), A("PIPO", "saltitos", 1)],
+            1: [*PZ, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 1, ang=0), SFX("plop", 0), SFX("duda", 1), A("TOTO", "saltar_alto", 0), CARA("TOTO", "grito", 0, 0), CARA("TOTO", "triste", 1), CARA("PIPO", "sorpresa", 0)],
+            2: [*PZ, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, 0.5))), WALK("ZUMBI", (0.75, 0.5), 0, alto=1.2, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("whoosh", 0), A("TOTO", "senalar", 0, hacia="ZUMBI"), A("ZUMBI", "girar", 1)],
+            3: [*PZ, *Q(0), *TP, *_cast(("ZUMBI", (1.0, 0.9))), G("bush28", (0.95, -2.9), 0.9, 0, brinca=[(0, 3)]), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("nam", 0), SFX("hojas", 0, at="fin"), A("PIPO", "senalar", 0), CARA("TOTO", "sorpresa", 0)],
             4: [*PZ, *Q(0, 1, 2), *TP, SALE("Rorro", 0, y=CH), SFX("plop", 0), SFX("barriga", 1), A("G:Rorro", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 1), A("TOTO", "saltar_alto", 1), CARA("TOTO", "risa", 2), A("PIPO", "carcajada", 2), CARA("PIPO", "risa", 2), SFX("nam2", 2, at="fin")]},
         texto=[(0, "¡PIZZA!", "oro"), (2, "¿Y LA PIZZA?", "rojo"), (4, "¿ZUMBI?", "oro"), (6, "¡ÑAM, ÑAM!", "verde"), (7, "¡RORRO!", "rojo"), (8, "¿TODA?", "oro")]),
 
@@ -168,8 +168,8 @@ CORTOS4 = {
             1: [*JA, *Q(0), *TP, SALE("Gallina", 0, y=CH), SFX("tada", 0), A("PIPO", "saltitos", 0), A("G:Gallina", "saltitos", 0), CARA("TOTO", "risa", 0)],
             2: [*JA, *Q(0, 1), *TP, _ARB, SFX("camello", 0), SFX("camello2", 1, at="fin"), A("TOTO", "saltitos", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1), CARA("TOTO", "verguenza", 1)],
             3: [*JA, *Q(0), *TP, SALE("Camilo", 0), SFX("tada", 0), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0)],
-            4: [*JA, *Q(0, 1), *TP, _ARB, WALK("ZUMBI", (0.75, 3.0), 0, alto=0.1, libre=True, ya=True), SFX("ronquido", 0), SFX("ronquido", 1, at="fin"), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), A("PIPO", "estirarse", 1)],
-            5: [*JA, *Q(0, 1), *TP, WALK("ZUMBI", (0.75, -0.2), 0, alto=0.9, libre=True, ya=True), A("ZUMBI", "dormir", 0, hasta=0), SFX("ronquido", 0), SFX("boing", 1), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)]},
+            4: [*JA, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, 3.0))), _ARB, WALK("ZUMBI", (0.75, 3.0), 0, alto=0.1, libre=True, ya=True), SFX("ronquido", 0), SFX("ronquido", 1, at="fin"), A("TOTO", "temblar", 0), CARA("TOTO", "miedo", 0), A("PIPO", "estirarse", 1)],
+            5: [*JA, *Q(0, 1), *TP, *_cast(("ZUMBI", (0.75, -0.2))), WALK("ZUMBI", (0.75, -0.2), 0, alto=0.9, libre=True, ya=True), A("ZUMBI", "dormir", 0, hasta=0), SFX("ronquido", 0), SFX("boing", 1), A("ZUMBI", "girar", 1), CARA("TOTO", "risa", 0), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)]},
         texto=[(0, "¿QUÉ SUENA?", "oro"), (2, "¡GALLINA!", "verde"), (3, "¿UN TRACTOR?", "rojo"), (5, "¡CAMELLO!", "verde"), (6, "¿UN OSO?", "rojo"), (8, "¡ZUMBI!", "oro")]),
 
     133: dict(id="curita", titulo="¡Ay, me LASTIMÉ! 🩹 Canción de la curita para niños", cancion=dict(id="curita", desde=0.9, corte=(23.3, 23.3), aire=0.0, fin=34.5, mapa=[
@@ -187,12 +187,12 @@ CORTOS4 = {
         ("plaza", ["💨"], "TOTO PIPO", [L("ALL", "¡Sopla, sopla: fu, fu, fu!")]),
         ("plaza", ["🎉"], "TOTO PIPO", [L("ALL", "¡Ya no duele!"), L("ALL", "¡Sopla tú!")])],
         st={0: [*PZ, *Q(0, 1), *TP, _vuela("ball", 0, [dict(obj=(-1.2, -0.4, 3.4)), dict(obj=(0.6, -0.4, 2.8)), dict(who="PIPO", dy=0.17), dict(obj=(0.5, -1.2, 0.5))], 1, 0.13, gira=540), SFX("boing", 0), A("PIPO", "caer", 1), CARA("PIPO", "miedo", 0), CARA("TOTO", "sorpresa", 0)],
-            1: [PC("PIPO", 0, 0.5, z=1.5), *PZ, *Q(0), *TP, _vuela("curita37_rosa", 0, [dict(obj=(0.75, -0.9, 0.9)), dict(obj=(0.9, -0.9, 1.9)), dict(who="PIPO", dy=0.21)], 1, 0.17, gira=360), CARA("PIPO", "triste", 0), SFX("whoosh", 0), SFX("plop", 0, at="fin"), A("TOTO", "saltitos", 0)],
+            1: [PC("PIPO", 0, 0.5, z=1.5), *PZ, *Q(0), *TP, _vuela("curita37_rosa", 0, [dict(obj=(0.75, -0.9, 3.0)), dict(obj=(0.75, -0.9, 1.1)), dict(who="PIPO", dy=0.21)], 1, 0.08, gira=360), CARA("PIPO", "triste", 0), SFX("whoosh", 0), SFX("plop", 0, at="fin"), A("TOTO", "saltitos", 0)],
             2: [*PZ, *Q(0, 1), *TP, _ROSA, *[A("TOTO", "soplar", 1, palabra=n) for n in (0, 1, 2)], *[dict(mode="rafaga", who="TOTO", frm=1, lado=1, chico=True, palabra=n) for n in (0, 1, 2)], CARA("TOTO", "sorpresa", 0), CARA("PIPO", "risa", 0), A("PIPO", "balancearse", 0), SFX("soplido", 1)],
             3: [PC("PIPO", 0, 0.0, z=1.5), *PZ, *Q(1), *TP, _ROSA, A("PIPO", "saltar_alto", 0), *BL("palmas", "TOTO", "PIPO", f=1), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0)],
             4: [*PZ, CAM("tobogan", 0, fija=True, todo=True), CAM("tobogan", 1, fija=True, todo=True), *_cast(("TOTO", (-8.0, 8.0)), ("PIPO", (-3.4, 3.4))), _ROSA, JUEGO("tobogan", "TOTO", 0, ya=True, para=1), SFX("deslizar", 0), CARA("TOTO", "risa", 0), A("PIPO", "brazos_arriba", 0)],
             5: [*PZ, *Q(0), *TP, _ROSA, A("TOTO", "caer", 0), CARA("TOTO", "miedo", 0), CARA("PIPO", "sorpresa", 0), SFX("choque", 0)],
-            6: [PC("TOTO", 0, 0.5, z=1.35), *PZ, *Q(0), *TP, _ROSA, _vuela("curita37_amarilla", 0, [dict(obj=(0.9, -0.9, 0.9)), dict(obj=(0.7, -0.9, 2.0)), dict(who="TOTO", dy=0.13)], 1, 0.17, gira=360), CARA("TOTO", "sorpresa", 0), SFX("whoosh", 0), SFX("plop", 0, at="fin"), A("PIPO", "senalar", 0, hacia="TOTO")],
+            6: [PC("TOTO", 0, 0.5, z=1.35), *PZ, *Q(0), *TP, _ROSA, _vuela("curita37_amarilla", 0, [dict(obj=(0.75, -0.9, 3.0)), dict(obj=(0.8, -0.9, 1.1)), dict(who="TOTO", dy=0.13)], 1, 0.08, gira=360), CARA("TOTO", "sorpresa", 0), SFX("whoosh", 0), SFX("plop", 0, at="fin"), A("PIPO", "senalar", 0, hacia="TOTO")],
             7: [PC("TOTO", 1, 0.0, z=1.35), *PZ, *Q(0), *TP, _ROSA, _AMA, CARA("TOTO", "risa", 0), A("TOTO", "saltitos", 0), dict(mode="sparkle", who="TOTO", frm=1), SFX("brillito", 1), A("PIPO", "aplaudir", 0)],
             8: [*PZ, *Q(0), *TP, _ROSA, _AMA, *BL("meneo", "TOTO", "PIPO"), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0)],
             9: [PC("TOTO", 0, 0.5, z=1.35), *PZ, *Q(0), *TP, _ROSA, _AMA, *BL("paso", "TOTO", "PIPO"), CARA("TOTO", "risa", 0), CARA("PIPO", "risa", 0), SFX("brillito", 0)],
@@ -205,9 +205,9 @@ CORTOS4 = {
         ("desierto", ["👑"], "TOTO PIPO ZUMBI", [L("TOTO", "¡Es mía! ¡Soy el rey!"), L("ZUMBI", "¡Zzzno! ¡No te entra!")]),
         ("desierto", ["🐫"], "TOTO PIPO", [L("PIPO", "¡Alguien viene a buscarla!"), L("TOTO", "¡Tiene capa y barba!")]),
         ("desierto", ["👑"], "TOTO PIPO G:Melchor", [L("PIPO", "¡Es un Rey Mago!"), L("TOTO", "¿Me trajo un regalo?"), L("PIPO", "¡Solo si duermes, Toto!")])],
-        st={0: [PP((0.75, 0.3, 0.8), 0, 0.5, z=1.6), *DE, *Q(0, 1), *TP, G("corona39", (0.75, 0.3), 1.3, 0), WALK("ZUMBI", (1.0, 0.9), 0, alto=2.2, libre=True, ya=True), SFX("brillito", 0), SFX("suspenso", 1), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
-            1: [*DE, *Q(0, 1), *TP, ON("corona39", "TOTO", 0, at=(0.0, 0.02), w=0.55, mano=False), WALK("ZUMBI", (1.0, 0.9), 0, alto=2.2, libre=True, ya=True), SFX("tada", 0), SFX("error", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "verguenza", 1), A("ZUMBI", "girar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
-            2: [*DE, *Q(0, 1), *TP, SOM("Melchor", 3.2, 0), SFX("cascabeles", 0), SFX("suspenso", 1), A("PIPO", "senalar", 0), CARA("PIPO", "sorpresa", 0), A("TOTO", "estirarse", 1), CARA("TOTO", "sorpresa", 0)],
+        st={0: [PP((0.72, -1.0, 0.8), 0, 0.5, z=1.08), *DE, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), G("corona39", (0.95, -2.9), 0.75, 0), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("brillito", 0), SFX("suspenso", 1), A("TOTO", "saltar_alto", 0), CARA("TOTO", "sorpresa", 0), A("PIPO", "ladear", 1)],
+            1: [*DE, *Q(0, 1), *TP, *_cast(("ZUMBI", (1.0, 0.9))), ON("corona39", "TOTO", 0, at=(0.0, 0.02), w=0.55, mano=False), WALK("ZUMBI", (1.0, 0.9), 0, alto=1.7, libre=True, ya=True), GIRO("ZUMBI", 0, 0, ang=0), SFX("tada", 0), SFX("error", 1), A("TOTO", "saltitos", 0), CARA("TOTO", "risa", 0, 0), CARA("TOTO", "verguenza", 1), A("ZUMBI", "girar", 1), A("PIPO", "carcajada", 1), CARA("PIPO", "risa", 1)],
+            2: [PP((0.75, 0.6, 1.0), 0, 0.0, 1.0, z=1.0), PP((0.75, 0.6, 1.0), 1, 0.0, 1.0, z=1.0), *DE, *Q(0, 1), *TP, SOM("Melchor", 3.6, 0), SFX("cascabeles", 0), SFX("suspenso", 1), A("PIPO", "senalar", 0), CARA("PIPO", "sorpresa", 0), A("TOTO", "estirarse", 1), CARA("TOTO", "sorpresa", 0)],
             3: [*DE, *Q(0, 1, 2), *TP, SALE("Melchor", 0), SFX("tada", 0), SFX("duda", 1), A("PIPO", "saltitos", 0), CARA("TOTO", "sorpresa", 0, 0), A("TOTO", "saltitos", 1), CARA("TOTO", "risa", 1), A("TOTO", "dormir", 2), SFX("ronquido", 2, at="fin"), CARA("PIPO", "risa", 2)]},
         texto=[(0, "¿DE QUIÉN ES?", "oro"), (2, "¡SOY EL REY!", "rojo"), (3, "¡NOOO!", "rojo"), (5, "¿QUIÉN ES?", "oro"), (6, "¡UN REY MAGO!", "verde"), (7, "¿MI REGALO?", "oro"), (8, "¡A DORMIR!", "celeste")]),
 }

@@ -40,6 +40,9 @@ def bolita(r, de="agua"):
             br = np.exp(-(((x + .32) ** 2 + (y + .38) ** 2) / .035))[..., None]
             c = c * (1 - br) + 255 * br
             a = np.clip((1 - d) * n / 4, 0, 1) * (170 + 70 * d ** 2)
+        elif de == "arena":
+            c = np.array([176, 122, 58]) * (1 - luz) + np.array([250, 212, 140]) * luz
+            a = np.clip((1 - d) * n / 4, 0, 1) * 240
         elif de == "cascara":
             c = np.array([190, 40, 60]) * (1 - luz) + np.array([255, 120, 130]) * luz
             a = np.where((np.abs(x) + 0.7 * np.abs(y) < 0.75) & (y > -0.55), 255, 0)
@@ -232,7 +235,7 @@ def salpicaduras(P, tt):
         de, F = it.get("de", "agua"), it.get("fuerza", 1.0)
         z0 = it.get("z", 0.02 if de == "agua" else 0.35)
         rng = np.random.default_rng(5)
-        n = 110
+        n = 260 if de == "arena" else 110
         an, vr, vz, r0 = rng.uniform(0, math.tau, n), rng.uniform(.5, 2.0, n) * F, rng.uniform(2.2, 5.4, n) * F ** .5, rng.uniform(.03, .10, n)
         partes = []
         for j in range(n):
@@ -242,7 +245,7 @@ def salpicaduras(P, tt):
             px, py = x + math.cos(an[j]) * (0.35 + vr[j] * s), y + math.sin(an[j]) * (0.35 + vr[j] * s)
             u, v, z = V.project((px, py, V.piso + zz), W, H, ox)
             if z > 0.6:
-                partes.append((float(z), float(u), float(v), r0[j] * V.ppu(z, W, H) * (1.0 if de == "agua" else 1.35)))
+                partes.append((float(z), float(u), float(v), r0[j] * V.ppu(z, W, H) * {"agua": 1.0, "arena": 0.5}.get(de, 1.35)))
         cu, cv, cz = (float(q) for q in V.project((x, y, V.piso + z0), W, H, ox))
         ppu = float(V.ppu(cz, W, H))
 
@@ -268,7 +271,7 @@ def salpicaduras(P, tt):
                 for _ in range(16 if de == "agua" else 26):
                     a, d, t = a0.uniform(0, math.tau), a0.uniform(.2, 1.0), a0.uniform(.5, 1)
                     R = (0.34 if de == "agua" else 0.55) * t * ppu * (0.5 + 1.1 * k)
-                    m = P._bola_suave_rgba(R, (236, 246, 255), int((150 if de == "agua" else 215) * (1 - k) ** .8))
+                    m = P._bola_suave_rgba(R, (232, 190, 120) if de == "arena" else (236, 246, 255), int({"agua": 150, "arena": 110}.get(de, 215) * (1 - k) ** .8))
                     _pega(layer, m, cu + math.cos(a) * d * ppu * (0.4 + 1.0 * k), cv - (0.25 + 0.5 * k) * ppu * abs(math.sin(a)) * (1 if de == "agua" else 1.6))
         out += [(cz + 1.0, ondas), (cz + 0.6, lambda layer, g=gotas: g(layer, False)), (cz - 0.75, lambda layer, g=gotas: g(layer, True))]
     return out

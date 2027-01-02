@@ -220,3 +220,10 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Shorts 121 a 126** (`episodios/eps_cortos4.py`): adivinanzas. La sombra y su dueño van en escenas separadas (si no, el dueño se ve desde el principio). `_planos` encuadra solo: todos enteros y después la cara del que habla.
 - **Shorts 127 a 134** (mismo archivo, 2/1): animales por su sombra, regalo que salta, colores de Lula (emociones), quién se comió la pizza, contar dinosaurios, sonidos de animales, canción de la curita (33 s) y corona de los Reyes. Voces generadas; falta la hoja de control y el render.
 - **Sonidos nuevos:** `estornudo`, `gallina`, y tres variantes de `duda` y `tada`. El Libro de Descubrimientos del final ya suena (hoja, figurita, brillo).
+
+## Motor y caras (2/1/2027)
+- **Arena que salta:** `dict(mode="chapuzon", at=(x, y), frm=, dt=, de="arena", fuerza=)` (caídas y tropezones en el desierto).
+- **Las caras duran:** `CARA(...)` ya no vuelve a la sonrisa al terminar la voz; sigue hasta la frase siguiente.
+- **Lula enojada** ya no sonríe (`3d/boca_enojo_lula.py`; en `reconstruir.sh`, paso `caras`).
+- **Shorts verticales:** el objeto importante va ADELANTE, en `(0.95, -2.9)` y de 0,75 a 1,45 de alto: atrás queda tapado por Toto y Bombolín. El que vuela (`WALK` con `ya=True`) va también en `_cast`, en el mismo lugar; si no, entra de espaldas o deslizándose.
+- **Segundos 0:07 a 0:22:** mirar cuadros sueltos, no solo el guion. En los capítulos 34 y 35 el texto parecía activo y en la imagen estaban parados y sonriendo.

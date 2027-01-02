@@ -159,6 +159,7 @@ EMO_SORPRESA = ("¡ay, no", "¡oh, no", "¡uy", "¡crash", "¡pum", "¿qué", "�
 EMO_NUEVAS = ("risa", "miedo", "enojo", "verguenza")
 EMO_MIEDO = ("¡qué miedo", "tengo miedo", "me da miedo", "me asust", "me tiembl", "no me animo", "¡no puedo", "¡socorro", "¡auxilio")
 EMO_DURA = os.environ.get("BOMBOLIN_EMO_DURA", "1") != "0"  # 1/1/2027: la emoción dura y los que escuchan se preocupan (nadie sonríe si otro sufre)
+CARA_DURA = True  # (2/1) antes la cara pedida volvía a la sonrisa al terminar la voz
 EMO_ALIVIO = ("¡bravo", "¡lo log", "¡sí", "¡viva", "gracias", "ja, ja", "ji, ji", "je, je", "¡qué rico", "¡hurra", "ya pasó", "¡qué bien", "¡genial", "¡bien")
 EMO_ENOJO = ("estoy enojad", "me enojé", "¡es mío", "¡es mía", "¡no es justo", "¡basta")
 EMO_VERGUENZA = ("fue sin querer", "fui yo", "me da vergüenza", "perdón, ", "¡ups")
@@ -2354,6 +2355,8 @@ class Painter:
         for it in getattr(self, "_caras", []):
             if it.get("who") == c:
                 w = AC.ventana(it, evs)
+                if w and CARA_DURA:  # la cara dura también en el silencio de después, hasta la frase siguiente (2/1)
+                    w = (w[0], min([f[0] for f in self._frases_de(si) if f[0] >= w[1] - 0.05] or [w[1] + 9.0]))
                 if w and w[0] <= tt <= w[1]:
                     return it.get("emo")
         for e in self.acc_estados(c, tt):
