@@ -1,0 +1,2143 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "caja_fuera_al_final": true
+ },
+ "secciones": {
+  "7": {
+   "musica": "tema_invierno",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7c_cocina",
+    "p": {
+     "v": "cuenta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 6,
+      "icon": "receipt",
+      "sub": {
+       "en": "DECEMBER",
+       "es": "DICIEMBRE"
+      },
+      "of": 7,
+      "mas": 0,
+      "dur": 2.4
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh",
+      "mas": 0
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "8": {
+   "musica": "tema_apertura",
+   "musica_gan": -9
+  },
+  "9": {
+   "musica": "tema_cierre",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7c_comedor",
+    "p": {
+     "v": "dos"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 7,
+      "icon": "scale",
+      "sub": {
+       "en": "YEAR TWO",
+       "es": "AÑO DOS"
+      },
+      "of": 7,
+      "mas": 0,
+      "dur": 2.4
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh",
+      "mas": 0
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s07_l00": {
+   "toma": [
+    {
+     "k": "e7c_cocina",
+     "p": {
+      "v": "cuenta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_cocina",
+     "p": {
+      "v": "total",
+      "ev": 0.15
+     },
+     "en": 0.1714
+    },
+    {
+     "k": "e7c_cocina",
+     "p": {
+      "v": "rodea",
+      "ev": 1.83
+     },
+     "en": 0.6443
+    }
+   ],
+   "sub": [
+    {
+     "en": "December:",
+     "es": "Diciembre:",
+     "desde": 0
+    },
+    {
+     "en": "$2,040",
+     "es": "$2,040",
+     "desde": 0.188
+    },
+    {
+     "en": "You hit his number. Once.",
+     "es": "Llegaste a su número. Una vez.",
+     "desde": 0.6608
+    }
+   ],
+   "caja": [
+    {
+     "v": 3537,
+     "en": 0
+    },
+    {
+     "v": 4278,
+     "en": 0.188
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0
+    },
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.188
+    },
+    {
+     "s": "pop",
+     "gan": -11,
+     "en": 0.9383
+    }
+   ]
+  },
+  "s07_l01": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "levanta",
+      "ev": 1.31
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "tuniega"
+     },
+     "en": 0.6224
+    }
+   ],
+   "sub": [
+    {
+     "en": "At Christmas, Brock stands up.",
+     "es": "En Navidad, Brock se levanta.",
+     "desde": 0
+    },
+    {
+     "en": "That's how you know he wants something.",
+     "es": "Así sabés que quiere algo.",
+     "desde": 0.65
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "gan": -14,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0.3131
+    }
+   ]
+  },
+  "s07_l02": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "brockcara"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "ofrece"
+     },
+     "en": 0.4431
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "cheque"
+     },
+     "en": 0.7117
+    }
+   ],
+   "sub": [
+    {
+     "en": "“You look tired.",
+     "es": "«Te veo cansada.",
+     "desde": 0
+    },
+    {
+     "en": "I’ll take it off your hands.",
+     "es": "Te la saco de encima.",
+     "desde": 0.4573
+    },
+    {
+     "en": "Six thousand. Family price.”",
+     "es": "Seis mil. Precio de familia.»",
+     "desde": 0.7258
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "BROCK",
+      "es": "BROCK"
+     },
+     "icon": "you",
+     "color": "#3f7fb5",
+     "en": 0.02,
+     "hasta": 2.4,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    },
+    {
+     "c": "callout",
+     "at": {
+      "x": 1010,
+      "y": 520
+     },
+     "dx": 250,
+     "dy": -200,
+     "icon": "cash",
+     "text": {
+      "en": "$6,000",
+      "es": "$6,000"
+     },
+     "en": 0.7258,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -9,
+     "en": 0.7258
+    }
+   ]
+  },
+  "s07_l03": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "tushock"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "precios",
+      "ev": 2.23
+     },
+     "en": 0.4218
+    }
+   ],
+   "sub": [
+    {
+     "en": "You paid $8,000.",
+     "es": "Pagaste $8,000.",
+     "desde": 0
+    },
+    {
+     "en": "Now he’d like it back for $6,000.",
+     "es": "Ahora la quiere de vuelta por $6,000.",
+     "desde": 0.4463
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.9561
+    }
+   ]
+  },
+  "s07_l04": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "levantaj",
+      "ev": 0.1
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "lapicera",
+      "ev": 0.55
+     },
+     "en": 1.073
+    }
+   ],
+   "sub": {
+    "en": "Your sister puts her pen on the check.",
+    "es": "Tu hermana deja su lapicera sobre el cheque."
+   },
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 1.0,
+     "mas": 0.65,
+     "gan": -6
+    }
+   ],
+   "pausa": 1.7
+  },
+  "s07_l05": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "jenhabla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "techo"
+     },
+     "en": 0.55
+    }
+   ],
+   "sub": {
+    "en": "“Tell them whose handwriting that is, Brock.”",
+    "es": "«Deciles de quién es esa letra, Brock.»"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JEN",
+      "es": "JEN"
+     },
+     "icon": "staff",
+     "color": "#8a4fd6",
+     "en": 0.02,
+     "hasta": 1.8,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s07_l06": {
+   "toma": [
+    {
+     "k": "e7c_papeles",
+     "p": {
+      "v": "letra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_papeles",
+     "p": {
+      "v": "cerca",
+      "ev": 1.45
+     },
+     "en": 0.5641
+    }
+   ],
+   "sub": [
+    {
+     "en": "You open the notebook next to her grocery list.",
+     "es": "Abrís la libreta al lado de su lista de compras.",
+     "desde": 0
+    },
+    {
+     "en": "Same loops. Same purple.",
+     "es": "La misma letra. El mismo violeta.",
+     "desde": 0.5886
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.0
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -12,
+     "en": 0.9074
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s07_l07": {
+   "toma": [
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "carga"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "patada",
+      "ev": 0.7
+     },
+     "en": 0.1385
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "naranja",
+      "ev": 1.44
+     },
+     "en": 0.3247
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "cuenta",
+      "ev": 0.94
+     },
+     "en": 0.8015
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I ran that route for three years.",
+     "es": "«Hice esa ruta tres años.",
+     "desde": 0
+    },
+    {
+     "en": "Saturdays, and two nights.",
+     "es": "Los sábados y dos noches.",
+     "desde": 0.3411
+    },
+    {
+     "en": "He counted the money.”",
+     "es": "Él contaba la plata.»",
+     "desde": 0.8179
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JEN",
+      "es": "JEN"
+     },
+     "icon": "staff",
+     "color": "#8a4fd6",
+     "en": 0.02,
+     "hasta": 2.4,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -12,
+     "en": 0.1933
+    },
+    {
+     "s": "monedas",
+     "gan": -10,
+     "en": 0.9483
+    }
+   ]
+  },
+  "s07_l08": {
+   "toma": [
+    {
+     "k": "e7c_papeles",
+     "p": {
+      "v": "dosmil",
+      "ev": 1.7
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "turnos",
+      "ev": 1.13
+     },
+     "en": 0.399
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "fuerte",
+      "ev": 1.07
+     },
+     "en": 0.743
+    }
+   ],
+   "sub": [
+    {
+     "en": "“$2,000 a month was true.",
+     "es": "«Lo de $2,000 por mes era verdad.",
+     "desde": 0
+    },
+    {
+     "en": "The call center had three shifts,",
+     "es": "El call center tenía tres turnos,",
+     "desde": 0.4177
+    },
+    {
+     "en": "and I had a back.”",
+     "es": "y yo tenía espalda.»",
+     "desde": 0.7616
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -14,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -11,
+     "en": 0.6009
+    },
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0.9334
+    }
+   ]
+  },
+  "s07_l09": {
+   "toma": [
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "dobla",
+      "ev": 0.54
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_flash",
+     "p": {
+      "v": "brockmira",
+      "ev": 0.73
+     },
+     "en": 0.2315
+    },
+    {
+     "k": "e7c_papeles",
+     "p": {
+      "v": "venta",
+      "ev": 1.36
+     },
+     "en": 0.4948
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "precios",
+      "ev": 0.15
+     },
+     "en": 0.782
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then her back went.",
+     "es": "Después se le fue la espalda.",
+     "desde": 0
+    },
+    {
+     "en": "He’d have had to lift something himself.",
+     "es": "Iba a tener que levantar algo él.",
+     "desde": 0.2444
+    },
+    {
+     "en": "So he put the route up for sale,",
+     "es": "Así que puso la ruta en venta,",
+     "desde": 0.5077
+    },
+    {
+     "en": "to the closest person with savings.",
+     "es": "a la persona con ahorros más cercana.",
+     "desde": 0.7949
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "gan": -7,
+     "en": 0.048
+    },
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0.6638
+    }
+   ]
+  },
+  "s07_l10": {
+   "toma": [
+    {
+     "k": "e7c_bote",
+     "p": {
+      "v": "llega"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "And bought a boat.",
+    "es": "Y se compró un bote."
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "ALSO",
+      "es": "TAMBIÉN"
+     },
+     "sub": {
+      "en": "ONE USED PONTOON BOAT",
+      "es": "UN PONTÓN USADO"
+     },
+     "icon": "cart",
+     "en": 0,
+     "hasta": 2.3,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "gan": -10,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0
+    }
+   ],
+   "pausa": 1.9
+  },
+  "s07_l11": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "tupregunta"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Why didn’t you say anything?",
+    "es": "¿Por qué no dijiste nada?"
+   }
+  },
+  "s07_l12": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "cumple",
+      "ev": 3.01
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“At my own birthday? I said the machines are fine.”",
+    "es": "«¿En mi propio cumpleaños? Dije que las máquinas andan bien.»"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JEN",
+      "es": "JEN"
+     },
+     "icon": "staff",
+     "color": "#8a4fd6",
+     "en": 0.02,
+     "hasta": 2.4,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "gan": -16,
+     "en": 0
+    }
+   ]
+  },
+  "s07_l13": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "jencara"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "tuniega"
+     },
+     "en": 0.5489
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I didn’t say the word passive.",
+     "es": "«No dije la palabra pasivo.",
+     "desde": 0
+    },
+    {
+     "en": "Did you hear me say passive?”",
+     "es": "¿Me escuchaste decir pasivo?»",
+     "desde": 0.5762
+    }
+   ]
+  },
+  "s07_l14": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "jenrie",
+      "ev": 0.68
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_papeles",
+     "p": {
+      "v": "sabados",
+      "ev": 0.7
+     },
+     "en": 0.5289
+    }
+   ],
+   "sub": [
+    {
+     "en": "The money was real.",
+     "es": "La plata era real.",
+     "desde": 0
+    },
+    {
+     "en": "It was just her Saturdays.",
+     "es": "Eran sus sábados, nada más.",
+     "desde": 0.5651
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "gan": -12,
+     "en": 0.7651
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s08_l00": {
+   "toma": [
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "mapa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "ventas",
+      "ev": 0.15
+     },
+     "en": 0.4296
+    }
+   ],
+   "sub": [
+    {
+     "en": "Here’s your year.",
+     "es": "Este fue tu año.",
+     "desde": 0
+    },
+    {
+     "en": "Sales: $20,210",
+     "es": "Ventas: $20,210",
+     "desde": 0.4586
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7c_pl",
+     "en": 0.4586,
+     "mas": -0.3,
+     "hasta": 24.07,
+     "icon": "receipt",
+     "no": "0701",
+     "max": 5,
+     "width": 640,
+     "title": {
+      "en": "YEAR ONE",
+      "es": "AÑO UNO"
+     },
+     "totalLabel": {
+      "en": "YOU KEEP",
+      "es": "TE QUEDAN"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_pl",
+     "icon": "income",
+     "label": {
+      "en": "Sales",
+      "es": "Ventas"
+     },
+     "amount": 20210,
+     "en": 0.4586
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.4586
+    }
+   ]
+  },
+  "s08_l01": {
+   "toma": [
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "producto",
+      "ev": 0.71
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "corrida",
+      "ev": 0.82,
+      "ev2": 1.39,
+      "ev3": 1.84
+     },
+     "en": 0.3695
+    }
+   ],
+   "sub": [
+    {
+     "en": "Product takes…",
+     "es": "El producto se lleva…",
+     "desde": 0
+    },
+    {
+     "en": "Product: −$9,702",
+     "es": "Producto: −$9,702",
+     "desde": 0.0862
+    },
+    {
+     "en": "Commissions, card fees, gas, insurance…",
+     "es": "Comisiones, tarjetas, nafta, seguro…",
+     "desde": 0.3853
+    },
+    {
+     "en": "…−$3,544",
+     "es": "…−$3,544",
+     "desde": 0.768
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e7c_pl",
+     "icon": "cart",
+     "label": {
+      "en": "Product",
+      "es": "Producto"
+     },
+     "amount": -9702,
+     "en": 0.0862
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_pl",
+     "icon": "truck",
+     "label": {
+      "en": "Running it",
+      "es": "Operación"
+     },
+     "amount": -3544,
+     "en": 0.768
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.0862
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.4923
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.5814
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -13,
+     "en": 0.768
+    }
+   ]
+  },
+  "s08_l02": {
+   "toma": [
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "equipo",
+      "ev": 1.08,
+      "ev2": 1.77,
+      "ev3": 3.05
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "equipo",
+      "ev": 0.1,
+      "ev2": 0.1,
+      "ev3": 0.1,
+      "cerca": true
+     },
+     "en": 0.68
+    }
+   ],
+   "sub": [
+    {
+     "en": "Setup, card readers, a bill reader, July’s decals…",
+     "es": "Arranque, lectores, billetero, calcos de julio…",
+     "desde": 0
+    },
+    {
+     "en": "Setup and gear: −$2,341",
+     "es": "Arranque y equipo: −$2,341",
+     "desde": 0.6416
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e7c_pl",
+     "icon": "build",
+     "label": {
+      "en": "Setup and gear",
+      "es": "Equipo"
+     },
+     "amount": -2341,
+     "en": 0.6416
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1663
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2924
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.5252
+    },
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0.6416
+    }
+   ]
+  },
+  "s08_l03": {
+   "toma": [
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "ocultos",
+      "ev": 0.32,
+      "ev2": 1.14,
+      "ev3": 2.15
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "ocultos",
+      "ev": 0.1,
+      "ev2": 0.1,
+      "ev3": 0.1,
+      "cerca": true
+     },
+     "en": 0.72
+    }
+   ],
+   "sub": [
+    {
+     "en": "The sticker, the thermometer, the padlock:",
+     "es": "La calco, el termómetro, el candado:",
+     "desde": 0
+    },
+    {
+     "en": "Hidden costs: −$2,345",
+     "es": "Costos ocultos: −$2,345",
+     "desde": 0.6604
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e7c_pl",
+     "icon": "alert",
+     "label": {
+      "en": "Hidden costs",
+      "es": "Costos ocultos"
+     },
+     "amount": -2345,
+     "en": 0.6604
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.0344
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.2178
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.4461
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -9,
+     "en": 0.6604
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s08_l04": {
+   "toma": [
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "queda",
+      "ev": 0.59
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_pl",
+     "p": {
+      "v": "ocultos",
+      "mudo": true
+     },
+     "en": 0.6772
+    }
+   ],
+   "sub": [
+    {
+     "en": "You keep…",
+     "es": "Te quedan…",
+     "desde": 0
+    },
+    {
+     "en": "$2,278, before income taxes",
+     "es": "$2,278, antes de Ganancias",
+     "desde": 0.063
+    },
+    {
+     "en": "The three hidden costs got paid better than you.",
+     "es": "Los costos ocultos cobraron mejor que vos.",
+     "desde": 0.6922
+    }
+   ],
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0.6922,
+     "hasta": 3.4,
+     "x": 960,
+     "y": 480,
+     "w": 720,
+     "h": 600,
+     "items": [
+      {
+       "v": 2345,
+       "icon": "alert",
+       "color": "#d8343f",
+       "label": {
+        "en": "Hidden",
+        "es": "Ocultos"
+       }
+      },
+      {
+       "v": 2278,
+       "icon": "you",
+       "color": "#2FAE74",
+       "label": {
+        "en": "You",
+        "es": "Vos"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -11,
+     "en": 0.063
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -7,
+     "en": 0.6922
+    }
+   ],
+   "pausa": 2.0
+  },
+  "s08_l05": {
+   "toma": [
+    {
+     "k": "e7c_cajas",
+     "p": {
+      "v": "diez",
+      "ev": 0.91
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_cajas",
+     "p": {
+      "v": "banco",
+      "ev": 0.46
+     },
+     "en": 0.2682
+    },
+    {
+     "k": "e7c_cajas",
+     "p": {
+      "v": "cajas",
+      "ev": 1.92
+     },
+     "en": 0.644
+    }
+   ],
+   "sub": [
+    {
+     "en": "You started with $10,000.",
+     "es": "Empezaste con $10,000.",
+     "desde": 0
+    },
+    {
+     "en": "You have $4,278 in the bank.",
+     "es": "Tenés $4,278 en el banco.",
+     "desde": 0.2814
+    },
+    {
+     "en": "The rest is five metal boxes around Tulsa.",
+     "es": "El resto son cinco cajas de metal por Tulsa.",
+     "desde": 0.6573
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 900,
+      "y": 610
+     },
+     "dx": 190,
+     "dy": -260,
+     "icon": "bank",
+     "text": {
+      "en": "CASH $4,278 of $10,000",
+      "es": "CAJA $4,278 de $10,000"
+     },
+     "en": 0.3221,
+     "hasta": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -10,
+     "en": 0.0977
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.3221
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -12,
+     "en": 0.8919
+    }
+   ]
+  },
+  "s08_l06": {
+   "toma": [
+    {
+     "k": "e7c_horas",
+     "p": {
+      "v": "reloj",
+      "ev": 1.14
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_horas",
+     "p": {
+      "v": "hora",
+      "ev": 0.41
+     },
+     "en": 0.3134
+    },
+    {
+     "k": "e7c_horas",
+     "p": {
+      "v": "barras",
+      "ev": 0.15,
+      "ev2": 1.25
+     },
+     "en": 0.559
+    },
+    {
+     "k": "e7c_horas",
+     "p": {
+      "v": "barras",
+      "ev": 0.1,
+      "ev2": 0.1,
+      "ev3": 1.58
+     },
+     "en": 0.7809
+    }
+   ],
+   "sub": [
+    {
+     "en": "About 436 hours.",
+     "es": "Unas 436 horas.",
+     "desde": 0
+    },
+    {
+     "en": "$5.22 an hour.",
+     "es": "$5.22 la hora.",
+     "desde": 0.3224
+    },
+    {
+     "en": "Oklahoma's minimum wage: $7.25",
+     "es": "Salario mínimo de Oklahoma: $7.25",
+     "desde": 0.568
+    },
+    {
+     "en": "The average job in Tulsa: $28.40",
+     "es": "El empleo promedio en Tulsa: $28.40",
+     "desde": 0.7899
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "gan": -14,
+     "en": 0,
+     "hasta": 2.0
+    },
+    {
+     "s": "drain",
+     "gan": -12,
+     "en": 0.346
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.6668
+    },
+    {
+     "s": "ding",
+     "gan": -10,
+     "en": 0.9184
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s08_l07": {
+   "toma": [
+    {
+     "k": "e7c_cocina",
+     "p": {
+      "v": "suspiro",
+      "ev": 0.82
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "So much for passive.",
+    "es": "Adiós ingreso pasivo."
+   },
+   "sfx": [
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.5863
+    }
+   ],
+   "pausa": 0.5,
+   "fondo_gan": [
+    {
+     "en": 1.0,
+     "dur": 1.4,
+     "gan": -30,
+     "rampa": 0.3
+    }
+   ]
+  },
+  "s09_l00": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "Now there are two things on the table.",
+    "es": "Ahora hay dos cosas sobre la mesa."
+   }
+  },
+  "s09_l01": {
+   "toma": [
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "cheque"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "banco",
+      "ev": 0.2,
+      "ev2": 0.9
+     },
+     "en": 0.1324
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "adelante",
+      "ev": 0.39
+     },
+     "en": 0.3033
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "tushock"
+     },
+     "en": 0.52
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "hora",
+      "ev": 0.6
+     },
+     "en": 0.6526
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "soda",
+      "ev": 0.71
+     },
+     "en": 0.9045
+    }
+   ],
+   "sub": [
+    {
+     "en": "Take the check…",
+     "es": "Agarrás el cheque…",
+     "desde": 0
+    },
+    {
+     "en": "and you walk away with $10,278",
+     "es": "y te vas con $10,278",
+     "desde": 0.1405
+    },
+    {
+     "en": "$278 ahead, for a year of Saturdays",
+     "es": "$278 de ventaja por un año de sábados",
+     "desde": 0.3114
+    },
+    {
+     "en": "About $0.64 an hour.",
+     "es": "Unos $0.64 la hora.",
+     "desde": 0.6608
+    },
+    {
+     "en": "But no more warm sodas.",
+     "es": "Pero se acabaron las gaseosas calientes.",
+     "desde": 0.9127
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7c_venta",
+     "en": 0.0,
+     "mas": -0.3,
+     "hasta": "linea:s09_l02",
+     "icon": "cash",
+     "no": "0702",
+     "max": 2,
+     "width": 640,
+     "title": {
+      "en": "SELL TO BROCK",
+      "es": "VENDERLE A BROCK"
+     },
+     "totalLabel": {
+      "en": "YOU WALK WITH",
+      "es": "TE VAS CON"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_venta",
+     "icon": "bank",
+     "label": {
+      "en": "In the bank",
+      "es": "En el banco"
+     },
+     "amount": 4278,
+     "en": 0.0
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_venta",
+     "icon": "cash",
+     "label": {
+      "en": "Brock's check",
+      "es": "Cheque de Brock"
+     },
+     "amount": 6000,
+     "en": 0.1405
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0
+    },
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.1405
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.6974
+    },
+    {
+     "s": "drain",
+     "gan": -14,
+     "en": 0.9581
+    }
+   ]
+  },
+  "s09_l02": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "servilleta",
+      "ev": 2.12
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "mitad",
+      "ev": 0.68
+     },
+     "en": 0.6756
+    }
+   ],
+   "sub": [
+    {
+     "en": "Or keep it.",
+     "es": "O te la quedás.",
+     "desde": 0
+    },
+    {
+     "en": "Jen wants half.",
+     "es": "Jen quiere la mitad.",
+     "desde": 0.7122
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "gan": -8,
+     "en": 0
+    },
+    {
+     "s": "pop",
+     "gan": -10,
+     "en": 0.9047
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s09_l03": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "jencara"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "jencuenta",
+      "ev": 0.44,
+      "ev2": 0.74,
+      "ev3": 2.95
+     },
+     "en": 0.2237
+    },
+    {
+     "k": "e7c_equipo",
+     "p": {
+      "v": "cargas"
+     },
+     "en": 0.8502
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I can’t lift.",
+     "es": "«Yo no puedo levantar.",
+     "desde": 0
+    },
+    {
+     "en": "I can count, shop, and remember who likes orange.",
+     "es": "Puedo contar, comprar y acordarme a quién le gusta la naranja.",
+     "desde": 0.2405
+    },
+    {
+     "en": "You lift.”",
+     "es": "Vos cargás.»",
+     "desde": 0.8669
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JEN",
+      "es": "JEN"
+     },
+     "icon": "staff",
+     "color": "#8a4fd6",
+     "en": 0.02,
+     "hasta": 2.4,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "gan": -12,
+     "en": 0.2896
+    },
+    {
+     "s": "pop",
+     "gan": -11,
+     "en": 0.7087
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s09_l04": {
+   "toma": [
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "venta2"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "queda2",
+      "ev": 0.73
+     },
+     "en": 0.4084
+    },
+    {
+     "k": "e7c_cuenta",
+     "p": {
+      "v": "cada",
+      "ev": 0.37
+     },
+     "en": 0.8088
+    }
+   ],
+   "sub": [
+    {
+     "en": "In this story, a normal second year…",
+     "es": "En esta historia, un segundo año normal…",
+     "desde": 0
+    },
+    {
+     "en": "sells $22,800",
+     "es": "vende $22,800",
+     "desde": 0.1857
+    },
+    {
+     "en": "and leaves $6,693 before taxes.",
+     "es": "y deja $6,693 antes de impuestos.",
+     "desde": 0.4181
+    },
+    {
+     "en": "$3,346 each.",
+     "es": "$3,346 para cada una.",
+     "desde": 0.8185
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7c_dos",
+     "en": 0.1857,
+     "mas": -0.3,
+     "hasta": "linea:s09_l05",
+     "icon": "calendar",
+     "no": "0703",
+     "max": 2,
+     "width": 640,
+     "title": {
+      "en": "YEAR TWO · ESTIMATE",
+      "es": "AÑO DOS · ESTIMADO"
+     },
+     "totalLabel": {
+      "en": "PROFIT",
+      "es": "GANANCIA"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1650,
+       "y": 36,
+       "s": 0.58
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_dos",
+     "icon": "income",
+     "label": {
+      "en": "Sales",
+      "es": "Ventas"
+     },
+     "amount": 22800,
+     "en": 0.1857
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7c_dos",
+     "icon": "cart",
+     "label": {
+      "en": "Costs",
+      "es": "Costos"
+     },
+     "amount": -16107,
+     "en": 0.4744
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "gan": -10,
+     "en": 0.1857
+    },
+    {
+     "s": "sello",
+     "gan": -10,
+     "en": 0.4744
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.8401
+    }
+   ]
+  },
+  "s09_l05": {
+   "toma": [
+    {
+     "k": "e7c_equipo",
+     "p": {
+      "v": "juntos",
+      "ev": 0.48
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_equipo",
+     "p": {
+      "v": "cargas"
+     },
+     "en": 0.246
+    },
+    {
+     "k": "e7c_equipo",
+     "p": {
+      "v": "candado",
+      "ev": 1.41
+     },
+     "en": 0.6253
+    }
+   ],
+   "sub": [
+    {
+     "en": "Split the work,",
+     "es": "Repartís el trabajo,",
+     "desde": 0
+    },
+    {
+     "en": "and your hour goes to about $16.",
+     "es": "y tu hora pasa a unos $16.",
+     "desde": 0.1881
+    },
+    {
+     "en": "If nothing else gets padlocked.",
+     "es": "Si no le ponen candado a nada más.",
+     "desde": 0.6445
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "at": {
+      "x": 1000,
+      "y": 300
+     },
+     "dx": 250,
+     "dy": -110,
+     "icon": "clock",
+     "text": {
+      "en": "$16.09/h each",
+      "es": "$16.09/h cada una"
+     },
+     "en": 0.3732,
+     "hasta": 1.9
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.3732
+    },
+    {
+     "s": "golpe_grave",
+     "gan": -9,
+     "en": 0.8866
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s09_l06": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "dos"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "elige",
+      "ev": 0.15,
+      "ev2": 3.52
+     },
+     "en": 0.1497
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "elige",
+      "ev": 0.1,
+      "ev2": 0.1,
+      "cerca": true
+     },
+     "en": 0.528
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "miran",
+      "ev": 0.6
+     },
+     "en": 0.8731
+    }
+   ],
+   "sub": [
+    {
+     "en": "So what do you do?",
+     "es": "¿Y vos qué hacés?",
+     "desde": 0
+    },
+    {
+     "en": "1: take the $6,000 and get your savings back.",
+     "es": "1: agarrás los $6,000 y recuperás tus ahorros.",
+     "desde": 0.1609
+    },
+    {
+     "en": "2: keep the route, split it with your sister.",
+     "es": "2: seguís y la repartís con tu hermana.",
+     "desde": 0.5392
+    },
+    {
+     "en": "Put your number in the comments.",
+     "es": "Dejá tu número en los comentarios.",
+     "desde": 0.8843
+    }
+   ],
+   "hud": [
+    {
+     "c": "pregunta",
+     "en": 0.8843,
+     "mas": -0.1,
+     "hasta": 2.4,
+     "y": 390,
+     "icon": "question",
+     "q": {
+      "en": "What do you do?",
+      "es": "¿Qué hacés?"
+     },
+     "disclaimer": false,
+     "options": [
+      {
+       "icon": "cash",
+       "color": "#2FAE74"
+      },
+      {
+       "icon": "staff",
+       "color": "#8a4fd6"
+      }
+     ]
+    },
+    {
+     "c": "fuentes",
+     "en": 0.8843,
+     "mas": 0.3,
+     "hasta": 2.0,
+     "bottom": 180,
+     "text": {
+      "en": "Illustrative story · Not financial advice",
+      "es": "Historia ilustrativa · No es asesoramiento financiero"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.1609
+    },
+    {
+     "s": "pop",
+     "gan": -12,
+     "en": 0.5392
+    },
+    {
+     "s": "ding",
+     "gan": -10,
+     "en": 0.8843
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s09_l07": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "para"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "bolsillos",
+      "ev": 0.3
+     },
+     "en": 0.66
+    }
+   ],
+   "sub": {
+    "en": "On your way out, Brock stops at the machine.",
+    "es": "Cuando te vas, Brock frena frente a la máquina."
+   }
+  },
+  "s09_l08": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "pide"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "pidemaq",
+      "ev": 0.15
+     },
+     "en": 0.6777
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Can I get a Snickers?",
+     "es": "«¿Me das un Snickers?",
+     "desde": 0
+    },
+    {
+     "en": "Family price.”",
+     "es": "Precio de familia.»",
+     "desde": 0.716
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "BROCK",
+      "es": "BROCK"
+     },
+     "icon": "you",
+     "color": "#3f7fb5",
+     "en": 0.02,
+     "hasta": 2.0,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ]
+  },
+  "s09_l09": {
+   "toma": [
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "senala"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7c_comedor",
+     "p": {
+      "v": "mira"
+     },
+     "en": 1.064
+    },
+    {
+     "k": "e7c_cierre",
+     "p": {},
+     "en": 1.7972
+    }
+   ],
+   "sub": {
+    "en": "“Card or coins, Brock.”",
+    "es": "«Tarjeta o monedas, Brock.»"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": {
+      "en": "JEN",
+      "es": "JEN"
+     },
+     "icon": "staff",
+     "color": "#8a4fd6",
+     "en": 0.02,
+     "hasta": 1.5,
+     "at": {
+      "x": 90,
+      "y": 690
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "gan": -16,
+     "en": 0
+    },
+    {
+     "s": "whoosh",
+     "en": 1.0,
+     "mas": 1.15,
+     "gan": -14
+    }
+   ],
+   "pausa": 8.05
+  }
+ }
+}

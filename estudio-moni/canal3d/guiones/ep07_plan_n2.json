@@ -1,0 +1,2381 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "4": {
+   "musica": "tema_verano",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7b_dale",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 3,
+      "icon": "coins",
+      "sub": {
+       "en": "NOT PASSIVE · SPRING",
+       "es": "NADA PASIVO · PRIMAVERA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "5": {
+   "musica": "tema_tension",
+   "musica_gan": -4,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7b_julio",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 4,
+      "icon": "sun",
+      "sub": {
+       "en": "HIDDEN COST #2 · THE THERMOMETER",
+       "es": "COSTO OCULTO #2 · EL TERMÓMETRO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "6": {
+   "musica": "tema_tension",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7b_puertas",
+    "p": {
+     "v": "tarjeta"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 5,
+      "icon": "key",
+      "sub": {
+       "en": "HIDDEN COST #3 · THE PADLOCK",
+       "es": "COSTO OCULTO #3 · EL CANDADO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s04_l00": {
+   "toma": [
+    {
+     "k": "e7b_dale",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_dale",
+     "p": {
+      "v": "cero",
+      "ev": [
+       0.44
+      ]
+     },
+     "en": 0.2754
+    },
+    {
+     "k": "e7b_lugnut",
+     "p": {
+      "ev": [
+       1.69
+      ]
+     },
+     "en": 0.5084
+    }
+   ],
+   "sub": [
+    {
+     "en": "Dale runs the tire shop",
+     "es": "Dale tiene la gomería",
+     "desde": 0
+    },
+    {
+     "en": "He takes no commission",
+     "es": "No cobra comisión",
+     "desde": 0.2838
+    },
+    {
+     "en": "Lugnut can hear quarters through a wall",
+     "es": "Lugnut oye monedas a través de la pared",
+     "desde": 0.5168
+    }
+   ],
+   "caja": [
+    {
+     "v": 1579,
+     "en": 0.0,
+     "mas": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3483,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "monedas",
+     "en": 0.8239,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s04_l01": {
+   "toma": [
+    {
+     "k": "e7b_dale_habla",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_dale_habla",
+     "p": {
+      "v": "naranja",
+      "ev": [
+       1.59
+      ]
+     },
+     "en": 0.2261
+    },
+    {
+     "k": "e7b_dale",
+     "p": {
+      "v": "galleta"
+     },
+     "en": 0.6413
+    }
+   ],
+   "sub": [
+    {
+     "en": "“You’re late.",
+     "es": "“Llegás tarde.",
+     "desde": 0
+    },
+    {
+     "en": "The other one never ran out of orange.",
+     "es": "El otro nunca se quedaba sin naranja.",
+     "desde": 0.2346
+    },
+    {
+     "en": "The other one brought Lugnut a cracker.”",
+     "es": "El otro le traía una galletita a Lugnut.”",
+     "desde": 0.6498
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "DALE",
+     "sub": {
+      "en": "tire shop",
+      "es": "gomería"
+     },
+     "icon": "store",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.5138,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.9371,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s04_l02": {
+   "toma": [
+    {
+     "k": "e7b_dale",
+     "p": {
+      "v": "recibo"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "What other one? Lugnut is eating your receipt.",
+    "es": "¿Qué otro? Lugnut se está comiendo tu recibo."
+   },
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0.7436,
+     "mas": 0.0,
+     "gan": -17,
+     "hasta": 0.7
+    }
+   ]
+  },
+  "s04_l03": {
+   "toma": [
+    {
+     "k": "e7b_notas",
+     "p": {
+      "v": "dale",
+      "ev": [
+       1.32
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_notas",
+     "p": {
+      "v": "notas"
+     },
+     "en": 0.3568
+    },
+    {
+     "k": "e7b_notas",
+     "p": {
+      "v": "patada"
+     },
+     "en": 0.5093
+    },
+    {
+     "k": "e7b_lee",
+     "p": {
+      "ev": [
+       1.09
+      ]
+     },
+     "en": 0.7738
+    }
+   ],
+   "sub": [
+    {
+     "en": "The notebook is full of purple notes",
+     "es": "La libreta está llena de notas violetas",
+     "desde": 0
+    },
+    {
+     "en": "Dale likes orange.",
+     "es": "A Dale le gusta la naranja.",
+     "desde": 0.2219
+    },
+    {
+     "en": "Motel wants water.",
+     "es": "En el motel quieren agua.",
+     "desde": 0.3621
+    },
+    {
+     "en": "If it eats a dollar, kick low left.",
+     "es": "Si se traga un dólar, patada abajo a la izquierda.",
+     "desde": 0.5146
+    },
+    {
+     "en": "Brock could be this thoughtful?",
+     "es": "¿Brock podía ser tan atento?",
+     "desde": 0.7791
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "MARGIN NOTE",
+     "sub": {
+      "en": "in purple ink",
+      "es": "en tinta violeta"
+     },
+     "icon": "flag",
+     "at": {
+      "x": 90,
+      "y": 250
+     },
+     "en": 0.03,
+     "hasta": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.2272,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.3674,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "pop",
+     "en": 0.5199,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ]
+  },
+  "s04_l04": {
+   "toma": [
+    {
+     "k": "e7b_patada",
+     "p": {
+      "ev": [
+       0.42
+      ]
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "It works.",
+    "es": "Funciona."
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.5042,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8067,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.5
+  },
+  "s04_l05": {
+   "toma": [
+    {
+     "k": "e7b_bolsillos",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_bolsillos",
+     "p": {
+      "v": "bolsillos",
+      "ev": [
+       0.9
+      ]
+     },
+     "en": 0.7437
+    }
+   ],
+   "sub": [
+    {
+     "en": "At the call center they pat their pockets…",
+     "es": "En el call center se palpan los bolsillos…",
+     "desde": 0
+    },
+    {
+     "en": "…and walk away",
+     "es": "…y se van",
+     "desde": 0.4962
+    },
+    {
+     "en": "Nobody carries coins",
+     "es": "Nadie lleva monedas",
+     "desde": 0.7526
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.9404,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s04_l06": {
+   "toma": [
+    {
+     "k": "e7b_instala",
+     "p": {
+      "ev": [
+       1.22
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_lectores",
+     "p": {
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.3309
+    },
+    {
+     "k": "e7b_cargo",
+     "p": {
+      "v": "mes",
+      "ev": [
+       1.13
+      ]
+     },
+     "en": 0.5492
+    },
+    {
+     "k": "e7b_cargo",
+     "p": {
+      "v": "pct",
+      "ev": [
+       0.67
+      ]
+     },
+     "en": 0.7799
+    }
+   ],
+   "sub": [
+    {
+     "en": "April: card readers on 3 machines",
+     "es": "Abril: lectores de tarjeta en 3 máquinas",
+     "desde": 0
+    },
+    {
+     "en": "−$987",
+     "es": "−$987",
+     "desde": 0.3359
+    },
+    {
+     "en": "Each one also takes $9.95 a month…",
+     "es": "Cada uno además cobra $9.95 por mes…",
+     "desde": 0.5542
+    },
+    {
+     "en": "…and almost 6¢ of every card dollar",
+     "es": "…y casi 6 centavos de cada dólar con tarjeta",
+     "desde": 0.7849
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7b_lec",
+     "en": 0.3408,
+     "mas": -0.25,
+     "hasta": 2.9,
+     "icon": "cart",
+     "no": "0702",
+     "max": 1,
+     "width": 520,
+     "title": {
+      "en": "Card readers",
+      "es": "Lectores"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1645,
+       "y": 200,
+       "s": 0.74
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7b_lec",
+     "icon": "cart",
+     "label": {
+      "en": "3 × $329",
+      "es": "3 × $329"
+     },
+     "amount": -987,
+     "en": 0.3408,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 1142,
+     "en": 0.3408,
+     "mas": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.1096,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.3408,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.6
+    },
+    {
+     "s": "drain",
+     "en": 0.3408,
+     "mas": 0.6,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.6617,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "monedas",
+     "en": 0.8462,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s04_l07": {
+   "toma": [
+    {
+     "k": "e7b_beep",
+     "p": {
+      "ev": [
+       0.27
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_clunk",
+     "p": {
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.0756
+    },
+    {
+     "k": "e7b_ventas",
+     "p": {
+      "ev": [
+       0.77,
+       2.43,
+       5.5
+      ]
+     },
+     "en": 0.1794
+    },
+    {
+     "k": "e7b_junio",
+     "p": {
+      "ev": [
+       1.02
+      ]
+     },
+     "en": 0.5915
+    },
+    {
+     "k": "e7b_casi",
+     "p": {
+      "ev": [
+       0.67
+      ]
+     },
+     "en": 0.8242
+    }
+   ],
+   "sub": [
+    {
+     "en": "Beep.",
+     "es": "Bip.",
+     "desde": 0
+    },
+    {
+     "en": "Clunk.",
+     "es": "Clonc.",
+     "desde": 0.0802
+    },
+    {
+     "en": "Sales climb…",
+     "es": "Las ventas suben…",
+     "desde": 0.184
+    },
+    {
+     "en": "March: $1,350",
+     "es": "Marzo: $1,350",
+     "desde": 0.2454
+    },
+    {
+     "en": "April: $1,700",
+     "es": "Abril: $1,700",
+     "desde": 0.399
+    },
+    {
+     "en": "June: $1,970",
+     "es": "Junio: $1,970",
+     "desde": 0.6811
+    },
+    {
+     "en": "You can almost taste Brock’s number",
+     "es": "Casi saboreás el número de Brock",
+     "desde": 0.8288
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.0138,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.0848,
+     "mas": 0.12,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.25,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.4036,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.6857,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s04_l08": {
+   "toma": [
+    {
+     "k": "e7b_motel",
+     "p": {
+      "v": "traga",
+      "ev": [
+       2.39
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_motel",
+     "p": {
+      "v": "roto",
+      "ev": [
+       0.67
+      ]
+     },
+     "en": 0.486
+    },
+    {
+     "k": "e7b_motel",
+     "p": {
+      "v": "pieza"
+     },
+     "en": 0.6318
+    },
+    {
+     "k": "e7b_motel",
+     "p": {
+      "v": "nunca",
+      "ev": [
+       0.55
+      ]
+     },
+     "en": 0.8038
+    }
+   ],
+   "sub": [
+    {
+     "en": "May: the motel’s bill reader dies eating a $5",
+     "es": "Mayo: el lector de billetes del motel muere comiéndose $5",
+     "desde": 0
+    },
+    {
+     "en": "A used one: $149",
+     "es": "Uno usado: $149",
+     "desde": 0.4926
+    },
+    {
+     "en": "The $5 was never recovered",
+     "es": "Los $5 nunca volvieron",
+     "desde": 0.8103
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7b_val",
+     "en": 0.6,
+     "mas": -0.25,
+     "hasta": 3.0,
+     "icon": "repair",
+     "no": "0702",
+     "max": 1,
+     "width": 520,
+     "title": {
+      "en": "Bill reader",
+      "es": "Lector de billetes"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1645,
+       "y": 200,
+       "s": 0.74
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7b_val",
+     "icon": "repair",
+     "label": {
+      "en": "Used",
+      "es": "Usado"
+     },
+     "amount": -149,
+     "en": 0.6,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 1611,
+     "en": 0.6,
+     "mas": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.3105,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "impresora",
+     "en": 0.6,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.6
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.9019,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.6
+  },
+  "s04_l09": {
+   "toma": [
+    {
+     "k": "e7b_comision",
+     "p": {
+      "v": "gerente",
+      "ev": [
+       0.85
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_comision",
+     "p": {
+      "v": "monedas",
+      "ev": [
+       0.02,
+       2.61
+      ]
+     },
+     "en": 0.3352
+    }
+   ],
+   "sub": [
+    {
+     "en": "The call center takes 15¢…",
+     "es": "El call center se queda 15 centavos…",
+     "desde": 0
+    },
+    {
+     "en": "…of every dollar",
+     "es": "…de cada dólar",
+     "desde": 0.347
+    },
+    {
+     "en": "Motel and laundromat: 10¢",
+     "es": "Motel y lavandería: 10 centavos",
+     "desde": 0.6209
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.3587,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.9503,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s04_l10": {
+   "toma": [
+    {
+     "k": "e7b_brock",
+     "p": {
+      "v": "pasivo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_msj",
+     "p": {
+      "v": "pasivo"
+     },
+     "en": 0.4909
+    }
+   ],
+   "sub": {
+    "en": "“How’s my passive income? Asking as family.”",
+    "es": "“¿Cómo va mi ingreso pasivo? Pregunto como familia.”"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "BROCK",
+     "sub": {
+      "en": "your brother-in-law",
+      "es": "tu cuñado"
+     },
+     "icon": "house",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.4727,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ]
+  },
+  "s04_l11": {
+   "toma": [
+    {
+     "k": "e7b_once",
+     "p": {
+      "v": "escribe"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_once",
+     "p": {
+      "v": "moneda"
+     },
+     "en": 0.2255
+    },
+    {
+     "k": "e7b_once",
+     "p": {
+      "v": "horas",
+      "ev": [
+       0.5,
+       0.95,
+       1.68,
+       2.5
+      ]
+     },
+     "en": 0.5029
+    }
+   ],
+   "sub": [
+    {
+     "en": "“It’s fine,” you type…",
+     "es": "“Todo bien”, escribís…",
+     "desde": 0
+    },
+    {
+     "en": "…with a quarter stuck to your elbow",
+     "es": "…con una moneda pegada al codo",
+     "desde": 0.2329
+    },
+    {
+     "en": "Driving, shopping, counting…",
+     "es": "Manejar, comprar, contar…",
+     "desde": 0.5103
+    },
+    {
+     "en": "8 hours a week",
+     "es": "8 horas por semana",
+     "desde": 0.8718
+    }
+   ],
+   "caja": [
+    {
+     "v": 2274,
+     "en": 0.8792,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -20,
+     "hasta": 0.8
+    },
+    {
+     "s": "pop",
+     "en": 0.275,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5838,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.6499,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.7574,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.8792,
+     "mas": 0.0,
+     "gan": -13,
+     "hasta": 1.0
+    }
+   ],
+   "pausa": 1.0
+  },
+  "s05_l00": {
+   "toma": [
+    {
+     "k": "e7b_julio",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_julio",
+     "p": {
+      "v": "sube",
+      "ev": [
+       1.45
+      ]
+     },
+     "en": 0.2766
+    },
+    {
+     "k": "e7b_julio",
+     "p": {
+      "v": "muere",
+      "ev": [
+       0.98
+      ]
+     },
+     "en": 0.7088
+    }
+   ],
+   "sub": [
+    {
+     "en": "July in Tulsa",
+     "es": "Julio en Tulsa",
+     "desde": 0
+    },
+    {
+     "en": "Normal high: about 94°F",
+     "es": "Máxima normal: unos 34 °C (94 °F)",
+     "desde": 0.2854
+    },
+    {
+     "en": "Your best machine picks a hot one",
+     "es": "Tu mejor máquina elige uno caluroso",
+     "desde": 0.7175
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 8,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "receipt"
+      },
+      {
+       "n": 2,
+       "icon": "sun",
+       "linea": "s05_l00",
+       "en": 0.0,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "stinger_costo",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "tic_tac",
+     "en": 0.548,
+     "mas": 0.0,
+     "gan": -14,
+     "hasta": 1.0
+    },
+    {
+     "s": "drain",
+     "en": 0.9334,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s05_l01": {
+   "toma": [
+    {
+     "k": "e7b_caliente",
+     "p": {
+      "ev": [
+       1.6
+      ]
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "The sodas are warm enough to shave with",
+    "es": "Las gaseosas están tan calientes que podrías afeitarte"
+   },
+   "sfx": [
+    {
+     "s": "puerta_campanita",
+     "en": 0.0747,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5902,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l02": {
+   "toma": [
+    {
+     "k": "e7b_tecnico",
+     "p": {
+      "v": "piso"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_compresor",
+     "p": {
+      "ev": [
+       0.69
+      ]
+     },
+     "en": 0.1577
+    },
+    {
+     "k": "e7b_tecnico",
+     "p": {
+      "v": "saca",
+      "ev": [
+       0.93
+      ]
+     },
+     "en": 0.4167
+    },
+    {
+     "k": "e7b_tecnico",
+     "p": {
+      "v": "dias",
+      "ev": [
+       0.29
+      ]
+     },
+     "en": 0.7382
+    }
+   ],
+   "sub": [
+    {
+     "en": "It’s the compressor…",
+     "es": "Es el compresor…",
+     "desde": 0
+    },
+    {
+     "en": "…the thing that makes cold",
+     "es": "…lo que hace el frío",
+     "desde": 0.1643
+    },
+    {
+     "en": "In this story: $780",
+     "es": "En esta historia: $780",
+     "desde": 0.4233
+    },
+    {
+     "en": "12 days before he can fit you in",
+     "es": "12 días hasta que te puede atender",
+     "desde": 0.7449
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7b_comp",
+     "en": 0.5397,
+     "mas": -0.25,
+     "hasta": "linea:s05_l04",
+     "icon": "repair",
+     "no": "0702",
+     "max": 2,
+     "width": 520,
+     "title": {
+      "en": "July",
+      "es": "Julio"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1645,
+       "y": 200,
+       "s": 0.74
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7b_comp",
+     "icon": "repair",
+     "label": {
+      "en": "Compressor",
+      "es": "Compresor"
+     },
+     "amount": -780,
+     "en": 0.5397,
+     "mas": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0426,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "impresora",
+     "en": 0.5397,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.6
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.7763,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s05_l03": {
+   "toma": [
+    {
+     "k": "e7b_julio_calco",
+     "p": {
+      "v": "vence",
+      "ev": [
+       1.8
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_julio_calco",
+     "p": {
+      "v": "cinco"
+     },
+     "en": 0.5556
+    },
+    {
+     "k": "e7b_julio_calco",
+     "p": {
+      "v": "temprano",
+      "ev": [
+       0.4
+      ]
+     },
+     "en": 0.8566
+    }
+   ],
+   "sub": [
+    {
+     "en": "Same month, your new stickers expire: July",
+     "es": "El mismo mes vencen las calcomanías nuevas: julio",
+     "desde": 0
+    },
+    {
+     "en": "$375 more",
+     "es": "$375 más",
+     "desde": 0.5627
+    },
+    {
+     "en": "This time you’re early",
+     "es": "Esta vez llegás temprano",
+     "desde": 0.8637
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo_linea",
+     "id": "e7b_comp",
+     "icon": "receipt",
+     "label": {
+      "en": "Decals again",
+      "es": "Calcomanías otra vez"
+     },
+     "amount": -375,
+     "en": 0.5697,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 1762,
+     "en": 0.5697,
+     "mas": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.2517,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "impresora",
+     "en": 0.5697,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.6
+    },
+    {
+     "s": "drain",
+     "en": 0.5697,
+     "mas": 0.5,
+     "gan": -11
+    },
+    {
+     "s": "ding",
+     "en": 0.9692,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s05_l04": {
+   "toma": [
+    {
+     "k": "e7b_caida",
+     "p": {
+      "v": "junio",
+      "ev": [
+       1.07
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_caida",
+     "p": {
+      "v": "julio",
+      "ev": [
+       0.13
+      ]
+     },
+     "en": 0.3634
+    },
+    {
+     "k": "e7b_caida",
+     "p": {
+      "v": "asco",
+      "ev": [
+       1.24
+      ]
+     },
+     "en": 0.5692
+    }
+   ],
+   "sub": [
+    {
+     "en": "That machine drops…",
+     "es": "Esa máquina cae…",
+     "desde": 0
+    },
+    {
+     "en": "June: $580",
+     "es": "Junio: $580",
+     "desde": 0.1671
+    },
+    {
+     "en": "July: $380",
+     "es": "Julio: $380",
+     "desde": 0.3937
+    },
+    {
+     "en": "Offices do not forgive a warm soda",
+     "es": "En la oficina no perdonan una gaseosa tibia",
+     "desde": 0.5775
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.1754,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "drain",
+     "en": 0.402,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8081,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s05_l05": {
+   "toma": [
+    {
+     "k": "e7b_why",
+     "p": {
+      "v": "una",
+      "ev": [
+       0.86
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_why",
+     "p": {
+      "v": "cuatro",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.5205
+    },
+    {
+     "k": "e7b_why",
+     "p": {
+      "v": "dibujo",
+      "ev": [
+       0.87
+      ]
+     },
+     "en": 0.7675
+    }
+   ],
+   "sub": [
+    {
+     "en": "Someone tapes a note: “WHY”",
+     "es": "Alguien pega un cartel: “POR QUÉ”",
+     "desde": 0
+    },
+    {
+     "en": "By Friday there are four",
+     "es": "El viernes ya son cuatro",
+     "desde": 0.5292
+    },
+    {
+     "en": "One is a drawing of you",
+     "es": "Uno es un dibujo tuyo",
+     "desde": 0.7762
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.0638,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.6972,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.8884,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s05_l06": {
+   "toma": [
+    {
+     "k": "e7b_rejilla",
+     "p": {
+      "v": "pregunta",
+      "ev": [
+       2.82
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_rejilla",
+     "p": {
+      "v": "limpia",
+      "ev": [
+       0.02
+      ]
+     },
+     "en": 0.8297
+    }
+   ],
+   "sub": [
+    {
+     "en": "“When did you last clean the coils?”",
+     "es": "“¿Cuándo limpiaste los serpentines?”",
+     "desde": 0
+    },
+    {
+     "en": "“What coils?”",
+     "es": "“¿Qué serpentines?”",
+     "desde": 0.8434
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.8571,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7969,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.6
+  },
+  "s05_l07": {
+   "toma": [
+    {
+     "k": "e7b_coils",
+     "p": {
+      "v": "pagina",
+      "ev": [
+       0.52
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_coils",
+     "p": {
+      "v": "salteada",
+      "ev": [
+       0.29
+      ]
+     },
+     "en": 0.7336
+    }
+   ],
+   "sub": [
+    {
+     "en": "Page 9, in purple",
+     "es": "Página 9, en violeta",
+     "desde": 0
+    },
+    {
+     "en": "You skipped it",
+     "es": "Te la salteaste",
+     "desde": 0.7509
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -15
+    },
+    {
+     "s": "sello",
+     "en": 0.8344,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.2
+  },
+  "s06_l00": {
+   "toma": [
+    {
+     "k": "e7b_puertas",
+     "p": {
+      "v": "llega"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_puertas",
+     "p": {
+      "v": "candado",
+      "ev": [
+       0.6
+      ]
+     },
+     "en": 0.6467
+    }
+   ],
+   "sub": [
+    {
+     "en": "September. 40 cans…",
+     "es": "Septiembre. 40 latas…",
+     "desde": 0
+    },
+    {
+     "en": "…and a chain on the door",
+     "es": "…y una cadena en la puerta",
+     "desde": 0.6596
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0,
+     "hasta": "fin",
+     "ts": [
+      0,
+      0,
+      0
+     ],
+     "y": 8,
+     "revela": [
+      {
+       "n": 1,
+       "t": 0,
+       "icon": "receipt"
+      },
+      {
+       "n": 2,
+       "t": 0,
+       "icon": "sun"
+      },
+      {
+       "n": 3,
+       "icon": "key",
+       "linea": "s06_l00",
+       "en": 0.8012,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "caja": [
+    {
+     "v": 2439,
+     "en": 0.0,
+     "mas": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.8012,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.8012,
+     "mas": 0.0,
+     "gan": -7
+    },
+    {
+     "s": "click_luz",
+     "en": 0.8012,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s06_l01": {
+   "toma": [
+    {
+     "k": "e7b_vidrio",
+     "p": {
+      "v": "nadie",
+      "ev": [
+       1.23
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_vidrio",
+     "p": {
+      "v": "vidrio"
+     },
+     "en": 0.4877
+    },
+    {
+     "k": "e7b_vidrio",
+     "p": {
+      "v": "adentro"
+     },
+     "en": 0.8036
+    }
+   ],
+   "sub": [
+    {
+     "en": "Everybody was sent home to work",
+     "es": "Mandaron a todos a trabajar desde la casa",
+     "desde": 0
+    },
+    {
+     "en": "Your two best machines are inside…",
+     "es": "Tus dos mejores máquinas están adentro…",
+     "desde": 0.497
+    },
+    {
+     "en": "…glowing at nobody",
+     "es": "…brillando para nadie",
+     "desde": 0.8129
+    }
+   ],
+   "sfx": [
+    {
+     "s": "drain",
+     "en": 0.244,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s06_l02": {
+   "toma": [
+    {
+     "k": "e7b_msj",
+     "p": {
+      "v": "heard"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_brock",
+     "p": {
+      "v": "heard"
+     },
+     "en": 0.2742
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I heard they might do that.",
+     "es": "“Escuché que capaz lo hacían.",
+     "desde": 0
+    },
+    {
+     "en": "Somebody said. In December. Maybe.”",
+     "es": "Alguien lo dijo. En diciembre. Capaz.”",
+     "desde": 0.3925
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "BROCK",
+     "sub": {
+      "en": "your brother-in-law",
+      "es": "tu cuñado"
+     },
+     "icon": "house",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s06_l03": {
+   "toma": [
+    {
+     "k": "e7b_diciembre",
+     "p": {
+      "v": "lata",
+      "ev": [
+       1.71
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_diciembre",
+     "p": {
+      "v": "enero",
+      "ev": [
+       0.2
+      ]
+     },
+     "en": 0.8074
+    }
+   ],
+   "sub": [
+    {
+     "en": "December.",
+     "es": "Diciembre.",
+     "desde": 0
+    },
+    {
+     "en": "He sold you the route in January",
+     "es": "Te vendió la ruta en enero",
+     "desde": 0.4723
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.4887,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "sello",
+     "en": 0.8882,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s06_l04": {
+   "toma": [
+    {
+     "k": "e7b_mudanza",
+     "p": {
+      "v": "peso",
+      "ev": [
+       1.21
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_mudanza",
+     "p": {
+      "v": "nada",
+      "ev": [
+       0.57
+      ]
+     },
+     "en": 0.1918
+    },
+    {
+     "k": "e7b_guarda",
+     "p": {
+      "v": "movers",
+      "ev": [
+       0.37
+      ]
+     },
+     "en": 0.4071
+    },
+    {
+     "k": "e7b_guarda",
+     "p": {
+      "v": "deposito",
+      "ev": [
+       0.89
+      ]
+     },
+     "en": 0.5724
+    },
+    {
+     "k": "e7b_mudanza",
+     "p": {
+      "v": "camioneta",
+      "ev": [
+       0.91
+      ]
+     },
+     "en": 0.7327
+    },
+    {
+     "k": "e7b_guarda",
+     "p": {
+      "v": "total",
+      "ev": [
+       0.1
+      ]
+     },
+     "en": 0.8716
+    }
+   ],
+   "sub": [
+    {
+     "en": "A machine can weigh over 500 pounds…",
+     "es": "Una máquina puede pesar más de 225 kilos…",
+     "desde": 0
+    },
+    {
+     "en": "…and yours has never once helped",
+     "es": "…y la tuya nunca ayudó",
+     "desde": 0.1964
+    },
+    {
+     "en": "Movers: $600",
+     "es": "Fleteros: $600",
+     "desde": 0.4118
+    },
+    {
+     "en": "A month of storage: $90",
+     "es": "Un mes de depósito: $90",
+     "desde": 0.5771
+    },
+    {
+     "en": "$690…",
+     "es": "$690…",
+     "desde": 0.7373
+    },
+    {
+     "en": "…to move 2 boxes that used to pay you",
+     "es": "…para mover 2 cajas que antes te pagaban",
+     "desde": 0.8445
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7b_mud",
+     "en": 0.451,
+     "mas": -0.25,
+     "hasta": "fin",
+     "icon": "truck",
+     "no": "0702",
+     "max": 2,
+     "width": 520,
+     "title": {
+      "en": "The move",
+      "es": "La mudanza"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1645,
+       "y": 200,
+       "s": 0.74
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7b_mud",
+     "icon": "truck",
+     "label": {
+      "en": "Movers 2 × $300",
+      "es": "Fleteros 2 × $300"
+     },
+     "amount": -600,
+     "en": 0.451,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7b_mud",
+     "icon": "house",
+     "label": {
+      "en": "Storage",
+      "es": "Depósito"
+     },
+     "amount": -90,
+     "en": 0.6644,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 2248,
+     "en": 0.742,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.1018,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "impresora",
+     "en": 0.451,
+     "mas": 0.0,
+     "gan": -15,
+     "hasta": 0.6
+    },
+    {
+     "s": "pop",
+     "en": 0.6644,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "drain",
+     "en": 0.742,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s06_l05": {
+   "toma": [
+    {
+     "k": "e7b_golpea",
+     "p": {
+      "v": "puertas",
+      "ev": [
+       0.17,
+       0.42,
+       0.67
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_golpea",
+     "p": {
+      "v": "diez",
+      "ev": [
+       0.74
+      ]
+     },
+     "en": 0.1868
+    },
+    {
+     "k": "e7b_golpea",
+     "p": {
+      "v": "muestras",
+      "ev": [
+       0.47
+      ]
+     },
+     "en": 0.4531
+    },
+    {
+     "k": "e7b_golpea",
+     "p": {
+      "v": "trafico",
+      "ev": [
+       0.34
+      ]
+     },
+     "en": 0.6694
+    }
+   ],
+   "sub": [
+    {
+     "en": "Then you go find them a home",
+     "es": "Después les buscás casa",
+     "desde": 0
+    },
+    {
+     "en": "You offer 10%",
+     "es": "Ofrecés el 10%",
+     "desde": 0.1949
+    },
+    {
+     "en": "You bring free samples",
+     "es": "Llevás muestras gratis",
+     "desde": 0.4611
+    },
+    {
+     "en": "You say “foot traffic” like a pro",
+     "es": "Decís “tránsito de gente” como si nada",
+     "desde": 0.6774
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.008,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.0481,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.0882,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.3218,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.5447,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.7401,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s06_l06": {
+   "toma": [
+    {
+     "k": "e7b_si",
+     "p": {
+      "v": "chapa",
+      "ev": [
+       0.9
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_si",
+     "p": {
+      "v": "danza"
+     },
+     "en": 0.2835
+    },
+    {
+     "k": "e7b_si",
+     "p": {
+      "v": "tutus",
+      "ev": [
+       0.71
+      ]
+     },
+     "en": 0.5629
+    }
+   ],
+   "sub": [
+    {
+     "en": "A body shop takes one",
+     "es": "Un taller de chapa se queda una",
+     "desde": 0
+    },
+    {
+     "en": "A dance studio takes the other…",
+     "es": "Un estudio de danza, la otra…",
+     "desde": 0.2933
+    },
+    {
+     "en": "…no orange near the tutus",
+     "es": "…sin naranja cerca de los tutús",
+     "desde": 0.5727
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.0191,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "ding",
+     "en": 0.3188,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.8135,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s06_l07": {
+   "toma": [
+    {
+     "k": "e7b_ruta",
+     "p": {
+      "v": "tacha",
+      "ev": [
+       0.52
+      ]
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_ruta",
+     "p": {
+      "v": "cruza"
+     },
+     "en": 0.2235
+    },
+    {
+     "k": "e7b_video",
+     "p": {
+      "ev": [
+       1.09
+      ]
+     },
+     "en": 0.5441
+    }
+   ],
+   "sub": [
+    {
+     "en": "Your Saturday route crosses town twice",
+     "es": "La ruta del sábado cruza la ciudad dos veces",
+     "desde": 0
+    },
+    {
+     "en": "Nobody mentions that on the money-fan videos",
+     "es": "Nadie lo cuenta en los videos del abanico de billetes",
+     "desde": 0.553
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "5 MACHINES",
+     "sub": {
+      "en": "5 addresses",
+      "es": "5 direcciones"
+     },
+     "icon": "map",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.6
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.0715,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "whoosh",
+     "en": 0.2235,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.8112,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s06_l08": {
+   "toma": [
+    {
+     "k": "e7b_noche_motel",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7b_noche_motel",
+     "p": {
+      "v": "una",
+      "ev": [
+       0.46
+      ]
+     },
+     "en": 0.6024
+    }
+   ],
+   "sub": [
+    {
+     "en": "The motel keeps paying",
+     "es": "El motel sigue pagando",
+     "desde": 0
+    },
+    {
+     "en": "People want water at 1 a.m.",
+     "es": "La gente quiere agua a la 1 de la mañana",
+     "desde": 0.6149
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.742,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 1.4
+  }
+ }
+}

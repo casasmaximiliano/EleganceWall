@@ -1,0 +1,2670 @@
+{
+ "opciones": {
+  "cerrar_en_corte": true,
+  "maestro": {
+   "lufs": -14,
+   "tp": -2
+  }
+ },
+ "secciones": {
+  "0": {
+   "musica": "tema_apertura",
+   "musica_gan": -3
+  },
+  "1": {
+   "musica": "tema_verano",
+   "musica_gan": -5
+  },
+  "2": {
+   "musica": "tema_construccion",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7a_garaje",
+    "p": {
+     "v": "general"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 1,
+      "icon": "key",
+      "sub": {
+       "en": "THE HANDOVER · JANUARY",
+       "es": "LA ENTREGA · ENERO"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  },
+  "3": {
+   "musica": "tema_tension",
+   "musica_gan": -5,
+   "antes": {
+    "dur": 2.4,
+    "toma": "e7a_lavado",
+    "p": {
+     "v": "tambores"
+    },
+    "hud": [
+     {
+      "c": "nivel",
+      "n": 2,
+      "icon": "receipt",
+      "sub": {
+       "en": "HIDDEN COST #1 · THE STICKER",
+       "es": "COSTO OCULTO #1 · LA CALCOMANÍA"
+      },
+      "of": 7
+     }
+    ],
+    "sfx": [
+     {
+      "s": "whoosh"
+     },
+     {
+      "s": "stinger_nivel",
+      "mas": 0.1
+     }
+    ]
+   }
+  }
+ },
+ "lineas": {
+  "s00_l00": {
+   "toma": [
+    {
+     "k": "e7a_llaves",
+     "en": 0
+    },
+    {
+     "k": "e7a_mesa",
+     "en": 0.1861
+    },
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0.6642
+    }
+   ],
+   "sub": [
+    {
+     "en": "Sunday, 8:15 PM.",
+     "es": "Domingo, 20:15.",
+     "desde": 0
+    },
+    {
+     "en": "Your sister’s birthday cake.",
+     "es": "La torta de cumpleaños de tu hermana.",
+     "desde": 0.1986
+    },
+    {
+     "en": "Her husband calls you broke.",
+     "es": "Su marido te dice que sos pobre.",
+     "desde": 0.6766
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "SUNDAY",
+     "sub": {
+      "en": "8:15 PM",
+      "es": "20:15"
+     },
+     "icon": "clock",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.2
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.52,
+     "gan": -6
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.56,
+     "gan": -9
+    },
+    {
+     "s": "whoosh",
+     "en": 0.211,
+     "mas": -0.15,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.9424,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ],
+   "pausa": 0.25
+  },
+  "s00_l01": {
+   "toma": [
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "pide"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_tu",
+     "p": {
+      "v": "shock"
+     },
+     "en": 0.5432
+    }
+   ],
+   "sub": {
+    "en": "Then he asks for eight thousand dollars.",
+    "es": "Después te pide ocho mil dólares."
+   },
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.4359,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1330,
+      "y": 760
+     },
+     "dx": 250,
+     "dy": -500,
+     "icon": "cash",
+     "text": "$8,000",
+     "color": "#E4513F"
+    }
+   ],
+   "caja": [
+    {
+     "v": 10000,
+     "en": 0,
+     "reset": true
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.4359,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.5432,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "pausa": 0.25
+  },
+  "s00_l02": {
+   "toma": [
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "dedo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_ahorro",
+     "en": 0.1488
+    },
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0.5567
+    },
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "ancho"
+     },
+     "en": 0.7622
+    }
+   ],
+   "sub": [
+    {
+     "en": "“$10,000 asleep in a savings account?",
+     "es": "“¿$10,000 durmiendo en una caja de ahorro?",
+     "desde": 0
+    },
+    {
+     "en": "That’s not careful.",
+     "es": "Eso no es ser prudente.",
+     "desde": 0.5662
+    },
+    {
+     "en": "That’s broke with manners.”",
+     "es": "Eso es ser pobre con buenos modales.”",
+     "desde": 0.7717
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "BROCK",
+     "sub": {
+      "en": "your sister’s husband",
+      "es": "el marido de tu hermana"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.2
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.1155,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.8359,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ],
+   "pausa": 0.25
+  },
+  "s00_l03": {
+   "toma": [
+    {
+     "k": "e7a_libreta",
+     "p": {
+      "v": "abre"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_jen",
+     "p": {
+      "v": "clic"
+     },
+     "en": 0.4296
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "antifaz"
+     },
+     "en": 0.7621
+    }
+   ],
+   "sub": [
+    {
+     "en": "His 5 vending machines make…",
+     "es": "Sus 5 expendedoras hacen…",
+     "desde": 0
+    },
+    {
+     "en": "…$2,000 a month…",
+     "es": "…$2,000 por mes…",
+     "desde": 0.5193
+    },
+    {
+     "en": "…while he naps.",
+     "es": "…mientras él duerme la siesta.",
+     "desde": 0.807
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.5342,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 330,
+      "y": 760
+     },
+     "dx": 80,
+     "dy": -330,
+     "icon": "cash",
+     "text": "$2,000 / month",
+     "color": "#2FAE74"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5342,
+     "mas": 0.15,
+     "gan": -8
+    },
+    {
+     "s": "click_luz",
+     "en": 0.5342,
+     "mas": 0.55,
+     "gan": -8
+    },
+    {
+     "s": "pop",
+     "en": 0.9452,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.25
+  },
+  "s00_l04": {
+   "toma": [
+    {
+     "k": "e7a_destello",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_destello",
+     "p": {
+      "v": "calco"
+     },
+     "en": 0.4498
+    },
+    {
+     "k": "e7a_destello",
+     "p": {
+      "v": "termo"
+     },
+     "en": 0.6392
+    },
+    {
+     "k": "e7a_destello",
+     "p": {
+      "v": "candado"
+     },
+     "en": 0.8017
+    }
+   ],
+   "sub": [
+    {
+     "en": "3 hidden costs are inside them:",
+     "es": "Adentro hay 3 costos ocultos:",
+     "desde": 0
+    },
+    {
+     "en": "a sticker,",
+     "es": "una calcomanía,",
+     "desde": 0.4973
+    },
+    {
+     "en": "a thermometer",
+     "es": "un termómetro",
+     "desde": 0.6747
+    },
+    {
+     "en": "and a padlock.",
+     "es": "y un candado.",
+     "desde": 0.8372
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.0622,
+     "mas": -0.1,
+     "hasta": "fin",
+     "ts": [],
+     "y": 8
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.0622,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0,
+     "gan": -13,
+     "hasta": 2.4
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5324,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.7098,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "sello",
+     "en": 0.9187,
+     "mas": 0.2,
+     "gan": -8
+    }
+   ],
+   "pausa": 0.3
+  },
+  "s00_l05": {
+   "toma": [
+    {
+     "k": "e7a_libreta",
+     "p": {
+      "v": "cierra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_libreta",
+     "p": {
+      "v": "circulo"
+     },
+     "en": 0.4881
+    }
+   ],
+   "sub": [
+    {
+     "en": "And the strange part?",
+     "es": "¿Y lo raro?",
+     "desde": 0
+    },
+    {
+     "en": "The $2,000 is real.",
+     "es": "Los $2,000 son reales.",
+     "desde": 0.5452
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.7,
+     "gan": -8
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.6369,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s01_l00": {
+   "toma": [
+    {
+     "k": "e7a_comedor",
+     "en": 0
+    },
+    {
+     "k": "e7a_muebleria",
+     "en": 0.1735
+    },
+    {
+     "k": "e7a_anios",
+     "en": 0.4893
+    },
+    {
+     "k": "e7a_sandwich",
+     "en": 0.716
+    }
+   ],
+   "sub": [
+    {
+     "en": "You live in Tulsa.",
+     "es": "Vivís en Tulsa.",
+     "desde": 0
+    },
+    {
+     "en": "You work days at a furniture store.",
+     "es": "Trabajás de día en una mueblería.",
+     "desde": 0.1817
+    },
+    {
+     "en": "Your savings took 6 years…",
+     "es": "Tus ahorros te llevaron 6 años…",
+     "desde": 0.4976
+    },
+    {
+     "en": "…and a lot of sandwiches from home.",
+     "es": "…y muchos sándwiches de casa.",
+     "desde": 0.7408
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "TULSA",
+     "sub": {
+      "en": "Oklahoma",
+      "es": "Oklahoma"
+     },
+     "icon": "house",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.3206,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "monedas",
+     "en": 0.5058,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.848,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l01": {
+   "toma": [
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "general"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_chaleco",
+     "en": 0.2698
+    },
+    {
+     "k": "e7a_passive",
+     "en": 0.5753
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.8615
+    }
+   ],
+   "sub": [
+    {
+     "en": "Brock is your sister’s husband.",
+     "es": "Brock es el marido de tu hermana.",
+     "desde": 0
+    },
+    {
+     "en": "He owns a vest with 11 pockets…",
+     "es": "Tiene un chaleco con 11 bolsillos…",
+     "desde": 0.2768
+    },
+    {
+     "en": "…and he has said “passive” 4 times…",
+     "es": "…y dijo “pasivo” 4 veces…",
+     "desde": 0.5962
+    },
+    {
+     "en": "…since the candles.",
+     "es": "…desde las velitas.",
+     "desde": 0.8824
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.4223,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.7658,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.8179,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "drain",
+     "en": 0.9545,
+     "mas": 0.0,
+     "gan": -15
+    }
+   ]
+  },
+  "s01_l02": {
+   "toma": [
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_brock",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0.3744
+    },
+    {
+     "k": "e7a_caja",
+     "en": 0.6543
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Passive income.",
+     "es": "“Ingreso pasivo.",
+     "desde": 0
+    },
+    {
+     "en": "You don’t go to the money.",
+     "es": "Vos no vas a la plata.",
+     "desde": 0.384
+    },
+    {
+     "en": "The money waits for you in a box.”",
+     "es": "La plata te espera en una caja.”",
+     "desde": 0.6833
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.7313,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.9712,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s01_l03": {
+   "toma": [
+    {
+     "k": "e7a_fila",
+     "p": {
+      "v": "arma"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_fila",
+     "p": {
+      "v": "recorre"
+     },
+     "en": 0.1968
+    },
+    {
+     "k": "e7a_mapa",
+     "p": {
+      "v": "siguiente"
+     },
+     "en": 0.5767
+    },
+    {
+     "k": "e7a_motel",
+     "p": {
+      "v": "general"
+     },
+     "en": 0.7158
+    },
+    {
+     "k": "e7a_motel",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0.848
+    }
+   ],
+   "sub": [
+    {
+     "en": "5 used machines.",
+     "es": "5 máquinas usadas.",
+     "desde": 0
+    },
+    {
+     "en": "2 in a call center break room, 1 at a tire shop…",
+     "es": "2 en un call center, 1 en una gomería…",
+     "desde": 0.2169
+    },
+    {
+     "en": "…1 in a laundromat…",
+     "es": "…1 en un lavadero…",
+     "desde": 0.5968
+    },
+    {
+     "en": "…and 1 at a motel on Route 66.",
+     "es": "…y 1 en un motel de la Ruta 66.",
+     "desde": 0.7359
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.1,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.45,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.8,
+     "gan": -10
+    },
+    {
+     "s": "whoosh",
+     "en": 0.6035,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.8957,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s01_l04": {
+   "toma": [
+    {
+     "k": "e7a_fila",
+     "p": {
+      "v": "precio"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_aviso",
+     "en": 0.4432
+    }
+   ],
+   "sub": [
+    {
+     "en": "$1,600 a machine",
+     "es": "$1,600 por máquina",
+     "desde": 0
+    },
+    {
+     "en": "Used ones are listed for about that.",
+     "es": "Las usadas se publican por eso.",
+     "desde": 0.4541
+    },
+    {
+     "en": "The price isn’t crazy.",
+     "es": "El precio no es una locura.",
+     "desde": 0.7806
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.0574,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.4649,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s01_l05": {
+   "toma": [
+    {
+     "k": "e7a_libreta",
+     "p": {
+      "v": "circulo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_libreta",
+     "p": {
+      "v": "cada"
+     },
+     "en": 0.404
+    }
+   ],
+   "sub": [
+    {
+     "en": "The notebook is the crazy part.",
+     "es": "La locura es la libreta.",
+     "desde": 0
+    },
+    {
+     "en": "$2,000 a month = $400 a machine",
+     "es": "$2,000 por mes = $400 por máquina",
+     "desde": 0.4426
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.7395,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 960,
+      "y": 640
+     },
+     "dx": 430,
+     "dy": -380,
+     "icon": "coins",
+     "text": "$400 / machine",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    },
+    {
+     "s": "ding",
+     "en": 0.7395,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l06": {
+   "toma": [
+    {
+     "k": "e7a_censo",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_censo",
+     "p": {
+      "v": "planilla"
+     },
+     "en": 0.266
+    },
+    {
+     "k": "e7a_censo",
+     "p": {
+      "v": "maquina"
+     },
+     "en": 0.6518
+    }
+   ],
+   "sub": [
+    {
+     "en": "And it sounds possible.",
+     "es": "Y suena posible.",
+     "desde": 0
+    },
+    {
+     "en": "The industry’s own census:",
+     "es": "El censo del propio rubro:",
+     "desde": 0.2905
+    },
+    {
+     "en": "average machine ≈ $524 a month",
+     "es": "máquina promedio ≈ $524 por mes",
+     "desde": 0.7397
+    }
+   ],
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0.6927,
+     "mas": -0.1,
+     "hasta": "fin",
+     "x": 1580,
+     "y": 470,
+     "w": 600,
+     "h": 560,
+     "items": [
+      {
+       "v": 400,
+       "icon": "receipt",
+       "color": "#F5B83D",
+       "label": {
+        "en": "NOTEBOOK",
+        "es": "LIBRETA"
+       }
+      },
+      {
+       "v": 524,
+       "icon": "chart",
+       "color": "#2FAE74",
+       "label": {
+        "en": "NATIONAL",
+        "es": "PROMEDIO"
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.4406,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.7479,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s01_l07": {
+   "toma": [
+    {
+     "k": "e7a_tu",
+     "p": {
+      "v": "mira"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_jen",
+     "p": {
+      "v": "torta"
+     },
+     "en": 0.4816
+    }
+   ],
+   "sub": [
+    {
+     "en": "You look at Jen.",
+     "es": "Mirás a Jen.",
+     "desde": 0
+    },
+    {
+     "en": "“Is it good?”",
+     "es": "“¿Es buen negocio?”",
+     "desde": 0.5477
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0,
+     "gan": -14,
+     "hasta": 1.5
+    }
+   ]
+  },
+  "s01_l08": {
+   "toma": [
+    {
+     "k": "e7a_jen",
+     "p": {
+      "v": "habla"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“The machines are fine.”",
+    "es": "“Las máquinas están bien.”"
+   },
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "JEN",
+     "sub": {
+      "en": "your sister",
+      "es": "tu hermana"
+     },
+     "icon": "heart",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": "fin"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s01_l09": {
+   "toma": [
+    {
+     "k": "e7a_tu",
+     "p": {
+      "v": "piensa"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_firma",
+     "en": 0.5222
+    },
+    {
+     "k": "e7a_bolsillo",
+     "en": 0.7053
+    }
+   ],
+   "sub": [
+    {
+     "en": "She said machines. You heard business.",
+     "es": "Dijo máquinas. Vos escuchaste negocio.",
+     "desde": 0
+    },
+    {
+     "en": "You say yes…",
+     "es": "Decís que sí…",
+     "desde": 0.5318
+    },
+    {
+     "en": "…mostly so he’ll stop smiling.",
+     "es": "…más que nada para que deje de sonreír.",
+     "desde": 0.7341
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ding",
+     "en": 0.3524,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "impresora",
+     "en": 0.5413,
+     "mas": 0.0,
+     "gan": -17,
+     "hasta": 0.8
+    },
+    {
+     "s": "whoosh",
+     "en": 0.7437,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l00": {
+   "toma": [
+    {
+     "k": "e7a_garaje",
+     "p": {
+      "v": "entrega"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_herencia",
+     "en": 0.1852
+    },
+    {
+     "k": "e7a_garaje",
+     "p": {
+      "v": "camioneta"
+     },
+     "en": 0.4644
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Stickers are good,",
+     "es": "“Las calcomanías están bien,",
+     "desde": 0
+    },
+    {
+     "en": "coins are in there,",
+     "es": "las monedas están adentro,",
+     "desde": 0.2115
+    },
+    {
+     "en": "everybody loves me.",
+     "es": "todos me quieren.",
+     "desde": 0.4907
+    },
+    {
+     "en": "Welcome to our route.”",
+     "es": "Bienvenida a nuestra ruta.”",
+     "desde": 0.7813
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "BROCK",
+     "sub": {
+      "en": "in slippers",
+      "es": "en pantuflas"
+     },
+     "icon": "staff",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0.2203,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "pop",
+     "en": 0.9056,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l01": {
+   "toma": [
+    {
+     "k": "e7a_garaje",
+     "p": {
+      "v": "nuestro"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Our?”",
+    "es": "“¿Nuestra?”"
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l02": {
+   "toma": [
+    {
+     "k": "e7a_garaje",
+     "p": {
+      "v": "reposera"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“I’m here for moral support. From the chair.”",
+    "es": "“Estoy para dar apoyo moral. Desde la silla.”"
+   },
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.9308,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l03": {
+   "toma": [
+    {
+     "k": "e7a_banco",
+     "en": 0
+    }
+   ],
+   "sub": [
+    {
+     "en": "$8,000 leaves your account.",
+     "es": "Salen $8,000 de tu cuenta.",
+     "desde": 0
+    },
+    {
+     "en": "$2,000 stays.",
+     "es": "Quedan $2,000.",
+     "desde": 0.6452
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7a_brock",
+     "en": 0.0,
+     "mas": 0,
+     "hasta": "fin",
+     "icon": "cart",
+     "no": "0701",
+     "max": 1,
+     "width": 520,
+     "title": {
+      "en": "Brock",
+      "es": "Brock"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 210,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_brock",
+     "icon": "key",
+     "label": {
+      "en": "5 machines",
+      "es": "5 máquinas"
+     },
+     "amount": -8000,
+     "en": 0.0,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 2000,
+     "en": 0.0,
+     "mas": 0.35
+    }
+   ],
+   "sfx": [
+    {
+     "s": "ka_ching",
+     "en": 0.0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "drain",
+     "en": 0.0,
+     "mas": 0.35,
+     "gan": -12
+    }
+   ],
+   "pausa": 0.9
+  },
+  "s02_l04": {
+   "toma": [
+    {
+     "k": "e7a_garaje",
+     "p": {
+      "v": "clase"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_barra",
+     "en": 0.6477
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Rule one.",
+     "es": "“Regla uno.",
+     "desde": 0
+    },
+    {
+     "en": "Never touch the machine more than you have to.",
+     "es": "Nunca toques la máquina más de lo necesario.",
+     "desde": 0.2265
+    },
+    {
+     "en": "Rule two.",
+     "es": "Regla dos.",
+     "desde": 0.6707
+    },
+    {
+     "en": "Bring me a Snickers.”",
+     "es": "Traeme un Snickers.”",
+     "desde": 0.8746
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.6783,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.9504,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l05": {
+   "toma": [
+    {
+     "k": "e7a_arranque",
+     "p": {
+      "v": "llc"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_arranque",
+     "p": {
+      "v": "permiso"
+     },
+     "en": 0.2167
+    },
+    {
+     "k": "e7a_arranque",
+     "p": {
+      "v": "stock"
+     },
+     "en": 0.402
+    },
+    {
+     "k": "e7a_arranque",
+     "p": {
+      "v": "carro"
+     },
+     "en": 0.6375
+    },
+    {
+     "k": "e7a_arranque",
+     "p": {
+      "v": "queda"
+     },
+     "en": 0.831
+    }
+   ],
+   "sub": [
+    {
+     "en": "Oklahoma company: $100",
+     "es": "Sociedad en Oklahoma: $100",
+     "desde": 0
+    },
+    {
+     "en": "Sales tax permit: $20",
+     "es": "Permiso de impuesto a las ventas: $20",
+     "desde": 0.2309
+    },
+    {
+     "en": "First load of stock: $620",
+     "es": "Primera compra de mercadería: $620",
+     "desde": 0.4162
+    },
+    {
+     "en": "Dolly + new locks: $90",
+     "es": "Carretilla y candados: $90",
+     "desde": 0.6517
+    },
+    {
+     "en": "You have $1,170 left.",
+     "es": "Te quedan $1,170.",
+     "desde": 0.8452
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7a_arr",
+     "en": 0.1153,
+     "mas": -0.25,
+     "hasta": "fin",
+     "icon": "receipt",
+     "no": "0701",
+     "max": 4,
+     "width": 520,
+     "title": {
+      "en": "Startup",
+      "es": "Arranque"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 210,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_arr",
+     "icon": "check",
+     "label": {
+      "en": "LLC",
+      "es": "Sociedad"
+     },
+     "amount": -100,
+     "en": 0.1153,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_arr",
+     "icon": "check",
+     "label": {
+      "en": "Tax permit",
+      "es": "Permiso"
+     },
+     "amount": -20,
+     "en": 0.3399,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_arr",
+     "icon": "supplies",
+     "label": {
+      "en": "First stock",
+      "es": "Mercadería"
+     },
+     "amount": -620,
+     "en": 0.5304,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_arr",
+     "icon": "supplies",
+     "label": {
+      "en": "Dolly, locks",
+      "es": "Carretilla"
+     },
+     "amount": -90,
+     "en": 0.763,
+     "mas": 0.05
+    }
+   ],
+   "caja": [
+    {
+     "v": 1900,
+     "en": 0.1153,
+     "mas": 0.1
+    },
+    {
+     "v": 1880,
+     "en": 0.3399,
+     "mas": 0.1
+    },
+    {
+     "v": 1260,
+     "en": 0.5304,
+     "mas": 0.1
+    },
+    {
+     "v": 1170,
+     "en": 0.763,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.1153,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.3399,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5304,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.763,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "drain",
+     "en": 0.8499,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s02_l06": {
+   "toma": [
+    {
+     "k": "e7a_deposito",
+     "en": 0
+    },
+    {
+     "k": "e7a_lata",
+     "p": {
+      "v": "costo"
+     },
+     "en": 0.0814
+    },
+    {
+     "k": "e7a_lata",
+     "p": {
+      "v": "venta"
+     },
+     "en": 0.3934
+    },
+    {
+     "k": "e7a_genia",
+     "en": 0.6741
+    }
+   ],
+   "sub": [
+    {
+     "en": "At the warehouse club…",
+     "es": "En el mayorista…",
+     "desde": 0
+    },
+    {
+     "en": "…a can of Coke costs about $0.53.",
+     "es": "…una Coca cuesta unos $0.53.",
+     "desde": 0.1021
+    },
+    {
+     "en": "In your machine: $1.50",
+     "es": "En tu máquina: $1.50",
+     "desde": 0.4089
+    },
+    {
+     "en": "You do that math twice and feel like a genius.",
+     "es": "Hacés la cuenta dos veces y te sentís una genia.",
+     "desde": 0.6896
+    }
+   ],
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.2535,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.5594,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ding",
+     "en": 0.9714,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s02_l07": {
+   "toma": [
+    {
+     "k": "e7a_mapa",
+     "p": {
+      "v": "ruta"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_rutina",
+     "p": {
+      "v": "abrir"
+     },
+     "en": 0.3071
+    },
+    {
+     "k": "e7a_rutina",
+     "p": {
+      "v": "contar"
+     },
+     "en": 0.3956
+    },
+    {
+     "k": "e7a_rutina",
+     "p": {
+      "v": "llenar"
+     },
+     "en": 0.5122
+    },
+    {
+     "k": "e7a_rutina",
+     "p": {
+      "v": "limpiar"
+     },
+     "en": 0.6453
+    },
+    {
+     "k": "e7a_rutina",
+     "p": {
+      "v": "cerrar"
+     },
+     "en": 0.7604
+    },
+    {
+     "k": "e7a_mapa",
+     "p": {
+      "v": "siguiente"
+     },
+     "en": 0.8725
+    }
+   ],
+   "sub": [
+    {
+     "en": "Every Saturday you drive the route.",
+     "es": "Cada sábado hacés la ruta.",
+     "desde": 0
+    },
+    {
+     "en": "Open, count, fill, wipe, lock.",
+     "es": "Abrir, contar, llenar, limpiar, cerrar.",
+     "desde": 0.3246
+    },
+    {
+     "en": "Then the next one.",
+     "es": "Y la siguiente.",
+     "desde": 0.89
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "EVERY SATURDAY",
+     "sub": {
+      "en": "the route",
+      "es": "la ruta"
+     },
+     "icon": "calendar",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 1.4
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0.3333,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "monedas",
+     "en": 0.4218,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5384,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "whoosh",
+     "en": 0.6714,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "sello",
+     "en": 0.7865,
+     "mas": 0.0,
+     "gan": -11
+    }
+   ]
+  },
+  "s02_l08": {
+   "toma": [
+    {
+     "k": "e7a_cocina",
+     "p": {
+      "v": "lata"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_cocina",
+     "p": {
+      "v": "billetes"
+     },
+     "en": 0.6561
+    }
+   ],
+   "sub": [
+    {
+     "en": "January: $1,250",
+     "es": "Enero: $1,250",
+     "desde": 0
+    },
+    {
+     "en": "That’s $250 a machine.",
+     "es": "Son $250 por máquina.",
+     "desde": 0.6921
+    }
+   ],
+   "hud": [
+    {
+     "c": "callout",
+     "en": 0.2821,
+     "mas": 0.05,
+     "hasta": 2.2,
+     "at": {
+      "x": 960,
+      "y": 520
+     },
+     "dx": 420,
+     "dy": -260,
+     "icon": "calendar",
+     "text": "JANUARY $1,250",
+     "color": "#2FAE74"
+    },
+    {
+     "c": "callout",
+     "en": 0.7579,
+     "mas": 0.05,
+     "hasta": "fin",
+     "at": {
+      "x": 1060,
+      "y": 640
+     },
+     "dx": 380,
+     "dy": -400,
+     "icon": "coins",
+     "text": "$250 / machine",
+     "color": "#F5B83D"
+    }
+   ],
+   "sfx": [
+    {
+     "s": "monedas",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "ding",
+     "en": 0.7579,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s02_l09": {
+   "toma": [
+    {
+     "k": "e7a_cocina",
+     "p": {
+      "v": "llama"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "general"
+     },
+     "en": 0.4563
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "antifaz"
+     },
+     "en": 0.7855
+    }
+   ],
+   "sub": [
+    {
+     "en": "You call about the other $750.",
+     "es": "Llamás por los otros $750.",
+     "desde": 0
+    },
+    {
+     "en": "He doesn’t answer on Saturdays.",
+     "es": "Los sábados no atiende.",
+     "desde": 0.4851
+    },
+    {
+     "en": "He naps on Saturdays.",
+     "es": "Los sábados duerme la siesta.",
+     "desde": 0.8143
+    }
+   ],
+   "hud": [
+    {
+     "c": "barras",
+     "en": 0.2168,
+     "mas": -0.2,
+     "hasta": 4.28,
+     "x": 1580,
+     "y": 470,
+     "w": 600,
+     "h": 560,
+     "items": [
+      {
+       "v": 2000,
+       "icon": "receipt",
+       "color": "#F5B83D",
+       "label": {
+        "en": "NOTEBOOK",
+        "es": "LIBRETA"
+       }
+      },
+      {
+       "v": 1250,
+       "icon": "calendar",
+       "color": "#E4513F",
+       "label": {
+        "en": "JANUARY",
+        "es": "ENERO"
+       }
+      }
+     ]
+    },
+    {
+     "c": "callout",
+     "en": 0.2168,
+     "mas": 0.05,
+     "hasta": 1.7,
+     "at": {
+      "x": 90,
+      "y": 800
+     },
+     "dx": 30,
+     "dy": -220,
+     "icon": "alert",
+     "text": "missing $750",
+     "color": "#E4513F"
+    }
+   ],
+   "caja": [
+    {
+     "v": 1602,
+     "en": 0.8239,
+     "mas": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0,
+     "gan": -14,
+     "hasta": 1.2
+    },
+    {
+     "s": "drain",
+     "en": 0.2168,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.8239,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l00": {
+   "toma": [
+    {
+     "k": "e7a_lavado",
+     "p": {
+      "v": "entra"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_lavado",
+     "p": {
+      "v": "rodilla"
+     },
+     "en": 0.4153
+    },
+    {
+     "k": "e7a_calco",
+     "p": {
+      "v": "calco"
+     },
+     "en": 0.7483
+    }
+   ],
+   "sub": [
+    {
+     "en": "February. At the laundromat…",
+     "es": "Febrero. En el lavadero…",
+     "desde": 0
+    },
+    {
+     "en": "…a man with a clipboard is on one knee…",
+     "es": "…un hombre con una planilla, rodilla en tierra…",
+     "desde": 0.4463
+    },
+    {
+     "en": "…in front of your machine.",
+     "es": "…frente a tu máquina.",
+     "desde": 0.7793
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0.4741,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.9386,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ],
+   "fondo_gan": [
+    {
+     "en": 0,
+     "dur": 1.0,
+     "gan": -16,
+     "rampa": 0.2
+    }
+   ]
+  },
+  "s03_l01": {
+   "toma": [
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "decal"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_duena",
+     "p": {
+      "v": "duena"
+     },
+     "en": 0.717
+    }
+   ],
+   "sub": [
+    {
+     "en": "“This decal expired in June.",
+     "es": "“Esta calcomanía venció en junio.",
+     "desde": 0
+    },
+    {
+     "en": "Are you the owner?”",
+     "es": "¿Usted es la dueña?”",
+     "desde": 0.7616
+    }
+   ],
+   "hud": [
+    {
+     "c": "etiqueta",
+     "mode": "lower",
+     "name": "PRUITT",
+     "sub": {
+      "en": "tax commission inspector",
+      "es": "inspector impositivo"
+     },
+     "icon": "alert",
+     "at": {
+      "x": 90,
+      "y": 690
+     },
+     "en": 0.03,
+     "hasta": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.2673,
+     "mas": 0.0,
+     "gan": -10
+    }
+   ]
+  },
+  "s03_l02": {
+   "toma": [
+    {
+     "k": "e7a_duena",
+     "p": {
+      "v": "papitas"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "You would love not to be.",
+    "es": "Te encantaría no serlo."
+   },
+   "sfx": [
+    {
+     "s": "tic_tac",
+     "en": 0,
+     "mas": 0,
+     "gan": -13,
+     "hasta": 1.3
+    }
+   ]
+  },
+  "s03_l03": {
+   "toma": [
+    {
+     "k": "e7a_sella",
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "He stretches a red seal across the coin slot.",
+    "es": "Estira un precinto rojo sobre la ranura de las monedas."
+   },
+   "sfx": [
+    {
+     "s": "whoosh",
+     "en": 0,
+     "mas": 0.15,
+     "gan": -7
+    },
+    {
+     "s": "stinger_costo",
+     "en": 0.3409,
+     "mas": 0.0,
+     "gan": -8
+    },
+    {
+     "s": "sello",
+     "en": 0.9091,
+     "mas": 0.0,
+     "gan": -8
+    }
+   ],
+   "pausa": 0.7
+  },
+  "s03_l04": {
+   "toma": [
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "rollo"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_calco",
+     "p": {
+      "v": "nueva"
+     },
+     "en": 0.3751
+    },
+    {
+     "k": "e7a_calco",
+     "p": {
+      "v": "meses"
+     },
+     "en": 0.5315
+    },
+    {
+     "k": "e7a_calco",
+     "p": {
+      "v": "impuesto"
+     },
+     "en": 0.6896
+    }
+   ],
+   "sub": [
+    {
+     "en": "In Oklahoma, a coin machine needs a state decal.",
+     "es": "En Oklahoma, una máquina a monedas necesita una calcomanía estatal.",
+     "desde": 0
+    },
+    {
+     "en": "$75 a year,",
+     "es": "$75 por año,",
+     "desde": 0.3908
+    },
+    {
+     "en": "July to June.",
+     "es": "de julio a junio.",
+     "desde": 0.5524
+    },
+    {
+     "en": "You pay it instead of sales tax on its sales.",
+     "es": "La pagás en vez del impuesto a las ventas.",
+     "desde": 0.7053
+    }
+   ],
+   "hud": [
+    {
+     "c": "ocultos",
+     "en": 0.2626,
+     "mas": -0.1,
+     "hasta": "fin",
+     "ts": [],
+     "y": 8,
+     "revela": [
+      {
+       "n": 1,
+       "icon": "receipt",
+       "linea": "s03_l04",
+       "en": 0.2626,
+       "mas": 0.0
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0.2626,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "ka_ching",
+     "en": 0.396,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "pop",
+     "en": 0.5577,
+     "mas": 0.0,
+     "gan": -12
+    },
+    {
+     "s": "ding",
+     "en": 0.7664,
+     "mas": 0.0,
+     "gan": -13
+    }
+   ]
+  },
+  "s03_l05": {
+   "toma": [
+    {
+     "k": "e7a_cinco",
+     "p": {
+      "v": "numeros"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0.3007
+    },
+    {
+     "k": "e7a_cinco",
+     "p": {
+      "v": "multa"
+     },
+     "en": 0.4849
+    }
+   ],
+   "sub": [
+    {
+     "en": "One sticker is the state’s whole cut.",
+     "es": "Esa calcomanía es toda la parte del estado.",
+     "desde": 0
+    },
+    {
+     "en": "Caught without it,",
+     "es": "Si te agarran sin ella,",
+     "desde": 0.3202
+    },
+    {
+     "en": "you owe the fee + $100 penalty.",
+     "es": "debés la tasa + $100 de multa.",
+     "desde": 0.5045
+    },
+    {
+     "en": "Per machine.",
+     "es": "Por máquina.",
+     "desde": 0.8815
+    }
+   ],
+   "sfx": [
+    {
+     "s": "pop",
+     "en": 0,
+     "mas": 0.2,
+     "gan": -12
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.404,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.7369,
+     "mas": 0.0,
+     "gan": -9
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.888,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  },
+  "s03_l06": {
+   "toma": [
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "lista"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "rollo"
+     },
+     "en": 0.2811
+    }
+   ],
+   "sub": [
+    {
+     "en": "“Let’s see your list.",
+     "es": "“A ver su lista.",
+     "desde": 0
+    },
+    {
+     "en": "I’ve got all afternoon, and a full roll of tape.”",
+     "es": "Tengo toda la tarde y un rollo entero.”",
+     "desde": 0.3139
+    }
+   ],
+   "sfx": [
+    {
+     "s": "impresora",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -18,
+     "hasta": 0.6
+    },
+    {
+     "s": "whoosh",
+     "en": 0.8406,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l07": {
+   "toma": [
+    {
+     "k": "e7a_cinco",
+     "p": {
+      "v": "tilda"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_duena",
+     "p": {
+      "v": "shock"
+     },
+     "en": 0.6069
+    }
+   ],
+   "sub": [
+    {
+     "en": "He checks your list. All five.",
+     "es": "Revisa tu lista. Las cinco.",
+     "desde": 0
+    },
+    {
+     "en": "$875",
+     "es": "$875",
+     "desde": 0.6543
+    }
+   ],
+   "hud": [
+    {
+     "c": "recibo",
+     "id": "e7a_dec",
+     "en": 0.0,
+     "mas": -0.05,
+     "hasta": 4.92,
+     "icon": "receipt",
+     "no": "0701",
+     "max": 2,
+     "width": 520,
+     "title": {
+      "en": "Hidden cost #1",
+      "es": "Costo oculto #1"
+     },
+     "states": [
+      {
+       "t": 0,
+       "mode": "big",
+       "x": 1660,
+       "y": 210,
+       "s": 0.6
+      }
+     ]
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_dec",
+     "icon": "check",
+     "label": {
+      "en": "Decals 5 × $75",
+      "es": "Calcos 5 × $75"
+     },
+     "amount": -375,
+     "en": 0.3412,
+     "mas": 0.05
+    },
+    {
+     "c": "recibo_linea",
+     "id": "e7a_dec",
+     "icon": "alert",
+     "label": {
+      "en": "Penalty 5 × $100",
+      "es": "Multa 5 × $100"
+     },
+     "amount": -500,
+     "en": 0.6661,
+     "mas": 0
+    }
+   ],
+   "caja": [
+    {
+     "v": 1103,
+     "en": 0.6661,
+     "mas": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0.3412,
+     "mas": 0.0,
+     "gan": -10
+    },
+    {
+     "s": "golpe_grave",
+     "en": 0.6661,
+     "mas": 0.0,
+     "gan": -6
+    },
+    {
+     "s": "drain",
+     "en": 0.6661,
+     "mas": 0.5,
+     "gan": -10
+    }
+   ],
+   "pausa": 1.1
+  },
+  "s03_l08": {
+   "toma": [
+    {
+     "k": "e7a_vereda",
+     "p": {
+      "v": "llama"
+     },
+     "en": 0
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "antifazhabla"
+     },
+     "en": 0.3261
+    },
+    {
+     "k": "e7a_sillon",
+     "p": {
+      "v": "cara"
+     },
+     "en": 0.7247
+    }
+   ],
+   "sub": [
+    {
+     "en": "“I said the stickers were good.",
+     "es": "“Dije que las calcomanías estaban bien.",
+     "desde": 0
+    },
+    {
+     "en": "They’re good stickers.",
+     "es": "Son buenas calcomanías.",
+     "desde": 0.4172
+    },
+    {
+     "en": "They never fell off.”",
+     "es": "Nunca se despegaron.”",
+     "desde": 0.7609
+    }
+   ],
+   "sfx": [
+    {
+     "s": "click_luz",
+     "en": 0,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "pop",
+     "en": 0.9044,
+     "mas": 0.0,
+     "gan": -12
+    }
+   ]
+  },
+  "s03_l09": {
+   "toma": [
+    {
+     "k": "e7a_pruitt",
+     "p": {
+      "v": "cartel"
+     },
+     "en": 0
+    }
+   ],
+   "sub": {
+    "en": "“Nobody reads the sticker. That’s why they hired me.”",
+    "es": "“Nadie lee la calcomanía. Por eso me contrataron.”"
+   },
+   "sfx": [
+    {
+     "s": "golpe_grave",
+     "en": 0.8774,
+     "mas": 0.0,
+     "gan": -14
+    }
+   ]
+  },
+  "s03_l10": {
+   "toma": [
+    {
+     "k": "e7a_pega",
+     "en": 0
+    },
+    {
+     "k": "e7a_cinco",
+     "p": {
+      "v": "sellada"
+     },
+     "en": 0.1326
+    },
+    {
+     "k": "e7a_lee",
+     "p": {
+      "v": "lee"
+     },
+     "en": 0.4851
+    },
+    {
+     "k": "e7a_lee",
+     "p": {
+      "v": "tostadora"
+     },
+     "en": 0.7941
+    }
+   ],
+   "sub": [
+    {
+     "en": "You pay it that week.",
+     "es": "La pagás esa semana.",
+     "desde": 0
+    },
+    {
+     "en": "The laundromat machine sits sealed until you do.",
+     "es": "La del lavadero queda precintada hasta entonces.",
+     "desde": 0.1515
+    },
+    {
+     "en": "That night you read every sticker you own…",
+     "es": "Esa noche leés todas tus calcomanías…",
+     "desde": 0.504
+    },
+    {
+     "en": "…including the one on your toaster.",
+     "es": "…hasta la de la tostadora.",
+     "desde": 0.813
+    }
+   ],
+   "sfx": [
+    {
+     "s": "sello",
+     "en": 0,
+     "mas": 0.4,
+     "gan": -14
+    },
+    {
+     "s": "click_luz",
+     "en": 0.1578,
+     "mas": 0.0,
+     "gan": -11
+    },
+    {
+     "s": "whoosh",
+     "en": 0.5102,
+     "mas": 0.0,
+     "gan": -13
+    },
+    {
+     "s": "pop",
+     "en": 0.9617,
+     "mas": 0.0,
+     "gan": -9
+    }
+   ]
+  }
+ }
+}
