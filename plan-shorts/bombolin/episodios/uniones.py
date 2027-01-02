@@ -81,7 +81,7 @@ def main():
         segs, ev, total = D[k]
         nf, j = int(total * 60), 4
         ct = [round(nf * i / j) for i in range(j + 1)]
-        with Pool(4) as p:
+        with Pool(int(os.environ.get("BOMBOLIN_UNION_J", 4))) as p:
             assert not any(p.map(_tramo, [(mod, k, cache, ct[i], ct[i + 1], f"{sal}/u{k}_{i}.mp4", W, H) for i in range(j)]))
         mix = RT.mezclar(max(E.EPISODES), segs, ev, total, False)
         mix = E.mix_audio(segs, ev, total, False) if mix is None else mix
