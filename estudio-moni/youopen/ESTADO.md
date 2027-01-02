@@ -44,3 +44,8 @@
 - Fuentes sin abrir (salen de extractos del buscador): Maxi debe revisarlas antes del 4/1, sobre todo la regla de los $12,000.
 - Pendiente: Shorts (desde el 7/1 20:00, después de los de EP05) y "Probar y comparar" (mini B + título 2).
 - EP06 Shorts programados 7/1 20:00 a 11/1 13:00 ART: s1 498582834, s5 498583017, s3 498583129, s2 498583247, s4 498583418, s6 498583573, s8 498583701, s7 498583843. Pendiente: video relacionado en Studio tras el 4/1.
+
+## EP07 (vending, Tulsa)
+- Largo programado: mié 6/1/2027 18:00 ART, id 499924877, uuid -5900027599985619199. QA aprobado con observaciones (la caja tapa "CARD" en 4:02).
+- Antes de que salga: abrir las fuentes (calcomanía y multa; si Tulsa pide permiso de salud) y escuchar "Card or coins, Brock" (~9:40).
+- Pendiente: Shorts (programar después de los del EP06, desde el 12/1), video relacionado y "Probar y comparar" (mini B).
