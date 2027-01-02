@@ -195,7 +195,7 @@ Las reglas 2 a 6 salen del análisis del 23/12 (351 canales infantiles en españ
 6. Comparo la calidad con el original, para que la compresión no se note.
 7. Compruebo título, miniatura, fecha y hora en Metricool.
 
-**Mejorar sin esperar (28/12):** guion, miniatura, retención, calidad y ahorro se mejoran sin pedir aprobación. La opinión del usuario importa y es la decisión final: si pide otra cosa, se cambia. Siguen necesitando su permiso los gastos nuevos, los cambios de horario o de calendario, reemplazar o borrar algo publicado y conectar cuentas.
+**Mejorar sin esperar (28/12):** guion, miniatura, retención, calidad y ahorro se mejoran sin pedir aprobación. La opinión del usuario importa y es la decisión final: si pide otra cosa, se cambia. Siguen necesitando su permiso los gastos nuevos, los cambios de horario o de calendario, reemplazar o borrar algo publicado y conectar cuentas. **No se borra ningún video ya subido** (decisión del usuario, 1/1/2027, por el especial con 13 frases mudas): lo que salió mal se corrige en los siguientes y en las recopilaciones.
 
 **«Se dice y se ve» se controla tres veces:** en el guion, antes de grabar voces; en la hoja de control, con una imagen por frase; y en el video terminado.
 
