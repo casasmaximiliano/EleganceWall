@@ -240,3 +240,11 @@ Los invitados solo tenían dos bocas: `CARA("G:…", "miedo")` no cambiaba nada 
 - **Mariposas:** `vida.mariposa` (tres colores, tamaños y ritmos; a veces planean).
 - **El piso contesta a los saltos:** `Painter._caida`, solo; reconoce el salto por la altura. En interiores no sale.
 - **Sombra de los invitados:** también con `_put_piso`.
+
+## El lugar vivo, sonidos por material y reacciones (2/1/2027)
+Se aplican solos desde el motor; en los capítulos nuevos no hay que pedir nada, salvo lo marcado «a mano».
+- **Lava que corre** (`episodios/lava.py`), **viento por capas** (`viento.py`: ráfagas, hojas, ondas en el pasto, plantas que se sacuden al rozarlas; adentro de las casas no hay viento) y **fuego de la chimenea** (`fuego.py`). Mirarlos sin personajes: `python3 herramientas/fondo_vivo.py TEMA VISTA SALIDA.png|.mp4 x0,y0,x1,y1 t1 t2…|desde-hasta`. Apagar: `BOMBOLIN_LAVA=0`, `BOMBOLIN_FUEGO=0`.
+- **Cada cosa suena a su material** (`episodios/materiales.py`): cerámica, metal, madera, cartón, tela, vidrio, plástico, piedra, coco, goma, fruta, pelota (patada y piques), caídas en arena/pasto/madera/nieve, arrastres, ruedas, hojas rozadas. Objeto nuevo: agregar cómo empieza su nombre a `MATERIAL`. El lugar también suena: lava, chispas del fuego, goteo del oasis.
+- **El cuerpo del que escucha reacciona** (`episodios/reacciones.py`): respingo con golpes, rugidos y caídas; asombro con magia; asco con olores. Solo a quien está quieto, escalonado. En una escena: `dict(mode="sonido", reacciones=False)`.
+- **Acciones nuevas**: `respingo`, `asombro`, `asco`, `apoyarse` (contra alguien o algo; primero caminar hasta ahí).
+- **A mano, en cada guion**: nadie quieto más de dos frases. Modelo: `episodios/uso_lugar.py` (sentarse, `escondido()` = corre, se esconde detrás de alguien y espía, taparse la cara, reírse, apoyarse). Para ver quién está quieto: `python3 herramientas/quieto.py DIA`.
